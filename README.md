@@ -8,7 +8,15 @@
 ![format](https://img.shields.io/badge/format-Markdown-lightgrey)
 ![licence](https://img.shields.io/badge/licence-MIT-green)
 
-[About this project](ABOUT.md) · [Coverage](COVERAGE.md) · [Index](INDEX.md) · [Validate](tools/check_kb.py)
+[About this project](ABOUT.md) · [Coverage](COVERAGE.md) · [Index](INDEX.md) · [Validate](tools/check_kb.py) · **[The skill](skill/SKILL.md)**
+
+---
+
+## Two things live here
+
+**The reference** — 145 languages, 12,259 words and symbols, the part you read.
+
+**The skill** — `skill/`, a loadable coding skill that turns the reference into an operating discipline: route the task, pin the facts, run the numeric gate, check the way the user sees it, and report Found / Changed / Checked / Not checked. Start at [`skill/SKILL.md`](skill/SKILL.md).
 
 ---
 
