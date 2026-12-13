@@ -105,3 +105,16 @@ Befunge is two-dimensional: the instruction pointer moves right, left, up or dow
 ## Part 7 — What the machine actually runs
 
 Befunge is interpreted over a 80x25 grid of characters with an instruction pointer that can travel in four directions. The stack holds integers, so every value is effectively a machine word — and because the program can rewrite its own playfield with `p`, self-modifying code is the normal style.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Direction commands` | >, <, ^, v, ? for pointer movement |
+| `Stack commands` | + - * / % ! ` : \ $ for arithmetic and stack control |
+| `I/O commands` | . , & ~ for integer and character input and output |
+| `Flow commands` | _ \| # @ for conditional movement and termination |
+| `Self-modification` | g and p to read and write the playfield |
+| `String mode` | " to push character codes |

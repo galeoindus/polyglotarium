@@ -145,3 +145,19 @@ Starlark is a Python dialect for configuration: no I/O, no recursion, determinis
 ## Part 7 — What the machine actually runs
 
 Starlark is interpreted inside its host, and the restrictions are the point: no I/O, no recursion and no time or randomness means the same file always evaluates to the same result, so build outputs can be cached by hash. Integers are arbitrary precision, so a build rule cannot overflow.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in types` | None, bool, int, string, list, tuple, dict, function |
+| `string methods` | format, join, split, replace, startswith, strip |
+| `list methods` | append, extend, index, insert, pop, remove |
+| `dict methods` | get, items, keys, values, update |
+| `set methods` | union, intersection, difference, issubset |
+| `Core functions` | len, range, enumerate, zip, sorted, reversed, min, max, any, all |
+| `print / fail` | Output and abort |
+| `load` | Import symbols from another file |
+| `struct` | Immutable record with typed fields |

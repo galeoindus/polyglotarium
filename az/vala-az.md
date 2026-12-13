@@ -168,3 +168,22 @@ Vala gives GNOME developers a modern object-oriented language that compiles to p
 ## Part 7 — What the machine actually runs
 
 valac translates Vala to C, which GCC then compiles to machine code; the only runtime is GLib and GObject. That means `int` is 32-bit two's complement and `double` is IEEE-754. Reference counting handles object lifetime, so a reference cycle leaks — the same trade-off Swift makes.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `GLib` | Core types and utilities: List, HashTable, String, File |
+| `GObject` | Object system: classes, properties, signals |
+| `Gio` | Files, streams, networking, settings |
+| `Gtk` | Widgets and windows |
+| `GLib.Math` | Mathematical functions |
+| `GLib.Regex` | Regular expressions |
+| `GLib.DateTime` | Dates and times |
+| `GLib.Json (JsonGlib)` | JSON parsing and generation |
+| `GLib.KeyFile` | Configuration files |
+| `Soup` | HTTP client and server |
+| `Sqlite` | SQLite database access |
+| `Posix` | POSIX system calls |

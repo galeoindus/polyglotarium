@@ -135,3 +135,18 @@ Dhall is a typed, total configuration language: every program terminates, and im
 ## Part 7 — What the machine actually runs
 
 Dhall is interpreted, and deliberately has no I/O beyond imports: a program is evaluated to a normal form and then rendered as JSON or YAML. Because evaluation always terminates and imports are content-hashed, the same file produces byte-identical configuration on every machine — which is the whole point.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in types` | Bool, Natural, Integer, Double, Text, List, Optional |
+| `Record operators` | //, //\, toMap, with |
+| `Text functions` | Text/concat, Text/replace, Text/show |
+| `List functions` | List/map, List/filter, List/fold, List/length |
+| `Optional functions` | Optional/fold, Optional/build |
+| `Imports` | Local paths, env:, missing, and hash-pinned URLs |
+| `Merge` | merge and toMap for unions |
+| `Prelude` | The official Dhall Prelude of helper functions |

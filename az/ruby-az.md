@@ -285,6 +285,37 @@ Ruby has about **41 keywords**. Most control flow is a method call or a modifier
 
 Ruby compiles the source to **YARV bytecode** and runs it on a stack virtual machine; YJIT compiles hot paths to machine code. Integers are arbitrary precision, so they never overflow. Strings are mutable and carry an encoding — mixing encodings is a common source of errors when processing Indic text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Kernel` | puts, gets, require, raise, Integer, Array |
+| `Enumerable` | map, select, reduce, each_with_object, group_by |
+| `String / Symbol` | Text and interned names |
+| `Array / Hash / Set` | Collections with rich methods |
+| `File / IO` | Read, write, iterate files |
+| `FileUtils` | copy, move, mkdir_p, rm_rf |
+| `Pathname` | Object-oriented paths |
+| `json` | Parse and generate JSON |
+| `yaml` | Parse and generate YAML |
+| `csv` | Read and write CSV |
+| `net/http` | HTTP client |
+| `uri` | URL parsing and encoding |
+| `date / time` | Dates, times and durations |
+| `securerandom` | Random tokens and UUIDs |
+| `digest` | SHA-256 and other hashes |
+| `logger` | Application logging |
+| `optparse` | Command-line option parsing |
+| `tempfile` | Temporary files |
+| `open3` | Run external commands and capture output |
+| `benchmark` | Measure elapsed time |
+| `thread / monitor` | Threads and synchronisation |
+| `socket` | Raw network sockets |
+| `erb` | Embedded Ruby templating |
+| `set` | Set collection |
+
 ## Reading tip
 
 Symbols (`:status`) and string interpolation (`#{}`) are the tokens that mark idiomatic Ruby. Method names ending in `?` or `!` are convention, not syntax.

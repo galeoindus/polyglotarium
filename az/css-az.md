@@ -185,3 +185,24 @@ CSS describes how markup looks. The hard part is not syntax but the cascade: spe
 ## Part 7 — What the machine actually runs
 
 CSS is not compiled to machine code: the browser parses the stylesheet into rules, matches selectors against the DOM, computes a value for every property on every element, then performs layout, paint and compositing. Specificity is a tuple (inline, id, class, element) compared position by position — which is why one `#id` rule beats any number of class rules, and why `!important` is a symptom rather than a solution.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Selectors` | Type, class, id, attribute, pseudo-class and pseudo-element |
+| `Box model` | margin, padding, border, box-sizing |
+| `Flexbox` | display: flex with justify-content and align-items |
+| `Grid` | display: grid with template areas and auto-placement |
+| `Custom properties` | var() and theming |
+| `Media queries` | @media for responsive breakpoints |
+| `Container queries` | @container for component-level responsiveness |
+| `Cascade layers` | @layer to control specificity order |
+| `Animations` | @keyframes, transition, transform |
+| `Typography` | font, line-height, letter-spacing, text-wrap |
+| `Colour` | hex, rgb, hsl, oklch, currentColor |
+| `Filters and effects` | filter, backdrop-filter, box-shadow, opacity |
+| `Logical properties` | inline-size, block-start for international layouts |
+| `Print` | @page, @media print |

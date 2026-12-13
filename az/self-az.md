@@ -137,3 +137,20 @@ Self removed classes entirely: objects are cloned and extended, and everything i
 ## Part 7 — What the machine actually runs
 
 The Self VM was a landmark in virtual machine design: it inlined message sends into direct calls and deoptimised when the receiver changed, which is the technique every modern JavaScript engine uses today. Numbers are tagged so small integers need no allocation. The language is history, but the machinery runs in your browser.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root object with clone, copy, isNil |
+| `Traits` | clonable, identity, comparable, ordered |
+| `Collections` | vector, list, set, dictionary |
+| `Block` | Closures with value, whileTrue, loop |
+| `Number` | Arithmetic on integers and floats |
+| `String` | Text manipulation |
+| `Morph` | Morphic UI: graphical objects and layout |
+| `Outliner` | Object browser for the live system |
+| `Transporter` | Module loading and saving |
+| `Lobby` | Global namespace |

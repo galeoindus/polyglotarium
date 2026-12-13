@@ -178,3 +178,21 @@ Cairo 1 resembles Rust and compiles to a provable instruction set for Starknet. 
 ## Part 7 — What the machine actually runs
 
 Cairo compiles to Cairo Assembly (CASM) and runs on a virtual machine whose execution can be proved with a STARK. Arithmetic happens in a prime field, not in 64-bit words, so `u256` is emulated with two field elements and there is no floating point at all — money is integer with explicit decimals.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core` | felt252, arrays, dictionaries, option and result |
+| `starknet` | Contract storage, events, external calls, execution info |
+| `starknet::storage` | Storage variables and access |
+| `starknet::contract` | Contract attribute and entry points |
+| `integer` | u256 and bounded integer types |
+| `array` | Array and Span types |
+| `dict` | Dictionary type |
+| `hash` | Poseidon and Pedersen hashes |
+| `serde` | Serialisation for calldata and storage |
+| `testing` | Test attributes and assertions |
+| `traits` | Comparable, Default, Drop, Copy |

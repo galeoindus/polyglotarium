@@ -181,3 +181,22 @@ Objective-C adds Smalltalk-style message passing to C. It powered Apple apps for
 ## Part 7 — What the machine actually runs
 
 clang compiles Objective-C to machine code with a dynamic runtime: message sends become `objc_msgSend` calls that look up the method at run time, which is why method names are strings in the binary. `NSInteger` is pointer-sized, so 64-bit on modern Macs. Money should be `NSDecimalNumber`, not `double`.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Foundation` | NSObject, NSString, NSArray, NSDictionary, NSNumber, NSDate |
+| `Foundation collections` | NSMutableArray, NSMutableDictionary, NSSet |
+| `Foundation files` | NSFileManager, NSURL, NSData |
+| `Foundation networking` | NSURLSession, NSURLRequest |
+| `Foundation concurrency` | NSOperation, NSOperationQueue, dispatch queues |
+| `Foundation formatting` | NSNumberFormatter, NSDateFormatter |
+| `UIKit` | UIView, UIViewController, UITableView, UIColor |
+| `AppKit` | NSView, NSWindow, NSApplication |
+| `Core Foundation` | CFString, CFArray, CFDictionary, memory management |
+| `Core Graphics` | CGContext, CGPath, CGAffineTransform |
+| `Grand Central Dispatch` | dispatch_async, dispatch_group, dispatch_semaphore |
+| `objc/runtime` | Class and method introspection, associated objects |

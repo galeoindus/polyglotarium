@@ -135,3 +135,22 @@ Batch is the cmd.exe script language. Quoting and variable expansion are the two
 ## Part 7 — What the machine actually runs
 
 cmd.exe interprets the file line by line, expanding variables before executing each line. There are no real types — `set /a` does 32-bit signed integer arithmetic and wraps on overflow, and everything else is a string. That is why money arithmetic in batch files is unreliable and should be done elsewhere.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `echo / set` | Output and environment variables |
+| `if / goto / call` | Flow control and subroutine calls |
+| `for` | Loop over files, directories or values |
+| `set /a` | Integer arithmetic |
+| `set /p` | Prompt for input |
+| `findstr` | Search text with patterns |
+| `type / more` | Display file contents |
+| `copy / move / del / ren` | File operations |
+| `mkdir / rmdir / pushd / popd` | Directory operations |
+| `start` | Launch programs and windows |
+| `exit /b` | Return with an exit code |
+| `wmic / powershell` | Bridge to richer Windows APIs |

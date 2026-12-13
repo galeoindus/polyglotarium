@@ -176,3 +176,24 @@ Common Lisp is the ANSI-standardised Lisp: CLOS for objects, conditions for erro
 ## Part 7 — What the machine actually runs
 
 SBCL and CCL compile every function to native machine code as it is defined, then keep the whole system in a saved image. Integers are arbitrary precision by default; floats are IEEE-754. The image means the running process is the program state, so redefining a function takes effect immediately in production.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CL standard` | ANSI standardised: no library needed for the basics |
+| `CLOS` | Classes, generic functions, methods, MOP |
+| `Condition system` | Signal, handler-bind, restart-case |
+| `loop macro` | Iteration with for, collect, sum, maximize |
+| `format` | Formatted output with directives |
+| `pathnames` | Portable file path manipulation |
+| `streams` | File, string and network streams |
+| `hash tables` | make-hash-table, gethash, maphash |
+| `arrays and strings` | Are, aRef, string operations |
+| `bordeaux-threads` | Portable threads, from Quicklisp |
+| `usocket` | Portable networking, from Quicklisp |
+| `drakma / dexador` | HTTP client, from Quicklisp |
+| `cl-json / jonathan` | JSON, from Quicklisp |
+| `asdf` | System definition and build tool |

@@ -160,3 +160,18 @@ HLSL is Microsoft's shading language for DirectX. It looks like C with vector ma
 ## Part 7 — What the machine actually runs
 
 HLSL compiles ahead of time with `dxc` to DXIL bytecode, which the driver lowers to GPU instructions. Every shader runs in parallel across thousands of lanes, so divergent branches execute both paths. `half` is 16-bit on modern GPUs, which is fine for colour but not for coordinates or accumulated money-like values.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic maths` | dot, cross, normalize, lerp, saturate, pow, rsqrt |
+| `Texture sampling` | Sample, SampleLevel, tex2D, Load |
+| `Buffers` | StructuredBuffer, RWStructuredBuffer, cbuffer |
+| `Geometry` | mul for matrix multiply, transpose |
+| `Flow intrinsics` | clip, discard, all, any |
+| `Compute intrinsics` | GroupMemoryBarrier, InterlockedAdd, threadID |
+| `Semantics` | SV_Position, SV_Target, TEXCOORD0 |
+| `Attributes` | numthreads, maxvertexcount, earlydepthstencil |

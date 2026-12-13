@@ -339,6 +339,32 @@ Swift has about **50 keywords**, split into declarations, statements and express
 
 Swift compiles with LLVM to native machine code; memory is managed by ARC (reference counting inserted at compile time), not a tracing garbage collector. Integers are fixed-width two's complement and **trap on overflow** rather than wrapping. `String` counts characters as extended grapheme clusters, so `"नमस्ते".count` is 3, not the byte length — the right behaviour for Indian-language text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Swift` | Array, Dictionary, Set, String, Optional, Result, Range |
+| `Foundation` | Date, URL, Data, FileManager, JSONEncoder, NumberFormatter |
+| `FoundationNetworking` | URLSession on Linux |
+| `SwiftUI` | Declarative user interface |
+| `UIKit / AppKit` | Imperative user interface on iOS and macOS |
+| `Combine` | Publishers and reactive streams |
+| `Dispatch` | GCD queues, timers, groups |
+| `Concurrency` | async/await, Task, actor, TaskGroup |
+| `CoreGraphics` | Geometry, drawing, transforms |
+| `CoreFoundation` | Low-level C-based types |
+| `os` | Logger and signposts |
+| `Codable` | Encoding and decoding protocols |
+| `CryptoKit` | Hashes, signatures, symmetric encryption |
+| `AVFoundation` | Audio and video playback and capture |
+| `CoreData` | Object graph and persistence |
+| `MapKit / CoreLocation` | Maps and location services |
+| `UserDefaults` | Small persisted preferences |
+| `SwiftData` | Modern persistence layer |
+| `Testing / XCTest` | Unit and UI tests |
+
 ## Reading tip
 
 Property wrappers (`@State`, `@Published`) get the decorator colour. String interpolation `\( )` is parsed as code inside the string. `?.` and `??` are the operators that mark optional handling.

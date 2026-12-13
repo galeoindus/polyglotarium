@@ -68,3 +68,14 @@ Brainfuck has exactly eight commands and is Turing complete. It is used to teach
 ## Part 7 — What the machine actually runs
 
 The whole model is a tape of byte cells and a pointer: eight instructions, each mapping to a handful of machine instructions. That is the point of the language — it shows the minimum needed for Turing completeness, and why real languages add types, names and structure on top.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `> <` | Move the data pointer |
+| `+ -` | Increment and decrement the current cell |
+| `. ,` | Output and input one character |
+| `[ ]` | Loop while the current cell is non-zero |

@@ -413,6 +413,37 @@ Java 21 has **51 reserved keywords**, **17 contextual keywords** and 3 literals.
 
 `javac` compiles to **bytecode** (`.class`), a stack machine for the JVM: `iload`, `invokevirtual`, `iadd`. The JVM interprets first and JIT-compiles hot methods to machine code. `int` is two's-complement 32-bit; overflow wraps silently (use `Math.addExact` to catch it). `double` is IEEE-754, so money should be `BigDecimal`, never `double`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `java.lang` | String, Object, Math, System, Thread, exceptions |
+| `java.util` | List, Map, Set, Optional, Arrays, Collections |
+| `java.util.stream` | Stream, Collectors, lazy pipelines |
+| `java.util.function` | Function, Supplier, Consumer, Predicate |
+| `java.util.concurrent` | Executor, CompletableFuture, locks, atomics |
+| `java.time` | LocalDate, Instant, Duration, ZoneId, formatting |
+| `java.math` | BigDecimal and BigInteger |
+| `java.io` | Streams, Reader and Writer, File |
+| `java.nio.file` | Path, Files, WatchService |
+| `java.nio` | Buffers and channels |
+| `java.net` | Sockets and URIs |
+| `java.net.http` | Modern HTTP client |
+| `java.sql` | JDBC: Connection, PreparedStatement, ResultSet |
+| `java.text` | NumberFormat, DateFormat, MessageFormat |
+| `java.util.regex` | Pattern and Matcher |
+| `java.security` | Digests, signatures, key stores |
+| `javax.crypto` | Ciphers and key generation |
+| `java.util.logging` | Built-in logging |
+| `java.lang.reflect` | Runtime introspection |
+| `java.util.random` | Modern random generators |
+| `java.lang.management` | JVM and memory metrics |
+| `java.util.zip` | Zip and gzip streams |
+| `java.util.Locale` | Language and region data |
+| `java.util.Scanner` | Parsing input from text |
+
 ## Reading tip
 
 Generics (`List<String>`) and annotations (`@Override`) have their own colours. Java is case-sensitive and very keyword-dense, so type names usually read as a distinct teal or yellow against blue keywords.

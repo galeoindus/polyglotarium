@@ -302,6 +302,22 @@ Common Lisp has about **50 special operators**; everything else is a function or
 
 Implementations compile each function to native machine code as you define it, which is why Lisp feels interpreted but runs fast. Integers are arbitrary precision by default. Floats are IEEE-754, single or double. The image model means the running system *is* the program state — you can redefine a function while the program runs, and the change takes effect immediately.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CL standard functions` | car, cdr, cons, list, append, mapcar, reduce |
+| `CLOS` | defclass, defgeneric, defmethod, make-instance |
+| `Condition system` | handler-case, handler-bind, restart-case |
+| `format` | Directives for formatted output |
+| `pathnames` | Pathname manipulation and file access |
+| `streams` | Stream operations and with-open-file |
+| `hash tables` | make-hash-table, gethash, maphash |
+| `ASDF` | System definition and dependency management |
+| `Quicklisp` | Library installation and loading |
+
 ## Reading tip
 
 `#'` refers to a function, `'` quotes a form, and backquote `` ` `` with `,` builds templates. Asterisks around a name (`*gst*`) mark a special variable by convention.

@@ -290,6 +290,33 @@ Julia has about **35 keywords**. Multiple dispatch means most behaviour lives in
 
 Julia is JIT compiled through LLVM: the first call to a function compiles a specialised version for the argument types, which is why warm-up matters and why type instability is expensive. Integers are fixed-width two's complement and overflow wraps. `Float64` is IEEE-754. Arrays are column-major, so looping down columns is much faster than across rows.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base` | Core types, collections, strings, I/O, maths |
+| `Core` | Compiler primitives and built-in types |
+| `LinearAlgebra` | Matrix multiply, factorisations, eigen |
+| `Statistics` | mean, median, std, var, cor |
+| `Random` | Random numbers and seeds |
+| `Dates` | Date, DateTime, Period arithmetic |
+| `Printf` | C-style formatted output |
+| `Sockets` | TCP and UDP networking |
+| `Distributed` | Remote processes and pmap |
+| `SparseArrays` | Sparse matrices and vectors |
+| `Test` | @test and test sets |
+| `Pkg` | Package management and environments |
+| `Logging` | Structured log messages |
+| `Serialization` | Persist and reload values |
+| `Unicode` | Normalisation and category tests |
+| `Markdown` | Build documentation strings |
+| `Profile` | Sampling and allocation profiling |
+| `Threads` | Thread control and atomic operations |
+| `Downloads` | File downloads over HTTP |
+| `TOML` | Parse TOML configuration |
+
 ## Reading tip
 
 Broadcasting dots (`.+`, `.*`) are operators that change the meaning of an expression — worth watching when reading Julia. Type annotations after `::` colour as types.

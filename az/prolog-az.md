@@ -273,6 +273,25 @@ Prolog has no keyword list in the usual sense: the language is built from a hand
 
 Prolog is interpreted or compiled to a Warren Abstract Machine (WAM) instruction set, then executed with a trail for backtracking. There are no machine integers in the usual sense: arithmetic is evaluated only inside `is`, `/2` or comparison, so `X = 1 + 2` binds the term rather than computing 3 — a distinction that confuses every beginner once.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `built-in predicates` | assert, retract, findall, bagof, setof, member |
+| `List predicates` | append, length, reverse, nth0, nth1, last |
+| `Arithmetic` | is, =:=, =\=, <, >, between, succ |
+| `Type tests` | atom, number, var, nonvar, ground, is_list |
+| `Term construction` | functor, arg, =.., copy_term, term_variables |
+| `Input and output` | write, writeln, read, format, nl |
+| `Atom and string` | atom_codes, atom_chars, atom_number, string_concat |
+| `Database` | clause, assertz, retractall, dynamic, discontiguous |
+| `Exceptions` | catch, throw, error |
+| `Modules` | use_module, module, export |
+| `Constraint libraries` | clpfd, clpr, clpb for constraint solving |
+| `Definite clause grammars` | DCG notation for parsing |
+
 ## Reading tip
 
 Atoms are lowercase, variables uppercase — the single most important visual rule. `_` is an anonymous variable; `_Name` is a named one that you promise not to use.

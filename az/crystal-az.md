@@ -180,3 +180,26 @@ Crystal is Ruby-like syntax with global type inference and native compilation. U
 ## Part 7 — What the machine actually runs
 
 Crystal compiles through LLVM to a native binary, resolving all types at compile time with global inference. Integers are fixed-width and raise `OverflowError` on overflow rather than wrapping — a deliberate difference from C. Floats are IEEE-754, and `Float64` is the default for a decimal literal.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Crystal standard library` | Predule: Array, Hash, String, Int, Float, Tuple, Range |
+| `String` | UTF-8 aware string methods, formatting, regex |
+| `Array / Hash / Set` | Collections with blocks and iteration |
+| `IO / File` | Files, streams, buffered IO, Path |
+| `JSON` | JSON.parse and to_json |
+| `YAML` | YAML parsing and emitting |
+| `HTTP::Client / HTTP::Server` | HTTP client and server |
+| `TCPSocket / UDPSocket` | Raw network sockets |
+| `Log` | Structured logging |
+| `Time` | Dates, times and formatting |
+| `Random` | Random numbers with seeds |
+| `Process` | Run and inspect processes |
+| `Fiber / Channel` | Lightweight concurrency |
+| `Spec` | Built-in test framework |
+| `Crypto` | Digests and HMAC |
+| `Compress` | Gzip and deflate |

@@ -373,6 +373,33 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 TypeScript compiles to JavaScript, so the machine sees exactly what JavaScript produces: bytecode then JIT machine code in V8. Every type is erased, which is why you must validate JSON at the boundary with a schema library — a `User` type guarantees nothing about the bytes that arrived over HTTP.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `lib.es2023` | Built-in JavaScript types for the modern language |
+| `lib.dom` | Browser DOM types: Element, Event, Fetch |
+| `lib.esnext` | Proposed features available behind a flag |
+| `Partial / Required` | Make properties optional or required |
+| `Readonly / ReadonlyArray` | Immutable views of objects and arrays |
+| `Record / Pick / Omit` | Build object types from keys |
+| `Exclude / Extract / NonNullable` | Filter a union |
+| `ReturnType / Parameters / Awaited` | Introspect function and promise types |
+| `Promise / PromiseLike` | Async result types |
+| `Map / Set / WeakMap` | Collection types |
+| `Iterable / AsyncIterable` | Iteration protocols |
+| `Generator / AsyncGenerator` | Generator types |
+| `Array / ReadonlyArray` | Array types and methods |
+| `Object / Function / Symbol` | Core JavaScript object types |
+| `JSON / Math / Date` | Standard global types |
+| `Intl` | Internationalisation types |
+| `Error / TypeError` | Error types |
+| `NodeJS (with @types/node)` | Node globals: process, Buffer, fs |
+| `AbortSignal / AbortController` | Cancellation types |
+| `URL / URLSearchParams` | URL parsing types |
+
 ## Reading tip
 
 Generics use angle brackets, which themes often colour as punctuation. Union `|` and intersection `&` are operators. Type annotations after a colon usually share the type colour.

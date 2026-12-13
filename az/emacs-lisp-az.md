@@ -139,3 +139,25 @@ Emacs Lisp is the extension language of GNU Emacs: buffers, windows and keymaps 
 ## Part 7 — What the machine actually runs
 
 Emacs Lisp is compiled to **bytecode** (`.elc`) for a stack VM inside Emacs, and native compilation to machine code is available since Emacs 28. Integers are 62-bit fixnums that promote to bignums on overflow, so they never wrap silently. Buffer text is stored as UTF-8 internally, which is why Indic text works but `string-width` matters for alignment.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `subr` | Core primitives: car, cdr, cons, +, if, while |
+| `cl-lib` | Common Lisp style helpers: cl-loop, cl-defun, cl-letf |
+| `seq` | Sequence operations across lists, vectors and strings |
+| `string / subr-x` | String manipulation and convenience macros |
+| `buffer / window` | Buffer and window manipulation |
+| `files` | Read, write and query files |
+| `process` | Run subprocesses and filter output |
+| `json` | JSON parsing and serialisation, built in since 27 |
+| `url` | URL parsing and building |
+| `text-property-search` | Work with text properties |
+| `timer / time-date` | Timers and date arithmetic |
+| `dired` | Directory editor and file management |
+| `org` | Outline, agenda and literate programming |
+| `use-package` | Declarative package configuration |
+| `package / package-vc` | Package installation |

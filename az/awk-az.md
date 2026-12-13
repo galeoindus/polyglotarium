@@ -177,3 +177,18 @@ An AWK program is a set of `pattern { action }` rules applied to every input lin
 ## Part 7 — What the machine actually runs
 
 AWK is interpreted: the program is parsed into a syntax tree and walked for each input record. All numbers are IEEE-754 doubles, so large integers lose precision above 2^53 and money arithmetic can drift — `printf "%.2f"` hides it rather than fixing it. `CONVFMT` and `OFMT` decide how numbers become text.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in variables` | NR, NF, FS, OFS, RS, ORS, FILENAME, $0 |
+| `String functions` | length, substr, index, split, sub, gsub, match, sprintf |
+| `Math functions` | int, sqrt, exp, log, sin, cos, rand, srand |
+| `I/O functions` | print, printf, getline, close, system |
+| `Arrays` | Associative arrays with delete and in |
+| `User functions` | function name(args) { ... } |
+| `BEGIN / END` | Pre- and post-processing blocks |
+| `gawk extensions` | gensub, strtonum, asort, asorti, PROCINFO, FPAT |

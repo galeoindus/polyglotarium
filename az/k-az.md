@@ -88,3 +88,16 @@ K is an extremely terse array language built for speed on in-memory data. Its de
 ## Part 7 — What the machine actually runs
 
 K is interpreted with primitives written in C that operate on whole vectors, which is why a one-line aggregation over a billion rows finishes in milliseconds. Integers are 64-bit and floats are IEEE-754. Right-to-left evaluation and adverbs instead of loops are the two habits that make K readable to its users and unreadable to everyone else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Verbs` | + - * % & \| < > = for arithmetic and comparison |
+| `Adverbs` | ' / \ for each, over and scan |
+| `Nouns` | Lists, dictionaries and tables |
+| `IO` | . 0: 1: for evaluation and file access |
+| `System` | \t for timing, \l for loading scripts |
+| `Namespaces` | .k namespace for internal definitions |

@@ -13184,6 +13184,33 @@ ABAP is case-insensitive. Classic statements end with a full stop; modern ABAP a
 
 ABAP compiles to bytecode for the SAP NetWeaver application server and runs inside the database-adjacent application layer. Numbers of type `p` are packed decimal — exact, never floating — which is why SAP financials reconcile to the paisa. `i` is a 32-bit integer and overflows silently, so totals use `p` or `decfloat34`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `cl_abap_*` | Runtime utilities: type checks, conversions, RTTI |
+| `cl_abap_unit_assert` | Assertions for ABAP Unit tests |
+| `cl_abap_char_utilities` | Special characters and line feeds |
+| `cl_abap_matcher / cl_abap_regex` | Regular expressions |
+| `cl_abap_typedescr` | Runtime type information |
+| `cl_gui_*` | Classic GUI controls: ALV grid, containers |
+| `cl_salv_*` | ALV output tables |
+| `cl_http_client / cl_http_server` | HTTP client and server |
+| `cl_rest_http_client` | REST calls |
+| `cl_json / /ui2/cl_json` | JSON serialisation |
+| `cl_xml_document / cl_xml_*` | XML parsing |
+| `cl_web_*` | Web and HTML utilities |
+| `cl_os_*` | File and directory access on the application server |
+| `cl_db_* / Open SQL` | Database access through Open SQL and CDS |
+| `cl_time / cl_date` | Date and time helpers |
+| `cl_currency / cl_unit` | Currency and unit conversion |
+| `cl_message_helper` | Message text handling |
+| `cl_binary_relation` | Binary search on sorted tables |
+| `cl_ixml` | XML document object model |
+| `cl_ui2_json` | JSON with ABAP-to-JSON mapping |
+
 
 ---
 
@@ -13346,6 +13373,27 @@ ActionScript 3 is ECMAScript-based and dead as a platform since Flash Player rea
 ## Part 7 — What the machine actually runs
 
 ActionScript 3 compiled to **ABC bytecode** for the ActionScript Virtual Machine inside Flash Player, which JIT-compiled hot code to native. All numbers were IEEE-754 doubles, so integer IDs above 2^53 lost precision — a real bug source in Flash games.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `flash.display` | Stage, Sprite, MovieClip, Bitmap |
+| `flash.events` | Event, EventDispatcher, MouseEvent |
+| `flash.text` | TextField, TextFormat, fonts |
+| `flash.media` | Sound, Video, Microphone |
+| `flash.net` | URLLoader, URLRequest, Socket, SharedObject |
+| `flash.utils` | Timer, getTimer, ByteArray, Dictionary |
+| `flash.geom` | Point, Rectangle, Matrix, ColorTransform |
+| `flash.system` | Capabilities, System, LoaderContext |
+| `flash.filters` | Blur, Glow, DropShadow filters |
+| `flash.external` | Call JavaScript from Flash |
+| `flash.ui` | Keyboard, Mouse, ContextMenu |
+| `flash.accessibility` | Screen reader support |
+| `mx.*` | Flex framework controls and containers |
+| `spark.*` | Flex 4 skins and components |
 
 
 ---
@@ -13538,6 +13586,33 @@ Ada is case-insensitive and deliberately explicit. Types carry ranges, so the co
 
 GNAT compiles Ada to machine code through GCC. Range checks are compiled in by default: assigning 300 to a variable of type `Natural range 1 .. 100` raises `Constraint_Error` instead of corrupting memory, and `pragma Suppress` removes the check when you have proven it is unnecessary. `Fixed` and `Decimal` are exact types, which is why avionics and banking code trusts them.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Ada.Text_IO` | Console and file text input and output |
+| `Ada.Integer_Text_IO` | Integer input and output |
+| `Ada.Float_Text_IO` | Floating-point input and output |
+| `Ada.Strings` | Fixed, bounded and unbounded strings |
+| `Ada.Strings.Unbounded` | Growable strings |
+| `Ada.Containers.Vectors` | Growable arrays |
+| `Ada.Containers.Doubly_Linked_Lists` | Linked lists |
+| `Ada.Containers.Hashed_Maps` | Hash maps |
+| `Ada.Containers.Ordered_Sets` | Sorted sets |
+| `Ada.Calendar` | Dates and times |
+| `Ada.Real_Time` | Monotonic clocks for real-time work |
+| `Ada.Numerics` | Elementary maths functions |
+| `Ada.Numerics.Float_Random` | Pseudo-random numbers |
+| `Ada.Directories` | Directory and file queries |
+| `Ada.Streams` | Binary serialisation |
+| `Ada.Task_Identification` | Task identity and control |
+| `Ada.Synchronous_Task_Control` | Simple task synchronisation |
+| `Ada.Exceptions` | Exception information |
+| `Ada.Command_Line` | Arguments and exit status |
+| `Ada.Decimal` | Exact decimal arithmetic |
+
 
 ---
 
@@ -13705,6 +13780,16 @@ ALGOL 60 is historical but every modern block structure descends from it: `begin
 ## Part 7 — What the machine actually runs
 
 ALGOL compilers produced machine code, and the language introduced the idea that a compiler could be specified formally in BNF. Its call-by-name parameter passing was implemented as a thunk — code that re-evaluates the argument each time it is used, an idea that survives in modern lazy evaluation.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard functions` | abs, sign, sqrt, sin, cos, exp, ln |
+| `Standard I/O` | print and read procedures, implementation specific |
+| `Standard types` | integer, real, Boolean, array, string |
 
 
 ---
@@ -13898,6 +13983,33 @@ Apex is Java-like but runs in a multitenant cloud with hard governor limits on C
 
 Apex compiles to bytecode and runs on Salesforce's multitenant application server; you never see machine code. Every transaction has governor limits — 100 SOQL queries, 150 DML statements, 10 seconds of CPU — so a loop containing a query fails at scale even though it works in a test with one record. `Decimal` is exact and is the only correct type for money.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | debug, assert, now, today, currentUserId |
+| `Database` | insert, update, delete, query, getQueryLocator |
+| `Schema` | Describe records, fields and picklists at run time |
+| `String` | format, join, split, valueOf, isBlank |
+| `Math` | abs, round, mod, pow, min, max |
+| `Limits` | Read governor limits at run time |
+| `Test` | startTest, stopTest, isRunningTest |
+| `Trigger` | new, old, isBefore, isAfter |
+| `Messaging` | Send email and post to Chatter |
+| `Http / HttpRequest` | Outbound REST and SOAP callouts |
+| `JSON` | serialize and deserialize |
+| `EncodingUtil` | Base64 and URL encoding |
+| `Crypto` | Digests, signatures, encryption |
+| `Date / Datetime` | Date arithmetic and formatting |
+| `Decimal` | Exact decimal arithmetic |
+| `Id` | 15 and 18 character record ids |
+| `Type` | Reflection on Apex types |
+| `SObject` | Any Salesforce record |
+| `Queueable / Batchable` | Asynchronous processing interfaces |
+| `Approval` | Submit and approve records |
+
 
 ---
 
@@ -13989,6 +14101,26 @@ APL evaluates right to left with no operator precedence, and works on whole arra
 ## Part 7 — What the machine actually runs
 
 APL compiles to machine code in modern interpreters, but its defining feature is that whole-array primitives are implemented as tight loops in C or assembly. That is why `+/\u23731000000` sums a million numbers faster than any hand-written loop you would write in a general-purpose language.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Primitives` | Arithmetic, comparison, structural and selection functions |
+| `Indexing` | Indexing, indexing with axes, squad and reach |
+| `Take / drop` | Take and drop along an axis |
+| `Grade` | Grade up and down for sorting |
+| `Encode / decode` | Base conversion between representations |
+| `Format` | Number formatting and parsing |
+| `Execute` | Execute a character vector as APL code |
+| `File I/O` | Component files and native files |
+| `Namespaces` | Grouping of names and functions |
+| `System commands` | )load, )save, )copy, )off |
+| `⎕IO / ⎕ML` | Index origin and migration level settings |
+| `⎕NS` | Namespace creation |
+| `⎕DQ` | Process the event queue in GUI applications |
 
 
 ---
@@ -14152,6 +14284,23 @@ AppleScript reads like English but is strict about phrasing. Apple is de-emphasi
 ## Part 7 — What the machine actually runs
 
 AppleScript compiles to a small bytecode that Script Editor can save, and executes by sending Apple events to applications. Numbers are IEEE-754 doubles or integers depending on the operation, which is why currency arithmetic in AppleScript can drift — a real problem in old invoicing scripts.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard Additions` | display dialog, beep, do shell script, file read and write |
+| `Finder` | File and folder operations |
+| `System Events` | UI scripting, keystrokes, process control |
+| `Safari / Chrome` | Browser automation through Apple events |
+| `Mail` | Compose and search mail |
+| `Calendar / Reminders` | Events and tasks |
+| `TextEdit` | Document editing |
+| `Script Editor` | Script development and debugging |
+| `Automator / Shortcuts` | Visual automation and quick actions |
+| `Foundation` | Bridged Cocoa classes through AppleScript-ObjC |
 
 
 ---
@@ -14419,6 +14568,20 @@ Assembly has no keywords in the programming-language sense: each line is one CPU
 
 This *is* the binary: the assembler turns each mnemonic into one machine instruction, and the linker resolves addresses. A 64-bit register holds a two's complement integer, so `0xFFFFFFFFFFFFFFFF` is −1. Floating point lives in `xmm` registers as IEEE-754. Memory is byte-addressed, and every load or store is a chance to corrupt something — which is why the calling convention and stack alignment must be followed exactly.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `libc (linked)` | printf, malloc, strlen through the C ABI |
+| `syscalls (Linux)` | read, write, open, close, mmap, exit |
+| `Win32 API` | VirtualAlloc, WriteFile, ExitProcess |
+| `Interrupts (DOS)` | int 21h file and console services |
+| `Registers` | General, segment, floating-point and vector registers |
+| `Directives` | section, global, db, dw, dd, equ |
+| `SIMD instructions` | SSE and AVX vector operations |
+
 ## Reading tip
 
 Memory operands (`(%rdi)`, `[rax+8]`) and immediates (`$1`, `0x10`) are the tokens to read carefully — most assembly bugs are addressing mistakes, not instruction mistakes.
@@ -14579,6 +14742,27 @@ AutoHotkey v2 is a modern expression-based language; v1 scripts are not compatib
 ## Part 7 — What the machine actually runs
 
 AutoHotkey v2 is an interpreter written in C++ that parses the script and executes it directly, calling the Win32 API for input hooks, window management and GUI. Numbers are 64-bit integers or doubles, and `SetFormat` controls how they print — which is why currency formatting in AHK needs explicit rounding.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Hotkeys` | Key combinations and remapping |
+| `Hotstrings` | Text expansion |
+| `Send / SendInput` | Simulate keystrokes |
+| `Mouse functions` | Click, move, get position |
+| `Window functions` | Activate, close, move, query windows |
+| `Control functions` | Read and set control values in other programs |
+| `Gui` | Build windows and controls |
+| `File functions` | Read, write, copy, delete, list files |
+| `String functions` | SubStr, StrReplace, RegExMatch, Format |
+| `Math functions` | Round, Floor, Ceil, Abs, Mod |
+| `Process functions` | Run, RunWait, ExitApp |
+| `Clipboard` | Read and set clipboard content |
+| `Registry` | Read and write registry keys |
+| `ComObj` | Automate COM objects such as Excel |
 
 
 ---
@@ -14763,6 +14947,21 @@ An AWK program is a set of `pattern { action }` rules applied to every input lin
 
 AWK is interpreted: the program is parsed into a syntax tree and walked for each input record. All numbers are IEEE-754 doubles, so large integers lose precision above 2^53 and money arithmetic can drift — `printf "%.2f"` hides it rather than fixing it. `CONVFMT` and `OFMT` decide how numbers become text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in variables` | NR, NF, FS, OFS, RS, ORS, FILENAME, $0 |
+| `String functions` | length, substr, index, split, sub, gsub, match, sprintf |
+| `Math functions` | int, sqrt, exp, log, sin, cos, rand, srand |
+| `I/O functions` | print, printf, getline, close, system |
+| `Arrays` | Associative arrays with delete and in |
+| `User functions` | function name(args) { ... } |
+| `BEGIN / END` | Pre- and post-processing blocks |
+| `gawk extensions` | gensub, strtonum, asort, asorti, PROCINFO, FPAT |
+
 
 ---
 
@@ -14941,6 +15140,28 @@ Ballerina is built for integration: network clients, services and JSON/XML types
 ## Part 7 — What the machine actually runs
 
 Ballerina compiles to JVM bytecode, and the tooling can also generate a sequence diagram from the code. `decimal` is exact, `float` is IEEE-754, and `int` is 64-bit two's complement — so the type you pick decides whether money arithmetic is safe.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `ballerina/io` | println, readln, file read and write |
+| `ballerina/http` | HTTP client, service and listener |
+| `ballerina/grpc` | gRPC client and service |
+| `ballerina/graphql` | GraphQL service and client |
+| `ballerina/kafka` | Kafka producer and consumer |
+| `ballerina/sql` | Database access |
+| `ballerina/jdbc / mysql / postgresql` | Database drivers |
+| `ballerina/json / xml / data` | Data types and conversion |
+| `ballerina/log` | Structured logging |
+| `ballerina/time` | Dates, times and durations |
+| `ballerina/crypto` | Hashing and encryption |
+| `ballerina/regex` | Regular expressions |
+| `ballerina/task / cache / observe` | Scheduling, caching and observability |
+| `ballerina/test` | Test framework |
+| `ballerina/lang.*` | Built-in language library modules |
 
 
 ---
@@ -15197,6 +15418,26 @@ Bash has about **25 reserved words**. Everything else is a builtin, a command or
 
 Bash is an interpreter: it reads a script, expands words (variables, globs, substitutions), then runs each command as a process via `execve`. There is no compilation and no numeric type — arithmetic happens in a 64-bit signed integer context, and overflow wraps silently. Text is a byte string, so Indic text is fine as bytes but substring operations are byte-based, not character-based.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtins` | echo, printf, read, cd, pwd, export, declare, local |
+| `test / [[ ]]` | String, numeric and file tests |
+| `trap / signal` | Handle signals and cleanup |
+| `getopts` | Parse short command-line options |
+| `mapfile / readarray` | Read lines into an array |
+| `source / eval` | Run code in the current shell |
+| `exec` | Replace the shell process |
+| `shift` | Drop positional parameters |
+| `coreutils` | ls, cp, mv, rm, grep, sed, awk, find, sort, cut |
+| `jq` | JSON processing, installed separately |
+| `curl / wget` | HTTP requests |
+| `tar / gzip` | Archives and compression |
+| `cron / systemd` | Scheduling and service management |
+
 ## Reading tip
 
 `$?`, `$1`, `${var}` and `$( )` are expansions, not keywords. `[[ ]]` is the modern test construct. Quoting is not a keyword but it is the most important thing in the language.
@@ -15366,6 +15607,21 @@ Classic BASIC used line numbers and `GOTO`. Modern dialects (FreeBASIC, QB64, BB
 
 Classic BASIC was tokenised line by line: keywords became single bytes, which is why 8-bit machines could fit a whole interpreter in 8 KB. Numbers were often Microsoft Binary Format or 5-byte floats rather than IEEE-754, so results differed between machines — a real portability trap in the 1980s.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `PRINT / INPUT` | Console output and input |
+| `String functions` | LEFT$, RIGHT$, MID$, LEN, CHR$, ASC, STR$, VAL |
+| `Math functions` | ABS, INT, SQR, SIN, COS, RND, SGN |
+| `File I/O` | OPEN, CLOSE, PRINT#, INPUT# |
+| `DATA / READ` | Inline data statements |
+| `Error handling` | ON ERROR GOTO, RESUME, ERR |
+| `Graphics (dialects)` | SCREEN, PSET, LINE, CIRCLE, PAINT |
+| `Sound (dialects)` | SOUND, BEEP, PLAY |
+
 
 ---
 
@@ -15507,6 +15763,25 @@ Batch is the cmd.exe script language. Quoting and variable expansion are the two
 
 cmd.exe interprets the file line by line, expanding variables before executing each line. There are no real types — `set /a` does 32-bit signed integer arithmetic and wraps on overflow, and everything else is a string. That is why money arithmetic in batch files is unreliable and should be done elsewhere.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `echo / set` | Output and environment variables |
+| `if / goto / call` | Flow control and subroutine calls |
+| `for` | Loop over files, directories or values |
+| `set /a` | Integer arithmetic |
+| `set /p` | Prompt for input |
+| `findstr` | Search text with patterns |
+| `type / more` | Display file contents |
+| `copy / move / del / ren` | File operations |
+| `mkdir / rmdir / pushd / popd` | Directory operations |
+| `start` | Launch programs and windows |
+| `exit /b` | Return with an exit code |
+| `wmic / powershell` | Bridge to richer Windows APIs |
+
 
 ---
 
@@ -15617,6 +15892,19 @@ Befunge is two-dimensional: the instruction pointer moves right, left, up or dow
 ## Part 7 — What the machine actually runs
 
 Befunge is interpreted over a 80x25 grid of characters with an instruction pointer that can travel in four directions. The stack holds integers, so every value is effectively a machine word — and because the program can rewrite its own playfield with `p`, self-modifying code is the normal style.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Direction commands` | >, <, ^, v, ? for pointer movement |
+| `Stack commands` | + - * / % ! ` : \ $ for arithmetic and stack control |
+| `I/O commands` | . , & ~ for integer and character input and output |
+| `Flow commands` | _ \| # @ for conditional movement and termination |
+| `Self-modification` | g and p to read and write the playfield |
+| `String mode` | " to push character codes |
 
 
 ---
@@ -15757,6 +16045,24 @@ Bicep compiles to Azure Resource Manager JSON templates. It is declarative: you 
 
 Bicep is not compiled to machine code: `bicep build` emits an ARM JSON template, which Azure's deployment engine evaluates as a dependency graph. Numbers are JSON numbers (IEEE-754 doubles), so currency values should stay integers in the smallest unit rather than decimals.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `bicep core` | param, var, resource, module, output, targetScope |
+| `sys functions` | concat, format, length, union, contains |
+| `string functions` | substring, replace, split, toLower, trim |
+| `array functions` | map, filter, reduce, range, take, skip |
+| `resource functions` | resourceGroup, subscription, reference, existing |
+| `file functions` | loadJsonContent, loadTextContent, loadFileAsBase64 |
+| `date functions` | utcNow, dateTimeAdd, dateTimeFromEpoch |
+| `deployment functions` | deployment, environment, tenant |
+| `Microsoft.Resources` | Deployments, resource groups, tags |
+| `Microsoft.KeyVault` | Vaults, secrets, access policies |
+| `Microsoft.Storage / Network / Compute / Web` | Common Azure resource types |
+
 
 ---
 
@@ -15830,6 +16136,17 @@ Brainfuck has exactly eight commands and is Turing complete. It is used to teach
 ## Part 7 — What the machine actually runs
 
 The whole model is a tape of byte cells and a pointer: eight instructions, each mapping to a handful of machine instructions. That is the point of the language — it shows the minimum needed for Turing completeness, and why real languages add types, names and structure on top.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `> <` | Move the data pointer |
+| `+ -` | Increment and decrement the current cell |
+| `. ,` | Output and input one character |
+| `[ ]` | Loop while the current cell is non-zero |
 
 
 ---
@@ -16210,6 +16527,39 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 ## Part 7 — What the machine actually runs
 
 C compiles to **machine code** through an assembler and linker, producing an ELF (Linux), Mach-O (macOS) or PE (Windows) file. `int` is two's complement, so `INT_MAX + 1` is undefined behaviour, not a wrapped value. Floats are IEEE-754. Every byte is addressable, `char` is 1 byte, and the size of `int` is only guaranteed to be at least 16 bits — `sizeof` is how you find out.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `stdio.h` | printf, scanf, fopen, fread, fgets, perror |
+| `stdlib.h` | malloc, free, atoi, strtol, qsort, exit, rand |
+| `string.h` | strlen, strcmp, strcpy, memcpy, memset, strtok |
+| `math.h` | sqrt, pow, sin, cos, log, floor, ceil, fmod |
+| `time.h` | time, clock, localtime, strftime, difftime |
+| `ctype.h` | isalpha, isdigit, isspace, toupper, tolower |
+| `errno.h` | errno and error codes |
+| `assert.h` | assert for debug-time checks |
+| `stdint.h` | int8_t, int32_t, uint64_t and limits |
+| `stdbool.h` | bool, true and false |
+| `stddef.h` | size_t, ptrdiff_t, NULL, offsetof |
+| `limits.h` | INT_MAX, CHAR_BIT, LONG_MIN |
+| `float.h` | DBL_EPSILON, FLT_MAX, precision facts |
+| `stdarg.h` | va_list for variadic functions |
+| `signal.h` | Signal handling |
+| `setjmp.h` | Non-local jumps, longjmp |
+| `locale.h` | Locale and number formatting |
+| `wchar.h` | Wide characters and wide strings |
+| `inttypes.h` | Portable printf formats for fixed-width ints |
+| `complex.h` | Complex arithmetic |
+| `stdatomic.h` | Atomics for lock-free code |
+| `threads.h` | Threads, mutexes, condition variables |
+| `unistd.h (POSIX)` | read, write, fork, exec, getpid, sleep |
+| `sys/socket.h (POSIX)` | Sockets and networking |
+| `dirent.h (POSIX)` | Directory traversal |
+| `pthread.h (POSIX)` | POSIX threads |
 
 ## Reading tip
 
@@ -16643,6 +16993,37 @@ C# has around **77 reserved keywords** plus about 30 contextual ones. Contextual
 
 C# compiles to **CIL** (Intermediate Language) in an assembly, then the CLR JITs it to machine code; NativeAOT compiles ahead of time. `int` is two's-complement 32-bit and overflow is unchecked by default — wrap arithmetic in `checked { }` to throw instead. `decimal` is a 128-bit base-10 type, which is why it is the right choice for currency while `double` is not.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Core types: String, Math, Console, DateTime, Guid |
+| `System.Collections.Generic` | List, Dictionary, HashSet, Queue, Stack |
+| `System.Linq` | Where, Select, GroupBy, OrderBy, Sum |
+| `System.Text` | StringBuilder, Encoding |
+| `System.Text.Json` | JsonSerializer, JsonDocument, options |
+| `System.IO` | File, Directory, Path, Stream, StreamReader |
+| `System.Net.Http` | HttpClient and HttpRequestMessage |
+| `System.Threading` | Thread, Mutex, SemaphoreSlim |
+| `System.Threading.Tasks` | Task, Parallel, CancellationToken |
+| `System.Threading.Channels` | Producer and consumer channels |
+| `System.Diagnostics` | Stopwatch, Process, Activity, tracing |
+| `System.Security.Cryptography` | SHA256, AES, RandomNumberGenerator |
+| `System.Globalization` | CultureInfo, NumberFormatInfo, formatting |
+| `System.Reflection` | Runtime type and member inspection |
+| `System.Runtime` | GC, memory and interop services |
+| `System.Buffers` | ArrayPool, MemoryPool, Span helpers |
+| `System.Memory` | Span<T>, Memory<T>, ReadOnlySpan |
+| `System.Numerics` | BigInteger, Complex, Vector |
+| `System.Data` | DataSet, DataTable, IDbConnection |
+| `System.Xml` | XmlReader, XmlDocument, XDocument in Linq |
+| `System.Net` | IPAddress, Dns, WebClient, sockets |
+| `System.Collections.Concurrent` | ConcurrentDictionary, BlockingCollection |
+| `System.Linq.Expressions` | Expression trees |
+| `System.Timers` | Timer for periodic work |
+
 ## Reading tip
 
 Attributes (`[Obsolete]`) get a decorator colour, and interpolated-string holes (`$"{x}"`) are parsed as code inside the string. LINQ query keywords (`from`, `where`, `select`) are contextual.
@@ -16831,6 +17212,24 @@ Cairo 1 resembles Rust and compiles to a provable instruction set for Starknet. 
 
 Cairo compiles to Cairo Assembly (CASM) and runs on a virtual machine whose execution can be proved with a STARK. Arithmetic happens in a prime field, not in 64-bit words, so `u256` is emulated with two field elements and there is no floating point at all — money is integer with explicit decimals.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core` | felt252, arrays, dictionaries, option and result |
+| `starknet` | Contract storage, events, external calls, execution info |
+| `starknet::storage` | Storage variables and access |
+| `starknet::contract` | Contract attribute and entry points |
+| `integer` | u256 and bounded integer types |
+| `array` | Array and Span types |
+| `dict` | Dictionary type |
+| `hash` | Poseidon and Pedersen hashes |
+| `serde` | Serialisation for calldata and storage |
+| `testing` | Test attributes and assertions |
+| `traits` | Comparable, Default, Drop, Copy |
+
 
 ---
 
@@ -17000,6 +17399,21 @@ Carbon is an experimental successor to C++, not production-ready in 2026. Its de
 ## Part 7 — What the machine actually runs
 
 Carbon compiles through LLVM to machine code and links against C++ through the same ABI, so a Carbon function can call a C++ one directly. Integers are fixed-width two's complement; floats are IEEE-754 — the same rules as C++, deliberately, so migrating code does not change numeric behaviour.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core` | Print, assert, and basic integer and float types |
+| `Allocator` | Memory allocation interfaces |
+| `Containers` | Vector, hash map, string |
+| `String` | Text type and formatting |
+| `Math` | Integer and floating-point helpers |
+| `IO` | Console input and output |
+| `Optional / Result` | Sum types for absence and failure |
+| `C++ interop` | Direct use of C++ headers and types |
 
 
 ---
@@ -17188,6 +17602,25 @@ Chapel targets productive parallel programming: `forall` loops and distributed a
 ## Part 7 — What the machine actually runs
 
 Chapel compiles to C or through LLVM to machine code, with the runtime mapping `forall` loops onto threads and locales. Integers are fixed-width two's complement, reals are IEEE-754, and the compiler flags a mixed-type arithmetic expression rather than silently converting — which matters in scientific code where a stray int division loses a fraction.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard modules` | IO, Math, Time, Random, Sort, Search, Path, FileSystem |
+| `IO` | Formatted input and output, file access |
+| `Math` | Mathematical functions and constants |
+| `Time` | Clocks, timers, dates |
+| `Random` | Random number generation |
+| `Sort / Search` | Parallel and serial sorting and searching |
+| `LinearAlgebra` | Dense and sparse matrix operations |
+| `BlockDist / CyclicDist` | Distributed array distributions |
+| `Barriers / Atomics / Sync` | Synchronisation primitives |
+| `List / Map / Set` | Standard collections |
+| `Communication / GMP` | Inter-locale communication and big integers |
+| `UnitTest` | Test framework |
 
 
 ---
@@ -17477,6 +17910,28 @@ Clojure has very few special forms — about **20**. Everything else is a functi
 
 Clojure compiles to **JVM bytecode** on the fly and runs on the JVM; ClojureScript compiles to JavaScript. Integers are 64-bit longs by default and silently overflow — `+` throws on overflow while `+'` promotes, and `*'` gives arbitrary precision. Persistent data structures are implemented as 32-way tries, which is why `assoc` on a large map is cheap.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `clojure.core` | Every core function: map, filter, reduce, assoc, conj |
+| `clojure.string` | split, join, replace, trim, blank? |
+| `clojure.set` | union, intersection, difference |
+| `clojure.edn` | Read and write EDN data |
+| `clojure.java.io` | File and stream interop |
+| `clojure.walk` | Traverse and transform nested data |
+| `clojure.zip` | Zipper navigation of trees |
+| `clojure.pprint` | Pretty-print data |
+| `clojure.test` | Unit testing |
+| `clojure.spec` | Data and function specifications |
+| `clojure.core.async` | Channels and go blocks |
+| `clojure.core.reducers` | Parallel fold and map |
+| `clojure.java.shell` | Run external commands |
+| `clojure.data` | Diff two data structures |
+| `clojure.reflect` | Java reflection |
+
 ## Reading tip
 
 Parentheses, square brackets and braces each mean something different: a call, a binding vector, a map. Rainbow brackets are close to essential here.
@@ -17750,6 +18205,25 @@ COBOL has over 300 reserved words, all uppercase in classic style. This list cov
 
 COBOL compiles to machine code, and its numbers are stored exactly as declared: `PIC S9(7)V99 COMP-3` is packed decimal, two digits per byte — which is why money in COBOL never suffers floating-point drift. Character data is EBCDIC on IBM mainframes, not ASCII, so a byte-for-byte copy between systems needs an explicit conversion.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic functions` | FUNCTION UPPER-CASE, LENGTH, TRIM, NUMVAL, CURRENT-DATE |
+| `String handling` | STRING, UNSTRING, INSPECT, TALLYING, REPLACING |
+| `Arithmetic` | ADD, SUBTRACT, MULTIPLY, DIVIDE, COMPUTE, ROUNDED |
+| `File I/O` | OPEN, CLOSE, READ, WRITE, REWRITE, DELETE, START |
+| `Sorting` | SORT and MERGE with input and output procedures |
+| `Table handling` | OCCURS, SEARCH, SEARCH ALL, INDEXED BY |
+| `Report Writer` | REPORT SECTION, RD, CONTROL, SUM |
+| `Screen handling` | SCREEN SECTION for interactive programs |
+| `Call interface` | CALL with BY REFERENCE, BY CONTENT, BY VALUE |
+| `CICS commands` | EXEC CICS for transactional online programs |
+| `SQL` | EXEC SQL for embedded database access |
+| `JSON / XML (newer)` | JSON GENERATE, JSON PARSE, XML PARSE |
+
 ## Reading tip
 
 Level numbers (`01`, `05`, `88`) start every data declaration and colour like numbers. Column 7 is the comment marker in fixed-format source — a classic source of compile errors.
@@ -17929,6 +18403,21 @@ CoffeeScript compiles to JavaScript. It popularised features ES6 later adopted; 
 ## Part 7 — What the machine actually runs
 
 CoffeeScript compiles to JavaScript, so the machine sees whatever V8 produces: bytecode then JIT machine code. Numbers are IEEE-754 doubles, and `is` becomes `===` — the compiler was designed to remove the loose-equality footgun rather than reproduce it.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Literals` | Numbers, strings, heredocs, regex |
+| `Comprehensions` | for ... in, for ... of with filters |
+| `Destructuring` | Array and object destructuring |
+| `Classes` | class, extends, super |
+| `Splats` | ... for rest and spread |
+| `Existential operator` | ? and ?. for nil checks |
+| `Chained comparisons` | a < b < c |
+| `String interpolation` | "#{expression}" |
 
 
 ---
@@ -18112,6 +18601,27 @@ Common Lisp is the ANSI-standardised Lisp: CLOS for objects, conditions for erro
 
 SBCL and CCL compile every function to native machine code as it is defined, then keep the whole system in a saved image. Integers are arbitrary precision by default; floats are IEEE-754. The image means the running process is the program state, so redefining a function takes effect immediately in production.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CL standard` | ANSI standardised: no library needed for the basics |
+| `CLOS` | Classes, generic functions, methods, MOP |
+| `Condition system` | Signal, handler-bind, restart-case |
+| `loop macro` | Iteration with for, collect, sum, maximize |
+| `format` | Formatted output with directives |
+| `pathnames` | Portable file path manipulation |
+| `streams` | File, string and network streams |
+| `hash tables` | make-hash-table, gethash, maphash |
+| `arrays and strings` | Are, aRef, string operations |
+| `bordeaux-threads` | Portable threads, from Quicklisp |
+| `usocket` | Portable networking, from Quicklisp |
+| `drakma / dexador` | HTTP client, from Quicklisp |
+| `cl-json / jonathan` | JSON, from Quicklisp |
+| `asdf` | System definition and build tool |
+
 
 ---
 
@@ -18291,6 +18801,27 @@ Coq (Rocq) is a proof assistant: you state a theorem and build a proof term that
 ## Part 7 — What the machine actually runs
 
 Coq does not produce a running program by default: it produces a **proof term** that a small trusted kernel type-checks. Extraction can turn a proven function into OCaml or Haskell code. Because the kernel is tiny, a proof is far stronger evidence than any test suite — but the effort is measured in days per theorem.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Coq.Init` | Core logic, equality, basic types |
+| `Coq.Lists` | List definitions and lemmas |
+| `Coq.Arith` | Natural number arithmetic |
+| `Coq.ZArith` | Integer arithmetic |
+| `Coq.QArith` | Rational numbers |
+| `Coq.Reals` | Real numbers and analysis |
+| `Coq.Strings` | Strings and characters |
+| `Coq.Bool` | Boolean reflection |
+| `Coq.Sorting` | Sorting and permutations |
+| `Coq.Wellfounded` | Well-founded recursion |
+| `Coq.FSets / Coq.MSets` | Finite and modular sets and maps |
+| `Coq.micromega / lia / lra` | Decision procedures for arithmetic |
+| `Coq.Program` | Program extraction with obligations |
+| `Coq.extraction` | Extract OCaml or Haskell code |
 
 
 ---
@@ -18605,6 +19136,43 @@ C++ has about **95 keywords**, including alternative tokens (`and`, `not`, `xor`
 
 C++ compiles to machine code through the same pipeline as C. Templates are expanded at compile time, so `std::vector<int>` and `std::vector<double>` become two separate types in the binary — that is the cost of zero-overhead generics. Undefined behaviour is not checked: an out-of-bounds `operator[]` is simply a memory write somewhere, which is why sanitizers matter in testing.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `<iostream>` | cin, cout, cerr, endl |
+| `<string>` | std::string and std::to_string |
+| `<string_view>` | Non-owning text view |
+| `<vector>` | Growable array |
+| `<array>` | Fixed-size array |
+| `<deque> / <list>` | Double-ended queue and linked list |
+| `<map> / <unordered_map>` | Ordered and hashed maps |
+| `<set> / <unordered_set>` | Ordered and hashed sets |
+| `<algorithm>` | sort, find, transform, remove_if, lower_bound |
+| `<numeric>` | accumulate, iota, reduce |
+| `<functional>` | function, bind, reference_wrapper |
+| `<memory>` | unique_ptr, shared_ptr, make_unique, allocator |
+| `<utility>` | pair, move, forward, swap |
+| `<optional> / <variant> / <any>` | Sum and optional types |
+| `<tuple>` | Fixed heterogeneous group |
+| `<ranges>` | Views and range algorithms, C++20 |
+| `<span>` | Non-owning contiguous view, C++20 |
+| `<fstream>` | File input and output streams |
+| `<sstream>` | String streams for parsing |
+| `<chrono>` | Clocks, durations, time points |
+| `<thread> / <mutex> / <atomic>` | Concurrency primitives |
+| `<filesystem>` | Paths, directories, file operations |
+| `<random>` | Engines and distributions |
+| `<regex>` | Regular expressions |
+| `<type_traits>` | Compile-time type queries |
+| `<iterator>` | Iterator categories and helpers |
+| `<limits>` | numeric_limits for every type |
+| `<cmath>` | Maths functions |
+| `<stdexcept>` | Standard exception types |
+| `<iomanip>` | Stream formatting manipulators |
+
 ## Reading tip
 
 Templates and `::` scope resolution dominate C++ visual texture. `->` return types, `[[attributes]]` and raw string literals each get their own token in good grammars.
@@ -18794,6 +19362,29 @@ Crystal is Ruby-like syntax with global type inference and native compilation. U
 ## Part 7 — What the machine actually runs
 
 Crystal compiles through LLVM to a native binary, resolving all types at compile time with global inference. Integers are fixed-width and raise `OverflowError` on overflow rather than wrapping — a deliberate difference from C. Floats are IEEE-754, and `Float64` is the default for a decimal literal.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Crystal standard library` | Predule: Array, Hash, String, Int, Float, Tuple, Range |
+| `String` | UTF-8 aware string methods, formatting, regex |
+| `Array / Hash / Set` | Collections with blocks and iteration |
+| `IO / File` | Files, streams, buffered IO, Path |
+| `JSON` | JSON.parse and to_json |
+| `YAML` | YAML parsing and emitting |
+| `HTTP::Client / HTTP::Server` | HTTP client and server |
+| `TCPSocket / UDPSocket` | Raw network sockets |
+| `Log` | Structured logging |
+| `Time` | Dates, times and formatting |
+| `Random` | Random numbers with seeds |
+| `Process` | Run and inspect processes |
+| `Fiber / Channel` | Lightweight concurrency |
+| `Spec` | Built-in test framework |
+| `Crypto` | Digests and HMAC |
+| `Compress` | Gzip and deflate |
 
 
 ---
@@ -18986,6 +19577,27 @@ CSS describes how markup looks. The hard part is not syntax but the cascade: spe
 
 CSS is not compiled to machine code: the browser parses the stylesheet into rules, matches selectors against the DOM, computes a value for every property on every element, then performs layout, paint and compositing. Specificity is a tuple (inline, id, class, element) compared position by position — which is why one `#id` rule beats any number of class rules, and why `!important` is a symptom rather than a solution.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Selectors` | Type, class, id, attribute, pseudo-class and pseudo-element |
+| `Box model` | margin, padding, border, box-sizing |
+| `Flexbox` | display: flex with justify-content and align-items |
+| `Grid` | display: grid with template areas and auto-placement |
+| `Custom properties` | var() and theming |
+| `Media queries` | @media for responsive breakpoints |
+| `Container queries` | @container for component-level responsiveness |
+| `Cascade layers` | @layer to control specificity order |
+| `Animations` | @keyframes, transition, transform |
+| `Typography` | font, line-height, letter-spacing, text-wrap |
+| `Colour` | hex, rgb, hsl, oklch, currentColor |
+| `Filters and effects` | filter, backdrop-filter, box-shadow, opacity |
+| `Logical properties` | inline-size, block-start for international layouts |
+| `Print` | @page, @media print |
+
 
 ---
 
@@ -19147,6 +19759,31 @@ D is a cleaner C++ with modules instead of headers, built-in dynamic arrays and 
 ## Part 7 — What the machine actually runs
 
 D compiles to machine code through the same back ends as C++. Integers are fixed-width two's complement; `real` is 80-bit extended precision on x86, which gives extra accuracy but breaks reproducibility across platforms. `@safe` code is checked at compile time for pointer misuse, and `@nogc` guarantees no allocation in a function.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std.stdio` | writeln, writefln, readln, File |
+| `std.algorithm` | map, filter, reduce, sort, find |
+| `std.range` | Lazy ranges and composition |
+| `std.array` | Array helpers: appender, join, split |
+| `std.string` | format, split, strip, replace, toLower |
+| `std.conv` | to! for conversions between types |
+| `std.typecons` | Tuple, Nullable, RefCounted, Unique |
+| `std.datetime` | SysTime, Duration, StopWatch |
+| `std.file / std.path` | File and path operations |
+| `std.json` | JSON parsing and serialisation |
+| `std.regex` | Regular expressions |
+| `std.concurrency` | Message-passing threads |
+| `std.parallelism` | Parallel foreach and task pools |
+| `std.random` | Random number generators |
+| `std.math` | Maths functions |
+| `std.traits` | Compile-time type introspection |
+| `std.exception` | enforce, collectException |
+| `std.getopt` | Command-line option parsing |
 
 
 ---
@@ -19490,6 +20127,27 @@ Dart has about **63 keywords**, split into reserved, built-in and contextual. Nu
 
 Dart compiles to native machine code ahead of time for release (AOT) and runs from a JIT during development with hot reload; on the web it compiles to JavaScript or WebAssembly. `int` is 64-bit two's complement and overflow wraps. `double` is IEEE-754. Strings are UTF-16 code units, so `length` is not the number of visible characters for Indic text — use `characters` for grapheme clusters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `dart:core` | Object, String, List, Map, Set, int, double, DateTime |
+| `dart:async` | Future, Stream, Timer, Completer |
+| `dart:math` | sqrt, pow, sin, Random, max, min |
+| `dart:convert` | json, utf8, base64, LineSplitter |
+| `dart:io` | File, Directory, HttpClient, stdin, Platform |
+| `dart:isolate` | Isolates for parallel work |
+| `dart:typed_data` | Byte buffers and typed lists |
+| `dart:collection` | Queue, LinkedList, SplayTreeMap, HashMap |
+| `dart:ffi` | Call native C libraries |
+| `dart:html` | Browser DOM, for web targets |
+| `dart:js_interop` | Interoperate with JavaScript |
+| `dart:mirrors` | Reflection, not on all platforms |
+| `package:test` | Test framework |
+| `package:meta` | Annotations such as @immutable |
+
 ## Reading tip
 
 `?.`, `??` and `!` are the null-safety operators; `=>` marks arrow functions and map entries. Widget class names dominate Flutter code and colour as types.
@@ -19629,6 +20287,19 @@ Datalog is a restricted logic language: rules over relations, evaluated to a fix
 ## Part 7 — What the machine actually runs
 
 Datalog has no machine-code story of its own: the engine repeatedly applies rules until no new facts appear, then answers queries from the resulting relations. Souffle compiles that to C++ for speed. There is no floating-point arithmetic unless you declare it, which is why policy code written in Datalog behaves predictably.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Relations` | Declared input and output relations |
+| `Rules` | Head :- body with conjunction and negation |
+| `Aggregates` | count, sum, min, max over a subgoal |
+| `Components` | Souffle .decl, .input, .output, .printsize |
+| `Types` | number, symbol, float, unsigned, and records |
+| `Preprocessor` | #include and .pragma for Souffle |
 
 
 ---
@@ -19770,6 +20441,21 @@ Dhall is a typed, total configuration language: every program terminates, and im
 ## Part 7 — What the machine actually runs
 
 Dhall is interpreted, and deliberately has no I/O beyond imports: a program is evaluated to a normal form and then rendered as JSON or YAML. Because evaluation always terminates and imports are content-hashed, the same file produces byte-identical configuration on every machine — which is the whole point.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in types` | Bool, Natural, Integer, Double, Text, List, Optional |
+| `Record operators` | //, //\, toMap, with |
+| `Text functions` | Text/concat, Text/replace, Text/show |
+| `List functions` | List/map, List/filter, List/fold, List/length |
+| `Optional functions` | Optional/fold, Optional/build |
+| `Imports` | Local paths, env:, missing, and hash-pinned URLs |
+| `Merge` | merge and toMap for unions |
+| `Prelude` | The official Dhall Prelude of helper functions |
 
 
 ---
@@ -19931,6 +20617,25 @@ Eiffel introduced Design by Contract: `require` preconditions, `ensure` postcond
 ## Part 7 — What the machine actually runs
 
 EiffelStudio compiles to C and then to machine code, or runs on a bytecode VM. Contracts compile into the program as assertions: a violated `require` raises an exception with the exact clause named. `REAL` is IEEE-754, so money should be `DECIMAL` or integer cents — the same discipline as everywhere else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `KERNEL` | ANY, BOOLEAN, INTEGER, REAL, DOUBLE, CHARACTER, STRING |
+| `STRUCTURES` | ARRAY, HASH_TABLE, LINKED_LIST, ARRAYED_LIST, STACK, QUEUE |
+| `ITERATION` | ITERABLE, ITERATION_CURSOR, ITERABLE_ONCE |
+| `IO` | FILE, PLAIN_TEXT_FILE, STD_FILES, FORMAT_INTEGER |
+| `TIME` | DATE, TIME, DATE_TIME, DURATION |
+| `MATH` | DOUBLE_MATH, INTEGER_MATH |
+| `EXCEPTIONS` | EXCEPTIONS, PRECONDITION, POSTCONDITION |
+| `MEMORY` | MEMORY, DISPOSABLE, COLLECTION |
+| `EVENTS` | ACTION_SEQUENCE, EVENT_LIST |
+| `UNICODE` | UTF_CONVERTER, UNICODE_CHARACTERS |
+| `PROCESS` | PROCESS, EXECUTION_ENVIRONMENT |
+| `NETWORK` | NETWORK_STREAM_SOCKET, HTTP_CLIENT_SESSION |
 
 
 ---
@@ -20185,6 +20890,33 @@ Elixir has about **20 reserved words**; most of what looks like syntax is actual
 
 Elixir compiles to **BEAM bytecode** and runs on the Erlang virtual machine, where every process has its own tiny heap and garbage collection. Integers are arbitrary precision, so no overflow. Strings are UTF-8 binaries, and `String.length/1` counts grapheme clusters — correct for Devanagari — while `byte_size/1` counts bytes.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Kernel` | Core operators, if, case, def, raise, send |
+| `Enum` | map, filter, reduce, group_by, sort_by, chunk_every |
+| `Stream` | Lazy composable enumeration |
+| `Map / MapSet` | Key-value and unique collections |
+| `List` | Keyword and list helpers, zip, flatten |
+| `String` | UTF-8 aware split, trim, pad, replace |
+| `Integer / Float` | Numeric parsing and formatting |
+| `IO / File` | Console, files, directories, paths |
+| `Path` | Path manipulation |
+| `Process` | spawn, send, receive, monitor, link |
+| `Agent / GenServer` | Stateful processes |
+| `Supervisor` | Supervision trees |
+| `Task` | Async work and Task.async_stream |
+| `Registry` | Process registry |
+| `Date / Time / DateTime` | Date and time with time zones |
+| `Regex` | Regular expressions |
+| `Logger` | Structured logging |
+| `Application` | Application lifecycle and configuration |
+| `JSON` | Built-in JSON encoding and decoding since 1.18 |
+| `Mix` | Build tool, tasks and releases |
+
 ## Reading tip
 
 `|>` is the pipe operator and the signature token of idiomatic Elixir. `@attr` module attributes and sigils (`~s`, `~r`) have their own colours.
@@ -20373,6 +21105,28 @@ Elm is purely functional and compiles to JavaScript. There are no run-time excep
 
 Elm compiles to JavaScript with an optimised, dead-code-eliminated output, so the browser runs JavaScript semantics underneath: numbers are IEEE-754 doubles. Elm hides that by giving you `Int` and `Float` as separate types, so an integer operation never silently becomes a float. Runtime exceptions are eliminated by making every failure a value (`Maybe`, `Result`).
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Basics` | Int, Float, String, Bool, arithmetic, comparison |
+| `List` | map, filter, foldl, sortBy, head, length |
+| `Dict / Set` | Key-value and unique collections |
+| `Maybe / Result` | Optional and fallible values |
+| `String` | split, join, toInt, fromInt, replace |
+| `Char` | Character tests and conversion |
+| `Tuple` | Pairs and triples |
+| `Debug` | log and toString for development |
+| `Cmd / Sub` | Effects and subscriptions in the Elm Architecture |
+| `Platform` | Program construction: sandbox, element, document |
+| `Html / Html.Attributes` | HTML rendering |
+| `Json.Decode / Json.Encode` | JSON parsing and building |
+| `Time / Task` | Time values and side-effect tasks |
+| `Random` | Random value generators |
+| `Browser` | Navigation, history and URLs |
+
 
 ---
 
@@ -20517,6 +21271,28 @@ Emacs Lisp is the extension language of GNU Emacs: buffers, windows and keymaps 
 ## Part 7 — What the machine actually runs
 
 Emacs Lisp is compiled to **bytecode** (`.elc`) for a stack VM inside Emacs, and native compilation to machine code is available since Emacs 28. Integers are 62-bit fixnums that promote to bignums on overflow, so they never wrap silently. Buffer text is stored as UTF-8 internally, which is why Indic text works but `string-width` matters for alignment.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `subr` | Core primitives: car, cdr, cons, +, if, while |
+| `cl-lib` | Common Lisp style helpers: cl-loop, cl-defun, cl-letf |
+| `seq` | Sequence operations across lists, vectors and strings |
+| `string / subr-x` | String manipulation and convenience macros |
+| `buffer / window` | Buffer and window manipulation |
+| `files` | Read, write and query files |
+| `process` | Run subprocesses and filter output |
+| `json` | JSON parsing and serialisation, built in since 27 |
+| `url` | URL parsing and building |
+| `text-property-search` | Work with text properties |
+| `timer / time-date` | Timers and date arithmetic |
+| `dired` | Directory editor and file management |
+| `org` | Outline, agenda and literate programming |
+| `use-package` | Declarative package configuration |
+| `package / package-vc` | Package installation |
 
 
 ---
@@ -20778,6 +21554,33 @@ Erlang has about **27 reserved words**. Modules, functions and atoms are lowerca
 
 `erlc` compiles to **BEAM bytecode**, executed by a virtual machine designed for millions of lightweight processes. Integers are arbitrary precision. Binaries (`<<"text">>`) are the efficient string type; a quoted `"text"` is actually a list of integers, which is why string performance differs so much between the two.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kernel` | Processes, files, code loading, application control |
+| `stdlib / lists` | map, filter, foldl, sort, seq, zip |
+| `stdlib / maps` | get, put, merge, keys, values |
+| `stdlib / dict` | Mutable-style dictionary |
+| `stdlib / sets` | Set operations |
+| `stdlib / string` | Legacy string functions |
+| `stdlib / io` | Formatted input and output |
+| `stdlib / file` | File operations |
+| `stdlib / filename` | Path manipulation |
+| `stdlib / timer` | sleep, send_after, apply_after |
+| `stdlib / gen_server` | Generic server behaviour |
+| `stdlib / supervisor` | Supervision trees |
+| `stdlib / ets` | In-memory key-value tables |
+| `stdlib / queue` | Double-ended queue |
+| `stdlib / proplists` | Property lists |
+| `crypto` | Hashes, HMAC, ciphers |
+| `ssl` | TLS client and server |
+| `inets / httpc` | HTTP client and server |
+| `mnesia` | Distributed database |
+| `observer` | GUI for system inspection |
+
 ## Reading tip
 
 Atoms (`ok`, `error`) are a distinct token and usually colour like constants. `->` separates clauses, and full stops end function definitions — both are easy to miss when reading quickly.
@@ -20947,6 +21750,25 @@ Euphoria has one compound type (the sequence) and an atom, with optional type ch
 ## Part 7 — What the machine actually runs
 
 The Euphoria interpreter parses to an internal form and runs it; the `euc` translator converts the program to C and compiles that to machine code for speed. Integers are 32-bit and overflow raises an error rather than wrapping — unusual, and useful. Sequences carry their own length, so bounds are checked on every access.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard library` | sequence, atom, map, string, math, io, os, regex |
+| `sequence.e` | Sequence operations: append, prepend, slice, find |
+| `map.e` | Hash map implementation |
+| `math.e` | Trigonometric, logarithmic and rounding functions |
+| `io.e` | Formatted input and output, file handling |
+| `os.e` | Environment, paths, process control |
+| `regex.e` | Regular expressions |
+| `datetime.e` | Dates and times |
+| `sort.e` | Sorting routines |
+| `pretty.e` | Pretty-print data structures |
+| `rand.e` | Random numbers |
+| `console.e` | Coloured console output and prompts |
 
 
 ---
@@ -21133,6 +21955,26 @@ F# is functional-first on .NET: immutable by default, pipelines with `|>`, discr
 
 F# compiles to .NET IL and is JIT-compiled by the CLR, so it runs at the same speed as C# for the same algorithms. `int` is 32-bit two's complement with silent overflow; `int64` is 64-bit. `decimal` is the exact 128-bit type and is the only safe choice for currency. Discriminated unions compile down to classes with a tag.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.FSharp.Core` | Operators, Option, Result, Choice, tuples |
+| `FSharp.Collections` | List, Array, Seq, Map, Set |
+| `FSharp.Control` | Async, Task, Lazy, event handling |
+| `FSharp.Core.Printf` | printfn, sprintf, formatted output |
+| `System` | Core .NET types through interop |
+| `System.IO` | Files, directories, streams |
+| `System.Net.Http` | HTTP client |
+| `System.Text.Json` | JSON serialisation |
+| `System.Collections.Generic` | List, Dictionary, HashSet |
+| `System.Threading.Tasks` | Task-based async interop |
+| `FSharp.Data` | CSV, JSON, XML, HTML type providers |
+| `FSharp.Charting / Plotly.NET` | Charting |
+| `Expecto / xUnit` | Testing frameworks |
+
 
 ---
 
@@ -21305,6 +22147,26 @@ Factor is a stack language: words consume and produce values on a stack, and quo
 
 Factor compiles words to native code through a JIT and keeps an image with all loaded vocabularies, which is why start-up is instant after the first build. Integers are arbitrary precision. The stack is the calling convention: a word's effect is described in a stack effect declaration such as `( x y -- z )`, which the compiler checks.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kernel` | Core words: dup, drop, swap, call, if, quotations |
+| `sequences` | map, filter, reduce, sort, group |
+| `math` | Arithmetic, trigonometry, complex numbers |
+| `strings` | String manipulation and formatting |
+| `io` | Files, streams, console |
+| `prettyprint` | Print values in a readable form |
+| `vocabs` | Package and vocabulary management |
+| `tools` | Inspector, profiler, test tools |
+| `ui` | Graphical user interface toolkit |
+| `http.server / http.client` | Web server and client |
+| `db` | Database access layer |
+| `regexp` | Regular expressions |
+| `calendar` | Dates and times |
+
 
 ---
 
@@ -21463,6 +22325,27 @@ Fish is a friendly interactive shell, deliberately not POSIX-compatible. Scripts
 ## Part 7 — What the machine actually runs
 
 Fish is an interpreter written in Rust and C++; it expands and runs each command as a process. There are no numeric types in the language itself — `math` does the arithmetic, and it uses doubles, so currency work should be done in a real language. Command substitution uses `( )`, not backticks.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `set / set -x` | Variables and exports |
+| `string` | split, join, replace, match, sub, upper |
+| `math` | Arithmetic evaluation with floating point |
+| `status` | Query shell state and exit codes |
+| `path` | Path manipulation: basename, dirname, extension |
+| `test / [ ]` | Condition tests |
+| `command / builtin` | Control which implementation runs |
+| `functions` | Define, list and erase functions |
+| `abbr` | Abbreviations |
+| `bind` | Key bindings |
+| `history` | Command history |
+| `complete` | Command completions |
+| `count / contains` | Utility predicates on lists |
+| `read / printf` | Input and formatted output |
 
 
 ---
@@ -21643,6 +22526,23 @@ Forth is a stack machine you program by defining words. The compiler is part of 
 ## Part 7 — What the machine actually runs
 
 Forth compiles each word to a short sequence of machine-code addresses, threaded together — the classic indirect-threaded implementation. A whole system, compiler included, fits in a few kilobytes, which is why it survives in firmware and boot loaders. Numbers are cell-sized, so on a 64-bit build a cell is 8 bytes.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core words` | DUP DROP SWAP OVER ROT + - * / = < > AND OR XOR |
+| `Stack words` | .S DEPTH 2DUP 2DROP NIP TUCK |
+| `Memory words` | @ ! +! ALLOT HERE C@ C! MOVE FILL |
+| `Defining words` | : ; VARIABLE CONSTANT CREATE DOES> IMMEDIATE |
+| `Control words` | IF ELSE THEN BEGIN UNTIL WHILE REPEAT DO LOOP +LOOP |
+| `String words` | ." S" TYPE EMIT KEY ACCEPT |
+| `Number words` | NUMBER> . U. BASE HEX DECIMAL |
+| `Compiler words` | ' ['] LITERAL POSTPONE STATE |
+| `Exceptions` | CATCH THROW ABORT ABORT" |
+| `Files` | OPEN-FILE READ-FILE WRITE-FILE CLOSE-FILE |
 
 
 ---
@@ -21924,6 +22824,27 @@ Modern Fortran has about **50 keywords**. Column position matters only in fixed-
 
 Fortran compiles to machine code with heavily optimised array loops — that is its whole point. Arrays are column-major, so `a(i,j)` walks memory down columns first. `integer` is typically 32-bit and wraps silently; `real` is typically 32-bit IEEE-754, which is why scientific code declares kinds explicitly (`real(dp)`) before trusting a number.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic procedures` | SUM, SIZE, MATMUL, MAXVAL, MINVAL, TRANSPOSE |
+| `Array intrinsics` | SHAPE, RESHAPE, SPREAD, PACK, UNPACK, CSHIFT |
+| `String intrinsics` | LEN_TRIM, TRIM, ADJUSTL, INDEX, REPEAT |
+| `Math intrinsics` | SQRT, SIN, COS, EXP, LOG, ABS, MODULO |
+| `Kind intrinsics` | KIND, SELECTED_REAL_KIND, EPSILON, HUGE |
+| `iso_fortran_env` | Real and integer kinds, input and output units |
+| `iso_c_binding` | Interoperate with C types and functions |
+| `ieee_arithmetic` | IEEE rounding modes, NaN and infinity handling |
+| `omp_lib` | OpenMP parallel directives |
+| `mpi / mpi_f08` | Message passing for clusters |
+| `BLAS / LAPACK` | Linear algebra libraries |
+| `random_number` | Random values with a seed |
+| `cpu_time / system_clock` | Timing and wall clock |
+| `execute_command_line` | Run a shell command |
+
 ## Reading tip
 
 `implicit none` is not a keyword pair to skip: without it, variables starting with i–n silently become integers. Array operations (`a = b * c`) need no loop.
@@ -22139,6 +23060,31 @@ GDScript is Godot's built-in language: Python-like syntax, a script per node, an
 
 GDScript is compiled to bytecode and run on Godot's virtual machine, with typed code generating faster paths; heavy work belongs in C# or GDExtension. Numbers are 64-bit integers and doubles. `Vector2` uses 32-bit floats, so physics calculations accumulate small errors — that is why Godot recommends `is_equal_approx` rather than `==` for floats.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `@GlobalScope` | print, str, int, float, range, abs, min, max |
+| `Vector2 / Vector3` | 2D and 3D maths with dot, cross, length, normalize |
+| `Transform2D / Transform3D` | Position, rotation and scale |
+| `Node` | Scene tree access, signals, groups |
+| `Node2D / Node3D` | 2D and 3D transforms and drawing |
+| `Control` | UI layout and input |
+| `Resource` | Serialisable data objects |
+| `PackedScene` | Scene instancing |
+| `Input` | Keyboard, mouse and action mapping |
+| `Physics` | Physics bodies, shapes, raycasts |
+| `AnimationPlayer / Tween` | Animation and tweening |
+| `AudioStreamPlayer` | Sound playback |
+| `FileAccess / DirAccess` | File and directory access |
+| `JSON / ConfigFile` | Data serialisation |
+| `Time / OS` | Time and platform information |
+| `RandomNumberGenerator` | Seeded random values |
+| `HTTPRequest` | HTTP client |
+| `MultiplayerAPI` | Networking |
+
 
 ---
 
@@ -22300,6 +23246,28 @@ Gleam is a small statically typed language on the Erlang VM and JavaScript. Ther
 ## Part 7 — What the machine actually runs
 
 Gleam compiles to Erlang source (then BEAM bytecode) or to JavaScript. On the Erlang target, integers are arbitrary precision, so they never overflow — a real advantage for money. On the JavaScript target, integers are doubles, so very large values lose precision; Gleam's types do not hide that difference, which is why the same code can behave differently across targets.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `gleam/bool` | Boolean helpers |
+| `gleam/int` | parse, to_string, compare, min, max, absolute_value |
+| `gleam/float` | parse, to_string, compare, ceiling, floor |
+| `gleam/string` | split, join, trim, replace, length, uppercase |
+| `gleam/list` | map, filter, fold, find, sort, zip |
+| `gleam/result` | map, try, unwrap, or, then |
+| `gleam/option` | map, unwrap, or, then |
+| `gleam/dict` | Key-value map operations |
+| `gleam/set` | Set operations |
+| `gleam/io` | println, debug, read_line |
+| `gleam/iterator` | Lazy sequences |
+| `gleam/function` | identity, constant, flip, compose |
+| `gleam/bit_array` | Binary data manipulation |
+| `gleam/uri` | URL parsing |
+| `gleam/http` | HTTP request and response types |
 
 
 ---
@@ -22494,6 +23462,22 @@ GLSL runs on the GPU: a vertex shader transforms geometry and a fragment shader 
 ## Part 7 — What the machine actually runs
 
 GLSL is compiled by the GPU driver at run time into the hardware's instruction set (via SPIR-V on Vulkan). Every invocation runs in parallel across thousands of lanes, so a branch that diverges within a warp costs both paths. Floats are IEEE-754 but with relaxed precision allowed; `highp` is what you need for coordinates and money-like values.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | dot, cross, normalize, length, mix, clamp, smoothstep |
+| `Vector and matrix` | vec2/3/4, mat2/3/4, transpose, inverse |
+| `Texture functions` | texture, textureLod, texelFetch |
+| `Math functions` | sin, cos, pow, exp, log, sqrt, abs, sign |
+| `Interpolation` | mix, step, smoothstep, fract, floor, mod |
+| `Derivatives` | dFdx, dFdy, fwidth |
+| `Precision qualifiers` | highp, mediump, lowp |
+| `Built-in variables` | gl_Position, gl_FragColor, gl_FragCoord, gl_VertexID |
+| `Discard and depth` | discard, gl_FragDepth |
 
 
 ---
@@ -22851,6 +23835,50 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 
 `go build` compiles everything, including the runtime and garbage collector, into **one static binary** with no external dependencies. Integers are two's complement; `int` is 64-bit on modern platforms. Overflow wraps silently, so use explicit `int64` maths for money in paise. Strings are immutable byte slices; `len()` counts bytes, not characters — use `utf8.RuneCountInString` for Indic text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `fmt` | Printf, Sprintf, Errorf, Scan |
+| `os` | Files, environment, processes, exit |
+| `io` | Reader, Writer, Copy, EOF |
+| `io/fs` | Filesystem interfaces, WalkDir |
+| `strings` | Split, Join, Replace, TrimSpace, Contains |
+| `strconv` | Atoi, Itoa, ParseFloat, FormatFloat |
+| `bytes` | Buffer and byte slice operations |
+| `bufio` | Buffered reader and writer, Scanner |
+| `errors` | New, Is, As, wrapping with %w |
+| `time` | Now, Duration, Timer, Ticker, formatting |
+| `context` | Cancellation, deadlines, values |
+| `sync` | Mutex, RWMutex, WaitGroup, Once |
+| `sync/atomic` | Atomic counters and pointers |
+| `sort` | Sort, SortFunc, Search |
+| `slices` | Generic sort, contains, index, clone |
+| `maps` | Generic clone, keys, values |
+| `cmp` | Compare and Less for ordered types |
+| `math` | Float functions, MaxInt, constants |
+| `net/http` | Server, Client, handlers, headers |
+| `net/url` | URL parsing and query values |
+| `encoding/json` | Marshal and Unmarshal |
+| `encoding/csv` | Read and write CSV |
+| `database/sql` | Connection pool and queries |
+| `log/slog` | Structured logging |
+| `regexp` | Regular expressions |
+| `reflect` | Runtime type inspection |
+| `testing` | Tests, benchmarks, fuzzing |
+| `flag` | Command-line flags |
+| `path/filepath` | Path manipulation and walking |
+| `os/exec` | Run external commands |
+| `crypto/sha256` | Hashing and HMAC |
+| `encoding/base64` | Base64 encoding |
+| `hash` | Hash interfaces |
+| `text/template` | Text templating |
+| `html/template` | Context-aware HTML templating |
+| `runtime` | GOMAXPROCS, GC, metrics |
+| `embed` | Embed files into the binary |
+
 ## Reading tip
 
 `:=` is the short declaration operator and the token to look for when tracing a variable's creation. Unexported names are lowercase; that is a naming rule, not syntax.
@@ -22999,6 +24027,21 @@ GraphQL is a typed query language for APIs: the client asks for exactly the fiel
 ## Part 7 — What the machine actually runs
 
 GraphQL is not compiled to machine code: the server parses the document, validates it against the schema, then resolves each field with a resolver function. `Int` is defined as a signed 32-bit integer, which is why money should be a `Float`, a `String` or a custom `Decimal` scalar — never a plain `Int` of paise beyond two billion.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Scalars` | Int, Float, String, Boolean, ID |
+| `Object types` | type with fields and arguments |
+| `Interfaces and unions` | Shared fields and alternative types |
+| `Enums and inputs` | Enum values and input objects |
+| `Directives` | @include, @skip, @deprecated, custom directives |
+| `Introspection` | __schema, __type for self-description |
+| `Pagination` | Relay-style connections with edges and nodes |
+| `Subscriptions` | Streaming updates over WebSocket |
 
 
 ---
@@ -23165,6 +24208,24 @@ Groovy is a dynamic JVM language that reads like concise Java. It is the languag
 ## Part 7 — What the machine actually runs
 
 Groovy compiles to JVM bytecode, dynamically by default through a call-site cache; `@CompileStatic` generates direct Java-style calls and runs at Java speed. Decimal literals are `BigDecimal`, which is why Groovy money arithmetic is exact by default — a genuinely better default than JavaScript's.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Groovy JDK` | Extra methods on JDK classes: each, collect, findAll |
+| `JsonSlurper / JsonOutput` | JSON parsing and generation |
+| `XmlSlurper / MarkupBuilder` | XML parsing and generation |
+| `Sql` | Groovy SQL with closures |
+| `AntBuilder / File` | File and build automation |
+| `TemplateEngine` | Simple templating |
+| `Grape` | Dependency management in scripts |
+| `Spock` | Testing framework, from a separate jar |
+| `ConfigSlurper` | Configuration from Groovy scripts |
+| `Date / TimeCategory` | Date arithmetic through operators |
+| `Metaprogramming` | MetaClass, methodMissing, propertyMissing |
 
 
 ---
@@ -23352,6 +24413,25 @@ Hack is a typed dialect of PHP running on HHVM. It interoperates with existing P
 ## Part 7 — What the machine actually runs
 
 Hack compiles to HHVM bytecode, and HHVM JIT-compiles hot code to machine code. Integers are 64-bit two's complement and overflow silently. The type checker runs as a separate server, so types are checked continuously while you edit — but they are erased at run time, which is why boundary validation is still needed.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `HH\Lib` | Vec, Dict, Keyset, Str, C, Math, Json, Regex, File |
+| `HH\Lib\Vec` | Immutable vector operations |
+| `HH\Lib\Dict` | Immutable dictionary operations |
+| `HH\Lib\Str` | String manipulation |
+| `HH\Lib\Math` | Numeric helpers |
+| `HH\Lib\Json` | JSON encoding and decoding |
+| `HH\Lib\Regex` | Regular expressions |
+| `HH\Lib\File` | File access |
+| `HH\Async` | Async functions with Awaitable |
+| `HH\Shapes` | Shape types for structured arrays |
+| `HH\Autoload` | Runtime type information |
+| `HH\Client / HH\Server` | Request and response objects |
 
 
 ---
@@ -23623,6 +24703,33 @@ Haskell has about **25 reserved words**. Almost everything else — `map`, `fold
 
 GHC compiles to native code through Cmm and assembly, with a runtime that manages lazy thunks and garbage collection. Because evaluation is lazy, an expression is a graph of unevaluated thunks until something forces it — the source of both elegance and space leaks. `Int` is a machine word with silent overflow; `Integer` is arbitrary precision and slower.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core types and functions, imported by default |
+| `Data.List` | sort, nub, foldl', groupBy, intercalate |
+| `Data.Map / Data.Set` | Balanced tree map and set |
+| `Data.Maybe / Data.Either` | Optional and sum types with helpers |
+| `Data.Char` | Character classification and conversion |
+| `Data.Text` | Efficient Unicode text |
+| `Data.ByteString` | Efficient byte strings |
+| `Data.Vector` | Efficient indexed arrays |
+| `Data.Time` | UTCTime, Day, diffUTCTime, formatting |
+| `Control.Monad` | when, unless, forM, replicateM |
+| `Control.Applicative` | Alternative, liftA2, optional |
+| `Control.Concurrent` | forkIO, MVar, TChan, STM |
+| `System.IO` | Handles, file operations, buffering |
+| `System.Environment` | getArgs, getEnv, lookupEnv |
+| `System.Process` | Run external commands |
+| `System.FilePath` | Path manipulation |
+| `Numeric` | showFFloat, readHex, floating formatting |
+| `Data.Foldable / Data.Traversable` | Fold and traverse any structure |
+| `Text.Printf` | Formatted output |
+| `Debug.Trace` | Quick debug tracing |
+
 ## Reading tip
 
 `::` reads as 'has type' and `$` applies a function; both dominate Haskell's visual texture. Type names and constructors are capitalised, which is a naming rule the compiler enforces.
@@ -23823,6 +24930,27 @@ Haxe compiles one codebase to JavaScript, C++, C#, Java, Python, PHP, Lua and mo
 
 Haxe compiles to the target language's own output: JavaScript, C++ that then compiles to machine code, JVM bytecode, or Python source. That means the numeric model depends on the target — `Int` is 32-bit in most targets but a double in JavaScript — so the same source can behave differently for very large integers.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Std` | Type conversions, string parsing, random |
+| `String` | String methods and interpolation |
+| `Array / Map / List` | Collections |
+| `Math` | Mathematical functions |
+| `Date` | Dates and times |
+| `Sys` | Platform information and process control |
+| `File / FileSystem` | File and directory access |
+| `Json` | Parsing and stringifying JSON |
+| `haxe.Http` | HTTP requests |
+| `haxe.io.Bytes` | Binary data |
+| `haxe.Timer` | Scheduled callbacks |
+| `haxe.ds` | Data structures: Vector, GenericStack, IntMap |
+| `haxe.macro` | Compile-time macros |
+| `sys.thread` | Threads and mutexes |
+
 
 ---
 
@@ -23985,6 +25113,25 @@ HCL is HashiCorp's declarative configuration language. Terraform compares your d
 ## Part 7 — What the machine actually runs
 
 HCL is evaluated by Terraform, not compiled: it builds a dependency graph of resources, compares it with the state file, and produces a plan. Numbers are IEEE-754 doubles, so money-like values in configuration should be strings or integers in the smallest unit; and because `apply` is destructive when it plans a replace, reading the plan is the safety step.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `meta-arguments` | count, for_each, depends_on, provider, lifecycle |
+| `string functions` | format, join, split, replace, trim, lower |
+| `collection functions` | concat, merge, flatten, distinct, length, lookup |
+| `numeric functions` | max, min, abs, ceil, floor, pow |
+| `encoding functions` | jsonencode, jsondecode, yamlencode, base64encode |
+| `filesystem functions` | file, fileexists, templatefile, fileset |
+| `date functions` | timestamp, formatdate, timeadd |
+| `network functions` | cidrsubnet, cidrhost, cidrnetmask |
+| `type functions` | tostring, tonumber, tobool, toset, tolist, tomap |
+| `hash functions` | md5, sha1, sha256, bcrypt |
+| `terraform block` | required_version, required_providers, backend, cloud |
+| `state functions` | terraform_remote_state, state data source |
 
 
 ---
@@ -24152,6 +25299,21 @@ HLSL is Microsoft's shading language for DirectX. It looks like C with vector ma
 
 HLSL compiles ahead of time with `dxc` to DXIL bytecode, which the driver lowers to GPU instructions. Every shader runs in parallel across thousands of lanes, so divergent branches execute both paths. `half` is 16-bit on modern GPUs, which is fine for colour but not for coordinates or accumulated money-like values.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic maths` | dot, cross, normalize, lerp, saturate, pow, rsqrt |
+| `Texture sampling` | Sample, SampleLevel, tex2D, Load |
+| `Buffers` | StructuredBuffer, RWStructuredBuffer, cbuffer |
+| `Geometry` | mul for matrix multiply, transpose |
+| `Flow intrinsics` | clip, discard, all, any |
+| `Compute intrinsics` | GroupMemoryBarrier, InterlockedAdd, threadID |
+| `Semantics` | SV_Position, SV_Target, TEXCOORD0 |
+| `Attributes` | numthreads, maxvertexcount, earlydepthstencil |
+
 
 ---
 
@@ -24313,6 +25475,25 @@ HTML is markup, not a programming language: it describes structure and meaning. 
 ## Part 7 — What the machine actually runs
 
 HTML is parsed into the DOM, a tree of nodes the browser lays out and paints. There is no compilation and no arithmetic: everything is text, and every character is a Unicode code point encoded as UTF-8 bytes. That is why `<meta charset="utf-8">` matters — without it, Devanagari arrives as mojibake.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Document structure` | html, head, body, title, meta, link, script, style |
+| `Sectioning` | header, nav, main, section, article, aside, footer |
+| `Text content` | h1 to h6, p, blockquote, pre, code, strong, em |
+| `Lists` | ul, ol, li, dl, dt, dd |
+| `Tables` | table, caption, thead, tbody, tr, th, td |
+| `Forms` | form, input, select, option, textarea, button, label, fieldset |
+| `Media` | img, picture, source, video, audio, track |
+| `Embedded content` | iframe, canvas, svg, object |
+| `Interactive` | details, summary, dialog |
+| `Global attributes` | id, class, lang, dir, hidden, tabindex, aria-* |
+| `Character entities` | &amp; &lt; &gt; &quot; &#8377; |
+| `Metadata` | Open Graph, canonical, viewport, robots |
 
 
 ---
@@ -24480,6 +25661,26 @@ Idris has dependent types: a type can depend on a value, so the compiler can pro
 ## Part 7 — What the machine actually runs
 
 Idris 2 compiles through Chez Scheme to native code, and the dependent types are erased once checked — they exist to convince the compiler, not to run. Integers are arbitrary precision by default. Because types can contain values, a function's signature can state `Vect n a` and the length is then guaranteed at compile time rather than tested at run time.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core types and functions |
+| `Data.List` | List operations and proofs about them |
+| `Data.Vect` | Length-indexed vectors |
+| `Data.String` | String operations |
+| `Data.Nat / Data.Fin` | Natural numbers and bounded integers |
+| `Data.Maybe / Data.Either` | Optional and sum types |
+| `Data.SortedMap / SortedSet` | Ordered collections |
+| `Data.IOArray` | Mutable arrays in IO |
+| `Control.Monad` | Monadic combinators |
+| `System.File` | File access |
+| `System.Info` | Platform information |
+| `Decidable.Equality` | Decision procedures for equality |
+| `Test.DepTyCheck` | Dependent type checking tests |
 
 
 ---
@@ -24660,6 +25861,23 @@ Io is a minimal prototype-based language: everything is a message send, and obje
 
 Io runs on a small bytecode virtual machine and pioneered the idea of compiling message sends to inline caches, which later appeared in JavaScript engines. Numbers are arbitrary precision integers or doubles. Because everything is a message send, a simple arithmetic expression is several dynamic lookups — elegant, and slow compared with a native language.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root of all objects |
+| `Lobby` | Global namespace |
+| `List / Map` | Collections with map, select, detect |
+| `Sequence` | Mutable string builder |
+| `Number` | Arithmetic and conversion methods |
+| `File` | File reading and writing |
+| `Directory` | Directory listing and creation |
+| `Coroutine` | Lightweight cooperative tasks |
+| `Socket` | Network sockets |
+| `UnitTest` | Built-in testing |
+
 
 ---
 
@@ -24787,6 +26005,21 @@ J is APL's ASCII descendant: array operations written as short, right-to-left ex
 ## Part 7 — What the machine actually runs
 
 J is interpreted and vectorised: primitives are implemented in C and operate on whole arrays, so `+/` over ten million numbers runs at memory speed. Numbers are machine integers or IEEE-754 doubles, with extended precision available. Evaluation is right to left, so `2 * 3 + 4` is 14, not 10 — the single biggest adjustment for newcomers.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Primitives` | + - * % ^ $ # ~ \| . : for arithmetic and structure |
+| `Verbs` | Monadic and dyadic functions applied to arrays |
+| `Adverbs` | / \ ~ for insert, prefix and reflex |
+| `Conjunctions` | " @ & for rank, atop and bond |
+| `Nouns` | Arrays of any rank, boxed and unboxed |
+| `Scripts` | .ijs files with definitions and execution |
+| `Libraries` | stdlib.ijs with utility verbs |
+| `Foreigns` | 15!: and 1!: for file and system access |
 
 
 ---
@@ -24968,6 +26201,26 @@ Janet is a small Lisp built for embedding: fast start-up, a single binary, PEG p
 ## Part 7 — What the machine actually runs
 
 Janet compiles each form to bytecode and runs it on a small register VM, with an optional native compiler for release builds. Numbers are 64-bit signed integers or doubles, so integer overflow wraps — use floats or check bounds when totalling money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core` | Arrays, tables, strings, buffers, tuples |
+| `math` | Arithmetic and trigonometry |
+| `string` | format, split, replace, find |
+| `os` | Environment, processes, files |
+| `file` | File reading and writing |
+| `net` | TCP connections |
+| `peg` | Parsing expression grammars |
+| `fiber` | Coroutines and scheduling |
+| `ev` | Event loop for async IO |
+| `marshal` | Serialise and deserialise values |
+| `json` | JSON encode and decode |
+| `test` | Test framework |
+| `compile` | Compile Janet code at run time |
 
 
 ---
@@ -25387,6 +26640,37 @@ Java 21 has **51 reserved keywords**, **17 contextual keywords** and 3 literals.
 
 `javac` compiles to **bytecode** (`.class`), a stack machine for the JVM: `iload`, `invokevirtual`, `iadd`. The JVM interprets first and JIT-compiles hot methods to machine code. `int` is two's-complement 32-bit; overflow wraps silently (use `Math.addExact` to catch it). `double` is IEEE-754, so money should be `BigDecimal`, never `double`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `java.lang` | String, Object, Math, System, Thread, exceptions |
+| `java.util` | List, Map, Set, Optional, Arrays, Collections |
+| `java.util.stream` | Stream, Collectors, lazy pipelines |
+| `java.util.function` | Function, Supplier, Consumer, Predicate |
+| `java.util.concurrent` | Executor, CompletableFuture, locks, atomics |
+| `java.time` | LocalDate, Instant, Duration, ZoneId, formatting |
+| `java.math` | BigDecimal and BigInteger |
+| `java.io` | Streams, Reader and Writer, File |
+| `java.nio.file` | Path, Files, WatchService |
+| `java.nio` | Buffers and channels |
+| `java.net` | Sockets and URIs |
+| `java.net.http` | Modern HTTP client |
+| `java.sql` | JDBC: Connection, PreparedStatement, ResultSet |
+| `java.text` | NumberFormat, DateFormat, MessageFormat |
+| `java.util.regex` | Pattern and Matcher |
+| `java.security` | Digests, signatures, key stores |
+| `javax.crypto` | Ciphers and key generation |
+| `java.util.logging` | Built-in logging |
+| `java.lang.reflect` | Runtime introspection |
+| `java.util.random` | Modern random generators |
+| `java.lang.management` | JVM and memory metrics |
+| `java.util.zip` | Zip and gzip streams |
+| `java.util.Locale` | Language and region data |
+| `java.util.Scanner` | Parsing input from text |
+
 ## Reading tip
 
 Generics (`List<String>`) and annotations (`@Override`) have their own colours. Java is case-sensitive and very keyword-dense, so type names usually read as a distinct teal or yellow against blue keywords.
@@ -25786,6 +27070,45 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 Modern engines do not interpret line by line: V8 parses to an AST, compiles to **bytecode** (`Ignition`), then optimises hot functions to **machine code** (`TurboFan`). Numbers are IEEE-754 doubles, so `0.1 + 0.2` gives `0.30000000000000004`; integers are exact only up to 2^53−1. Bitwise operators convert to 32-bit signed integers, which surprises people working with large IDs.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Base type plus assign, keys, entries, freeze |
+| `Array` | List type plus map, filter, reduce, sort, flat |
+| `String` | Text type plus split, slice, replace, trim, padStart |
+| `Number` | Numeric type plus isInteger, parseFloat, toFixed |
+| `Math` | floor, ceil, round, random, abs, sign, pow |
+| `JSON` | parse and stringify |
+| `Promise` | Async value plus all, allSettled, race, any |
+| `Map / Set` | Key-value map and unique collection |
+| `WeakMap / WeakSet` | Weakly held collections |
+| `Date` | Dates, times and timestamps |
+| `RegExp` | Regular expressions with exec and test |
+| `Symbol` | Unique keys and well-known symbols |
+| `BigInt` | Arbitrary-precision integers |
+| `Intl` | NumberFormat, DateTimeFormat, Collator, PluralRules |
+| `Error` | Base error plus TypeError, RangeError, SyntaxError |
+| `fs (Node)` | Read, write and watch files |
+| `path (Node)` | join, resolve, basename, extname, dirname |
+| `http / https (Node)` | HTTP servers and clients |
+| `crypto (Node)` | Hashes, HMAC, random bytes, ciphers |
+| `stream (Node)` | Readable, Writable, Transform pipelines |
+| `events (Node)` | EventEmitter |
+| `url (Node)` | URL parsing and formatting |
+| `util (Node)` | inspect, promisify, format, types |
+| `child_process (Node)` | spawn, exec, fork |
+| `os (Node)` | Platform, CPUs, memory, homedir |
+| `zlib (Node)` | gzip and deflate compression |
+| `worker_threads (Node)` | Parallel JavaScript threads |
+| `buffer (Node)` | Binary data buffers |
+| `net / dgram (Node)` | TCP and UDP sockets |
+| `readline (Node)` | Line-by-line input |
+| `process (Node)` | argv, env, exit, stdin, stdout |
+| `assert (Node)` | Assertions for tests |
+
 ## Reading tip
 
 Template literals colour as strings but `${}` inside them is parsed as code. `===` and `!==` are operators. Regex literals get their own colour, which makes injection mistakes visible.
@@ -26085,6 +27408,33 @@ Julia has about **35 keywords**. Multiple dispatch means most behaviour lives in
 
 Julia is JIT compiled through LLVM: the first call to a function compiles a specialised version for the argument types, which is why warm-up matters and why type instability is expensive. Integers are fixed-width two's complement and overflow wraps. `Float64` is IEEE-754. Arrays are column-major, so looping down columns is much faster than across rows.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base` | Core types, collections, strings, I/O, maths |
+| `Core` | Compiler primitives and built-in types |
+| `LinearAlgebra` | Matrix multiply, factorisations, eigen |
+| `Statistics` | mean, median, std, var, cor |
+| `Random` | Random numbers and seeds |
+| `Dates` | Date, DateTime, Period arithmetic |
+| `Printf` | C-style formatted output |
+| `Sockets` | TCP and UDP networking |
+| `Distributed` | Remote processes and pmap |
+| `SparseArrays` | Sparse matrices and vectors |
+| `Test` | @test and test sets |
+| `Pkg` | Package management and environments |
+| `Logging` | Structured log messages |
+| `Serialization` | Persist and reload values |
+| `Unicode` | Normalisation and category tests |
+| `Markdown` | Build documentation strings |
+| `Profile` | Sampling and allocation profiling |
+| `Threads` | Thread control and atomic operations |
+| `Downloads` | File downloads over HTTP |
+| `TOML` | Parse TOML configuration |
+
 ## Reading tip
 
 Broadcasting dots (`.+`, `.*`) are operators that change the meaning of an expression — worth watching when reading Julia. Type annotations after `::` colour as types.
@@ -26182,6 +27532,19 @@ K is an extremely terse array language built for speed on in-memory data. Its de
 ## Part 7 — What the machine actually runs
 
 K is interpreted with primitives written in C that operate on whole vectors, which is why a one-line aggregation over a billion rows finishes in milliseconds. Integers are 64-bit and floats are IEEE-754. Right-to-left evaluation and adverbs instead of loops are the two habits that make K readable to its users and unreadable to everyone else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Verbs` | + - * % & \| < > = for arithmetic and comparison |
+| `Adverbs` | ' / \ for each, over and scan |
+| `Nouns` | Lists, dictionaries and tables |
+| `IO` | . 0: 1: for evaluation and file access |
+| `System` | \t for timing, \l for loading scripts |
+| `Namespaces` | .k namespace for internal definitions |
 
 
 ---
@@ -26333,6 +27696,25 @@ Koka tracks effects in types: a function declares whether it throws, reads state
 ## Part 7 — What the machine actually runs
 
 Koka compiles through C to machine code, or to JavaScript. Because effects are in the type, the compiler knows when a function cannot throw or allocate, and can optimise accordingly. On the C backend integers are machine-sized and can overflow; on the JavaScript backend they are doubles, which is a real portability difference worth knowing.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std/core` | Core types, lists, strings, integers |
+| `std/num` | Integer and float operations |
+| `std/text` | String and text handling |
+| `std/vector` | Immutable vectors |
+| `std/dict` | Dictionaries |
+| `std/set` | Sets |
+| `std/path` | Path manipulation |
+| `std/time` | Dates, times and durations |
+| `std/json` | JSON parsing and generation |
+| `std/console` | Console input and output |
+| `std/file` | File access |
+| `std/test` | Test framework |
 
 
 ---
@@ -26663,6 +28045,32 @@ Kotlin has **hard keywords**, **soft keywords** (contextual) and **modifier keyw
 
 On the JVM, Kotlin compiles to the same bytecode as Java and runs on the same virtual machine; Kotlin/Native compiles with LLVM to machine code. Null safety exists only in the type system — `String?` versus `String` is checked at compile time, and `!!` is the escape hatch that reintroduces a possible NullPointerException. `Int` is 32-bit two's complement with silent overflow; use `Long` for money in paise.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kotlin.collections` | List, Map, Set and their builders |
+| `kotlin.sequences` | Lazy sequences and generators |
+| `kotlin.ranges` | Ranges and progressions |
+| `kotlin.text` | String, StringBuilder, regex |
+| `kotlin.io` | File and stream extensions, readText, useLines |
+| `kotlin.math` | sqrt, abs, round, floor, PI |
+| `kotlin.random` | Random with seeds |
+| `kotlin.time` | Duration and measureTimedValue |
+| `kotlin.system` | exitProcess, measureTimeMillis |
+| `kotlin.concurrent` | thread, synchronized, locks |
+| `kotlin.properties` | Delegates: lazy, observable, vetoable |
+| `kotlin.Result` | Success or failure value |
+| `kotlinx.coroutines` | launch, async, Flow, channels, delay |
+| `kotlinx.serialization` | JSON and other formats |
+| `kotlin.test` | assertEquals and annotations |
+| `java.lang (JVM)` | Java core classes through interop |
+| `java.util (JVM)` | Collections and utilities |
+| `java.time (JVM)` | Dates, times and durations |
+| `java.nio.file (JVM)` | Modern file API |
+
 ## Reading tip
 
 `?.`, `?:` and `!!` are the operators that define null-safe Kotlin; themes colour them as operators. Annotations (`@JvmStatic`) take the decorator colour.
@@ -26816,6 +28224,26 @@ LabVIEW is a graphical dataflow language: nodes connected by wires, where data f
 ## Part 7 — What the machine actually runs
 
 LabVIEW compiles the block diagram to machine code for the target: Windows, a real-time Linux target, or an FPGA bitstream. Numeric types are explicit and fixed (DBL is IEEE-754, I32 is two's complement), and the FPGA target supports fixed-point (`FXP`) so an exact decimal can be guaranteed on hardware without a floating-point unit.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Numeric palette` | Add, subtract, multiply, divide, compound arithmetic |
+| `Comparison palette` | Equal, greater, less, select |
+| `String palette` | Concatenate, format into string, scan from string |
+| `Array palette` | Index, build, reshape, sort, search |
+| `Cluster palette` | Bundle, unbundle, bundle by name |
+| `File I/O palette` | Open, read, write, close, TDMS, spreadsheet |
+| `Timing palette` | Wait, tick count, elapsed time |
+| `Dialog palette` | One button dialog, prompt, file dialog |
+| `Instrument I/O` | VISA read and write, serial, GPIB |
+| `Data acquisition (DAQmx)` | Analog and digital input and output |
+| `Signal processing` | Filters, FFT, spectral analysis |
+| `Connectivity` | TCP, UDP, HTTP, database, .NET |
+| `Report generation` | Word and Excel report toolkits |
 
 
 ---
@@ -26972,6 +28400,23 @@ Ladder logic draws relay circuits: rungs with contacts and coils, scanned top to
 ## Part 7 — What the machine actually runs
 
 A PLC compiles the ladder to its own instruction list and runs a fixed scan cycle: read inputs, solve every rung left to right, write outputs, repeat — typically every 1 to 20 milliseconds. Integers are often 16-bit and wrap silently at 32767, which is why counters in old machines fail at large totals; REAL is 32-bit IEEE-754 and is a poor choice for money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Contacts` | Normally open and normally closed |
+| `Coils` | Output, latch, unlatch |
+| `Timers` | TON, TOF, RTO, RES |
+| `Counters` | CTU, CTD, RES |
+| `Math instructions` | ADD, SUB, MUL, DIV, SQR, NEG |
+| `Comparison` | EQU, NEQ, GRT, LES, GEQ, LEQ, LIM |
+| `Move and copy` | MOV, COP, FLL, CLR |
+| `Program control` | JSR, JMP, LBL, MCR, END, AFI |
+| `Data handling` | File arithmetic, sequencers, shift registers |
+| `Communication` | MSG for CIP messages between controllers |
 
 
 ---
@@ -27159,6 +28604,23 @@ Lean is a proof assistant and a fast functional language. Lean 4 is used for bot
 
 Lean 4 compiles to C and then to native code, and proofs are erased — they convince the kernel, they do not run. `Nat` is arbitrary precision; `Float` is IEEE-754. Because a proof term is checked by a tiny kernel, a verified function is far stronger evidence than a test suite, at the cost of writing the proof.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Init` | Core types, logic and tactics |
+| `Mathlib` | Large library of formalised mathematics |
+| `Std` | Standard data structures: arrays, hash maps |
+| `Lean.Data` | JSON, persistent arrays and other data types |
+| `Lean.Elab` | Elaboration and tactic framework |
+| `Lean.Meta` | Metaprogramming over expressions |
+| `Lean.Parser` | Parser combinators for syntax |
+| `Lean.System` | IO, files and processes |
+| `Lean.Compiler` | Compilation to C |
+| `Batteries` | Community standard library additions |
+
 
 ---
 
@@ -27313,6 +28775,22 @@ Liquid is a safe template language: no arbitrary code, only tags and filters. It
 ## Part 7 — What the machine actually runs
 
 Liquid is interpreted on the server to produce HTML; there is no compilation and no arithmetic beyond basic filters. Numbers are host-language numbers, so currency should go through the `money` filter rather than `| times: 1.18`, which reintroduces floating-point drift into prices.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Tags` | assign, capture, if, unless, case, for, cycle |
+| `Filters — string` | append, prepend, upcase, downcase, capitalize, strip, split, truncate |
+| `Filters — number` | plus, minus, times, divided_by, modulo, round, ceil, floor, abs |
+| `Filters — array` | join, first, last, map, sort, uniq, where, size |
+| `Filters — date` | date: format strings |
+| `Filters — money` | money, money_with_currency, money_without_trailing_zeros |
+| `Objects` | shop, product, collection, cart, customer, order |
+| `Whitespace control` | {%- -%} to trim surrounding whitespace |
+| `Section and block tags` | Theme architecture for reusable sections |
 
 
 ---
@@ -27621,6 +29099,22 @@ Common Lisp has about **50 special operators**; everything else is a function or
 
 Implementations compile each function to native machine code as you define it, which is why Lisp feels interpreted but runs fast. Integers are arbitrary precision by default. Floats are IEEE-754, single or double. The image model means the running system *is* the program state — you can redefine a function while the program runs, and the change takes effect immediately.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CL standard functions` | car, cdr, cons, list, append, mapcar, reduce |
+| `CLOS` | defclass, defgeneric, defmethod, make-instance |
+| `Condition system` | handler-case, handler-bind, restart-case |
+| `format` | Directives for formatted output |
+| `pathnames` | Pathname manipulation and file access |
+| `streams` | Stream operations and with-open-file |
+| `hash tables` | make-hash-table, gethash, maphash |
+| `ASDF` | System definition and dependency management |
+| `Quicklisp` | Library installation and loading |
+
 ## Reading tip
 
 `#'` refers to a function, `'` quotes a form, and backquote `` ` `` with `,` builds templates. Asterisks around a name (`*gst*`) mark a special variable by convention.
@@ -27777,6 +29271,21 @@ Logo introduced turtle graphics: commands move a turtle on screen, so children s
 ## Part 7 — What the machine actually runs
 
 Logo is interpreted: commands are parsed and executed one at a time against a turtle state. Numbers are host floats or integers. Its real legacy is not the implementation but the teaching model — immediate visual feedback for abstraction, which Scratch and Blockly inherited.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Turtle graphics` | forward, back, right, left, penup, pendown, home |
+| `Control` | repeat, if, ifelse, stop, output, run |
+| `Variables` | make, localmake, thing, :name |
+| `Lists` | first, last, butfirst, butlast, item, count, list |
+| `Words` | word, sentence, fput, lput, word? |
+| `Math` | sum, difference, product, quotient, random, sqrt |
+| `Files` | load, save, readlist, writelist |
+| `Workspace` | print, show, po, pots, erase |
 
 
 ---
@@ -28029,6 +29538,23 @@ Lua has exactly **22 keywords** — one of the smallest complete languages. Ever
 
 Lua compiles source to **bytecode** for its register-based virtual machine, which is why it starts fast and has a tiny footprint. Numbers are 64-bit integers and IEEE-754 doubles since 5.3, and arithmetic between them follows clear rules. Strings are immutable byte arrays with a length prefix, so `#s` is a byte count — `utf8.len` counts characters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | print, type, tostring, tonumber, pairs, ipairs, pcall |
+| `string` | format, sub, find, gsub, rep, byte, char |
+| `table` | insert, remove, sort, concat, unpack, pack |
+| `math` | floor, ceil, abs, max, min, random, huge |
+| `io` | open, read, write, lines, close |
+| `os` | time, date, clock, getenv, exit, remove, rename |
+| `coroutine` | create, resume, yield, status, wrap |
+| `utf8` | len, char, codes, offset, codepoint |
+| `debug` | traceback, getinfo, sethook |
+| `package` | loadlib, path, cpath, preload |
+
 ## Reading tip
 
 Indexing starts at 1 and tables are both arrays and maps. `~=` means not equal, and `..` concatenates strings — both are operators, not keywords.
@@ -28221,6 +29747,27 @@ MATLAB treats the matrix as the fundamental type: `A*B` is matrix multiplication
 
 MATLAB compiles to its own bytecode and JIT-compiles loops, while matrix operations call optimised BLAS and LAPACK routines. Everything numeric is a double unless you say otherwise, so `int32(42)` matters for memory and for exact integer work. Money in a double is a rounding error waiting to happen — use integer paise or a fixed-point type.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Elfun` | Elementary maths: sin, cos, exp, log, sqrt, abs |
+| `Matfun` | Matrix functions: inv, det, eig, svd, rank, norm |
+| `Datafun` | sort, max, min, mean, median, std, cumsum |
+| `Polyfun` | Polynomial and interpolation functions |
+| `Sparse` | Sparse matrix construction and operations |
+| `Ops` | Arithmetic, logical and bitwise operators |
+| `Strfun` | String and character manipulation |
+| `Iofun` | File input and output, formatted printing |
+| `Graphics` | plot, surf, imagesc, histogram, axes properties |
+| `Datatypes` | Containers: cell, struct, table, timetable, categorical |
+| `Timefun` | Dates, durations and calendars |
+| `Randfun` | Random number generation with seeds |
+| `App Designer` | Interactive application building |
+| `Simulink` | Model-based design and simulation |
+
 
 ---
 
@@ -28374,6 +29921,28 @@ Mercury is a typed, pure logic language: modes and determinism declarations let 
 ## Part 7 — What the machine actually runs
 
 Mercury compiles to C, then to machine code, with the compiler using modes and determinism to generate efficient code and to reject predicates that could fail unexpectedly. Integers are machine-sized and overflow wraps. Because purity is enforced, the generated code has no hidden state — which is why Mercury programs can be parallelised more safely than typical logic programs.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `mercury_builtin` | Core types: int, float, string, char, pred, func |
+| `list` | List operations and predicates |
+| `map` | Balanced tree map |
+| `set` | Set operations |
+| `string` | String manipulation |
+| `io` | Input and output state |
+| `require` | Assertions and error reporting |
+| `exception` | Throw and catch exceptions |
+| `dir / file` | Filesystem access |
+| `float / int` | Numeric operations |
+| `array` | Mutable arrays |
+| `store` | Mutable references in a pure language |
+| `benchmarking` | Timing helpers |
+| `random` | Random numbers |
+| `getopt` | Command-line option parsing |
 
 
 ---
@@ -28562,6 +30131,23 @@ Modula-2 introduced the module as the unit of encapsulation, separating interfac
 ## Part 7 — What the machine actually runs
 
 Modula-2 compilers generate machine code directly. `INTEGER` is 16-bit on the original systems and 32-bit on most modern ones, which is exactly the portability trap the language's explicit types were meant to avoid — always check `MAX(INTEGER)` rather than assuming. Sets are implemented as bit vectors, one bit per element.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `SYSTEM` | Low-level types and operations: ADR, SIZE, TSIZE |
+| `InOut` | Console input and output |
+| `RealInOut` | Real number input and output |
+| `Storage` | ALLOCATE and DEALLOCATE |
+| `Strings` | String comparison and copying |
+| `MathLib` | Mathematical functions |
+| `Terminal` | Terminal control |
+| `FileSystem` | File and directory access |
+| `ProgramArgs` | Command-line arguments |
+| `WholeIO / LongIO` | Integer and long input and output |
 
 
 ---
@@ -28755,6 +30341,27 @@ Mojo aims to be a superset of Python that is fast enough for AI kernels: `fn` fo
 
 Mojo compiles through MLIR and LLVM to native machine code, with explicit SIMD and GPU offload. Integers are fixed-width two's complement and overflow wraps, unlike Python. `Float64` is IEEE-754. The point of the language is that a kernel written in Mojo can run at C speed while still importing NumPy — the numeric semantics are C's, not Python's, which is exactly what changes when you move code into `fn`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `sys` | Platform, argv, exit, size_of |
+| `os` | Environment, files, paths |
+| `math` | Mathematical constants and functions |
+| `algorithm` | sort, reverse, min, max, copy |
+| `builtin` | Core types: Int, Float64, String, List, Dict, Optional |
+| `collections` | Optional, Variant, Tuple and other containers |
+| `memory` | UnsafePointer, allocators, ownership helpers |
+| `io` | File and stream input and output |
+| `time` | Timing and benchmarking |
+| `random` | Random numbers |
+| `pathlib` | Filesystem paths |
+| `python` | Interoperability with Python modules |
+| `testing` | Test framework |
+| `tensor` | Tensor type and SIMD operations |
+
 
 ---
 
@@ -28912,6 +30519,20 @@ MoonScript compiles to Lua with indentation-based syntax, implicit returns and c
 ## Part 7 — What the machine actually runs
 
 MoonScript compiles to plain Lua, so the machine sees Lua bytecode on the Lua VM. Numbers are whatever Lua provides: 64-bit integers and doubles since 5.3. Because it is a source-to-source compiler, debugging needs the line map, and stack traces refer to Lua unless you keep the generated file alongside.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Literals` | Numbers, strings, long strings, tables |
+| `Comprehensions` | List and table comprehensions |
+| `Classes` | class, extends, super |
+| `Slices` | List slicing and destructuring |
+| `with / using` | Scoped access and imports |
+| `String interpolation` | "#{expression}" |
+| `Implicit return` | The last expression is returned |
 
 
 ---
@@ -29089,6 +30710,28 @@ Motoko runs on the Internet Computer: every contract is an actor with persistent
 ## Part 7 — What the machine actually runs
 
 Motoko compiles to WebAssembly, which the Internet Computer executes on every replica and agrees on the result by consensus. `Nat` and `Int` are arbitrary precision, so totals never overflow — but they cost cycles. `Float` is IEEE-754 and should never hold money on-chain; use integer amounts in the smallest unit.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `mo:base/Array` | Fixed and dynamic arrays |
+| `mo:base/List` | Immutable linked lists |
+| `mo:base/Buffer` | Growable buffer |
+| `mo:base/HashMap` | Hash map |
+| `mo:base/TrieMap` | Persistent hash map |
+| `mo:base/Text` | String operations |
+| `mo:base/Nat / Int` | Arbitrary-precision integers |
+| `mo:base/Float` | Floating point |
+| `mo:base/Blob` | Binary data |
+| `mo:base/Principal` | Identity principals |
+| `mo:base/Time` | Timestamps and durations |
+| `mo:base/Iter` | Iterator protocol |
+| `mo:base/Result / Option` | Success or failure, present or absent |
+| `mo:base/Debug` | Debug printing and traps |
+| `mo:base/ExperimentalInternetComputer` | Low-level canister calls |
 
 
 ---
@@ -29268,6 +30911,25 @@ Move was designed for digital assets: a resource can be moved but not duplicated
 
 Move compiles to Move bytecode, which the chain verifies before execution. There is no floating point at all: amounts are integers in the smallest unit. Arithmetic aborts on overflow rather than wrapping, which is a deliberate choice — a silently wrapped balance is a security bug, not a rounding error.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std::vector` | Growable vector operations |
+| `std::option` | Option type |
+| `std::signer` | Transaction sender capability |
+| `std::string` | UTF-8 string |
+| `std::ascii` | ASCII string |
+| `std::fixed_point32` | Fixed-point arithmetic |
+| `std::error` | Abort codes |
+| `std::hash` | Hashing for table keys |
+| `std::compare` | Comparison helpers |
+| `aptos_std / sui::transfer` | Chain-specific asset transfer |
+| `aptos_framework::coin` | Token standards on Aptos |
+| `sui::object / sui::tx_context` | Object model on Sui |
+
 
 ---
 
@@ -29434,6 +31096,21 @@ Nemerle brought pattern matching, variants and macros to .NET before C# had them
 
 Nemerle compiles to .NET IL and is JIT-compiled by the CLR, so it runs at C# speed. Macros expand at compile time into ordinary IL. `int` is 32-bit two's complement with silent overflow; `decimal` is the exact 128-bit type and the correct one for money.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Nemerle.Core` | Core types and functions |
+| `Nemerle.Collections` | List, Map, Set |
+| `Nemerle.IO` | printf and formatted output |
+| `Nemerle.Linq` | LINQ expressions |
+| `Nemerle.Imperative` | Loops and mutable helpers |
+| `Nemerle.Text` | String helpers |
+| `Nemerle.Macros` | Macro definitions |
+| `System.*` | .NET base class library through interop |
+
 
 ---
 
@@ -29598,6 +31275,23 @@ NetLogo models complex systems: you define agents and their local rules, then wa
 ## Part 7 — What the machine actually runs
 
 NetLogo is interpreted on the JVM and advances in ticks: every agent runs its rules, then the world updates. Numbers are doubles, so counters drift if you accumulate many small increments — a real issue in long simulations. The value is in the model, not the speed; large populations need a compiled language.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Turtle commands` | forward, right, left, penup, pendown, stamp |
+| `Patch commands` | ask patches, set pcolor |
+| `Agent sets` | turtles, patches, links, breeds |
+| `World settings` | resize-world, set-patch-size, tick |
+| `Plotting` | plot, histogram, autoplot |
+| `File I/O` | file-open, file-read, file-write, export-world |
+| `Random` | random, random-float, random-normal, random-seed |
+| `Lists` | map, filter, reduce, sort, n-of |
+| `HubNet` | Participatory simulation networking |
+| `BehaviourSpace` | Automated experiment runs |
 
 
 ---
@@ -29778,6 +31472,33 @@ Nim compiles to C, C++ or JavaScript, giving native performance with Python-like
 
 Nim compiles to C, C++ or JavaScript, and the C output is then compiled by GCC or Clang to machine code. Integers are fixed-width and raise `OverflowDefect` in debug builds; release builds can wrap. Strings are length-prefixed byte sequences, so `len` counts bytes — use `unicode.runeLen` for characters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `system` | Core types and procedures, echo, len, newSeq |
+| `std/strutils` | split, join, replace, strip, formatFloat |
+| `std/sequtils` | map, filter, foldl, keepIf |
+| `std/tables` | Table and OrderedTable |
+| `std/sets` | HashSet and OrderedSet |
+| `std/json` | JSON parsing and building |
+| `std/os` | Environment, paths, processes |
+| `std/osproc` | Run external commands |
+| `std/times` | Dates, times and durations |
+| `std/math` | Mathematical functions |
+| `std/re` | Regular expressions |
+| `std/asyncdispatch` | Asynchronous IO |
+| `std/threadpool` | Parallel work |
+| `std/httpclient` | HTTP client |
+| `std/asynchttpserver` | HTTP server |
+| `std/logging` | Structured logging |
+| `std/parseopt` | Command-line parsing |
+| `std/unicode` | Unicode handling |
+| `std/sugar` | Syntactic sugar macros |
+| `std/unittest` | Test framework |
+
 
 ---
 
@@ -29940,6 +31661,26 @@ Nix is a lazy, pure functional language used to describe packages and systems, s
 ## Part 7 — What the machine actually runs
 
 Nix evaluates expressions to a derivation: a build recipe whose output path is a hash of every input. That is why builds are reproducible and cacheable. Numbers are integers or doubles, and there is no arithmetic overflow check — but the language is not where the risk lies; the risk is in a floating input, which the hash prevents.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtins` | Core functions: map, filter, attrNames, readFile |
+| `lib` | Large helper library: strings, lists, attrsets, types |
+| `lib.strings` | concatStringsSep, splitString, hasPrefix |
+| `lib.lists` | map, filter, foldl', imap0, flatten |
+| `lib.attrsets` | mapAttrs, filterAttrs, genAttrs, attrByPath |
+| `lib.types` | Type definitions for options |
+| `lib.options` | mkOption, mkEnableOption, mkIf |
+| `lib.trivial` | id, const, flip, warn, versionOlder |
+| `lib.fileset` | Declarative filesystem selection |
+| `pkgs` | The nixpkgs package set |
+| `stdenv` | Standard build environment: mkDerivation |
+| `callPackage` | Call a package with dependencies injected |
+| `fetchurl / fetchgit / fetchTarball` | Fixed-output fetchers |
 
 
 ---
@@ -30125,6 +31866,23 @@ Oberon was designed together with an operating system and a compiler as one cohe
 ## Part 7 — What the machine actually runs
 
 The Oberon compiler generates machine code directly, in a few thousand lines. `INTEGER` is 32-bit two's complement and wraps. The project's point was that an entire system — compiler, OS, editor — could be understood by one person, which is why the language deliberately omits features rather than adding them.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `In` | Console input |
+| `Out` | Console output: Int, Real, String, Ln |
+| `Files` | File abstraction: Old, New, Register, Close |
+| `Texts` | Text handling for the Gadgets system |
+| `Modules` | Module loading and unloading |
+| `Dates` | Date and time |
+| `Math` | Mathematical functions |
+| `Fonts` | Font loading |
+| `Display` | Screen access |
+| `Oberon` | The system module: NEW, DISPOSE, COPY |
 
 
 ---
@@ -30313,6 +32071,25 @@ Objective-C adds Smalltalk-style message passing to C. It powered Apple apps for
 
 clang compiles Objective-C to machine code with a dynamic runtime: message sends become `objc_msgSend` calls that look up the method at run time, which is why method names are strings in the binary. `NSInteger` is pointer-sized, so 64-bit on modern Macs. Money should be `NSDecimalNumber`, not `double`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Foundation` | NSObject, NSString, NSArray, NSDictionary, NSNumber, NSDate |
+| `Foundation collections` | NSMutableArray, NSMutableDictionary, NSSet |
+| `Foundation files` | NSFileManager, NSURL, NSData |
+| `Foundation networking` | NSURLSession, NSURLRequest |
+| `Foundation concurrency` | NSOperation, NSOperationQueue, dispatch queues |
+| `Foundation formatting` | NSNumberFormatter, NSDateFormatter |
+| `UIKit` | UIView, UIViewController, UITableView, UIColor |
+| `AppKit` | NSView, NSWindow, NSApplication |
+| `Core Foundation` | CFString, CFArray, CFDictionary, memory management |
+| `Core Graphics` | CGContext, CGPath, CGAffineTransform |
+| `Grand Central Dispatch` | dispatch_async, dispatch_group, dispatch_semaphore |
+| `objc/runtime` | Class and method introspection, associated objects |
+
 
 ---
 
@@ -30489,6 +32266,28 @@ OCaml is a pragmatic functional language with an exceptionally strong module sys
 ## Part 7 — What the machine actually runs
 
 OCaml compiles to native machine code through its own back end (and to bytecode for scripts). Integers are 63-bit on a 64-bit build because one bit is reserved for the garbage collector tag — a real difference from C, and a silent wrap if you overflow. Floats are boxed or unboxed doubles; `+.` is the float addition operator.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Stdlib` | Lists, arrays, strings, hashes, buffers, printf |
+| `List / Array / String` | Collection operations |
+| `Map / Set / Hashtbl` | Ordered and hashed collections |
+| `Printf / Format` | Formatted output |
+| `Unix` | Files, processes, sockets, time |
+| `Str` | Regular expressions |
+| `Random` | Pseudo-random numbers |
+| `Sys` | Arguments, environment, exit |
+| `Filename` | Path manipulation |
+| `Lazy / Seq` | Lazy values and sequences |
+| `Thread / Mutex` | Threads with the systhreads library |
+| `Domain` | Parallel domains, OCaml 5 |
+| `Big_int / ZArith` | Arbitrary-precision integers |
+| `Yojson / Ezjsonm` | JSON, from opam |
+| `Lwt / Async / Eio` | Concurrency libraries, from opam |
 
 
 ---
@@ -30668,6 +32467,28 @@ Odin is a C-like language for modern systems work: slices, maps, `defer`, explic
 
 Odin compiles with LLVM to native machine code with no runtime and no garbage collector: memory comes from explicit allocators. Integers are fixed-width two's complement and overflow wraps silently, so `i64` in paise is the safe choice for money. Strings are 16 bytes — pointer plus length — so no null terminator and no accidental buffer overrun.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core:fmt` | println, printf, print |
+| `core:strings` | split, join, contains, trim |
+| `core:strconv` | parse_int, parse_f64, itoa, ftoa |
+| `core:os` | Files, environment, processes |
+| `core:mem` | Allocators and memory helpers |
+| `core:slice` | sort, contains, reverse |
+| `core:map` | Hash map operations |
+| `core:math` | Mathematical functions |
+| `core:time` | Timing and durations |
+| `core:sync` | Mutex, WaitGroup, atomics |
+| `core:thread` | Thread creation |
+| `core:encoding/json` | JSON marshal and unmarshal |
+| `core:net` | Sockets |
+| `core:reflect` | Runtime type information |
+| `vendor:raylib / vendor:OpenGL` | Graphics bindings |
+
 
 ---
 
@@ -30840,6 +32661,22 @@ OpenCL runs kernels across GPUs, CPUs and accelerators from any vendor. Memory s
 
 OpenCL kernels are compiled at run time by the vendor driver into the device's instruction set, and the host program builds and queues them. Floating point is IEEE-754 but `float` is only 32-bit, so accumulating large sums loses precision — use `double` if the device supports it, or integer arithmetic in paise.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Math built-ins` | sin, cos, pow, sqrt, fma, mad |
+| `Integer built-ins` | abs, min, max, clz, popcount |
+| `Geometric built-ins` | dot, cross, length, normalize, distance |
+| `Relational built-ins` | isequal, isnan, signbit, any, all |
+| `Synchronisation` | barrier, mem_fence, atomic_* |
+| `Work-item functions` | get_global_id, get_local_id, get_group_id |
+| `Image functions` | read_imagef, write_imagef, get_image_width |
+| `Async and atomics` | async_work_group_copy, atom_cmpxchg |
+| `Host API` | clCreateBuffer, clEnqueueNDRangeKernel, clFinish |
+
 
 ---
 
@@ -31008,6 +32845,25 @@ Oz unifies several paradigms around dataflow variables: a thread suspends until 
 ## Part 7 — What the machine actually runs
 
 Oz runs on the Mozart virtual machine, which implements dataflow variables and constraint stores rather than a simple stack. Integers are arbitrary precision. Concurrency is declarative: a thread blocks on an unbound variable instead of racing, which removes most of the bugs that locks exist to prevent.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base library` | Integers, floats, strings, lists, records |
+| `List module` | map, filter, foldL, sort, length |
+| `Dictionary module` | Key-value store |
+| `String module` | String manipulation |
+| `Record module` | Field access and arity |
+| `System module` | Show, print, gc, exit |
+| `OS module` | File and process access |
+| `Time module` | Delay and timing |
+| `Thread module` | Concurrency control |
+| `Space module` | Computation spaces and search |
+| `FD / finite domain` | Constraint programming over integers |
+| `Open distribution` | Distributed programming |
 
 
 ---
@@ -31196,6 +33052,28 @@ Pascal is a small, structured teaching language; Delphi extended it into a fast 
 ## Part 7 — What the machine actually runs
 
 Free Pascal and Delphi compile to native machine code, so a Pascal program runs at C-like speed. `Integer` is 16-bit in classic Pascal and 32-bit in Delphi and Free Pascal, which is a real portability trap. `Real` is a 32-bit float in classic Pascal; use `Currency` or `Decimal` in Delphi for money, or integer paise.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Core types, Write/WriteLn, ReadLn, Format, Length |
+| `SysUtils` | File and string helpers, exceptions, Format |
+| `Classes` | TObject, TList, TStream, TStrings |
+| `Generics.Collections` | TList<T>, TDictionary<K,V>, TQueue<T> |
+| `Math` | Power, Sqrt, Round, Int, Frac, trigonometric functions |
+| `DateUtils` | Date arithmetic: IncDay, DaysBetween |
+| `StrUtils` | AnsiLeftStr, PosEx, ReplaceStr |
+| `FileUtil` | Copy, move and search files |
+| `Contnrs` | Stacks, queues, object lists |
+| `IniFiles / Registry` | Configuration and registry access |
+| `Graphics` | Canvas, bitmap and drawing (VCL) |
+| `Forms / Controls` | Visual components (VCL or LCL) |
+| `DB / SQLDB` | Database access layers |
+| `Rtti` | Runtime type information |
+| `SyncObjs` | Critical sections, mutexes, events |
 
 
 ---
@@ -31490,6 +33368,30 @@ Perl has about **30 keywords** and a large set of named operators. Sigils (`$`, 
 ## Part 7 — What the machine actually runs
 
 Perl compiles the source to an **opcode tree** and walks it, so it is interpreted rather than machine-compiled. Numbers are stored as IV (integer), NV (float) or PV (string) and convert silently between them — which is convenient and the source of subtle bugs. Integers are 64-bit and overflow silently; `use bigint` switches to arbitrary precision.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `strict / warnings` | Compiler safety checks, always use both |
+| `Carp` | croak and confess for better errors |
+| `Data::Dumper` | Serialise data for debugging |
+| `File::Path / File::Basename` | Create directories, split paths |
+| `File::Temp` | Temporary files and directories |
+| `Getopt::Long` | Command-line option parsing |
+| `List::Util` | sum, min, max, first, any, all |
+| `Scalar::Util` | blessed, looks_like_number, weaken |
+| `JSON::PP` | JSON encode and decode, core module |
+| `Time::HiRes` | High-resolution time and sleep |
+| `POSIX` | Standard C library functions |
+| `Encode` | Character encoding conversion |
+| `Digest::SHA` | SHA hashes |
+| `MIME::Base64` | Base64 encoding |
+| `IO::Handle` | Object interface to file handles |
+| `Text::CSV` | CSV parsing, from CPAN |
+| `DBI` | Database access, from CPAN |
 
 ## Reading tip
 
@@ -31846,6 +33748,33 @@ PHP has about **70 keywords**. Since PHP 8, `match`, `enum`, `readonly` and `fn`
 
 PHP compiles each request to **opcodes** and runs them on the Zend VM; OPcache keeps compiled opcodes between requests and the JIT can compile hot paths. `int` is 64-bit two's complement and overflow silently becomes a float. Strings are byte arrays with a length prefix, so `strlen` counts bytes — `mb_strlen` is what you need for Devanagari or Tamil text. `float` is IEEE-754, so never use it for money; use integer paise or `bcmath`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `array functions` | array_map, array_filter, array_reduce, array_merge, usort |
+| `string functions` | strlen, str_replace, substr, explode, implode, sprintf |
+| `mbstring` | Multibyte-safe string functions for Indic text |
+| `preg` | Regular expressions: preg_match, preg_replace |
+| `json` | json_encode and json_decode |
+| `date` | DateTime, DateTimeImmutable, date formatting |
+| `file functions` | file_get_contents, file_put_contents, fopen, fwrite |
+| `SPL` | ArrayObject, SplStack, SplQueue, iterators |
+| `PDO` | Database access with prepared statements |
+| `mysqli` | MySQL-specific database access |
+| `ctype` | Character class tests |
+| `filter` | Validate and sanitise input |
+| `hash` | SHA-256 and other digests, password_hash |
+| `session` | Session handling |
+| `curl` | HTTP client extension |
+| `dom / simplexml` | XML parsing |
+| `zip` | Zip archive handling |
+| `intl` | Number, date and currency formatting per locale |
+| `random` | Modern random number generation |
+| `exceptions` | Exception and Error hierarchies |
+
 ## Reading tip
 
 Variables carry a `$` prefix and colour as variables. `->` and `::` are member and static access operators. Strings in double quotes interpolate variables, which is both a convenience and a common injection risk.
@@ -32023,6 +33952,23 @@ PL/I tried to be everything for everyone: scientific computing, business data, s
 
 PL/I compiles to machine code and its `FIXED DECIMAL` type is exact, stored as packed decimal — which is why 1960s banking code still reconciles perfectly. `FLOAT` is IEEE-754 or IBM hexadecimal floating point depending on the platform, a genuine source of cross-system differences when data moves between mainframe and modern systems.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | ABS, MAX, MIN, MOD, ROUND, TRUNC, SQRT, SUBSTR, LENGTH |
+| `String functions` | INDEX, TRANSLATE, VERIFY, REPEAT, TRIM |
+| `Conversion` | BINARY, DECIMAL, CHARACTER, BIT, PUT/GET DATA |
+| `Storage control` | ALLOCATE, FREE, RELEASE, BASED, CONTROLLED |
+| `File I/O` | OPEN, CLOSE, READ, WRITE, REWRITE, DELETE |
+| `Stream I/O` | PUT, GET, PUT SKIP, PUT EDIT |
+| `Condition handling` | ON units, SIGNAL, REVERT |
+| `Multitasking` | EVENT, WAIT, TASK, CALL with TASK |
+| `List processing` | BEGINLOC, LOCATE, ALLOCATE for list items |
+| `Preprocessor` | %INCLUDE, %DECLARE, %REPLACE, %IF |
+
 
 ---
 
@@ -32192,6 +34138,29 @@ PL/SQL runs inside the Oracle database: blocks, procedures, packages, triggers a
 
 PL/SQL compiles to Oracle's own bytecode (DIANA and then p-code) and runs inside the database server, so a loop that touches a table costs no network round trips. `NUMBER` is exact decimal, which is why Oracle financial systems reconcile — while `BINARY_FLOAT` is IEEE-754 and will not. `COMMIT` inside a procedure is a design decision, not a detail.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `DBMS_OUTPUT` | put_line and debug output |
+| `DBMS_SQL` | Dynamic SQL execution |
+| `DBMS_LOB` | Large object manipulation |
+| `DBMS_RANDOM` | Random numbers and strings |
+| `DBMS_UTILITY` | Timing, formatting, dependency analysis |
+| `DBMS_APPLICATION_INFO` | Set module and action for monitoring |
+| `DBMS_LOCK` | User-defined locks and sleep |
+| `UTL_FILE` | Read and write operating-system files |
+| `UTL_HTTP` | HTTP requests from the database |
+| `UTL_MAIL / APEX_MAIL` | Send email |
+| `UTL_I18N` | Character set and language utilities |
+| `DBMS_SCHEDULER` | Schedule jobs in the database |
+| `DBMS_STATS` | Gather optimiser statistics |
+| `DBMS_ASSERT` | Validate SQL identifiers |
+| `JSON functions` | JSON_VALUE, JSON_QUERY, JSON_TABLE |
+| `Analytic functions` | ROW_NUMBER, RANK, LAG, LEAD, LISTAGG |
+
 
 ---
 
@@ -32343,6 +34312,25 @@ PostScript describes printed pages as programs: coordinates, curves and text dra
 ## Part 7 — What the machine actually runs
 
 PostScript is interpreted by a raster image processor (RIP) in the printer or by Ghostscript, which executes the program and produces a bitmap or PDF. Coordinates are real numbers in points, and a page is 72 points per inch — so a 1-point rounding error is visible in print. There is no floating-point safety net: every coordinate is a double.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Graphics operators` | moveto, lineto, curveto, arc, closepath, fill, stroke |
+| `Text operators` | show, ashow, widthshow, charpath, setfont, findfont |
+| `State operators` | gsave, grestore, setlinewidth, setgray, setrgbcolor |
+| `Path construction` | newpath, moveto, rlineto, rcurveto, rectclip |
+| `Coordinate system` | translate, rotate, scale, concat |
+| `Dictionary operators` | dict, begin, end, def, load, where, undef |
+| `Stack operators` | dup, pop, exch, roll, index, clear, count |
+| `String operators` | length, get, put, getinterval, putinterval, search |
+| `File operators` | file, read, write, closefile, run, print |
+| `Page operators` | showpage, setpagedevice, erasepage |
+| `Image operators` | image, colorimage, imagemask |
+| `Error handling` | stopped, stop, errordict, handleerror |
 
 
 ---
@@ -32616,6 +34604,25 @@ PowerShell has about **35 keywords**. Cmdlets follow the Verb-Noun convention an
 
 PowerShell compiles scripts to an **expression tree** and interprets it; it runs on .NET, so numbers are Int32, Int64, Double or Decimal objects, not machine words. The pipeline passes objects, not text, which is why filtering by property is faster and safer than parsing strings. `decimal` is the exact type for money.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.PowerShell.Core` | Get-Command, Get-Help, Import-Module, Invoke-Command |
+| `Microsoft.PowerShell.Management` | Get-ChildItem, Get-Content, Set-Location, Remove-Item |
+| `Microsoft.PowerShell.Utility` | Write-Output, Select-Object, Sort-Object, ConvertTo-Json |
+| `Microsoft.PowerShell.Security` | Get-Credential, ConvertTo-SecureString |
+| `PSReadLine` | Line editing and history |
+| `Pester` | Test framework |
+| `PSReadLine / PSFramework` | Console experience and framework helpers |
+| `Az / AzureRM` | Azure resource management |
+| `Microsoft.Graph` | Microsoft 365 and Entra management |
+| `ActiveDirectory` | On-premises directory management |
+| `SqlServer` | SQL Server administration |
+| `ThreadJob / PSThreadJob` | Background jobs |
+
 ## Reading tip
 
 Variables start with `$`; cmdlet names use Verb-Noun and colour as functions. Comparison operators are words (`-eq`, `-ne`, `-gt`), not symbols — that is the biggest adjustment for Unix users.
@@ -32799,6 +34806,26 @@ Processing wraps Java in a sketch model: `setup()` runs once and `draw()` runs e
 ## Part 7 — What the machine actually runs
 
 Processing compiles to Java bytecode and runs on the JVM, so `int` is 32-bit two's complement and `float` is 32-bit IEEE-754 — noticeably less precise than a double, which shows up as jitter in long-running animations. p5.js runs the same sketch in JavaScript, where every number is a double, so behaviour differs subtly between the two.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core` | size, draw, setup, frameRate, noLoop, redraw |
+| `Shape` | rect, ellipse, line, triangle, beginShape, vertex |
+| `Colour` | fill, stroke, noFill, colorMode, lerpColor |
+| `Transform` | translate, rotate, scale, pushMatrix, popMatrix |
+| `Typography` | text, textSize, textFont, textAlign, loadFont |
+| `Image` | loadImage, image, tint, filter, save |
+| `Input` | mouseX, mouseY, keyPressed, mousePressed |
+| `Math` | random, map, constrain, dist, lerp, noise |
+| `Data` | loadStrings, loadTable, loadJSONObject, loadXML |
+| `Time` | millis, second, minute, hour, day |
+| `Sound` | Minim library: audio playback and analysis |
+| `Video` | Video library: capture and playback |
+| `3D` | P3D renderer: translate, rotate, box, sphere |
 
 
 ---
@@ -33078,6 +35105,25 @@ Prolog has no keyword list in the usual sense: the language is built from a hand
 
 Prolog is interpreted or compiled to a Warren Abstract Machine (WAM) instruction set, then executed with a trail for backtracking. There are no machine integers in the usual sense: arithmetic is evaluated only inside `is`, `/2` or comparison, so `X = 1 + 2` binds the term rather than computing 3 — a distinction that confuses every beginner once.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `built-in predicates` | assert, retract, findall, bagof, setof, member |
+| `List predicates` | append, length, reverse, nth0, nth1, last |
+| `Arithmetic` | is, =:=, =\=, <, >, between, succ |
+| `Type tests` | atom, number, var, nonvar, ground, is_list |
+| `Term construction` | functor, arg, =.., copy_term, term_variables |
+| `Input and output` | write, writeln, read, format, nl |
+| `Atom and string` | atom_codes, atom_chars, atom_number, string_concat |
+| `Database` | clause, assertz, retractall, dynamic, discontiguous |
+| `Exceptions` | catch, throw, error |
+| `Modules` | use_module, module, export |
+| `Constraint libraries` | clpfd, clpr, clpb for constraint solving |
+| `Definite clause grammars` | DCG notation for parsing |
+
 ## Reading tip
 
 Atoms are lowercase, variables uppercase — the single most important visual rule. `_` is an anonymous variable; `_Name` is a named one that you promise not to use.
@@ -33256,6 +35302,27 @@ PureScript compiles to readable JavaScript with Haskell-style types: purity, typ
 ## Part 7 — What the machine actually runs
 
 PureScript compiles to JavaScript, so the runtime semantics are JavaScript's: `Int` is a 32-bit integer because the generated code uses `| 0` to force it, and `Number` is an IEEE-754 double. That deliberate mapping is why PureScript integer arithmetic wraps at 2^31 rather than being exact — a difference from Haskell worth remembering.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core type classes and operators |
+| `Data.Maybe / Data.Either` | Optional and sum types |
+| `Data.Array` | Immutable arrays with efficient operations |
+| `Data.List` | Linked lists |
+| `Data.Map / Data.Set` | Ordered collections |
+| `Data.String` | String manipulation |
+| `Data.Int / Data.Number` | Integers and doubles |
+| `Effect` | Synchronous side effects |
+| `Effect.Aff` | Asynchronous effects |
+| `Effect.Console` | Console output |
+| `Control.Monad` | Monadic combinators |
+| `Data.Traversable / Foldable` | Traverse and fold any structure |
+| `Data.Argonaut` | JSON parsing and encoding |
+| `Test.Assert / Test.Spec` | Testing |
 
 
 ---
@@ -33657,6 +35724,77 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 
 Source `.py` → compiled to **bytecode** (`.pyc`) → executed by the CPython virtual machine. Bytecode is a stack machine's instruction list: `LOAD_FAST`, `BINARY_OP`, `CALL`, `RETURN_VALUE`. Numbers are objects with a type tag; an `int` is stored as a sign plus an array of 30-bit digits, which is why Python integers never overflow and why they are slower than C `int`. Floats are C doubles, so `0.1 + 0.2 != 0.3` — the same IEEE-754 behaviour as every other mainstream language.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `os` | Files, environment, processes |
+| `sys` | Interpreter state, argv, exit |
+| `pathlib` | Object-oriented filesystem paths |
+| `json` | Encode and decode JSON |
+| `csv` | Read and write CSV files |
+| `sqlite3` | Embedded SQL database |
+| `datetime` | Dates, times, time zones, durations |
+| `math` | Scalar maths functions and constants |
+| `random` | Pseudo-random numbers and choices |
+| `statistics` | Mean, median, variance |
+| `decimal` | Exact decimal arithmetic, use for money |
+| `fractions` | Exact rational numbers |
+| `re` | Regular expressions |
+| `collections` | Counter, defaultdict, deque, OrderedDict |
+| `itertools` | Iterators for combinatorics and chaining |
+| `functools` | lru_cache, partial, reduce, wraps |
+| `typing` | Type hints: Optional, Protocol, Generic |
+| `dataclasses` | Boilerplate-free data classes |
+| `enum` | Named constant sets |
+| `abc` | Abstract base classes |
+| `contextlib` | Context managers and suppress |
+| `copy` | Shallow and deep copy |
+| `heapq` | Priority queue on a list |
+| `bisect` | Binary search in a sorted list |
+| `array` | Compact numeric arrays |
+| `queue` | Thread-safe queues |
+| `io` | Streams and in-memory buffers |
+| `struct` | Pack and unpack binary data |
+| `logging` | Structured application logging |
+| `unittest` | Built-in test framework |
+| `argparse` | Command-line argument parsing |
+| `subprocess` | Run external programs |
+| `threading` | Threads and locks |
+| `multiprocessing` | Process-based parallelism |
+| `asyncio` | Async I/O and event loop |
+| `concurrent.futures` | Thread and process pools |
+| `socket` | Raw network sockets |
+| `ssl` | TLS wrappers for sockets |
+| `http.client` | Low-level HTTP client |
+| `urllib` | URL handling and requests |
+| `hashlib` | SHA, MD5 and other digests |
+| `hmac` | Keyed message authentication |
+| `secrets` | Cryptographically strong random values |
+| `base64` | Base64 encoding |
+| `gzip` | Gzip compression |
+| `zipfile` | Read and write zip archives |
+| `tarfile` | Read and write tar archives |
+| `tempfile` | Temporary files and directories |
+| `shutil` | High-level file operations |
+| `glob` | Filename pattern matching |
+| `time` | Clock, sleep, timestamps |
+| `uuid` | Universally unique identifiers |
+| `pickle` | Serialise Python objects |
+| `configparser` | INI-style configuration files |
+| `email` | Build and parse email messages |
+| `smtplib` | Send mail over SMTP |
+| `importlib` | Dynamic import and reload |
+| `traceback` | Formatted stack traces |
+| `warnings` | Issue and filter warnings |
+| `platform` | Operating system and interpreter facts |
+| `xml.etree.ElementTree` | XML parsing and building |
+| `html` | Escape and unescape HTML |
+| `unicodedata` | Unicode character properties |
+| `venv` | Virtual environments |
+
 ## Reading tip
 
 Built-ins such as `print`, `len`, `range`, `dict` are functions, not keywords — they colour as function calls. Decorators (`@property`) get their own token. Comments (`#`), strings (including f-strings) and numbers each have a distinct colour.
@@ -33833,6 +35971,23 @@ q is the language of kdb+, a columnar time-series database. Tables are first-cla
 
 q is interpreted with vector primitives written in C, and the database keeps columns in contiguous arrays so a scan over a billion rows is memory-bandwidth bound. Integers are 64-bit and floats are IEEE-754. Money in kdb+ is usually stored as an integer number of paise, because a float column will not reconcile.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Q functions` | sum, avg, max, min, count, first, last, distinct |
+| `Table operations` | select, exec, update, delete, xasc, xdesc |
+| `Joins` | lj, ij, uj, aj, ej for table joins |
+| `String functions` | sv, vs, ss, upper, lower, trim |
+| `Date and time` | date, time, timestamp types and casts |
+| `File I/O` | read0, read1, save, load, hopen |
+| `IPC` | : for handle-based messaging between processes |
+| `Namespace` | dictionaries and contexts for scoping |
+| `Adverbs` | ' / \ each, over, scan |
+| `Attributes` | sorted, unique, parted, grouped |
+
 
 ---
 
@@ -33998,6 +36153,23 @@ Q# describes quantum operations: allocate qubits, apply gates, measure. It runs 
 ## Part 7 — What the machine actually runs
 
 Q# is not compiled to machine code for a CPU: the compiler produces a quantum instruction trace that a simulator or hardware backend executes. Qubits are not variables you can copy, and measurement collapses state — which is why the language has `use`, `borrow` and adjoint generation rather than ordinary assignment.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.Quantum.Intrinsic` | H, X, Y, Z, CNOT, M for gates and measurement |
+| `Microsoft.Quantum.Measurement` | MResetZ, Measure, MResetEachZ |
+| `Microsoft.Quantum.Canon` | ApplyToEach, Controlled, Adjoint helpers |
+| `Microsoft.Quantum.Math` | Sin, Cos, Sqrt, PI, IntAsDouble |
+| `Microsoft.Quantum.Arithmetic` | Adders, comparators, phase estimation |
+| `Microsoft.Quantum.Preparation` | State preparation routines |
+| `Microsoft.Quantum.Diagnostics` | DumpMachine, AssertQubit, CheckZero |
+| `Microsoft.Quantum.Random` | Random numbers using qubits |
+| `Microsoft.Quantum.Convert` | Type conversions |
+| `Microsoft.Quantum.Arrays` | ElementAt, Most, Rest, Zipped |
 
 
 ---
@@ -34274,6 +36446,27 @@ R has about **20 reserved words**. Almost everything else — `mean`, `sum`, `da
 
 R is interpreted on top of a C and Fortran core; vectorised operations run in compiled code, which is why a loop is slow and `sum(x)` is fast. All numbers are doubles unless you write `L`, so `identical(1, 1L)` is FALSE. Missing data is a first-class value: `NA` propagates through arithmetic, and `is.na()` is the test you will write most.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Vector, list, data.frame, apply family, arithmetic |
+| `stats` | lm, glm, t.test, aov, predict, distributions |
+| `utils` | head, str, read.csv, install.packages, help |
+| `methods` | S4 classes and generic functions |
+| `graphics / grDevices` | Base plotting and device output |
+| `datasets` | Built-in example datasets |
+| `MASS` | Modern applied statistics: glm.nb, mvrnorm |
+| `Matrix` | Sparse and dense matrix classes |
+| `survival` | Survival analysis |
+| `lattice` | Trellis graphics |
+| `nlme` | Mixed-effects models |
+| `parallel` | mclapply and cluster support |
+| `splines` | Spline bases for models |
+| `tools` | Package development helpers |
+
 ## Reading tip
 
 Indexing starts at 1 and uses `[ ]`; `[[ ]]` extracts a single element. `<-` is the token to look for when tracing where a value comes from.
@@ -34463,6 +36656,29 @@ Racket is built for language creation: `#lang` chooses a dialect and macros let 
 ## Part 7 — What the machine actually runs
 
 Racket compiles to bytecode and JIT-compiles hot code to machine code. Integers are exact and arbitrary precision; a decimal literal like `3.14` is an inexact double, which is why Racket money code writes `#e3.14` or uses integers. Contracts can guard module boundaries and are checked at run time, catching errors that other languages leave to production.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `racket/base` | Core language: define, lambda, cond, struct |
+| `racket/list` | map, filter, foldl, sort, remove-duplicates |
+| `racket/string` | split, join, trim, replace, format |
+| `racket/hash` | Hash tables |
+| `racket/set` | Sets |
+| `racket/match` | Pattern matching with match |
+| `racket/contract` | Contracts on functions and modules |
+| `racket/class` | Object system |
+| `racket/port` | Input and output ports |
+| `racket/file` | File and directory operations |
+| `racket/path` | Path manipulation |
+| `racket/system` | Processes and environment |
+| `racket/json` | JSON parsing and writing |
+| `racket/cmdline` | Command-line parsing |
+| `racket/async-channel` | Async channels |
+| `racket/place` | Parallel places |
 
 
 ---
@@ -34664,6 +36880,26 @@ Raku is a large, expressive language with built-in grammars, junctions and lazy 
 
 Raku runs on the MoarVM or the JVM; MoarVM compiles to bytecode and JIT-compiles hot paths. Decimal literals are exact rationals by default, so `0.1 + 0.2 == 0.3` is true — a genuine improvement over IEEE-754 for money, at a performance cost. Grammars are first-class objects, which makes parsing a language feature rather than a library.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CORE` | Built-in functions and operators on all types |
+| `Grammar` | grammar, token, rule, regex for parsing |
+| `Regex` | Regex syntax with named captures and grammars |
+| `Supply / Channel` | Reactive and concurrent streams |
+| `Promise` | Asynchronous results |
+| `IO::Path` | File and directory objects |
+| `DateTime` | Dates, times and durations |
+| `Hash / Array / Set` | Collection types and operations |
+| `Str / Int / Rat / Num` | Numeric and string types |
+| `Junction` | Any, all, one, none for set-like comparisons |
+| `NativeCall` | Bind to C libraries |
+| `Test` | Built-in test functions |
+| `Telemetry / Log` | Instrumentation |
+
 
 ---
 
@@ -34850,6 +37086,22 @@ REBOL is built on the idea that code and data share one block structure, with ma
 
 REBOL is interpreted and famously self-contained: the whole runtime, GUI included, fitted in about a megabyte. It has a native money type with exact decimal arithmetic, which is rare and genuinely useful — `$1,180.00 * 2` stays exact rather than drifting the way a float would.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Series functions` | append, insert, remove, find, copy, sort |
+| `String functions` | uppercase, lowercase, trim, replace, split |
+| `Block functions` | foreach, repeat, loop, while, forall |
+| `Math functions` | add, subtract, multiply, divide, power, random |
+| `File functions` | read, write, exists?, delete, make-dir |
+| `Network functions` | read http://, write, open for ports |
+| `GUI dialect` | view with VID layout dialect |
+| `Parse dialect` | parse for grammar-based matching |
+| `Object functions` | make object!, context, in, bind |
+
 
 ---
 
@@ -35017,6 +37269,23 @@ Rexx was designed so non-programmers could write useful scripts: everything is a
 ## Part 7 — What the machine actually runs
 
 Rexx is interpreted, and its numbers are decimal strings evaluated to arbitrary precision — so `0.1 + 0.2` is exactly `0.3`, which makes it unusually safe for money. `NUMERIC DIGITS` controls precision and rounding. On z/OS it is the standard automation language, driving batch jobs and system commands.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `String functions` | LENGTH, SUBSTR, POS, WORDS, WORD, TRANSLATE, UPPER |
+| `Arithmetic functions` | ABS, MAX, MIN, TRUNC, FORMAT |
+| `Conversion` | C2D, D2C, C2X, X2C, B2X, X2B |
+| `PARSE` | Template-based string splitting |
+| `File I/O` | LINEIN, LINEOUT, CHARIN, CHAROUT, STREAM |
+| `System` | ADDRESS, SYSCALL, SYSTEM, VALUE |
+| `Date and time` | DATE, TIME |
+| `Variable functions` | VALUE, SYMBOL, DROP, PROCEDURE, EXPOSE |
+| `Error handling` | SIGNAL, CALL ON ERROR, TRACE |
+| `Stack` | PUSH, QUEUE, PULL, MAKEBUF |
 
 
 ---
@@ -35197,6 +37466,23 @@ Ring aims to be small and practical: one language for console, GUI, web and mobi
 
 Ring compiles the source to bytecode and runs it on its own small VM, with an option to generate a standalone executable. Numbers are 64-bit integers or doubles. The language's design goal is a short learning curve and a tiny footprint, not speed — heavy computation belongs elsewhere.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core functions` | see, put, give, len, add, del, find, sort |
+| `String functions` | upper, lower, left, right, substr, strcmp |
+| `Math functions` | sin, cos, tan, sqrt, pow, random, ceil, floor |
+| `List functions` | add, del, find, min, max, sum, sort |
+| `File functions` | fopen, fread, fwrite, fclose, read, write |
+| `Object system` | new, class, package, this |
+| `GUI library` | window, button, textbox, listbox, event loop |
+| `Web library` | Ring web server and MVC |
+| `Database` | ODBC and SQLite access |
+| `Serial port` | Serial communication functions |
+
 
 ---
 
@@ -35368,6 +37654,25 @@ Roc aims to combine Elm-style ergonomics with native performance: a pure functio
 
 Roc compiles through LLVM to native machine code, with memory managed by reference counting that the compiler inserts. `I64` is two's complement and **panics on overflow** rather than wrapping, which is a deliberate safety choice; `Dec` is an exact decimal type for money. Effects come from the platform, so a pure function can never do I/O by accident.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Str` | String type with concat, split, count_utf8_bytes |
+| `List` | map, keep_if, walk, sum, sort |
+| `Dict` | Key-value map |
+| `Set` | Unique values |
+| `Result` | Ok or Err |
+| `Num` | Numeric helpers: to_str, abs, compare |
+| `Bool` | Boolean values |
+| `Box` | Heap-allocated value |
+| `Json` | JSON parsing and serialisation |
+| `Path / File` | File access, from the basic-cli platform |
+| `Cmd` | Command-line arguments and output |
+| `Task` | Asynchronous effects |
+
 
 ---
 
@@ -35521,6 +37826,23 @@ RPG is IBM's report program generator for business data on midrange systems. Fre
 ## Part 7 — What the machine actually runs
 
 RPG compiles to machine code on IBM i (or to Java on the JVM in some modes). Packed decimal arithmetic is exact, which is why RPG financial code reconciles to the paisa. Character data is EBCDIC on the system, so moving data to a modern database requires an explicit conversion.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | %CHAR, %DEC, %TRIM, %SUBST, %LEN, %FOUND, %EOF |
+| `String operations` | %SCAN, %CHECK, %REPLACE, %XLATE |
+| `Date functions` | %DATE, %DAYS, %MONTHS, %DIFF, %TIMESTAMP |
+| `File operations` | READ, CHAIN, WRITE, UPDATE, DELETE, SETLL, READE |
+| `Data structures` | dcl-ds with overlays and qualified fields |
+| `Subprocedures` | dcl-proc, dcl-pi, return values |
+| `Error handling` | monitor, on-error, endmon |
+| `Program calls` | CALLP and CALLB for procedures |
+| `Embedded SQL` | EXEC SQL for set-based database access |
+| `Printer files` | report layout with O-specs or DDS |
 
 
 ---
@@ -35811,6 +38133,37 @@ Ruby has about **41 keywords**. Most control flow is a method call or a modifier
 ## Part 7 — What the machine actually runs
 
 Ruby compiles the source to **YARV bytecode** and runs it on a stack virtual machine; YJIT compiles hot paths to machine code. Integers are arbitrary precision, so they never overflow. Strings are mutable and carry an encoding — mixing encodings is a common source of errors when processing Indic text.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Kernel` | puts, gets, require, raise, Integer, Array |
+| `Enumerable` | map, select, reduce, each_with_object, group_by |
+| `String / Symbol` | Text and interned names |
+| `Array / Hash / Set` | Collections with rich methods |
+| `File / IO` | Read, write, iterate files |
+| `FileUtils` | copy, move, mkdir_p, rm_rf |
+| `Pathname` | Object-oriented paths |
+| `json` | Parse and generate JSON |
+| `yaml` | Parse and generate YAML |
+| `csv` | Read and write CSV |
+| `net/http` | HTTP client |
+| `uri` | URL parsing and encoding |
+| `date / time` | Dates, times and durations |
+| `securerandom` | Random tokens and UUIDs |
+| `digest` | SHA-256 and other hashes |
+| `logger` | Application logging |
+| `optparse` | Command-line option parsing |
+| `tempfile` | Temporary files |
+| `open3` | Run external commands and capture output |
+| `benchmark` | Measure elapsed time |
+| `thread / monitor` | Threads and synchronisation |
+| `socket` | Raw network sockets |
+| `erb` | Embedded Ruby templating |
+| `set` | Set collection |
 
 ## Reading tip
 
@@ -36224,6 +38577,43 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 `rustc` compiles through LLVM to machine code with no runtime and no garbage collector: ownership is enforced at compile time and then disappears from the binary. Integer overflow **panics in debug builds** and wraps in release, which is a deliberate safety choice. `usize` is pointer-sized and is what you use to index. Strings are UTF-8 bytes, so `s.len()` is bytes, not characters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std::collections` | Vec, HashMap, BTreeMap, HashSet, VecDeque |
+| `std::io` | Read, Write, BufReader, stdin and stdout |
+| `std::fs` | read_to_string, write, File, metadata, read_dir |
+| `std::path` | Path and PathBuf |
+| `std::thread` | spawn, join, sleep, scoped threads |
+| `std::sync` | Mutex, RwLock, Arc, mpsc channels, OnceLock |
+| `std::time` | Instant, Duration, SystemTime |
+| `std::fmt` | Display, Debug, format! and write! |
+| `std::error` | Error trait and Box<dyn Error> |
+| `std::option / std::result` | Option and Result combinators |
+| `std::iter` | Iterator, IntoIterator, adapters and consumers |
+| `std::mem` | swap, take, replace, size_of |
+| `std::ptr` | Raw pointer operations |
+| `std::slice / std::str` | Slices and string slices with their methods |
+| `std::vec / std::string` | Vec and String types |
+| `std::boxed` | Box for heap allocation |
+| `std::rc / std::cell` | Single-threaded shared and interior mutability |
+| `std::env` | args, vars, current_dir |
+| `std::process` | Command, exit, Child |
+| `std::net` | TcpListener, TcpStream, UdpSocket |
+| `std::num` | Integer and float traits, NonZero types |
+| `std::cmp` | Ordering, min, max, comparison traits |
+| `std::hash` | Hash and Hasher traits |
+| `std::convert` | From, Into, TryFrom, AsRef |
+| `std::default` | Default trait |
+| `std::marker` | Send, Sync, Sized, PhantomData |
+| `std::ops` | Add, Mul, Index and other operator traits |
+| `std::alloc` | Allocator API |
+| `std::any` | TypeId and downcasting |
+| `std::panic` | Panic hooks and payloads |
+
 ## Reading tip
 
 Macros (`println!`, `vec!`) colour like functions with a `!` marker. Lifetimes (`'a`) and attributes (`#[derive]`) get their own tokens. `->`, `::`, `=>` and `?` are operators worth watching.
@@ -36403,6 +38793,25 @@ SAS is a statistical analysis system built around data steps and procedures. It 
 ## Part 7 — What the machine actually runs
 
 SAS compiles data steps and procedures into its own internal machine and runs them, storing datasets in a proprietary binary format with fixed-width numerics. All numbers are IEEE-754 doubles, so money should be handled with formats and explicit rounding — which is why regulated SAS code writes `round(x, 0.01)` everywhere.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base SAS` | Data step, procedures, formats and informats |
+| `PROC MEANS / FREQ / SORT` | Summary statistics, counts, ordering |
+| `PROC SQL` | SQL access to SAS datasets |
+| `PROC REG / LOGISTIC / GLM` | Regression and modelling |
+| `PROC TRANSPOSE / IMPORT / EXPORT` | Data reshaping and file exchange |
+| `SAS macro` | %macro, %let, %if, %do for code generation |
+| `SAS functions` | substr, scan, put, input, today, intck |
+| `Formats and informats` | Display and read values with formats |
+| `ODS` | Output delivery: HTML, PDF, RTF |
+| `SAS/STAT` | Statistical modelling procedures |
+| `SAS/GRAPH` | Graphics and plotting |
+| `SAS/ACCESS` | Read external databases |
 
 
 ---
@@ -36714,6 +39123,29 @@ Scala 3 has about **40 keywords** plus soft keywords such as `given`, `using`, `
 
 Scala compiles to **JVM bytecode** (or JavaScript and native via Scala.js and Scala Native). Because it runs on the JVM, `Int` is 32-bit two's complement with silent overflow and `Double` is IEEE-754 — `BigDecimal` is the correct type for currency. Immutable collections and pattern matching are compile-time features; at run time they are ordinary classes and `instanceof` checks.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `scala.collection` | List, Vector, Map, Set and transformations |
+| `scala.Option` | Some or None |
+| `scala.Either` | Left or Right |
+| `scala.util.Try` | Success or Failure |
+| `scala.util` | Using, Random, control abstractions |
+| `scala.concurrent` | Future, Promise, ExecutionContext |
+| `scala.concurrent.duration` | Finite and infinite durations |
+| `scala.math` | Numeric functions and constants |
+| `scala.io` | Source for reading text |
+| `scala.sys` | Process and environment |
+| `scala.collection.immutable` | Persistent collections |
+| `scala.collection.mutable` | Mutable collections |
+| `scala.util.matching` | Regex |
+| `scala.util.control` | NonFatal, breakable |
+| `scala.jdk` | Collection converters between Scala and Java |
+| `java.* (JVM)` | Full Java library through interop |
+
 ## Reading tip
 
 `=>` is both a lambda arrow and a type mapping; `<-` is used in for-comprehensions. Scala 3's significant indentation means block structure is visible only through indentation and `end`.
@@ -36875,6 +39307,26 @@ Scheme is a minimalist Lisp: a tiny core, lexical scoping, proper tail calls and
 
 Scheme implementations compile to bytecode or native code (Chez compiles to machine code). Integers are exact and arbitrary precision by default, and a decimal literal is inexact. Proper tail calls are guaranteed, so a recursive loop runs in constant stack — which is why recursion replaces iteration in idiomatic Scheme.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Core forms: define, lambda, if, set!, let |
+| `list` | car, cdr, cons, map, filter, append, length |
+| `string` | string-append, substring, string->list, format |
+| `vector` | Fixed-size arrays with vector-ref and vector-set! |
+| `char` | Character predicates and conversion |
+| `number` | Arithmetic, exact and inexact numbers |
+| `port` | Input and output ports |
+| `file` | File operations |
+| `hash-table` | Hash tables, R6RS and later |
+| `control` | call/cc, dynamic-wind, values |
+| `process-context` | Command line and environment |
+| `read / write` | Reading and printing Scheme data |
+| `syntax-rules` | Macro definitions |
+
 
 ---
 
@@ -37028,6 +39480,24 @@ Scratch is a visual, block-based language for learners. There is no text syntax:
 
 Scratch runs on a JavaScript VM (scratch-vm) in the browser, so numbers are IEEE-754 doubles and `0.1 + 0.2` shows `0.30000000000000004` in a variable monitor. Blocks are stored as JSON, not text. Colour is semantic by category: motion blue, looks purple, sound pink, events yellow, control orange, sensing light blue, operators green, variables orange-red, my blocks pink.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Motion blocks` | move, turn, go to, glide, point in direction |
+| `Looks blocks` | say, think, switch costume, change size, show |
+| `Sound blocks` | play sound, set volume, tempo |
+| `Events blocks` | when flag clicked, when key pressed, broadcast |
+| `Control blocks` | wait, repeat, forever, if, clone, stop |
+| `Sensing blocks` | touching, key pressed, mouse position, timer, ask |
+| `Operators blocks` | arithmetic, comparison, and/or/not, join, letter of |
+| `Variables blocks` | set, change, show, hide |
+| `List blocks` | add, delete, item, length, contains, sort |
+| `My Blocks` | Custom procedures with inputs |
+| `Extensions` | pen, music, video sensing, text to speech, translate |
+
 
 ---
 
@@ -37170,6 +39640,23 @@ Self removed classes entirely: objects are cloned and extended, and everything i
 ## Part 7 — What the machine actually runs
 
 The Self VM was a landmark in virtual machine design: it inlined message sends into direct calls and deoptimised when the receiver changed, which is the technique every modern JavaScript engine uses today. Numbers are tagged so small integers need no allocation. The language is history, but the machinery runs in your browser.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root object with clone, copy, isNil |
+| `Traits` | clonable, identity, comparable, ordered |
+| `Collections` | vector, list, set, dictionary |
+| `Block` | Closures with value, whileTrue, loop |
+| `Number` | Arithmetic on integers and floats |
+| `String` | Text manipulation |
+| `Morph` | Morphic UI: graphical objects and layout |
+| `Outliner` | Object browser for the live system |
+| `Transporter` | Module loading and saving |
+| `Lobby` | Global namespace |
 
 
 ---
@@ -37336,6 +39823,20 @@ Simula introduced classes, objects, inheritance and coroutines for discrete-even
 
 Simula compiles to machine code through its own compiler. Its lasting contribution is not performance but structure: classes, objects, inheritance and the `inner` mechanism that made subclass behaviour composable. Coroutines, used for simulation, are the direct ancestor of modern async and generators.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard classes` | Simulation, Process, Link, Linkage, Head |
+| `Simulation` | Discrete-event scheduling with hold and activate |
+| `Text` | Text variables and string operations |
+| `Infile / Outfile` | File input and output |
+| `Sysout` | Console output |
+| `Basic types` | Integer, Real, Boolean, Character, Name |
+| `Arrays` | Multi-dimensional arrays with bounds checking |
+
 
 ---
 
@@ -37490,6 +39991,27 @@ In Smalltalk everything is an object and computation is messages sent to objects
 ## Part 7 — What the machine actually runs
 
 Smalltalk compiles each method to bytecode and runs it on a virtual machine, with a JIT for hot methods; the whole program state lives in a saved image. Integers are tagged and promote to arbitrary precision on overflow, so they never wrap. Money arithmetic can use `Fraction` or `ScaledDecimal`, both exact — a real advantage over float-based languages.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root of the class hierarchy |
+| `Magnitude` | Numbers, characters, dates with comparison |
+| `Collection` | Array, OrderedCollection, Set, Dictionary, Bag |
+| `Stream` | Read and write streams over collections |
+| `BlockClosure` | Blocks with value, whileTrue, collect |
+| `Number` | Integer, Fraction, Float, ScaledDecimal |
+| `String / Symbol` | Text and interned names |
+| `Date / Time` | Date, Time, DateAndTime, Duration |
+| `File` | File and directory streams |
+| `Transcript` | Standard output stream |
+| `Morphic` | Direct-manipulation UI framework in Pharo |
+| `Seaside` | Web framework, from Pharo contribs |
+| `Announcements` | Event notification framework |
+| `Task / Semaphore` | Processes and synchronisation |
 
 
 ---
@@ -37652,6 +40174,20 @@ SNOBOL made pattern matching the central language construct, decades before regu
 ## Part 7 — What the machine actually runs
 
 SNOBOL is interpreted, with patterns as first-class values evaluated by a backtracking matcher — the direct ancestor of the regex engines you use today. Strings are the primary type and numbers are secondary, which is why it reads as a text language rather than a numeric one.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Pattern primitives` | ARB, BAL, BREAK, FAIL, FENCE, LEN, POS, RPOS, SPAN |
+| `String functions` | SIZE, DUPL, REPLACE, TRIM, SUBSTR |
+| `Conversion` | CHAR, CODE, EVAL, INTEGER, REAL |
+| `Input and output` | INPUT, OUTPUT, TERMINAL |
+| `Arrays` | TABLE and ARRAY for structured data |
+| `Program control` | DEFINE, RETURN, FRETURN, NRETURN, FAIL, SUCCEED |
+| `Debugging` | TRACE, DUMP |
 
 
 ---
@@ -37949,6 +40485,21 @@ Solidity has about **90 keywords**. Types are fixed-width because the EVM works 
 ## Part 7 — What the machine actually runs
 
 Solidity compiles to **EVM bytecode**, which runs on a 256-bit stack machine — every integer is a 256-bit word, which is why `uint256` is the default and why `uint8` arithmetic still costs a full word. There is no floating point at all: money is integer wei, and percentages are done in basis points. Arithmetic is checked since 0.8 and reverts on overflow; before that, overflow wrapped silently and caused real losses.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | require, assert, revert, keccak256, ecrecover |
+| `Global objects` | msg, block, tx, address, type |
+| `ABI encoding` | abi.encode, abi.decode, abi.encodePacked |
+| `Address methods` | call, staticcall, delegatecall, balance, transfer |
+| `Cryptography` | keccak256, sha256, ripemd160, ecrecover |
+| `Units` | wei, gwei, ether, seconds, minutes, days |
+| `OpenZeppelin (de facto)` | ERC20, ERC721, Ownable, ReentrancyGuard |
+| `Math` | SafeMath historically; checked arithmetic since 0.8 |
 
 ## Reading tip
 
@@ -38285,6 +40836,27 @@ SQL keywords are case-insensitive and the set differs by dialect. This list cove
 
 SQL is not compiled to machine code; the database **parses** it, **plans** it (rewriting, choosing indexes and join order) and executes the plan. That is why the same query can be fast or slow depending on statistics. `NUMERIC` is exact decimal arithmetic; `FLOAT` is IEEE-754 and will lose paise. `NULL` is three-valued logic — `NULL = NULL` is unknown, not true, which is why `IS NULL` exists.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Aggregate functions` | COUNT, SUM, AVG, MIN, MAX, STDDEV |
+| `Window functions` | ROW_NUMBER, RANK, LAG, LEAD, NTILE |
+| `String functions` | UPPER, LOWER, TRIM, SUBSTRING, CONCAT, REPLACE |
+| `Date functions` | NOW, CURRENT_DATE, DATE_TRUNC, EXTRACT, INTERVAL |
+| `Math functions` | ABS, ROUND, CEIL, FLOOR, POWER, MOD |
+| `Null functions` | COALESCE, NULLIF, ISNULL, NVL |
+| `Conversion` | CAST, CONVERT, TO_CHAR, TO_DATE |
+| `JSON functions` | JSON_EXTRACT, JSON_BUILD_OBJECT, JSON_AGG |
+| `Conditional` | CASE, IIF, DECODE |
+| `information_schema` | Tables, columns and constraints as data |
+| `System catalogs` | pg_catalog, sys.tables, dba_objects |
+| `Text search (PG)` | to_tsvector, to_tsquery |
+| `Array functions (PG)` | ARRAY_AGG, unnest, array_length |
+| `Regular expressions` | SIMILAR TO, REGEXP_LIKE, REGEXP_REPLACE |
+
 ## Reading tip
 
 Identifiers, string literals and comments (`--` and `/* */`) have their own colours. Well-formatted SQL reads by clause, which is why keyword colour matters more than in most languages.
@@ -38464,6 +41036,24 @@ Standard ML formalised ML's type inference and added a rigorous module system wi
 
 MLton compiles whole programs to machine code with aggressive optimisation; SML/NJ compiles to bytecode with a JIT. Integers are fixed-width and wrap. Type inference happens at compile time, so no type information exists at run time — the cost of polymorphism is paid by the compiler, not by every call.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `ListPair / List` | List operations: map, foldl, filter, zip |
+| `Array / Vector` | Mutable and immutable arrays |
+| `String / Substring / Char` | Text handling |
+| `Int / IntInf / Real / Math` | Numeric types and functions |
+| `TextIO` | File and stream input and output |
+| `OS.Process / OS.FileSys` | Process and filesystem access |
+| `Timer` | Timing and CPU measurement |
+| `Option` | SOME and NONE |
+| `General` | Exceptions, comparison and output |
+| `SMLofNJ` | SML/NJ specific: heap export, continuations |
+| `Unix` | POSIX bindings in SML/NJ |
+
 
 ---
 
@@ -38614,6 +41204,22 @@ Starlark is a Python dialect for configuration: no I/O, no recursion, determinis
 ## Part 7 — What the machine actually runs
 
 Starlark is interpreted inside its host, and the restrictions are the point: no I/O, no recursion and no time or randomness means the same file always evaluates to the same result, so build outputs can be cached by hash. Integers are arbitrary precision, so a build rule cannot overflow.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in types` | None, bool, int, string, list, tuple, dict, function |
+| `string methods` | format, join, split, replace, startswith, strip |
+| `list methods` | append, extend, index, insert, pop, remove |
+| `dict methods` | get, items, keys, values, update |
+| `set methods` | union, intersection, difference, issubset |
+| `Core functions` | len, range, enumerate, zip, sorted, reversed, min, max, any, all |
+| `print / fail` | Output and abort |
+| `load` | Import symbols from another file |
+| `struct` | Immutable record with typed fields |
 
 
 ---
@@ -38794,6 +41400,24 @@ Stata combines a command language with an interactive data environment: one data
 ## Part 7 — What the machine actually runs
 
 Stata is interpreted, and all numerics are IEEE-754 doubles by default even when stored as byte or int — so a total accumulated over many small values can drift. Missing values are a distinct high value, not a null, which is why `x > 100` can be true for a missing observation and why `!missing(x)` guards matter.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Data management` | use, save, merge, append, reshape, collapse |
+| `Variable creation` | generate, egen, replace, recode, encode |
+| `Statistics` | summarize, tabulate, correlate, ttest, proportion |
+| `Regression` | regress, logit, probit, ivregress, xtreg, areg |
+| `Panel and time series` | xtset, tsset, arima, var |
+| `Postestimation` | predict, margins, estimates, test |
+| `Graphics` | twoway, histogram, graph export |
+| `Programming` | program, foreach, forvalues, local, global |
+| `Mata` | Matrix programming language inside Stata |
+| `Survey` | svyset, svy: for weighted survey analysis |
+| `Data frames` | frames for multiple datasets in memory |
 
 
 ---
@@ -39139,6 +41763,32 @@ Swift has about **50 keywords**, split into declarations, statements and express
 
 Swift compiles with LLVM to native machine code; memory is managed by ARC (reference counting inserted at compile time), not a tracing garbage collector. Integers are fixed-width two's complement and **trap on overflow** rather than wrapping. `String` counts characters as extended grapheme clusters, so `"नमस्ते".count` is 3, not the byte length — the right behaviour for Indian-language text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Swift` | Array, Dictionary, Set, String, Optional, Result, Range |
+| `Foundation` | Date, URL, Data, FileManager, JSONEncoder, NumberFormatter |
+| `FoundationNetworking` | URLSession on Linux |
+| `SwiftUI` | Declarative user interface |
+| `UIKit / AppKit` | Imperative user interface on iOS and macOS |
+| `Combine` | Publishers and reactive streams |
+| `Dispatch` | GCD queues, timers, groups |
+| `Concurrency` | async/await, Task, actor, TaskGroup |
+| `CoreGraphics` | Geometry, drawing, transforms |
+| `CoreFoundation` | Low-level C-based types |
+| `os` | Logger and signposts |
+| `Codable` | Encoding and decoding protocols |
+| `CryptoKit` | Hashes, signatures, symmetric encryption |
+| `AVFoundation` | Audio and video playback and capture |
+| `CoreData` | Object graph and persistence |
+| `MapKit / CoreLocation` | Maps and location services |
+| `UserDefaults` | Small persisted preferences |
+| `SwiftData` | Modern persistence layer |
+| `Testing / XCTest` | Unit and UI tests |
+
 ## Reading tip
 
 Property wrappers (`@State`, `@Published`) get the decorator colour. String interpolation `\( )` is parsed as code inside the string. `?.` and `??` are the operators that mark optional handling.
@@ -39306,6 +41956,23 @@ SystemVerilog adds verification power to Verilog: classes, randomisation, functi
 ## Part 7 — What the machine actually runs
 
 SystemVerilog is not compiled to a program: synthesis turns the RTL into a netlist of gates and flip-flops, then place-and-route maps that to the chip. Literals carry an explicit width, so `8'hFF + 1` wraps to zero in eight bits — the single most common hardware bug. `always_ff` with `<=` describes flip-flops; using `=` there silently builds something else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Verification classes` | class, extends, rand, randc, constraint, new |
+| `Assertions` | assert property, assume, cover, sequence, property |
+| `Functional coverage` | covergroup, coverpoint, bins, cross |
+| `Interfaces` | interface, modport, clocking block |
+| `Randomisation` | randomize(), std::randomize, constraints with dist |
+| `UVM (methodology)` | uvm_component, uvm_sequence, uvm_driver, uvm_monitor |
+| `DPI` | import/export DPI for C interop |
+| `Mailboxes and semaphores` | mailbox, semaphore for testbench synchronisation |
+| `Packages and imports` | package, import, $unit |
+| `SVA system functions` | $rose, $fell, $stable, $past, $sampled |
 
 
 ---
@@ -39497,6 +42164,25 @@ T-SQL is Microsoft's SQL dialect with procedural extensions: variables, TRY/CATC
 
 T-SQL is parsed and optimised into an execution plan, then run by the SQL Server engine — there is no machine code you own. `float` is IEEE-754 and `decimal` is exact fixed-point, so money must be `decimal`. `money` is a special 64-bit type with four decimal places; it is exact but rounds at four digits, which is fine for rupees and wrong for currencies with three decimals.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `String functions` | LEN, SUBSTRING, CHARINDEX, REPLACE, CONCAT, FORMAT |
+| `Date functions` | GETDATE, DATEADD, DATEDIFF, EOMONTH, FORMAT |
+| `Math functions` | ABS, ROUND, CEILING, FLOOR, POWER, SQUARE |
+| `Aggregates` | SUM, AVG, COUNT, MIN, MAX, STRING_AGG |
+| `Window functions` | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE |
+| `Conversion` | CAST, CONVERT, TRY_CAST, TRY_CONVERT, PARSE |
+| `JSON` | FOR JSON, OPENJSON, JSON_VALUE, JSON_QUERY |
+| `XML` | FOR XML, nodes(), value(), exist() |
+| `Error handling` | TRY...CATCH, THROW, ERROR_MESSAGE |
+| `Dynamic SQL` | sp_executesql, EXEC, QUOTENAME |
+| `System functions` | DB_ID, OBJECT_ID, SCOPE_IDENTITY, @@ROWCOUNT |
+| `Security` | CREATE USER, GRANT, DENY, row-level security |
+
 
 ---
 
@@ -39660,6 +42346,25 @@ Tcl is a small scripting language where every command is a string and every valu
 ## Part 7 — What the machine actually runs
 
 Tcl is interpreted: every command is a string, parsed into words, and dispatched to a C function. Numbers become integers or doubles inside `expr`, and integers are arbitrary precision, so totals never overflow. Because everything is a string, there is no type checking — which is why `if {$x == 1}` needs braces, or the comparison happens before `expr` sees it.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core commands` | set, expr, if, while, for, foreach, proc, return |
+| `String commands` | string length, range, index, map, match, trim |
+| `List commands` | list, lappend, lindex, llength, lsearch, lsort, lrange |
+| `Dictionary commands` | dict create, set, get, keys, values, for |
+| `File commands` | open, close, read, gets, puts, file, glob |
+| `Channel commands` | fconfigure, flush, eof, seek, tell |
+| `Process commands` | exec, pid, wait, open with a pipe |
+| `Time and clock` | clock seconds, format, scan, clicks |
+| `Regular expressions` | regexp, regsub |
+| `Namespaces` | namespace eval, variable, export, import |
+| `OO system` | oo::class, oo::object, method, constructor |
+| `Safe interpreter` | interp create -safe for sandboxing |
 
 
 ---
@@ -40039,6 +42744,33 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 TypeScript compiles to JavaScript, so the machine sees exactly what JavaScript produces: bytecode then JIT machine code in V8. Every type is erased, which is why you must validate JSON at the boundary with a schema library — a `User` type guarantees nothing about the bytes that arrived over HTTP.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `lib.es2023` | Built-in JavaScript types for the modern language |
+| `lib.dom` | Browser DOM types: Element, Event, Fetch |
+| `lib.esnext` | Proposed features available behind a flag |
+| `Partial / Required` | Make properties optional or required |
+| `Readonly / ReadonlyArray` | Immutable views of objects and arrays |
+| `Record / Pick / Omit` | Build object types from keys |
+| `Exclude / Extract / NonNullable` | Filter a union |
+| `ReturnType / Parameters / Awaited` | Introspect function and promise types |
+| `Promise / PromiseLike` | Async result types |
+| `Map / Set / WeakMap` | Collection types |
+| `Iterable / AsyncIterable` | Iteration protocols |
+| `Generator / AsyncGenerator` | Generator types |
+| `Array / ReadonlyArray` | Array types and methods |
+| `Object / Function / Symbol` | Core JavaScript object types |
+| `JSON / Math / Date` | Standard global types |
+| `Intl` | Internationalisation types |
+| `Error / TypeError` | Error types |
+| `NodeJS (with @types/node)` | Node globals: process, Buffer, fs |
+| `AbortSignal / AbortController` | Cancellation types |
+| `URL / URLSearchParams` | URL parsing types |
+
 ## Reading tip
 
 Generics use angle brackets, which themes often colour as punctuation. Union `|` and intersection `&` are operators. Type annotations after a colon usually share the type colour.
@@ -40216,6 +42948,26 @@ In Unison, code is identified by a hash of its content rather than a file path, 
 
 Unison compiles to bytecode for its own runtime and can target the JVM or JavaScript. Because definitions are content-addressed, upgrading a library never breaks a caller — both versions coexist under different hashes. `Nat` is arbitrary precision; `Float` is IEEE-754 and should not hold money.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Core types and functions: Nat, Int, Text, List, Map |
+| `List` | map, filter, fold, sort, size |
+| `Map / Set` | Persistent key-value and unique collections |
+| `Text` | split, join, replace, size, toUtf8 |
+| `Optional / Either` | Absent and alternative values |
+| `IO` | Console and file access through abilities |
+| `FileSystem` | Read and write files |
+| `Http` | HTTP client and server abilities |
+| `Duration / Instant` | Time types |
+| `Json` | JSON encoding and decoding |
+| `Stream` | Streaming computations |
+| `STM` | Software transactional memory |
+| `Cloud` | Unison Cloud deployment abilities |
+
 
 ---
 
@@ -40389,6 +43141,28 @@ V aims to be simple, fast and safe: immutable variables by default, no null, no 
 ## Part 7 — What the machine actually runs
 
 V compiles through its own C back end or directly to machine code, producing very small static binaries with no garbage collector by default. Integers are fixed-width and can be checked; `i64` in paise is the safe money type. Because there is no null, an absent value is an explicit `?T` optional that must be handled.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtin` | Core functions: println, eprintln, len, cap, copy |
+| `strings` | split, join, contains, trim_space, replace |
+| `strconv` | atoi, itoa, parse_int, format_float |
+| `os` | Files, environment, arguments |
+| `math` | Mathematical functions and constants |
+| `time` | Time, durations and formatting |
+| `arrays` | map, filter, sort, index, contains |
+| `maps` | Key-value maps |
+| `json` | JSON encode and decode |
+| `net.http` | HTTP client and server |
+| `sync` | Locks and wait groups |
+| `flag` | Command-line flags |
+| `rand` | Random numbers |
+| `crypto.sha256` | Hashing |
+| `term` | Terminal colours and control |
 
 
 ---
@@ -40564,6 +43338,25 @@ Vala gives GNOME developers a modern object-oriented language that compiles to p
 
 valac translates Vala to C, which GCC then compiles to machine code; the only runtime is GLib and GObject. That means `int` is 32-bit two's complement and `double` is IEEE-754. Reference counting handles object lifetime, so a reference cycle leaks — the same trade-off Swift makes.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `GLib` | Core types and utilities: List, HashTable, String, File |
+| `GObject` | Object system: classes, properties, signals |
+| `Gio` | Files, streams, networking, settings |
+| `Gtk` | Widgets and windows |
+| `GLib.Math` | Mathematical functions |
+| `GLib.Regex` | Regular expressions |
+| `GLib.DateTime` | Dates and times |
+| `GLib.Json (JsonGlib)` | JSON parsing and generation |
+| `GLib.KeyFile` | Configuration files |
+| `Soup` | HTTP client and server |
+| `Sqlite` | SQLite database access |
+| `Posix` | POSIX system calls |
+
 
 ---
 
@@ -40723,6 +43516,23 @@ VBScript is Microsoft's lightweight scripting language for Windows. It survives 
 ## Part 7 — What the machine actually runs
 
 VBScript is interpreted by the Windows Script Host, and every variable is a VARIANT — a tagged union that can hold a number, string, date or object. That is why `"1" + 1` gives 2 while `"1" & 1` gives "11", and why money arithmetic in VBScript is unreliable beyond two decimals.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `VBScript functions` | MsgBox, InputBox, Len, Mid, Left, Right, InStr, Replace |
+| `Conversion` | CInt, CLng, CDbl, CStr, CDate, CBool |
+| `Math` | Abs, Int, Fix, Round, Rnd, Sqr, Sgn |
+| `Date and time` | Now, Date, Time, DateAdd, DateDiff, FormatDateTime |
+| `String` | Trim, LTrim, RTrim, Split, Join, StrReverse |
+| `Array` | Array, UBound, LBound, Filter |
+| `File system object` | CreateObject("Scripting.FileSystemObject") |
+| `Dictionary` | Scripting.Dictionary with keys and items |
+| `Error handling` | On Error Resume Next, Err object |
+| `Regular expressions` | VBScript.RegExp object |
 
 
 ---
@@ -40901,6 +43711,23 @@ Verilog describes digital circuits: modules with ports, combinational logic with
 
 Verilog is not executed as a program: synthesis turns modules into a netlist of gates and flip-flops, then place-and-route maps that onto the chip, producing a bitstream or a mask set. Every signal has a declared width, so `8'hFF + 1` wraps to zero in eight bits — the single most common hardware bug. `<=` in a clocked block builds flip-flops; `=` there builds something else entirely, which is why the two are never interchangeable.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Gate primitives` | and, or, not, nand, nor, xor, xnor, buf |
+| `Continuous assignment` | assign for combinational logic |
+| `Procedural blocks` | always, initial, begin/end |
+| `Timing controls` | #delay, @(posedge clk), wait |
+| `System tasks` | $display, $monitor, $finish, $dumpfile, $dumpvars |
+| `File I/O` | $readmemh, $readmemb, $fopen, $fwrite |
+| `Parameters` | parameter and localparam for constants |
+| `Generate` | generate/endgenerate for repeated hardware |
+| `User-defined primitives` | primitive/endprimitive truth tables |
+| `Specify blocks` | specify for timing constraints |
+
 
 ---
 
@@ -41061,6 +43888,25 @@ Vimscript configures and extends Vim: mappings, autocommands, functions and plug
 ## Part 7 — What the machine actually runs
 
 Vimscript is interpreted by Vim's own evaluator; Vim9 script compiles to bytecode for speed. Numbers are 64-bit signed integers and floats are doubles. Legacy Vimscript has notoriously loose typing — comparing a string to a number silently converts — which is exactly what Vim9's typed, compiled mode was introduced to fix.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Options` | set, setlocal, setglobal, let &option |
+| `Mappings` | map, noremap, nnoremap, inoremap, vnoremap |
+| `Autocommands` | autocmd with events such as BufWritePre |
+| `Functions` | function/endfunction, def/enddef in Vim9 |
+| `Buffers and windows` | bufnr, buflist, win_getid, win_execute |
+| `Text manipulation` | getline, setline, append, deletebufline |
+| `Registers` | getreg, setreg, @" and named registers |
+| `Search` | search, searchpair, matchstr, substitute |
+| `System` | system, systemlist, job_start |
+| `Syntax` | syntax match, highlight, synstack |
+| `User commands` | command! with attributes and completion |
+| `Plugins` | runtimepath, packadd, plug#begin |
 
 
 ---
@@ -41246,6 +44092,25 @@ VB.NET put Visual Basic on the .NET runtime with real classes. Microsoft has sto
 
 VB.NET compiles to .NET IL and is JIT-compiled by the CLR, so it runs at C# speed. `Integer` is 32-bit two's complement with silent overflow; `Decimal` is the exact 128-bit type and the only safe choice for currency. With `Option Strict Off`, conversions happen implicitly — which is exactly the bug class the setting exists to prevent.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Console, Math, String, DateTime, Convert |
+| `System.Collections.Generic` | List, Dictionary, HashSet, Queue, Stack |
+| `System.Linq` | Where, Select, GroupBy, OrderBy, Aggregate |
+| `System.Text` | StringBuilder, Encoding |
+| `System.IO` | File, Directory, Path, StreamReader |
+| `System.Net.Http` | HttpClient |
+| `System.Threading.Tasks` | Task, Parallel, CancellationToken |
+| `System.Text.Json` | JsonSerializer |
+| `System.Math` | Abs, Round, Sqrt, Pow, Max, Min |
+| `Microsoft.VisualBasic` | Strings, Interaction, FileSystem, DateAndTime |
+| `System.Windows.Forms` | Desktop forms and controls |
+| `System.Security.Cryptography` | Hashing and encryption |
+
 
 ---
 
@@ -41417,6 +44282,23 @@ WebAssembly is a portable binary format; WAT is its text form, used for reading 
 
 This *is* the portable binary: a stack machine with four numeric types, 64 KiB memory pages, and no pointers you can forge outside linear memory. Every instruction names its type, so `i32.add` cannot silently operate on a float. Overflow on integers wraps by definition, and division by zero traps — the runtime behaviour is fully specified, which is why the same module gives identical results everywhere.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Numeric instructions` | i32/i64/f32/f64 add, sub, mul, div, rem |
+| `Comparison` | eq, ne, lt_s, gt_u, and bitwise counts |
+| `Conversion` | wrap, extend, trunc, convert, reinterpret |
+| `Control` | block, loop, if, br, br_table, return, call |
+| `Variable` | local.get/set/tee, global.get/set |
+| `Memory` | load, store, memory.size, memory.grow |
+| `Table` | table.get/set, call_indirect |
+| `Reference` | ref.null, ref.func, ref.is_null |
+| `Parametric` | drop, select |
+| `Saturating and SIMD` | i32.trunc_sat, v128 operations |
+
 
 ---
 
@@ -41585,6 +44467,27 @@ The Wolfram Language treats everything as a symbolic expression rewritten by rul
 ## Part 7 — What the machine actually runs
 
 The Wolfram Language is interpreted and compiles hot numeric code to machine code internally. Numbers are exact by default: `1/3` stays a rational and `0.18` is a real with arbitrary precision, so money arithmetic is exact unless you force machine precision. That is genuinely unusual, and the reason financial models written in it reconcile.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `List functions` | Table, Map, Select, Sort, Total, Tally, GatherBy |
+| `Association` | Association, Lookup, KeyValueMap |
+| `String functions` | StringSplit, StringJoin, StringReplace, StringCases |
+| `Math` | Solve, NSolve, Integrate, D, Sum, Product, N |
+| `Linear algebra` | Dot, Inverse, Eigenvalues, LinearSolve |
+| `Statistics` | Mean, Median, StandardDeviation, LinearModelFit |
+| `Plotting` | Plot, ListPlot, Plot3D, Histogram, Manipulate |
+| `Import and export` | Import, Export, CloudImport |
+| `Pattern matching` | Cases, ReplaceAll, Position, MatchQ |
+| `Functional` | Apply, Fold, Nest, Composition, Through |
+| `Date and time` | DateObject, DateDifference, Now |
+| `Graphics` | Graphics, Graphics3D, Image, ImageResize |
+| `Notebook` | Dynamic, Manipulate, NotebookWrite |
+| `Parallel` | ParallelMap, ParallelTable, ParallelSubmit |
 
 
 ---
@@ -41761,6 +44664,24 @@ XQuery queries XML and JSON: FLWOR expressions build new documents from existing
 
 XQuery is interpreted or compiled to bytecode by the processor, and the data model is a sequence of items rather than rows or objects — there is no null, only the empty sequence. `xs:decimal` is exact, so money is safe; `xs:double` is IEEE-754 and is not. Because the language is typed optionally, schema-aware processors can catch type errors before evaluation.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `FLWOR` | for, let, where, order by, group by, return |
+| `Sequence functions` | count, sum, avg, min, max, distinct-values |
+| `String functions` | concat, string-join, substring, contains, replace |
+| `Node functions` | name, local-name, data, root, path |
+| `Aggregation` | sum, avg, min, max over sequences |
+| `Date and time` | current-date, current-dateTime, format-date |
+| `Regular expressions` | matches, replace, tokenize, analyze-string |
+| `Types` | instance of, cast as, castable as, treat as |
+| `Higher-order` | function-lookup, fold-left, for-each, filter |
+| `JSON (3.1)` | parse-json, json-to-xml, xml-to-json |
+| `Full-text` | contains text with the full-text extension |
+
 
 ---
 
@@ -41869,6 +44790,23 @@ XSLT transforms XML into XML, HTML or text by matching templates to nodes. It is
 ## Part 7 — What the machine actually runs
 
 XSLT is compiled by the processor into an execution plan over the XML tree, and the output is serialised as XML, HTML or text. `xs:decimal` is exact and `xs:double` is IEEE-754, so price calculations should use decimal. There is no assignment and no loop counter in the imperative sense — position and recursion replace them, which is why the language feels unlike anything procedural.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `XSLT elements` | template, apply-templates, for-each, choose, value-of |
+| `XPath functions` | count, sum, substring, contains, concat, position |
+| `Sequence types` | xsl:sequence, xsl:function, xsl:accumulator |
+| `Grouping` | xsl:for-each-group with group-by and group-adjacent |
+| `Output control` | xsl:output, xsl:strip-space, xsl:preserve-space |
+| `Keys and lookup` | xsl:key and key() for efficient joins |
+| `Import and include` | xsl:import, xsl:include, xsl:apply-imports |
+| `Formatting` | format-number, format-date, xsl:number |
+| `Text handling` | xsl:text, xsl:analyze-string, xsl:character-map |
+| `JSON (3.0)` | xsl:map, xsl:array, json-to-xml |
 
 
 ---
@@ -42071,6 +45009,38 @@ Zig is a systems language that aims to replace C: no hidden control flow, no hid
 
 Zig compiles through LLVM to machine code with no runtime, no garbage collector and no hidden allocations: every allocator is passed explicitly. Integer overflow is a checked error in debug and release-safe builds, and wraps only in the fastest release mode — a deliberate, documented choice. Strings are slices (pointer plus length), so there is no null terminator and no `strlen`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std` | The whole standard library, imported as @import("std") |
+| `std.mem` | Slices, search, split, copy, equality, zeroes |
+| `std.fmt` | format, parseInt, parseFloat, allocPrint |
+| `std.fs` | Files, directories, paths, File and Dir |
+| `std.io` | Reader and Writer interfaces |
+| `std.ArrayList` | Growable array, unmanaged and managed variants |
+| `std.AutoHashMap / StringHashMap` | Hash maps keyed by any type or by string |
+| `std.heap` | page_allocator, GeneralPurposeAllocator, ArenaAllocator |
+| `std.Thread` | Threads, mutexes, condition variables |
+| `std.atomic` | Atomic integers and ordering |
+| `std.time` | Timers, timestamps, sleep |
+| `std.json` | Parse and stringify JSON |
+| `std.http` | HTTP client and server |
+| `std.net` | TCP and address types |
+| `std.crypto` | Hashes, HMAC, signatures, random bytes |
+| `std.math` | Integer and float maths, overflow-checked helpers |
+| `std.sort` | Insertion, block and pdq sort |
+| `std.ascii / std.unicode` | Character classification and UTF-8 handling |
+| `std.process` | Arguments, environment, child processes |
+| `std.debug` | print, assert, stack traces |
+| `std.testing` | expect, expectEqual, allocator for tests |
+| `std.Build` | Build system API in build.zig |
+| `std.Random` | Random number generation with explicit state |
+| `std.compress` | gzip, zlib and deflate |
+| `std.os` | Low-level operating system interfaces |
+
 
 ---
 
@@ -42243,3 +45213,20 @@ Zsh is a POSIX-compatible shell with better globbing, spelling correction, theme
 ## Part 7 — What the machine actually runs
 
 Zsh is an interpreter written in C: it expands each command (parameters, globs, substitutions) and runs it as a process. Arithmetic happens in 64-bit signed integers and wraps silently; there are no floats in the language itself. Arrays are 1-indexed, unlike bash — a difference that breaks scripts ported between the two.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Builtins` | print, read, typeset, local, setopt, autoload |
+| `Globbing` | Extended patterns with qualifiers and negation |
+| `Parameter expansion` | ${var:-default}, ${var%pattern}, ${(U)var} |
+| `Arrays` | 1-indexed arrays with subscripts and slices |
+| `Prompt` | PROMPT, RPROMPT, promptsubst |
+| `Completion` | compdef, compadd, zstyle |
+| `Zle` | Line editor widgets and keymaps |
+| `Modules` | zsh/mathfunc, zsh/datetime, zsh/stat, zsh/zutil |
+| `Hooks` | chpwd, precmd, preexec |
+| `Themes` | prompt themes and plugin frameworks |

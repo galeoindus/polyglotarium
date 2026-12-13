@@ -160,3 +160,20 @@ Q# describes quantum operations: allocate qubits, apply gates, measure. It runs 
 ## Part 7 — What the machine actually runs
 
 Q# is not compiled to machine code for a CPU: the compiler produces a quantum instruction trace that a simulator or hardware backend executes. Qubits are not variables you can copy, and measurement collapses state — which is why the language has `use`, `borrow` and adjoint generation rather than ordinary assignment.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.Quantum.Intrinsic` | H, X, Y, Z, CNOT, M for gates and measurement |
+| `Microsoft.Quantum.Measurement` | MResetZ, Measure, MResetEachZ |
+| `Microsoft.Quantum.Canon` | ApplyToEach, Controlled, Adjoint helpers |
+| `Microsoft.Quantum.Math` | Sin, Cos, Sqrt, PI, IntAsDouble |
+| `Microsoft.Quantum.Arithmetic` | Adders, comparators, phase estimation |
+| `Microsoft.Quantum.Preparation` | State preparation routines |
+| `Microsoft.Quantum.Diagnostics` | DumpMachine, AssertQubit, CheckZero |
+| `Microsoft.Quantum.Random` | Random numbers using qubits |
+| `Microsoft.Quantum.Convert` | Type conversions |
+| `Microsoft.Quantum.Arrays` | ElementAt, Most, Rest, Zipped |

@@ -174,3 +174,21 @@ Stata combines a command language with an interactive data environment: one data
 ## Part 7 — What the machine actually runs
 
 Stata is interpreted, and all numerics are IEEE-754 doubles by default even when stored as byte or int — so a total accumulated over many small values can drift. Missing values are a distinct high value, not a null, which is why `x > 100` can be true for a missing observation and why `!missing(x)` guards matter.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Data management` | use, save, merge, append, reshape, collapse |
+| `Variable creation` | generate, egen, replace, recode, encode |
+| `Statistics` | summarize, tabulate, correlate, ttest, proportion |
+| `Regression` | regress, logit, probit, ivregress, xtreg, areg |
+| `Panel and time series` | xtset, tsset, arima, var |
+| `Postestimation` | predict, margins, estimates, test |
+| `Graphics` | twoway, histogram, graph export |
+| `Programming` | program, foreach, forvalues, local, global |
+| `Mata` | Matrix programming language inside Stata |
+| `Survey` | svyset, svy: for weighted survey analysis |
+| `Data frames` | frames for multiple datasets in memory |

@@ -171,3 +171,20 @@ Verilog describes digital circuits: modules with ports, combinational logic with
 ## Part 7 — What the machine actually runs
 
 Verilog is not executed as a program: synthesis turns modules into a netlist of gates and flip-flops, then place-and-route maps that onto the chip, producing a bitstream or a mask set. Every signal has a declared width, so `8'hFF + 1` wraps to zero in eight bits — the single most common hardware bug. `<=` in a clocked block builds flip-flops; `=` there builds something else entirely, which is why the two are never interchangeable.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Gate primitives` | and, or, not, nand, nor, xor, xnor, buf |
+| `Continuous assignment` | assign for combinational logic |
+| `Procedural blocks` | always, initial, begin/end |
+| `Timing controls` | #delay, @(posedge clk), wait |
+| `System tasks` | $display, $monitor, $finish, $dumpfile, $dumpvars |
+| `File I/O` | $readmemh, $readmemb, $fopen, $fwrite |
+| `Parameters` | parameter and localparam for constants |
+| `Generate` | generate/endgenerate for repeated hardware |
+| `User-defined primitives` | primitive/endprimitive truth tables |
+| `Specify blocks` | specify for timing constraints |

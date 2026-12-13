@@ -139,3 +139,18 @@ GraphQL is a typed query language for APIs: the client asks for exactly the fiel
 ## Part 7 — What the machine actually runs
 
 GraphQL is not compiled to machine code: the server parses the document, validates it against the schema, then resolves each field with a resolver function. `Int` is defined as a signed 32-bit integer, which is why money should be a `Float`, a `String` or a custom `Decimal` scalar — never a plain `Int` of paise beyond two billion.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Scalars` | Int, Float, String, Boolean, ID |
+| `Object types` | type with fields and arguments |
+| `Interfaces and unions` | Shared fields and alternative types |
+| `Enums and inputs` | Enum values and input objects |
+| `Directives` | @include, @skip, @deprecated, custom directives |
+| `Introspection` | __schema, __type for self-description |
+| `Pagination` | Relay-style connections with edges and nodes |
+| `Subscriptions` | Streaming updates over WebSocket |

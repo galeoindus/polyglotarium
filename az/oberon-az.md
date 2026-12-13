@@ -179,3 +179,20 @@ Oberon was designed together with an operating system and a compiler as one cohe
 ## Part 7 — What the machine actually runs
 
 The Oberon compiler generates machine code directly, in a few thousand lines. `INTEGER` is 32-bit two's complement and wraps. The project's point was that an entire system — compiler, OS, editor — could be understood by one person, which is why the language deliberately omits features rather than adding them.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `In` | Console input |
+| `Out` | Console output: Int, Real, String, Ln |
+| `Files` | File abstraction: Old, New, Register, Close |
+| `Texts` | Text handling for the Gadgets system |
+| `Modules` | Module loading and unloading |
+| `Dates` | Date and time |
+| `Math` | Mathematical functions |
+| `Fonts` | Font loading |
+| `Display` | Screen access |
+| `Oberon` | The system module: NEW, DISPOSE, COPY |

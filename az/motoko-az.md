@@ -171,3 +171,25 @@ Motoko runs on the Internet Computer: every contract is an actor with persistent
 ## Part 7 — What the machine actually runs
 
 Motoko compiles to WebAssembly, which the Internet Computer executes on every replica and agrees on the result by consensus. `Nat` and `Int` are arbitrary precision, so totals never overflow — but they cost cycles. `Float` is IEEE-754 and should never hold money on-chain; use integer amounts in the smallest unit.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `mo:base/Array` | Fixed and dynamic arrays |
+| `mo:base/List` | Immutable linked lists |
+| `mo:base/Buffer` | Growable buffer |
+| `mo:base/HashMap` | Hash map |
+| `mo:base/TrieMap` | Persistent hash map |
+| `mo:base/Text` | String operations |
+| `mo:base/Nat / Int` | Arbitrary-precision integers |
+| `mo:base/Float` | Floating point |
+| `mo:base/Blob` | Binary data |
+| `mo:base/Principal` | Identity principals |
+| `mo:base/Time` | Timestamps and durations |
+| `mo:base/Iter` | Iterator protocol |
+| `mo:base/Result / Option` | Success or failure, present or absent |
+| `mo:base/Debug` | Debug printing and traps |
+| `mo:base/ExperimentalInternetComputer` | Low-level canister calls |

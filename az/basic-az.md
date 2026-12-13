@@ -159,3 +159,18 @@ Classic BASIC used line numbers and `GOTO`. Modern dialects (FreeBASIC, QB64, BB
 ## Part 7 — What the machine actually runs
 
 Classic BASIC was tokenised line by line: keywords became single bytes, which is why 8-bit machines could fit a whole interpreter in 8 KB. Numbers were often Microsoft Binary Format or 5-byte floats rather than IEEE-754, so results differed between machines — a real portability trap in the 1980s.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `PRINT / INPUT` | Console output and input |
+| `String functions` | LEFT$, RIGHT$, MID$, LEN, CHR$, ASC, STR$, VAL |
+| `Math functions` | ABS, INT, SQR, SIN, COS, RND, SGN |
+| `File I/O` | OPEN, CLOSE, PRINT#, INPUT# |
+| `DATA / READ` | Inline data statements |
+| `Error handling` | ON ERROR GOTO, RESUME, ERR |
+| `Graphics (dialects)` | SCREEN, PSET, LINE, CIRCLE, PAINT |
+| `Sound (dialects)` | SOUND, BEEP, PLAY |

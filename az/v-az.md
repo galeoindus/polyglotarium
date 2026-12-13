@@ -168,3 +168,25 @@ V aims to be simple, fast and safe: immutable variables by default, no null, no 
 ## Part 7 — What the machine actually runs
 
 V compiles through its own C back end or directly to machine code, producing very small static binaries with no garbage collector by default. Integers are fixed-width and can be checked; `i64` in paise is the safe money type. Because there is no null, an absent value is an explicit `?T` optional that must be handled.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtin` | Core functions: println, eprintln, len, cap, copy |
+| `strings` | split, join, contains, trim_space, replace |
+| `strconv` | atoi, itoa, parse_int, format_float |
+| `os` | Files, environment, arguments |
+| `math` | Mathematical functions and constants |
+| `time` | Time, durations and formatting |
+| `arrays` | map, filter, sort, index, contains |
+| `maps` | Key-value maps |
+| `json` | JSON encode and decode |
+| `net.http` | HTTP client and server |
+| `sync` | Locks and wait groups |
+| `flag` | Command-line flags |
+| `rand` | Random numbers |
+| `crypto.sha256` | Hashing |
+| `term` | Terminal colours and control |

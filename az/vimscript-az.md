@@ -155,3 +155,22 @@ Vimscript configures and extends Vim: mappings, autocommands, functions and plug
 ## Part 7 — What the machine actually runs
 
 Vimscript is interpreted by Vim's own evaluator; Vim9 script compiles to bytecode for speed. Numbers are 64-bit signed integers and floats are doubles. Legacy Vimscript has notoriously loose typing — comparing a string to a number silently converts — which is exactly what Vim9's typed, compiled mode was introduced to fix.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Options` | set, setlocal, setglobal, let &option |
+| `Mappings` | map, noremap, nnoremap, inoremap, vnoremap |
+| `Autocommands` | autocmd with events such as BufWritePre |
+| `Functions` | function/endfunction, def/enddef in Vim9 |
+| `Buffers and windows` | bufnr, buflist, win_getid, win_execute |
+| `Text manipulation` | getline, setline, append, deletebufline |
+| `Registers` | getreg, setreg, @" and named registers |
+| `Search` | search, searchpair, matchstr, substitute |
+| `System` | system, systemlist, job_start |
+| `Syntax` | syntax match, highlight, synstack |
+| `User commands` | command! with attributes and completion |
+| `Plugins` | runtimepath, packadd, plug#begin |

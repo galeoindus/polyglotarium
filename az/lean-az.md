@@ -180,3 +180,20 @@ Lean is a proof assistant and a fast functional language. Lean 4 is used for bot
 ## Part 7 — What the machine actually runs
 
 Lean 4 compiles to C and then to native code, and proofs are erased — they convince the kernel, they do not run. `Nat` is arbitrary precision; `Float` is IEEE-754. Because a proof term is checked by a tiny kernel, a verified function is far stronger evidence than a test suite, at the cost of writing the proof.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Init` | Core types, logic and tactics |
+| `Mathlib` | Large library of formalised mathematics |
+| `Std` | Standard data structures: arrays, hash maps |
+| `Lean.Data` | JSON, persistent arrays and other data types |
+| `Lean.Elab` | Elaboration and tactic framework |
+| `Lean.Meta` | Metaprogramming over expressions |
+| `Lean.Parser` | Parser combinators for syntax |
+| `Lean.System` | IO, files and processes |
+| `Lean.Compiler` | Compilation to C |
+| `Batteries` | Community standard library additions |

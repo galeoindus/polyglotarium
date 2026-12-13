@@ -171,3 +171,25 @@ OCaml is a pragmatic functional language with an exceptionally strong module sys
 ## Part 7 — What the machine actually runs
 
 OCaml compiles to native machine code through its own back end (and to bytecode for scripts). Integers are 63-bit on a 64-bit build because one bit is reserved for the garbage collector tag — a real difference from C, and a silent wrap if you overflow. Floats are boxed or unboxed doubles; `+.` is the float addition operator.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Stdlib` | Lists, arrays, strings, hashes, buffers, printf |
+| `List / Array / String` | Collection operations |
+| `Map / Set / Hashtbl` | Ordered and hashed collections |
+| `Printf / Format` | Formatted output |
+| `Unix` | Files, processes, sockets, time |
+| `Str` | Regular expressions |
+| `Random` | Pseudo-random numbers |
+| `Sys` | Arguments, environment, exit |
+| `Filename` | Path manipulation |
+| `Lazy / Seq` | Lazy values and sequences |
+| `Thread / Mutex` | Threads with the systhreads library |
+| `Domain` | Parallel domains, OCaml 5 |
+| `Big_int / ZArith` | Arbitrary-precision integers |
+| `Yojson / Ezjsonm` | JSON, from opam |
+| `Lwt / Async / Eio` | Concurrency libraries, from opam |

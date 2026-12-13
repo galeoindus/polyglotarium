@@ -148,3 +148,25 @@ Mercury is a typed, pure logic language: modes and determinism declarations let 
 ## Part 7 — What the machine actually runs
 
 Mercury compiles to C, then to machine code, with the compiler using modes and determinism to generate efficient code and to reject predicates that could fail unexpectedly. Integers are machine-sized and overflow wraps. Because purity is enforced, the generated code has no hidden state — which is why Mercury programs can be parallelised more safely than typical logic programs.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `mercury_builtin` | Core types: int, float, string, char, pred, func |
+| `list` | List operations and predicates |
+| `map` | Balanced tree map |
+| `set` | Set operations |
+| `string` | String manipulation |
+| `io` | Input and output state |
+| `require` | Assertions and error reporting |
+| `exception` | Throw and catch exceptions |
+| `dir / file` | Filesystem access |
+| `float / int` | Numeric operations |
+| `array` | Mutable arrays |
+| `store` | Mutable references in a pure language |
+| `benchmarking` | Timing helpers |
+| `random` | Random numbers |
+| `getopt` | Command-line option parsing |

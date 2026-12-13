@@ -156,3 +156,22 @@ HTML is markup, not a programming language: it describes structure and meaning. 
 ## Part 7 — What the machine actually runs
 
 HTML is parsed into the DOM, a tree of nodes the browser lays out and paints. There is no compilation and no arithmetic: everything is text, and every character is a Unicode code point encoded as UTF-8 bytes. That is why `<meta charset="utf-8">` matters — without it, Devanagari arrives as mojibake.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Document structure` | html, head, body, title, meta, link, script, style |
+| `Sectioning` | header, nav, main, section, article, aside, footer |
+| `Text content` | h1 to h6, p, blockquote, pre, code, strong, em |
+| `Lists` | ul, ol, li, dl, dt, dd |
+| `Tables` | table, caption, thead, tbody, tr, th, td |
+| `Forms` | form, input, select, option, textarea, button, label, fieldset |
+| `Media` | img, picture, source, video, audio, track |
+| `Embedded content` | iframe, canvas, svg, object |
+| `Interactive` | details, summary, dialog |
+| `Global attributes` | id, class, lang, dir, hidden, tabindex, aria-* |
+| `Character entities` | &amp; &lt; &gt; &quot; &#8377; |
+| `Metadata` | Open Graph, canonical, viewport, robots |

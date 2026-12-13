@@ -176,3 +176,30 @@ ABAP is case-insensitive. Classic statements end with a full stop; modern ABAP a
 ## Part 7 — What the machine actually runs
 
 ABAP compiles to bytecode for the SAP NetWeaver application server and runs inside the database-adjacent application layer. Numbers of type `p` are packed decimal — exact, never floating — which is why SAP financials reconcile to the paisa. `i` is a 32-bit integer and overflows silently, so totals use `p` or `decfloat34`.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `cl_abap_*` | Runtime utilities: type checks, conversions, RTTI |
+| `cl_abap_unit_assert` | Assertions for ABAP Unit tests |
+| `cl_abap_char_utilities` | Special characters and line feeds |
+| `cl_abap_matcher / cl_abap_regex` | Regular expressions |
+| `cl_abap_typedescr` | Runtime type information |
+| `cl_gui_*` | Classic GUI controls: ALV grid, containers |
+| `cl_salv_*` | ALV output tables |
+| `cl_http_client / cl_http_server` | HTTP client and server |
+| `cl_rest_http_client` | REST calls |
+| `cl_json / /ui2/cl_json` | JSON serialisation |
+| `cl_xml_document / cl_xml_*` | XML parsing |
+| `cl_web_*` | Web and HTML utilities |
+| `cl_os_*` | File and directory access on the application server |
+| `cl_db_* / Open SQL` | Database access through Open SQL and CDS |
+| `cl_time / cl_date` | Date and time helpers |
+| `cl_currency / cl_unit` | Currency and unit conversion |
+| `cl_message_helper` | Message text handling |
+| `cl_binary_relation` | Binary search on sorted tables |
+| `cl_ixml` | XML document object model |
+| `cl_ui2_json` | JSON with ABAP-to-JSON mapping |

@@ -147,3 +147,18 @@ Logo introduced turtle graphics: commands move a turtle on screen, so children s
 ## Part 7 — What the machine actually runs
 
 Logo is interpreted: commands are parsed and executed one at a time against a turtle state. Numbers are host floats or integers. Its real legacy is not the implementation but the teaching model — immediate visual feedback for abstraction, which Scratch and Blockly inherited.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Turtle graphics` | forward, back, right, left, penup, pendown, home |
+| `Control` | repeat, if, ifelse, stop, output, run |
+| `Variables` | make, localmake, thing, :name |
+| `Lists` | first, last, butfirst, butlast, item, count, list |
+| `Words` | word, sentence, fput, lput, word? |
+| `Math` | sum, difference, product, quotient, random, sqrt |
+| `Files` | load, save, readlist, writelist |
+| `Workspace` | print, show, po, pots, erase |

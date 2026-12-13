@@ -160,3 +160,22 @@ Euphoria has one compound type (the sequence) and an atom, with optional type ch
 ## Part 7 — What the machine actually runs
 
 The Euphoria interpreter parses to an internal form and runs it; the `euc` translator converts the program to C and compiles that to machine code for speed. Integers are 32-bit and overflow raises an error rather than wrapping — unusual, and useful. Sequences carry their own length, so bounds are checked on every access.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard library` | sequence, atom, map, string, math, io, os, regex |
+| `sequence.e` | Sequence operations: append, prepend, slice, find |
+| `map.e` | Hash map implementation |
+| `math.e` | Trigonometric, logarithmic and rounding functions |
+| `io.e` | Formatted input and output, file handling |
+| `os.e` | Environment, paths, process control |
+| `regex.e` | Regular expressions |
+| `datetime.e` | Dates and times |
+| `sort.e` | Sorting routines |
+| `pretty.e` | Pretty-print data structures |
+| `rand.e` | Random numbers |
+| `console.e` | Coloured console output and prompts |

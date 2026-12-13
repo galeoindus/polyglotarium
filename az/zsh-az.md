@@ -167,3 +167,20 @@ Zsh is a POSIX-compatible shell with better globbing, spelling correction, theme
 ## Part 7 — What the machine actually runs
 
 Zsh is an interpreter written in C: it expands each command (parameters, globs, substitutions) and runs it as a process. Arithmetic happens in 64-bit signed integers and wraps silently; there are no floats in the language itself. Arrays are 1-indexed, unlike bash — a difference that breaks scripts ported between the two.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Builtins` | print, read, typeset, local, setopt, autoload |
+| `Globbing` | Extended patterns with qualifiers and negation |
+| `Parameter expansion` | ${var:-default}, ${var%pattern}, ${(U)var} |
+| `Arrays` | 1-indexed arrays with subscripts and slices |
+| `Prompt` | PROMPT, RPROMPT, promptsubst |
+| `Completion` | compdef, compadd, zstyle |
+| `Zle` | Line editor widgets and keymaps |
+| `Modules` | zsh/mathfunc, zsh/datetime, zsh/stat, zsh/zutil |
+| `Hooks` | chpwd, precmd, preexec |
+| `Themes` | prompt themes and plugin frameworks |

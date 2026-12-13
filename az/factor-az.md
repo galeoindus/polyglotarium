@@ -166,3 +166,23 @@ Factor is a stack language: words consume and produce values on a stack, and quo
 ## Part 7 — What the machine actually runs
 
 Factor compiles words to native code through a JIT and keeps an image with all loaded vocabularies, which is why start-up is instant after the first build. Integers are arbitrary precision. The stack is the calling convention: a word's effect is described in a stack effect declaration such as `( x y -- z )`, which the compiler checks.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kernel` | Core words: dup, drop, swap, call, if, quotations |
+| `sequences` | map, filter, reduce, sort, group |
+| `math` | Arithmetic, trigonometry, complex numbers |
+| `strings` | String manipulation and formatting |
+| `io` | Files, streams, console |
+| `prettyprint` | Print values in a readable form |
+| `vocabs` | Package and vocabulary management |
+| `tools` | Inspector, profiler, test tools |
+| `ui` | Graphical user interface toolkit |
+| `http.server / http.client` | Web server and client |
+| `db` | Database access layer |
+| `regexp` | Regular expressions |
+| `calendar` | Dates and times |

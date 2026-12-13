@@ -186,3 +186,24 @@ Mojo aims to be a superset of Python that is fast enough for AI kernels: `fn` fo
 ## Part 7 — What the machine actually runs
 
 Mojo compiles through MLIR and LLVM to native machine code, with explicit SIMD and GPU offload. Integers are fixed-width two's complement and overflow wraps, unlike Python. `Float64` is IEEE-754. The point of the language is that a kernel written in Mojo can run at C speed while still importing NumPy — the numeric semantics are C's, not Python's, which is exactly what changes when you move code into `fn`.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `sys` | Platform, argv, exit, size_of |
+| `os` | Environment, files, paths |
+| `math` | Mathematical constants and functions |
+| `algorithm` | sort, reverse, min, max, copy |
+| `builtin` | Core types: Int, Float64, String, List, Dict, Optional |
+| `collections` | Optional, Variant, Tuple and other containers |
+| `memory` | UnsafePointer, allocators, ownership helpers |
+| `io` | File and stream input and output |
+| `time` | Timing and benchmarking |
+| `random` | Random numbers |
+| `pathlib` | Filesystem paths |
+| `python` | Interoperability with Python modules |
+| `testing` | Test framework |
+| `tensor` | Tensor type and SIMD operations |

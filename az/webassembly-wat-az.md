@@ -165,3 +165,20 @@ WebAssembly is a portable binary format; WAT is its text form, used for reading 
 ## Part 7 — What the machine actually runs
 
 This *is* the portable binary: a stack machine with four numeric types, 64 KiB memory pages, and no pointers you can forge outside linear memory. Every instruction names its type, so `i32.add` cannot silently operate on a float. Overflow on integers wraps by definition, and division by zero traps — the runtime behaviour is fully specified, which is why the same module gives identical results everywhere.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Numeric instructions` | i32/i64/f32/f64 add, sub, mul, div, rem |
+| `Comparison` | eq, ne, lt_s, gt_u, and bitwise counts |
+| `Conversion` | wrap, extend, trunc, convert, reinterpret |
+| `Control` | block, loop, if, br, br_table, return, call |
+| `Variable` | local.get/set/tee, global.get/set |
+| `Memory` | load, store, memory.size, memory.grow |
+| `Table` | table.get/set, call_indirect |
+| `Reference` | ref.null, ref.func, ref.is_null |
+| `Parametric` | drop, select |
+| `Saturating and SIMD` | i32.trunc_sat, v128 operations |

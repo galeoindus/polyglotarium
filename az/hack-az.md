@@ -181,3 +181,22 @@ Hack is a typed dialect of PHP running on HHVM. It interoperates with existing P
 ## Part 7 — What the machine actually runs
 
 Hack compiles to HHVM bytecode, and HHVM JIT-compiles hot code to machine code. Integers are 64-bit two's complement and overflow silently. The type checker runs as a separate server, so types are checked continuously while you edit — but they are erased at run time, which is why boundary validation is still needed.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `HH\Lib` | Vec, Dict, Keyset, Str, C, Math, Json, Regex, File |
+| `HH\Lib\Vec` | Immutable vector operations |
+| `HH\Lib\Dict` | Immutable dictionary operations |
+| `HH\Lib\Str` | String manipulation |
+| `HH\Lib\Math` | Numeric helpers |
+| `HH\Lib\Json` | JSON encoding and decoding |
+| `HH\Lib\Regex` | Regular expressions |
+| `HH\Lib\File` | File access |
+| `HH\Async` | Async functions with Awaitable |
+| `HH\Shapes` | Shape types for structured arrays |
+| `HH\Autoload` | Runtime type information |
+| `HH\Client / HH\Server` | Request and response objects |

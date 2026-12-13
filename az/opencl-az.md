@@ -166,3 +166,19 @@ OpenCL runs kernels across GPUs, CPUs and accelerators from any vendor. Memory s
 ## Part 7 — What the machine actually runs
 
 OpenCL kernels are compiled at run time by the vendor driver into the device's instruction set, and the host program builds and queues them. Floating point is IEEE-754 but `float` is only 32-bit, so accumulating large sums loses precision — use `double` if the device supports it, or integer arithmetic in paise.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Math built-ins` | sin, cos, pow, sqrt, fma, mad |
+| `Integer built-ins` | abs, min, max, clz, popcount |
+| `Geometric built-ins` | dot, cross, length, normalize, distance |
+| `Relational built-ins` | isequal, isnan, signbit, any, all |
+| `Synchronisation` | barrier, mem_fence, atomic_* |
+| `Work-item functions` | get_global_id, get_local_id, get_group_id |
+| `Image functions` | read_imagef, write_imagef, get_image_width |
+| `Async and atomics` | async_work_group_copy, atom_cmpxchg |
+| `Host API` | clCreateBuffer, clEnqueueNDRangeKernel, clFinish |

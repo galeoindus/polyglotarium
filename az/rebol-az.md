@@ -180,3 +180,19 @@ REBOL is built on the idea that code and data share one block structure, with ma
 ## Part 7 — What the machine actually runs
 
 REBOL is interpreted and famously self-contained: the whole runtime, GUI included, fitted in about a megabyte. It has a native money type with exact decimal arithmetic, which is rare and genuinely useful — `$1,180.00 * 2` stays exact rather than drifting the way a float would.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Series functions` | append, insert, remove, find, copy, sort |
+| `String functions` | uppercase, lowercase, trim, replace, split |
+| `Block functions` | foreach, repeat, loop, while, forall |
+| `Math functions` | add, subtract, multiply, divide, power, random |
+| `File functions` | read, write, exists?, delete, make-dir |
+| `Network functions` | read http://, write, open for ports |
+| `GUI dialect` | view with VID layout dialect |
+| `Parse dialect` | parse for grammar-based matching |
+| `Object functions` | make object!, context, in, bind |

@@ -182,3 +182,20 @@ Modula-2 introduced the module as the unit of encapsulation, separating interfac
 ## Part 7 — What the machine actually runs
 
 Modula-2 compilers generate machine code directly. `INTEGER` is 16-bit on the original systems and 32-bit on most modern ones, which is exactly the portability trap the language's explicit types were meant to avoid — always check `MAX(INTEGER)` rather than assuming. Sets are implemented as bit vectors, one bit per element.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `SYSTEM` | Low-level types and operations: ADR, SIZE, TSIZE |
+| `InOut` | Console input and output |
+| `RealInOut` | Real number input and output |
+| `Storage` | ALLOCATE and DEALLOCATE |
+| `Strings` | String comparison and copying |
+| `MathLib` | Mathematical functions |
+| `Terminal` | Terminal control |
+| `FileSystem` | File and directory access |
+| `ProgramArgs` | Command-line arguments |
+| `WholeIO / LongIO` | Integer and long input and output |

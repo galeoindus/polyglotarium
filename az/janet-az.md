@@ -175,3 +175,23 @@ Janet is a small Lisp built for embedding: fast start-up, a single binary, PEG p
 ## Part 7 — What the machine actually runs
 
 Janet compiles each form to bytecode and runs it on a small register VM, with an optional native compiler for release builds. Numbers are 64-bit signed integers or doubles, so integer overflow wraps — use floats or check bounds when totalling money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core` | Arrays, tables, strings, buffers, tuples |
+| `math` | Arithmetic and trigonometry |
+| `string` | format, split, replace, find |
+| `os` | Environment, processes, files |
+| `file` | File reading and writing |
+| `net` | TCP connections |
+| `peg` | Parsing expression grammars |
+| `fiber` | Coroutines and scheduling |
+| `ev` | Event loop for async IO |
+| `marshal` | Serialise and deserialise values |
+| `json` | JSON encode and decode |
+| `test` | Test framework |
+| `compile` | Compile Janet code at run time |

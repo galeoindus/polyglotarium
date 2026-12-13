@@ -395,6 +395,77 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 
 Source `.py` → compiled to **bytecode** (`.pyc`) → executed by the CPython virtual machine. Bytecode is a stack machine's instruction list: `LOAD_FAST`, `BINARY_OP`, `CALL`, `RETURN_VALUE`. Numbers are objects with a type tag; an `int` is stored as a sign plus an array of 30-bit digits, which is why Python integers never overflow and why they are slower than C `int`. Floats are C doubles, so `0.1 + 0.2 != 0.3` — the same IEEE-754 behaviour as every other mainstream language.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `os` | Files, environment, processes |
+| `sys` | Interpreter state, argv, exit |
+| `pathlib` | Object-oriented filesystem paths |
+| `json` | Encode and decode JSON |
+| `csv` | Read and write CSV files |
+| `sqlite3` | Embedded SQL database |
+| `datetime` | Dates, times, time zones, durations |
+| `math` | Scalar maths functions and constants |
+| `random` | Pseudo-random numbers and choices |
+| `statistics` | Mean, median, variance |
+| `decimal` | Exact decimal arithmetic, use for money |
+| `fractions` | Exact rational numbers |
+| `re` | Regular expressions |
+| `collections` | Counter, defaultdict, deque, OrderedDict |
+| `itertools` | Iterators for combinatorics and chaining |
+| `functools` | lru_cache, partial, reduce, wraps |
+| `typing` | Type hints: Optional, Protocol, Generic |
+| `dataclasses` | Boilerplate-free data classes |
+| `enum` | Named constant sets |
+| `abc` | Abstract base classes |
+| `contextlib` | Context managers and suppress |
+| `copy` | Shallow and deep copy |
+| `heapq` | Priority queue on a list |
+| `bisect` | Binary search in a sorted list |
+| `array` | Compact numeric arrays |
+| `queue` | Thread-safe queues |
+| `io` | Streams and in-memory buffers |
+| `struct` | Pack and unpack binary data |
+| `logging` | Structured application logging |
+| `unittest` | Built-in test framework |
+| `argparse` | Command-line argument parsing |
+| `subprocess` | Run external programs |
+| `threading` | Threads and locks |
+| `multiprocessing` | Process-based parallelism |
+| `asyncio` | Async I/O and event loop |
+| `concurrent.futures` | Thread and process pools |
+| `socket` | Raw network sockets |
+| `ssl` | TLS wrappers for sockets |
+| `http.client` | Low-level HTTP client |
+| `urllib` | URL handling and requests |
+| `hashlib` | SHA, MD5 and other digests |
+| `hmac` | Keyed message authentication |
+| `secrets` | Cryptographically strong random values |
+| `base64` | Base64 encoding |
+| `gzip` | Gzip compression |
+| `zipfile` | Read and write zip archives |
+| `tarfile` | Read and write tar archives |
+| `tempfile` | Temporary files and directories |
+| `shutil` | High-level file operations |
+| `glob` | Filename pattern matching |
+| `time` | Clock, sleep, timestamps |
+| `uuid` | Universally unique identifiers |
+| `pickle` | Serialise Python objects |
+| `configparser` | INI-style configuration files |
+| `email` | Build and parse email messages |
+| `smtplib` | Send mail over SMTP |
+| `importlib` | Dynamic import and reload |
+| `traceback` | Formatted stack traces |
+| `warnings` | Issue and filter warnings |
+| `platform` | Operating system and interpreter facts |
+| `xml.etree.ElementTree` | XML parsing and building |
+| `html` | Escape and unescape HTML |
+| `unicodedata` | Unicode character properties |
+| `venv` | Virtual environments |
+
 ## Reading tip
 
 Built-ins such as `print`, `len`, `range`, `dict` are functions, not keywords — they colour as function calls. Decorators (`@property`) get their own token. Comments (`#`), strings (including f-strings) and numbers each have a distinct colour.

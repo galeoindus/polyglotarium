@@ -151,3 +151,23 @@ Scheme is a minimalist Lisp: a tiny core, lexical scoping, proper tail calls and
 ## Part 7 — What the machine actually runs
 
 Scheme implementations compile to bytecode or native code (Chez compiles to machine code). Integers are exact and arbitrary precision by default, and a decimal literal is inexact. Proper tail calls are guaranteed, so a recursive loop runs in constant stack — which is why recursion replaces iteration in idiomatic Scheme.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Core forms: define, lambda, if, set!, let |
+| `list` | car, cdr, cons, map, filter, append, length |
+| `string` | string-append, substring, string->list, format |
+| `vector` | Fixed-size arrays with vector-ref and vector-set! |
+| `char` | Character predicates and conversion |
+| `number` | Arithmetic, exact and inexact numbers |
+| `port` | Input and output ports |
+| `file` | File operations |
+| `hash-table` | Hash tables, R6RS and later |
+| `control` | call/cc, dynamic-wind, values |
+| `process-context` | Command line and environment |
+| `read / write` | Reading and printing Scheme data |
+| `syntax-rules` | Macro definitions |

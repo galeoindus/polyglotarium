@@ -169,3 +169,24 @@ PureScript compiles to readable JavaScript with Haskell-style types: purity, typ
 ## Part 7 — What the machine actually runs
 
 PureScript compiles to JavaScript, so the runtime semantics are JavaScript's: `Int` is a 32-bit integer because the generated code uses `| 0` to force it, and `Number` is an IEEE-754 double. That deliberate mapping is why PureScript integer arithmetic wraps at 2^31 rather than being exact — a difference from Haskell worth remembering.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core type classes and operators |
+| `Data.Maybe / Data.Either` | Optional and sum types |
+| `Data.Array` | Immutable arrays with efficient operations |
+| `Data.List` | Linked lists |
+| `Data.Map / Data.Set` | Ordered collections |
+| `Data.String` | String manipulation |
+| `Data.Int / Data.Number` | Integers and doubles |
+| `Effect` | Synchronous side effects |
+| `Effect.Aff` | Asynchronous effects |
+| `Effect.Console` | Console output |
+| `Control.Monad` | Monadic combinators |
+| `Data.Traversable / Foldable` | Traverse and fold any structure |
+| `Data.Argonaut` | JSON parsing and encoding |
+| `Test.Assert / Test.Spec` | Testing |

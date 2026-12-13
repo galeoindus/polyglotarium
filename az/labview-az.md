@@ -144,3 +144,23 @@ LabVIEW is a graphical dataflow language: nodes connected by wires, where data f
 ## Part 7 — What the machine actually runs
 
 LabVIEW compiles the block diagram to machine code for the target: Windows, a real-time Linux target, or an FPGA bitstream. Numeric types are explicit and fixed (DBL is IEEE-754, I32 is two's complement), and the FPGA target supports fixed-point (`FXP`) so an exact decimal can be guaranteed on hardware without a floating-point unit.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Numeric palette` | Add, subtract, multiply, divide, compound arithmetic |
+| `Comparison palette` | Equal, greater, less, select |
+| `String palette` | Concatenate, format into string, scan from string |
+| `Array palette` | Index, build, reshape, sort, search |
+| `Cluster palette` | Bundle, unbundle, bundle by name |
+| `File I/O palette` | Open, read, write, close, TDMS, spreadsheet |
+| `Timing palette` | Wait, tick count, elapsed time |
+| `Dialog palette` | One button dialog, prompt, file dialog |
+| `Instrument I/O` | VISA read and write, serial, GPIB |
+| `Data acquisition (DAQmx)` | Analog and digital input and output |
+| `Signal processing` | Filters, FFT, spectral analysis |
+| `Connectivity` | TCP, UDP, HTTP, database, .NET |
+| `Report generation` | Word and Excel report toolkits |

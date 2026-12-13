@@ -170,3 +170,18 @@ CoffeeScript compiles to JavaScript. It popularised features ES6 later adopted; 
 ## Part 7 — What the machine actually runs
 
 CoffeeScript compiles to JavaScript, so the machine sees whatever V8 produces: bytecode then JIT machine code. Numbers are IEEE-754 doubles, and `is` becomes `===` — the compiler was designed to remove the loose-equality footgun rather than reproduce it.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Literals` | Numbers, strings, heredocs, regex |
+| `Comprehensions` | for ... in, for ... of with filters |
+| `Destructuring` | Array and object destructuring |
+| `Classes` | class, extends, super |
+| `Splats` | ... for rest and spread |
+| `Existential operator` | ? and ?. for nil checks |
+| `Chained comparisons` | a < b < c |
+| `String interpolation` | "#{expression}" |

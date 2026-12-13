@@ -130,3 +130,16 @@ Datalog is a restricted logic language: rules over relations, evaluated to a fix
 ## Part 7 — What the machine actually runs
 
 Datalog has no machine-code story of its own: the engine repeatedly applies rules until no new facts appear, then answers queries from the resulting relations. Souffle compiles that to C++ for speed. There is no floating-point arithmetic unless you declare it, which is why policy code written in Datalog behaves predictably.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Relations` | Declared input and output relations |
+| `Rules` | Head :- body with conjunction and negation |
+| `Aggregates` | count, sum, min, max over a subgoal |
+| `Components` | Souffle .decl, .input, .output, .printsize |
+| `Types` | number, symbol, float, unsigned, and records |
+| `Preprocessor` | #include and .pragma for Souffle |

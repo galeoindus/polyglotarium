@@ -146,3 +146,22 @@ PostScript describes printed pages as programs: coordinates, curves and text dra
 ## Part 7 — What the machine actually runs
 
 PostScript is interpreted by a raster image processor (RIP) in the printer or by Ghostscript, which executes the program and produces a bitmap or PDF. Coordinates are real numbers in points, and a page is 72 points per inch — so a 1-point rounding error is visible in print. There is no floating-point safety net: every coordinate is a double.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Graphics operators` | moveto, lineto, curveto, arc, closepath, fill, stroke |
+| `Text operators` | show, ashow, widthshow, charpath, setfont, findfont |
+| `State operators` | gsave, grestore, setlinewidth, setgray, setrgbcolor |
+| `Path construction` | newpath, moveto, rlineto, rcurveto, rectclip |
+| `Coordinate system` | translate, rotate, scale, concat |
+| `Dictionary operators` | dict, begin, end, def, load, where, undef |
+| `Stack operators` | dup, pop, exch, roll, index, clear, count |
+| `String operators` | length, get, put, getinterval, putinterval, search |
+| `File operators` | file, read, write, closefile, run, print |
+| `Page operators` | showpage, setpagedevice, erasepage |
+| `Image operators` | image, colorimage, imagemask |
+| `Error handling` | stopped, stop, errordict, handleerror |

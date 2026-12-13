@@ -86,3 +86,23 @@ APL evaluates right to left with no operator precedence, and works on whole arra
 ## Part 7 — What the machine actually runs
 
 APL compiles to machine code in modern interpreters, but its defining feature is that whole-array primitives are implemented as tight loops in C or assembly. That is why `+/\u23731000000` sums a million numbers faster than any hand-written loop you would write in a general-purpose language.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Primitives` | Arithmetic, comparison, structural and selection functions |
+| `Indexing` | Indexing, indexing with axes, squad and reach |
+| `Take / drop` | Take and drop along an axis |
+| `Grade` | Grade up and down for sorting |
+| `Encode / decode` | Base conversion between representations |
+| `Format` | Number formatting and parsing |
+| `Execute` | Execute a character vector as APL code |
+| `File I/O` | Component files and native files |
+| `Namespaces` | Grouping of names and functions |
+| `System commands` | )load, )save, )copy, )off |
+| `⎕IO / ⎕ML` | Index origin and migration level settings |
+| `⎕NS` | Namespace creation |
+| `⎕DQ` | Process the event queue in GUI applications |

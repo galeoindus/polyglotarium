@@ -173,3 +173,30 @@ Nim compiles to C, C++ or JavaScript, giving native performance with Python-like
 ## Part 7 — What the machine actually runs
 
 Nim compiles to C, C++ or JavaScript, and the C output is then compiled by GCC or Clang to machine code. Integers are fixed-width and raise `OverflowDefect` in debug builds; release builds can wrap. Strings are length-prefixed byte sequences, so `len` counts bytes — use `unicode.runeLen` for characters.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `system` | Core types and procedures, echo, len, newSeq |
+| `std/strutils` | split, join, replace, strip, formatFloat |
+| `std/sequtils` | map, filter, foldl, keepIf |
+| `std/tables` | Table and OrderedTable |
+| `std/sets` | HashSet and OrderedSet |
+| `std/json` | JSON parsing and building |
+| `std/os` | Environment, paths, processes |
+| `std/osproc` | Run external commands |
+| `std/times` | Dates, times and durations |
+| `std/math` | Mathematical functions |
+| `std/re` | Regular expressions |
+| `std/asyncdispatch` | Asynchronous IO |
+| `std/threadpool` | Parallel work |
+| `std/httpclient` | HTTP client |
+| `std/asynchttpserver` | HTTP server |
+| `std/logging` | Structured logging |
+| `std/parseopt` | Command-line parsing |
+| `std/unicode` | Unicode handling |
+| `std/sugar` | Syntactic sugar macros |
+| `std/unittest` | Test framework |

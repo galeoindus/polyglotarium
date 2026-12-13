@@ -172,3 +172,22 @@ Move was designed for digital assets: a resource can be moved but not duplicated
 ## Part 7 — What the machine actually runs
 
 Move compiles to Move bytecode, which the chain verifies before execution. There is no floating point at all: amounts are integers in the smallest unit. Arithmetic aborts on overflow rather than wrapping, which is a deliberate choice — a silently wrapped balance is a security bug, not a rounding error.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std::vector` | Growable vector operations |
+| `std::option` | Option type |
+| `std::signer` | Transaction sender capability |
+| `std::string` | UTF-8 string |
+| `std::ascii` | ASCII string |
+| `std::fixed_point32` | Fixed-point arithmetic |
+| `std::error` | Abort codes |
+| `std::hash` | Hashing for table keys |
+| `std::compare` | Comparison helpers |
+| `aptos_std / sui::transfer` | Chain-specific asset transfer |
+| `aptos_framework::coin` | Token standards on Aptos |
+| `sui::object / sui::tx_context` | Object model on Sui |

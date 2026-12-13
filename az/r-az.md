@@ -270,6 +270,27 @@ R has about **20 reserved words**. Almost everything else — `mean`, `sum`, `da
 
 R is interpreted on top of a C and Fortran core; vectorised operations run in compiled code, which is why a loop is slow and `sum(x)` is fast. All numbers are doubles unless you write `L`, so `identical(1, 1L)` is FALSE. Missing data is a first-class value: `NA` propagates through arithmetic, and `is.na()` is the test you will write most.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Vector, list, data.frame, apply family, arithmetic |
+| `stats` | lm, glm, t.test, aov, predict, distributions |
+| `utils` | head, str, read.csv, install.packages, help |
+| `methods` | S4 classes and generic functions |
+| `graphics / grDevices` | Base plotting and device output |
+| `datasets` | Built-in example datasets |
+| `MASS` | Modern applied statistics: glm.nb, mvrnorm |
+| `Matrix` | Sparse and dense matrix classes |
+| `survival` | Survival analysis |
+| `lattice` | Trellis graphics |
+| `nlme` | Mixed-effects models |
+| `parallel` | mclapply and cluster support |
+| `splines` | Spline bases for models |
+| `tools` | Package development helpers |
+
 ## Reading tip
 
 Indexing starts at 1 and uses `[ ]`; `[[ ]]` extracts a single element. `<-` is the token to look for when tracing where a value comes from.

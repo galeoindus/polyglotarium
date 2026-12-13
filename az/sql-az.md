@@ -326,6 +326,27 @@ SQL keywords are case-insensitive and the set differs by dialect. This list cove
 
 SQL is not compiled to machine code; the database **parses** it, **plans** it (rewriting, choosing indexes and join order) and executes the plan. That is why the same query can be fast or slow depending on statistics. `NUMERIC` is exact decimal arithmetic; `FLOAT` is IEEE-754 and will lose paise. `NULL` is three-valued logic — `NULL = NULL` is unknown, not true, which is why `IS NULL` exists.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Aggregate functions` | COUNT, SUM, AVG, MIN, MAX, STDDEV |
+| `Window functions` | ROW_NUMBER, RANK, LAG, LEAD, NTILE |
+| `String functions` | UPPER, LOWER, TRIM, SUBSTRING, CONCAT, REPLACE |
+| `Date functions` | NOW, CURRENT_DATE, DATE_TRUNC, EXTRACT, INTERVAL |
+| `Math functions` | ABS, ROUND, CEIL, FLOOR, POWER, MOD |
+| `Null functions` | COALESCE, NULLIF, ISNULL, NVL |
+| `Conversion` | CAST, CONVERT, TO_CHAR, TO_DATE |
+| `JSON functions` | JSON_EXTRACT, JSON_BUILD_OBJECT, JSON_AGG |
+| `Conditional` | CASE, IIF, DECODE |
+| `information_schema` | Tables, columns and constraints as data |
+| `System catalogs` | pg_catalog, sys.tables, dba_objects |
+| `Text search (PG)` | to_tsvector, to_tsquery |
+| `Array functions (PG)` | ARRAY_AGG, unnest, array_length |
+| `Regular expressions` | SIMILAR TO, REGEXP_LIKE, REGEXP_REPLACE |
+
 ## Reading tip
 
 Identifiers, string literals and comments (`--` and `/* */`) have their own colours. Well-formatted SQL reads by clause, which is why keyword colour matters more than in most languages.

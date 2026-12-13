@@ -182,3 +182,25 @@ Pascal is a small, structured teaching language; Delphi extended it into a fast 
 ## Part 7 — What the machine actually runs
 
 Free Pascal and Delphi compile to native machine code, so a Pascal program runs at C-like speed. `Integer` is 16-bit in classic Pascal and 32-bit in Delphi and Free Pascal, which is a real portability trap. `Real` is a 32-bit float in classic Pascal; use `Currency` or `Decimal` in Delphi for money, or integer paise.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Core types, Write/WriteLn, ReadLn, Format, Length |
+| `SysUtils` | File and string helpers, exceptions, Format |
+| `Classes` | TObject, TList, TStream, TStrings |
+| `Generics.Collections` | TList<T>, TDictionary<K,V>, TQueue<T> |
+| `Math` | Power, Sqrt, Round, Int, Frac, trigonometric functions |
+| `DateUtils` | Date arithmetic: IncDay, DaysBetween |
+| `StrUtils` | AnsiLeftStr, PosEx, ReplaceStr |
+| `FileUtil` | Copy, move and search files |
+| `Contnrs` | Stacks, queues, object lists |
+| `IniFiles / Registry` | Configuration and registry access |
+| `Graphics` | Canvas, bitmap and drawing (VCL) |
+| `Forms / Controls` | Visual components (VCL or LCL) |
+| `DB / SQLDB` | Database access layers |
+| `Rtti` | Runtime type information |
+| `SyncObjs` | Critical sections, mutexes, events |

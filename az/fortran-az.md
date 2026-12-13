@@ -275,6 +275,27 @@ Modern Fortran has about **50 keywords**. Column position matters only in fixed-
 
 Fortran compiles to machine code with heavily optimised array loops — that is its whole point. Arrays are column-major, so `a(i,j)` walks memory down columns first. `integer` is typically 32-bit and wraps silently; `real` is typically 32-bit IEEE-754, which is why scientific code declares kinds explicitly (`real(dp)`) before trusting a number.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic procedures` | SUM, SIZE, MATMUL, MAXVAL, MINVAL, TRANSPOSE |
+| `Array intrinsics` | SHAPE, RESHAPE, SPREAD, PACK, UNPACK, CSHIFT |
+| `String intrinsics` | LEN_TRIM, TRIM, ADJUSTL, INDEX, REPEAT |
+| `Math intrinsics` | SQRT, SIN, COS, EXP, LOG, ABS, MODULO |
+| `Kind intrinsics` | KIND, SELECTED_REAL_KIND, EPSILON, HUGE |
+| `iso_fortran_env` | Real and integer kinds, input and output units |
+| `iso_c_binding` | Interoperate with C types and functions |
+| `ieee_arithmetic` | IEEE rounding modes, NaN and infinity handling |
+| `omp_lib` | OpenMP parallel directives |
+| `mpi / mpi_f08` | Message passing for clusters |
+| `BLAS / LAPACK` | Linear algebra libraries |
+| `random_number` | Random values with a seed |
+| `cpu_time / system_clock` | Timing and wall clock |
+| `execute_command_line` | Run a shell command |
+
 ## Reading tip
 
 `implicit none` is not a keyword pair to skip: without it, variables starting with i–n silently become integers. Array operations (`a = b * c`) need no loop.

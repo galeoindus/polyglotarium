@@ -159,3 +159,17 @@ Simula introduced classes, objects, inheritance and coroutines for discrete-even
 ## Part 7 — What the machine actually runs
 
 Simula compiles to machine code through its own compiler. Its lasting contribution is not performance but structure: classes, objects, inheritance and the `inner` mechanism that made subclass behaviour composable. Coroutines, used for simulation, are the direct ancestor of modern async and generators.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard classes` | Simulation, Process, Link, Linkage, Head |
+| `Simulation` | Discrete-event scheduling with hold and activate |
+| `Text` | Text variables and string operations |
+| `Infile / Outfile` | File input and output |
+| `Sysout` | Console output |
+| `Basic types` | Integer, Real, Boolean, Character, Name |
+| `Arrays` | Multi-dimensional arrays with bounds checking |

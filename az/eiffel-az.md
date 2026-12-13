@@ -155,3 +155,22 @@ Eiffel introduced Design by Contract: `require` preconditions, `ensure` postcond
 ## Part 7 — What the machine actually runs
 
 EiffelStudio compiles to C and then to machine code, or runs on a bytecode VM. Contracts compile into the program as assertions: a violated `require` raises an exception with the exact clause named. `REAL` is IEEE-754, so money should be `DECIMAL` or integer cents — the same discipline as everywhere else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `KERNEL` | ANY, BOOLEAN, INTEGER, REAL, DOUBLE, CHARACTER, STRING |
+| `STRUCTURES` | ARRAY, HASH_TABLE, LINKED_LIST, ARRAYED_LIST, STACK, QUEUE |
+| `ITERATION` | ITERABLE, ITERATION_CURSOR, ITERABLE_ONCE |
+| `IO` | FILE, PLAIN_TEXT_FILE, STD_FILES, FORMAT_INTEGER |
+| `TIME` | DATE, TIME, DATE_TIME, DURATION |
+| `MATH` | DOUBLE_MATH, INTEGER_MATH |
+| `EXCEPTIONS` | EXCEPTIONS, PRECONDITION, POSTCONDITION |
+| `MEMORY` | MEMORY, DISPOSABLE, COLLECTION |
+| `EVENTS` | ACTION_SEQUENCE, EVENT_LIST |
+| `UNICODE` | UTF_CONVERTER, UNICODE_CHARACTERS |
+| `PROCESS` | PROCESS, EXECUTION_ENVIRONMENT |
+| `NETWORK` | NETWORK_STREAM_SOCKET, HTTP_CLIENT_SESSION |

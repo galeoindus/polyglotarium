@@ -195,3 +195,35 @@ Zig is a systems language that aims to replace C: no hidden control flow, no hid
 ## Part 7 — What the machine actually runs
 
 Zig compiles through LLVM to machine code with no runtime, no garbage collector and no hidden allocations: every allocator is passed explicitly. Integer overflow is a checked error in debug and release-safe builds, and wraps only in the fastest release mode — a deliberate, documented choice. Strings are slices (pointer plus length), so there is no null terminator and no `strlen`.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std` | The whole standard library, imported as @import("std") |
+| `std.mem` | Slices, search, split, copy, equality, zeroes |
+| `std.fmt` | format, parseInt, parseFloat, allocPrint |
+| `std.fs` | Files, directories, paths, File and Dir |
+| `std.io` | Reader and Writer interfaces |
+| `std.ArrayList` | Growable array, unmanaged and managed variants |
+| `std.AutoHashMap / StringHashMap` | Hash maps keyed by any type or by string |
+| `std.heap` | page_allocator, GeneralPurposeAllocator, ArenaAllocator |
+| `std.Thread` | Threads, mutexes, condition variables |
+| `std.atomic` | Atomic integers and ordering |
+| `std.time` | Timers, timestamps, sleep |
+| `std.json` | Parse and stringify JSON |
+| `std.http` | HTTP client and server |
+| `std.net` | TCP and address types |
+| `std.crypto` | Hashes, HMAC, signatures, random bytes |
+| `std.math` | Integer and float maths, overflow-checked helpers |
+| `std.sort` | Insertion, block and pdq sort |
+| `std.ascii / std.unicode` | Character classification and UTF-8 handling |
+| `std.process` | Arguments, environment, child processes |
+| `std.debug` | print, assert, stack traces |
+| `std.testing` | expect, expectEqual, allocator for tests |
+| `std.Build` | Build system API in build.zig |
+| `std.Random` | Random number generation with explicit state |
+| `std.compress` | gzip, zlib and deflate |
+| `std.os` | Low-level operating system interfaces |

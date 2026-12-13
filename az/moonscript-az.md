@@ -152,3 +152,17 @@ MoonScript compiles to Lua with indentation-based syntax, implicit returns and c
 ## Part 7 — What the machine actually runs
 
 MoonScript compiles to plain Lua, so the machine sees Lua bytecode on the Lua VM. Numbers are whatever Lua provides: 64-bit integers and doubles since 5.3. Because it is a source-to-source compiler, debugging needs the line map, and stack traces refer to Lua unless you keep the generated file alongside.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Literals` | Numbers, strings, long strings, tables |
+| `Comprehensions` | List and table comprehensions |
+| `Classes` | class, extends, super |
+| `Slices` | List slicing and destructuring |
+| `with / using` | Scoped access and imports |
+| `String interpolation` | "#{expression}" |
+| `Implicit return` | The last expression is returned |

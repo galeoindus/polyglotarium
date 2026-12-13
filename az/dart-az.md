@@ -337,6 +337,27 @@ Dart has about **63 keywords**, split into reserved, built-in and contextual. Nu
 
 Dart compiles to native machine code ahead of time for release (AOT) and runs from a JIT during development with hot reload; on the web it compiles to JavaScript or WebAssembly. `int` is 64-bit two's complement and overflow wraps. `double` is IEEE-754. Strings are UTF-16 code units, so `length` is not the number of visible characters for Indic text — use `characters` for grapheme clusters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `dart:core` | Object, String, List, Map, Set, int, double, DateTime |
+| `dart:async` | Future, Stream, Timer, Completer |
+| `dart:math` | sqrt, pow, sin, Random, max, min |
+| `dart:convert` | json, utf8, base64, LineSplitter |
+| `dart:io` | File, Directory, HttpClient, stdin, Platform |
+| `dart:isolate` | Isolates for parallel work |
+| `dart:typed_data` | Byte buffers and typed lists |
+| `dart:collection` | Queue, LinkedList, SplayTreeMap, HashMap |
+| `dart:ffi` | Call native C libraries |
+| `dart:html` | Browser DOM, for web targets |
+| `dart:js_interop` | Interoperate with JavaScript |
+| `dart:mirrors` | Reflection, not on all platforms |
+| `package:test` | Test framework |
+| `package:meta` | Annotations such as @immutable |
+
 ## Reading tip
 
 `?.`, `??` and `!` are the null-safety operators; `=>` marks arrow functions and map entries. Widget class names dominate Flutter code and colour as types.

@@ -346,6 +346,33 @@ PHP has about **70 keywords**. Since PHP 8, `match`, `enum`, `readonly` and `fn`
 
 PHP compiles each request to **opcodes** and runs them on the Zend VM; OPcache keeps compiled opcodes between requests and the JIT can compile hot paths. `int` is 64-bit two's complement and overflow silently becomes a float. Strings are byte arrays with a length prefix, so `strlen` counts bytes — `mb_strlen` is what you need for Devanagari or Tamil text. `float` is IEEE-754, so never use it for money; use integer paise or `bcmath`.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `array functions` | array_map, array_filter, array_reduce, array_merge, usort |
+| `string functions` | strlen, str_replace, substr, explode, implode, sprintf |
+| `mbstring` | Multibyte-safe string functions for Indic text |
+| `preg` | Regular expressions: preg_match, preg_replace |
+| `json` | json_encode and json_decode |
+| `date` | DateTime, DateTimeImmutable, date formatting |
+| `file functions` | file_get_contents, file_put_contents, fopen, fwrite |
+| `SPL` | ArrayObject, SplStack, SplQueue, iterators |
+| `PDO` | Database access with prepared statements |
+| `mysqli` | MySQL-specific database access |
+| `ctype` | Character class tests |
+| `filter` | Validate and sanitise input |
+| `hash` | SHA-256 and other digests, password_hash |
+| `session` | Session handling |
+| `curl` | HTTP client extension |
+| `dom / simplexml` | XML parsing |
+| `zip` | Zip archive handling |
+| `intl` | Number, date and currency formatting per locale |
+| `random` | Modern random number generation |
+| `exceptions` | Exception and Error hierarchies |
+
 ## Reading tip
 
 Variables carry a `$` prefix and colour as variables. `->` and `::` are member and static access operators. Strings in double quotes interpolate variables, which is both a convenience and a common injection risk.

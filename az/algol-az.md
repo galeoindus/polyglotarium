@@ -162,3 +162,13 @@ ALGOL 60 is historical but every modern block structure descends from it: `begin
 ## Part 7 — What the machine actually runs
 
 ALGOL compilers produced machine code, and the language introduced the idea that a compiler could be specified formally in BNF. Its call-by-name parameter passing was implemented as a thunk — code that re-evaluates the argument each time it is used, an idea that survives in modern lazy evaluation.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard functions` | abs, sign, sqrt, sin, cos, exp, ln |
+| `Standard I/O` | print and read procedures, implementation specific |
+| `Standard types` | integer, real, Boolean, array, string |

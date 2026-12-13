@@ -157,3 +157,24 @@ ActionScript 3 is ECMAScript-based and dead as a platform since Flash Player rea
 ## Part 7 — What the machine actually runs
 
 ActionScript 3 compiled to **ABC bytecode** for the ActionScript Virtual Machine inside Flash Player, which JIT-compiled hot code to native. All numbers were IEEE-754 doubles, so integer IDs above 2^53 lost precision — a real bug source in Flash games.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `flash.display` | Stage, Sprite, MovieClip, Bitmap |
+| `flash.events` | Event, EventDispatcher, MouseEvent |
+| `flash.text` | TextField, TextFormat, fonts |
+| `flash.media` | Sound, Video, Microphone |
+| `flash.net` | URLLoader, URLRequest, Socket, SharedObject |
+| `flash.utils` | Timer, getTimer, ByteArray, Dictionary |
+| `flash.geom` | Point, Rectangle, Matrix, ColorTransform |
+| `flash.system` | Capabilities, System, LoaderContext |
+| `flash.filters` | Blur, Glow, DropShadow filters |
+| `flash.external` | Call JavaScript from Flash |
+| `flash.ui` | Keyboard, Mouse, ContextMenu |
+| `flash.accessibility` | Screen reader support |
+| `mx.*` | Flex framework controls and containers |
+| `spark.*` | Flex 4 skins and components |

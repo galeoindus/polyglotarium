@@ -159,3 +159,20 @@ NetLogo models complex systems: you define agents and their local rules, then wa
 ## Part 7 — What the machine actually runs
 
 NetLogo is interpreted on the JVM and advances in ticks: every agent runs its rules, then the world updates. Numbers are doubles, so counters drift if you accumulate many small increments — a real issue in long simulations. The value is in the model, not the speed; large populations need a compiled language.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Turtle commands` | forward, right, left, penup, pendown, stamp |
+| `Patch commands` | ask patches, set pcolor |
+| `Agent sets` | turtles, patches, links, breeds |
+| `World settings` | resize-world, set-patch-size, tick |
+| `Plotting` | plot, histogram, autoplot |
+| `File I/O` | file-open, file-read, file-write, export-world |
+| `Random` | random, random-float, random-normal, random-seed |
+| `Lists` | map, filter, reduce, sort, n-of |
+| `HubNet` | Participatory simulation networking |
+| `BehaviourSpace` | Automated experiment runs |

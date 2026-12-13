@@ -185,3 +185,30 @@ Ada is case-insensitive and deliberately explicit. Types carry ranges, so the co
 ## Part 7 — What the machine actually runs
 
 GNAT compiles Ada to machine code through GCC. Range checks are compiled in by default: assigning 300 to a variable of type `Natural range 1 .. 100` raises `Constraint_Error` instead of corrupting memory, and `pragma Suppress` removes the check when you have proven it is unnecessary. `Fixed` and `Decimal` are exact types, which is why avionics and banking code trusts them.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Ada.Text_IO` | Console and file text input and output |
+| `Ada.Integer_Text_IO` | Integer input and output |
+| `Ada.Float_Text_IO` | Floating-point input and output |
+| `Ada.Strings` | Fixed, bounded and unbounded strings |
+| `Ada.Strings.Unbounded` | Growable strings |
+| `Ada.Containers.Vectors` | Growable arrays |
+| `Ada.Containers.Doubly_Linked_Lists` | Linked lists |
+| `Ada.Containers.Hashed_Maps` | Hash maps |
+| `Ada.Containers.Ordered_Sets` | Sorted sets |
+| `Ada.Calendar` | Dates and times |
+| `Ada.Real_Time` | Monotonic clocks for real-time work |
+| `Ada.Numerics` | Elementary maths functions |
+| `Ada.Numerics.Float_Random` | Pseudo-random numbers |
+| `Ada.Directories` | Directory and file queries |
+| `Ada.Streams` | Binary serialisation |
+| `Ada.Task_Identification` | Task identity and control |
+| `Ada.Synchronous_Task_Control` | Simple task synchronisation |
+| `Ada.Exceptions` | Exception information |
+| `Ada.Command_Line` | Arguments and exit status |
+| `Ada.Decimal` | Exact decimal arithmetic |

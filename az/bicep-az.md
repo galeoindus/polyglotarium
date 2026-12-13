@@ -133,3 +133,21 @@ Bicep compiles to Azure Resource Manager JSON templates. It is declarative: you 
 ## Part 7 — What the machine actually runs
 
 Bicep is not compiled to machine code: `bicep build` emits an ARM JSON template, which Azure's deployment engine evaluates as a dependency graph. Numbers are JSON numbers (IEEE-754 doubles), so currency values should stay integers in the smallest unit rather than decimals.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `bicep core` | param, var, resource, module, output, targetScope |
+| `sys functions` | concat, format, length, union, contains |
+| `string functions` | substring, replace, split, toLower, trim |
+| `array functions` | map, filter, reduce, range, take, skip |
+| `resource functions` | resourceGroup, subscription, reference, existing |
+| `file functions` | loadJsonContent, loadTextContent, loadFileAsBase64 |
+| `date functions` | utcNow, dateTimeAdd, dateTimeFromEpoch |
+| `deployment functions` | deployment, environment, tenant |
+| `Microsoft.Resources` | Deployments, resource groups, tags |
+| `Microsoft.KeyVault` | Vaults, secrets, access policies |
+| `Microsoft.Storage / Network / Compute / Web` | Common Azure resource types |

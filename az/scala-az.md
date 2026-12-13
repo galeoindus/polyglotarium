@@ -305,6 +305,29 @@ Scala 3 has about **40 keywords** plus soft keywords such as `given`, `using`, `
 
 Scala compiles to **JVM bytecode** (or JavaScript and native via Scala.js and Scala Native). Because it runs on the JVM, `Int` is 32-bit two's complement with silent overflow and `Double` is IEEE-754 — `BigDecimal` is the correct type for currency. Immutable collections and pattern matching are compile-time features; at run time they are ordinary classes and `instanceof` checks.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `scala.collection` | List, Vector, Map, Set and transformations |
+| `scala.Option` | Some or None |
+| `scala.Either` | Left or Right |
+| `scala.util.Try` | Success or Failure |
+| `scala.util` | Using, Random, control abstractions |
+| `scala.concurrent` | Future, Promise, ExecutionContext |
+| `scala.concurrent.duration` | Finite and infinite durations |
+| `scala.math` | Numeric functions and constants |
+| `scala.io` | Source for reading text |
+| `scala.sys` | Process and environment |
+| `scala.collection.immutable` | Persistent collections |
+| `scala.collection.mutable` | Mutable collections |
+| `scala.util.matching` | Regex |
+| `scala.util.control` | NonFatal, breakable |
+| `scala.jdk` | Collection converters between Scala and Java |
+| `java.* (JVM)` | Full Java library through interop |
+
 ## Reading tip
 
 `=>` is both a lambda arrow and a type mapping; `<-` is used in for-comprehensions. Scala 3's significant indentation means block structure is visible only through indentation and `end`.

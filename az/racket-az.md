@@ -180,3 +180,26 @@ Racket is built for language creation: `#lang` chooses a dialect and macros let 
 ## Part 7 — What the machine actually runs
 
 Racket compiles to bytecode and JIT-compiles hot code to machine code. Integers are exact and arbitrary precision; a decimal literal like `3.14` is an inexact double, which is why Racket money code writes `#e3.14` or uses integers. Contracts can guard module boundaries and are checked at run time, catching errors that other languages leave to production.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `racket/base` | Core language: define, lambda, cond, struct |
+| `racket/list` | map, filter, foldl, sort, remove-duplicates |
+| `racket/string` | split, join, trim, replace, format |
+| `racket/hash` | Hash tables |
+| `racket/set` | Sets |
+| `racket/match` | Pattern matching with match |
+| `racket/contract` | Contracts on functions and modules |
+| `racket/class` | Object system |
+| `racket/port` | Input and output ports |
+| `racket/file` | File and directory operations |
+| `racket/path` | Path manipulation |
+| `racket/system` | Processes and environment |
+| `racket/json` | JSON parsing and writing |
+| `racket/cmdline` | Command-line parsing |
+| `racket/async-channel` | Async channels |
+| `racket/place` | Parallel places |

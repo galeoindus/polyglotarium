@@ -157,3 +157,23 @@ Nix is a lazy, pure functional language used to describe packages and systems, s
 ## Part 7 — What the machine actually runs
 
 Nix evaluates expressions to a derivation: a build recipe whose output path is a hash of every input. That is why builds are reproducible and cacheable. Numbers are integers or doubles, and there is no arithmetic overflow check — but the language is not where the risk lies; the risk is in a floating input, which the hash prevents.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtins` | Core functions: map, filter, attrNames, readFile |
+| `lib` | Large helper library: strings, lists, attrsets, types |
+| `lib.strings` | concatStringsSep, splitString, hasPrefix |
+| `lib.lists` | map, filter, foldl', imap0, flatten |
+| `lib.attrsets` | mapAttrs, filterAttrs, genAttrs, attrByPath |
+| `lib.types` | Type definitions for options |
+| `lib.options` | mkOption, mkEnableOption, mkIf |
+| `lib.trivial` | id, const, flip, warn, versionOlder |
+| `lib.fileset` | Declarative filesystem selection |
+| `pkgs` | The nixpkgs package set |
+| `stdenv` | Standard build environment: mkDerivation |
+| `callPackage` | Call a package with dependencies injected |
+| `fetchurl / fetchgit / fetchTarball` | Fixed-output fetchers |

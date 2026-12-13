@@ -158,3 +158,22 @@ Tcl is a small scripting language where every command is a string and every valu
 ## Part 7 — What the machine actually runs
 
 Tcl is interpreted: every command is a string, parsed into words, and dispatched to a C function. Numbers become integers or doubles inside `expr`, and integers are arbitrary precision, so totals never overflow. Because everything is a string, there is no type checking — which is why `if {$x == 1}` needs braces, or the comparison happens before `expr` sees it.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core commands` | set, expr, if, while, for, foreach, proc, return |
+| `String commands` | string length, range, index, map, match, trim |
+| `List commands` | list, lappend, lindex, llength, lsearch, lsort, lrange |
+| `Dictionary commands` | dict create, set, get, keys, values, for |
+| `File commands` | open, close, read, gets, puts, file, glob |
+| `Channel commands` | fconfigure, flush, eof, seek, tell |
+| `Process commands` | exec, pid, wait, open with a pipe |
+| `Time and clock` | clock seconds, format, scan, clicks |
+| `Regular expressions` | regexp, regsub |
+| `Namespaces` | namespace eval, variable, export, import |
+| `OO system` | oo::class, oo::object, method, constructor |
+| `Safe interpreter` | interp create -safe for sandboxing |

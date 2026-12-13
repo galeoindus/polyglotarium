@@ -165,3 +165,22 @@ Roc aims to combine Elm-style ergonomics with native performance: a pure functio
 ## Part 7 — What the machine actually runs
 
 Roc compiles through LLVM to native machine code, with memory managed by reference counting that the compiler inserts. `I64` is two's complement and **panics on overflow** rather than wrapping, which is a deliberate safety choice; `Dec` is an exact decimal type for money. Effects come from the platform, so a pure function can never do I/O by accident.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Str` | String type with concat, split, count_utf8_bytes |
+| `List` | map, keep_if, walk, sum, sort |
+| `Dict` | Key-value map |
+| `Set` | Unique values |
+| `Result` | Ok or Err |
+| `Num` | Numeric helpers: to_str, abs, compare |
+| `Bool` | Boolean values |
+| `Box` | Heap-allocated value |
+| `Json` | JSON parsing and serialisation |
+| `Path / File` | File access, from the basic-cli platform |
+| `Cmd` | Command-line arguments and output |
+| `Task` | Asynchronous effects |

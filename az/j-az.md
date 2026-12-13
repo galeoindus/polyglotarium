@@ -122,3 +122,18 @@ J is APL's ASCII descendant: array operations written as short, right-to-left ex
 ## Part 7 — What the machine actually runs
 
 J is interpreted and vectorised: primitives are implemented in C and operate on whole arrays, so `+/` over ten million numbers runs at memory speed. Numbers are machine integers or IEEE-754 doubles, with extended precision available. Evaluation is right to left, so `2 * 3 + 4` is 14, not 10 — the single biggest adjustment for newcomers.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Primitives` | + - * % ^ $ # ~ \| . : for arithmetic and structure |
+| `Verbs` | Monadic and dyadic functions applied to arrays |
+| `Adverbs` | / \ ~ for insert, prefix and reflex |
+| `Conjunctions` | " @ & for rank, atop and bond |
+| `Nouns` | Arrays of any rank, boxed and unboxed |
+| `Scripts` | .ijs files with definitions and execution |
+| `Libraries` | stdlib.ijs with utility verbs |
+| `Foreigns` | 15!: and 1!: for file and system access |

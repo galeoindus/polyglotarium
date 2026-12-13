@@ -103,3 +103,20 @@ XSLT transforms XML into XML, HTML or text by matching templates to nodes. It is
 ## Part 7 — What the machine actually runs
 
 XSLT is compiled by the processor into an execution plan over the XML tree, and the output is serialised as XML, HTML or text. `xs:decimal` is exact and `xs:double` is IEEE-754, so price calculations should use decimal. There is no assignment and no loop counter in the imperative sense — position and recursion replace them, which is why the language feels unlike anything procedural.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `XSLT elements` | template, apply-templates, for-each, choose, value-of |
+| `XPath functions` | count, sum, substring, contains, concat, position |
+| `Sequence types` | xsl:sequence, xsl:function, xsl:accumulator |
+| `Grouping` | xsl:for-each-group with group-by and group-adjacent |
+| `Output control` | xsl:output, xsl:strip-space, xsl:preserve-space |
+| `Keys and lookup` | xsl:key and key() for efficient joins |
+| `Import and include` | xsl:import, xsl:include, xsl:apply-imports |
+| `Formatting` | format-number, format-date, xsl:number |
+| `Text handling` | xsl:text, xsl:analyze-string, xsl:character-map |
+| `JSON (3.0)` | xsl:map, xsl:array, json-to-xml |

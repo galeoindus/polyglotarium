@@ -188,3 +188,19 @@ GLSL runs on the GPU: a vertex shader transforms geometry and a fragment shader 
 ## Part 7 — What the machine actually runs
 
 GLSL is compiled by the GPU driver at run time into the hardware's instruction set (via SPIR-V on Vulkan). Every invocation runs in parallel across thousands of lanes, so a branch that diverges within a warp costs both paths. Floats are IEEE-754 but with relaxed precision allowed; `highp` is what you need for coordinates and money-like values.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | dot, cross, normalize, length, mix, clamp, smoothstep |
+| `Vector and matrix` | vec2/3/4, mat2/3/4, transpose, inverse |
+| `Texture functions` | texture, textureLod, texelFetch |
+| `Math functions` | sin, cos, pow, exp, log, sqrt, abs, sign |
+| `Interpolation` | mix, step, smoothstep, fract, floor, mod |
+| `Derivatives` | dFdx, dFdy, fwidth |
+| `Precision qualifiers` | highp, mediump, lowp |
+| `Built-in variables` | gl_Position, gl_FragColor, gl_FragCoord, gl_VertexID |
+| `Discard and depth` | discard, gl_FragDepth |

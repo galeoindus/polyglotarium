@@ -166,3 +166,20 @@ q is the language of kdb+, a columnar time-series database. Tables are first-cla
 ## Part 7 — What the machine actually runs
 
 q is interpreted with vector primitives written in C, and the database keeps columns in contiguous arrays so a scan over a billion rows is memory-bandwidth bound. Integers are 64-bit and floats are IEEE-754. Money in kdb+ is usually stored as an integer number of paise, because a float column will not reconcile.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Q functions` | sum, avg, max, min, count, first, last, distinct |
+| `Table operations` | select, exec, update, delete, xasc, xdesc |
+| `Joins` | lj, ij, uj, aj, ej for table joins |
+| `String functions` | sv, vs, ss, upper, lower, trim |
+| `Date and time` | date, time, timestamp types and casts |
+| `File I/O` | read0, read1, save, load, hopen |
+| `IPC` | : for handle-based messaging between processes |
+| `Namespace` | dictionaries and contexts for scoping |
+| `Adverbs` | ' / \ each, over, scan |
+| `Attributes` | sorted, unique, parted, grouped |

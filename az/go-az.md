@@ -351,6 +351,50 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 
 `go build` compiles everything, including the runtime and garbage collector, into **one static binary** with no external dependencies. Integers are two's complement; `int` is 64-bit on modern platforms. Overflow wraps silently, so use explicit `int64` maths for money in paise. Strings are immutable byte slices; `len()` counts bytes, not characters — use `utf8.RuneCountInString` for Indic text.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `fmt` | Printf, Sprintf, Errorf, Scan |
+| `os` | Files, environment, processes, exit |
+| `io` | Reader, Writer, Copy, EOF |
+| `io/fs` | Filesystem interfaces, WalkDir |
+| `strings` | Split, Join, Replace, TrimSpace, Contains |
+| `strconv` | Atoi, Itoa, ParseFloat, FormatFloat |
+| `bytes` | Buffer and byte slice operations |
+| `bufio` | Buffered reader and writer, Scanner |
+| `errors` | New, Is, As, wrapping with %w |
+| `time` | Now, Duration, Timer, Ticker, formatting |
+| `context` | Cancellation, deadlines, values |
+| `sync` | Mutex, RWMutex, WaitGroup, Once |
+| `sync/atomic` | Atomic counters and pointers |
+| `sort` | Sort, SortFunc, Search |
+| `slices` | Generic sort, contains, index, clone |
+| `maps` | Generic clone, keys, values |
+| `cmp` | Compare and Less for ordered types |
+| `math` | Float functions, MaxInt, constants |
+| `net/http` | Server, Client, handlers, headers |
+| `net/url` | URL parsing and query values |
+| `encoding/json` | Marshal and Unmarshal |
+| `encoding/csv` | Read and write CSV |
+| `database/sql` | Connection pool and queries |
+| `log/slog` | Structured logging |
+| `regexp` | Regular expressions |
+| `reflect` | Runtime type inspection |
+| `testing` | Tests, benchmarks, fuzzing |
+| `flag` | Command-line flags |
+| `path/filepath` | Path manipulation and walking |
+| `os/exec` | Run external commands |
+| `crypto/sha256` | Hashing and HMAC |
+| `encoding/base64` | Base64 encoding |
+| `hash` | Hash interfaces |
+| `text/template` | Text templating |
+| `html/template` | Context-aware HTML templating |
+| `runtime` | GOMAXPROCS, GC, metrics |
+| `embed` | Embed files into the binary |
+
 ## Reading tip
 
 `:=` is the short declaration operator and the token to look for when tracing a variable's creation. Unexported names are lowercase; that is a naming rule, not syntax.

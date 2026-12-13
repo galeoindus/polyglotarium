@@ -151,3 +151,24 @@ AutoHotkey v2 is a modern expression-based language; v1 scripts are not compatib
 ## Part 7 — What the machine actually runs
 
 AutoHotkey v2 is an interpreter written in C++ that parses the script and executes it directly, calling the Win32 API for input hooks, window management and GUI. Numbers are 64-bit integers or doubles, and `SetFormat` controls how they print — which is why currency formatting in AHK needs explicit rounding.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Hotkeys` | Key combinations and remapping |
+| `Hotstrings` | Text expansion |
+| `Send / SendInput` | Simulate keystrokes |
+| `Mouse functions` | Click, move, get position |
+| `Window functions` | Activate, close, move, query windows |
+| `Control functions` | Read and set control values in other programs |
+| `Gui` | Build windows and controls |
+| `File functions` | Read, write, copy, delete, list files |
+| `String functions` | SubStr, StrReplace, RegExMatch, Format |
+| `Math functions` | Round, Floor, Ceil, Abs, Mod |
+| `Process functions` | Run, RunWait, ExitApp |
+| `Clipboard` | Read and set clipboard content |
+| `Registry` | Read and write registry keys |
+| `ComObj` | Automate COM objects such as Excel |

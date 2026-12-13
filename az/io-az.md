@@ -173,3 +173,20 @@ Io is a minimal prototype-based language: everything is a message send, and obje
 ## Part 7 — What the machine actually runs
 
 Io runs on a small bytecode virtual machine and pioneered the idea of compiling message sends to inline caches, which later appeared in JavaScript engines. Numbers are arbitrary precision integers or doubles. Because everything is a message send, a simple arithmetic expression is several dynamic lookups — elegant, and slow compared with a native language.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root of all objects |
+| `Lobby` | Global namespace |
+| `List / Map` | Collections with map, select, detect |
+| `Sequence` | Mutable string builder |
+| `Number` | Arithmetic and conversion methods |
+| `File` | File reading and writing |
+| `Directory` | Directory listing and creation |
+| `Coroutine` | Lightweight cooperative tasks |
+| `Socket` | Network sockets |
+| `UnitTest` | Built-in testing |

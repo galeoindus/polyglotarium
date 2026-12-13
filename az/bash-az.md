@@ -250,6 +250,26 @@ Bash has about **25 reserved words**. Everything else is a builtin, a command or
 
 Bash is an interpreter: it reads a script, expands words (variables, globs, substitutions), then runs each command as a process via `execve`. There is no compilation and no numeric type — arithmetic happens in a 64-bit signed integer context, and overflow wraps silently. Text is a byte string, so Indic text is fine as bytes but substring operations are byte-based, not character-based.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `builtins` | echo, printf, read, cd, pwd, export, declare, local |
+| `test / [[ ]]` | String, numeric and file tests |
+| `trap / signal` | Handle signals and cleanup |
+| `getopts` | Parse short command-line options |
+| `mapfile / readarray` | Read lines into an array |
+| `source / eval` | Run code in the current shell |
+| `exec` | Replace the shell process |
+| `shift` | Drop positional parameters |
+| `coreutils` | ls, cp, mv, rm, grep, sed, awk, find, sort, cut |
+| `jq` | JSON processing, installed separately |
+| `curl / wget` | HTTP requests |
+| `tar / gzip` | Archives and compression |
+| `cron / systemd` | Scheduling and service management |
+
 ## Reading tip
 
 `$?`, `$1`, `${var}` and `$( )` are expansions, not keywords. `[[ ]]` is the modern test construct. Quoting is not a keyword but it is the most important thing in the language.

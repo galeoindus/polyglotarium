@@ -157,3 +157,20 @@ AppleScript reads like English but is strict about phrasing. Apple is de-emphasi
 ## Part 7 — What the machine actually runs
 
 AppleScript compiles to a small bytecode that Script Editor can save, and executes by sending Apple events to applications. Numbers are IEEE-754 doubles or integers depending on the operation, which is why currency arithmetic in AppleScript can drift — a real problem in old invoicing scripts.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard Additions` | display dialog, beep, do shell script, file read and write |
+| `Finder` | File and folder operations |
+| `System Events` | UI scripting, keystrokes, process control |
+| `Safari / Chrome` | Browser automation through Apple events |
+| `Mail` | Compose and search mail |
+| `Calendar / Reminders` | Events and tasks |
+| `TextEdit` | Document editing |
+| `Script Editor` | Script development and debugging |
+| `Automator / Shortcuts` | Visual automation and quick actions |
+| `Foundation` | Bridged Cocoa classes through AppleScript-ObjC |

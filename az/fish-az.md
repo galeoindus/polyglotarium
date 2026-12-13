@@ -153,3 +153,24 @@ Fish is a friendly interactive shell, deliberately not POSIX-compatible. Scripts
 ## Part 7 — What the machine actually runs
 
 Fish is an interpreter written in Rust and C++; it expands and runs each command as a process. There are no numeric types in the language itself — `math` does the arithmetic, and it uses doubles, so currency work should be done in a real language. Command substitution uses `( )`, not backticks.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `set / set -x` | Variables and exports |
+| `string` | split, join, replace, match, sub, upper |
+| `math` | Arithmetic evaluation with floating point |
+| `status` | Query shell state and exit codes |
+| `path` | Path manipulation: basename, dirname, extension |
+| `test / [ ]` | Condition tests |
+| `command / builtin` | Control which implementation runs |
+| `functions` | Define, list and erase functions |
+| `abbr` | Abbreviations |
+| `bind` | Key bindings |
+| `history` | Command history |
+| `complete` | Command completions |
+| `count / contains` | Utility predicates on lists |
+| `read / printf` | Input and formatted output |

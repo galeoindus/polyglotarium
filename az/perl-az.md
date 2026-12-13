@@ -289,6 +289,30 @@ Perl has about **30 keywords** and a large set of named operators. Sigils (`$`, 
 
 Perl compiles the source to an **opcode tree** and walks it, so it is interpreted rather than machine-compiled. Numbers are stored as IV (integer), NV (float) or PV (string) and convert silently between them — which is convenient and the source of subtle bugs. Integers are 64-bit and overflow silently; `use bigint` switches to arbitrary precision.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `strict / warnings` | Compiler safety checks, always use both |
+| `Carp` | croak and confess for better errors |
+| `Data::Dumper` | Serialise data for debugging |
+| `File::Path / File::Basename` | Create directories, split paths |
+| `File::Temp` | Temporary files and directories |
+| `Getopt::Long` | Command-line option parsing |
+| `List::Util` | sum, min, max, first, any, all |
+| `Scalar::Util` | blessed, looks_like_number, weaken |
+| `JSON::PP` | JSON encode and decode, core module |
+| `Time::HiRes` | High-resolution time and sleep |
+| `POSIX` | Standard C library functions |
+| `Encode` | Character encoding conversion |
+| `Digest::SHA` | SHA hashes |
+| `MIME::Base64` | Base64 encoding |
+| `IO::Handle` | Object interface to file handles |
+| `Text::CSV` | CSV parsing, from CPAN |
+| `DBI` | Database access, from CPAN |
+
 ## Reading tip
 
 `$_` is the implicit topic variable and `=~` applies a regex — the two tokens that make Perl terse. `$`, `@` and `%` sigils colour as part of the variable.

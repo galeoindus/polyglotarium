@@ -267,6 +267,25 @@ PowerShell has about **35 keywords**. Cmdlets follow the Verb-Noun convention an
 
 PowerShell compiles scripts to an **expression tree** and interprets it; it runs on .NET, so numbers are Int32, Int64, Double or Decimal objects, not machine words. The pipeline passes objects, not text, which is why filtering by property is faster and safer than parsing strings. `decimal` is the exact type for money.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.PowerShell.Core` | Get-Command, Get-Help, Import-Module, Invoke-Command |
+| `Microsoft.PowerShell.Management` | Get-ChildItem, Get-Content, Set-Location, Remove-Item |
+| `Microsoft.PowerShell.Utility` | Write-Output, Select-Object, Sort-Object, ConvertTo-Json |
+| `Microsoft.PowerShell.Security` | Get-Credential, ConvertTo-SecureString |
+| `PSReadLine` | Line editing and history |
+| `Pester` | Test framework |
+| `PSReadLine / PSFramework` | Console experience and framework helpers |
+| `Az / AzureRM` | Azure resource management |
+| `Microsoft.Graph` | Microsoft 365 and Entra management |
+| `ActiveDirectory` | On-premises directory management |
+| `SqlServer` | SQL Server administration |
+| `ThreadJob / PSThreadJob` | Background jobs |
+
 ## Reading tip
 
 Variables start with `$`; cmdlet names use Verb-Noun and colour as functions. Comparison operators are words (`-eq`, `-ne`, `-gt`), not symbols — that is the biggest adjustment for Unix users.

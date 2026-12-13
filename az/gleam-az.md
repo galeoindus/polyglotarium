@@ -156,3 +156,25 @@ Gleam is a small statically typed language on the Erlang VM and JavaScript. Ther
 ## Part 7 — What the machine actually runs
 
 Gleam compiles to Erlang source (then BEAM bytecode) or to JavaScript. On the Erlang target, integers are arbitrary precision, so they never overflow — a real advantage for money. On the JavaScript target, integers are doubles, so very large values lose precision; Gleam's types do not hide that difference, which is why the same code can behave differently across targets.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `gleam/bool` | Boolean helpers |
+| `gleam/int` | parse, to_string, compare, min, max, absolute_value |
+| `gleam/float` | parse, to_string, compare, ceiling, floor |
+| `gleam/string` | split, join, trim, replace, length, uppercase |
+| `gleam/list` | map, filter, fold, find, sort, zip |
+| `gleam/result` | map, try, unwrap, or, then |
+| `gleam/option` | map, unwrap, or, then |
+| `gleam/dict` | Key-value map operations |
+| `gleam/set` | Set operations |
+| `gleam/io` | println, debug, read_line |
+| `gleam/iterator` | Lazy sequences |
+| `gleam/function` | identity, constant, flip, compose |
+| `gleam/bit_array` | Binary data manipulation |
+| `gleam/uri` | URL parsing |
+| `gleam/http` | HTTP request and response types |

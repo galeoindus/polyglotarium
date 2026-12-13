@@ -182,3 +182,24 @@ MATLAB treats the matrix as the fundamental type: `A*B` is matrix multiplication
 ## Part 7 — What the machine actually runs
 
 MATLAB compiles to its own bytecode and JIT-compiles loops, while matrix operations call optimised BLAS and LAPACK routines. Everything numeric is a double unless you say otherwise, so `int32(42)` matters for memory and for exact integer work. Money in a double is a rounding error waiting to happen — use integer paise or a fixed-point type.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Elfun` | Elementary maths: sin, cos, exp, log, sqrt, abs |
+| `Matfun` | Matrix functions: inv, det, eig, svd, rank, norm |
+| `Datafun` | sort, max, min, mean, median, std, cumsum |
+| `Polyfun` | Polynomial and interpolation functions |
+| `Sparse` | Sparse matrix construction and operations |
+| `Ops` | Arithmetic, logical and bitwise operators |
+| `Strfun` | String and character manipulation |
+| `Iofun` | File input and output, formatted printing |
+| `Graphics` | plot, surf, imagesc, histogram, axes properties |
+| `Datatypes` | Containers: cell, struct, table, timetable, categorical |
+| `Timefun` | Dates, durations and calendars |
+| `Randfun` | Random number generation with seeds |
+| `App Designer` | Interactive application building |
+| `Simulink` | Model-based design and simulation |

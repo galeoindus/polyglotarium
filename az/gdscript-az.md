@@ -205,3 +205,28 @@ GDScript is Godot's built-in language: Python-like syntax, a script per node, an
 ## Part 7 — What the machine actually runs
 
 GDScript is compiled to bytecode and run on Godot's virtual machine, with typed code generating faster paths; heavy work belongs in C# or GDExtension. Numbers are 64-bit integers and doubles. `Vector2` uses 32-bit floats, so physics calculations accumulate small errors — that is why Godot recommends `is_equal_approx` rather than `==` for floats.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `@GlobalScope` | print, str, int, float, range, abs, min, max |
+| `Vector2 / Vector3` | 2D and 3D maths with dot, cross, length, normalize |
+| `Transform2D / Transform3D` | Position, rotation and scale |
+| `Node` | Scene tree access, signals, groups |
+| `Node2D / Node3D` | 2D and 3D transforms and drawing |
+| `Control` | UI layout and input |
+| `Resource` | Serialisable data objects |
+| `PackedScene` | Scene instancing |
+| `Input` | Keyboard, mouse and action mapping |
+| `Physics` | Physics bodies, shapes, raycasts |
+| `AnimationPlayer / Tween` | Animation and tweening |
+| `AudioStreamPlayer` | Sound playback |
+| `FileAccess / DirAccess` | File and directory access |
+| `JSON / ConfigFile` | Data serialisation |
+| `Time / OS` | Time and platform information |
+| `RandomNumberGenerator` | Seeded random values |
+| `HTTPRequest` | HTTP client |
+| `MultiplayerAPI` | Networking |

@@ -248,6 +248,33 @@ Elixir has about **20 reserved words**; most of what looks like syntax is actual
 
 Elixir compiles to **BEAM bytecode** and runs on the Erlang virtual machine, where every process has its own tiny heap and garbage collection. Integers are arbitrary precision, so no overflow. Strings are UTF-8 binaries, and `String.length/1` counts grapheme clusters — correct for Devanagari — while `byte_size/1` counts bytes.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Kernel` | Core operators, if, case, def, raise, send |
+| `Enum` | map, filter, reduce, group_by, sort_by, chunk_every |
+| `Stream` | Lazy composable enumeration |
+| `Map / MapSet` | Key-value and unique collections |
+| `List` | Keyword and list helpers, zip, flatten |
+| `String` | UTF-8 aware split, trim, pad, replace |
+| `Integer / Float` | Numeric parsing and formatting |
+| `IO / File` | Console, files, directories, paths |
+| `Path` | Path manipulation |
+| `Process` | spawn, send, receive, monitor, link |
+| `Agent / GenServer` | Stateful processes |
+| `Supervisor` | Supervision trees |
+| `Task` | Async work and Task.async_stream |
+| `Registry` | Process registry |
+| `Date / Time / DateTime` | Date and time with time zones |
+| `Regex` | Regular expressions |
+| `Logger` | Structured logging |
+| `Application` | Application lifecycle and configuration |
+| `JSON` | Built-in JSON encoding and decoding since 1.18 |
+| `Mix` | Build tool, tasks and releases |
+
 ## Reading tip
 
 `|>` is the pipe operator and the signature token of idiomatic Elixir. `@attr` module attributes and sigils (`~s`, `~r`) have their own colours.

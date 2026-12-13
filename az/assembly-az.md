@@ -261,6 +261,20 @@ Assembly has no keywords in the programming-language sense: each line is one CPU
 
 This *is* the binary: the assembler turns each mnemonic into one machine instruction, and the linker resolves addresses. A 64-bit register holds a two's complement integer, so `0xFFFFFFFFFFFFFFFF` is −1. Floating point lives in `xmm` registers as IEEE-754. Memory is byte-addressed, and every load or store is a chance to corrupt something — which is why the calling convention and stack alignment must be followed exactly.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `libc (linked)` | printf, malloc, strlen through the C ABI |
+| `syscalls (Linux)` | read, write, open, close, mmap, exit |
+| `Win32 API` | VirtualAlloc, WriteFile, ExitProcess |
+| `Interrupts (DOS)` | int 21h file and console services |
+| `Registers` | General, segment, floating-point and vector registers |
+| `Directives` | section, global, db, dw, dd, equ |
+| `SIMD instructions` | SSE and AVX vector operations |
+
 ## Reading tip
 
 Memory operands (`(%rdi)`, `[rax+8]`) and immediates (`$1`, `0x10`) are the tokens to read carefully — most assembly bugs are addressing mistakes, not instruction mistakes.

@@ -194,3 +194,23 @@ Raku is a large, expressive language with built-in grammars, junctions and lazy 
 ## Part 7 — What the machine actually runs
 
 Raku runs on the MoarVM or the JVM; MoarVM compiles to bytecode and JIT-compiles hot paths. Decimal literals are exact rationals by default, so `0.1 + 0.2 == 0.3` is true — a genuine improvement over IEEE-754 for money, at a performance cost. Grammars are first-class objects, which makes parsing a language feature rather than a library.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `CORE` | Built-in functions and operators on all types |
+| `Grammar` | grammar, token, rule, regex for parsing |
+| `Regex` | Regex syntax with named captures and grammars |
+| `Supply / Channel` | Reactive and concurrent streams |
+| `Promise` | Asynchronous results |
+| `IO::Path` | File and directory objects |
+| `DateTime` | Dates, times and durations |
+| `Hash / Array / Set` | Collection types and operations |
+| `Str / Int / Rat / Num` | Numeric and string types |
+| `Junction` | Any, all, one, none for set-like comparisons |
+| `NativeCall` | Bind to C libraries |
+| `Test` | Built-in test functions |
+| `Telemetry / Log` | Instrumentation |

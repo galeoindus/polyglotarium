@@ -283,6 +283,28 @@ Clojure has very few special forms — about **20**. Everything else is a functi
 
 Clojure compiles to **JVM bytecode** on the fly and runs on the JVM; ClojureScript compiles to JavaScript. Integers are 64-bit longs by default and silently overflow — `+` throws on overflow while `+'` promotes, and `*'` gives arbitrary precision. Persistent data structures are implemented as 32-way tries, which is why `assoc` on a large map is cheap.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `clojure.core` | Every core function: map, filter, reduce, assoc, conj |
+| `clojure.string` | split, join, replace, trim, blank? |
+| `clojure.set` | union, intersection, difference |
+| `clojure.edn` | Read and write EDN data |
+| `clojure.java.io` | File and stream interop |
+| `clojure.walk` | Traverse and transform nested data |
+| `clojure.zip` | Zipper navigation of trees |
+| `clojure.pprint` | Pretty-print data |
+| `clojure.test` | Unit testing |
+| `clojure.spec` | Data and function specifications |
+| `clojure.core.async` | Channels and go blocks |
+| `clojure.core.reducers` | Parallel fold and map |
+| `clojure.java.shell` | Run external commands |
+| `clojure.data` | Diff two data structures |
+| `clojure.reflect` | Java reflection |
+
 ## Reading tip
 
 Parentheses, square brackets and braces each mean something different: a call, a binding vector, a map. Rainbow brackets are close to essential here.

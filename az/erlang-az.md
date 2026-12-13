@@ -255,6 +255,33 @@ Erlang has about **27 reserved words**. Modules, functions and atoms are lowerca
 
 `erlc` compiles to **BEAM bytecode**, executed by a virtual machine designed for millions of lightweight processes. Integers are arbitrary precision. Binaries (`<<"text">>`) are the efficient string type; a quoted `"text"` is actually a list of integers, which is why string performance differs so much between the two.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kernel` | Processes, files, code loading, application control |
+| `stdlib / lists` | map, filter, foldl, sort, seq, zip |
+| `stdlib / maps` | get, put, merge, keys, values |
+| `stdlib / dict` | Mutable-style dictionary |
+| `stdlib / sets` | Set operations |
+| `stdlib / string` | Legacy string functions |
+| `stdlib / io` | Formatted input and output |
+| `stdlib / file` | File operations |
+| `stdlib / filename` | Path manipulation |
+| `stdlib / timer` | sleep, send_after, apply_after |
+| `stdlib / gen_server` | Generic server behaviour |
+| `stdlib / supervisor` | Supervision trees |
+| `stdlib / ets` | In-memory key-value tables |
+| `stdlib / queue` | Double-ended queue |
+| `stdlib / proplists` | Property lists |
+| `crypto` | Hashes, HMAC, ciphers |
+| `ssl` | TLS client and server |
+| `inets / httpc` | HTTP client and server |
+| `mnesia` | Distributed database |
+| `observer` | GUI for system inspection |
+
 ## Reading tip
 
 Atoms (`ok`, `error`) are a distinct token and usually colour like constants. `->` separates clauses, and full stops end function definitions — both are easy to miss when reading quickly.

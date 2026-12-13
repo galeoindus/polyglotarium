@@ -169,3 +169,21 @@ Standard ML formalised ML's type inference and added a rigorous module system wi
 ## Part 7 — What the machine actually runs
 
 MLton compiles whole programs to machine code with aggressive optimisation; SML/NJ compiles to bytecode with a JIT. Integers are fixed-width and wrap. Type inference happens at compile time, so no type information exists at run time — the cost of polymorphism is paid by the compiler, not by every call.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `ListPair / List` | List operations: map, foldl, filter, zip |
+| `Array / Vector` | Mutable and immutable arrays |
+| `String / Substring / Char` | Text handling |
+| `Int / IntInf / Real / Math` | Numeric types and functions |
+| `TextIO` | File and stream input and output |
+| `OS.Process / OS.FileSys` | Process and filesystem access |
+| `Timer` | Timing and CPU measurement |
+| `Option` | SOME and NONE |
+| `General` | Exceptions, comparison and output |
+| `SMLofNJ` | SML/NJ specific: heap export, continuations |
+| `Unix` | POSIX bindings in SML/NJ |

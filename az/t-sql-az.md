@@ -184,3 +184,22 @@ T-SQL is Microsoft's SQL dialect with procedural extensions: variables, TRY/CATC
 ## Part 7 — What the machine actually runs
 
 T-SQL is parsed and optimised into an execution plan, then run by the SQL Server engine — there is no machine code you own. `float` is IEEE-754 and `decimal` is exact fixed-point, so money must be `decimal`. `money` is a special 64-bit type with four decimal places; it is exact but rounds at four digits, which is fine for rupees and wrong for currencies with three decimals.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `String functions` | LEN, SUBSTRING, CHARINDEX, REPLACE, CONCAT, FORMAT |
+| `Date functions` | GETDATE, DATEADD, DATEDIFF, EOMONTH, FORMAT |
+| `Math functions` | ABS, ROUND, CEILING, FLOOR, POWER, SQUARE |
+| `Aggregates` | SUM, AVG, COUNT, MIN, MAX, STRING_AGG |
+| `Window functions` | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE |
+| `Conversion` | CAST, CONVERT, TRY_CAST, TRY_CONVERT, PARSE |
+| `JSON` | FOR JSON, OPENJSON, JSON_VALUE, JSON_QUERY |
+| `XML` | FOR XML, nodes(), value(), exist() |
+| `Error handling` | TRY...CATCH, THROW, ERROR_MESSAGE |
+| `Dynamic SQL` | sp_executesql, EXEC, QUOTENAME |
+| `System functions` | DB_ID, OBJECT_ID, SCOPE_IDENTITY, @@ROWCOUNT |
+| `Security` | CREATE USER, GRANT, DENY, row-level security |

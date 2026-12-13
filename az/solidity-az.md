@@ -292,6 +292,21 @@ Solidity has about **90 keywords**. Types are fixed-width because the EVM works 
 
 Solidity compiles to **EVM bytecode**, which runs on a 256-bit stack machine — every integer is a 256-bit word, which is why `uint256` is the default and why `uint8` arithmetic still costs a full word. There is no floating point at all: money is integer wei, and percentages are done in basis points. Arithmetic is checked since 0.8 and reverts on overflow; before that, overflow wrapped silently and caused real losses.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | require, assert, revert, keccak256, ecrecover |
+| `Global objects` | msg, block, tx, address, type |
+| `ABI encoding` | abi.encode, abi.decode, abi.encodePacked |
+| `Address methods` | call, staticcall, delegatecall, balance, transfer |
+| `Cryptography` | keccak256, sha256, ripemd160, ecrecover |
+| `Units` | wei, gwei, ether, seconds, minutes, days |
+| `OpenZeppelin (de facto)` | ERC20, ERC721, Ownable, ReentrancyGuard |
+| `Math` | SafeMath historically; checked arithmetic since 0.8 |
+
 ## Reading tip
 
 `memory`, `storage` and `calldata` change both cost and correctness — misreading them is a classic Solidity bug. Function visibility keywords are the second thing to check in any audit.

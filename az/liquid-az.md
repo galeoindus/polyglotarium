@@ -149,3 +149,19 @@ Liquid is a safe template language: no arbitrary code, only tags and filters. It
 ## Part 7 — What the machine actually runs
 
 Liquid is interpreted on the server to produce HTML; there is no compilation and no arithmetic beyond basic filters. Numbers are host-language numbers, so currency should go through the `money` filter rather than `| times: 1.18`, which reintroduces floating-point drift into prices.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Tags` | assign, capture, if, unless, case, for, cycle |
+| `Filters — string` | append, prepend, upcase, downcase, capitalize, strip, split, truncate |
+| `Filters — number` | plus, minus, times, divided_by, modulo, round, ceil, floor, abs |
+| `Filters — array` | join, first, last, map, sort, uniq, where, size |
+| `Filters — date` | date: format strings |
+| `Filters — money` | money, money_with_currency, money_without_trailing_zeros |
+| `Objects` | shop, product, collection, cart, customer, order |
+| `Whitespace control` | {%- -%} to trim surrounding whitespace |
+| `Section and block tags` | Theme architecture for reusable sections |

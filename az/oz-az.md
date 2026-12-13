@@ -163,3 +163,22 @@ Oz unifies several paradigms around dataflow variables: a thread suspends until 
 ## Part 7 — What the machine actually runs
 
 Oz runs on the Mozart virtual machine, which implements dataflow variables and constraint stores rather than a simple stack. Integers are arbitrary precision. Concurrency is declarative: a thread blocks on an unbound variable instead of racing, which removes most of the bugs that locks exist to prevent.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base library` | Integers, floats, strings, lists, records |
+| `List module` | map, filter, foldL, sort, length |
+| `Dictionary module` | Key-value store |
+| `String module` | String manipulation |
+| `Record module` | Field access and arity |
+| `System module` | Show, print, gc, exit |
+| `OS module` | File and process access |
+| `Time module` | Delay and timing |
+| `Thread module` | Concurrency control |
+| `Space module` | Computation spaces and search |
+| `FD / finite domain` | Constraint programming over integers |
+| `Open distribution` | Distributed programming |

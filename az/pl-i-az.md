@@ -167,3 +167,20 @@ PL/I tried to be everything for everyone: scientific computing, business data, s
 ## Part 7 — What the machine actually runs
 
 PL/I compiles to machine code and its `FIXED DECIMAL` type is exact, stored as packed decimal — which is why 1960s banking code still reconciles perfectly. `FLOAT` is IEEE-754 or IBM hexadecimal floating point depending on the platform, a genuine source of cross-system differences when data moves between mainframe and modern systems.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | ABS, MAX, MIN, MOD, ROUND, TRUNC, SQRT, SUBSTR, LENGTH |
+| `String functions` | INDEX, TRANSLATE, VERIFY, REPEAT, TRIM |
+| `Conversion` | BINARY, DECIMAL, CHARACTER, BIT, PUT/GET DATA |
+| `Storage control` | ALLOCATE, FREE, RELEASE, BASED, CONTROLLED |
+| `File I/O` | OPEN, CLOSE, READ, WRITE, REWRITE, DELETE |
+| `Stream I/O` | PUT, GET, PUT SKIP, PUT EDIT |
+| `Condition handling` | ON units, SIGNAL, REVERT |
+| `Multitasking` | EVENT, WAIT, TASK, CALL with TASK |
+| `List processing` | BEGINLOC, LOCATE, ALLOCATE for list items |
+| `Preprocessor` | %INCLUDE, %DECLARE, %REPLACE, %IF |

@@ -174,3 +174,20 @@ Forth is a stack machine you program by defining words. The compiler is part of 
 ## Part 7 — What the machine actually runs
 
 Forth compiles each word to a short sequence of machine-code addresses, threaded together — the classic indirect-threaded implementation. A whole system, compiler included, fits in a few kilobytes, which is why it survives in firmware and boot loaders. Numbers are cell-sized, so on a 64-bit build a cell is 8 bytes.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core words` | DUP DROP SWAP OVER ROT + - * / = < > AND OR XOR |
+| `Stack words` | .S DEPTH 2DUP 2DROP NIP TUCK |
+| `Memory words` | @ ! +! ALLOT HERE C@ C! MOVE FILL |
+| `Defining words` | : ; VARIABLE CONSTANT CREATE DOES> IMMEDIATE |
+| `Control words` | IF ELSE THEN BEGIN UNTIL WHILE REPEAT DO LOOP +LOOP |
+| `String words` | ." S" TYPE EMIT KEY ACCEPT |
+| `Number words` | NUMBER> . U. BASE HEX DECIMAL |
+| `Compiler words` | ' ['] LITERAL POSTPONE STATE |
+| `Exceptions` | CATCH THROW ABORT ABORT" |
+| `Files` | OPEN-FILE READ-FILE WRITE-FILE CLOSE-FILE |

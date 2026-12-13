@@ -178,3 +178,25 @@ Elm is purely functional and compiles to JavaScript. There are no run-time excep
 ## Part 7 — What the machine actually runs
 
 Elm compiles to JavaScript with an optimised, dead-code-eliminated output, so the browser runs JavaScript semantics underneath: numbers are IEEE-754 doubles. Elm hides that by giving you `Int` and `Float` as separate types, so an integer operation never silently becomes a float. Runtime exceptions are eliminated by making every failure a value (`Maybe`, `Result`).
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Basics` | Int, Float, String, Bool, arithmetic, comparison |
+| `List` | map, filter, foldl, sortBy, head, length |
+| `Dict / Set` | Key-value and unique collections |
+| `Maybe / Result` | Optional and fallible values |
+| `String` | split, join, toInt, fromInt, replace |
+| `Char` | Character tests and conversion |
+| `Tuple` | Pairs and triples |
+| `Debug` | log and toString for development |
+| `Cmd / Sub` | Effects and subscriptions in the Elm Architecture |
+| `Platform` | Program construction: sandbox, element, document |
+| `Html / Html.Attributes` | HTML rendering |
+| `Json.Decode / Json.Encode` | JSON parsing and building |
+| `Time / Task` | Time values and side-effect tasks |
+| `Random` | Random value generators |
+| `Browser` | Navigation, history and URLs |

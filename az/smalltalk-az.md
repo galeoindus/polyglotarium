@@ -149,3 +149,24 @@ In Smalltalk everything is an object and computation is messages sent to objects
 ## Part 7 — What the machine actually runs
 
 Smalltalk compiles each method to bytecode and runs it on a virtual machine, with a JIT for hot methods; the whole program state lives in a saved image. Integers are tagged and promote to arbitrary precision on overflow, so they never wrap. Money arithmetic can use `Fraction` or `ScaledDecimal`, both exact — a real advantage over float-based languages.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Root of the class hierarchy |
+| `Magnitude` | Numbers, characters, dates with comparison |
+| `Collection` | Array, OrderedCollection, Set, Dictionary, Bag |
+| `Stream` | Read and write streams over collections |
+| `BlockClosure` | Blocks with value, whileTrue, collect |
+| `Number` | Integer, Fraction, Float, ScaledDecimal |
+| `String / Symbol` | Text and interned names |
+| `Date / Time` | Date, Time, DateAndTime, Duration |
+| `File` | File and directory streams |
+| `Transcript` | Standard output stream |
+| `Morphic` | Direct-manipulation UI framework in Pharo |
+| `Seaside` | Web framework, from Pharo contribs |
+| `Announcements` | Event notification framework |
+| `Task / Semaphore` | Processes and synchronisation |

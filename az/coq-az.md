@@ -174,3 +174,24 @@ Coq (Rocq) is a proof assistant: you state a theorem and build a proof term that
 ## Part 7 — What the machine actually runs
 
 Coq does not produce a running program by default: it produces a **proof term** that a small trusted kernel type-checks. Extraction can turn a proven function into OCaml or Haskell code. Because the kernel is tiny, a proof is far stronger evidence than any test suite — but the effort is measured in days per theorem.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Coq.Init` | Core logic, equality, basic types |
+| `Coq.Lists` | List definitions and lemmas |
+| `Coq.Arith` | Natural number arithmetic |
+| `Coq.ZArith` | Integer arithmetic |
+| `Coq.QArith` | Rational numbers |
+| `Coq.Reals` | Real numbers and analysis |
+| `Coq.Strings` | Strings and characters |
+| `Coq.Bool` | Boolean reflection |
+| `Coq.Sorting` | Sorting and permutations |
+| `Coq.Wellfounded` | Well-founded recursion |
+| `Coq.FSets / Coq.MSets` | Finite and modular sets and maps |
+| `Coq.micromega / lia / lra` | Decision procedures for arithmetic |
+| `Coq.Program` | Program extraction with obligations |
+| `Coq.extraction` | Extract OCaml or Haskell code |

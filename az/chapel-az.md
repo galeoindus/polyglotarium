@@ -182,3 +182,22 @@ Chapel targets productive parallel programming: `forall` loops and distributed a
 ## Part 7 — What the machine actually runs
 
 Chapel compiles to C or through LLVM to machine code, with the runtime mapping `forall` loops onto threads and locales. Integers are fixed-width two's complement, reals are IEEE-754, and the compiler flags a mixed-type arithmetic expression rather than silently converting — which matters in scientific code where a stray int division loses a fraction.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Standard modules` | IO, Math, Time, Random, Sort, Search, Path, FileSystem |
+| `IO` | Formatted input and output, file access |
+| `Math` | Mathematical functions and constants |
+| `Time` | Clocks, timers, dates |
+| `Random` | Random number generation |
+| `Sort / Search` | Parallel and serial sorting and searching |
+| `LinearAlgebra` | Dense and sparse matrix operations |
+| `BlockDist / CyclicDist` | Distributed array distributions |
+| `Barriers / Atomics / Sync` | Synchronisation primitives |
+| `List / Map / Set` | Standard collections |
+| `Communication / GMP` | Inter-locale communication and big integers |
+| `UnitTest` | Test framework |

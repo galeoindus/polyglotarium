@@ -161,3 +161,23 @@ Idris has dependent types: a type can depend on a value, so the compiler can pro
 ## Part 7 — What the machine actually runs
 
 Idris 2 compiles through Chez Scheme to native code, and the dependent types are erased once checked — they exist to convince the compiler, not to run. Integers are arbitrary precision by default. Because types can contain values, a function's signature can state `Vect n a` and the length is then guaranteed at compile time rather than tested at run time.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core types and functions |
+| `Data.List` | List operations and proofs about them |
+| `Data.Vect` | Length-indexed vectors |
+| `Data.String` | String operations |
+| `Data.Nat / Data.Fin` | Natural numbers and bounded integers |
+| `Data.Maybe / Data.Either` | Optional and sum types |
+| `Data.SortedMap / SortedSet` | Ordered collections |
+| `Data.IOArray` | Mutable arrays in IO |
+| `Control.Monad` | Monadic combinators |
+| `System.File` | File access |
+| `System.Info` | Platform information |
+| `Decidable.Equality` | Decision procedures for equality |
+| `Test.DepTyCheck` | Dependent type checking tests |

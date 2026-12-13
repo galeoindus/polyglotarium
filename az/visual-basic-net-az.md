@@ -178,3 +178,22 @@ VB.NET put Visual Basic on the .NET runtime with real classes. Microsoft has sto
 ## Part 7 — What the machine actually runs
 
 VB.NET compiles to .NET IL and is JIT-compiled by the CLR, so it runs at C# speed. `Integer` is 32-bit two's complement with silent overflow; `Decimal` is the exact 128-bit type and the only safe choice for currency. With `Option Strict Off`, conversions happen implicitly — which is exactly the bug class the setting exists to prevent.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Console, Math, String, DateTime, Convert |
+| `System.Collections.Generic` | List, Dictionary, HashSet, Queue, Stack |
+| `System.Linq` | Where, Select, GroupBy, OrderBy, Aggregate |
+| `System.Text` | StringBuilder, Encoding |
+| `System.IO` | File, Directory, Path, StreamReader |
+| `System.Net.Http` | HttpClient |
+| `System.Threading.Tasks` | Task, Parallel, CancellationToken |
+| `System.Text.Json` | JsonSerializer |
+| `System.Math` | Abs, Round, Sqrt, Pow, Max, Min |
+| `Microsoft.VisualBasic` | Strings, Interaction, FileSystem, DateAndTime |
+| `System.Windows.Forms` | Desktop forms and controls |
+| `System.Security.Cryptography` | Hashing and encryption |

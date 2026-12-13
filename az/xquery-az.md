@@ -169,3 +169,21 @@ XQuery queries XML and JSON: FLWOR expressions build new documents from existing
 ## Part 7 — What the machine actually runs
 
 XQuery is interpreted or compiled to bytecode by the processor, and the data model is a sequence of items rather than rows or objects — there is no null, only the empty sequence. `xs:decimal` is exact, so money is safe; `xs:double` is IEEE-754 and is not. Because the language is typed optionally, schema-aware processors can catch type errors before evaluation.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `FLWOR` | for, let, where, order by, group by, return |
+| `Sequence functions` | count, sum, avg, min, max, distinct-values |
+| `String functions` | concat, string-join, substring, contains, replace |
+| `Node functions` | name, local-name, data, root, path |
+| `Aggregation` | sum, avg, min, max over sequences |
+| `Date and time` | current-date, current-dateTime, format-date |
+| `Regular expressions` | matches, replace, tokenize, analyze-string |
+| `Types` | instance of, cast as, castable as, treat as |
+| `Higher-order` | function-lookup, fold-left, for-each, filter |
+| `JSON (3.1)` | parse-json, json-to-xml, xml-to-json |
+| `Full-text` | contains text with the full-text extension |

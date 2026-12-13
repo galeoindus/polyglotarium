@@ -156,3 +156,17 @@ SNOBOL made pattern matching the central language construct, decades before regu
 ## Part 7 — What the machine actually runs
 
 SNOBOL is interpreted, with patterns as first-class values evaluated by a backtracking matcher — the direct ancestor of the regex engines you use today. Strings are the primary type and numbers are secondary, which is why it reads as a text language rather than a numeric one.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Pattern primitives` | ARB, BAL, BREAK, FAIL, FENCE, LEN, POS, RPOS, SPAN |
+| `String functions` | SIZE, DUPL, REPLACE, TRIM, SUBSTR |
+| `Conversion` | CHAR, CODE, EVAL, INTEGER, REAL |
+| `Input and output` | INPUT, OUTPUT, TERMINAL |
+| `Arrays` | TABLE and ARRAY for structured data |
+| `Program control` | DEFINE, RETURN, FRETURN, NRETURN, FAIL, SUCCEED |
+| `Debugging` | TRACE, DUMP |

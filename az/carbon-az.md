@@ -164,3 +164,18 @@ Carbon is an experimental successor to C++, not production-ready in 2026. Its de
 ## Part 7 — What the machine actually runs
 
 Carbon compiles through LLVM to machine code and links against C++ through the same ABI, so a Carbon function can call a C++ one directly. Integers are fixed-width two's complement; floats are IEEE-754 — the same rules as C++, deliberately, so migrating code does not change numeric behaviour.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core` | Print, assert, and basic integer and float types |
+| `Allocator` | Memory allocation interfaces |
+| `Containers` | Vector, hash map, string |
+| `String` | Text type and formatting |
+| `Math` | Integer and floating-point helpers |
+| `IO` | Console input and output |
+| `Optional / Result` | Sum types for absence and failure |
+| `C++ interop` | Direct use of C++ headers and types |

@@ -160,3 +160,21 @@ Groovy is a dynamic JVM language that reads like concise Java. It is the languag
 ## Part 7 — What the machine actually runs
 
 Groovy compiles to JVM bytecode, dynamically by default through a call-site cache; `@CompileStatic` generates direct Java-style calls and runs at Java speed. Decimal literals are `BigDecimal`, which is why Groovy money arithmetic is exact by default — a genuinely better default than JavaScript's.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Groovy JDK` | Extra methods on JDK classes: each, collect, findAll |
+| `JsonSlurper / JsonOutput` | JSON parsing and generation |
+| `XmlSlurper / MarkupBuilder` | XML parsing and generation |
+| `Sql` | Groovy SQL with closures |
+| `AntBuilder / File` | File and build automation |
+| `TemplateEngine` | Simple templating |
+| `Grape` | Dependency management in scripts |
+| `Spock` | Testing framework, from a separate jar |
+| `ConfigSlurper` | Configuration from Groovy scripts |
+| `Date / TimeCategory` | Date arithmetic through operators |
+| `Metaprogramming` | MetaClass, methodMissing, propertyMissing |

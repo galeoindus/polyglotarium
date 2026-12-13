@@ -324,6 +324,32 @@ Kotlin has **hard keywords**, **soft keywords** (contextual) and **modifier keyw
 
 On the JVM, Kotlin compiles to the same bytecode as Java and runs on the same virtual machine; Kotlin/Native compiles with LLVM to machine code. Null safety exists only in the type system — `String?` versus `String` is checked at compile time, and `!!` is the escape hatch that reintroduces a possible NullPointerException. `Int` is 32-bit two's complement with silent overflow; use `Long` for money in paise.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `kotlin.collections` | List, Map, Set and their builders |
+| `kotlin.sequences` | Lazy sequences and generators |
+| `kotlin.ranges` | Ranges and progressions |
+| `kotlin.text` | String, StringBuilder, regex |
+| `kotlin.io` | File and stream extensions, readText, useLines |
+| `kotlin.math` | sqrt, abs, round, floor, PI |
+| `kotlin.random` | Random with seeds |
+| `kotlin.time` | Duration and measureTimedValue |
+| `kotlin.system` | exitProcess, measureTimeMillis |
+| `kotlin.concurrent` | thread, synchronized, locks |
+| `kotlin.properties` | Delegates: lazy, observable, vetoable |
+| `kotlin.Result` | Success or failure value |
+| `kotlinx.coroutines` | launch, async, Flow, channels, delay |
+| `kotlinx.serialization` | JSON and other formats |
+| `kotlin.test` | assertEquals and annotations |
+| `java.lang (JVM)` | Java core classes through interop |
+| `java.util (JVM)` | Collections and utilities |
+| `java.time (JVM)` | Dates, times and durations |
+| `java.nio.file (JVM)` | Modern file API |
+
 ## Reading tip
 
 `?.`, `?:` and `!!` are the operators that define null-safe Kotlin; themes colour them as operators. Annotations (`@JvmStatic`) take the decorator colour.

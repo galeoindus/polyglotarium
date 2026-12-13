@@ -170,3 +170,22 @@ SAS is a statistical analysis system built around data steps and procedures. It 
 ## Part 7 — What the machine actually runs
 
 SAS compiles data steps and procedures into its own internal machine and runs them, storing datasets in a proprietary binary format with fixed-width numerics. All numbers are IEEE-754 doubles, so money should be handled with formats and explicit rounding — which is why regulated SAS code writes `round(x, 0.01)` everywhere.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Base SAS` | Data step, procedures, formats and informats |
+| `PROC MEANS / FREQ / SORT` | Summary statistics, counts, ordering |
+| `PROC SQL` | SQL access to SAS datasets |
+| `PROC REG / LOGISTIC / GLM` | Regression and modelling |
+| `PROC TRANSPOSE / IMPORT / EXPORT` | Data reshaping and file exchange |
+| `SAS macro` | %macro, %let, %if, %do for code generation |
+| `SAS functions` | substr, scan, put, input, today, intck |
+| `Formats and informats` | Display and read values with formats |
+| `ODS` | Output delivery: HTML, PDF, RTF |
+| `SAS/STAT` | Statistical modelling procedures |
+| `SAS/GRAPH` | Graphics and plotting |
+| `SAS/ACCESS` | Read external databases |

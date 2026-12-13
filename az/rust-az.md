@@ -403,6 +403,43 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 `rustc` compiles through LLVM to machine code with no runtime and no garbage collector: ownership is enforced at compile time and then disappears from the binary. Integer overflow **panics in debug builds** and wraps in release, which is a deliberate safety choice. `usize` is pointer-sized and is what you use to index. Strings are UTF-8 bytes, so `s.len()` is bytes, not characters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std::collections` | Vec, HashMap, BTreeMap, HashSet, VecDeque |
+| `std::io` | Read, Write, BufReader, stdin and stdout |
+| `std::fs` | read_to_string, write, File, metadata, read_dir |
+| `std::path` | Path and PathBuf |
+| `std::thread` | spawn, join, sleep, scoped threads |
+| `std::sync` | Mutex, RwLock, Arc, mpsc channels, OnceLock |
+| `std::time` | Instant, Duration, SystemTime |
+| `std::fmt` | Display, Debug, format! and write! |
+| `std::error` | Error trait and Box<dyn Error> |
+| `std::option / std::result` | Option and Result combinators |
+| `std::iter` | Iterator, IntoIterator, adapters and consumers |
+| `std::mem` | swap, take, replace, size_of |
+| `std::ptr` | Raw pointer operations |
+| `std::slice / std::str` | Slices and string slices with their methods |
+| `std::vec / std::string` | Vec and String types |
+| `std::boxed` | Box for heap allocation |
+| `std::rc / std::cell` | Single-threaded shared and interior mutability |
+| `std::env` | args, vars, current_dir |
+| `std::process` | Command, exit, Child |
+| `std::net` | TcpListener, TcpStream, UdpSocket |
+| `std::num` | Integer and float traits, NonZero types |
+| `std::cmp` | Ordering, min, max, comparison traits |
+| `std::hash` | Hash and Hasher traits |
+| `std::convert` | From, Into, TryFrom, AsRef |
+| `std::default` | Default trait |
+| `std::marker` | Send, Sync, Sized, PhantomData |
+| `std::ops` | Add, Mul, Index and other operator traits |
+| `std::alloc` | Allocator API |
+| `std::any` | TypeId and downcasting |
+| `std::panic` | Panic hooks and payloads |
+
 ## Reading tip
 
 Macros (`println!`, `vec!`) colour like functions with a `!` marker. Lifetimes (`'a`) and attributes (`#[derive]`) get their own tokens. `->`, `::`, `=>` and `?` are operators worth watching.

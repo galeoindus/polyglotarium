@@ -423,6 +423,37 @@ C# has around **77 reserved keywords** plus about 30 contextual ones. Contextual
 
 C# compiles to **CIL** (Intermediate Language) in an assembly, then the CLR JITs it to machine code; NativeAOT compiles ahead of time. `int` is two's-complement 32-bit and overflow is unchecked by default — wrap arithmetic in `checked { }` to throw instead. `decimal` is a 128-bit base-10 type, which is why it is the right choice for currency while `double` is not.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | Core types: String, Math, Console, DateTime, Guid |
+| `System.Collections.Generic` | List, Dictionary, HashSet, Queue, Stack |
+| `System.Linq` | Where, Select, GroupBy, OrderBy, Sum |
+| `System.Text` | StringBuilder, Encoding |
+| `System.Text.Json` | JsonSerializer, JsonDocument, options |
+| `System.IO` | File, Directory, Path, Stream, StreamReader |
+| `System.Net.Http` | HttpClient and HttpRequestMessage |
+| `System.Threading` | Thread, Mutex, SemaphoreSlim |
+| `System.Threading.Tasks` | Task, Parallel, CancellationToken |
+| `System.Threading.Channels` | Producer and consumer channels |
+| `System.Diagnostics` | Stopwatch, Process, Activity, tracing |
+| `System.Security.Cryptography` | SHA256, AES, RandomNumberGenerator |
+| `System.Globalization` | CultureInfo, NumberFormatInfo, formatting |
+| `System.Reflection` | Runtime type and member inspection |
+| `System.Runtime` | GC, memory and interop services |
+| `System.Buffers` | ArrayPool, MemoryPool, Span helpers |
+| `System.Memory` | Span<T>, Memory<T>, ReadOnlySpan |
+| `System.Numerics` | BigInteger, Complex, Vector |
+| `System.Data` | DataSet, DataTable, IDbConnection |
+| `System.Xml` | XmlReader, XmlDocument, XDocument in Linq |
+| `System.Net` | IPAddress, Dns, WebClient, sockets |
+| `System.Collections.Concurrent` | ConcurrentDictionary, BlockingCollection |
+| `System.Linq.Expressions` | Expression trees |
+| `System.Timers` | Timer for periodic work |
+
 ## Reading tip
 
 Attributes (`[Obsolete]`) get a decorator colour, and interpolated-string holes (`$"{x}"`) are parsed as code inside the string. LINQ query keywords (`from`, `where`, `select`) are contextual.

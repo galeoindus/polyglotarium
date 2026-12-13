@@ -174,3 +174,23 @@ Processing wraps Java in a sketch model: `setup()` runs once and `draw()` runs e
 ## Part 7 — What the machine actually runs
 
 Processing compiles to Java bytecode and runs on the JVM, so `int` is 32-bit two's complement and `float` is 32-bit IEEE-754 — noticeably less precise than a double, which shows up as jitter in long-running animations. p5.js runs the same sketch in JavaScript, where every number is a double, so behaviour differs subtly between the two.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core` | size, draw, setup, frameRate, noLoop, redraw |
+| `Shape` | rect, ellipse, line, triangle, beginShape, vertex |
+| `Colour` | fill, stroke, noFill, colorMode, lerpColor |
+| `Transform` | translate, rotate, scale, pushMatrix, popMatrix |
+| `Typography` | text, textSize, textFont, textAlign, loadFont |
+| `Image` | loadImage, image, tint, filter, save |
+| `Input` | mouseX, mouseY, keyPressed, mousePressed |
+| `Math` | random, map, constrain, dist, lerp, noise |
+| `Data` | loadStrings, loadTable, loadJSONObject, loadXML |
+| `Time` | millis, second, minute, hour, day |
+| `Sound` | Minim library: audio playback and analysis |
+| `Video` | Video library: capture and playback |
+| `3D` | P3D renderer: translate, rotate, box, sphere |

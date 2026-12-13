@@ -265,6 +265,33 @@ Haskell has about **25 reserved words**. Almost everything else — `map`, `fold
 
 GHC compiles to native code through Cmm and assembly, with a runtime that manages lazy thunks and garbage collection. Because evaluation is lazy, an expression is a graph of unevaluated thunks until something forces it — the source of both elegance and space leaks. `Int` is a machine word with silent overflow; `Integer` is arbitrary precision and slower.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Prelude` | Core types and functions, imported by default |
+| `Data.List` | sort, nub, foldl', groupBy, intercalate |
+| `Data.Map / Data.Set` | Balanced tree map and set |
+| `Data.Maybe / Data.Either` | Optional and sum types with helpers |
+| `Data.Char` | Character classification and conversion |
+| `Data.Text` | Efficient Unicode text |
+| `Data.ByteString` | Efficient byte strings |
+| `Data.Vector` | Efficient indexed arrays |
+| `Data.Time` | UTCTime, Day, diffUTCTime, formatting |
+| `Control.Monad` | when, unless, forM, replicateM |
+| `Control.Applicative` | Alternative, liftA2, optional |
+| `Control.Concurrent` | forkIO, MVar, TChan, STM |
+| `System.IO` | Handles, file operations, buffering |
+| `System.Environment` | getArgs, getEnv, lookupEnv |
+| `System.Process` | Run external commands |
+| `System.FilePath` | Path manipulation |
+| `Numeric` | showFFloat, readHex, floating formatting |
+| `Data.Foldable / Data.Traversable` | Fold and traverse any structure |
+| `Text.Printf` | Formatted output |
+| `Debug.Trace` | Quick debug tracing |
+
 ## Reading tip
 
 `::` reads as 'has type' and `$` applies a function; both dominate Haskell's visual texture. Type names and constructors are capitalised, which is a naming rule the compiler enforces.

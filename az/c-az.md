@@ -375,6 +375,39 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 
 C compiles to **machine code** through an assembler and linker, producing an ELF (Linux), Mach-O (macOS) or PE (Windows) file. `int` is two's complement, so `INT_MAX + 1` is undefined behaviour, not a wrapped value. Floats are IEEE-754. Every byte is addressable, `char` is 1 byte, and the size of `int` is only guaranteed to be at least 16 bits — `sizeof` is how you find out.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `stdio.h` | printf, scanf, fopen, fread, fgets, perror |
+| `stdlib.h` | malloc, free, atoi, strtol, qsort, exit, rand |
+| `string.h` | strlen, strcmp, strcpy, memcpy, memset, strtok |
+| `math.h` | sqrt, pow, sin, cos, log, floor, ceil, fmod |
+| `time.h` | time, clock, localtime, strftime, difftime |
+| `ctype.h` | isalpha, isdigit, isspace, toupper, tolower |
+| `errno.h` | errno and error codes |
+| `assert.h` | assert for debug-time checks |
+| `stdint.h` | int8_t, int32_t, uint64_t and limits |
+| `stdbool.h` | bool, true and false |
+| `stddef.h` | size_t, ptrdiff_t, NULL, offsetof |
+| `limits.h` | INT_MAX, CHAR_BIT, LONG_MIN |
+| `float.h` | DBL_EPSILON, FLT_MAX, precision facts |
+| `stdarg.h` | va_list for variadic functions |
+| `signal.h` | Signal handling |
+| `setjmp.h` | Non-local jumps, longjmp |
+| `locale.h` | Locale and number formatting |
+| `wchar.h` | Wide characters and wide strings |
+| `inttypes.h` | Portable printf formats for fixed-width ints |
+| `complex.h` | Complex arithmetic |
+| `stdatomic.h` | Atomics for lock-free code |
+| `threads.h` | Threads, mutexes, condition variables |
+| `unistd.h (POSIX)` | read, write, fork, exec, getpid, sleep |
+| `sys/socket.h (POSIX)` | Sockets and networking |
+| `dirent.h (POSIX)` | Directory traversal |
+| `pthread.h (POSIX)` | POSIX threads |
+
 ## Reading tip
 
 Preprocessor directives (`#include`, `#define`, `#ifdef`) get the preprocessor colour. Operators such as `->`, `&` and `*` carry meaning — a theme that dims them makes pointer code harder to read.

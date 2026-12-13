@@ -186,3 +186,30 @@ Apex is Java-like but runs in a multitenant cloud with hard governor limits on C
 ## Part 7 — What the machine actually runs
 
 Apex compiles to bytecode and runs on Salesforce's multitenant application server; you never see machine code. Every transaction has governor limits — 100 SOQL queries, 150 DML statements, 10 seconds of CPU — so a loop containing a query fails at scale even though it works in a test with one record. `Decimal` is exact and is the only correct type for money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `System` | debug, assert, now, today, currentUserId |
+| `Database` | insert, update, delete, query, getQueryLocator |
+| `Schema` | Describe records, fields and picklists at run time |
+| `String` | format, join, split, valueOf, isBlank |
+| `Math` | abs, round, mod, pow, min, max |
+| `Limits` | Read governor limits at run time |
+| `Test` | startTest, stopTest, isRunningTest |
+| `Trigger` | new, old, isBefore, isAfter |
+| `Messaging` | Send email and post to Chatter |
+| `Http / HttpRequest` | Outbound REST and SOAP callouts |
+| `JSON` | serialize and deserialize |
+| `EncodingUtil` | Base64 and URL encoding |
+| `Crypto` | Digests, signatures, encryption |
+| `Date / Datetime` | Date arithmetic and formatting |
+| `Decimal` | Exact decimal arithmetic |
+| `Id` | 15 and 18 character record ids |
+| `Type` | Reflection on Apex types |
+| `SObject` | Any Salesforce record |
+| `Queueable / Batchable` | Asynchronous processing interfaces |
+| `Approval` | Submit and approve records |

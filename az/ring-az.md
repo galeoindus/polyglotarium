@@ -173,3 +173,20 @@ Ring aims to be small and practical: one language for console, GUI, web and mobi
 ## Part 7 — What the machine actually runs
 
 Ring compiles the source to bytecode and runs it on its own small VM, with an option to generate a standalone executable. Numbers are 64-bit integers or doubles. The language's design goal is a short learning curve and a tiny footprint, not speed — heavy computation belongs elsewhere.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Core functions` | see, put, give, len, add, del, find, sort |
+| `String functions` | upper, lower, left, right, substr, strcmp |
+| `Math functions` | sin, cos, tan, sqrt, pow, random, ceil, floor |
+| `List functions` | add, del, find, min, max, sum, sort |
+| `File functions` | fopen, fread, fwrite, fclose, read, write |
+| `Object system` | new, class, package, this |
+| `GUI library` | window, button, textbox, listbox, event loop |
+| `Web library` | Ring web server and MVC |
+| `Database` | ODBC and SQLite access |
+| `Serial port` | Serial communication functions |

@@ -157,3 +157,22 @@ HCL is HashiCorp's declarative configuration language. Terraform compares your d
 ## Part 7 — What the machine actually runs
 
 HCL is evaluated by Terraform, not compiled: it builds a dependency graph of resources, compares it with the state file, and produces a plan. Numbers are IEEE-754 doubles, so money-like values in configuration should be strings or integers in the smallest unit; and because `apply` is destructive when it plans a replace, reading the plan is the safety step.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `meta-arguments` | count, for_each, depends_on, provider, lifecycle |
+| `string functions` | format, join, split, replace, trim, lower |
+| `collection functions` | concat, merge, flatten, distinct, length, lookup |
+| `numeric functions` | max, min, abs, ceil, floor, pow |
+| `encoding functions` | jsonencode, jsondecode, yamlencode, base64encode |
+| `filesystem functions` | file, fileexists, templatefile, fileset |
+| `date functions` | timestamp, formatdate, timeadd |
+| `network functions` | cidrsubnet, cidrhost, cidrnetmask |
+| `type functions` | tostring, tonumber, tobool, toset, tolist, tomap |
+| `hash functions` | md5, sha1, sha256, bcrypt |
+| `terraform block` | required_version, required_providers, backend, cloud |
+| `state functions` | terraform_remote_state, state data source |

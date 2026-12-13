@@ -163,3 +163,26 @@ PL/SQL runs inside the Oracle database: blocks, procedures, packages, triggers a
 ## Part 7 — What the machine actually runs
 
 PL/SQL compiles to Oracle's own bytecode (DIANA and then p-code) and runs inside the database server, so a loop that touches a table costs no network round trips. `NUMBER` is exact decimal, which is why Oracle financial systems reconcile — while `BINARY_FLOAT` is IEEE-754 and will not. `COMMIT` inside a procedure is a design decision, not a detail.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `DBMS_OUTPUT` | put_line and debug output |
+| `DBMS_SQL` | Dynamic SQL execution |
+| `DBMS_LOB` | Large object manipulation |
+| `DBMS_RANDOM` | Random numbers and strings |
+| `DBMS_UTILITY` | Timing, formatting, dependency analysis |
+| `DBMS_APPLICATION_INFO` | Set module and action for monitoring |
+| `DBMS_LOCK` | User-defined locks and sleep |
+| `UTL_FILE` | Read and write operating-system files |
+| `UTL_HTTP` | HTTP requests from the database |
+| `UTL_MAIL / APEX_MAIL` | Send email |
+| `UTL_I18N` | Character set and language utilities |
+| `DBMS_SCHEDULER` | Schedule jobs in the database |
+| `DBMS_STATS` | Gather optimiser statistics |
+| `DBMS_ASSERT` | Validate SQL identifiers |
+| `JSON functions` | JSON_VALUE, JSON_QUERY, JSON_TABLE |
+| `Analytic functions` | ROW_NUMBER, RANK, LAG, LEAD, LISTAGG |

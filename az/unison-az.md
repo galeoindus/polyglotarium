@@ -167,3 +167,23 @@ In Unison, code is identified by a hash of its content rather than a file path, 
 ## Part 7 — What the machine actually runs
 
 Unison compiles to bytecode for its own runtime and can target the JVM or JavaScript. Because definitions are content-addressed, upgrading a library never breaks a caller — both versions coexist under different hashes. `Nat` is arbitrary precision; `Float` is IEEE-754 and should not hold money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | Core types and functions: Nat, Int, Text, List, Map |
+| `List` | map, filter, fold, sort, size |
+| `Map / Set` | Persistent key-value and unique collections |
+| `Text` | split, join, replace, size, toUtf8 |
+| `Optional / Either` | Absent and alternative values |
+| `IO` | Console and file access through abilities |
+| `FileSystem` | Read and write files |
+| `Http` | HTTP client and server abilities |
+| `Duration / Instant` | Time types |
+| `Json` | JSON encoding and decoding |
+| `Stream` | Streaming computations |
+| `STM` | Software transactional memory |
+| `Cloud` | Unison Cloud deployment abilities |

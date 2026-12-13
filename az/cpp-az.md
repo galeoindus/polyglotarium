@@ -308,6 +308,43 @@ C++ has about **95 keywords**, including alternative tokens (`and`, `not`, `xor`
 
 C++ compiles to machine code through the same pipeline as C. Templates are expanded at compile time, so `std::vector<int>` and `std::vector<double>` become two separate types in the binary — that is the cost of zero-overhead generics. Undefined behaviour is not checked: an out-of-bounds `operator[]` is simply a memory write somewhere, which is why sanitizers matter in testing.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `<iostream>` | cin, cout, cerr, endl |
+| `<string>` | std::string and std::to_string |
+| `<string_view>` | Non-owning text view |
+| `<vector>` | Growable array |
+| `<array>` | Fixed-size array |
+| `<deque> / <list>` | Double-ended queue and linked list |
+| `<map> / <unordered_map>` | Ordered and hashed maps |
+| `<set> / <unordered_set>` | Ordered and hashed sets |
+| `<algorithm>` | sort, find, transform, remove_if, lower_bound |
+| `<numeric>` | accumulate, iota, reduce |
+| `<functional>` | function, bind, reference_wrapper |
+| `<memory>` | unique_ptr, shared_ptr, make_unique, allocator |
+| `<utility>` | pair, move, forward, swap |
+| `<optional> / <variant> / <any>` | Sum and optional types |
+| `<tuple>` | Fixed heterogeneous group |
+| `<ranges>` | Views and range algorithms, C++20 |
+| `<span>` | Non-owning contiguous view, C++20 |
+| `<fstream>` | File input and output streams |
+| `<sstream>` | String streams for parsing |
+| `<chrono>` | Clocks, durations, time points |
+| `<thread> / <mutex> / <atomic>` | Concurrency primitives |
+| `<filesystem>` | Paths, directories, file operations |
+| `<random>` | Engines and distributions |
+| `<regex>` | Regular expressions |
+| `<type_traits>` | Compile-time type queries |
+| `<iterator>` | Iterator categories and helpers |
+| `<limits>` | numeric_limits for every type |
+| `<cmath>` | Maths functions |
+| `<stdexcept>` | Standard exception types |
+| `<iomanip>` | Stream formatting manipulators |
+
 ## Reading tip
 
 Templates and `::` scope resolution dominate C++ visual texture. `->` return types, `[[attributes]]` and raw string literals each get their own token in good grammars.

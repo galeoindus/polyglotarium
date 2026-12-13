@@ -172,3 +172,25 @@ Odin is a C-like language for modern systems work: slices, maps, `defer`, explic
 ## Part 7 — What the machine actually runs
 
 Odin compiles with LLVM to native machine code with no runtime and no garbage collector: memory comes from explicit allocators. Integers are fixed-width two's complement and overflow wraps silently, so `i64` in paise is the safe choice for money. Strings are 16 bytes — pointer plus length — so no null terminator and no accidental buffer overrun.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `core:fmt` | println, printf, print |
+| `core:strings` | split, join, contains, trim |
+| `core:strconv` | parse_int, parse_f64, itoa, ftoa |
+| `core:os` | Files, environment, processes |
+| `core:mem` | Allocators and memory helpers |
+| `core:slice` | sort, contains, reverse |
+| `core:map` | Hash map operations |
+| `core:math` | Mathematical functions |
+| `core:time` | Timing and durations |
+| `core:sync` | Mutex, WaitGroup, atomics |
+| `core:thread` | Thread creation |
+| `core:encoding/json` | JSON marshal and unmarshal |
+| `core:net` | Sockets |
+| `core:reflect` | Runtime type information |
+| `vendor:raylib / vendor:OpenGL` | Graphics bindings |

@@ -156,3 +156,28 @@ D is a cleaner C++ with modules instead of headers, built-in dynamic arrays and 
 ## Part 7 — What the machine actually runs
 
 D compiles to machine code through the same back ends as C++. Integers are fixed-width two's complement; `real` is 80-bit extended precision on x86, which gives extra accuracy but breaks reproducibility across platforms. `@safe` code is checked at compile time for pointer misuse, and `@nogc` guarantees no allocation in a function.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std.stdio` | writeln, writefln, readln, File |
+| `std.algorithm` | map, filter, reduce, sort, find |
+| `std.range` | Lazy ranges and composition |
+| `std.array` | Array helpers: appender, join, split |
+| `std.string` | format, split, strip, replace, toLower |
+| `std.conv` | to! for conversions between types |
+| `std.typecons` | Tuple, Nullable, RefCounted, Unique |
+| `std.datetime` | SysTime, Duration, StopWatch |
+| `std.file / std.path` | File and path operations |
+| `std.json` | JSON parsing and serialisation |
+| `std.regex` | Regular expressions |
+| `std.concurrency` | Message-passing threads |
+| `std.parallelism` | Parallel foreach and task pools |
+| `std.random` | Random number generators |
+| `std.math` | Maths functions |
+| `std.traits` | Compile-time type introspection |
+| `std.exception` | enforce, collectException |
+| `std.getopt` | Command-line option parsing |

@@ -158,3 +158,20 @@ SystemVerilog adds verification power to Verilog: classes, randomisation, functi
 ## Part 7 — What the machine actually runs
 
 SystemVerilog is not compiled to a program: synthesis turns the RTL into a netlist of gates and flip-flops, then place-and-route maps that to the chip. Literals carry an explicit width, so `8'hFF + 1` wraps to zero in eight bits — the single most common hardware bug. `always_ff` with `<=` describes flip-flops; using `=` there silently builds something else.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Verification classes` | class, extends, rand, randc, constraint, new |
+| `Assertions` | assert property, assume, cover, sequence, property |
+| `Functional coverage` | covergroup, coverpoint, bins, cross |
+| `Interfaces` | interface, modport, clocking block |
+| `Randomisation` | randomize(), std::randomize, constraints with dist |
+| `UVM (methodology)` | uvm_component, uvm_sequence, uvm_driver, uvm_monitor |
+| `DPI` | import/export DPI for C interop |
+| `Mailboxes and semaphores` | mailbox, semaphore for testbench synchronisation |
+| `Packages and imports` | package, import, $unit |
+| `SVA system functions` | $rose, $fell, $stable, $past, $sampled |

@@ -145,3 +145,22 @@ Koka tracks effects in types: a function declares whether it throws, reads state
 ## Part 7 — What the machine actually runs
 
 Koka compiles through C to machine code, or to JavaScript. Because effects are in the type, the compiler knows when a function cannot throw or allocate, and can optimise accordingly. On the C backend integers are machine-sized and can overflow; on the JavaScript backend they are doubles, which is a real portability difference worth knowing.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `std/core` | Core types, lists, strings, integers |
+| `std/num` | Integer and float operations |
+| `std/text` | String and text handling |
+| `std/vector` | Immutable vectors |
+| `std/dict` | Dictionaries |
+| `std/set` | Sets |
+| `std/path` | Path manipulation |
+| `std/time` | Dates, times and durations |
+| `std/json` | JSON parsing and generation |
+| `std/console` | Console input and output |
+| `std/file` | File access |
+| `std/test` | Test framework |

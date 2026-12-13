@@ -148,3 +148,20 @@ RPG is IBM's report program generator for business data on midrange systems. Fre
 ## Part 7 — What the machine actually runs
 
 RPG compiles to machine code on IBM i (or to Java on the JVM in some modes). Packed decimal arithmetic is exact, which is why RPG financial code reconciles to the paisa. Character data is EBCDIC on the system, so moving data to a modern database requires an explicit conversion.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Built-in functions` | %CHAR, %DEC, %TRIM, %SUBST, %LEN, %FOUND, %EOF |
+| `String operations` | %SCAN, %CHECK, %REPLACE, %XLATE |
+| `Date functions` | %DATE, %DAYS, %MONTHS, %DIFF, %TIMESTAMP |
+| `File operations` | READ, CHAIN, WRITE, UPDATE, DELETE, SETLL, READE |
+| `Data structures` | dcl-ds with overlays and qualified fields |
+| `Subprocedures` | dcl-proc, dcl-pi, return values |
+| `Error handling` | monitor, on-error, endmon |
+| `Program calls` | CALLP and CALLB for procedures |
+| `Embedded SQL` | EXEC SQL for set-based database access |
+| `Printer files` | report layout with O-specs or DDS |

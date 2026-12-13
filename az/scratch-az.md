@@ -147,3 +147,21 @@ Scratch is a visual, block-based language for learners. There is no text syntax:
 ## Part 7 — What the machine actually runs
 
 Scratch runs on a JavaScript VM (scratch-vm) in the browser, so numbers are IEEE-754 doubles and `0.1 + 0.2` shows `0.30000000000000004` in a variable monitor. Blocks are stored as JSON, not text. Colour is semantic by category: motion blue, looks purple, sound pink, events yellow, control orange, sensing light blue, operators green, variables orange-red, my blocks pink.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Motion blocks` | move, turn, go to, glide, point in direction |
+| `Looks blocks` | say, think, switch costume, change size, show |
+| `Sound blocks` | play sound, set volume, tempo |
+| `Events blocks` | when flag clicked, when key pressed, broadcast |
+| `Control blocks` | wait, repeat, forever, if, clone, stop |
+| `Sensing blocks` | touching, key pressed, mouse position, timer, ask |
+| `Operators blocks` | arithmetic, comparison, and/or/not, join, letter of |
+| `Variables blocks` | set, change, show, hide |
+| `List blocks` | add, delete, item, length, contains, sort |
+| `My Blocks` | Custom procedures with inputs |
+| `Extensions` | pen, music, video sensing, text to speech, translate |

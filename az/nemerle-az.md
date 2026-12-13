@@ -160,3 +160,18 @@ Nemerle brought pattern matching, variants and macros to .NET before C# had them
 ## Part 7 — What the machine actually runs
 
 Nemerle compiles to .NET IL and is JIT-compiled by the CLR, so it runs at C# speed. Macros expand at compile time into ordinary IL. `int` is 32-bit two's complement with silent overflow; `decimal` is the exact 128-bit type and the correct one for money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Nemerle.Core` | Core types and functions |
+| `Nemerle.Collections` | List, Map, Set |
+| `Nemerle.IO` | printf and formatted output |
+| `Nemerle.Linq` | LINQ expressions |
+| `Nemerle.Imperative` | Loops and mutable helpers |
+| `Nemerle.Text` | String helpers |
+| `Nemerle.Macros` | Macro definitions |
+| `System.*` | .NET base class library through interop |

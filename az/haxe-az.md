@@ -190,3 +190,24 @@ Haxe compiles one codebase to JavaScript, C++, C#, Java, Python, PHP, Lua and mo
 ## Part 7 — What the machine actually runs
 
 Haxe compiles to the target language's own output: JavaScript, C++ that then compiles to machine code, JVM bytecode, or Python source. That means the numeric model depends on the target — `Int` is 32-bit in most targets but a double in JavaScript — so the same source can behave differently for very large integers.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Std` | Type conversions, string parsing, random |
+| `String` | String methods and interpolation |
+| `Array / Map / List` | Collections |
+| `Math` | Mathematical functions |
+| `Date` | Dates and times |
+| `Sys` | Platform information and process control |
+| `File / FileSystem` | File and directory access |
+| `Json` | Parsing and stringifying JSON |
+| `haxe.Http` | HTTP requests |
+| `haxe.io.Bytes` | Binary data |
+| `haxe.Timer` | Scheduled callbacks |
+| `haxe.ds` | Data structures: Vector, GenericStack, IntMap |
+| `haxe.macro` | Compile-time macros |
+| `sys.thread` | Threads and mutexes |

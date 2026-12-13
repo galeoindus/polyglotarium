@@ -179,3 +179,23 @@ F# is functional-first on .NET: immutable by default, pipelines with `|>`, discr
 ## Part 7 — What the machine actually runs
 
 F# compiles to .NET IL and is JIT-compiled by the CLR, so it runs at the same speed as C# for the same algorithms. `int` is 32-bit two's complement with silent overflow; `int64` is 64-bit. `decimal` is the exact 128-bit type and is the only safe choice for currency. Discriminated unions compile down to classes with a tag.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Microsoft.FSharp.Core` | Operators, Option, Result, Choice, tuples |
+| `FSharp.Collections` | List, Array, Seq, Map, Set |
+| `FSharp.Control` | Async, Task, Lazy, event handling |
+| `FSharp.Core.Printf` | printfn, sprintf, formatted output |
+| `System` | Core .NET types through interop |
+| `System.IO` | Files, directories, streams |
+| `System.Net.Http` | HTTP client |
+| `System.Text.Json` | JSON serialisation |
+| `System.Collections.Generic` | List, Dictionary, HashSet |
+| `System.Threading.Tasks` | Task-based async interop |
+| `FSharp.Data` | CSV, JSON, XML, HTML type providers |
+| `FSharp.Charting / Plotly.NET` | Charting |
+| `Expecto / xUnit` | Testing frameworks |

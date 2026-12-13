@@ -162,3 +162,20 @@ Rexx was designed so non-programmers could write useful scripts: everything is a
 ## Part 7 — What the machine actually runs
 
 Rexx is interpreted, and its numbers are decimal strings evaluated to arbitrary precision — so `0.1 + 0.2` is exactly `0.3`, which makes it unusually safe for money. `NUMERIC DIGITS` controls precision and rounding. On z/OS it is the standard automation language, driving batch jobs and system commands.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `String functions` | LENGTH, SUBSTR, POS, WORDS, WORD, TRANSLATE, UPPER |
+| `Arithmetic functions` | ABS, MAX, MIN, TRUNC, FORMAT |
+| `Conversion` | C2D, D2C, C2X, X2C, B2X, X2B |
+| `PARSE` | Template-based string splitting |
+| `File I/O` | LINEIN, LINEOUT, CHARIN, CHAROUT, STREAM |
+| `System` | ADDRESS, SYSCALL, SYSTEM, VALUE |
+| `Date and time` | DATE, TIME |
+| `Variable functions` | VALUE, SYMBOL, DROP, PROCEDURE, EXPOSE |
+| `Error handling` | SIGNAL, CALL ON ERROR, TRACE |
+| `Stack` | PUSH, QUEUE, PULL, MAKEBUF |

@@ -163,3 +163,24 @@ The Wolfram Language treats everything as a symbolic expression rewritten by rul
 ## Part 7 — What the machine actually runs
 
 The Wolfram Language is interpreted and compiles hot numeric code to machine code internally. Numbers are exact by default: `1/3` stays a rational and `0.18` is a real with arbitrary precision, so money arithmetic is exact unless you force machine precision. That is genuinely unusual, and the reason financial models written in it reconcile.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `List functions` | Table, Map, Select, Sort, Total, Tally, GatherBy |
+| `Association` | Association, Lookup, KeyValueMap |
+| `String functions` | StringSplit, StringJoin, StringReplace, StringCases |
+| `Math` | Solve, NSolve, Integrate, D, Sum, Product, N |
+| `Linear algebra` | Dot, Inverse, Eigenvalues, LinearSolve |
+| `Statistics` | Mean, Median, StandardDeviation, LinearModelFit |
+| `Plotting` | Plot, ListPlot, Plot3D, Histogram, Manipulate |
+| `Import and export` | Import, Export, CloudImport |
+| `Pattern matching` | Cases, ReplaceAll, Position, MatchQ |
+| `Functional` | Apply, Fold, Nest, Composition, Through |
+| `Date and time` | DateObject, DateDifference, Now |
+| `Graphics` | Graphics, Graphics3D, Image, ImageResize |
+| `Notebook` | Dynamic, Manipulate, NotebookWrite |
+| `Parallel` | ParallelMap, ParallelTable, ParallelSubmit |

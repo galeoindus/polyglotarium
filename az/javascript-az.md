@@ -390,6 +390,45 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 Modern engines do not interpret line by line: V8 parses to an AST, compiles to **bytecode** (`Ignition`), then optimises hot functions to **machine code** (`TurboFan`). Numbers are IEEE-754 doubles, so `0.1 + 0.2` gives `0.30000000000000004`; integers are exact only up to 2^53−1. Bitwise operators convert to 32-bit signed integers, which surprises people working with large IDs.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Object` | Base type plus assign, keys, entries, freeze |
+| `Array` | List type plus map, filter, reduce, sort, flat |
+| `String` | Text type plus split, slice, replace, trim, padStart |
+| `Number` | Numeric type plus isInteger, parseFloat, toFixed |
+| `Math` | floor, ceil, round, random, abs, sign, pow |
+| `JSON` | parse and stringify |
+| `Promise` | Async value plus all, allSettled, race, any |
+| `Map / Set` | Key-value map and unique collection |
+| `WeakMap / WeakSet` | Weakly held collections |
+| `Date` | Dates, times and timestamps |
+| `RegExp` | Regular expressions with exec and test |
+| `Symbol` | Unique keys and well-known symbols |
+| `BigInt` | Arbitrary-precision integers |
+| `Intl` | NumberFormat, DateTimeFormat, Collator, PluralRules |
+| `Error` | Base error plus TypeError, RangeError, SyntaxError |
+| `fs (Node)` | Read, write and watch files |
+| `path (Node)` | join, resolve, basename, extname, dirname |
+| `http / https (Node)` | HTTP servers and clients |
+| `crypto (Node)` | Hashes, HMAC, random bytes, ciphers |
+| `stream (Node)` | Readable, Writable, Transform pipelines |
+| `events (Node)` | EventEmitter |
+| `url (Node)` | URL parsing and formatting |
+| `util (Node)` | inspect, promisify, format, types |
+| `child_process (Node)` | spawn, exec, fork |
+| `os (Node)` | Platform, CPUs, memory, homedir |
+| `zlib (Node)` | gzip and deflate compression |
+| `worker_threads (Node)` | Parallel JavaScript threads |
+| `buffer (Node)` | Binary data buffers |
+| `net / dgram (Node)` | TCP and UDP sockets |
+| `readline (Node)` | Line-by-line input |
+| `process (Node)` | argv, env, exit, stdin, stdout |
+| `assert (Node)` | Assertions for tests |
+
 ## Reading tip
 
 Template literals colour as strings but `${}` inside them is parsed as code. `===` and `!==` are operators. Regex literals get their own colour, which makes injection mistakes visible.

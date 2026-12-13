@@ -246,6 +246,23 @@ Lua has exactly **22 keywords** — one of the smallest complete languages. Ever
 
 Lua compiles source to **bytecode** for its register-based virtual machine, which is why it starts fast and has a tiny footprint. Numbers are 64-bit integers and IEEE-754 doubles since 5.3, and arithmetic between them follows clear rules. Strings are immutable byte arrays with a length prefix, so `#s` is a byte count — `utf8.len` counts characters.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `base` | print, type, tostring, tonumber, pairs, ipairs, pcall |
+| `string` | format, sub, find, gsub, rep, byte, char |
+| `table` | insert, remove, sort, concat, unpack, pack |
+| `math` | floor, ceil, abs, max, min, random, huge |
+| `io` | open, read, write, lines, close |
+| `os` | time, date, clock, getenv, exit, remove, rename |
+| `coroutine` | create, resume, yield, status, wrap |
+| `utf8` | len, char, codes, offset, codepoint |
+| `debug` | traceback, getinfo, sethook |
+| `package` | loadlib, path, cpath, preload |
+
 ## Reading tip
 
 Indexing starts at 1 and tables are both arrays and maps. `~=` means not equal, and `..` concatenates strings — both are operators, not keywords.

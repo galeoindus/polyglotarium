@@ -173,3 +173,25 @@ Ballerina is built for integration: network clients, services and JSON/XML types
 ## Part 7 — What the machine actually runs
 
 Ballerina compiles to JVM bytecode, and the tooling can also generate a sequence diagram from the code. `decimal` is exact, `float` is IEEE-754, and `int` is 64-bit two's complement — so the type you pick decides whether money arithmetic is safe.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `ballerina/io` | println, readln, file read and write |
+| `ballerina/http` | HTTP client, service and listener |
+| `ballerina/grpc` | gRPC client and service |
+| `ballerina/graphql` | GraphQL service and client |
+| `ballerina/kafka` | Kafka producer and consumer |
+| `ballerina/sql` | Database access |
+| `ballerina/jdbc / mysql / postgresql` | Database drivers |
+| `ballerina/json / xml / data` | Data types and conversion |
+| `ballerina/log` | Structured logging |
+| `ballerina/time` | Dates, times and durations |
+| `ballerina/crypto` | Hashing and encryption |
+| `ballerina/regex` | Regular expressions |
+| `ballerina/task / cache / observe` | Scheduling, caching and observability |
+| `ballerina/test` | Test framework |
+| `ballerina/lang.*` | Built-in language library modules |

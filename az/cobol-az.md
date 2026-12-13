@@ -264,6 +264,25 @@ COBOL has over 300 reserved words, all uppercase in classic style. This list cov
 
 COBOL compiles to machine code, and its numbers are stored exactly as declared: `PIC S9(7)V99 COMP-3` is packed decimal, two digits per byte — which is why money in COBOL never suffers floating-point drift. Character data is EBCDIC on IBM mainframes, not ASCII, so a byte-for-byte copy between systems needs an explicit conversion.
 
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Intrinsic functions` | FUNCTION UPPER-CASE, LENGTH, TRIM, NUMVAL, CURRENT-DATE |
+| `String handling` | STRING, UNSTRING, INSPECT, TALLYING, REPLACING |
+| `Arithmetic` | ADD, SUBTRACT, MULTIPLY, DIVIDE, COMPUTE, ROUNDED |
+| `File I/O` | OPEN, CLOSE, READ, WRITE, REWRITE, DELETE, START |
+| `Sorting` | SORT and MERGE with input and output procedures |
+| `Table handling` | OCCURS, SEARCH, SEARCH ALL, INDEXED BY |
+| `Report Writer` | REPORT SECTION, RD, CONTROL, SUM |
+| `Screen handling` | SCREEN SECTION for interactive programs |
+| `Call interface` | CALL with BY REFERENCE, BY CONTENT, BY VALUE |
+| `CICS commands` | EXEC CICS for transactional online programs |
+| `SQL` | EXEC SQL for embedded database access |
+| `JSON / XML (newer)` | JSON GENERATE, JSON PARSE, XML PARSE |
+
 ## Reading tip
 
 Level numbers (`01`, `05`, `88`) start every data declaration and colour like numbers. Column 7 is the comment marker in fixed-format source — a classic source of compile errors.

@@ -150,3 +150,20 @@ Ladder logic draws relay circuits: rungs with contacts and coils, scanned top to
 ## Part 7 — What the machine actually runs
 
 A PLC compiles the ladder to its own instruction list and runs a fixed scan cycle: read inputs, solve every rung left to right, write outputs, repeat — typically every 1 to 20 milliseconds. Integers are often 16-bit and wrap silently at 32767, which is why counters in old machines fail at large totals; REAL is 32-bit IEEE-754 and is a poor choice for money.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `Contacts` | Normally open and normally closed |
+| `Coils` | Output, latch, unlatch |
+| `Timers` | TON, TOF, RTO, RES |
+| `Counters` | CTU, CTD, RES |
+| `Math instructions` | ADD, SUB, MUL, DIV, SQR, NEG |
+| `Comparison` | EQU, NEQ, GRT, LES, GEQ, LEQ, LIM |
+| `Move and copy` | MOV, COP, FLL, CLR |
+| `Program control` | JSR, JMP, LBL, MCR, END, AFI |
+| `Data handling` | File arithmetic, sequencers, shift registers |
+| `Communication` | MSG for CIP messages between controllers |

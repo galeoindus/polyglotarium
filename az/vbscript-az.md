@@ -154,3 +154,20 @@ VBScript is Microsoft's lightweight scripting language for Windows. It survives 
 ## Part 7 — What the machine actually runs
 
 VBScript is interpreted by the Windows Script Host, and every variable is a VARIANT — a tagged union that can hold a number, string, date or object. That is why `"1" + 1` gives 2 while `"1" & 1` gives "11", and why money arithmetic in VBScript is unreliable beyond two decimals.
+
+## Part 8 — Standard library
+
+The modules, packages or headers that ship with the language, and what each one gives you. Third-party packages are out of scope.
+
+| Module / package / header | What it gives you |
+|---|---|
+| `VBScript functions` | MsgBox, InputBox, Len, Mid, Left, Right, InStr, Replace |
+| `Conversion` | CInt, CLng, CDbl, CStr, CDate, CBool |
+| `Math` | Abs, Int, Fix, Round, Rnd, Sqr, Sgn |
+| `Date and time` | Now, Date, Time, DateAdd, DateDiff, FormatDateTime |
+| `String` | Trim, LTrim, RTrim, Split, Join, StrReverse |
+| `Array` | Array, UBound, LBound, Filter |
+| `File system object` | CreateObject("Scripting.FileSystemObject") |
+| `Dictionary` | Scripting.Dictionary with keys and items |
+| `Error handling` | On Error Resume Next, Err object |
+| `Regular expressions` | VBScript.RegExp object |
