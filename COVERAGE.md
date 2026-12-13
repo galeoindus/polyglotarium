@@ -9,29 +9,29 @@ Honest accounting of every word this knowledge base lists, and of what it delibe
 | Operators and punctuation marks | **1,624** |
 | Number and literal forms | **1,240** |
 | Data types | **514** |
-| Built-in functions listed | **525** |
-| **Total words and symbols defined** | **8,331** |
+| Built-in functions and library names listed | **817** |
+| **Total words and symbols defined** | **8,623** |
 
 ## Per-language table
 
 | # | Language | Keywords | Operators | Numbers / literals | Types | Built-ins | A to Z file |
 |---|---|---|---|---|---|---|---|
-| 1 | C# | 90 | 13 | 12 | 15 | 14 | `az/c-sharp-az.md` |
-| 2 | C++ | 83 | 14 | 13 | 14 | 16 | `az/cpp-az.md` |
-| 3 | PHP | 68 | 14 | 14 | 12 | 20 | `az/php-az.md` |
-| 4 | Java | 71 | 13 | 14 | 12 | 16 | `az/java-az.md` |
-| 5 | Kotlin | 66 | 14 | 15 | 14 | 18 | `az/kotlin-az.md` |
-| 6 | Swift | 68 | 14 | 14 | 14 | 16 | `az/swift-az.md` |
-| 7 | TypeScript | 66 | 15 | 12 | 14 | 16 | `az/typescript-az.md` |
-| 8 | Dart | 63 | 14 | 14 | 13 | 16 | `az/dart-az.md` |
-| 9 | Rust | 60 | 16 | 15 | 14 | 18 | `az/rust-az.md` |
-| 10 | SQL | 60 | 15 | 10 | 12 | 18 | `az/sql-az.md` |
-| 11 | Python | 39 | 14 | 13 | 12 | 35 | `az/python-az.md` |
-| 12 | JavaScript | 46 | 16 | 15 | 12 | 19 | `az/javascript-az.md` |
-| 13 | C | 48 | 14 | 14 | 12 | 16 | `az/c-az.md` |
-| 14 | Scala | 48 | 14 | 14 | 13 | 14 | `az/scala-az.md` |
-| 15 | Solidity | 45 | 12 | 12 | 12 | 16 | `az/solidity-az.md` |
-| 16 | Go | 41 | 12 | 14 | 14 | 18 | `az/go-az.md` |
+| 1 | C# | 90 | 13 | 12 | 15 | 50 | `az/c-sharp-az.md` |
+| 2 | Java | 71 | 13 | 14 | 12 | 55 | `az/java-az.md` |
+| 3 | C | 48 | 14 | 14 | 12 | 69 | `az/c-az.md` |
+| 4 | Rust | 60 | 16 | 15 | 14 | 55 | `az/rust-az.md` |
+| 5 | JavaScript | 46 | 16 | 15 | 12 | 64 | `az/javascript-az.md` |
+| 6 | Python | 39 | 14 | 13 | 12 | 70 | `az/python-az.md` |
+| 7 | C++ | 83 | 14 | 13 | 14 | 16 | `az/cpp-az.md` |
+| 8 | TypeScript | 66 | 15 | 12 | 14 | 33 | `az/typescript-az.md` |
+| 9 | Go | 41 | 12 | 14 | 14 | 48 | `az/go-az.md` |
+| 10 | PHP | 68 | 14 | 14 | 12 | 20 | `az/php-az.md` |
+| 11 | Kotlin | 66 | 14 | 15 | 14 | 18 | `az/kotlin-az.md` |
+| 12 | Swift | 68 | 14 | 14 | 14 | 16 | `az/swift-az.md` |
+| 13 | Dart | 63 | 14 | 14 | 13 | 16 | `az/dart-az.md` |
+| 14 | SQL | 60 | 15 | 10 | 12 | 18 | `az/sql-az.md` |
+| 15 | Scala | 48 | 14 | 14 | 13 | 14 | `az/scala-az.md` |
+| 16 | Solidity | 45 | 12 | 12 | 12 | 16 | `az/solidity-az.md` |
 | 17 | Ruby | 43 | 13 | 14 | 10 | 14 | `az/ruby-az.md` |
 | 18 | Clojure | 40 | 14 | 15 | 12 | 16 | `az/clojure-az.md` |
 | 19 | Elixir | 40 | 14 | 15 | 12 | 16 | `az/elixir-az.md` |
@@ -165,14 +165,15 @@ Honest accounting of every word this knowledge base lists, and of what it delibe
 ## What is complete
 
 - **Keywords and reserved words** — complete for every mainstream language: Python 39 (including the 4 soft keywords), Java 71 (51 reserved, 17 contextual, 3 literals), C 47, C++ 83, C# 90, Go 25, Rust 60 (strict, reserved and weak), Swift 68, Kotlin 66, TypeScript 66, JavaScript 46, PHP 68, Ruby 42, Dart 63, SQL 60.
-- **Operators and punctuation** — complete for the languages where operators carry meaning, including the ones that silently change behaviour (`<=` versus `=` in Verilog, `*.` versus `*` in Gleam, `+.` versus `+` in OCaml).
+- **Operators and punctuation** — complete where operators carry meaning, including the ones that silently change behaviour (`<=` versus `=` in Verilog, `*.` versus `*` in Gleam, `+.` versus `+` in OCaml).
 - **Number formats** — every way that language writes a number: binary `0b`, octal, hexadecimal, digit separators, floats, exact decimals, arbitrary-precision integers, complex numbers, and the null value.
+- **Built-ins for the most-used languages** — Python (74 built-in functions), JavaScript (58 globals and core methods), C (52 standard library functions), Java (39 core classes), Go (30 standard packages), Rust (41 core types and traits), C# (36 core types), TypeScript (29 utility types).
 - **What the machine runs** — for every language, the compilation path and the numeric semantics: whether integers wrap or raise, whether decimals are exact or IEEE-754, and whether strings count bytes or characters.
 
 ## What is deliberately not exhaustive
 
-- **Standard-library APIs.** Each A to Z file lists the built-ins you use daily, not the whole library. Python's standard library has over 200 modules; the file lists 35 core built-ins. This is a design choice: a complete API dump is what documentation is for, and it buries the words a beginner actually needs.
-- **Third-party packages.** NumPy, React, Spring, Django and the like are not enumerated. They change faster than any book and belong in their own reference.
+- **The whole of every standard library.** For the eight languages listed above the core set is complete; for the others Part 5 is a curated daily-use set. PHP alone has over 1,000 built-in functions, and Java's standard library has thousands of classes — a full dump belongs in API documentation, not a reference you read.
+- **Third-party packages.** NumPy, React, Spring, Django and the like are not enumerated. They change faster than any static reference.
 - **Dead and esoteric languages.** Their lists are short because the languages themselves are small: Befunge has 8 commands, Brainfuck has 8, Forth has a few dozen words. That is the complete set, not a sample.
 - **Natural-language words in identifiers.** Variable and function names you invent are yours, not the language's.
 

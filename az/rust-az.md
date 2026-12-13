@@ -8,7 +8,7 @@
 | Operators and punctuation | 16 |
 | Number / literal forms | 15 |
 | Data types | 14 |
-| Built-ins listed | 18 |
+| Built-ins listed | 55 |
 | Official reference | https://doc.rust-lang.org/reference/keywords.html |
 
 ## Colour key
@@ -251,20 +251,39 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Arc` | Built-in function | Shared ownership across threads | #DCDCAA yellow / #61AFEF blue |
+| `AsRef` | Built-in function | Borrow as a reference | #DCDCAA yellow / #61AFEF blue |
+| `assert!` | Built-in function | Panic if false | #DCDCAA yellow / #61AFEF blue |
 | `assert_eq!` | Built-in function | Compare and panic on mismatch | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Box` | Built-in function | Heap allocation | #DCDCAA yellow / #61AFEF blue |
+| `BTreeMap` | Built-in function | Sorted map | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Cell` | Built-in function | Interior mutability for Copy types | #DCDCAA yellow / #61AFEF blue |
 | `clone` | Built-in function | Explicit deep copy | #DCDCAA yellow / #61AFEF blue |
+| `Clone` | Built-in function | Explicit duplication | #DCDCAA yellow / #61AFEF blue |
 | `collect` | Built-in function | Gather into a collection | #DCDCAA yellow / #61AFEF blue |
+| `Copy` | Built-in function | Implicit bitwise duplication | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Debug` | Built-in function | Developer-facing formatting | #DCDCAA yellow / #61AFEF blue |
+| `Default` | Built-in function | A sensible default value | #DCDCAA yellow / #61AFEF blue |
+| `Deref` | Built-in function | Custom dereference behaviour | #DCDCAA yellow / #61AFEF blue |
+| `derive` | Built-in function | Generate trait implementations | #DCDCAA yellow / #61AFEF blue |
+| `Display` | Built-in function | User-facing formatting | #DCDCAA yellow / #61AFEF blue |
 | `drop` | Built-in function | Release a value early | #DCDCAA yellow / #61AFEF blue |
+| `Drop` | Built-in function | Cleanup when a value dies | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
@@ -278,13 +297,25 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `filter` | Built-in function | Keep matching items | #DCDCAA yellow / #61AFEF blue |
 | `format!` | Built-in function | Build a String | #DCDCAA yellow / #61AFEF blue |
+| `From / Into` | Built-in function | Lossless conversion | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Hash` | Built-in function | Hashable for map keys | #DCDCAA yellow / #61AFEF blue |
+| `HashMap` | Built-in function | Hash map | #DCDCAA yellow / #61AFEF blue |
+| `HashSet` | Built-in function | Hash set | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `impl` | Built-in function | Inherent or trait implementation | #DCDCAA yellow / #61AFEF blue |
 | `into_iter` | Built-in function | Consuming iterator | #DCDCAA yellow / #61AFEF blue |
+| `IntoIterator` | Built-in function | Consumable iteration | #DCDCAA yellow / #61AFEF blue |
 | `iter` | Built-in function | Borrowing iterator | #DCDCAA yellow / #61AFEF blue |
+| `Iterator` | Built-in function | Lazy sequence of items | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
@@ -292,6 +323,14 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `map` | Built-in function | Transform each item | #DCDCAA yellow / #61AFEF blue |
 | `matches!` | Built-in function | Pattern test as a boolean | #DCDCAA yellow / #61AFEF blue |
+| `Mutex` | Built-in function | Mutual exclusion across threads | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Option` | Built-in function | Some value or None | #DCDCAA yellow / #61AFEF blue |
+| `Ord / PartialOrd` | Built-in function | Total and partial ordering | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
@@ -299,19 +338,34 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `panic!` | Built-in function | Abort the current thread | #DCDCAA yellow / #61AFEF blue |
 | `parse` | Built-in function | Text to a typed value | #DCDCAA yellow / #61AFEF blue |
+| `PartialEq / Eq` | Built-in function | Equality comparison | #DCDCAA yellow / #61AFEF blue |
 | `println!` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Rc` | Built-in function | Shared ownership, single thread | #DCDCAA yellow / #61AFEF blue |
+| `RefCell` | Built-in function | Interior mutability, checked at run time | #DCDCAA yellow / #61AFEF blue |
+| `Result` | Built-in function | Ok or Err | #DCDCAA yellow / #61AFEF blue |
+| `RwLock` | Built-in function | Many readers or one writer | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Send` | Built-in function | Safe to move between threads | #DCDCAA yellow / #61AFEF blue |
 | `std::mem::swap` | Built-in function | Swap two values | #DCDCAA yellow / #61AFEF blue |
+| `String` | Built-in function | Owned UTF-8 text | #DCDCAA yellow / #61AFEF blue |
+| `Sync` | Built-in function | Safe to share between threads | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `thread` | Built-in function | Spawn and join threads | #DCDCAA yellow / #61AFEF blue |
 | `to_string` | Built-in function | Convert to an owned String | #DCDCAA yellow / #61AFEF blue |
+| `TryFrom` | Built-in function | Fallible conversion | #DCDCAA yellow / #61AFEF blue |
 
 ### U
 
@@ -323,7 +377,15 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Vec` | Built-in function | Growable array | #DCDCAA yellow / #61AFEF blue |
 | `vec!` | Built-in function | Create a Vec | #DCDCAA yellow / #61AFEF blue |
+| `VecDeque` | Built-in function | Double-ended queue | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `write!` | Built-in function | Write formatted text | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

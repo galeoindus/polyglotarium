@@ -8,7 +8,7 @@
 | Operators and punctuation | 15 |
 | Number / literal forms | 12 |
 | Data types | 14 |
-| Built-ins listed | 16 |
+| Built-ins listed | 33 |
 | Official reference | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html |
 
 ## Colour key
@@ -254,7 +254,15 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Array.isArray` | Built-in function | Narrow to an array | #DCDCAA yellow / #61AFEF blue |
+| `Array<T>` | Built-in function | Array type and methods | #DCDCAA yellow / #61AFEF blue |
+| `AsyncIterable<T>` | Built-in function | Asynchronously iterable | #DCDCAA yellow / #61AFEF blue |
 | `Awaited<T>` | Built-in function | Unwrap a promise type | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Capitalize<S>` | Built-in function | Capitalise the first letter | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
@@ -263,11 +271,38 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | `Exclude<T,U>` | Built-in function | Remove union members | #DCDCAA yellow / #61AFEF blue |
 | `Extract<T,U>` | Built-in function | Keep union members | #DCDCAA yellow / #61AFEF blue |
 
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Generator<T>` | Built-in function | Iterator with yield | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InstanceType<T>` | Built-in function | Instance type of a constructor | #DCDCAA yellow / #61AFEF blue |
+| `Iterable<T>` | Built-in function | Synchronously iterable | #DCDCAA yellow / #61AFEF blue |
+
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JSON` | Built-in function | JSON parsing and serialising | #DCDCAA yellow / #61AFEF blue |
 | `JSON.parse` | Built-in function | Parse text, returns any | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Lowercase<S>` | Built-in function | Lowercase string type | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map<K,V>` | Built-in function | Key-value collection type | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Mathematical functions | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
@@ -279,6 +314,7 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Base object type | #DCDCAA yellow / #61AFEF blue |
 | `Object.keys` | Built-in function | Keys as string array | #DCDCAA yellow / #61AFEF blue |
 | `Omit<T,K>` | Built-in function | Everything except K | #DCDCAA yellow / #61AFEF blue |
 
@@ -289,12 +325,14 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | `Parameters<F>` | Built-in function | Parameter tuple of a function | #DCDCAA yellow / #61AFEF blue |
 | `Partial<T>` | Built-in function | All properties optional | #DCDCAA yellow / #61AFEF blue |
 | `Pick<T,K>` | Built-in function | Subset of properties | #DCDCAA yellow / #61AFEF blue |
+| `Promise<T>` | Built-in function | Asynchronous result | #DCDCAA yellow / #61AFEF blue |
 
 ### R
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Readonly<T>` | Built-in function | All properties readonly | #DCDCAA yellow / #61AFEF blue |
+| `ReadonlyArray<T>` | Built-in function | Immutable array type | #DCDCAA yellow / #61AFEF blue |
 | `Record<K,V>` | Built-in function | Object type from keys | #DCDCAA yellow / #61AFEF blue |
 | `Required<T>` | Built-in function | All properties required | #DCDCAA yellow / #61AFEF blue |
 | `ReturnType<F>` | Built-in function | Return type of a function | #DCDCAA yellow / #61AFEF blue |
@@ -303,7 +341,21 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Set<T>` | Built-in function | Collection of unique values | #DCDCAA yellow / #61AFEF blue |
 | `structuredClone` | Built-in function | Deep copy | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Uncapitalize<S>` | Built-in function | Lowercase the first letter | #DCDCAA yellow / #61AFEF blue |
+| `Uppercase<S>` | Built-in function | Uppercase string type | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WeakMap<K,V>` | Built-in function | Map with weakly held keys | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

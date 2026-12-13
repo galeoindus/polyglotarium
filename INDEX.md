@@ -5,8 +5,8 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | Collection | Files | Words |
 |---|---|---|
 | Language profiles (`languages/`) | 145 | 80,453 |
-| A to Z dictionaries (`az/`) | 145 | 210,948 |
-| **Total** | **290** | **291,401** |
+| A to Z dictionaries (`az/`) | 145 | 216,519 |
+| **Total** | **290** | **296,972** |
 
 ## Part 1 — Language profiles
 
@@ -179,8 +179,8 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 15 | Befunge — A to Z (complete reference) | `az/befunge-az.md` | 953 |
 | 16 | Bicep — A to Z (complete reference) | `az/bicep-az.md` | 949 |
 | 17 | Brainfuck — A to Z (complete reference) | `az/brainfuck-az.md` | 593 |
-| 18 | C — A to Z (complete reference) | `az/c-az.md` | 2391 |
-| 19 | C# — A to Z (complete reference) | `az/c-sharp-az.md` | 3086 |
+| 18 | C — A to Z (complete reference) | `az/c-az.md` | 3401 |
+| 19 | C# — A to Z (complete reference) | `az/c-sharp-az.md` | 3764 |
 | 20 | Cairo — A to Z (complete reference) | `az/cairo-az.md` | 1281 |
 | 21 | Carbon — A to Z (complete reference) | `az/carbon-az.md` | 1164 |
 | 22 | Chapel — A to Z (complete reference) | `az/chapel-az.md` | 1261 |
@@ -210,7 +210,7 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 46 | GDScript — A to Z (complete reference) | `az/gdscript-az.md` | 1523 |
 | 47 | Gleam — A to Z (complete reference) | `az/gleam-az.md` | 1169 |
 | 48 | GLSL — A to Z (complete reference) | `az/glsl-az.md` | 1330 |
-| 49 | Go — A to Z (complete reference) | `az/go-az.md` | 2360 |
+| 49 | Go — A to Z (complete reference) | `az/go-az.md` | 2900 |
 | 50 | GraphQL — A to Z (complete reference) | `az/graphql-az.md` | 993 |
 | 51 | Groovy — A to Z (complete reference) | `az/groovy-az.md` | 1212 |
 | 52 | Hack — A to Z (complete reference) | `az/hack-az.md` | 1456 |
@@ -223,8 +223,8 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 59 | Io — A to Z (complete reference) | `az/io-az.md` | 1178 |
 | 60 | J — A to Z (complete reference) | `az/j-az.md` | 1081 |
 | 61 | Janet — A to Z (complete reference) | `az/janet-az.md` | 1196 |
-| 62 | Java — A to Z (complete reference) | `az/java-az.md` | 2772 |
-| 63 | JavaScript — A to Z (complete reference) | `az/javascript-az.md` | 2506 |
+| 62 | Java — A to Z (complete reference) | `az/java-az.md` | 3546 |
+| 63 | JavaScript — A to Z (complete reference) | `az/javascript-az.md` | 3373 |
 | 64 | Julia — A to Z (complete reference) | `az/julia-az.md` | 2219 |
 | 65 | K — A to Z (complete reference) | `az/k-az.md` | 835 |
 | 66 | Koka — A to Z (complete reference) | `az/koka-az.md` | 1057 |
@@ -263,7 +263,7 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 99 | Processing — A to Z (complete reference) | `az/processing-az.md` | 1297 |
 | 100 | Prolog — A to Z (complete reference) | `az/prolog-az.md` | 2077 |
 | 101 | PureScript — A to Z (complete reference) | `az/purescript-az.md` | 1232 |
-| 102 | Python — A to Z (complete reference) | `az/python-az.md` | 2779 |
+| 102 | Python — A to Z (complete reference) | `az/python-az.md` | 3427 |
 | 103 | Q — A to Z (complete reference) | `az/q-az.md` | 1192 |
 | 104 | Q# — A to Z (complete reference) | `az/q-sharp-az.md` | 1118 |
 | 105 | R — A to Z (complete reference) | `az/r-az.md` | 2048 |
@@ -275,7 +275,7 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 111 | Roc — A to Z (complete reference) | `az/roc-az.md` | 1193 |
 | 112 | RPG — A to Z (complete reference) | `az/rpg-az.md` | 1142 |
 | 113 | Ruby — A to Z (complete reference) | `az/ruby-az.md` | 2221 |
-| 114 | Rust — A to Z (complete reference) | `az/rust-az.md` | 2788 |
+| 114 | Rust — A to Z (complete reference) | `az/rust-az.md` | 3467 |
 | 115 | SAS — A to Z (complete reference) | `az/sas-az.md` | 1221 |
 | 116 | Scala — A to Z (complete reference) | `az/scala-az.md` | 2384 |
 | 117 | Scheme — A to Z (complete reference) | `az/scheme-az.md` | 1082 |
@@ -293,7 +293,7 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | 129 | SystemVerilog — A to Z (complete reference) | `az/systemverilog-az.md` | 1232 |
 | 130 | T-SQL — A to Z (complete reference) | `az/t-sql-az.md` | 1298 |
 | 131 | Tcl — A to Z (complete reference) | `az/tcl-az.md` | 1235 |
-| 132 | TypeScript — A to Z (complete reference) | `az/typescript-az.md` | 2673 |
+| 132 | TypeScript — A to Z (complete reference) | `az/typescript-az.md` | 3048 |
 | 133 | Unison — A to Z (complete reference) | `az/unison-az.md` | 1142 |
 | 134 | V — A to Z (complete reference) | `az/v-az.md` | 1215 |
 | 135 | Vala — A to Z (complete reference) | `az/vala-az.md` | 1203 |

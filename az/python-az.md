@@ -8,7 +8,7 @@
 | Operators and punctuation | 14 |
 | Number / literal forms | 13 |
 | Data types | 12 |
-| Built-ins listed | 35 |
+| Built-ins listed | 70 |
 | Official reference | https://docs.python.org/3/reference/lexical_analysis.html#keywords |
 
 ## Colour key
@@ -218,27 +218,48 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `aiter` | Built-in function | Async iterator of an async iterable | #DCDCAA yellow / #61AFEF blue |
 | `all` | Built-in function | True if every item is truthy | #DCDCAA yellow / #61AFEF blue |
+| `anext` | Built-in function | Next item from an async iterator | #DCDCAA yellow / #61AFEF blue |
 | `any` | Built-in function | True if any item is truthy | #DCDCAA yellow / #61AFEF blue |
+| `ascii` | Built-in function | Printable representation with escapes | #DCDCAA yellow / #61AFEF blue |
 
 ### B
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `bin` | Built-in function | Binary string of an integer | #DCDCAA yellow / #61AFEF blue |
 | `bool` | Built-in function | Convert to boolean | #DCDCAA yellow / #61AFEF blue |
+| `breakpoint` | Built-in function | Enter the debugger | #DCDCAA yellow / #61AFEF blue |
+| `bytearray` | Built-in function | Mutable byte sequence | #DCDCAA yellow / #61AFEF blue |
+| `bytes` | Built-in function | Immutable byte sequence | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `callable` | Built-in function | Is the object callable | #DCDCAA yellow / #61AFEF blue |
+| `chr` | Built-in function | Character from a code point | #DCDCAA yellow / #61AFEF blue |
+| `classmethod` | Built-in function | Method bound to the class | #DCDCAA yellow / #61AFEF blue |
+| `compile` | Built-in function | Compile source into a code object | #DCDCAA yellow / #61AFEF blue |
+| `complex` | Built-in function | Complex number | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `delattr` | Built-in function | Delete an attribute | #DCDCAA yellow / #61AFEF blue |
 | `dict` | Built-in function | Build a dictionary | #DCDCAA yellow / #61AFEF blue |
 | `dir` | Built-in function | List attributes of an object | #DCDCAA yellow / #61AFEF blue |
+| `divmod` | Built-in function | Quotient and remainder together | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+| `eval` | Built-in function | Evaluate an expression string | #DCDCAA yellow / #61AFEF blue |
+| `exec` | Built-in function | Execute a statement string | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
@@ -247,27 +268,35 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | `filter` | Built-in function | Keep items matching a predicate | #DCDCAA yellow / #61AFEF blue |
 | `float` | Built-in function | Convert to float | #DCDCAA yellow / #61AFEF blue |
 | `format` | Built-in function | Format a value as text | #DCDCAA yellow / #61AFEF blue |
+| `frozenset` | Built-in function | Immutable set | #DCDCAA yellow / #61AFEF blue |
 
 ### G
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `getattr` | Built-in function | Read an attribute by name | #DCDCAA yellow / #61AFEF blue |
+| `globals` | Built-in function | Current global namespace | #DCDCAA yellow / #61AFEF blue |
 
 ### H
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `hasattr` | Built-in function | Check an attribute exists | #DCDCAA yellow / #61AFEF blue |
+| `hash` | Built-in function | Hash value of an object | #DCDCAA yellow / #61AFEF blue |
+| `help` | Built-in function | Show documentation | #DCDCAA yellow / #61AFEF blue |
+| `hex` | Built-in function | Hexadecimal string of an integer | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `id` | Built-in function | Identity of an object | #DCDCAA yellow / #61AFEF blue |
+| `__import__` | Built-in function | Import a module by name | #DCDCAA yellow / #61AFEF blue |
 | `input` | Built-in function | Read a line from stdin | #DCDCAA yellow / #61AFEF blue |
 | `int` | Built-in function | Convert to integer | #DCDCAA yellow / #61AFEF blue |
 | `isinstance` | Built-in function | Type check including subclasses | #DCDCAA yellow / #61AFEF blue |
+| `issubclass` | Built-in function | Is one class a subclass of another | #DCDCAA yellow / #61AFEF blue |
+| `iter` | Built-in function | Iterator of an iterable | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
@@ -275,6 +304,7 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 |---|---|---|---|
 | `len` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
 | `list` | Built-in function | Build a list | #DCDCAA yellow / #61AFEF blue |
+| `locals` | Built-in function | Current local namespace | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
@@ -282,12 +312,21 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 |---|---|---|---|
 | `map` | Built-in function | Apply a function to each item | #DCDCAA yellow / #61AFEF blue |
 | `max` | Built-in function | Largest item | #DCDCAA yellow / #61AFEF blue |
+| `memoryview` | Built-in function | Buffer view over binary data | #DCDCAA yellow / #61AFEF blue |
 | `min` | Built-in function | Smallest item | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `next` | Built-in function | Next item from an iterator | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `object` | Built-in function | Base of every class | #DCDCAA yellow / #61AFEF blue |
+| `oct` | Built-in function | Octal string of an integer | #DCDCAA yellow / #61AFEF blue |
 | `open` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
 | `ord` | Built-in function | Unicode code point of a character | #DCDCAA yellow / #61AFEF blue |
 
@@ -295,7 +334,9 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `pow` | Built-in function | Power, with optional modulus | #DCDCAA yellow / #61AFEF blue |
 | `print` | Built-in function | Write to stdout | #DCDCAA yellow / #61AFEF blue |
+| `property` | Built-in function | Turn a method into an attribute | #DCDCAA yellow / #61AFEF blue |
 
 ### R
 
@@ -311,7 +352,10 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `set` | Built-in function | Build a set | #DCDCAA yellow / #61AFEF blue |
+| `setattr` | Built-in function | Set an attribute by name | #DCDCAA yellow / #61AFEF blue |
+| `slice` | Built-in function | Slice object for indexing | #DCDCAA yellow / #61AFEF blue |
 | `sorted` | Built-in function | Return a sorted list | #DCDCAA yellow / #61AFEF blue |
+| `staticmethod` | Built-in function | Method that takes no self | #DCDCAA yellow / #61AFEF blue |
 | `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
 | `sum` | Built-in function | Total of items | #DCDCAA yellow / #61AFEF blue |
 | `super` | Built-in function | Delegate to the parent class | #DCDCAA yellow / #61AFEF blue |
@@ -321,6 +365,12 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `type` | Built-in function | Type of an object | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `vars` | Built-in function | Attribute dictionary of an object | #DCDCAA yellow / #61AFEF blue |
 
 ### Z
 

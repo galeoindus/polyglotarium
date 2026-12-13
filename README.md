@@ -3,7 +3,7 @@
 **A complete coding reference: 145 programming languages, each with a profile and an A-to-Z dictionary of every keyword, operator, number format, data type and built-in it has.**
 
 ![languages](https://img.shields.io/badge/languages-145-blue)
-![words](https://img.shields.io/badge/words%20defined-8%2C331-brightgreen)
+![words](https://img.shields.io/badge/words%20defined-8%2C623-brightgreen)
 ![files](https://img.shields.io/badge/files-294-informational)
 ![format](https://img.shields.io/badge/format-Markdown-lightgrey)
 ![licence](https://img.shields.io/badge/licence-MIT-green)
@@ -32,10 +32,10 @@ Plus `00_MASTER.md`, which is the part no cheat sheet gives you: the whole histo
 | Operators and punctuation marks | **1,624** |
 | Number and literal forms | **1,240** |
 | Data types | **514** |
-| Built-in functions listed | **525** |
-| **Total words and symbols defined** | **8,331** |
-| Total words written | **~291,000** |
-| Files | 294 Markdown files |
+| Built-in functions and library names listed | **817** |
+| **Total words and symbols defined** | **8,623** |
+| Total words written | **~297,000** |
+| Files | 296 Markdown files |
 
 Exact per-language counts are in **[COVERAGE.md](COVERAGE.md)**, including what is deliberately not exhaustive.
 
@@ -88,7 +88,7 @@ From `az/python-az.md`, Part 1:
 ├── 00_MASTER.md              # history, paradigm map, 2026 playbook, colour conventions
 ├── INDEX.md                  # every file, numbered, with word counts
 ├── COVERAGE.md               # exact counts per language, and what is left out
-├── CODING_KB_ALL_IN_ONE.md   # everything in a single file (~297,000 words)
+├── CODING_KB_ALL_IN_ONE.md   # everything in a single file (~303,000 words)
 ├── README.md
 ├── LICENSE
 ├── languages/                # 145 profiles

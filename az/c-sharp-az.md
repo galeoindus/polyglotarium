@@ -8,7 +8,7 @@
 | Operators and punctuation | 13 |
 | Number / literal forms | 12 |
 | Data types | 15 |
-| Built-ins listed | 14 |
+| Built-ins listed | 50 |
 | Official reference | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ |
 
 ## Colour key
@@ -272,69 +272,140 @@ C# has around **77 reserved keywords** plus about 30 contextual ones. Contextual
 
 ## Part 5 — Built-ins you will use daily, A to Z
 
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ArgumentException` | Built-in function | Wrong argument passed | #DCDCAA yellow / #61AFEF blue |
+| `Array` | Built-in function | Fixed-size array helpers | #DCDCAA yellow / #61AFEF blue |
+| `Attribute` | Built-in function | Base of all attributes | #DCDCAA yellow / #61AFEF blue |
+
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Console` | Built-in function | Standard input and output | #DCDCAA yellow / #61AFEF blue |
 | `Console.WriteLine` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `Convert` | Built-in function | Conversions between base types | #DCDCAA yellow / #61AFEF blue |
 | `Convert.ToInt32` | Built-in function | Convert to int | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `DateTime` | Built-in function | Date and time | #DCDCAA yellow / #61AFEF blue |
 | `DateTime.UtcNow` | Built-in function | Current UTC time | #DCDCAA yellow / #61AFEF blue |
+| `Dictionary<TKey,TValue>` | Built-in function | Hash map | #DCDCAA yellow / #61AFEF blue |
+| `Directory` | Built-in function | Create and enumerate directories | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Enumerable` | Built-in function | LINQ extension methods | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Select` | Built-in function | Project with LINQ | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Sum` | Built-in function | Total with LINQ | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Where` | Built-in function | Filter with LINQ | #DCDCAA yellow / #61AFEF blue |
+| `Environment` | Built-in function | Platform and environment facts | #DCDCAA yellow / #61AFEF blue |
+| `Exception` | Built-in function | Base exception type | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `File` | Built-in function | Read, write and query files | #DCDCAA yellow / #61AFEF blue |
 | `File.ReadAllText` | Built-in function | Read a file | #DCDCAA yellow / #61AFEF blue |
 
 ### G
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `GC` | Built-in function | Garbage collector control | #DCDCAA yellow / #61AFEF blue |
+| `Guid` | Built-in function | Unique identifier | #DCDCAA yellow / #61AFEF blue |
 | `Guid.NewGuid` | Built-in function | New unique id | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `HashSet<T>` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+| `HttpClient` | Built-in function | HTTP requests | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `IDisposable` | Built-in function | Deterministic cleanup | #DCDCAA yellow / #61AFEF blue |
+| `IEnumerable<T>` | Built-in function | Lazily enumerated sequence | #DCDCAA yellow / #61AFEF blue |
 | `int.TryParse` | Built-in function | Safe text to number | #DCDCAA yellow / #61AFEF blue |
+| `InvalidOperationException` | Built-in function | Object in the wrong state | #DCDCAA yellow / #61AFEF blue |
+| `IQueryable<T>` | Built-in function | Queryable sequence, translated by a provider | #DCDCAA yellow / #61AFEF blue |
+| `IReadOnlyList<T>` | Built-in function | Read-only indexed sequence | #DCDCAA yellow / #61AFEF blue |
 
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JsonSerializer` | Built-in function | JSON serialisation | #DCDCAA yellow / #61AFEF blue |
 | `JsonSerializer.Serialize` | Built-in function | Object to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List<T>` | Built-in function | Growable list | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Math` | Built-in function | Static maths functions | #DCDCAA yellow / #61AFEF blue |
 | `Math.Round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Path` | Built-in function | Path manipulation | #DCDCAA yellow / #61AFEF blue |
+
+### Q
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Queue<T>` | Built-in function | First in, first out | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Random` | Built-in function | Pseudo-random numbers | #DCDCAA yellow / #61AFEF blue |
+| `Regex` | Built-in function | Regular expressions | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Span<T>` | Built-in function | View over contiguous memory | #DCDCAA yellow / #61AFEF blue |
+| `Stack<T>` | Built-in function | Last in, first out | #DCDCAA yellow / #61AFEF blue |
+| `String` | Built-in function | Immutable text type | #DCDCAA yellow / #61AFEF blue |
 | `string.Format` | Built-in function | Formatted text | #DCDCAA yellow / #61AFEF blue |
 | `string.Join` | Built-in function | Join with a separator | #DCDCAA yellow / #61AFEF blue |
+| `StringBuilder` | Built-in function | Mutable text builder | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Task` | Built-in function | Asynchronous operation | #DCDCAA yellow / #61AFEF blue |
 | `Task.WhenAll` | Built-in function | Await several tasks | #DCDCAA yellow / #61AFEF blue |
+| `TimeSpan` | Built-in function | A length of time | #DCDCAA yellow / #61AFEF blue |
+| `Type` | Built-in function | Runtime type information | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ValueTuple` | Built-in function | Lightweight tuple | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

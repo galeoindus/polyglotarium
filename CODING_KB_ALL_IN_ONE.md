@@ -15844,7 +15844,7 @@ The whole model is a tape of byte cells and a pointer: eight instructions, each 
 | Operators and punctuation | 14 |
 | Number / literal forms | 14 |
 | Data types | 12 |
-| Built-ins listed | 16 |
+| Built-ins listed | 69 |
 | Official reference | https://en.cppreference.com/w/c/keyword |
 
 ## Colour key
@@ -16055,35 +16055,95 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `abort` | Built-in function | Terminate abnormally | #DCDCAA yellow / #61AFEF blue |
+| `atof` | Built-in function | Text to double | #DCDCAA yellow / #61AFEF blue |
 | `atoi` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
+| `atol` | Built-in function | Text to long | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `bsearch` | Built-in function | Binary search a sorted array | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `calloc` | Built-in function | Allocate zeroed memory | #DCDCAA yellow / #61AFEF blue |
+| `clock` | Built-in function | Processor time used | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `difftime` | Built-in function | Difference between two times | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `errno` | Built-in function | Last error number | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `fabs` | Built-in function | Absolute value of a double | #DCDCAA yellow / #61AFEF blue |
 | `fclose` | Built-in function | Close a file | #DCDCAA yellow / #61AFEF blue |
+| `fflush` | Built-in function | Flush buffered output | #DCDCAA yellow / #61AFEF blue |
+| `fgets` | Built-in function | Read a line from a stream | #DCDCAA yellow / #61AFEF blue |
+| `floor / ceil` | Built-in function | Round down and up | #DCDCAA yellow / #61AFEF blue |
+| `fmod` | Built-in function | Floating-point remainder | #DCDCAA yellow / #61AFEF blue |
 | `fopen` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
+| `fprintf` | Built-in function | Formatted output to a stream | #DCDCAA yellow / #61AFEF blue |
+| `fputs` | Built-in function | Write a string to a stream | #DCDCAA yellow / #61AFEF blue |
 | `fread` | Built-in function | Read bytes | #DCDCAA yellow / #61AFEF blue |
 | `free` | Built-in function | Release memory | #DCDCAA yellow / #61AFEF blue |
+| `fseek` | Built-in function | Move the file position | #DCDCAA yellow / #61AFEF blue |
+| `ftell` | Built-in function | Current file position | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getenv` | Built-in function | Read an environment variable | #DCDCAA yellow / #61AFEF blue |
+| `getline` | Built-in function | Read a line of any length | #DCDCAA yellow / #61AFEF blue |
+| `gmtime` | Built-in function | UTC time from a time_t | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `isalpha` | Built-in function | Is the character alphabetic | #DCDCAA yellow / #61AFEF blue |
+| `isdigit` | Built-in function | Is the character a digit | #DCDCAA yellow / #61AFEF blue |
+| `isspace` | Built-in function | Is the character whitespace | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `labs` | Built-in function | Absolute value of a long | #DCDCAA yellow / #61AFEF blue |
+| `localtime` | Built-in function | Local time from a time_t | #DCDCAA yellow / #61AFEF blue |
+| `log / exp` | Built-in function | Natural logarithm and exponential | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `malloc` | Built-in function | Allocate heap memory | #DCDCAA yellow / #61AFEF blue |
+| `memcmp` | Built-in function | Compare two byte ranges | #DCDCAA yellow / #61AFEF blue |
 | `memcpy` | Built-in function | Copy bytes | #DCDCAA yellow / #61AFEF blue |
+| `memmove` | Built-in function | Copy bytes that may overlap | #DCDCAA yellow / #61AFEF blue |
 | `memset` | Built-in function | Fill bytes | #DCDCAA yellow / #61AFEF blue |
+| `mktime` | Built-in function | Convert a struct tm to time_t | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `perror` | Built-in function | Print the last error | #DCDCAA yellow / #61AFEF blue |
+| `pow` | Built-in function | Power | #DCDCAA yellow / #61AFEF blue |
 | `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
 
 ### Q
@@ -16096,16 +16156,44 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `rand` | Built-in function | Pseudo-random number | #DCDCAA yellow / #61AFEF blue |
 | `realloc` | Built-in function | Resize an allocation | #DCDCAA yellow / #61AFEF blue |
+| `remove` | Built-in function | Delete a file | #DCDCAA yellow / #61AFEF blue |
+| `rename` | Built-in function | Rename or move a file | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `sin / cos / tan` | Built-in function | Trigonometric functions | #DCDCAA yellow / #61AFEF blue |
 | `snprintf` | Built-in function | Bounded formatted output | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Formatted output to a buffer | #DCDCAA yellow / #61AFEF blue |
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+| `srand` | Built-in function | Seed the random generator | #DCDCAA yellow / #61AFEF blue |
+| `sscanf` | Built-in function | Parse formatted input | #DCDCAA yellow / #61AFEF blue |
+| `strcat` | Built-in function | Append a string | #DCDCAA yellow / #61AFEF blue |
+| `strchr` | Built-in function | First occurrence of a character | #DCDCAA yellow / #61AFEF blue |
 | `strcmp` | Built-in function | Compare strings | #DCDCAA yellow / #61AFEF blue |
 | `strcpy` | Built-in function | Copy a string, unsafe | #DCDCAA yellow / #61AFEF blue |
+| `strdup` | Built-in function | Duplicate a string, POSIX | #DCDCAA yellow / #61AFEF blue |
+| `strftime` | Built-in function | Format a time as text | #DCDCAA yellow / #61AFEF blue |
 | `strlen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+| `strncat` | Built-in function | Append at most n characters | #DCDCAA yellow / #61AFEF blue |
+| `strncmp` | Built-in function | Compare up to n characters | #DCDCAA yellow / #61AFEF blue |
+| `strncpy` | Built-in function | Copy at most n characters | #DCDCAA yellow / #61AFEF blue |
+| `strrchr` | Built-in function | Last occurrence of a character | #DCDCAA yellow / #61AFEF blue |
+| `strstr` | Built-in function | Find a substring | #DCDCAA yellow / #61AFEF blue |
+| `strtod` | Built-in function | Text to double with error reporting | #DCDCAA yellow / #61AFEF blue |
+| `strtok` | Built-in function | Split a string into tokens | #DCDCAA yellow / #61AFEF blue |
+| `strtol` | Built-in function | Text to long with base | #DCDCAA yellow / #61AFEF blue |
+| `system` | Built-in function | Run a shell command | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tolower` | Built-in function | Lowercase a character | #DCDCAA yellow / #61AFEF blue |
+| `toupper` | Built-in function | Uppercase a character | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -16140,7 +16228,7 @@ Preprocessor directives (`#include`, `#define`, `#ifdef`) get the preprocessor c
 | Operators and punctuation | 13 |
 | Number / literal forms | 12 |
 | Data types | 15 |
-| Built-ins listed | 14 |
+| Built-ins listed | 50 |
 | Official reference | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ |
 
 ## Colour key
@@ -16404,69 +16492,140 @@ C# has around **77 reserved keywords** plus about 30 contextual ones. Contextual
 
 ## Part 5 — Built-ins you will use daily, A to Z
 
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ArgumentException` | Built-in function | Wrong argument passed | #DCDCAA yellow / #61AFEF blue |
+| `Array` | Built-in function | Fixed-size array helpers | #DCDCAA yellow / #61AFEF blue |
+| `Attribute` | Built-in function | Base of all attributes | #DCDCAA yellow / #61AFEF blue |
+
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Console` | Built-in function | Standard input and output | #DCDCAA yellow / #61AFEF blue |
 | `Console.WriteLine` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `Convert` | Built-in function | Conversions between base types | #DCDCAA yellow / #61AFEF blue |
 | `Convert.ToInt32` | Built-in function | Convert to int | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `DateTime` | Built-in function | Date and time | #DCDCAA yellow / #61AFEF blue |
 | `DateTime.UtcNow` | Built-in function | Current UTC time | #DCDCAA yellow / #61AFEF blue |
+| `Dictionary<TKey,TValue>` | Built-in function | Hash map | #DCDCAA yellow / #61AFEF blue |
+| `Directory` | Built-in function | Create and enumerate directories | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Enumerable` | Built-in function | LINQ extension methods | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Select` | Built-in function | Project with LINQ | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Sum` | Built-in function | Total with LINQ | #DCDCAA yellow / #61AFEF blue |
 | `Enumerable.Where` | Built-in function | Filter with LINQ | #DCDCAA yellow / #61AFEF blue |
+| `Environment` | Built-in function | Platform and environment facts | #DCDCAA yellow / #61AFEF blue |
+| `Exception` | Built-in function | Base exception type | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `File` | Built-in function | Read, write and query files | #DCDCAA yellow / #61AFEF blue |
 | `File.ReadAllText` | Built-in function | Read a file | #DCDCAA yellow / #61AFEF blue |
 
 ### G
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `GC` | Built-in function | Garbage collector control | #DCDCAA yellow / #61AFEF blue |
+| `Guid` | Built-in function | Unique identifier | #DCDCAA yellow / #61AFEF blue |
 | `Guid.NewGuid` | Built-in function | New unique id | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `HashSet<T>` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+| `HttpClient` | Built-in function | HTTP requests | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `IDisposable` | Built-in function | Deterministic cleanup | #DCDCAA yellow / #61AFEF blue |
+| `IEnumerable<T>` | Built-in function | Lazily enumerated sequence | #DCDCAA yellow / #61AFEF blue |
 | `int.TryParse` | Built-in function | Safe text to number | #DCDCAA yellow / #61AFEF blue |
+| `InvalidOperationException` | Built-in function | Object in the wrong state | #DCDCAA yellow / #61AFEF blue |
+| `IQueryable<T>` | Built-in function | Queryable sequence, translated by a provider | #DCDCAA yellow / #61AFEF blue |
+| `IReadOnlyList<T>` | Built-in function | Read-only indexed sequence | #DCDCAA yellow / #61AFEF blue |
 
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JsonSerializer` | Built-in function | JSON serialisation | #DCDCAA yellow / #61AFEF blue |
 | `JsonSerializer.Serialize` | Built-in function | Object to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List<T>` | Built-in function | Growable list | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Math` | Built-in function | Static maths functions | #DCDCAA yellow / #61AFEF blue |
 | `Math.Round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Path` | Built-in function | Path manipulation | #DCDCAA yellow / #61AFEF blue |
+
+### Q
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Queue<T>` | Built-in function | First in, first out | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Random` | Built-in function | Pseudo-random numbers | #DCDCAA yellow / #61AFEF blue |
+| `Regex` | Built-in function | Regular expressions | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Span<T>` | Built-in function | View over contiguous memory | #DCDCAA yellow / #61AFEF blue |
+| `Stack<T>` | Built-in function | Last in, first out | #DCDCAA yellow / #61AFEF blue |
+| `String` | Built-in function | Immutable text type | #DCDCAA yellow / #61AFEF blue |
 | `string.Format` | Built-in function | Formatted text | #DCDCAA yellow / #61AFEF blue |
 | `string.Join` | Built-in function | Join with a separator | #DCDCAA yellow / #61AFEF blue |
+| `StringBuilder` | Built-in function | Mutable text builder | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Task` | Built-in function | Asynchronous operation | #DCDCAA yellow / #61AFEF blue |
 | `Task.WhenAll` | Built-in function | Await several tasks | #DCDCAA yellow / #61AFEF blue |
+| `TimeSpan` | Built-in function | A length of time | #DCDCAA yellow / #61AFEF blue |
+| `Type` | Built-in function | Runtime type information | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ValueTuple` | Built-in function | Lightweight tuple | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -22349,7 +22508,7 @@ GLSL is compiled by the GPU driver at run time into the hardware's instruction s
 | Operators and punctuation | 12 |
 | Number / literal forms | 14 |
 | Data types | 14 |
-| Built-ins listed | 18 |
+| Built-ins listed | 48 |
 | Official reference | https://go.dev/ref/spec#Keywords |
 
 ## Colour key
@@ -22554,56 +22713,90 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 |---|---|---|---|
 | `append` | Built-in function | Add to a slice | #DCDCAA yellow / #61AFEF blue |
 
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `bufio` | Built-in function | Buffered input and output | #DCDCAA yellow / #61AFEF blue |
+| `bytes` | Built-in function | Byte slice operations | #DCDCAA yellow / #61AFEF blue |
+
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `cap` | Built-in function | Capacity of a slice or channel | #DCDCAA yellow / #61AFEF blue |
 | `close` | Built-in function | Close a channel | #DCDCAA yellow / #61AFEF blue |
+| `cmp` | Built-in function | Generic comparison | #DCDCAA yellow / #61AFEF blue |
+| `context` | Built-in function | Cancellation and deadlines | #DCDCAA yellow / #61AFEF blue |
 | `copy` | Built-in function | Copy between slices | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `database/sql` | Built-in function | Database access | #DCDCAA yellow / #61AFEF blue |
 | `delete` | Built-in function | Remove a map key | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `embed` | Built-in function | Embed files into the binary | #DCDCAA yellow / #61AFEF blue |
+| `encoding/json` | Built-in function | JSON encode and decode | #DCDCAA yellow / #61AFEF blue |
+| `errors` | Built-in function | Create and wrap errors | #DCDCAA yellow / #61AFEF blue |
 | `errors.New` | Built-in function | Create an error | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `flag` | Built-in function | Command-line flags | #DCDCAA yellow / #61AFEF blue |
+| `fmt` | Built-in function | Formatted input and output | #DCDCAA yellow / #61AFEF blue |
 | `fmt.Println` | Built-in function | Formatted output with a newline | #DCDCAA yellow / #61AFEF blue |
 | `fmt.Sprintf` | Built-in function | Format into a string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `io` | Built-in function | Basic input and output interfaces | #DCDCAA yellow / #61AFEF blue |
+| `io/fs` | Built-in function | Filesystem interfaces | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `len` | Built-in function | Length | #DCDCAA yellow / #61AFEF blue |
+| `log/slog` | Built-in function | Structured logging | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `make` | Built-in function | Create slices, maps, channels | #DCDCAA yellow / #61AFEF blue |
+| `maps` | Built-in function | Generic map helpers | #DCDCAA yellow / #61AFEF blue |
+| `math` | Built-in function | Floating-point maths | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `net/http` | Built-in function | HTTP client and server | #DCDCAA yellow / #61AFEF blue |
+| `net/url` | Built-in function | URL parsing | #DCDCAA yellow / #61AFEF blue |
 | `new` | Built-in function | Allocate a zeroed value | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `os` | Built-in function | Operating system interface | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `panic` | Built-in function | Abort with a value | #DCDCAA yellow / #61AFEF blue |
+| `path/filepath` | Built-in function | Filesystem paths | #DCDCAA yellow / #61AFEF blue |
 | `print` | Built-in function | Debug output | #DCDCAA yellow / #61AFEF blue |
 
 ### R
@@ -22611,20 +22804,36 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `recover` | Built-in function | Regain control after panic | #DCDCAA yellow / #61AFEF blue |
+| `reflect` | Built-in function | Runtime type inspection | #DCDCAA yellow / #61AFEF blue |
+| `regexp` | Built-in function | Regular expressions | #DCDCAA yellow / #61AFEF blue |
+| `runtime` | Built-in function | Runtime control and metrics | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `slices` | Built-in function | Generic slice helpers | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Sort slices | #DCDCAA yellow / #61AFEF blue |
+| `strconv` | Built-in function | Convert between text and numbers | #DCDCAA yellow / #61AFEF blue |
 | `strconv.Atoi` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
+| `strings` | Built-in function | Text manipulation | #DCDCAA yellow / #61AFEF blue |
 | `strings.Split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+| `sync` | Built-in function | Mutexes and wait groups | #DCDCAA yellow / #61AFEF blue |
 | `sync.WaitGroup` | Built-in function | Wait for goroutines | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `testing` | Built-in function | Unit tests and benchmarks | #DCDCAA yellow / #61AFEF blue |
+| `time` | Built-in function | Time and duration | #DCDCAA yellow / #61AFEF blue |
 | `time.Now` | Built-in function | Current time | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `unsafe` | Built-in function | Bypass the type system | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -24773,7 +24982,7 @@ Janet compiles each form to bytecode and runs it on a small register VM, with an
 | Operators and punctuation | 13 |
 | Number / literal forms | 14 |
 | Data types | 12 |
-| Built-ins listed | 16 |
+| Built-ins listed | 55 |
 | Official reference | https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.9 |
 
 ## Colour key
@@ -25031,52 +25240,136 @@ Java 21 has **51 reserved keywords**, **17 contextual keywords** and 3 literals.
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `ArrayList` | Built-in function | Resizable array list | #DCDCAA yellow / #61AFEF blue |
+| `Arrays` | Built-in function | Array utilities and sorting | #DCDCAA yellow / #61AFEF blue |
 | `Arrays.sort` | Built-in function | Sort an array | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `BigDecimal` | Built-in function | Exact decimal, use for money | #DCDCAA yellow / #61AFEF blue |
+| `BigInteger` | Built-in function | Arbitrary-precision integer | #DCDCAA yellow / #61AFEF blue |
+| `Boolean` | Built-in function | Boxed boolean | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Character` | Built-in function | Boxed char with classification | #DCDCAA yellow / #61AFEF blue |
+| `Class` | Built-in function | Runtime type information | #DCDCAA yellow / #61AFEF blue |
+| `Collections` | Built-in function | Collection utilities | #DCDCAA yellow / #61AFEF blue |
+| `Collectors` | Built-in function | Gather a stream into a collection | #DCDCAA yellow / #61AFEF blue |
 | `Collectors.toList` | Built-in function | Collect a stream | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Double` | Built-in function | Boxed double | #DCDCAA yellow / #61AFEF blue |
+| `Duration` | Built-in function | A length of time | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Exception` | Built-in function | Checked exception base | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Files` | Built-in function | Read and write files | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `HashMap` | Built-in function | Hash-based map | #DCDCAA yellow / #61AFEF blue |
+| `HashSet` | Built-in function | Hash-based set | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `IllegalArgumentException` | Built-in function | Wrong argument passed | #DCDCAA yellow / #61AFEF blue |
+| `IllegalStateException` | Built-in function | Object in the wrong state | #DCDCAA yellow / #61AFEF blue |
+| `Instant` | Built-in function | A point on the timeline | #DCDCAA yellow / #61AFEF blue |
 | `Instant.now` | Built-in function | Current timestamp | #DCDCAA yellow / #61AFEF blue |
+| `Integer` | Built-in function | Boxed int with parsing | #DCDCAA yellow / #61AFEF blue |
 | `Integer.parseInt` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `List` | Built-in function | Ordered collection interface | #DCDCAA yellow / #61AFEF blue |
 | `List.of` | Built-in function | Immutable list | #DCDCAA yellow / #61AFEF blue |
+| `LocalDate` | Built-in function | Date without a time | #DCDCAA yellow / #61AFEF blue |
 | `LocalDate.now` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `LocalDateTime` | Built-in function | Date and time without a zone | #DCDCAA yellow / #61AFEF blue |
+| `Long` | Built-in function | Boxed long | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Map` | Built-in function | Key-value interface | #DCDCAA yellow / #61AFEF blue |
 | `Map.of` | Built-in function | Immutable map | #DCDCAA yellow / #61AFEF blue |
+| `Matcher` | Built-in function | Matches a pattern against text | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Static maths functions | #DCDCAA yellow / #61AFEF blue |
 | `Math.max` | Built-in function | Largest value | #DCDCAA yellow / #61AFEF blue |
 | `Math.round` | Built-in function | Round to nearest | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NullPointerException` | Built-in function | Dereferenced a null | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Root of all classes | #DCDCAA yellow / #61AFEF blue |
 | `Objects.requireNonNull` | Built-in function | Fail fast on null | #DCDCAA yellow / #61AFEF blue |
+| `Optional` | Built-in function | Value that may be absent | #DCDCAA yellow / #61AFEF blue |
 | `Optional.ofNullable` | Built-in function | Wrap a possibly-null value | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Path / Paths` | Built-in function | Filesystem path objects | #DCDCAA yellow / #61AFEF blue |
+| `Pattern` | Built-in function | Compiled regular expression | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Runnable` | Built-in function | Task that can be run | #DCDCAA yellow / #61AFEF blue |
+| `RuntimeException` | Built-in function | Unchecked exception base | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Scanner` | Built-in function | Parse typed input from text | #DCDCAA yellow / #61AFEF blue |
+| `Set` | Built-in function | Unique collection interface | #DCDCAA yellow / #61AFEF blue |
+| `Stream` | Built-in function | Lazy sequence of values | #DCDCAA yellow / #61AFEF blue |
 | `Stream.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
 | `Stream.map` | Built-in function | Transform elements | #DCDCAA yellow / #61AFEF blue |
 | `String.format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
 | `String.join` | Built-in function | Join with a separator | #DCDCAA yellow / #61AFEF blue |
+| `StringBuilder` | Built-in function | Mutable text builder | #DCDCAA yellow / #61AFEF blue |
+| `System` | Built-in function | Standard streams and utilities | #DCDCAA yellow / #61AFEF blue |
 | `System.out.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Thread` | Built-in function | A thread of execution | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -25111,7 +25404,7 @@ Generics (`List<String>`) and annotations (`@Override`) have their own colours. 
 | Operators and punctuation | 16 |
 | Number / literal forms | 15 |
 | Data types | 12 |
-| Built-ins listed | 19 |
+| Built-ins listed | 64 |
 | Official reference | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#keywords |
 
 ## Colour key
@@ -25332,7 +25625,41 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `AbortController` | Built-in function | Cancel an async request | #DCDCAA yellow / #61AFEF blue |
+| `Array` | Built-in function | Ordered list type | #DCDCAA yellow / #61AFEF blue |
+| `Array.from` | Built-in function | Array from an iterable | #DCDCAA yellow / #61AFEF blue |
 | `Array.isArray` | Built-in function | Check for an array | #DCDCAA yellow / #61AFEF blue |
+| `Array.of` | Built-in function | Array from arguments | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.flat` | Built-in function | Flatten nested arrays | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.reduce` | Built-in function | Fold an array | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.sort` | Built-in function | Sort in place | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `BigInt` | Built-in function | Arbitrary-precision integer | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clearTimeout` | Built-in function | Cancel a scheduled callback | #DCDCAA yellow / #61AFEF blue |
+| `console` | Built-in function | Debug output to the console | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Date` | Built-in function | Date and time | #DCDCAA yellow / #61AFEF blue |
+| `decodeURIComponent` | Built-in function | Unescape a URL part | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `encodeURIComponent` | Built-in function | Escape text for a URL part | #DCDCAA yellow / #61AFEF blue |
+| `Error` | Built-in function | Base error type | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
@@ -25344,13 +25671,16 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Intl.DateTimeFormat` | Built-in function | Format dates per locale | #DCDCAA yellow / #61AFEF blue |
 | `Intl.NumberFormat` | Built-in function | Format currency and numbers per locale | #DCDCAA yellow / #61AFEF blue |
+| `isFinite` | Built-in function | Is the value finite | #DCDCAA yellow / #61AFEF blue |
 | `isNaN` | Built-in function | Test for not-a-number | #DCDCAA yellow / #61AFEF blue |
 
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JSON` | Built-in function | Parse and serialise JSON | #DCDCAA yellow / #61AFEF blue |
 | `JSON.parse` | Built-in function | Text to object | #DCDCAA yellow / #61AFEF blue |
 | `JSON.stringify` | Built-in function | Object to text | #DCDCAA yellow / #61AFEF blue |
 
@@ -25358,22 +25688,38 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Map` | Built-in function | Key-value map with any key type | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Arithmetic functions and constants | #DCDCAA yellow / #61AFEF blue |
+| `Math.abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `Math.ceil` | Built-in function | Round up | #DCDCAA yellow / #61AFEF blue |
+| `Math.floor` | Built-in function | Round down | #DCDCAA yellow / #61AFEF blue |
 | `Math.max` | Built-in function | Largest of the arguments | #DCDCAA yellow / #61AFEF blue |
+| `Math.random` | Built-in function | Random number from 0 to 1 | #DCDCAA yellow / #61AFEF blue |
 | `Math.round` | Built-in function | Round to nearest integer | #DCDCAA yellow / #61AFEF blue |
+| `Math.sign` | Built-in function | Sign of a number | #DCDCAA yellow / #61AFEF blue |
+| `Math.trunc` | Built-in function | Drop the fraction | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Number` | Built-in function | Convert to a number | #DCDCAA yellow / #61AFEF blue |
+| `Number.isInteger` | Built-in function | Is the value an integer | #DCDCAA yellow / #61AFEF blue |
+| `Number.parseFloat` | Built-in function | Parse a float | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Base object constructor and helpers | #DCDCAA yellow / #61AFEF blue |
+| `Object.assign` | Built-in function | Copy properties between objects | #DCDCAA yellow / #61AFEF blue |
+| `Object.create` | Built-in function | Create with a given prototype | #DCDCAA yellow / #61AFEF blue |
 | `Object.entries` | Built-in function | Key-value pairs of an object | #DCDCAA yellow / #61AFEF blue |
 | `Object.freeze` | Built-in function | Make an object immutable | #DCDCAA yellow / #61AFEF blue |
+| `Object.fromEntries` | Built-in function | Object from key-value pairs | #DCDCAA yellow / #61AFEF blue |
+| `Object.getPrototypeOf` | Built-in function | Prototype of an object | #DCDCAA yellow / #61AFEF blue |
 | `Object.keys` | Built-in function | Own property names | #DCDCAA yellow / #61AFEF blue |
+| `Object.values` | Built-in function | Values of an object | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
@@ -25381,16 +25727,48 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 |---|---|---|---|
 | `parseFloat` | Built-in function | Parse a float from text | #DCDCAA yellow / #61AFEF blue |
 | `parseInt` | Built-in function | Parse an integer from text | #DCDCAA yellow / #61AFEF blue |
+| `Promise` | Built-in function | Value available later | #DCDCAA yellow / #61AFEF blue |
 | `Promise.all` | Built-in function | Wait for all promises | #DCDCAA yellow / #61AFEF blue |
+| `Promise.allSettled` | Built-in function | Wait for all, success or failure | #DCDCAA yellow / #61AFEF blue |
+| `Promise.race` | Built-in function | First promise to settle | #DCDCAA yellow / #61AFEF blue |
+
+### Q
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `queueMicrotask` | Built-in function | Run after the current task | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RegExp` | Built-in function | Regular expression object | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Set` | Built-in function | Unique values collection | #DCDCAA yellow / #61AFEF blue |
+| `setInterval` | Built-in function | Run code repeatedly | #DCDCAA yellow / #61AFEF blue |
 | `setTimeout` | Built-in function | Run code after a delay | #DCDCAA yellow / #61AFEF blue |
 | `String` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+| `String.prototype.padStart` | Built-in function | Pad text at the start | #DCDCAA yellow / #61AFEF blue |
+| `String.prototype.replaceAll` | Built-in function | Replace every match | #DCDCAA yellow / #61AFEF blue |
 | `structuredClone` | Built-in function | Deep copy a value | #DCDCAA yellow / #61AFEF blue |
+| `Symbol` | Built-in function | Unique property key | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TypeError` | Built-in function | Error for a wrong type | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `URL` | Built-in function | URL parser | #DCDCAA yellow / #61AFEF blue |
+| `URLSearchParams` | Built-in function | Query string helper | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -32892,7 +33270,7 @@ PureScript compiles to JavaScript, so the runtime semantics are JavaScript's: `I
 | Operators and punctuation | 14 |
 | Number / literal forms | 13 |
 | Data types | 12 |
-| Built-ins listed | 35 |
+| Built-ins listed | 70 |
 | Official reference | https://docs.python.org/3/reference/lexical_analysis.html#keywords |
 
 ## Colour key
@@ -33102,27 +33480,48 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `aiter` | Built-in function | Async iterator of an async iterable | #DCDCAA yellow / #61AFEF blue |
 | `all` | Built-in function | True if every item is truthy | #DCDCAA yellow / #61AFEF blue |
+| `anext` | Built-in function | Next item from an async iterator | #DCDCAA yellow / #61AFEF blue |
 | `any` | Built-in function | True if any item is truthy | #DCDCAA yellow / #61AFEF blue |
+| `ascii` | Built-in function | Printable representation with escapes | #DCDCAA yellow / #61AFEF blue |
 
 ### B
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `bin` | Built-in function | Binary string of an integer | #DCDCAA yellow / #61AFEF blue |
 | `bool` | Built-in function | Convert to boolean | #DCDCAA yellow / #61AFEF blue |
+| `breakpoint` | Built-in function | Enter the debugger | #DCDCAA yellow / #61AFEF blue |
+| `bytearray` | Built-in function | Mutable byte sequence | #DCDCAA yellow / #61AFEF blue |
+| `bytes` | Built-in function | Immutable byte sequence | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `callable` | Built-in function | Is the object callable | #DCDCAA yellow / #61AFEF blue |
+| `chr` | Built-in function | Character from a code point | #DCDCAA yellow / #61AFEF blue |
+| `classmethod` | Built-in function | Method bound to the class | #DCDCAA yellow / #61AFEF blue |
+| `compile` | Built-in function | Compile source into a code object | #DCDCAA yellow / #61AFEF blue |
+| `complex` | Built-in function | Complex number | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `delattr` | Built-in function | Delete an attribute | #DCDCAA yellow / #61AFEF blue |
 | `dict` | Built-in function | Build a dictionary | #DCDCAA yellow / #61AFEF blue |
 | `dir` | Built-in function | List attributes of an object | #DCDCAA yellow / #61AFEF blue |
+| `divmod` | Built-in function | Quotient and remainder together | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+| `eval` | Built-in function | Evaluate an expression string | #DCDCAA yellow / #61AFEF blue |
+| `exec` | Built-in function | Execute a statement string | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
@@ -33131,27 +33530,35 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | `filter` | Built-in function | Keep items matching a predicate | #DCDCAA yellow / #61AFEF blue |
 | `float` | Built-in function | Convert to float | #DCDCAA yellow / #61AFEF blue |
 | `format` | Built-in function | Format a value as text | #DCDCAA yellow / #61AFEF blue |
+| `frozenset` | Built-in function | Immutable set | #DCDCAA yellow / #61AFEF blue |
 
 ### G
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `getattr` | Built-in function | Read an attribute by name | #DCDCAA yellow / #61AFEF blue |
+| `globals` | Built-in function | Current global namespace | #DCDCAA yellow / #61AFEF blue |
 
 ### H
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `hasattr` | Built-in function | Check an attribute exists | #DCDCAA yellow / #61AFEF blue |
+| `hash` | Built-in function | Hash value of an object | #DCDCAA yellow / #61AFEF blue |
+| `help` | Built-in function | Show documentation | #DCDCAA yellow / #61AFEF blue |
+| `hex` | Built-in function | Hexadecimal string of an integer | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `id` | Built-in function | Identity of an object | #DCDCAA yellow / #61AFEF blue |
+| `__import__` | Built-in function | Import a module by name | #DCDCAA yellow / #61AFEF blue |
 | `input` | Built-in function | Read a line from stdin | #DCDCAA yellow / #61AFEF blue |
 | `int` | Built-in function | Convert to integer | #DCDCAA yellow / #61AFEF blue |
 | `isinstance` | Built-in function | Type check including subclasses | #DCDCAA yellow / #61AFEF blue |
+| `issubclass` | Built-in function | Is one class a subclass of another | #DCDCAA yellow / #61AFEF blue |
+| `iter` | Built-in function | Iterator of an iterable | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
@@ -33159,6 +33566,7 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 |---|---|---|---|
 | `len` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
 | `list` | Built-in function | Build a list | #DCDCAA yellow / #61AFEF blue |
+| `locals` | Built-in function | Current local namespace | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
@@ -33166,12 +33574,21 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 |---|---|---|---|
 | `map` | Built-in function | Apply a function to each item | #DCDCAA yellow / #61AFEF blue |
 | `max` | Built-in function | Largest item | #DCDCAA yellow / #61AFEF blue |
+| `memoryview` | Built-in function | Buffer view over binary data | #DCDCAA yellow / #61AFEF blue |
 | `min` | Built-in function | Smallest item | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `next` | Built-in function | Next item from an iterator | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `object` | Built-in function | Base of every class | #DCDCAA yellow / #61AFEF blue |
+| `oct` | Built-in function | Octal string of an integer | #DCDCAA yellow / #61AFEF blue |
 | `open` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
 | `ord` | Built-in function | Unicode code point of a character | #DCDCAA yellow / #61AFEF blue |
 
@@ -33179,7 +33596,9 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `pow` | Built-in function | Power, with optional modulus | #DCDCAA yellow / #61AFEF blue |
 | `print` | Built-in function | Write to stdout | #DCDCAA yellow / #61AFEF blue |
+| `property` | Built-in function | Turn a method into an attribute | #DCDCAA yellow / #61AFEF blue |
 
 ### R
 
@@ -33195,7 +33614,10 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `set` | Built-in function | Build a set | #DCDCAA yellow / #61AFEF blue |
+| `setattr` | Built-in function | Set an attribute by name | #DCDCAA yellow / #61AFEF blue |
+| `slice` | Built-in function | Slice object for indexing | #DCDCAA yellow / #61AFEF blue |
 | `sorted` | Built-in function | Return a sorted list | #DCDCAA yellow / #61AFEF blue |
+| `staticmethod` | Built-in function | Method that takes no self | #DCDCAA yellow / #61AFEF blue |
 | `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
 | `sum` | Built-in function | Total of items | #DCDCAA yellow / #61AFEF blue |
 | `super` | Built-in function | Delegate to the parent class | #DCDCAA yellow / #61AFEF blue |
@@ -33205,6 +33627,12 @@ Python 3.13 has **35 hard keywords** and **4 soft keywords** (`_`, `case`, `matc
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `type` | Built-in function | Type of an object | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `vars` | Built-in function | Attribute dictionary of an object | #DCDCAA yellow / #61AFEF blue |
 
 ### Z
 
@@ -35401,7 +35829,7 @@ Symbols (`:status`) and string interpolation (`#{}`) are the tokens that mark id
 | Operators and punctuation | 16 |
 | Number / literal forms | 15 |
 | Data types | 14 |
-| Built-ins listed | 18 |
+| Built-ins listed | 55 |
 | Official reference | https://doc.rust-lang.org/reference/keywords.html |
 
 ## Colour key
@@ -35644,20 +36072,39 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Arc` | Built-in function | Shared ownership across threads | #DCDCAA yellow / #61AFEF blue |
+| `AsRef` | Built-in function | Borrow as a reference | #DCDCAA yellow / #61AFEF blue |
+| `assert!` | Built-in function | Panic if false | #DCDCAA yellow / #61AFEF blue |
 | `assert_eq!` | Built-in function | Compare and panic on mismatch | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Box` | Built-in function | Heap allocation | #DCDCAA yellow / #61AFEF blue |
+| `BTreeMap` | Built-in function | Sorted map | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Cell` | Built-in function | Interior mutability for Copy types | #DCDCAA yellow / #61AFEF blue |
 | `clone` | Built-in function | Explicit deep copy | #DCDCAA yellow / #61AFEF blue |
+| `Clone` | Built-in function | Explicit duplication | #DCDCAA yellow / #61AFEF blue |
 | `collect` | Built-in function | Gather into a collection | #DCDCAA yellow / #61AFEF blue |
+| `Copy` | Built-in function | Implicit bitwise duplication | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Debug` | Built-in function | Developer-facing formatting | #DCDCAA yellow / #61AFEF blue |
+| `Default` | Built-in function | A sensible default value | #DCDCAA yellow / #61AFEF blue |
+| `Deref` | Built-in function | Custom dereference behaviour | #DCDCAA yellow / #61AFEF blue |
+| `derive` | Built-in function | Generate trait implementations | #DCDCAA yellow / #61AFEF blue |
+| `Display` | Built-in function | User-facing formatting | #DCDCAA yellow / #61AFEF blue |
 | `drop` | Built-in function | Release a value early | #DCDCAA yellow / #61AFEF blue |
+| `Drop` | Built-in function | Cleanup when a value dies | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
@@ -35671,13 +36118,25 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `filter` | Built-in function | Keep matching items | #DCDCAA yellow / #61AFEF blue |
 | `format!` | Built-in function | Build a String | #DCDCAA yellow / #61AFEF blue |
+| `From / Into` | Built-in function | Lossless conversion | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Hash` | Built-in function | Hashable for map keys | #DCDCAA yellow / #61AFEF blue |
+| `HashMap` | Built-in function | Hash map | #DCDCAA yellow / #61AFEF blue |
+| `HashSet` | Built-in function | Hash set | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `impl` | Built-in function | Inherent or trait implementation | #DCDCAA yellow / #61AFEF blue |
 | `into_iter` | Built-in function | Consuming iterator | #DCDCAA yellow / #61AFEF blue |
+| `IntoIterator` | Built-in function | Consumable iteration | #DCDCAA yellow / #61AFEF blue |
 | `iter` | Built-in function | Borrowing iterator | #DCDCAA yellow / #61AFEF blue |
+| `Iterator` | Built-in function | Lazy sequence of items | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
@@ -35685,6 +36144,14 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `map` | Built-in function | Transform each item | #DCDCAA yellow / #61AFEF blue |
 | `matches!` | Built-in function | Pattern test as a boolean | #DCDCAA yellow / #61AFEF blue |
+| `Mutex` | Built-in function | Mutual exclusion across threads | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Option` | Built-in function | Some value or None | #DCDCAA yellow / #61AFEF blue |
+| `Ord / PartialOrd` | Built-in function | Total and partial ordering | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
@@ -35692,19 +36159,34 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 |---|---|---|---|
 | `panic!` | Built-in function | Abort the current thread | #DCDCAA yellow / #61AFEF blue |
 | `parse` | Built-in function | Text to a typed value | #DCDCAA yellow / #61AFEF blue |
+| `PartialEq / Eq` | Built-in function | Equality comparison | #DCDCAA yellow / #61AFEF blue |
 | `println!` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Rc` | Built-in function | Shared ownership, single thread | #DCDCAA yellow / #61AFEF blue |
+| `RefCell` | Built-in function | Interior mutability, checked at run time | #DCDCAA yellow / #61AFEF blue |
+| `Result` | Built-in function | Ok or Err | #DCDCAA yellow / #61AFEF blue |
+| `RwLock` | Built-in function | Many readers or one writer | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Send` | Built-in function | Safe to move between threads | #DCDCAA yellow / #61AFEF blue |
 | `std::mem::swap` | Built-in function | Swap two values | #DCDCAA yellow / #61AFEF blue |
+| `String` | Built-in function | Owned UTF-8 text | #DCDCAA yellow / #61AFEF blue |
+| `Sync` | Built-in function | Safe to share between threads | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `thread` | Built-in function | Spawn and join threads | #DCDCAA yellow / #61AFEF blue |
 | `to_string` | Built-in function | Convert to an owned String | #DCDCAA yellow / #61AFEF blue |
+| `TryFrom` | Built-in function | Fallible conversion | #DCDCAA yellow / #61AFEF blue |
 
 ### U
 
@@ -35716,7 +36198,15 @@ Rust has **38 strict keywords**, **14 reserved for the future**, and 5 weak keyw
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Vec` | Built-in function | Growable array | #DCDCAA yellow / #61AFEF blue |
 | `vec!` | Built-in function | Create a Vec | #DCDCAA yellow / #61AFEF blue |
+| `VecDeque` | Built-in function | Double-ended queue | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `write!` | Built-in function | Write formatted text | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
@@ -39184,7 +39674,7 @@ Tcl is interpreted: every command is a string, parsed into words, and dispatched
 | Operators and punctuation | 15 |
 | Number / literal forms | 12 |
 | Data types | 14 |
-| Built-ins listed | 16 |
+| Built-ins listed | 33 |
 | Official reference | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html |
 
 ## Colour key
@@ -39430,7 +39920,15 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Array.isArray` | Built-in function | Narrow to an array | #DCDCAA yellow / #61AFEF blue |
+| `Array<T>` | Built-in function | Array type and methods | #DCDCAA yellow / #61AFEF blue |
+| `AsyncIterable<T>` | Built-in function | Asynchronously iterable | #DCDCAA yellow / #61AFEF blue |
 | `Awaited<T>` | Built-in function | Unwrap a promise type | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Capitalize<S>` | Built-in function | Capitalise the first letter | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
@@ -39439,11 +39937,38 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | `Exclude<T,U>` | Built-in function | Remove union members | #DCDCAA yellow / #61AFEF blue |
 | `Extract<T,U>` | Built-in function | Keep union members | #DCDCAA yellow / #61AFEF blue |
 
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Generator<T>` | Built-in function | Iterator with yield | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InstanceType<T>` | Built-in function | Instance type of a constructor | #DCDCAA yellow / #61AFEF blue |
+| `Iterable<T>` | Built-in function | Synchronously iterable | #DCDCAA yellow / #61AFEF blue |
+
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JSON` | Built-in function | JSON parsing and serialising | #DCDCAA yellow / #61AFEF blue |
 | `JSON.parse` | Built-in function | Parse text, returns any | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Lowercase<S>` | Built-in function | Lowercase string type | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map<K,V>` | Built-in function | Key-value collection type | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Mathematical functions | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
@@ -39455,6 +39980,7 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Base object type | #DCDCAA yellow / #61AFEF blue |
 | `Object.keys` | Built-in function | Keys as string array | #DCDCAA yellow / #61AFEF blue |
 | `Omit<T,K>` | Built-in function | Everything except K | #DCDCAA yellow / #61AFEF blue |
 
@@ -39465,12 +39991,14 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 | `Parameters<F>` | Built-in function | Parameter tuple of a function | #DCDCAA yellow / #61AFEF blue |
 | `Partial<T>` | Built-in function | All properties optional | #DCDCAA yellow / #61AFEF blue |
 | `Pick<T,K>` | Built-in function | Subset of properties | #DCDCAA yellow / #61AFEF blue |
+| `Promise<T>` | Built-in function | Asynchronous result | #DCDCAA yellow / #61AFEF blue |
 
 ### R
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Readonly<T>` | Built-in function | All properties readonly | #DCDCAA yellow / #61AFEF blue |
+| `ReadonlyArray<T>` | Built-in function | Immutable array type | #DCDCAA yellow / #61AFEF blue |
 | `Record<K,V>` | Built-in function | Object type from keys | #DCDCAA yellow / #61AFEF blue |
 | `Required<T>` | Built-in function | All properties required | #DCDCAA yellow / #61AFEF blue |
 | `ReturnType<F>` | Built-in function | Return type of a function | #DCDCAA yellow / #61AFEF blue |
@@ -39479,7 +40007,21 @@ TypeScript keeps every JavaScript keyword and adds type-level words. Most are co
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Set<T>` | Built-in function | Collection of unique values | #DCDCAA yellow / #61AFEF blue |
 | `structuredClone` | Built-in function | Deep copy | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Uncapitalize<S>` | Built-in function | Lowercase the first letter | #DCDCAA yellow / #61AFEF blue |
+| `Uppercase<S>` | Built-in function | Uppercase string type | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WeakMap<K,V>` | Built-in function | Map with weakly held keys | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

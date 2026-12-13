@@ -8,7 +8,7 @@
 | Operators and punctuation | 13 |
 | Number / literal forms | 14 |
 | Data types | 12 |
-| Built-ins listed | 16 |
+| Built-ins listed | 55 |
 | Official reference | https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.9 |
 
 ## Colour key
@@ -266,52 +266,136 @@ Java 21 has **51 reserved keywords**, **17 contextual keywords** and 3 literals.
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `ArrayList` | Built-in function | Resizable array list | #DCDCAA yellow / #61AFEF blue |
+| `Arrays` | Built-in function | Array utilities and sorting | #DCDCAA yellow / #61AFEF blue |
 | `Arrays.sort` | Built-in function | Sort an array | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `BigDecimal` | Built-in function | Exact decimal, use for money | #DCDCAA yellow / #61AFEF blue |
+| `BigInteger` | Built-in function | Arbitrary-precision integer | #DCDCAA yellow / #61AFEF blue |
+| `Boolean` | Built-in function | Boxed boolean | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Character` | Built-in function | Boxed char with classification | #DCDCAA yellow / #61AFEF blue |
+| `Class` | Built-in function | Runtime type information | #DCDCAA yellow / #61AFEF blue |
+| `Collections` | Built-in function | Collection utilities | #DCDCAA yellow / #61AFEF blue |
+| `Collectors` | Built-in function | Gather a stream into a collection | #DCDCAA yellow / #61AFEF blue |
 | `Collectors.toList` | Built-in function | Collect a stream | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Double` | Built-in function | Boxed double | #DCDCAA yellow / #61AFEF blue |
+| `Duration` | Built-in function | A length of time | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Exception` | Built-in function | Checked exception base | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Files` | Built-in function | Read and write files | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `HashMap` | Built-in function | Hash-based map | #DCDCAA yellow / #61AFEF blue |
+| `HashSet` | Built-in function | Hash-based set | #DCDCAA yellow / #61AFEF blue |
 
 ### I
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `IllegalArgumentException` | Built-in function | Wrong argument passed | #DCDCAA yellow / #61AFEF blue |
+| `IllegalStateException` | Built-in function | Object in the wrong state | #DCDCAA yellow / #61AFEF blue |
+| `Instant` | Built-in function | A point on the timeline | #DCDCAA yellow / #61AFEF blue |
 | `Instant.now` | Built-in function | Current timestamp | #DCDCAA yellow / #61AFEF blue |
+| `Integer` | Built-in function | Boxed int with parsing | #DCDCAA yellow / #61AFEF blue |
 | `Integer.parseInt` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `List` | Built-in function | Ordered collection interface | #DCDCAA yellow / #61AFEF blue |
 | `List.of` | Built-in function | Immutable list | #DCDCAA yellow / #61AFEF blue |
+| `LocalDate` | Built-in function | Date without a time | #DCDCAA yellow / #61AFEF blue |
 | `LocalDate.now` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `LocalDateTime` | Built-in function | Date and time without a zone | #DCDCAA yellow / #61AFEF blue |
+| `Long` | Built-in function | Boxed long | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Map` | Built-in function | Key-value interface | #DCDCAA yellow / #61AFEF blue |
 | `Map.of` | Built-in function | Immutable map | #DCDCAA yellow / #61AFEF blue |
+| `Matcher` | Built-in function | Matches a pattern against text | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Static maths functions | #DCDCAA yellow / #61AFEF blue |
 | `Math.max` | Built-in function | Largest value | #DCDCAA yellow / #61AFEF blue |
 | `Math.round` | Built-in function | Round to nearest | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NullPointerException` | Built-in function | Dereferenced a null | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Root of all classes | #DCDCAA yellow / #61AFEF blue |
 | `Objects.requireNonNull` | Built-in function | Fail fast on null | #DCDCAA yellow / #61AFEF blue |
+| `Optional` | Built-in function | Value that may be absent | #DCDCAA yellow / #61AFEF blue |
 | `Optional.ofNullable` | Built-in function | Wrap a possibly-null value | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Path / Paths` | Built-in function | Filesystem path objects | #DCDCAA yellow / #61AFEF blue |
+| `Pattern` | Built-in function | Compiled regular expression | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Runnable` | Built-in function | Task that can be run | #DCDCAA yellow / #61AFEF blue |
+| `RuntimeException` | Built-in function | Unchecked exception base | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Scanner` | Built-in function | Parse typed input from text | #DCDCAA yellow / #61AFEF blue |
+| `Set` | Built-in function | Unique collection interface | #DCDCAA yellow / #61AFEF blue |
+| `Stream` | Built-in function | Lazy sequence of values | #DCDCAA yellow / #61AFEF blue |
 | `Stream.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
 | `Stream.map` | Built-in function | Transform elements | #DCDCAA yellow / #61AFEF blue |
 | `String.format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
 | `String.join` | Built-in function | Join with a separator | #DCDCAA yellow / #61AFEF blue |
+| `StringBuilder` | Built-in function | Mutable text builder | #DCDCAA yellow / #61AFEF blue |
+| `System` | Built-in function | Standard streams and utilities | #DCDCAA yellow / #61AFEF blue |
 | `System.out.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Thread` | Built-in function | A thread of execution | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

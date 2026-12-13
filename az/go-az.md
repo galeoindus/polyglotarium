@@ -8,7 +8,7 @@
 | Operators and punctuation | 12 |
 | Number / literal forms | 14 |
 | Data types | 14 |
-| Built-ins listed | 18 |
+| Built-ins listed | 48 |
 | Official reference | https://go.dev/ref/spec#Keywords |
 
 ## Colour key
@@ -213,56 +213,90 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 |---|---|---|---|
 | `append` | Built-in function | Add to a slice | #DCDCAA yellow / #61AFEF blue |
 
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `bufio` | Built-in function | Buffered input and output | #DCDCAA yellow / #61AFEF blue |
+| `bytes` | Built-in function | Byte slice operations | #DCDCAA yellow / #61AFEF blue |
+
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `cap` | Built-in function | Capacity of a slice or channel | #DCDCAA yellow / #61AFEF blue |
 | `close` | Built-in function | Close a channel | #DCDCAA yellow / #61AFEF blue |
+| `cmp` | Built-in function | Generic comparison | #DCDCAA yellow / #61AFEF blue |
+| `context` | Built-in function | Cancellation and deadlines | #DCDCAA yellow / #61AFEF blue |
 | `copy` | Built-in function | Copy between slices | #DCDCAA yellow / #61AFEF blue |
 
 ### D
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `database/sql` | Built-in function | Database access | #DCDCAA yellow / #61AFEF blue |
 | `delete` | Built-in function | Remove a map key | #DCDCAA yellow / #61AFEF blue |
 
 ### E
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `embed` | Built-in function | Embed files into the binary | #DCDCAA yellow / #61AFEF blue |
+| `encoding/json` | Built-in function | JSON encode and decode | #DCDCAA yellow / #61AFEF blue |
+| `errors` | Built-in function | Create and wrap errors | #DCDCAA yellow / #61AFEF blue |
 | `errors.New` | Built-in function | Create an error | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `flag` | Built-in function | Command-line flags | #DCDCAA yellow / #61AFEF blue |
+| `fmt` | Built-in function | Formatted input and output | #DCDCAA yellow / #61AFEF blue |
 | `fmt.Println` | Built-in function | Formatted output with a newline | #DCDCAA yellow / #61AFEF blue |
 | `fmt.Sprintf` | Built-in function | Format into a string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `io` | Built-in function | Basic input and output interfaces | #DCDCAA yellow / #61AFEF blue |
+| `io/fs` | Built-in function | Filesystem interfaces | #DCDCAA yellow / #61AFEF blue |
 
 ### L
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `len` | Built-in function | Length | #DCDCAA yellow / #61AFEF blue |
+| `log/slog` | Built-in function | Structured logging | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `make` | Built-in function | Create slices, maps, channels | #DCDCAA yellow / #61AFEF blue |
+| `maps` | Built-in function | Generic map helpers | #DCDCAA yellow / #61AFEF blue |
+| `math` | Built-in function | Floating-point maths | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `net/http` | Built-in function | HTTP client and server | #DCDCAA yellow / #61AFEF blue |
+| `net/url` | Built-in function | URL parsing | #DCDCAA yellow / #61AFEF blue |
 | `new` | Built-in function | Allocate a zeroed value | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `os` | Built-in function | Operating system interface | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `panic` | Built-in function | Abort with a value | #DCDCAA yellow / #61AFEF blue |
+| `path/filepath` | Built-in function | Filesystem paths | #DCDCAA yellow / #61AFEF blue |
 | `print` | Built-in function | Debug output | #DCDCAA yellow / #61AFEF blue |
 
 ### R
@@ -270,20 +304,36 @@ Go has exactly **25 keywords** — one of the smallest sets of any mainstream la
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `recover` | Built-in function | Regain control after panic | #DCDCAA yellow / #61AFEF blue |
+| `reflect` | Built-in function | Runtime type inspection | #DCDCAA yellow / #61AFEF blue |
+| `regexp` | Built-in function | Regular expressions | #DCDCAA yellow / #61AFEF blue |
+| `runtime` | Built-in function | Runtime control and metrics | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `slices` | Built-in function | Generic slice helpers | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Sort slices | #DCDCAA yellow / #61AFEF blue |
+| `strconv` | Built-in function | Convert between text and numbers | #DCDCAA yellow / #61AFEF blue |
 | `strconv.Atoi` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
+| `strings` | Built-in function | Text manipulation | #DCDCAA yellow / #61AFEF blue |
 | `strings.Split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+| `sync` | Built-in function | Mutexes and wait groups | #DCDCAA yellow / #61AFEF blue |
 | `sync.WaitGroup` | Built-in function | Wait for goroutines | #DCDCAA yellow / #61AFEF blue |
 
 ### T
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `testing` | Built-in function | Unit tests and benchmarks | #DCDCAA yellow / #61AFEF blue |
+| `time` | Built-in function | Time and duration | #DCDCAA yellow / #61AFEF blue |
 | `time.Now` | Built-in function | Current time | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `unsafe` | Built-in function | Bypass the type system | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

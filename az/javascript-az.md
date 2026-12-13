@@ -8,7 +8,7 @@
 | Operators and punctuation | 16 |
 | Number / literal forms | 15 |
 | Data types | 12 |
-| Built-ins listed | 19 |
+| Built-ins listed | 64 |
 | Official reference | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#keywords |
 
 ## Colour key
@@ -229,7 +229,41 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `AbortController` | Built-in function | Cancel an async request | #DCDCAA yellow / #61AFEF blue |
+| `Array` | Built-in function | Ordered list type | #DCDCAA yellow / #61AFEF blue |
+| `Array.from` | Built-in function | Array from an iterable | #DCDCAA yellow / #61AFEF blue |
 | `Array.isArray` | Built-in function | Check for an array | #DCDCAA yellow / #61AFEF blue |
+| `Array.of` | Built-in function | Array from arguments | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.flat` | Built-in function | Flatten nested arrays | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.reduce` | Built-in function | Fold an array | #DCDCAA yellow / #61AFEF blue |
+| `Array.prototype.sort` | Built-in function | Sort in place | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `BigInt` | Built-in function | Arbitrary-precision integer | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clearTimeout` | Built-in function | Cancel a scheduled callback | #DCDCAA yellow / #61AFEF blue |
+| `console` | Built-in function | Debug output to the console | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Date` | Built-in function | Date and time | #DCDCAA yellow / #61AFEF blue |
+| `decodeURIComponent` | Built-in function | Unescape a URL part | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `encodeURIComponent` | Built-in function | Escape text for a URL part | #DCDCAA yellow / #61AFEF blue |
+| `Error` | Built-in function | Base error type | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
@@ -241,13 +275,16 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Intl.DateTimeFormat` | Built-in function | Format dates per locale | #DCDCAA yellow / #61AFEF blue |
 | `Intl.NumberFormat` | Built-in function | Format currency and numbers per locale | #DCDCAA yellow / #61AFEF blue |
+| `isFinite` | Built-in function | Is the value finite | #DCDCAA yellow / #61AFEF blue |
 | `isNaN` | Built-in function | Test for not-a-number | #DCDCAA yellow / #61AFEF blue |
 
 ### J
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `JSON` | Built-in function | Parse and serialise JSON | #DCDCAA yellow / #61AFEF blue |
 | `JSON.parse` | Built-in function | Text to object | #DCDCAA yellow / #61AFEF blue |
 | `JSON.stringify` | Built-in function | Object to text | #DCDCAA yellow / #61AFEF blue |
 
@@ -255,22 +292,38 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Map` | Built-in function | Key-value map with any key type | #DCDCAA yellow / #61AFEF blue |
+| `Math` | Built-in function | Arithmetic functions and constants | #DCDCAA yellow / #61AFEF blue |
+| `Math.abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `Math.ceil` | Built-in function | Round up | #DCDCAA yellow / #61AFEF blue |
+| `Math.floor` | Built-in function | Round down | #DCDCAA yellow / #61AFEF blue |
 | `Math.max` | Built-in function | Largest of the arguments | #DCDCAA yellow / #61AFEF blue |
+| `Math.random` | Built-in function | Random number from 0 to 1 | #DCDCAA yellow / #61AFEF blue |
 | `Math.round` | Built-in function | Round to nearest integer | #DCDCAA yellow / #61AFEF blue |
+| `Math.sign` | Built-in function | Sign of a number | #DCDCAA yellow / #61AFEF blue |
+| `Math.trunc` | Built-in function | Drop the fraction | #DCDCAA yellow / #61AFEF blue |
 
 ### N
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Number` | Built-in function | Convert to a number | #DCDCAA yellow / #61AFEF blue |
+| `Number.isInteger` | Built-in function | Is the value an integer | #DCDCAA yellow / #61AFEF blue |
+| `Number.parseFloat` | Built-in function | Parse a float | #DCDCAA yellow / #61AFEF blue |
 
 ### O
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `Object` | Built-in function | Base object constructor and helpers | #DCDCAA yellow / #61AFEF blue |
+| `Object.assign` | Built-in function | Copy properties between objects | #DCDCAA yellow / #61AFEF blue |
+| `Object.create` | Built-in function | Create with a given prototype | #DCDCAA yellow / #61AFEF blue |
 | `Object.entries` | Built-in function | Key-value pairs of an object | #DCDCAA yellow / #61AFEF blue |
 | `Object.freeze` | Built-in function | Make an object immutable | #DCDCAA yellow / #61AFEF blue |
+| `Object.fromEntries` | Built-in function | Object from key-value pairs | #DCDCAA yellow / #61AFEF blue |
+| `Object.getPrototypeOf` | Built-in function | Prototype of an object | #DCDCAA yellow / #61AFEF blue |
 | `Object.keys` | Built-in function | Own property names | #DCDCAA yellow / #61AFEF blue |
+| `Object.values` | Built-in function | Values of an object | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
@@ -278,16 +331,48 @@ JavaScript has about **45 reserved words** plus contextual ones (`async`, `of`, 
 |---|---|---|---|
 | `parseFloat` | Built-in function | Parse a float from text | #DCDCAA yellow / #61AFEF blue |
 | `parseInt` | Built-in function | Parse an integer from text | #DCDCAA yellow / #61AFEF blue |
+| `Promise` | Built-in function | Value available later | #DCDCAA yellow / #61AFEF blue |
 | `Promise.all` | Built-in function | Wait for all promises | #DCDCAA yellow / #61AFEF blue |
+| `Promise.allSettled` | Built-in function | Wait for all, success or failure | #DCDCAA yellow / #61AFEF blue |
+| `Promise.race` | Built-in function | First promise to settle | #DCDCAA yellow / #61AFEF blue |
+
+### Q
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `queueMicrotask` | Built-in function | Run after the current task | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RegExp` | Built-in function | Regular expression object | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `Set` | Built-in function | Unique values collection | #DCDCAA yellow / #61AFEF blue |
+| `setInterval` | Built-in function | Run code repeatedly | #DCDCAA yellow / #61AFEF blue |
 | `setTimeout` | Built-in function | Run code after a delay | #DCDCAA yellow / #61AFEF blue |
 | `String` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+| `String.prototype.padStart` | Built-in function | Pad text at the start | #DCDCAA yellow / #61AFEF blue |
+| `String.prototype.replaceAll` | Built-in function | Replace every match | #DCDCAA yellow / #61AFEF blue |
 | `structuredClone` | Built-in function | Deep copy a value | #DCDCAA yellow / #61AFEF blue |
+| `Symbol` | Built-in function | Unique property key | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TypeError` | Built-in function | Error for a wrong type | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `URL` | Built-in function | URL parser | #DCDCAA yellow / #61AFEF blue |
+| `URLSearchParams` | Built-in function | Query string helper | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding

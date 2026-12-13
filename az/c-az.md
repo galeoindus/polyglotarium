@@ -8,7 +8,7 @@
 | Operators and punctuation | 14 |
 | Number / literal forms | 14 |
 | Data types | 12 |
-| Built-ins listed | 16 |
+| Built-ins listed | 69 |
 | Official reference | https://en.cppreference.com/w/c/keyword |
 
 ## Colour key
@@ -219,35 +219,95 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `abort` | Built-in function | Terminate abnormally | #DCDCAA yellow / #61AFEF blue |
+| `atof` | Built-in function | Text to double | #DCDCAA yellow / #61AFEF blue |
 | `atoi` | Built-in function | Text to int | #DCDCAA yellow / #61AFEF blue |
+| `atol` | Built-in function | Text to long | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `bsearch` | Built-in function | Binary search a sorted array | #DCDCAA yellow / #61AFEF blue |
 
 ### C
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `calloc` | Built-in function | Allocate zeroed memory | #DCDCAA yellow / #61AFEF blue |
+| `clock` | Built-in function | Processor time used | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `difftime` | Built-in function | Difference between two times | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `errno` | Built-in function | Last error number | #DCDCAA yellow / #61AFEF blue |
 
 ### F
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `fabs` | Built-in function | Absolute value of a double | #DCDCAA yellow / #61AFEF blue |
 | `fclose` | Built-in function | Close a file | #DCDCAA yellow / #61AFEF blue |
+| `fflush` | Built-in function | Flush buffered output | #DCDCAA yellow / #61AFEF blue |
+| `fgets` | Built-in function | Read a line from a stream | #DCDCAA yellow / #61AFEF blue |
+| `floor / ceil` | Built-in function | Round down and up | #DCDCAA yellow / #61AFEF blue |
+| `fmod` | Built-in function | Floating-point remainder | #DCDCAA yellow / #61AFEF blue |
 | `fopen` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
+| `fprintf` | Built-in function | Formatted output to a stream | #DCDCAA yellow / #61AFEF blue |
+| `fputs` | Built-in function | Write a string to a stream | #DCDCAA yellow / #61AFEF blue |
 | `fread` | Built-in function | Read bytes | #DCDCAA yellow / #61AFEF blue |
 | `free` | Built-in function | Release memory | #DCDCAA yellow / #61AFEF blue |
+| `fseek` | Built-in function | Move the file position | #DCDCAA yellow / #61AFEF blue |
+| `ftell` | Built-in function | Current file position | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getenv` | Built-in function | Read an environment variable | #DCDCAA yellow / #61AFEF blue |
+| `getline` | Built-in function | Read a line of any length | #DCDCAA yellow / #61AFEF blue |
+| `gmtime` | Built-in function | UTC time from a time_t | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `isalpha` | Built-in function | Is the character alphabetic | #DCDCAA yellow / #61AFEF blue |
+| `isdigit` | Built-in function | Is the character a digit | #DCDCAA yellow / #61AFEF blue |
+| `isspace` | Built-in function | Is the character whitespace | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `labs` | Built-in function | Absolute value of a long | #DCDCAA yellow / #61AFEF blue |
+| `localtime` | Built-in function | Local time from a time_t | #DCDCAA yellow / #61AFEF blue |
+| `log / exp` | Built-in function | Natural logarithm and exponential | #DCDCAA yellow / #61AFEF blue |
 
 ### M
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
 | `malloc` | Built-in function | Allocate heap memory | #DCDCAA yellow / #61AFEF blue |
+| `memcmp` | Built-in function | Compare two byte ranges | #DCDCAA yellow / #61AFEF blue |
 | `memcpy` | Built-in function | Copy bytes | #DCDCAA yellow / #61AFEF blue |
+| `memmove` | Built-in function | Copy bytes that may overlap | #DCDCAA yellow / #61AFEF blue |
 | `memset` | Built-in function | Fill bytes | #DCDCAA yellow / #61AFEF blue |
+| `mktime` | Built-in function | Convert a struct tm to time_t | #DCDCAA yellow / #61AFEF blue |
 
 ### P
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `perror` | Built-in function | Print the last error | #DCDCAA yellow / #61AFEF blue |
+| `pow` | Built-in function | Power | #DCDCAA yellow / #61AFEF blue |
 | `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
 
 ### Q
@@ -260,16 +320,44 @@ C23 has **44 keywords**. `_Bool`, `_Atomic` and friends are the underscored spel
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `rand` | Built-in function | Pseudo-random number | #DCDCAA yellow / #61AFEF blue |
 | `realloc` | Built-in function | Resize an allocation | #DCDCAA yellow / #61AFEF blue |
+| `remove` | Built-in function | Delete a file | #DCDCAA yellow / #61AFEF blue |
+| `rename` | Built-in function | Rename or move a file | #DCDCAA yellow / #61AFEF blue |
 
 ### S
 
 | Word | Category | What it does | Colour |
 |---|---|---|---|
+| `sin / cos / tan` | Built-in function | Trigonometric functions | #DCDCAA yellow / #61AFEF blue |
 | `snprintf` | Built-in function | Bounded formatted output | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Formatted output to a buffer | #DCDCAA yellow / #61AFEF blue |
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+| `srand` | Built-in function | Seed the random generator | #DCDCAA yellow / #61AFEF blue |
+| `sscanf` | Built-in function | Parse formatted input | #DCDCAA yellow / #61AFEF blue |
+| `strcat` | Built-in function | Append a string | #DCDCAA yellow / #61AFEF blue |
+| `strchr` | Built-in function | First occurrence of a character | #DCDCAA yellow / #61AFEF blue |
 | `strcmp` | Built-in function | Compare strings | #DCDCAA yellow / #61AFEF blue |
 | `strcpy` | Built-in function | Copy a string, unsafe | #DCDCAA yellow / #61AFEF blue |
+| `strdup` | Built-in function | Duplicate a string, POSIX | #DCDCAA yellow / #61AFEF blue |
+| `strftime` | Built-in function | Format a time as text | #DCDCAA yellow / #61AFEF blue |
 | `strlen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+| `strncat` | Built-in function | Append at most n characters | #DCDCAA yellow / #61AFEF blue |
+| `strncmp` | Built-in function | Compare up to n characters | #DCDCAA yellow / #61AFEF blue |
+| `strncpy` | Built-in function | Copy at most n characters | #DCDCAA yellow / #61AFEF blue |
+| `strrchr` | Built-in function | Last occurrence of a character | #DCDCAA yellow / #61AFEF blue |
+| `strstr` | Built-in function | Find a substring | #DCDCAA yellow / #61AFEF blue |
+| `strtod` | Built-in function | Text to double with error reporting | #DCDCAA yellow / #61AFEF blue |
+| `strtok` | Built-in function | Split a string into tokens | #DCDCAA yellow / #61AFEF blue |
+| `strtol` | Built-in function | Text to long with base | #DCDCAA yellow / #61AFEF blue |
+| `system` | Built-in function | Run a shell command | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tolower` | Built-in function | Lowercase a character | #DCDCAA yellow / #61AFEF blue |
+| `toupper` | Built-in function | Uppercase a character | #DCDCAA yellow / #61AFEF blue |
 
 
 ## Part 6 — Source, comments and encoding
