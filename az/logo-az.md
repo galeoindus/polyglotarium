@@ -7,8 +7,8 @@
 | Words in the A–Z list | 19 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://el.media.mit.edu/logo-foundation/ |
 
 ## Colour key
@@ -133,6 +133,56 @@ Logo introduced turtle graphics: commands move a turtle on screen, so children s
 | `360` | Full circle | #569CD6 blue / #D19A66 orange |
 | `:size` | Variable holding a number | #569CD6 blue / #D19A66 orange |
 | `[1 2 3]` | List | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or decimal | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Text token | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection of words and lists | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Indexed collection in some dialects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `first / last` | Built-in function | First and last of a list | #DCDCAA yellow / #61AFEF blue |
+| `forward / back` | Built-in function | Move the turtle | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `make` | Built-in function | Assign a variable | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `repeat` | Built-in function | Repeat a block | #DCDCAA yellow / #61AFEF blue |
+| `right / left` | Built-in function | Turn the turtle | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum / product` | Built-in function | Aggregate a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

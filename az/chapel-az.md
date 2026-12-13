@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://chapel-lang.org/docs/ |
 
 ## Colour key
@@ -168,6 +168,66 @@ Chapel targets productive parallel programming: `forall` loops and distributed a
 | `0.18` | real | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `real` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex numbers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `range` | Sequence of indices | #4EC9B0 teal / #E5C07B yellow |
+| `domain` | Index set for an array | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Dense or distributed array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `halt` | Built-in function | Stop the program | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max reduce` | Built-in function | Largest value | #DCDCAA yellow / #61AFEF blue |
+| `min / max` | Built-in function | Smaller and larger value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readln` | Built-in function | Read a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum reduce` | Built-in function | Sum a parallel iterator | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `writeln` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+ reduce` | Built-in function | Reduce with addition | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ni.com/docs/ |
 
 ## Colour key
@@ -130,6 +130,72 @@ LabVIEW is a graphical dataflow language: nodes connected by wires, where data f
 | `0.18` | Double constant | #569CD6 blue / #D19A66 orange |
 | `FXP` | Fixed-point, exact, for FPGA targets | #569CD6 blue / #D19A66 orange |
 | `T / F` | Boolean true and false | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `DBL` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `SGL` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `I32 / U32` | 32-bit signed and unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `I16 / U8` | Narrower integers | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection of one type | #4EC9B0 teal / #E5C07B yellow |
+| `Cluster` | Grouped mixed values | #4EC9B0 teal / #E5C07B yellow |
+| `Variant` | Any type at run time | #4EC9B0 teal / #E5C07B yellow |
+| `Waveform` | Time-series data with timing info | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array Size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Build Array` | Built-in function | Combine values into an array | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Concatenate Strings` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format Into String` | Built-in function | Build formatted text | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Index Array` | Built-in function | Read one element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Mean` | Built-in function | Average of an array | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Tick Count` | Built-in function | Milliseconds since start | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Wait (ms)` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

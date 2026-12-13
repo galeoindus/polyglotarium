@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://www.tcl-lang.org/man/tcl8.6/ |
 
 ## Colour key
@@ -144,6 +144,54 @@ Tcl is a small scripting language where every command is a string and every valu
 | `"text"` | String with substitution | #569CD6 blue / #D19A66 orange |
 | `{text}` | Literal string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans in expr | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only value type at the language level | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Arbitrary precision inside expr | #4EC9B0 teal / #E5C07B yellow |
+| `double` | Floating point inside expr | #4EC9B0 teal / #E5C07B yellow |
+| `list` | String interpreted as a list | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Key-value store | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Variable with string keys | #4EC9B0 teal / #E5C07B yellow |
+| `channel` | Open file or socket | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `expr` | Built-in function | Evaluate an expression | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lindex` | Built-in function | Element of a list | #DCDCAA yellow / #61AFEF blue |
+| `llength` | Built-in function | Length of a list | #DCDCAA yellow / #61AFEF blue |
+| `lsort` | Built-in function | Sort a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `puts` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set` | Built-in function | Assign a value | #DCDCAA yellow / #61AFEF blue |
+| `string length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

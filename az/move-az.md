@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://move-language.github.io/move/ |
 
 ## Colour key
@@ -158,6 +158,53 @@ Move was designed for digital assets: a resource can be moved but not duplicated
 | `"text"` | Byte string | #569CD6 blue / #D19A66 orange |
 | `b"bytes"` | Hex byte string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `u8 / u64 / u128 / u256` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `address` | Account address | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Growable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields with abilities | #4EC9B0 teal / #E5C07B yellow |
+| `signer` | Authority to act for an address | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abort` | Built-in function | Abort the transaction | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `borrow_global` | Built-in function | Read a resource from storage | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `exists` | Built-in function | Is a resource stored here | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `move_from` | Built-in function | Remove a resource from storage | #DCDCAA yellow / #61AFEF blue |
+| `move_to` | Built-in function | Write a resource to storage | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `vector::length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `vector::push_back` | Built-in function | Add to a vector | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 5 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 6 |
 | Official reference | https://en.wikipedia.org/wiki/Befunge |
 
 ## Colour key
@@ -92,6 +92,28 @@ Befunge is two-dimensional: the instruction pointer moves right, left, up or dow
 | `"text"` | String mode pushes each character code | #569CD6 blue / #D19A66 orange |
 | `32` | Space character code | #569CD6 blue / #D19A66 orange |
 | `10` | Newline character code | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Stack cell, the only type | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Pushed as its code point in string mode | #4EC9B0 teal / #E5C07B yellow |
+| `playfield cell` | One byte of the 2D grid | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `.` | Built-in function | Output an integer | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Output a character | #DCDCAA yellow / #61AFEF blue |
+| `&` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `~` | Built-in function | Read a character | #DCDCAA yellow / #61AFEF blue |
+| `:` | Built-in function | Duplicate the top value | #DCDCAA yellow / #61AFEF blue |
+| `\` | Built-in function | Swap the top two values | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

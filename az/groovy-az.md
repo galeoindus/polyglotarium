@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://groovy-lang.org/documentation.html |
 
 ## Colour key
@@ -146,6 +146,60 @@ Groovy is a dynamic JVM language that reads like concise Java. It is the languag
 | `"text"` | Interpolated string | #569CD6 blue / #D19A66 orange |
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
 | `${x}` | Interpolation | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int / long` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `BigInteger` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `BigDecimal` | Exact decimal, the default for literals | #4EC9B0 teal / #E5C07B yellow |
+| `double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `String / GString` | Text, interpolated when double-quoted | #4EC9B0 teal / #E5C07B yellow |
+| `List / Map / Set` | Collections with closure methods | #4EC9B0 teal / #E5C07B yellow |
+| `Range` | Sequence between two values | #4EC9B0 teal / #E5C07B yellow |
+| `Closure` | Callable block | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `collect` | Built-in function | Transform elements | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `each` | Built-in function | Iterate a collection | #DCDCAA yellow / #61AFEF blue |
+| `evaluate` | Built-in function | Evaluate a string as code | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `findAll` | Built-in function | Filter elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inject` | Built-in function | Fold a collection | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JsonOutput.toJson` | Built-in function | Build JSON | #DCDCAA yellow / #61AFEF blue |
+| `JsonSlurper().parseText` | Built-in function | Parse JSON | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

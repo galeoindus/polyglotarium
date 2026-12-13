@@ -7,8 +7,8 @@
 | Words in the A–Z list | 17 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 5 |
 | Official reference | https://souffle-lang.github.io/ |
 
 ## Colour key
@@ -117,6 +117,49 @@ Datalog is a restricted logic language: rules over relations, evaluated to a fix
 | `1e-9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `"text"` | Symbol, a string | #569CD6 blue / #D19A66 orange |
 | `(empty)` | Uninitialised variable, unifies with anything | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer values | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | String values | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating-point values | #4EC9B0 teal / #E5C07B yellow |
+| `unsigned` | Non-negative integers in Souffle | #4EC9B0 teal / #E5C07B yellow |
+| `relation` | A set of tuples, the only structure | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Aggregate the number of matches | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `input` | Built-in function | Load a relation from outside | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Aggregate smallest and largest | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `output` | Built-in function | Export a relation | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum` | Built-in function | Aggregate a numeric total | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

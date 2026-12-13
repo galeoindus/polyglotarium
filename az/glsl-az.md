@@ -8,7 +8,7 @@
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf |
 
 ## Colour key
@@ -174,6 +174,52 @@ GLSL runs on the GPU: a vertex shader transforms geometry and a fragment shader 
 | `mat3 / mat4` | Matrices | #4EC9B0 teal / #E5C07B yellow |
 | `sampler2D` | Texture handle | #4EC9B0 teal / #E5C07B yellow |
 | `struct` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clamp` | Built-in function | Constrain a value | #DCDCAA yellow / #61AFEF blue |
+| `cross` | Built-in function | Cross product of two 3D vectors | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product of two vectors | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Magnitude of a vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `mix` | Built-in function | Linear interpolation | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector in the same direction | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `smoothstep` | Built-in function | Smooth interpolation between edges | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `texture` | Built-in function | Sample a texture | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

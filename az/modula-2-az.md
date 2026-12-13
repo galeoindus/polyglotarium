@@ -7,8 +7,8 @@
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.modula2.org/ |
 
 ## Colour key
@@ -168,6 +168,47 @@ Modula-2 introduced the module as the unit of encapsulation, separating interfac
 | `1010B` | Binary with a B suffix | #569CD6 blue / #D19A66 orange |
 | `'A'` | CHAR | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, an array of CHAR | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, 16 or 32-bit | #4EC9B0 teal / #E5C07B yellow |
+| `CARDINAL` | Non-negative integers | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `LONGREAL` | Double precision | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | TRUE or FALSE | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `RECORD` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `SET` | Bit set of a base type | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to a record | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InOut.ReadInt` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteInt` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteLn` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteString` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MathLib.sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Storage.ALLOCATE` | Built-in function | Reserve memory | #DCDCAA yellow / #61AFEF blue |
+| `Storage.DEALLOCATE` | Built-in function | Release memory | #DCDCAA yellow / #61AFEF blue |
+| `Strings.Compare` | Built-in function | Compare two strings | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

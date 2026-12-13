@@ -7,8 +7,8 @@
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 15 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 7 |
 | Official reference | https://www.w3.org/Style/CSS/ |
 
 ## Colour key
@@ -171,6 +171,59 @@ CSS describes how markup looks. The hard part is not syntax but the cascade: spe
 | `#0b6e4f` | Hexadecimal colour | #569CD6 blue / #D19A66 orange |
 | `rgb(11 110 79)` | Functional colour | #569CD6 blue / #D19A66 orange |
 | `var(--brand)` | Custom property reference | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `length` | px, rem, em, %, vh, vw | #4EC9B0 teal / #E5C07B yellow |
+| `color` | hex, rgb, hsl, oklch, named | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Unitless numeric value | #4EC9B0 teal / #E5C07B yellow |
+| `angle` | deg, rad, turn | #4EC9B0 teal / #E5C07B yellow |
+| `time` | s, ms | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Quoted text | #4EC9B0 teal / #E5C07B yellow |
+| `url` | Resource reference | #4EC9B0 teal / #E5C07B yellow |
+| `custom property` | Value stored in --name | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `calc()` | Built-in function | Arithmetic in a value | #DCDCAA yellow / #61AFEF blue |
+| `clamp()` | Built-in function | Constrain a value between bounds | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `env()` | Built-in function | Read a device environment value | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min() / max()` | Built-in function | Smaller or larger of two values | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `rgb() / hsl()` | Built-in function | Build a colour | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `url()` | Built-in function | Reference a resource | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `var()` | Built-in function | Read a custom property | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

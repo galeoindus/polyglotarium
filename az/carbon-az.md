@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 5 |
 | Official reference | https://docs.carbon-lang.dev/ |
 
 ## Colour key
@@ -151,6 +151,47 @@ Carbon is an experimental successor to C++, not production-ready in 2026. Its de
 | `3.14` | f64 | #569CD6 blue / #D19A66 orange |
 | `0.18` | f64 | #569CD6 blue / #D19A66 orange |
 | `"text"` | String literal | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `i8..i128` | Signed integers of fixed width | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u128` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `f16 / f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text type | #4EC9B0 teal / #E5C07B yellow |
+| `array / slice` | Fixed and dynamic sequences | #4EC9B0 teal / #E5C07B yellow |
+| `Optional` | Present or absent value | #4EC9B0 teal / #E5C07B yellow |
+| `choice` | Sum type with payloads | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `Allocator.New` | Built-in function | Allocate memory | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Smaller and larger of two values | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Print` | Built-in function | Write to standard output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ReadInt` | Built-in function | Read an integer from input | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

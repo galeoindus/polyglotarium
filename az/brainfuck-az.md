@@ -7,8 +7,8 @@
 | Words in the A–Z list | 8 |
 | Operators and punctuation | 3 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 2 |
+| Built-ins listed | 3 |
 | Official reference | https://en.wikipedia.org/wiki/Brainfuck |
 
 ## Colour key
@@ -55,6 +55,24 @@ Brainfuck has exactly eight commands and is Turing complete. It is used to teach
 | `255` | Maximum value before wrapping to 0 | #569CD6 blue / #D19A66 orange |
 | `10` | Newline character, printed with a loop | #569CD6 blue / #D19A66 orange |
 | `256` | Cells are bytes, so values wrap modulo 256 | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `byte cell` | 8-bit value, wraps modulo 256 | #4EC9B0 teal / #E5C07B yellow |
+| `tape` | Array of cells, the only structure | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `.` | Built-in function | Output the current cell | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Read a character into the cell | #DCDCAA yellow / #61AFEF blue |
+| `[ ]` | Built-in function | Loop while the cell is non-zero | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

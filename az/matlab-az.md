@@ -8,7 +8,7 @@
 | Operators and punctuation | 11 |
 | Number / literal forms | 10 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 9 |
 | Official reference | https://www.mathworks.com/help/matlab/ |
 
 ## Colour key
@@ -168,6 +168,53 @@ MATLAB treats the matrix as the fundamental type: `A*B` is matrix multiplication
 | `struct` | Field-based record | #4EC9B0 teal / #E5C07B yellow |
 | `table` | Tabular data | #4EC9B0 teal / #E5C07B yellow |
 | `categorical` | Categorical data | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `disp` | Built-in function | Display a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Indices matching a condition | #DCDCAA yellow / #61AFEF blue |
+| `fprintf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `linspace` | Built-in function | Evenly spaced vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max / min` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `num2str / str2num` | Built-in function | Convert between text and number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size / length` | Built-in function | Dimensions of an array | #DCDCAA yellow / #61AFEF blue |
+| `sum / mean / median` | Built-in function | Aggregates | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zeros / ones` | Built-in function | Arrays of zeros or ones | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

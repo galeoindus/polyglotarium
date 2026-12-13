@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://ring-lang.github.io/ |
 
 ## Colour key
@@ -159,6 +159,62 @@ Ring aims to be small and practical: one language for console, GUI, web and mobi
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | List | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Instance of a class | #4EC9B0 teal / #E5C07B yellow |
+| `pointer` | Reference to a variable | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `add` | Built-in function | Add to a list | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Position of a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `give` | Built-in function | Read input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Length of a string or list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `put` | Built-in function | Write with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `see` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Sort a list | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `upper / lower` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

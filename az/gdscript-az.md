@@ -8,7 +8,7 @@
 | Operators and punctuation | 15 |
 | Number / literal forms | 10 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/ |
 
 ## Colour key
@@ -191,6 +191,47 @@ GDScript is Godot's built-in language: Python-like syntax, a script per node, an
 | `Dictionary` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `Node` | Base of the scene tree | #4EC9B0 teal / #E5C07B yellow |
 | `Resource` | Serialisable data object | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs / min / max` | Built-in function | Numeric helpers | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int / float` | Built-in function | Convert numbers | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `preload / load` | Built-in function | Load a resource | #DCDCAA yellow / #61AFEF blue |
+| `print` | Built-in function | Write to the output panel | #DCDCAA yellow / #61AFEF blue |
+| `push_error` | Built-in function | Report an error | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

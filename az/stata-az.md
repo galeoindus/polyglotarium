@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://www.stata.com/manuals/ |
 
 ## Colour key
@@ -160,6 +160,63 @@ Stata combines a command language with an interactive data environment: one data
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `.` | Missing numeric value | #569CD6 blue / #D19A66 orange |
 | `""` | Missing string value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `byte / int / long` | Integer storage types | #4EC9B0 teal / #E5C07B yellow |
+| `float / double` | Floating point, double is the default | #4EC9B0 teal / #E5C07B yellow |
+| `str# / strL` | Fixed and long strings | #4EC9B0 teal / #E5C07B yellow |
+| `numeric missing` | Dot, distinct from any number | #4EC9B0 teal / #E5C07B yellow |
+| `string missing` | Empty string | #4EC9B0 teal / #E5C07B yellow |
+| `date / datetime` | Encoded numeric time | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assert` | Built-in function | Check a condition holds | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `generate` | Built-in function | Create a variable | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list` | Built-in function | Display observations | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `regress` | Built-in function | Linear regression | #DCDCAA yellow / #61AFEF blue |
+| `replace` | Built-in function | Change values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `summarize` | Built-in function | Summary statistics | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tabulate` | Built-in function | Cross-tabulation | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

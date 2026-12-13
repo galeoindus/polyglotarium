@@ -7,8 +7,8 @@
 | Words in the A–Z list | 15 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 9 |
 | Official reference | https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/ |
 
 ## Colour key
@@ -119,6 +119,65 @@ Bicep compiles to Azure Resource Manager JSON templates. It is declarative: you 
 | `'${var}'` | String interpolation | #569CD6 blue / #D19A66 orange |
 | `[]` | Empty array | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty object | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text with interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `int` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Named properties | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `resource` | A declared Azure resource | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `concat` | Built-in function | Join strings or arrays | #DCDCAA yellow / #61AFEF blue |
+| `contains` | Built-in function | Membership test | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `resourceGroup` | Built-in function | Current resource group | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `substring` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `toLower / toUpper` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `union` | Built-in function | Merge objects or arrays | #DCDCAA yellow / #61AFEF blue |
+| `utcNow` | Built-in function | Current UTC time | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

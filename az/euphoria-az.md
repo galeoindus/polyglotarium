@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://openeuphoria.org/ |
 
 ## Colour key
@@ -147,6 +147,61 @@ Euphoria has one compound type (the sequence) and an atom, with optional type ch
 | `"text"` | Sequence of character codes | #569CD6 blue / #D19A66 orange |
 | `{1, 2, 3}` | Sequence literal | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty sequence | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `atom` | A single number | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Array of atoms or nested sequences | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Whole number, 32-bit | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Either an atom or a sequence | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Position of a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `gets` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `puts` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `repeat` | Built-in function | Build a repeated sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sprintf` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://processing.org/reference/ |
 
 ## Colour key
@@ -160,6 +160,64 @@ Processing wraps Java in a sketch model: `setup()` runs once and `draw()` runs e
 | `0.18` | float | #569CD6 blue / #D19A66 orange |
 | `255` | Maximum colour channel value | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `PImage / PGraphics` | Image and drawing surface | #4EC9B0 teal / #E5C07B yellow |
+| `PVector` | 2D or 3D vector | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `background` | Built-in function | Fill the background | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `constrain` | Built-in function | Clamp a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fill / stroke` | Built-in function | Set colours | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Rescale a value between ranges | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+| `rect / ellipse / line` | Built-in function | Draw shapes | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size` | Built-in function | Set the canvas size | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `text` | Built-in function | Draw text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

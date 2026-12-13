@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://www.roc-lang.org/ |
 
 ## Colour key
@@ -151,6 +151,51 @@ Roc aims to combine Elm-style ergonomics with native performance: a pure functio
 | `1_000` | Digit separator | #569CD6 blue / #D19A66 orange |
 | `"text"` | Str | #569CD6 blue / #D19A66 orange |
 | `'A'` | Character code | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `I8..I64 / U8..U64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `F32 / F64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Dec` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | Bool.true or Bool.false | #4EC9B0 teal / #E5C07B yellow |
+| `Str` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Dict / Set` | Key-value and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | Ok or Err | #4EC9B0 teal / #E5C07B yellow |
+| `Box` | Heap-allocated value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dbg` | Built-in function | Print a debug value | #DCDCAA yellow / #61AFEF blue |
+| `Dict.get` | Built-in function | Read a map key | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.keep_if` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+| `List.sum` | Built-in function | Total of a list | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Num.to_str` | Built-in function | Number to text | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Str.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `Str.split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

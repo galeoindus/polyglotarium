@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://people.inf.ethz.ch/wirth/ProjectOberon/ |
 
 ## Colour key
@@ -165,6 +165,60 @@ Oberon was designed together with an operating system and a compiler as one cohe
 | `0FFH` | Hexadecimal with H suffix | #569CD6 blue / #D19A66 orange |
 | `7FFFH` | Largest 16-bit integer | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, an array of CHAR | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | TRUE or FALSE | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `RECORD` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to a record | #4EC9B0 teal / #E5C07B yellow |
+| `SET` | Bit set | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `COPY` | Built-in function | Copy a string | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DISPOSE` | Built-in function | Free a record | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `In.Int` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEN` | Built-in function | Length of an array | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NEW` | Built-in function | Allocate a record | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Out.Int` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `Out.Ln` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `Out.String` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

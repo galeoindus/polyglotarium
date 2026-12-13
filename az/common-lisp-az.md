@@ -8,7 +8,7 @@
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 9 |
 | Official reference | http://www.lispworks.com/documentation/HyperSpec/Front/index.htm |
 
 ## Colour key
@@ -162,6 +162,58 @@ Common Lisp is the ANSI-standardised Lisp: CLOS for objects, conditions for erro
 | `array` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
 | `hash-table` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `class` | CLOS class | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Join lists | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `car / cdr` | Built-in function | First element and the rest | #DCDCAA yellow / #61AFEF blue |
+| `cons` | Built-in function | Prepend an element | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `mapcar` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reduce` | Built-in function | Fold a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sort` | Built-in function | Sort a sequence | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://standards.ieee.org/ieee/1800/7743/ |
 
 ## Colour key
@@ -144,6 +144,57 @@ SystemVerilog adds verification power to Verilog: classes, randomisation, functi
 | `0.18` | Real, for simulation only | #569CD6 blue / #D19A66 orange |
 | `'0 / '1` | All zeros or all ones, any width | #569CD6 blue / #D19A66 orange |
 | `1step` | One time unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `bit` | Two-state signal | #4EC9B0 teal / #E5C07B yellow |
+| `logic` | Four-state signal, the default | #4EC9B0 teal / #E5C07B yellow |
+| `reg / wire` | Legacy variable and net types | #4EC9B0 teal / #E5C07B yellow |
+| `int / integer` | 32-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `byte / shortint / longint` | 8, 16, 64-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `real / shortreal` | 64 and 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, for testbenches | #4EC9B0 teal / #E5C07B yellow |
+| `struct / union` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
+| `class` | Verification object | #4EC9B0 teal / #E5C07B yellow |
+| `interface` | Bundle of signals | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$display` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `$dumpvars` | Built-in function | Dump waveforms | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$finish` | Built-in function | End the simulation | #DCDCAA yellow / #61AFEF blue |
+| `$fopen / $fwrite` | Built-in function | Write to a file | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$monitor` | Built-in function | Print when a value changes | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+| `$readmemh` | Built-in function | Load memory from a file | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$time` | Built-in function | Current simulation time | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

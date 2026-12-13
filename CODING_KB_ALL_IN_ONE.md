@@ -13015,7 +13015,7 @@ Read the syntax block above, write hello world, then port one small script you a
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://help.sap.com/docs/abap-cloud |
 
 ## Colour key
@@ -13170,6 +13170,47 @@ ABAP is case-insensitive. Classic statements end with a full stop; modern ABAP a
 | `STANDARD TABLE` | Internal table, the core structure | #4EC9B0 teal / #E5C07B yellow |
 | `STRUCTURE` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `condense` | Built-in function | Collapse repeated spaces | #DCDCAA yellow / #61AFEF blue |
+| `CONV` | Built-in function | Convert between compatible types | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lines` | Built-in function | Number of rows in a table | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `REDUCE` | Built-in function | Fold an internal table into a value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `strlen` | Built-in function | Length of a character field | #DCDCAA yellow / #61AFEF blue |
+| `sy-subrc` | Built-in function | Return code of the last statement | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to_upper` | Built-in function | Uppercase a string | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `VALUE` | Built-in function | Build a structure or table inline | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -13223,8 +13264,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/ |
 
 ## Colour key
@@ -13361,6 +13402,53 @@ ActionScript 3 is ECMAScript-based and dead as a platform since Flash Player rea
 | `null` | No value | #569CD6 blue / #D19A66 orange |
 | `undefined` | Never assigned | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | 32-bit unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `Number` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-16 text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Sparse ordered list | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Dynamic property bag | #4EC9B0 teal / #E5C07B yellow |
+| `void` | No return value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clearTimeout` | Built-in function | Cancel a delayed call | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getTimer` | Built-in function | Milliseconds since start | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setTimeout` | Built-in function | Run a function later | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `trace` | Built-in function | Print to the debug console | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -13408,7 +13496,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 7 |
 | Official reference | https://www.adaic.org/resources/add_content/standards/22rm/html/RM-TOC.html |
 
 ## Colour key
@@ -13572,6 +13660,41 @@ Ada is case-insensitive and deliberately explicit. Types carry ranges, so the co
 | `Duration` | Time interval | #4EC9B0 teal / #E5C07B yellow |
 | `Decimal` | Exact decimal, Ada 2022 | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Ada.Calendar.Clock` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+| `Ada.Text_IO.Open` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Get_Line` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Integer'Image` | Built-in function | Convert an integer to text | #DCDCAA yellow / #61AFEF blue |
+| `Integer'Value` | Built-in function | Convert text to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Put_Line` | Built-in function | Write a line of text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Unchecked_Deallocation` | Built-in function | Free allocated memory | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -13625,8 +13748,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 6 |
 | Official reference | https://www.algol60.org/report1960.htm |
 
 ## Colour key
@@ -13768,6 +13891,41 @@ ALGOL 60 is historical but every modern block structure descends from it: `begin
 | `0.18` | Real | #569CD6 blue / #D19A66 orange |
 | `'A' (no)` | ALGOL 60 has no character type | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole numbers | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable routine | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Character array in ALGOL 68 | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `entier` | Built-in function | Largest integer not greater than a real | #DCDCAA yellow / #61AFEF blue |
+| `exp / ln` | Built-in function | Exponential and logarithm | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sign` | Built-in function | Sign of a number | #DCDCAA yellow / #61AFEF blue |
+| `sin / cos / arctan` | Built-in function | Trigonometric functions | #DCDCAA yellow / #61AFEF blue |
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -13804,7 +13962,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/ |
 
 ## Colour key
@@ -13969,6 +14127,37 @@ Apex is Java-like but runs in a multitenant cloud with hard governor limits on C
 | `Map<K,V>` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `SObject` | Any Salesforce record | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Database.query` | Built-in function | Run a SOQL query | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSON.serialize` | Built-in function | Object to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a decimal | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.isBlank` | Built-in function | True if empty or whitespace | #DCDCAA yellow / #61AFEF blue |
+| `String.join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `System.assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+| `System.debug` | Built-in function | Write to the debug log | #DCDCAA yellow / #61AFEF blue |
+| `System.now` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -14022,8 +14211,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 7 |
 | Official reference | https://www.dyalog.com/documentation.htm |
 
 ## Colour key
@@ -14089,6 +14278,31 @@ APL evaluates right to left with no operator precedence, and works on whole arra
 | `'text'` | Character vector | #569CD6 blue / #D19A66 orange |
 | `\u2372` | Exponentiation symbol, not a number | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `numeric array` | Numbers of any rank, complex allowed | #4EC9B0 teal / #E5C07B yellow |
+| `character array` | Text vectors and matrices | #4EC9B0 teal / #E5C07B yellow |
+| `nested array` | Arrays containing arrays | #4EC9B0 teal / #E5C07B yellow |
+| `boxed array` | Any value inside a uniform array | #4EC9B0 teal / #E5C07B yellow |
+| `namespace` | Grouping of names and functions | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `⍴` | Built-in function | Shape of an array, or reshape | #DCDCAA yellow / #61AFEF blue |
+| `⍳` | Built-in function | Generate indices | #DCDCAA yellow / #61AFEF blue |
+| `⍋ / ⍒` | Built-in function | Grade up and down for sorting | #DCDCAA yellow / #61AFEF blue |
+| `⌈ / ⌊` | Built-in function | Ceiling and floor | #DCDCAA yellow / #61AFEF blue |
+| `+/` | Built-in function | Sum of a vector | #DCDCAA yellow / #61AFEF blue |
+| `⍕` | Built-in function | Format a number as text | #DCDCAA yellow / #61AFEF blue |
+| `⍎` | Built-in function | Execute a character vector as code | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -14134,8 +14348,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/ |
 
 ## Colour key
@@ -14271,6 +14485,56 @@ AppleScript reads like English but is strict about phrasing. Apple is de-emphasi
 | `{"a", "b"}` | List | #569CD6 blue / #D19A66 orange |
 | `{key:value}` | Record | #569CD6 blue / #D19A66 orange |
 | `missing value` | No value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole numbers | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Named properties | #4EC9B0 teal / #E5C07B yellow |
+| `alias` | Reference to a file | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+| `missing value` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `beep` | Built-in function | Play the system alert | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `choose file` | Built-in function | Prompt for a file | #DCDCAA yellow / #61AFEF blue |
+| `current date` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display dialog` | Built-in function | Show a dialog box | #DCDCAA yellow / #61AFEF blue |
+| `display notification` | Built-in function | Show a notification | #DCDCAA yellow / #61AFEF blue |
+| `do shell script` | Built-in function | Run a shell command | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `text item delimiters` | Built-in function | Join or split text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -14598,8 +14862,8 @@ Memory operands (`(%rdi)`, `[rax+8]`) and immediates (`$1`, `0x10`) are the toke
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 9 |
 | Official reference | https://www.autohotkey.com/docs/v2/ |
 
 ## Colour key
@@ -14730,6 +14994,56 @@ AutoHotkey v2 is a modern expression-based language; v1 scripts are not compatib
 | `{a: 1}` | Object literal | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | Array literal | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text, UTF-16 internally | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Associative array or class instance | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Integer-keyed object | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value object | #4EC9B0 teal / #E5C07B yellow |
+| `Buffer` | Raw memory block | #4EC9B0 teal / #E5C07B yellow |
+| `VarRef` | Reference to another variable | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InputBox` | Built-in function | Prompt for text | #DCDCAA yellow / #61AFEF blue |
+| `InStr` | Built-in function | Find a substring | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MsgBox` | Built-in function | Show a message box | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Sleep` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+| `StrLen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+| `StrReplace` | Built-in function | Replace text | #DCDCAA yellow / #61AFEF blue |
+| `SubStr` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -14776,8 +15090,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 9 |
 | Official reference | https://www.gnu.org/software/gawk/manual/ |
 
 ## Colour key
@@ -14934,6 +15248,52 @@ An AWK program is a set of `pattern { action }` rules applied to every input lin
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `(empty)` | Uninitialised variables are empty and zero | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | IEEE-754 double, the only numeric type | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Associative array, keyed by string | #4EC9B0 teal / #E5C07B yellow |
+| `uninitialised` | Acts as both 0 and empty string | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `index` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `int` | Built-in function | Truncate to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a string or array | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `match` | Built-in function | Regex match position | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `split` | Built-in function | Split into an array | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+| `sub / gsub` | Built-in function | Replace first or all matches | #DCDCAA yellow / #61AFEF blue |
+| `substr` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tolower / toupper` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -14975,7 +15335,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 10 |
 | Number / literal forms | 8 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://ballerina.io/learn/ |
 
 ## Colour key
@@ -15126,6 +15486,42 @@ Ballerina is built for integration: network clients, services and JSON/XML types
 | `record` | Structural type | #4EC9B0 teal / #E5C07B yellow |
 | `map<T>` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `error` | Failure with detail | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `decimal:fromString` | Built-in function | Text to exact decimal | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `float:fromString` | Built-in function | Text to float | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int:fromString` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `io:println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `io:readln` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lang.string:trim` | Built-in function | Remove surrounding spaces | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string:join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `string:length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -15454,8 +15850,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://en.wikipedia.org/wiki/BASIC |
 
 ## Colour key
@@ -15594,6 +15990,62 @@ Classic BASIC used line numbers and `GOTO`. Modern dialects (FreeBASIC, QB64, BB
 | `0.18` | Floating point | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, dialect dependent width | #4EC9B0 teal / #E5C07B yellow |
+| `SINGLE / DOUBLE` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `VARIANT` | Any type, in later dialects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ABS / SQR` | Built-in function | Absolute value and square root | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHR$ / ASC` | Built-in function | Character and code point | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INT / FIX` | Built-in function | Round down and truncate | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEFT$ / RIGHT$` | Built-in function | Substring from either end | #DCDCAA yellow / #61AFEF blue |
+| `LEN` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MID$` | Built-in function | Substring from a position | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RND` | Built-in function | Pseudo-random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `STR$ / VAL` | Built-in function | Number to text and back | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -15634,8 +16086,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands |
 
 ## Colour key
@@ -15750,6 +16202,50 @@ Batch is the cmd.exe script language. Quoting and variable expansion are the two
 | `%1 %2` | Positional parameters | #569CD6 blue / #D19A66 orange |
 | `%~dp0` | Directory of the script | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only type; everything is text | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | 32-bit signed, only inside set /a | #4EC9B0 teal / #E5C07B yellow |
+| `environment variable` | Named string in the environment | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `call` | Built-in function | Run another script | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+| `exit /b` | Built-in function | Return with an exit code | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `findstr` | Built-in function | Search text with patterns | #DCDCAA yellow / #61AFEF blue |
+| `for /f` | Built-in function | Parse command output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set /a` | Built-in function | Integer arithmetic | #DCDCAA yellow / #61AFEF blue |
+| `set /p` | Built-in function | Prompt for input | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `timeout` | Built-in function | Pause for a number of seconds | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -15794,8 +16290,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 5 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 6 |
 | Official reference | https://en.wikipedia.org/wiki/Befunge |
 
 ## Colour key
@@ -15880,6 +16376,28 @@ Befunge is two-dimensional: the instruction pointer moves right, left, up or dow
 | `32` | Space character code | #569CD6 blue / #D19A66 orange |
 | `10` | Newline character code | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Stack cell, the only type | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Pushed as its code point in string mode | #4EC9B0 teal / #E5C07B yellow |
+| `playfield cell` | One byte of the 2D grid | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `.` | Built-in function | Output an integer | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Output a character | #DCDCAA yellow / #61AFEF blue |
+| `&` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `~` | Built-in function | Read a character | #DCDCAA yellow / #61AFEF blue |
+| `:` | Built-in function | Duplicate the top value | #DCDCAA yellow / #61AFEF blue |
+| `\` | Built-in function | Swap the top two values | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -15918,8 +16436,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 15 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 9 |
 | Official reference | https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/ |
 
 ## Colour key
@@ -16031,6 +16549,65 @@ Bicep compiles to Azure Resource Manager JSON templates. It is declarative: you 
 | `[]` | Empty array | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty object | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text with interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `int` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Named properties | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `resource` | A declared Azure resource | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `concat` | Built-in function | Join strings or arrays | #DCDCAA yellow / #61AFEF blue |
+| `contains` | Built-in function | Membership test | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `resourceGroup` | Built-in function | Current resource group | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `substring` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `toLower / toUpper` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `union` | Built-in function | Merge objects or arrays | #DCDCAA yellow / #61AFEF blue |
+| `utcNow` | Built-in function | Current UTC time | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -16075,8 +16652,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 8 |
 | Operators and punctuation | 3 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 2 |
+| Built-ins listed | 3 |
 | Official reference | https://en.wikipedia.org/wiki/Brainfuck |
 
 ## Colour key
@@ -16123,6 +16700,24 @@ Brainfuck has exactly eight commands and is Turing complete. It is used to teach
 | `255` | Maximum value before wrapping to 0 | #569CD6 blue / #D19A66 orange |
 | `10` | Newline character, printed with a loop | #569CD6 blue / #D19A66 orange |
 | `256` | Cells are bytes, so values wrap modulo 256 | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `byte cell` | 8-bit value, wraps modulo 256 | #4EC9B0 teal / #E5C07B yellow |
+| `tape` | Array of cells, the only structure | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `.` | Built-in function | Output the current cell | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Read a character into the cell | #DCDCAA yellow / #61AFEF blue |
+| `[ ]` | Built-in function | Loop while the cell is non-zero | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -17040,8 +17635,8 @@ Attributes (`[Obsolete]`) get a decorator colour, and interpolated-string holes 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://book.cairo-lang.org/ |
 
 ## Colour key
@@ -17198,6 +17793,38 @@ Cairo 1 resembles Rust and compiles to a provable instruction set for Starknet. 
 | `"long text"` | Byte array string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `felt252` | Field element, the base type | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u256` | Bounded integers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Growable array | #4EC9B0 teal / #E5C07B yellow |
+| `Span` | Read-only view of an array | #4EC9B0 teal / #E5C07B yellow |
+| `Option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | Ok or Err | #4EC9B0 teal / #E5C07B yellow |
+| `ContractAddress` | Starknet account address | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `array::append` | Built-in function | Add to an array | #DCDCAA yellow / #61AFEF blue |
+| `array::len` | Built-in function | Length of an array | #DCDCAA yellow / #61AFEF blue |
+| `array::new` | Built-in function | Create an empty array | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic!` | Built-in function | Abort the transaction | #DCDCAA yellow / #61AFEF blue |
+| `print!` | Built-in function | Debug output | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -17242,8 +17869,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 5 |
 | Official reference | https://docs.carbon-lang.dev/ |
 
 ## Colour key
@@ -17387,6 +18014,47 @@ Carbon is an experimental successor to C++, not production-ready in 2026. Its de
 | `0.18` | f64 | #569CD6 blue / #D19A66 orange |
 | `"text"` | String literal | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `i8..i128` | Signed integers of fixed width | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u128` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `f16 / f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text type | #4EC9B0 teal / #E5C07B yellow |
+| `array / slice` | Fixed and dynamic sequences | #4EC9B0 teal / #E5C07B yellow |
+| `Optional` | Present or absent value | #4EC9B0 teal / #E5C07B yellow |
+| `choice` | Sum type with payloads | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+| `Allocator.New` | Built-in function | Allocate memory | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Smaller and larger of two values | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Print` | Built-in function | Write to standard output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ReadInt` | Built-in function | Read an integer from input | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -17427,8 +18095,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://chapel-lang.org/docs/ |
 
 ## Colour key
@@ -17588,6 +18256,66 @@ Chapel targets productive parallel programming: `forall` loops and distributed a
 | `0.18` | real | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `real` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex numbers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `range` | Sequence of indices | #4EC9B0 teal / #E5C07B yellow |
+| `domain` | Index set for an array | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Dense or distributed array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `halt` | Built-in function | Stop the program | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max reduce` | Built-in function | Largest value | #DCDCAA yellow / #61AFEF blue |
+| `min / max` | Built-in function | Smaller and larger value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readln` | Built-in function | Read a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum reduce` | Built-in function | Sum a parallel iterator | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `writeln` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+ reduce` | Built-in function | Reduce with addition | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -18240,8 +18968,8 @@ Level numbers (`01`, `05`, `88`) start every data declaration and colour like nu
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://coffeescript.org/ |
 
 ## Colour key
@@ -18390,6 +19118,53 @@ CoffeeScript compiles to JavaScript. It popularised features ES6 later adopted; 
 | `'text'` | Literal single-quoted string | #569CD6 blue / #D19A66 orange |
 | `"#{x}"` | String interpolation | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Ordered list | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Property bag | #4EC9B0 teal / #E5C07B yellow |
+| `Function` | Callable, with arrow syntax | #4EC9B0 teal / #E5C07B yellow |
+| `RegExp` | Regular expression | #4EC9B0 teal / #E5C07B yellow |
+| `null / undefined` | Absence | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `console.log` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSON.stringify` | Built-in function | Value to JSON text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setTimeout` | Built-in function | Run a function later | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -18432,7 +19207,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 9 |
 | Official reference | http://www.lispworks.com/documentation/HyperSpec/Front/index.htm |
 
 ## Colour key
@@ -18587,6 +19362,58 @@ Common Lisp is the ANSI-standardised Lisp: CLOS for objects, conditions for erro
 | `hash-table` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `class` | CLOS class | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Join lists | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `car / cdr` | Built-in function | First element and the rest | #DCDCAA yellow / #61AFEF blue |
+| `cons` | Built-in function | Prepend an element | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `mapcar` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reduce` | Built-in function | Fold a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sort` | Built-in function | Sort a sequence | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -18634,8 +19461,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://coq.inria.fr/ |
 
 ## Colour key
@@ -18787,6 +19614,55 @@ Coq (Rocq) is a proof assistant: you state a theorem and build a proof term that
 | `Q` | Rational type from QArith | #569CD6 blue / #D19A66 orange |
 | `"text"` | String literal | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Prop` | Types of propositions, proofs live here | #4EC9B0 teal / #E5C07B yellow |
+| `Set` | Computational types | #4EC9B0 teal / #E5C07B yellow |
+| `Type` | The type of types | #4EC9B0 teal / #E5C07B yellow |
+| `nat` | Natural numbers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+| `prod` | Pair, written A * B | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `apply` | Built-in function | Apply a hypothesis or lemma | #DCDCAA yellow / #61AFEF blue |
+| `auto` | Built-in function | Apply a search tactic | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `induction` | Built-in function | Prove by induction on a term | #DCDCAA yellow / #61AFEF blue |
+| `intros` | Built-in function | Introduce hypotheses into the goal | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lia` | Built-in function | Solve linear integer arithmetic | #DCDCAA yellow / #61AFEF blue |
+| `lra` | Built-in function | Solve linear real arithmetic | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reflexivity` | Built-in function | Close a goal that is equal to itself | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `simpl` | Built-in function | Simplify the goal | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -19189,8 +20065,8 @@ Templates and `::` scope resolution dominate C++ visual texture. `->` return typ
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://crystal-lang.org/reference/ |
 
 ## Colour key
@@ -19349,6 +20225,61 @@ Crystal is Ruby-like syntax with global type inference and native compilation. U
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `#{x}` | Interpolation | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int32 / Int64` | Signed integers | #4EC9B0 teal / #E5C07B yellow |
+| `UInt8..UInt64` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `Float32 / Float64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `Array / Hash / Set` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Tuple / NamedTuple` | Fixed groups | #4EC9B0 teal / #E5C07B yellow |
+| `Nil` | Absence, part of a union | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `exit` | Built-in function | End the program | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `gets` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `puts` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `raise` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+| `rand` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sleep` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+| `spawn` | Built-in function | Run a fiber concurrently | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `typeof` | Built-in function | Compile-time type of an expression | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -19398,8 +20329,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 15 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 7 |
 | Official reference | https://www.w3.org/Style/CSS/ |
 
 ## Colour key
@@ -19563,6 +20494,59 @@ CSS describes how markup looks. The hard part is not syntax but the cascade: spe
 | `rgb(11 110 79)` | Functional colour | #569CD6 blue / #D19A66 orange |
 | `var(--brand)` | Custom property reference | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `length` | px, rem, em, %, vh, vw | #4EC9B0 teal / #E5C07B yellow |
+| `color` | hex, rgb, hsl, oklch, named | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Unitless numeric value | #4EC9B0 teal / #E5C07B yellow |
+| `angle` | deg, rad, turn | #4EC9B0 teal / #E5C07B yellow |
+| `time` | s, ms | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Quoted text | #4EC9B0 teal / #E5C07B yellow |
+| `url` | Resource reference | #4EC9B0 teal / #E5C07B yellow |
+| `custom property` | Value stored in --name | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `calc()` | Built-in function | Arithmetic in a value | #DCDCAA yellow / #61AFEF blue |
+| `clamp()` | Built-in function | Constrain a value between bounds | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `env()` | Built-in function | Read a device environment value | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min() / max()` | Built-in function | Smaller or larger of two values | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `rgb() / hsl()` | Built-in function | Build a colour | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `url()` | Built-in function | Reference a resource | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `var()` | Built-in function | Read a custom property | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -19610,8 +20594,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 11 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://dlang.org/spec/spec.html |
 
 ## Colour key
@@ -19745,6 +20729,60 @@ D is a cleaner C++ with modules instead of headers, built-in dynamic arrays and 
 | `"text"` | Immutable string | #569CD6 blue / #D19A66 orange |
 | ``raw`` | Wysiwyg string | #569CD6 blue / #D19A66 orange |
 | `r"raw"` | Raw string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `byte / ubyte` | 8-bit | #4EC9B0 teal / #E5C07B yellow |
+| `short / int / long` | 16, 32, 64-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `float / double / real` | Floating point, real is 80-bit on x86 | #4EC9B0 teal / #E5C07B yellow |
+| `char / wchar / dchar` | UTF-8, UTF-16, UTF-32 code units | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable array of char | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Slice, pointer plus length | #4EC9B0 teal / #E5C07B yellow |
+| `class / struct` | Reference and value types | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `array / sort` | Built-in function | Copy to array and sort | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Smaller and larger value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readln` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to!` | Built-in function | Convert between types | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `writefln` | Built-in function | Formatted print | #DCDCAA yellow / #61AFEF blue |
+| `writeln` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -20164,8 +21202,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 17 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 5 |
 | Official reference | https://souffle-lang.github.io/ |
 
 ## Colour key
@@ -20275,6 +21313,49 @@ Datalog is a restricted logic language: rules over relations, evaluated to a fix
 | `"text"` | Symbol, a string | #569CD6 blue / #D19A66 orange |
 | `(empty)` | Uninitialised variable, unifies with anything | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer values | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | String values | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating-point values | #4EC9B0 teal / #E5C07B yellow |
+| `unsigned` | Non-negative integers in Souffle | #4EC9B0 teal / #E5C07B yellow |
+| `relation` | A set of tuples, the only structure | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Aggregate the number of matches | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `input` | Built-in function | Load a relation from outside | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Aggregate smallest and largest | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `output` | Built-in function | Export a relation | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum` | Built-in function | Aggregate a numeric total | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -20313,8 +21394,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 16 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.dhall-lang.org/ |
 
 ## Colour key
@@ -20429,6 +21510,51 @@ Dhall is a typed, total configuration language: every program terminates, and im
 | `True/False` | Bool | #569CD6 blue / #D19A66 orange |
 | `{=}` | Empty record | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Natural` | Non-negative integer | #4EC9B0 teal / #E5C07B yellow |
+| `Integer` | Signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Homogeneous sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Optional` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Union` | One of several alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List/fold` | Built-in function | Fold a list into a value | #DCDCAA yellow / #61AFEF blue |
+| `List/length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `List/map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `merge` | Built-in function | Handle a union value | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Optional/fold` | Built-in function | Handle a present or absent value | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text/concat` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+| `Text/replace` | Built-in function | Replace a substring | #DCDCAA yellow / #61AFEF blue |
+| `toMap` | Built-in function | Convert a record to a map | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -20469,8 +21595,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 7 |
 | Official reference | https://www.eiffel.org/doc |
 
 ## Colour key
@@ -20603,6 +21729,60 @@ Eiffel introduced Design by Contract: `require` preconditions, `ensure` postcond
 | `"text"` | STRING | #569CD6 blue / #D19A66 orange |
 | `'A'` | CHARACTER | #569CD6 blue / #D19A66 orange |
 | `True/False` | BOOLEAN | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, 32 or 64-bit | #4EC9B0 teal / #E5C07B yellow |
+| `NATURAL` | Non-negative integers | #4EC9B0 teal / #E5C07B yellow |
+| `REAL / DOUBLE` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `CHARACTER` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Growable text | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `LINKED_LIST` | Linked sequence | #4EC9B0 teal / #E5C07B yellow |
+| `HASH_TABLE` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `deep_clone` | Built-in function | Copy an object and its contents | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `io.put_string` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+| `io.read_line` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `out` | Built-in function | Text representation of an object | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write to standard output | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to_integer` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -20933,8 +22113,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://guide.elm-lang.org/ |
 
 ## Colour key
@@ -21091,6 +22271,51 @@ Elm is purely functional and compiles to JavaScript. There are no run-time excep
 | `True/False` | Bool | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One Unicode character | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed, for fast random access | #4EC9B0 teal / #E5C07B yellow |
+| `Dict / Set` | Key-value and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.log` | Built-in function | Print a value during development | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `List.foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Maybe.withDefault` | Built-in function | Fallback for an absent value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.join` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+| `String.split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+| `String.toInt` | Built-in function | Parse an integer | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -21139,8 +22364,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.gnu.org/software/emacs/manual/html_node/elisp/ |
 
 ## Colour key
@@ -21257,6 +22482,72 @@ Emacs Lisp is the extension language of GNU Emacs: buffers, windows and keymaps 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `?A` | Character literal | #569CD6 blue / #D19A66 orange |
 | `t / nil` | True and false | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number, 62-bit fixnum then bignum | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, mutable | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Named object, often a variable | #4EC9B0 teal / #E5C07B yellow |
+| `cons` | Pair, the list cell | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `hash-table` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `buffer` | Editable text container | #4EC9B0 teal / #E5C07B yellow |
+| `marker` | Position that moves with edits | #4EC9B0 teal / #E5C07B yellow |
+| `window / frame` | Display structures | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `buffer-string` | Built-in function | Contents of the buffer | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `insert` | Built-in function | Insert text at point | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `message` | Built-in function | Print in the echo area | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `point / goto-char` | Built-in function | Read and move the cursor | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read-string` | Built-in function | Parse a Lisp expression | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-match` | Built-in function | Regex search in a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -21597,8 +22888,8 @@ Atoms (`ok`, `error`) are a distinct token and usually colour like constants. `-
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://openeuphoria.org/ |
 
 ## Colour key
@@ -21738,6 +23029,61 @@ Euphoria has one compound type (the sequence) and an atom, with optional type ch
 | `{1, 2, 3}` | Sequence literal | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty sequence | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `atom` | A single number | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Array of atoms or nested sequences | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Whole number, 32-bit | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Either an atom or a sequence | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Position of a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `gets` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `puts` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `repeat` | Built-in function | Build a repeated sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sprintf` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -21782,8 +23128,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 9 |
 | Official reference | https://learn.microsoft.com/en-us/dotnet/fsharp/ |
 
 ## Colour key
@@ -21941,6 +23287,59 @@ F# is functional-first on .NET: immutable by default, pipelines with `|>`, discr
 | `"""text"""` | Triple-quoted string | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char / string` | Character and text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable linked list | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `seq` | Lazy sequence | #4EC9B0 teal / #E5C07B yellow |
+| `option / result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `record / union` | Named fields and alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `failwith` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+| `fst / snd` | Built-in function | First and second of a pair | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `id` | Built-in function | Identity function | #DCDCAA yellow / #61AFEF blue |
+| `ignore` | Built-in function | Discard a returned value | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printfn` | Built-in function | Formatted print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Seq.filter` | Built-in function | Filter a sequence | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+| `string` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -21987,8 +23386,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.factorcode.org/ |
 
 ## Colour key
@@ -22133,6 +23532,66 @@ Factor is a stack language: words consume and produce values on a stack, and quo
 | `f` | Float literal suffix | #569CD6 blue / #D19A66 orange |
 | `t / f` | True and false | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `fixnum / bignum` | Integers, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `ratio` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `array / vector` | Fixed and growable sequences | #4EC9B0 teal / #E5C07B yellow |
+| `quotation` | Function literal | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group of values | #4EC9B0 teal / #E5C07B yellow |
+| `hashtable` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `drop` | Built-in function | Discard the top value | #DCDCAA yellow / #61AFEF blue |
+| `dup` | Built-in function | Duplicate the top value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a quotation to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reduce` | Built-in function | Fold a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `swap` | Built-in function | Exchange the top two values | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -22179,8 +23638,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://fishshell.com/docs/current/ |
 
 ## Colour key
@@ -22312,6 +23771,56 @@ Fish is a friendly interactive shell, deliberately not POSIX-compatible. Scripts
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
 | `$var` | Variable expansion | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only value type | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Variables can hold several values | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Only inside math | #4EC9B0 teal / #E5C07B yellow |
+| `status code` | 0 to 255 from the last command | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `contains` | Built-in function | Membership test | #DCDCAA yellow / #61AFEF blue |
+| `count` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `math` | Built-in function | Evaluate an arithmetic expression | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set` | Built-in function | Assign a variable | #DCDCAA yellow / #61AFEF blue |
+| `string` | Built-in function | String manipulation commands | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -22359,8 +23868,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://forth-standard.org/ |
 
 ## Colour key
@@ -22513,6 +24022,57 @@ Forth is a stack machine you program by defining words. The compiler is part of 
 | `TRUE / FALSE` | Flag values, often -1 and 0 | #569CD6 blue / #D19A66 orange |
 | `." text"` | Printed string | #569CD6 blue / #D19A66 orange |
 | `S" text"` | String pushed as an address and length | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `cell` | One machine word, usually 64-bit | #4EC9B0 teal / #E5C07B yellow |
+| `double cell` | Two cells for wide values | #4EC9B0 teal / #E5C07B yellow |
+| `flag` | Cell holding true (often -1) or false (0) | #4EC9B0 teal / #E5C07B yellow |
+| `address` | Pointer into memory | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Address plus length on the stack | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ALLOT` | Built-in function | Reserve memory | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DUP / DROP` | Built-in function | Duplicate or discard the top value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `EMIT` | Built-in function | Print one character | #DCDCAA yellow / #61AFEF blue |
+
+### K
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `KEY` | Built-in function | Read one character | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SWAP / OVER` | Built-in function | Reorder the stack | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `."` | Built-in function | Print a string | #DCDCAA yellow / #61AFEF blue |
+| `.` | Built-in function | Print a number | #DCDCAA yellow / #61AFEF blue |
+| `@ / !` | Built-in function | Fetch from and store to memory | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -22862,7 +24422,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 15 |
 | Number / literal forms | 10 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/ |
 
 ## Colour key
@@ -23046,6 +24606,47 @@ GDScript is Godot's built-in language: Python-like syntax, a script per node, an
 | `Node` | Base of the scene tree | #4EC9B0 teal / #E5C07B yellow |
 | `Resource` | Serialisable data object | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs / min / max` | Built-in function | Numeric helpers | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int / float` | Built-in function | Convert numbers | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `preload / load` | Built-in function | Load a resource | #DCDCAA yellow / #61AFEF blue |
+| `print` | Built-in function | Write to the output panel | #DCDCAA yellow / #61AFEF blue |
+| `push_error` | Built-in function | Report an error | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -23098,7 +24699,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 10 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://gleam.run/documentation/ |
 
 ## Colour key
@@ -23233,6 +24834,42 @@ Gleam is a small statically typed language on the Erlang VM and JavaScript. Ther
 | `BitArray` | Raw bytes | #4EC9B0 teal / #E5C07B yellow |
 | `Nil` | No value | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `int.to_string` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `io.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `list.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `result.map` | Built-in function | Transform a successful value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -23282,7 +24919,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf |
 
 ## Colour key
@@ -23448,6 +25085,52 @@ GLSL runs on the GPU: a vertex shader transforms geometry and a fragment shader 
 | `mat3 / mat4` | Matrices | #4EC9B0 teal / #E5C07B yellow |
 | `sampler2D` | Texture handle | #4EC9B0 teal / #E5C07B yellow |
 | `struct` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clamp` | Built-in function | Constrain a value | #DCDCAA yellow / #61AFEF blue |
+| `cross` | Built-in function | Cross product of two 3D vectors | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product of two vectors | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Magnitude of a vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `mix` | Built-in function | Linear interpolation | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector in the same direction | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `smoothstep` | Built-in function | Smooth interpolation between edges | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `texture` | Built-in function | Sample a texture | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -23895,8 +25578,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 5 |
 | Official reference | https://spec.graphql.org/ |
 
 ## Colour key
@@ -24014,6 +25697,44 @@ GraphQL is a typed query language for APIs: the client asks for exactly the fiel
 | `[1, 2]` | List value | #569CD6 blue / #D19A66 orange |
 | `{a: 1}` | Input object | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Signed 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `ID` | Unique identifier, serialised as a string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered sequence of a type | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Enum` | One of a fixed set | #4EC9B0 teal / #E5C07B yellow |
+| `Input` | Object used as an argument | #4EC9B0 teal / #E5C07B yellow |
+| `Interface / Union` | Shared or alternative types | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `include` | Built-in function | Directive to include a field conditionally | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `__schema` | Built-in function | Introspect the whole schema | #DCDCAA yellow / #61AFEF blue |
+| `skip` | Built-in function | Directive to omit a field | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `__type` | Built-in function | Introspect one type | #DCDCAA yellow / #61AFEF blue |
+| `__typename` | Built-in function | Name of the concrete type | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -24055,8 +25776,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://groovy-lang.org/documentation.html |
 
 ## Colour key
@@ -24195,6 +25916,60 @@ Groovy is a dynamic JVM language that reads like concise Java. It is the languag
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
 | `${x}` | Interpolation | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int / long` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `BigInteger` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `BigDecimal` | Exact decimal, the default for literals | #4EC9B0 teal / #E5C07B yellow |
+| `double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `String / GString` | Text, interpolated when double-quoted | #4EC9B0 teal / #E5C07B yellow |
+| `List / Map / Set` | Collections with closure methods | #4EC9B0 teal / #E5C07B yellow |
+| `Range` | Sequence between two values | #4EC9B0 teal / #E5C07B yellow |
+| `Closure` | Callable block | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `collect` | Built-in function | Transform elements | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `each` | Built-in function | Iterate a collection | #DCDCAA yellow / #61AFEF blue |
+| `evaluate` | Built-in function | Evaluate a string as code | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `findAll` | Built-in function | Filter elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inject` | Built-in function | Fold a collection | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JsonOutput.toJson` | Built-in function | Build JSON | #DCDCAA yellow / #61AFEF blue |
+| `JsonSlurper().parseText` | Built-in function | Parse JSON | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -24240,7 +26015,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 13 |
 | Number / literal forms | 9 |
 | Data types | 12 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.hhvm.com/hack/ |
 
 ## Colour key
@@ -24399,6 +26174,42 @@ Hack is a typed dialect of PHP running on HHVM. It interoperates with existing P
 | `shape` | Fixed-field record | #4EC9B0 teal / #E5C07B yellow |
 | `?T` | Nullable T | #4EC9B0 teal / #E5C07B yellow |
 | `nonnull` | Non-null variant | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `idx` | Built-in function | Safe nested array access | #DCDCAA yellow / #61AFEF blue |
+| `invariant` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+| `invariant_violation` | Built-in function | Raise an invariant error | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `json_decode` | Built-in function | JSON to value | #DCDCAA yellow / #61AFEF blue |
+| `json_encode` | Built-in function | Value to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `strlen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -24746,8 +26557,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 33 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://haxe.org/manual/ |
 
 ## Colour key
@@ -24916,6 +26727,51 @@ Haxe compiles one codebase to JavaScript, C++, C#, Java, Python, PHP, Lua and mo
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 | `null` | No value | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 32-bit integer on most targets | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Growable list | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value collection | #4EC9B0 teal / #E5C07B yellow |
+| `Dynamic` | No static checking | #4EC9B0 teal / #E5C07B yellow |
+| `Null<T>` | Nullable wrapper on static targets | #4EC9B0 teal / #E5C07B yellow |
+| `Enum` | Algebraic type with constructors | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Lambda.filter` | Built-in function | Filter an iterable | #DCDCAA yellow / #61AFEF blue |
+| `Lambda.map` | Built-in function | Transform an iterable | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Std.parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `Std.parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `Std.string` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `throw` | Built-in function | Throw a value | #DCDCAA yellow / #61AFEF blue |
+| `trace` | Built-in function | Print to the debug console | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -24963,8 +26819,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 22 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.hashicorp.com/terraform/language |
 
 ## Colour key
@@ -25100,6 +26956,54 @@ HCL is HashiCorp's declarative configuration language. Terraform compares your d
 | `[]` | Empty list | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty map | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text, with ${} interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list / tuple` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `map / object` | Named values | #4EC9B0 teal / #E5C07B yellow |
+| `set` | Unique unordered values | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `file` | Built-in function | Read a file at plan time | #DCDCAA yellow / #61AFEF blue |
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `jsonencode` | Built-in function | Value to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `lookup` | Built-in function | Read a map key with a default | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `merge` | Built-in function | Merge maps | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `split` | Built-in function | Split text into a list | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -25146,7 +27050,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl |
 
 ## Colour key
@@ -25285,6 +27189,52 @@ HLSL is Microsoft's shading language for DirectX. It looks like C with vector ma
 | `Texture2D` | Texture | #4EC9B0 teal / #E5C07B yellow |
 | `SamplerState` | Sampling configuration | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clip` | Built-in function | Discard the pixel if negative | #DCDCAA yellow / #61AFEF blue |
+| `cross` | Built-in function | Cross product | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lerp` | Built-in function | Linear interpolation | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pow` | Built-in function | Raise to a power | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `saturate` | Built-in function | Clamp between 0 and 1 | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tex2D` | Built-in function | Sample a 2D texture | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -25326,8 +27276,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 6 |
 | Official reference | https://html.spec.whatwg.org/ |
 
 ## Colour key
@@ -25462,6 +27412,45 @@ HTML is markup, not a programming language: it describes structure and meaning. 
 | `width="100"` | Pixel attribute | #569CD6 blue / #D19A66 orange |
 | `lang="hi"` | Declares the content language | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `element` | A node with a tag, attributes and children | #4EC9B0 teal / #E5C07B yellow |
+| `attribute` | Name-value pair on an element | #4EC9B0 teal / #E5C07B yellow |
+| `text node` | Character data | #4EC9B0 teal / #E5C07B yellow |
+| `document` | The root of the DOM tree | #4EC9B0 teal / #E5C07B yellow |
+| `fragment` | A detached group of nodes | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&amp;` | Built-in function | Escape an ampersand | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&lt; / &gt;` | Built-in function | Escape angle brackets | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&nbsp;` | Built-in function | Non-breaking space | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `&#8377;` | Built-in function | Rupee sign entity | #DCDCAA yellow / #61AFEF blue |
+| `<br>` | Built-in function | Line break | #DCDCAA yellow / #61AFEF blue |
+| `<hr>` | Built-in function | Thematic break | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -25507,8 +27496,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://idris2.readthedocs.io/ |
 
 ## Colour key
@@ -25648,6 +27637,68 @@ Idris has dependent types: a type can depend on a value, so the compiler can pro
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `Z` | Integer type from Data.ZZ | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Fixed-width integer | #4EC9B0 teal / #E5C07B yellow |
+| `Integer` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Nat` | Natural numbers | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Vect` | Length-indexed vector | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `IO` | Effectful computation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `believe_me` | Built-in function | Unsafe cast, for proofs you cannot state | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cast` | Built-in function | Convert between numeric types | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a list or vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLn` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+| `putStrLn` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `the` | Built-in function | Give an explicit type to an expression | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -25694,8 +27745,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 6 |
 | Official reference | https://iolanguage.org/ |
 
 ## Colour key
@@ -25847,6 +27898,46 @@ Io is a minimal prototype-based language: everything is a message send, and obje
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `Sequence` | String builder | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `Sequence` | Immutable string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value collection | #4EC9B0 teal / #E5C07B yellow |
+| `Block` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Everything, by cloning | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list` | Built-in function | Create a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map clone` | Built-in function | Create a map | #DCDCAA yellow / #61AFEF blue |
+| `method` | Built-in function | Define a method on an object | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a value | #DCDCAA yellow / #61AFEF blue |
+| `println` | Built-in function | Write a value with a newline | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -25890,8 +27981,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 9 |
 | Official reference | https://www.jsoftware.com/ |
 
 ## Colour key
@@ -25992,6 +28083,39 @@ J is APL's ASCII descendant: array operations written as short, right-to-left ex
 | `'text'` | Character vector | #569CD6 blue / #D19A66 orange |
 | `a. ` | Alphabet, all byte values | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `noun` | Array of any rank | #4EC9B0 teal / #E5C07B yellow |
+| `verb` | Function on arrays | #4EC9B0 teal / #E5C07B yellow |
+| `adverb` | Modifier of a verb | #4EC9B0 teal / #E5C07B yellow |
+| `conjunction` | Combines two verbs | #4EC9B0 teal / #E5C07B yellow |
+| `box` | Array holding any value | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Text as a character array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `i.` | Built-in function | Integers from zero | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+/` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+| `*/` | Built-in function | Product of a list | #DCDCAA yellow / #61AFEF blue |
+| `+/ % #` | Built-in function | Mean, the classic idiom | #DCDCAA yellow / #61AFEF blue |
+| `#` | Built-in function | Count items or shape | #DCDCAA yellow / #61AFEF blue |
+| `\|.` | Built-in function | Reverse | #DCDCAA yellow / #61AFEF blue |
+| `~.` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+| `{` | Built-in function | Index or select | #DCDCAA yellow / #61AFEF blue |
+| `;` | Built-in function | Link boxed values | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -26033,8 +28157,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://janet-lang.org/docs/ |
 
 ## Colour key
@@ -26188,6 +28312,67 @@ Janet is a small Lisp built for embedding: fast start-up, a single binary, PEG p
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `@[1 2]` | Mutable array | #569CD6 blue / #D19A66 orange |
 | `{:a 1}` | Table | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | 64-bit integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable byte string | #4EC9B0 teal / #E5C07B yellow |
+| `symbol / keyword` | Interned names | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Mutable hash map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Immutable hash map | #4EC9B0 teal / #E5C07B yellow |
+| `buffer` | Mutable byte buffer | #4EC9B0 teal / #E5C07B yellow |
+| `fiber` | Coroutine | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Transform a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a value | #DCDCAA yellow / #61AFEF blue |
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string/format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `table/get` | Built-in function | Read a table key | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -27451,8 +29636,8 @@ Broadcasting dots (`.+`, `.*`) are operators that change the meaning of an expre
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://en.wikipedia.org/wiki/K_(programming_language) |
 
 ## Colour key
@@ -27520,6 +29705,34 @@ K is an extremely terse array language built for speed on in-memory data. Its de
 | ``a`b`c` | Symbol vector | #569CD6 blue / #D19A66 orange |
 | `"text"` | Character vector | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | 64-bit whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name, backtick prefixed | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered vector of one type | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Keys mapped to values | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Columnar dictionary of vectors | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+/` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+| `#` | Built-in function | Count items | #DCDCAA yellow / #61AFEF blue |
+| `!` | Built-in function | Enumerate | #DCDCAA yellow / #61AFEF blue |
+| `?` | Built-in function | Distinct values | #DCDCAA yellow / #61AFEF blue |
+| `_` | Built-in function | Drop items or floor a number | #DCDCAA yellow / #61AFEF blue |
+| `$` | Built-in function | Format a value as text | #DCDCAA yellow / #61AFEF blue |
+| `\|` | Built-in function | Reverse | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Join lists | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -27558,8 +29771,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://koka-lang.github.io/koka/doc/index.html |
 
 ## Colour key
@@ -27682,6 +29895,71 @@ Koka tracks effects in types: a function declares whether it throws, reads state
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | List | #569CD6 blue / #D19A66 orange |
 | `Nil` | Unit value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Immutable indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `maybe` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `either` | Left or Right | #4EC9B0 teal / #E5C07B yellow |
+| `effect` | A declared capability | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `catch` | Built-in function | Handle an exception | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int/parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `throw` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -28087,8 +30365,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ni.com/docs/ |
 
 ## Colour key
@@ -28211,6 +30489,72 @@ LabVIEW is a graphical dataflow language: nodes connected by wires, where data f
 | `FXP` | Fixed-point, exact, for FPGA targets | #569CD6 blue / #D19A66 orange |
 | `T / F` | Boolean true and false | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `DBL` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `SGL` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `I32 / U32` | 32-bit signed and unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `I16 / U8` | Narrower integers | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection of one type | #4EC9B0 teal / #E5C07B yellow |
+| `Cluster` | Grouped mixed values | #4EC9B0 teal / #E5C07B yellow |
+| `Variant` | Any type at run time | #4EC9B0 teal / #E5C07B yellow |
+| `Waveform` | Time-series data with timing info | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array Size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Build Array` | Built-in function | Combine values into an array | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Concatenate Strings` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format Into String` | Built-in function | Build formatted text | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Index Array` | Built-in function | Read one element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Mean` | Built-in function | Average of an array | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Tick Count` | Built-in function | Milliseconds since start | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Wait (ms)` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -28257,8 +30601,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.plcopen.org/ |
 
 ## Colour key
@@ -28387,6 +30731,65 @@ Ladder logic draws relay circuits: rungs with contacts and coils, scanned top to
 | `0 / 1` | Boolean FALSE and TRUE | #569CD6 blue / #D19A66 orange |
 | `32767` | Maximum INT on a 16-bit PLC | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `BOOL` | Bit, true or false | #4EC9B0 teal / #E5C07B yellow |
+| `INT` | 16-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `DINT` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `TIMER` | Timer structure | #4EC9B0 teal / #E5C07B yellow |
+| `COUNTER` | Counter structure | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection of a type | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ADD / SUB / MUL / DIV` | Built-in function | Arithmetic instructions | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CTU / CTD` | Built-in function | Count up and count down | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GRT / LES / EQU` | Built-in function | Comparison instructions | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSR` | Built-in function | Jump to a subroutine | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MOV` | Built-in function | Move a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RES` | Built-in function | Reset a timer or counter | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TOF` | Built-in function | Timer off delay | #DCDCAA yellow / #61AFEF blue |
+| `TON` | Built-in function | Timer on delay | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -28430,8 +30833,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://lean-lang.org/documentation/ |
 
 ## Colour key
@@ -28590,6 +30993,61 @@ Lean is a proof assistant and a fast functional language. Lean 4 is used for bot
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `True/False` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Natural numbers, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Integers | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Persistent indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `Option / Except` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `Prop` | Propositions and proofs | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `#check` | Built-in function | Show the type of an expression | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `#eval` | Built-in function | Evaluate an expression | #DCDCAA yellow / #61AFEF blue |
+| `exact` | Built-in function | Close the goal with a term | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `intro` | Built-in function | Introduce a hypothesis | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `omega` | Built-in function | Solve linear arithmetic goals | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `rfl` | Built-in function | Close a goal by reflexivity | #DCDCAA yellow / #61AFEF blue |
+| `rw` | Built-in function | Rewrite using an equality | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `simp` | Built-in function | Simplify the goal with rewrite rules | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -28633,8 +31091,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://shopify.github.io/liquid/ |
 
 ## Colour key
@@ -28761,6 +31219,64 @@ Liquid is a safe template language: no arbitrary code, only tags and filters. It
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `money` | Shopify filter for currency, use it | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Integer or float | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `nil` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `hash` | Named values, accessed by key | #4EC9B0 teal / #E5C07B yellow |
+| `drop` | Object exposing methods as data | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assign` | Built-in function | Create a variable | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `capture` | Built-in function | Capture output into a variable | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `date` | Built-in function | Format a date | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `money` | Built-in function | Format a price | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `upcase / downcase` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -29131,8 +31647,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 19 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://el.media.mit.edu/logo-foundation/ |
 
 ## Colour key
@@ -29257,6 +31773,56 @@ Logo introduced turtle graphics: commands move a turtle on screen, so children s
 | `360` | Full circle | #569CD6 blue / #D19A66 orange |
 | `:size` | Variable holding a number | #569CD6 blue / #D19A66 orange |
 | `[1 2 3]` | List | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or decimal | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Text token | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection of words and lists | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Indexed collection in some dialects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `first / last` | Built-in function | First and last of a list | #DCDCAA yellow / #61AFEF blue |
+| `forward / back` | Built-in function | Move the turtle | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `make` | Built-in function | Assign a variable | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `repeat` | Built-in function | Repeat a block | #DCDCAA yellow / #61AFEF blue |
+| `right / left` | Built-in function | Turn the turtle | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum / product` | Built-in function | Aggregate a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -29572,7 +32138,7 @@ Indexing starts at 1 and tables are both arrays and maps. `~=` means not equal, 
 | Operators and punctuation | 11 |
 | Number / literal forms | 10 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 9 |
 | Official reference | https://www.mathworks.com/help/matlab/ |
 
 ## Colour key
@@ -29733,6 +32299,53 @@ MATLAB treats the matrix as the fundamental type: `A*B` is matrix multiplication
 | `table` | Tabular data | #4EC9B0 teal / #E5C07B yellow |
 | `categorical` | Categorical data | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `disp` | Built-in function | Display a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Indices matching a condition | #DCDCAA yellow / #61AFEF blue |
+| `fprintf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `linspace` | Built-in function | Evenly spaced vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max / min` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `num2str / str2num` | Built-in function | Convert between text and number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size / length` | Built-in function | Dimensions of an array | #DCDCAA yellow / #61AFEF blue |
+| `sum / mean / median` | Built-in function | Aggregates | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zeros / ones` | Built-in function | Arrays of zeros or ones | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -29780,8 +32393,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://mercurylang.org/ |
 
 ## Colour key
@@ -29908,6 +32521,51 @@ Mercury is a typed, pure logic language: modes and determinism declarations let 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'A'` | character | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Machine-sized integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | yes or no | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `map / set` | Ordered collections | #4EC9B0 teal / #E5C07B yellow |
+| `maybe` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `io.state` | Threaded state for input and output | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.to_string` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `io.nl` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `io.write_int` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `io.write_string` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list.foldl` | Built-in function | Fold a list | #DCDCAA yellow / #61AFEF blue |
+| `list.map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -29956,8 +32614,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.modula2.org/ |
 
 ## Colour key
@@ -30118,6 +32776,47 @@ Modula-2 introduced the module as the unit of encapsulation, separating interfac
 | `'A'` | CHAR | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, an array of CHAR | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, 16 or 32-bit | #4EC9B0 teal / #E5C07B yellow |
+| `CARDINAL` | Non-negative integers | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `LONGREAL` | Double precision | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | TRUE or FALSE | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `RECORD` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `SET` | Bit set of a base type | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to a record | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InOut.ReadInt` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteInt` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteLn` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `InOut.WriteString` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MathLib.sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Storage.ALLOCATE` | Built-in function | Reserve memory | #DCDCAA yellow / #61AFEF blue |
+| `Storage.DEALLOCATE` | Built-in function | Release memory | #DCDCAA yellow / #61AFEF blue |
+| `Strings.Compare` | Built-in function | Compare two strings | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -30162,7 +32861,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 14 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.modular.com/mojo/ |
 
 ## Colour key
@@ -30327,6 +33026,52 @@ Mojo aims to be a superset of Python that is fast enough for AI kernels: `fn` fo
 | `Optional` | Value or None | #4EC9B0 teal / #E5C07B yellow |
 | `DType` | Tensor element type | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs / min / max` | Built-in function | Numeric helpers | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int / float` | Built-in function | Convert numbers | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -30374,8 +33119,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://moonscript.org/reference/ |
 
 ## Colour key
@@ -30506,6 +33251,47 @@ MoonScript compiles to Lua with indentation-based syntax, implicit returns and c
 | `"#{x}"` | Interpolation | #569CD6 blue / #D19A66 orange |
 | `[[text]]` | Long string | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Array, map and object in one | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+| `nil` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ipairs` | Built-in function | Iterate the array part | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pairs` | Built-in function | Iterate all table keys | #DCDCAA yellow / #61AFEF blue |
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `require` | Built-in function | Load a module | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tonumber` | Built-in function | Convert to a number | #DCDCAA yellow / #61AFEF blue |
+| `tostring` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+| `type` | Built-in function | Type name of a value | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -30546,8 +33332,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://internetcomputer.org/docs/current/motoko/main/motoko |
 
 ## Colour key
@@ -30697,6 +33483,58 @@ Motoko runs on the Internet Computer: every contract is an actor with persistent
 | `"text"` | Text, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `true/false` | Bool | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Arbitrary-precision natural number | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `Blob` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `Buffer` | Growable buffer | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Principal` | Identity of a canister or user | #4EC9B0 teal / #E5C07B yellow |
+| `Option / Result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.print` | Built-in function | Print for debugging | #DCDCAA yellow / #61AFEF blue |
+| `Debug.trap` | Built-in function | Abort the canister | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Int.toText` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `Iter.toArray` | Built-in function | Collect an iterator | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Nat.toText` | Built-in function | Natural number to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `Text.size` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -30745,8 +33583,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://move-language.github.io/move/ |
 
 ## Colour key
@@ -30897,6 +33735,53 @@ Move was designed for digital assets: a resource can be moved but not duplicated
 | `b"bytes"` | Hex byte string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `u8 / u64 / u128 / u256` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `address` | Account address | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Growable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields with abilities | #4EC9B0 teal / #E5C07B yellow |
+| `signer` | Authority to act for an address | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abort` | Built-in function | Abort the transaction | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `borrow_global` | Built-in function | Read a resource from storage | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `exists` | Built-in function | Is a resource stored here | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `move_from` | Built-in function | Remove a resource from storage | #DCDCAA yellow / #61AFEF blue |
+| `move_to` | Built-in function | Write a resource to storage | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `vector::length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `vector::push_back` | Built-in function | Add to a vector | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -30942,8 +33827,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 6 |
 | Official reference | https://github.com/rsdn/nemerle |
 
 ## Colour key
@@ -31082,6 +33967,50 @@ Nemerle brought pattern matching, variants and macros to .NET before C# had them
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `$var` | String interpolation | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `long` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `float / double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list / array` | Immutable list and fixed array | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `variant` | Algebraic data type | #4EC9B0 teal / #E5C07B yellow |
+| `option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ignore` | Built-in function | Discard a returned value | #DCDCAA yellow / #61AFEF blue |
+| `int.Parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `printfn` | Built-in function | Formatted output with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.Format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -31123,8 +34052,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://ccl.northwestern.edu/netlogo/docs/ |
 
 ## Colour key
@@ -31262,6 +34191,60 @@ NetLogo models complex systems: you define agents and their local rules, then wa
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `agentset` | Collection of turtles or patches | #4EC9B0 teal / #E5C07B yellow |
+| `patch` | A grid cell | #4EC9B0 teal / #E5C07B yellow |
+| `turtle` | A moving agent | #4EC9B0 teal / #E5C07B yellow |
+| `link` | A connection between agents | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of agents | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a reporter to each item | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `n-of` | Built-in function | Random sample of agents | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `random / random-float` | Built-in function | Random values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+| `sum / mean` | Built-in function | Aggregate a list | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -31305,8 +34288,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 8 |
 | Official reference | https://nim-lang.org/docs/manual.html |
 
 ## Colour key
@@ -31458,6 +34441,69 @@ Nim compiles to C, C++ or JavaScript, giving native performance with Python-like
 | `"text"` | String, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `r"raw"` | Raw string | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `int8..int64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `seq` | Growable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `tuple / object` | Grouped values | #4EC9B0 teal / #E5C07B yellow |
+| `ref` | Reference type | #4EC9B0 teal / #E5C07B yellow |
+| `Option` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `add` | Built-in function | Append to a sequence | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map / filter` | Built-in function | Transform and filter | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `newSeq` | Built-in function | Allocate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `$` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -31511,8 +34557,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://nixos.org/manual/nix/stable/language/ |
 
 ## Colour key
@@ -31648,6 +34694,66 @@ Nix is a lazy, pure functional language used to describe packages and systems, s
 | `{a = 1;}` | Attribute set | #569CD6 blue / #D19A66 orange |
 | `[1 2]` | List | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text with ${} interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `attribute set` | Named values | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Lambda | #4EC9B0 teal / #E5C07B yellow |
+| `path` | Filesystem path | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `attrNames` | Built-in function | Names of an attribute set | #DCDCAA yellow / #61AFEF blue |
+| `attrValues` | Built-in function | Values of an attribute set | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching items | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `import` | Built-in function | Evaluate another file | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each item | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readFile` | Built-in function | Read a file | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `toString` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -31694,8 +34800,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://people.inf.ethz.ch/wirth/ProjectOberon/ |
 
 ## Colour key
@@ -31853,6 +34959,60 @@ Oberon was designed together with an operating system and a compiler as one cohe
 | `7FFFH` | Largest 16-bit integer | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, an array of CHAR | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | TRUE or FALSE | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `RECORD` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to a record | #4EC9B0 teal / #E5C07B yellow |
+| `SET` | Bit set | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `COPY` | Built-in function | Copy a string | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DISPOSE` | Built-in function | Free a record | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `In.Int` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEN` | Built-in function | Length of an array | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NEW` | Built-in function | Allocate a record | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Out.Int` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `Out.Ln` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `Out.String` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -31897,7 +35057,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 11 |
 | Number / literal forms | 11 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.apple.com/documentation/objectivec |
 
 ## Colour key
@@ -32057,6 +35217,22 @@ Objective-C adds Smalltalk-style message passing to C. It powered Apple apps for
 | `NSNumber` | Boxed number | #4EC9B0 teal / #E5C07B yellow |
 | `NSObject` | Root class | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NSArray arrayWithObjects` | Built-in function | Create an array | #DCDCAA yellow / #61AFEF blue |
+| `NSDate date` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+| `NSDictionary dictionaryWithObjectsAndKeys` | Built-in function | Create a dictionary | #DCDCAA yellow / #61AFEF blue |
+| `NSFileManager defaultManager` | Built-in function | Shared file manager | #DCDCAA yellow / #61AFEF blue |
+| `NSJSONSerialization` | Built-in function | Parse or build JSON | #DCDCAA yellow / #61AFEF blue |
+| `NSLog` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `NSNumber numberWithInt` | Built-in function | Box an integer | #DCDCAA yellow / #61AFEF blue |
+| `NSString stringWithFormat` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -32102,8 +35278,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 14 |
 | Number / literal forms | 11 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 9 |
 | Official reference | https://ocaml.org/docs/ |
 
 ## Colour key
@@ -32253,6 +35429,64 @@ OCaml is a pragmatic functional language with an exceptionally strong module sys
 | `'A'` | char | #569CD6 blue / #D19A66 orange |
 | `{a = 1}` | Record | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 63-bit integer on a 64-bit build | #4EC9B0 teal / #E5C07B yellow |
+| `int64 / int32` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One byte | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable bytes | #4EC9B0 teal / #E5C07B yellow |
+| `bytes` | Mutable bytes | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable linked list | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `option / result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `record / variant` | Named fields and alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `failwith` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int_of_string` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.fold_left` | Built-in function | Fold a list | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print_endline` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `print_string` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+| `Printf.printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string_of_int` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -32301,8 +35535,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://odin-lang.org/docs/ |
 
 ## Colour key
@@ -32453,6 +35687,66 @@ Odin is a C-like language for modern systems work: slices, maps, `defer`, explic
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | ``raw`` | Raw string | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `i8..i64 / u8..u64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `f16 / f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `rune` | Unicode code point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Pointer and length, immutable | #4EC9B0 teal / #E5C07B yellow |
+| `slice` | Pointer and length, growable view | #4EC9B0 teal / #E5C07B yellow |
+| `map` | Hash table | #4EC9B0 teal / #E5C07B yellow |
+| `struct / union` | Named fields and tagged alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a slice | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cap` | Built-in function | Capacity of a slice | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Copy between slices | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `delete` | Built-in function | Remove a map key | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fmt.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `make` | Built-in function | Create a slice, map or channel | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -32502,7 +35796,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://registry.khronos.org/OpenCL/ |
 
 ## Colour key
@@ -32647,6 +35941,47 @@ OpenCL runs kernels across GPUs, CPUs and accelerators from any vendor. Memory s
 | `image2d_t` | 2D image handle | #4EC9B0 teal / #E5C07B yellow |
 | `sampler_t` | Sampling configuration | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `atomic_add` | Built-in function | Atomic add in global memory | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `barrier` | Built-in function | Synchronise the work-group | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product of two vectors | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `get_global_id` | Built-in function | Global work-item index | #DCDCAA yellow / #61AFEF blue |
+| `get_group_id` | Built-in function | Work-group index | #DCDCAA yellow / #61AFEF blue |
+| `get_local_id` | Built-in function | Index within the work-group | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -32689,8 +36024,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://mozart.github.io/mozart-v1/doc-1.4.0/ |
 
 ## Colour key
@@ -32832,6 +36167,62 @@ Oz unifies several paradigms around dataflow variables: a thread suspends until 
 | `[1 2 3]` | List | #569CD6 blue / #D19A66 orange |
 | `r(1:2)` | Record | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Arbitrary-precision whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `atom` | Symbolic constant | #4EC9B0 teal / #E5C07B yellow |
+| `string` | List of characters | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Labelled tuple | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `procedure / function` | Callable values | #4EC9B0 teal / #E5C07B yellow |
+| `cell` | Mutable reference | #4EC9B0 teal / #E5C07B yellow |
+| `port` | External I/O channel | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `FoldL` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `IsDet` | Built-in function | Is the variable bound | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Length of a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Show` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `System.showInfo` | Built-in function | Print information | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Wait` | Built-in function | Wait until a variable is bound | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -32877,8 +36268,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 9 |
 | Official reference | https://www.freepascal.org/docs.html |
 
 ## Colour key
@@ -33038,6 +36429,75 @@ Pascal is a small, structured teaching language; Delphi extended it into a fast 
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `1.0E-9` | Scientific | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | 16 or 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Byte / Word` | 8 and 16-bit unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `Real / Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Currency` | Exact fixed-point, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `String / AnsiString` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Set` | Bit set | #4EC9B0 teal / #E5C07B yellow |
+| `Pointer` | Reference to memory | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Copy` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `IntToStr` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Length of a string or array | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Pos` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ReadLn` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+| `Round` | Built-in function | Round to the nearest integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `StrToInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WriteLn` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -33791,8 +37251,8 @@ Variables carry a `$` prefix and colour as variables. `->` and `::` are member a
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/pli |
 
 ## Colour key
@@ -33938,6 +37398,72 @@ PL/I tried to be everything for everyone: scientific computing, business data, s
 | `'text'` | Character string | #569CD6 blue / #D19A66 orange |
 | `0.18` | FIXED DECIMAL(4,2) when declared so | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `FIXED DECIMAL` | Exact decimal number | #4EC9B0 teal / #E5C07B yellow |
+| `FIXED BINARY` | Exact binary integer | #4EC9B0 teal / #E5C07B yellow |
+| `FLOAT DECIMAL / BINARY` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `CHARACTER` | Text string | #4EC9B0 teal / #E5C07B yellow |
+| `BIT` | Bit string | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to storage | #4EC9B0 teal / #E5C07B yellow |
+| `AREA` | Storage area for ALLOCATE | #4EC9B0 teal / #E5C07B yellow |
+| `ENTRY` | Procedure reference | #4EC9B0 teal / #E5C07B yellow |
+| `LABEL` | Label variable | #4EC9B0 teal / #E5C07B yellow |
+| `FILE` | File control block | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ABS` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INDEX` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LENGTH` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MAX / MIN` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `PUT EDIT` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ROUND` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRIM` | Built-in function | Remove trailing spaces | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -33981,8 +37507,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/ |
 
 ## Colour key
@@ -34124,6 +37650,62 @@ PL/SQL runs inside the Oracle database: blocks, procedures, packages, triggers a
 | `SYSDATE` | Current date and time | #569CD6 blue / #D19A66 orange |
 | `NULL` | No value | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `NUMBER` | Exact decimal, up to 38 digits | #4EC9B0 teal / #E5C07B yellow |
+| `BINARY_FLOAT / BINARY_DOUBLE` | IEEE-754 floating point | #4EC9B0 teal / #E5C07B yellow |
+| `VARCHAR2` | Variable-length text | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `CLOB / BLOB` | Large text and binary objects | #4EC9B0 teal / #E5C07B yellow |
+| `DATE` | Date and time to the second | #4EC9B0 teal / #E5C07B yellow |
+| `TIMESTAMP` | Date and time with fractional seconds | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | Only inside PL/SQL, not SQL | #4EC9B0 teal / #E5C07B yellow |
+| `%TYPE / %ROWTYPE` | Anchor to a column or row | #4EC9B0 teal / #E5C07B yellow |
+| `REF CURSOR` | Pointer to a result set | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `COALESCE` | Built-in function | First non-null value | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DBMS_OUTPUT.PUT_LINE` | Built-in function | Print a line for debugging | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NVL` | Built-in function | Replace null with a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RAISE_APPLICATION_ERROR` | Built-in function | Raise a custom error | #DCDCAA yellow / #61AFEF blue |
+| `ROUND` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SQL%ROWCOUNT` | Built-in function | Rows affected by the last statement | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TO_CHAR` | Built-in function | Convert to text with a format | #DCDCAA yellow / #61AFEF blue |
+| `TO_DATE` | Built-in function | Convert text to a date | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -34173,8 +37755,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.adobe.com/jp/printpostscript.html |
 
 ## Colour key
@@ -34298,6 +37880,50 @@ PostScript describes printed pages as programs: coordinates, curves and text dra
 | `0.18` | Real number | #569CD6 blue / #D19A66 orange |
 | `(text)` | String literal | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Sequence of bytes | #4EC9B0 teal / #E5C07B yellow |
+| `name` | Symbol such as /Page | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Key-value store | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Executable array in braces | #4EC9B0 teal / #E5C07B yellow |
+| `file` | Open stream | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `def` | Built-in function | Bind a name to a value | #DCDCAA yellow / #61AFEF blue |
+| `dict / begin / end` | Built-in function | Create and enter a dictionary | #DCDCAA yellow / #61AFEF blue |
+| `dup / pop / exch` | Built-in function | Manipulate the stack | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fill / stroke` | Built-in function | Paint a path | #DCDCAA yellow / #61AFEF blue |
+| `findfont / setfont` | Built-in function | Select a font | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `moveto / lineto` | Built-in function | Move and draw the current point | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Draw a string | #DCDCAA yellow / #61AFEF blue |
+| `showpage` | Built-in function | Output the page | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -34639,8 +38265,8 @@ Variables start with `$`; cmdlet names use Verb-Noun and colour as functions. Co
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://processing.org/reference/ |
 
 ## Colour key
@@ -34792,6 +38418,64 @@ Processing wraps Java in a sketch model: `setup()` runs once and `draw()` runs e
 | `0.18` | float | #569CD6 blue / #D19A66 orange |
 | `255` | Maximum colour channel value | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `PImage / PGraphics` | Image and drawing surface | #4EC9B0 teal / #E5C07B yellow |
+| `PVector` | 2D or 3D vector | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `background` | Built-in function | Fill the background | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `constrain` | Built-in function | Clamp a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fill / stroke` | Built-in function | Set colours | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Rescale a value between ranges | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+| `rect / ellipse / line` | Built-in function | Draw shapes | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size` | Built-in function | Set the canvas size | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `text` | Built-in function | Draw text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -35140,8 +38824,8 @@ Atoms are lowercase, variables uppercase — the single most important visual ru
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://book.purescript.org/ |
 
 ## Colour key
@@ -35288,6 +38972,61 @@ PureScript compiles to readable JavaScript with Haskell-style types: purity, typ
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | Array | #569CD6 blue / #D19A66 orange |
 | `unit` | The single value of Unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Number` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable array | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields with row types | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `Effect / Aff` | Synchronous and asynchronous effects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `identity` | Built-in function | Return the value unchanged | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `log` | Built-in function | Print to the console | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pure` | Built-in function | Lift a value into an effect | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -35811,8 +39550,8 @@ Built-ins such as `print`, `len`, `range`, `dict` are functions, not keywords �
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://code.kx.com/q/ |
 
 ## Colour key
@@ -35957,6 +39696,67 @@ q is the language of kdb+, a columnar time-series database. Tables are first-cla
 | ``sym` | Symbol | #569CD6 blue / #D19A66 orange |
 | `"text"` | Char vector | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `long` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `short / byte` | Narrower integers | #4EC9B0 teal / #E5C07B yellow |
+| `real / float` | 32 and 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Typed vector | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Keys to values | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Columnar dictionary | #4EC9B0 teal / #E5C07B yellow |
+| `keyed table` | Table indexed by a key column | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `asc / desc` | Built-in function | Sort indices | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of rows or items | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `distinct` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enlist` | Built-in function | Wrap a value in a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max / min` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string` | Built-in function | Format as text | #DCDCAA yellow / #61AFEF blue |
+| `sum / avg` | Built-in function | Total and mean | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `til` | Built-in function | First n integers | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -36000,8 +39800,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/azure/quantum/ |
 
 ## Colour key
@@ -36139,6 +39939,62 @@ Q# describes quantum operations: allocate qubits, apply gates, measure. It runs 
 | `One / Zero` | Qubit measurement results | #569CD6 blue / #D19A66 orange |
 | `PauliX` | Quantum gate constant | #569CD6 blue / #D19A66 orange |
 | `H` | Hadamard gate constant | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Qubit` | A qubit handle | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | One or Zero from measurement | #4EC9B0 teal / #E5C07B yellow |
+| `Pauli` | Pauli operator constant | #4EC9B0 teal / #E5C07B yellow |
+| `Range` | Start, step and end | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable array | #4EC9B0 teal / #E5C07B yellow |
+| `Operation` | Callable quantum operation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `AssertQubit` | Built-in function | Assert a qubit's state | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CNOT` | Built-in function | Controlled NOT gate | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DumpMachine` | Built-in function | Show the quantum state | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `H` | Built-in function | Hadamard gate | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `M` | Built-in function | Measure a qubit | #DCDCAA yellow / #61AFEF blue |
+| `Message` | Built-in function | Print for debugging | #DCDCAA yellow / #61AFEF blue |
+| `MResetZ` | Built-in function | Measure and reset | #DCDCAA yellow / #61AFEF blue |
+
+### X
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `X / Y / Z` | Built-in function | Pauli gates | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -36483,8 +40339,8 @@ Indexing starts at 1 and uses `[ ]`; `[[ ]]` extracts a single element. `<-` is 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.racket-lang.org/ |
 
 ## Colour key
@@ -36643,6 +40499,63 @@ Racket is built for language creation: `#lang` chooses a dialect and macros let 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `#\A` | Character | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Exact, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `rational` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Inexact floating point | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Mutable text | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `list / pair` | Linked structure | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Fixed-size mutable array | #4EC9B0 teal / #E5C07B yellow |
+| `hash` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `displayln` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -36692,8 +40605,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 14 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.raku.org/ |
 
 ## Colour key
@@ -36866,6 +40779,62 @@ Raku is a large, expressive language with built-in grammars, junctions and lazy 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `:sym` | Pair key | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Rat` | Exact rational, the default for decimals | #4EC9B0 teal / #E5C07B yellow |
+| `Num` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Str` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Array / Hash / Set` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Junction` | Any, all, one or none | #4EC9B0 teal / #E5C07B yellow |
+| `Supply` | Asynchronous stream | #4EC9B0 teal / #E5C07B yellow |
+| `Promise` | Asynchronous result | #4EC9B0 teal / #E5C07B yellow |
+| `Grammar` | Parser definition | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `elems` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `grep` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `put` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `say` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -36912,8 +40881,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://www.rebol.com/ |
 
 ## Colour key
@@ -37072,6 +41041,58 @@ REBOL is built on the idea that code and data share one block structure, with ma
 | `$1,180.00` | Money value, a native type | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal number | #4EC9B0 teal / #E5C07B yellow |
+| `money` | Currency with exact arithmetic | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `block` | Ordered values, code and data | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Symbol | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `file` | Filesystem path | #4EC9B0 teal / #E5C07B yellow |
+| `url` | Network address | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a series | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `copy` | Built-in function | Copy a series | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Search a series | #DCDCAA yellow / #61AFEF blue |
+| `form` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length?` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `load` | Built-in function | Parse text into values | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+| `probe` | Built-in function | Print a value and return it | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -37114,8 +41135,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/zos/3.1.0?topic=rexx-restructured-extended-executor |
 
 ## Colour key
@@ -37256,6 +41277,55 @@ Rexx was designed so non-programmers could write useful scripts: everything is a
 | `'00'x` | Hexadecimal string | #569CD6 blue / #D19A66 orange |
 | `NUMERIC DIGITS 20` | Set arithmetic precision | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only type; numbers are strings evaluated as needed | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Arbitrary-precision decimal arithmetic | #4EC9B0 teal / #E5C07B yellow |
+| `stem` | Array-like variable with compound names | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `FORMAT` | Built-in function | Format a number | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LENGTH` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `POS` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `PULL` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SAY` | Built-in function | Write a line of output | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRANSLATE` | Built-in function | Replace characters | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WORDS` | Built-in function | Number of words | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -37299,8 +41369,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://ring-lang.github.io/ |
 
 ## Colour key
@@ -37452,6 +41522,62 @@ Ring aims to be small and practical: one language for console, GUI, web and mobi
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | List | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Instance of a class | #4EC9B0 teal / #E5C07B yellow |
+| `pointer` | Reference to a variable | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `add` | Built-in function | Add to a list | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Position of a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `give` | Built-in function | Read input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Length of a string or list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `put` | Built-in function | Write with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `see` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Sort a list | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `upper / lower` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -37495,8 +41621,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://www.roc-lang.org/ |
 
 ## Colour key
@@ -37640,6 +41766,51 @@ Roc aims to combine Elm-style ergonomics with native performance: a pure functio
 | `"text"` | Str | #569CD6 blue / #D19A66 orange |
 | `'A'` | Character code | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `I8..I64 / U8..U64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `F32 / F64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Dec` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | Bool.true or Bool.false | #4EC9B0 teal / #E5C07B yellow |
+| `Str` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Dict / Set` | Key-value and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | Ok or Err | #4EC9B0 teal / #E5C07B yellow |
+| `Box` | Heap-allocated value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dbg` | Built-in function | Print a debug value | #DCDCAA yellow / #61AFEF blue |
+| `Dict.get` | Built-in function | Read a map key | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.keep_if` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+| `List.sum` | Built-in function | Total of a list | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Num.to_str` | Built-in function | Number to text | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Str.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `Str.split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -37685,8 +41856,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/i/7.5?topic=rpg-iv |
 
 ## Colour key
@@ -37812,6 +41983,65 @@ RPG is IBM's report program generator for business data on midrange systems. Fre
 | `x'1F'` | Hexadecimal literal | #569CD6 blue / #D19A66 orange |
 | `(*HIVAL)` | Highest key value | #569CD6 blue / #D19A66 orange |
 | `(*LOVAL)` | Lowest key value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `packed decimal` | Exact decimal, the business default | #4EC9B0 teal / #E5C07B yellow |
+| `zoned decimal` | Decimal stored one digit per byte | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Binary integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point, rarely used | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `indicator` | One-bit true or false | #4EC9B0 teal / #E5C07B yellow |
+| `data structure` | Grouped fields, with overlays | #4EC9B0 teal / #E5C07B yellow |
+| `pointer` | Reference to storage | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%CHAR` | Built-in function | Convert a value to text | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%DATE` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `%DEC` | Built-in function | Convert text to a number | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%EOF` | Built-in function | End of file reached | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%FOUND` | Built-in function | Was the last file operation successful | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%LEN` | Built-in function | Length of a field | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%SUBST` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%TRIM` | Built-in function | Remove trailing spaces | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -38630,8 +42860,8 @@ Macros (`println!`, `vec!`) colour like functions with a `!` marker. Lifetimes (
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://support.sas.com/documentation/ |
 
 ## Colour key
@@ -38779,6 +43009,48 @@ SAS is a statistical analysis system built around data steps and procedures. It 
 | `'01JAN2026'd` | Date literal | #569CD6 blue / #D19A66 orange |
 | `.` | Missing numeric value | #569CD6 blue / #D19A66 orange |
 | `''` | Missing character value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `numeric` | IEEE-754 double, the only numeric type | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Days since 1 January 1960 | #4EC9B0 teal / #E5C07B yellow |
+| `datetime` | Seconds since 1 January 1960 | #4EC9B0 teal / #E5C07B yellow |
+| `dataset` | Table of variables and observations | #4EC9B0 teal / #E5C07B yellow |
+| `format / informat` | Display and input rules | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INPUT` | Built-in function | Read a value with an informat | #DCDCAA yellow / #61AFEF blue |
+| `INTCK` | Built-in function | Number of intervals between dates | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `PUT` | Built-in function | Write a value with a format | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SCAN` | Built-in function | Split text into words | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `SUM / MEAN` | Built-in function | Aggregate functions | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TODAY` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `TRIM / STRIP` | Built-in function | Remove trailing or all spaces | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -39162,8 +43434,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 22 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://standards.scheme.org/ |
 
 ## Colour key
@@ -39293,6 +43565,72 @@ Scheme is a minimalist Lisp: a tiny core, lexical scoping, proper tail calls and
 | `#\A` | Character | #569CD6 blue / #D19A66 orange |
 | `#t / #f` | True and false | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Exact integers and rationals, inexact reals | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | #t or #f | #4EC9B0 teal / #E5C07B yellow |
+| `character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `pair / list` | Cons cells | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+| `port` | Input or output channel | #4EC9B0 teal / #E5C07B yellow |
+| `continuation` | Captured rest of the computation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `apply` | Built-in function | Call a function with a list of arguments | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `newline` | Built-in function | Print a line break | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-append` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -39339,8 +43677,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://scratch.mit.edu/ |
 
 ## Colour key
@@ -39466,6 +43804,63 @@ Scratch is a visual, block-based language for learners. There is no text syntax:
 | `( )` | Reporter block, returns a value | #569CD6 blue / #D19A66 orange |
 | `true/false` | Boolean blocks, hexagonal | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Double-precision value | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | Reporter block, hexagonal | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `sprite` | An actor in the project | #4EC9B0 teal / #E5C07B yellow |
+| `costume / sound` | Assets attached to a sprite | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ask and wait` | Built-in function | Prompt the user for input | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `contains` | Built-in function | Does the list contain a value | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `item of` | Built-in function | One element of a list | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Concatenate two strings | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length of` | Built-in function | Number of characters | #DCDCAA yellow / #61AFEF blue |
+| `letter of` | Built-in function | One character of a string | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pick random` | Built-in function | Random number in a range | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `round` | Built-in function | Round to the nearest integer | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -39510,8 +43905,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 17 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://selflanguage.org/ |
 
 ## Colour key
@@ -39627,6 +44022,52 @@ Self removed classes entirely: objects are cloned and extended, and everything i
 | `( )` | Block, a closure | #569CD6 blue / #D19A66 orange |
 | `\| \|` | Empty object literal | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `smallInteger` | Tagged integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `block` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `morph` | Graphical object | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Shallow copy | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `do:` | Built-in function | Apply a block to each element | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ifTrue:` | Built-in function | Run a block if true | #DCDCAA yellow / #61AFEF blue |
+| `isNil` | Built-in function | Is the object nil | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLine` | Built-in function | Print a value and a newline | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `whileTrue:` | Built-in function | Loop while true | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -39670,8 +44111,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://portablesimula.github.io/github.io/ |
 
 ## Colour key
@@ -39809,6 +44250,50 @@ Simula introduced classes, objects, inheritance and coroutines for discrete-even
 | `"text"` | Text | #569CD6 blue / #D19A66 orange |
 | `true/false` | Boolean | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `Real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | String, growable | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Multi-dimensional collection | #4EC9B0 teal / #E5C07B yellow |
+| `Name` | Reference to an object | #4EC9B0 teal / #E5C07B yellow |
+| `Class` | Object template | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `blanks` | Built-in function | Generate spaces | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `copy` | Built-in function | Copy text | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inint` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `inreal` | Built-in function | Read a real number | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `outimage` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `outint` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `outreal` | Built-in function | Write a real number | #DCDCAA yellow / #61AFEF blue |
+| `outtext` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -39849,8 +44334,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://pharo.org/documentation |
 
 ## Colour key
@@ -39978,6 +44463,62 @@ In Smalltalk everything is an object and computation is messages sent to objects
 | `'text'` | String | #569CD6 blue / #D19A66 orange |
 | `#symbol` | Symbol | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | SmallInteger and LargeInteger, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `Fraction` | Exact rational | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `ScaledDecimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `Character / String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `Array / OrderedCollection` | Fixed and growable sequences | #4EC9B0 teal / #E5C07B yellow |
+| `Dictionary / Set` | Keyed and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `BlockClosure` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `collect:` | Built-in function | Transform a collection | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `do:` | Built-in function | Iterate a collection | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inject:into:` | Built-in function | Fold a collection | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printNl` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+| `printString` | Built-in function | Text representation | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `select:` | Built-in function | Filter a collection | #DCDCAA yellow / #61AFEF blue |
+| `size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Transcript show:` | Built-in function | Print to the transcript | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -40025,8 +44566,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://www.regressive.org/snobol4/ |
 
 ## Colour key
@@ -40160,6 +44701,62 @@ SNOBOL made pattern matching the central language construct, decades before regu
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `&ANCHOR` | Pattern anchor control | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, the primary type | #4EC9B0 teal / #E5C07B yellow |
+| `pattern` | A first-class matching expression | #4EC9B0 teal / #E5C07B yellow |
+| `array / table` | Indexed and associative collections | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHAR` | Built-in function | Character from a code | #DCDCAA yellow / #61AFEF blue |
+| `CODE` | Built-in function | Code of a character | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DUPL` | Built-in function | Repeat a string | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `EVAL` | Built-in function | Evaluate a string as a number | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INTEGER` | Built-in function | Convert to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `REPLACE` | Built-in function | Replace characters | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SIZE` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRIM` | Built-in function | Remove trailing blanks | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -40873,8 +45470,8 @@ Identifiers, string literals and comments (`--` and `/* */`) have their own colo
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 8 |
 | Official reference | https://www.smlnj.org/doc/ |
 
 ## Colour key
@@ -41022,6 +45619,64 @@ Standard ML formalised ML's type inference and added a rigorous module system wi
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `#"A"` | Character | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Fixed-width integer | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Unsigned word | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable text | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `datatype` | Algebraic data type | #4EC9B0 teal / #E5C07B yellow |
+| `ref` | Mutable cell | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Int.toString` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `List.foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `raise` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.size` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -41066,8 +45721,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 15 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://bazel.build/rules/language |
 
 ## Colour key
@@ -41191,6 +45846,72 @@ Starlark is a Python dialect for configuration: no I/O, no recursion, determinis
 | `'''text'''` | Multi-line string | #569CD6 blue / #D19A66 orange |
 | `True/False` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `None` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Mutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `dict` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `set` | Unique values, in Bazel | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `any / all` | Built-in function | Do any or all items satisfy a test | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fail` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sorted` | Built-in function | Return a sorted list | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zip` | Built-in function | Pair up two sequences | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -41233,8 +45954,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://www.stata.com/manuals/ |
 
 ## Colour key
@@ -41386,6 +46107,63 @@ Stata combines a command language with an interactive data environment: one data
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `.` | Missing numeric value | #569CD6 blue / #D19A66 orange |
 | `""` | Missing string value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `byte / int / long` | Integer storage types | #4EC9B0 teal / #E5C07B yellow |
+| `float / double` | Floating point, double is the default | #4EC9B0 teal / #E5C07B yellow |
+| `str# / strL` | Fixed and long strings | #4EC9B0 teal / #E5C07B yellow |
+| `numeric missing` | Dot, distinct from any number | #4EC9B0 teal / #E5C07B yellow |
+| `string missing` | Empty string | #4EC9B0 teal / #E5C07B yellow |
+| `date / datetime` | Encoded numeric time | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assert` | Built-in function | Check a condition holds | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `generate` | Built-in function | Create a variable | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list` | Built-in function | Display observations | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `regress` | Built-in function | Linear regression | #DCDCAA yellow / #61AFEF blue |
+| `replace` | Built-in function | Change values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `summarize` | Built-in function | Summary statistics | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tabulate` | Built-in function | Cross-tabulation | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -41805,8 +46583,8 @@ Property wrappers (`@State`, `@Published`) get the decorator colour. String inte
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://standards.ieee.org/ieee/1800/7743/ |
 
 ## Colour key
@@ -41943,6 +46721,57 @@ SystemVerilog adds verification power to Verilog: classes, randomisation, functi
 | `'0 / '1` | All zeros or all ones, any width | #569CD6 blue / #D19A66 orange |
 | `1step` | One time unit | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `bit` | Two-state signal | #4EC9B0 teal / #E5C07B yellow |
+| `logic` | Four-state signal, the default | #4EC9B0 teal / #E5C07B yellow |
+| `reg / wire` | Legacy variable and net types | #4EC9B0 teal / #E5C07B yellow |
+| `int / integer` | 32-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `byte / shortint / longint` | 8, 16, 64-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `real / shortreal` | 64 and 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, for testbenches | #4EC9B0 teal / #E5C07B yellow |
+| `struct / union` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
+| `class` | Verification object | #4EC9B0 teal / #E5C07B yellow |
+| `interface` | Bundle of signals | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$display` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `$dumpvars` | Built-in function | Dump waveforms | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$finish` | Built-in function | End the simulation | #DCDCAA yellow / #61AFEF blue |
+| `$fopen / $fwrite` | Built-in function | Write to a file | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$monitor` | Built-in function | Print when a value changes | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+| `$readmemh` | Built-in function | Load memory from a file | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$time` | Built-in function | Current simulation time | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -41986,8 +46815,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/sql/t-sql/language-reference |
 
 ## Colour key
@@ -42150,6 +46979,62 @@ T-SQL is Microsoft's SQL dialect with procedural extensions: variables, TRY/CATC
 | `N'text'` | nvarchar literal, Unicode | #569CD6 blue / #D19A66 orange |
 | `NULL` | Unknown value | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `tinyint / smallint / int / bigint` | 1, 2, 4, 8-byte integers | #4EC9B0 teal / #E5C07B yellow |
+| `decimal / numeric` | Exact fixed-point, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `money / smallmoney` | 64 and 32-bit currency, four decimals | #4EC9B0 teal / #E5C07B yellow |
+| `float / real` | Approximate floating point | #4EC9B0 teal / #E5C07B yellow |
+| `char / varchar / nchar / nvarchar` | Fixed and variable text | #4EC9B0 teal / #E5C07B yellow |
+| `date / datetime2 / datetimeoffset` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `bit` | 0 or 1 | #4EC9B0 teal / #E5C07B yellow |
+| `uniqueidentifier` | GUID | #4EC9B0 teal / #E5C07B yellow |
+| `varbinary` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `xml / json` | Structured documents | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHARINDEX` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `CONVERT / CAST` | Built-in function | Change a data type | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GETDATE` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ISNULL / COALESCE` | Built-in function | Replace null with a value | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEN` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ROW_NUMBER` | Built-in function | Sequential number in a window | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `STRING_AGG` | Built-in function | Join values into text | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTRING` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -42195,8 +47080,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://www.tcl-lang.org/man/tcl8.6/ |
 
 ## Colour key
@@ -42332,6 +47217,54 @@ Tcl is a small scripting language where every command is a string and every valu
 | `"text"` | String with substitution | #569CD6 blue / #D19A66 orange |
 | `{text}` | Literal string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans in expr | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only value type at the language level | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Arbitrary precision inside expr | #4EC9B0 teal / #E5C07B yellow |
+| `double` | Floating point inside expr | #4EC9B0 teal / #E5C07B yellow |
+| `list` | String interpreted as a list | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Key-value store | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Variable with string keys | #4EC9B0 teal / #E5C07B yellow |
+| `channel` | Open file or socket | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `expr` | Built-in function | Evaluate an expression | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lindex` | Built-in function | Element of a list | #DCDCAA yellow / #61AFEF blue |
+| `llength` | Built-in function | Length of a list | #DCDCAA yellow / #61AFEF blue |
+| `lsort` | Built-in function | Sort a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `puts` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set` | Built-in function | Assign a value | #DCDCAA yellow / #61AFEF blue |
+| `string length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
@@ -42787,8 +47720,8 @@ Generics use angle brackets, which themes often colour as punctuation. Union `|`
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://www.unison-lang.org/docs/ |
 
 ## Colour key
@@ -42934,6 +47867,61 @@ In Unison, code is identified by a hash of its content rather than a file path, 
 | `[]` | Empty list | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Natural number | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Map / Set` | Persistent collections | #4EC9B0 teal / #E5C07B yellow |
+| `Optional / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `Duration / Instant` | Time values | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.trace` | Built-in function | Trace a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fail` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `List.fold-left` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Optional.getOrElse` | Built-in function | Fallback for an absent value | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLine` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text.size` | Built-in function | Length of text | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -42980,8 +47968,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.vlang.io/ |
 
 ## Colour key
@@ -43128,6 +48116,57 @@ V aims to be simple, fast and safe: immutable variables by default, no null, no 
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `'text'` | String in older syntax | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `i64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u64` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Fixed-size collection | #4EC9B0 teal / #E5C07B yellow |
+| `map` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `sum type` | Tagged alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cap` | Built-in function | Capacity of an array | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Copy between arrays | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `eprintln` | Built-in function | Print to standard error | #DCDCAA yellow / #61AFEF blue |
+| `exit` | Built-in function | End the program | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sizeof` | Built-in function | Size of a type in bytes | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -43176,8 +48215,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://valadoc.org/ |
 
 ## Colour key
@@ -43324,6 +48363,61 @@ Vala gives GNOME developers a modern object-oriented language that compiles to p
 | `"text"` | String, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `double / float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Array / GLib.List` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | GObject instance | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `double.parse` | Built-in function | Text to double | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GLib.HashTable` | Built-in function | Key-value map | #DCDCAA yellow / #61AFEF blue |
+| `GLib.List` | Built-in function | Generic linked list | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `stdout.printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `string.length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -43369,8 +48463,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/previous-versions/t0aew7h6(v=vs.85) |
 
 ## Colour key
@@ -43503,6 +48597,60 @@ VBScript is Microsoft's lightweight scripting language for Windows. It survives 
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `True/False` | Boolean | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Variant` | The only type: number, string, date, object or empty | #4EC9B0 teal / #E5C07B yellow |
+| `Integer / Long` | 16 and 32-bit integers | #4EC9B0 teal / #E5C07B yellow |
+| `Double / Currency` | Floating point and exact currency | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | COM object reference | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Fixed or dynamic collection | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CInt / CStr` | Built-in function | Convert between types | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InputBox` | Built-in function | Prompt for text | #DCDCAA yellow / #61AFEF blue |
+| `InStr` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Len` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Mid` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `MsgBox` | Built-in function | Show a message box | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Replace` | Built-in function | Replace text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `UBound` | Built-in function | Largest index of an array | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -43546,8 +48694,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://www.isi.edu/~pedro/Teaching/CSCI565-Spring15/Resources/verilog.pdf |
 
 ## Colour key
@@ -43697,6 +48845,57 @@ Verilog describes digital circuits: modules with ports, combinational logic with
 | `1'bz` | High impedance | #569CD6 blue / #D19A66 orange |
 | `0.18` | Real, simulation only, not synthesisable | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `wire` | Net driven continuously | #4EC9B0 teal / #E5C07B yellow |
+| `reg` | Variable holding its value | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | 32-bit signed, for testbenches | #4EC9B0 teal / #E5C07B yellow |
+| `real / time` | Floating point and time, simulation only | #4EC9B0 teal / #E5C07B yellow |
+| `bit vectors` | Declared widths such as [7:0] | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Memory or vector array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$display` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `$dumpfile / $dumpvars` | Built-in function | Record waveforms | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$finish` | Built-in function | End the simulation | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$monitor` | Built-in function | Print when a signal changes | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$signed / $unsigned` | Built-in function | Change the interpretation of bits | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$time` | Built-in function | Current simulation time | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -43740,8 +48939,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://vimhelp.org/ |
 
 ## Colour key
@@ -43875,6 +49074,60 @@ Vimscript configures and extends Vim: mappings, autocommands, functions and plug
 | `"text"` | String, double quotes, with escapes | #569CD6 blue / #D19A66 orange |
 | `v:true / v:false` | Boolean values in legacy Vim | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `Dictionary` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `Blob` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `Funcref` | Reference to a function | #4EC9B0 teal / #E5C07B yellow |
+| `Channel / Job` | External process handle | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echom` | Built-in function | Print a message and keep it in history | #DCDCAA yellow / #61AFEF blue |
+| `expand` | Built-in function | Expand a filename or wildcard | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getline` | Built-in function | Read a buffer line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `matchstr` | Built-in function | Extract a regex match | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setline` | Built-in function | Replace a buffer line | #DCDCAA yellow / #61AFEF blue |
+| `substitute` | Built-in function | Replace text with a pattern | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -43920,8 +49173,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 36 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/dotnet/visual-basic/ |
 
 ## Colour key
@@ -44078,6 +49331,68 @@ VB.NET put Visual Basic on the .NET runtime with real classes. Microsoft has sto
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `True/False` | Booleans | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Long` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Short / Byte` | 16 and 8-bit integers | #4EC9B0 teal / #E5C07B yellow |
+| `Double / Single` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Decimal` | Exact decimal, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Immutable text | #4EC9B0 teal / #E5C07B yellow |
+| `Date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+| `Array / List / Dictionary` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Any reference type | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Console.WriteLine` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Integer.Parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `IsNothing` | Built-in function | Is the reference null | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Len` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.Round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Now` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.Format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `UCase / LCase` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -44123,8 +49438,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://webassembly.github.io/spec/core/text/index.html |
 
 ## Colour key
@@ -44268,6 +49583,50 @@ WebAssembly is a portable binary format; WAT is its text form, used for reading 
 | `(data "text")` | Bytes written into memory | #569CD6 blue / #D19A66 orange |
 | `(; comment ;)` | Block comment in WAT | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `i32` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `i64` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `f32` | 32-bit float | #4EC9B0 teal / #E5C07B yellow |
+| `f64` | 64-bit float | #4EC9B0 teal / #E5C07B yellow |
+| `v128` | 128-bit SIMD vector | #4EC9B0 teal / #E5C07B yellow |
+| `funcref / externref` | Reference to a function or host value | #4EC9B0 teal / #E5C07B yellow |
+| `memory` | Linear byte array | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Array of references | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `call` | Built-in function | Call a function | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `drop` | Built-in function | Discard the top of the stack | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `i32.add` | Built-in function | Add two 32-bit integers | #DCDCAA yellow / #61AFEF blue |
+| `i32.load` | Built-in function | Read 4 bytes from memory | #DCDCAA yellow / #61AFEF blue |
+| `i32.mul` | Built-in function | Multiply two 32-bit integers | #DCDCAA yellow / #61AFEF blue |
+| `i32.store` | Built-in function | Write 4 bytes to memory | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `local.get` | Built-in function | Push a local onto the stack | #DCDCAA yellow / #61AFEF blue |
+| `local.set` | Built-in function | Pop into a local | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -44311,8 +49670,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 16 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 9 |
 | Official reference | https://reference.wolfram.com/language/ |
 
 ## Colour key
@@ -44454,6 +49813,63 @@ The Wolfram Language treats everything as a symbolic expression rewritten by rul
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `{1, 2, 3}` | List, the fundamental structure | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Real` | Arbitrary-precision real | #4EC9B0 teal / #E5C07B yellow |
+| `Rational` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `Complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Named expression | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | The fundamental structure | #4EC9B0 teal / #E5C07B yellow |
+| `Association` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `Rule` | Pattern replacement | #4EC9B0 teal / #E5C07B yellow |
+| `Image / Graphics` | Visual expressions | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `N` | Built-in function | Convert to a numeric approximation | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Select` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `Sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+| `StringJoin` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Table` | Built-in function | Build a list by iterating | #DCDCAA yellow / #61AFEF blue |
+| `Total` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -44501,8 +49917,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.w3.org/TR/xquery-31/ |
 
 ## Colour key
@@ -44650,6 +50066,47 @@ XQuery queries XML and JSON: FLWOR expressions build new documents from existing
 | `@attr` | Attribute reference | #569CD6 blue / #D19A66 orange |
 | `()` | Empty sequence | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `xs:integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `xs:decimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `xs:double / xs:float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `xs:string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `xs:boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `xs:date / xs:dateTime` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `node()` | Any XML node | #4EC9B0 teal / #E5C07B yellow |
+| `element() / attribute()` | Typed node kinds | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Ordered collection, may be empty | #4EC9B0 teal / #E5C07B yellow |
+| `map / array` | XQuery 3.1 maps and arrays | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `contains` | Built-in function | Substring test | #DCDCAA yellow / #61AFEF blue |
+| `count` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `current-dateTime` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `distinct-values` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-join` | Built-in function | Join a sequence into text | #DCDCAA yellow / #61AFEF blue |
+| `substring` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `sum / avg` | Built-in function | Total and mean | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -44694,8 +50151,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.w3.org/TR/xslt-30/ |
 
 ## Colour key
@@ -44777,6 +50234,55 @@ XSLT transforms XML into XML, HTML or text by matching templates to nodes. It is
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `node()` | Any node in the source tree | #4EC9B0 teal / #E5C07B yellow |
+| `element() / attribute()` | Typed node kinds | #4EC9B0 teal / #E5C07B yellow |
+| `xs:string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `xs:integer / xs:decimal` | Exact numbers | #4EC9B0 teal / #E5C07B yellow |
+| `xs:double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `xs:date / xs:dateTime` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Ordered values, may be empty | #4EC9B0 teal / #E5C07B yellow |
+| `map / array` | XSLT 3.0 maps and arrays | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of nodes | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format-number` | Built-in function | Format a number with a pattern | #DCDCAA yellow / #61AFEF blue |
+
+### K
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `key` | Built-in function | Look up nodes by a declared key | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum` | Built-in function | Total of a node set | #DCDCAA yellow / #61AFEF blue |
+
+### X
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `xsl:apply-templates` | Built-in function | Process child nodes | #DCDCAA yellow / #61AFEF blue |
+| `xsl:for-each` | Built-in function | Iterate a node set | #DCDCAA yellow / #61AFEF blue |
+| `xsl:if / xsl:choose` | Built-in function | Conditional processing | #DCDCAA yellow / #61AFEF blue |
+| `xsl:value-of` | Built-in function | Output the value of an expression | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -44821,7 +50327,7 @@ The modules, packages or headers that ship with the language, and what each one 
 | Operators and punctuation | 14 |
 | Number / literal forms | 10 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://ziglang.org/documentation/master/ |
 
 ## Colour key
@@ -44995,6 +50501,42 @@ Zig is a systems language that aims to replace C: no hidden control flow, no hid
 | `!T` | Error union | #4EC9B0 teal / #E5C07B yellow |
 | `anyerror` | Any error value | #4EC9B0 teal / #E5C07B yellow |
 
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@as` | Built-in function | Coerce to a type | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@compileError` | Built-in function | Fail the build with a message | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@import` | Built-in function | Load the standard library or a file | #DCDCAA yellow / #61AFEF blue |
+| `@intCast` | Built-in function | Convert between integer widths | #DCDCAA yellow / #61AFEF blue |
+| `@intFromFloat` | Built-in function | Float to integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+| `@ptrCast` | Built-in function | Reinterpret a pointer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@sizeOf` | Built-in function | Size of a type in bytes | #DCDCAA yellow / #61AFEF blue |
+
+
 ## Part 6 — Source, comments and encoding
 
 | Fact | Detail |
@@ -45053,8 +50595,8 @@ The modules, packages or headers that ship with the language, and what each one 
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://zsh.sourceforge.io/Doc/ |
 
 ## Colour key
@@ -45199,6 +50741,62 @@ Zsh is a POSIX-compatible shell with better globbing, spelling correction, theme
 | `1.5` | No floats — use zsh/mathfunc or awk | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, expands variables | #569CD6 blue / #D19A66 orange |
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only real type | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Only in arithmetic expansion | #4EC9B0 teal / #E5C07B yellow |
+| `array` | 1-indexed list of strings | #4EC9B0 teal / #E5C07B yellow |
+| `associative array` | Key-value map with typeset -A | #4EC9B0 teal / #E5C07B yellow |
+| `glob pattern` | Pattern matched against paths | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `autoload` | Built-in function | Load a function on first use | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `emulate` | Built-in function | Run with another shell's behaviour | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read` | Built-in function | Read a line into a variable | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setopt` | Built-in function | Enable a shell option | #DCDCAA yellow / #61AFEF blue |
+| `source` | Built-in function | Run a file in this shell | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `typeset` | Built-in function | Declare a variable with attributes | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zstyle` | Built-in function | Configure completion behaviour | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

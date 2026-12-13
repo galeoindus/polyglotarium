@@ -8,7 +8,7 @@
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl |
 
 ## Colour key
@@ -146,6 +146,52 @@ HLSL is Microsoft's shading language for DirectX. It looks like C with vector ma
 | `float4x4` | Matrix | #4EC9B0 teal / #E5C07B yellow |
 | `Texture2D` | Texture | #4EC9B0 teal / #E5C07B yellow |
 | `SamplerState` | Sampling configuration | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clip` | Built-in function | Discard the pixel if negative | #DCDCAA yellow / #61AFEF blue |
+| `cross` | Built-in function | Cross product | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lerp` | Built-in function | Linear interpolation | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pow` | Built-in function | Raise to a power | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `saturate` | Built-in function | Clamp between 0 and 1 | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tex2D` | Built-in function | Sample a 2D texture | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

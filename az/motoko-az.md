@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://internetcomputer.org/docs/current/motoko/main/motoko |
 
 ## Colour key
@@ -157,6 +157,58 @@ Motoko runs on the Internet Computer: every contract is an actor with persistent
 | `0x1F` | Hexadecimal | #569CD6 blue / #D19A66 orange |
 | `"text"` | Text, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `true/false` | Bool | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Arbitrary-precision natural number | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `Blob` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `Buffer` | Growable buffer | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Principal` | Identity of a canister or user | #4EC9B0 teal / #E5C07B yellow |
+| `Option / Result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.print` | Built-in function | Print for debugging | #DCDCAA yellow / #61AFEF blue |
+| `Debug.trap` | Built-in function | Abort the canister | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Int.toText` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `Iter.toArray` | Built-in function | Collect an iterator | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Nat.toText` | Built-in function | Natural number to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `Text.size` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

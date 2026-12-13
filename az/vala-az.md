@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://valadoc.org/ |
 
 ## Colour key
@@ -154,6 +154,61 @@ Vala gives GNOME developers a modern object-oriented language that compiles to p
 | `0.18` | double | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `double / float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Array / GLib.List` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | GObject instance | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `double.parse` | Built-in function | Text to double | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GLib.HashTable` | Built-in function | Key-value map | #DCDCAA yellow / #61AFEF blue |
+| `GLib.List` | Built-in function | Generic linked list | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `stdout.printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `string.length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

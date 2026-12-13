@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/pli |
 
 ## Colour key
@@ -153,6 +153,72 @@ PL/I tried to be everything for everyone: scientific computing, business data, s
 | `'1F'B` | Bit string | #569CD6 blue / #D19A66 orange |
 | `'text'` | Character string | #569CD6 blue / #D19A66 orange |
 | `0.18` | FIXED DECIMAL(4,2) when declared so | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `FIXED DECIMAL` | Exact decimal number | #4EC9B0 teal / #E5C07B yellow |
+| `FIXED BINARY` | Exact binary integer | #4EC9B0 teal / #E5C07B yellow |
+| `FLOAT DECIMAL / BINARY` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `CHARACTER` | Text string | #4EC9B0 teal / #E5C07B yellow |
+| `BIT` | Bit string | #4EC9B0 teal / #E5C07B yellow |
+| `POINTER` | Reference to storage | #4EC9B0 teal / #E5C07B yellow |
+| `AREA` | Storage area for ALLOCATE | #4EC9B0 teal / #E5C07B yellow |
+| `ENTRY` | Procedure reference | #4EC9B0 teal / #E5C07B yellow |
+| `LABEL` | Label variable | #4EC9B0 teal / #E5C07B yellow |
+| `FILE` | File control block | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ABS` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INDEX` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LENGTH` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MAX / MIN` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `PUT EDIT` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ROUND` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRIM` | Built-in function | Remove trailing spaces | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

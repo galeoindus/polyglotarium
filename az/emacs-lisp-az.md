@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.gnu.org/software/emacs/manual/html_node/elisp/ |
 
 ## Colour key
@@ -125,6 +125,72 @@ Emacs Lisp is the extension language of GNU Emacs: buffers, windows and keymaps 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `?A` | Character literal | #569CD6 blue / #D19A66 orange |
 | `t / nil` | True and false | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number, 62-bit fixnum then bignum | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, mutable | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Named object, often a variable | #4EC9B0 teal / #E5C07B yellow |
+| `cons` | Pair, the list cell | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `hash-table` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `buffer` | Editable text container | #4EC9B0 teal / #E5C07B yellow |
+| `marker` | Position that moves with edits | #4EC9B0 teal / #E5C07B yellow |
+| `window / frame` | Display structures | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `buffer-string` | Built-in function | Contents of the buffer | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `insert` | Built-in function | Insert text at point | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `message` | Built-in function | Print in the echo area | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `point / goto-char` | Built-in function | Read and move the cursor | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read-string` | Built-in function | Parse a Lisp expression | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-match` | Built-in function | Regex search in a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

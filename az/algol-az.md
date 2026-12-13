@@ -7,8 +7,8 @@
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 6 |
 | Official reference | https://www.algol60.org/report1960.htm |
 
 ## Colour key
@@ -149,6 +149,41 @@ ALGOL 60 is historical but every modern block structure descends from it: `begin
 | `2.5` | Real, decimal exponent form | #569CD6 blue / #D19A66 orange |
 | `0.18` | Real | #569CD6 blue / #D19A66 orange |
 | `'A' (no)` | ALGOL 60 has no character type | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole numbers | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable routine | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Character array in ALGOL 68 | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs` | Built-in function | Absolute value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `entier` | Built-in function | Largest integer not greater than a real | #DCDCAA yellow / #61AFEF blue |
+| `exp / ln` | Built-in function | Exponential and logarithm | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sign` | Built-in function | Sign of a number | #DCDCAA yellow / #61AFEF blue |
+| `sin / cos / arctan` | Built-in function | Trigonometric functions | #DCDCAA yellow / #61AFEF blue |
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

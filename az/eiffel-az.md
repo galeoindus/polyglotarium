@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 7 |
 | Official reference | https://www.eiffel.org/doc |
 
 ## Colour key
@@ -141,6 +141,60 @@ Eiffel introduced Design by Contract: `require` preconditions, `ensure` postcond
 | `"text"` | STRING | #569CD6 blue / #D19A66 orange |
 | `'A'` | CHARACTER | #569CD6 blue / #D19A66 orange |
 | `True/False` | BOOLEAN | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, 32 or 64-bit | #4EC9B0 teal / #E5C07B yellow |
+| `NATURAL` | Non-negative integers | #4EC9B0 teal / #E5C07B yellow |
+| `REAL / DOUBLE` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `CHARACTER` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Growable text | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `LINKED_LIST` | Linked sequence | #4EC9B0 teal / #E5C07B yellow |
+| `HASH_TABLE` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `deep_clone` | Built-in function | Copy an object and its contents | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `io.put_string` | Built-in function | Write a string | #DCDCAA yellow / #61AFEF blue |
+| `io.read_line` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `out` | Built-in function | Text representation of an object | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write to standard output | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to_integer` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 16 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.dhall-lang.org/ |
 
 ## Colour key
@@ -122,6 +122,51 @@ Dhall is a typed, total configuration language: every program terminates, and im
 | `''text''` | Multi-line text | #569CD6 blue / #D19A66 orange |
 | `True/False` | Bool | #569CD6 blue / #D19A66 orange |
 | `{=}` | Empty record | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Natural` | Non-negative integer | #4EC9B0 teal / #E5C07B yellow |
+| `Integer` | Signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Homogeneous sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Optional` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Union` | One of several alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List/fold` | Built-in function | Fold a list into a value | #DCDCAA yellow / #61AFEF blue |
+| `List/length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `List/map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `merge` | Built-in function | Handle a union value | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Optional/fold` | Built-in function | Handle a present or absent value | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text/concat` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+| `Text/replace` | Built-in function | Replace a substring | #DCDCAA yellow / #61AFEF blue |
+| `toMap` | Built-in function | Convert a record to a map | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

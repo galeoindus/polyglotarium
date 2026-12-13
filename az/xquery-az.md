@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://www.w3.org/TR/xquery-31/ |
 
 ## Colour key
@@ -155,6 +155,47 @@ XQuery queries XML and JSON: FLWOR expressions build new documents from existing
 | `<a>text</a>` | Direct element constructor | #569CD6 blue / #D19A66 orange |
 | `@attr` | Attribute reference | #569CD6 blue / #D19A66 orange |
 | `()` | Empty sequence | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `xs:integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `xs:decimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `xs:double / xs:float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `xs:string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `xs:boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `xs:date / xs:dateTime` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `node()` | Any XML node | #4EC9B0 teal / #E5C07B yellow |
+| `element() / attribute()` | Typed node kinds | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Ordered collection, may be empty | #4EC9B0 teal / #E5C07B yellow |
+| `map / array` | XQuery 3.1 maps and arrays | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+| `contains` | Built-in function | Substring test | #DCDCAA yellow / #61AFEF blue |
+| `count` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `current-dateTime` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `distinct-values` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-join` | Built-in function | Join a sequence into text | #DCDCAA yellow / #61AFEF blue |
+| `substring` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `sum / avg` | Built-in function | Total and mean | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

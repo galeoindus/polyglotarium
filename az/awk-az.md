@@ -7,8 +7,8 @@
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 9 |
 | Official reference | https://www.gnu.org/software/gawk/manual/ |
 
 ## Colour key
@@ -164,6 +164,52 @@ An AWK program is a set of `pattern { action }` rules applied to every input lin
 | `1e-9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `(empty)` | Uninitialised variables are empty and zero | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | IEEE-754 double, the only numeric type | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Associative array, keyed by string | #4EC9B0 teal / #E5C07B yellow |
+| `uninitialised` | Acts as both 0 and empty string | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `index` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `int` | Built-in function | Truncate to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a string or array | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `match` | Built-in function | Regex match position | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `split` | Built-in function | Split into an array | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+| `sub / gsub` | Built-in function | Replace first or all matches | #DCDCAA yellow / #61AFEF blue |
+| `substr` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tolower / toupper` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

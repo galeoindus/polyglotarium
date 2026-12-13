@@ -7,8 +7,8 @@
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 5 |
 | Official reference | https://spec.graphql.org/ |
 
 ## Colour key
@@ -125,6 +125,44 @@ GraphQL is a typed query language for APIs: the client asks for exactly the fiel
 | `null` | No value | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | List value | #569CD6 blue / #D19A66 orange |
 | `{a: 1}` | Input object | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Signed 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `ID` | Unique identifier, serialised as a string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered sequence of a type | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Enum` | One of a fixed set | #4EC9B0 teal / #E5C07B yellow |
+| `Input` | Object used as an argument | #4EC9B0 teal / #E5C07B yellow |
+| `Interface / Union` | Shared or alternative types | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `include` | Built-in function | Directive to include a field conditionally | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `__schema` | Built-in function | Introspect the whole schema | #DCDCAA yellow / #61AFEF blue |
+| `skip` | Built-in function | Directive to omit a field | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `__type` | Built-in function | Introspect one type | #DCDCAA yellow / #61AFEF blue |
+| `__typename` | Built-in function | Name of the concrete type | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands |
 
 ## Colour key
@@ -122,6 +122,50 @@ Batch is the cmd.exe script language. Quoting and variable expansion are the two
 | `0.18` | No floats — use PowerShell or awk | #569CD6 blue / #D19A66 orange |
 | `%1 %2` | Positional parameters | #569CD6 blue / #D19A66 orange |
 | `%~dp0` | Directory of the script | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only type; everything is text | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | 32-bit signed, only inside set /a | #4EC9B0 teal / #E5C07B yellow |
+| `environment variable` | Named string in the environment | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `call` | Built-in function | Run another script | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+| `exit /b` | Built-in function | Return with an exit code | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `findstr` | Built-in function | Search text with patterns | #DCDCAA yellow / #61AFEF blue |
+| `for /f` | Built-in function | Parse command output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set /a` | Built-in function | Integer arithmetic | #DCDCAA yellow / #61AFEF blue |
+| `set /p` | Built-in function | Prompt for input | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `timeout` | Built-in function | Pause for a number of seconds | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

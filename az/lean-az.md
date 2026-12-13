@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://lean-lang.org/documentation/ |
 
 ## Colour key
@@ -166,6 +166,61 @@ Lean is a proof assistant and a fast functional language. Lean 4 is used for bot
 | `0x1F` | Hexadecimal | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `True/False` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Natural numbers, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Integers | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Persistent indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `Option / Except` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `Prop` | Propositions and proofs | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `#check` | Built-in function | Show the type of an expression | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `#eval` | Built-in function | Evaluate an expression | #DCDCAA yellow / #61AFEF blue |
+| `exact` | Built-in function | Close the goal with a term | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `intro` | Built-in function | Introduce a hypothesis | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `omega` | Built-in function | Solve linear arithmetic goals | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `rfl` | Built-in function | Close a goal by reflexivity | #DCDCAA yellow / #61AFEF blue |
+| `rw` | Built-in function | Rewrite using an equality | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `simp` | Built-in function | Simplify the goal with rewrite rules | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

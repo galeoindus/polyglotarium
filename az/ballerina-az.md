@@ -8,7 +8,7 @@
 | Operators and punctuation | 10 |
 | Number / literal forms | 8 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://ballerina.io/learn/ |
 
 ## Colour key
@@ -159,6 +159,42 @@ Ballerina is built for integration: network clients, services and JSON/XML types
 | `record` | Structural type | #4EC9B0 teal / #E5C07B yellow |
 | `map<T>` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `error` | Failure with detail | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `decimal:fromString` | Built-in function | Text to exact decimal | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `float:fromString` | Built-in function | Text to float | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int:fromString` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `io:println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `io:readln` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lang.string:trim` | Built-in function | Remove surrounding spaces | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string:join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `string:length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

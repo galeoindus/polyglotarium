@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 16 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 9 |
 | Official reference | https://reference.wolfram.com/language/ |
 
 ## Colour key
@@ -149,6 +149,63 @@ The Wolfram Language treats everything as a symbolic expression rewritten by rul
 | `Pi` | Exact constant, not 3.14159 | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `{1, 2, 3}` | List, the fundamental structure | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Real` | Arbitrary-precision real | #4EC9B0 teal / #E5C07B yellow |
+| `Rational` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `Complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Named expression | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | The fundamental structure | #4EC9B0 teal / #E5C07B yellow |
+| `Association` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `Rule` | Pattern replacement | #4EC9B0 teal / #E5C07B yellow |
+| `Image / Graphics` | Visual expressions | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `N` | Built-in function | Convert to a numeric approximation | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Select` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `Sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+| `StringJoin` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Table` | Built-in function | Build a list by iterating | #DCDCAA yellow / #61AFEF blue |
+| `Total` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

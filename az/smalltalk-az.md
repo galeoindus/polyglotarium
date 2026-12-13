@@ -7,8 +7,8 @@
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://pharo.org/documentation |
 
 ## Colour key
@@ -135,6 +135,62 @@ In Smalltalk everything is an object and computation is messages sent to objects
 | `$A` | Character | #569CD6 blue / #D19A66 orange |
 | `'text'` | String | #569CD6 blue / #D19A66 orange |
 | `#symbol` | Symbol | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | SmallInteger and LargeInteger, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `Fraction` | Exact rational | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `ScaledDecimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `Character / String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `Array / OrderedCollection` | Fixed and growable sequences | #4EC9B0 teal / #E5C07B yellow |
+| `Dictionary / Set` | Keyed and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `BlockClosure` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `collect:` | Built-in function | Transform a collection | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `do:` | Built-in function | Iterate a collection | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inject:into:` | Built-in function | Fold a collection | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printNl` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+| `printString` | Built-in function | Text representation | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `select:` | Built-in function | Filter a collection | #DCDCAA yellow / #61AFEF blue |
+| `size` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Transcript show:` | Built-in function | Print to the transcript | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

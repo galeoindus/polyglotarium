@@ -8,7 +8,7 @@
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 7 |
 | Official reference | https://www.adaic.org/resources/add_content/standards/22rm/html/RM-TOC.html |
 
 ## Colour key
@@ -171,6 +171,41 @@ Ada is case-insensitive and deliberately explicit. Types carry ranges, so the co
 | `String` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
 | `Duration` | Time interval | #4EC9B0 teal / #E5C07B yellow |
 | `Decimal` | Exact decimal, Ada 2022 | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Ada.Calendar.Clock` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+| `Ada.Text_IO.Open` | Built-in function | Open a file | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Get_Line` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Integer'Image` | Built-in function | Convert an integer to text | #DCDCAA yellow / #61AFEF blue |
+| `Integer'Value` | Built-in function | Convert text to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Put_Line` | Built-in function | Write a line of text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Unchecked_Deallocation` | Built-in function | Free allocated memory | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

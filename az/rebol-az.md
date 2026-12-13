@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://www.rebol.com/ |
 
 ## Colour key
@@ -166,6 +166,58 @@ REBOL is built on the idea that code and data share one block structure, with ma
 | `1.2.3` | Tuple, used for versions | #569CD6 blue / #D19A66 orange |
 | `$1,180.00` | Money value, a native type | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal number | #4EC9B0 teal / #E5C07B yellow |
+| `money` | Currency with exact arithmetic | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `block` | Ordered values, code and data | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Symbol | #4EC9B0 teal / #E5C07B yellow |
+| `object` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `file` | Filesystem path | #4EC9B0 teal / #E5C07B yellow |
+| `url` | Network address | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a series | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `copy` | Built-in function | Copy a series | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `find` | Built-in function | Search a series | #DCDCAA yellow / #61AFEF blue |
+| `form` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length?` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `load` | Built-in function | Parse text into values | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+| `probe` | Built-in function | Print a value and return it | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

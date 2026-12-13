@@ -7,8 +7,8 @@
 | Words in the A–Z list | 33 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://haxe.org/manual/ |
 
 ## Colour key
@@ -176,6 +176,51 @@ Haxe compiles one codebase to JavaScript, C++, C#, Java, Python, PHP, Lua and mo
 | `'text'` | Single-quoted string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 | `null` | No value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 32-bit integer on most targets | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Growable list | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value collection | #4EC9B0 teal / #E5C07B yellow |
+| `Dynamic` | No static checking | #4EC9B0 teal / #E5C07B yellow |
+| `Null<T>` | Nullable wrapper on static targets | #4EC9B0 teal / #E5C07B yellow |
+| `Enum` | Algebraic type with constructors | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Lambda.filter` | Built-in function | Filter an iterable | #DCDCAA yellow / #61AFEF blue |
+| `Lambda.map` | Built-in function | Transform an iterable | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Std.parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `Std.parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `Std.string` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `throw` | Built-in function | Throw a value | #DCDCAA yellow / #61AFEF blue |
+| `trace` | Built-in function | Print to the debug console | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://ccl.northwestern.edu/netlogo/docs/ |
 
 ## Colour key
@@ -145,6 +145,60 @@ NetLogo models complex systems: you define agents and their local rules, then wa
 | `1e-9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `agentset` | Collection of turtles or patches | #4EC9B0 teal / #E5C07B yellow |
+| `patch` | A grid cell | #4EC9B0 teal / #E5C07B yellow |
+| `turtle` | A moving agent | #4EC9B0 teal / #E5C07B yellow |
+| `link` | A connection between agents | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of agents | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a reporter to each item | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `n-of` | Built-in function | Random sample of agents | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `random / random-float` | Built-in function | Random values | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+| `sum / mean` | Built-in function | Aggregate a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

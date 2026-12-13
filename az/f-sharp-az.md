@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 9 |
 | Official reference | https://learn.microsoft.com/en-us/dotnet/fsharp/ |
 
 ## Colour key
@@ -165,6 +165,59 @@ F# is functional-first on .NET: immutable by default, pipelines with `|>`, discr
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `"""text"""` | Triple-quoted string | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char / string` | Character and text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable linked list | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `seq` | Lazy sequence | #4EC9B0 teal / #E5C07B yellow |
+| `option / result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `record / union` | Named fields and alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `failwith` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+| `fst / snd` | Built-in function | First and second of a pair | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `id` | Built-in function | Identity function | #DCDCAA yellow / #61AFEF blue |
+| `ignore` | Built-in function | Discard a returned value | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printfn` | Built-in function | Formatted print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Seq.filter` | Built-in function | Filter a sequence | #DCDCAA yellow / #61AFEF blue |
+| `sprintf` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+| `string` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

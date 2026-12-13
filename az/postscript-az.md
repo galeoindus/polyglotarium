@@ -7,8 +7,8 @@
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.adobe.com/jp/printpostscript.html |
 
 ## Colour key
@@ -132,6 +132,50 @@ PostScript describes printed pages as programs: coordinates, curves and text dra
 | `0.18` | Real number | #569CD6 blue / #D19A66 orange |
 | `(text)` | String literal | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Sequence of bytes | #4EC9B0 teal / #E5C07B yellow |
+| `name` | Symbol such as /Page | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Key-value store | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Executable array in braces | #4EC9B0 teal / #E5C07B yellow |
+| `file` | Open stream | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `def` | Built-in function | Bind a name to a value | #DCDCAA yellow / #61AFEF blue |
+| `dict / begin / end` | Built-in function | Create and enter a dictionary | #DCDCAA yellow / #61AFEF blue |
+| `dup / pop / exch` | Built-in function | Manipulate the stack | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fill / stroke` | Built-in function | Paint a path | #DCDCAA yellow / #61AFEF blue |
+| `findfont / setfont` | Built-in function | Select a font | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `moveto / lineto` | Built-in function | Move and draw the current point | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Draw a string | #DCDCAA yellow / #61AFEF blue |
+| `showpage` | Built-in function | Output the page | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 14 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.raku.org/ |
 
 ## Colour key
@@ -180,6 +180,62 @@ Raku is a large, expressive language with built-in grammars, junctions and lazy 
 | `1e-9` | Num, floating point | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `:sym` | Pair key | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Rat` | Exact rational, the default for decimals | #4EC9B0 teal / #E5C07B yellow |
+| `Num` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Str` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Array / Hash / Set` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Junction` | Any, all, one or none | #4EC9B0 teal / #E5C07B yellow |
+| `Supply` | Asynchronous stream | #4EC9B0 teal / #E5C07B yellow |
+| `Promise` | Asynchronous result | #4EC9B0 teal / #E5C07B yellow |
+| `Grammar` | Parser definition | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `elems` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `grep` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `put` | Built-in function | Print with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `say` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+| `sort` | Built-in function | Order a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

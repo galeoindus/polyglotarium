@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 8 |
 | Official reference | https://nim-lang.org/docs/manual.html |
 
 ## Colour key
@@ -159,6 +159,69 @@ Nim compiles to C, C++ or JavaScript, giving native performance with Python-like
 | `1_000` | Digit separator | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, UTF-8 | #569CD6 blue / #D19A66 orange |
 | `r"raw"` | Raw string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `int8..int64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `seq` | Growable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `tuple / object` | Grouped values | #4EC9B0 teal / #E5C07B yellow |
+| `ref` | Reference type | #4EC9B0 teal / #E5C07B yellow |
+| `Option` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `add` | Built-in function | Append to a sequence | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map / filter` | Built-in function | Transform and filter | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `newSeq` | Built-in function | Allocate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `$` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

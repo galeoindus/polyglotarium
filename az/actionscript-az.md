@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/ |
 
 ## Colour key
@@ -144,6 +144,53 @@ ActionScript 3 is ECMAScript-based and dead as a platform since Flash Player rea
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
 | `null` | No value | #569CD6 blue / #D19A66 orange |
 | `undefined` | Never assigned | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `uint` | 32-bit unsigned integer | #4EC9B0 teal / #E5C07B yellow |
+| `Number` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-16 text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Sparse ordered list | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Dynamic property bag | #4EC9B0 teal / #E5C07B yellow |
+| `void` | No return value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clearTimeout` | Built-in function | Cancel a delayed call | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getTimer` | Built-in function | Milliseconds since start | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setTimeout` | Built-in function | Run a function later | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `trace` | Built-in function | Print to the debug console | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

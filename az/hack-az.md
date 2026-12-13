@@ -8,7 +8,7 @@
 | Operators and punctuation | 13 |
 | Number / literal forms | 9 |
 | Data types | 12 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.hhvm.com/hack/ |
 
 ## Colour key
@@ -167,6 +167,42 @@ Hack is a typed dialect of PHP running on HHVM. It interoperates with existing P
 | `shape` | Fixed-field record | #4EC9B0 teal / #E5C07B yellow |
 | `?T` | Nullable T | #4EC9B0 teal / #E5C07B yellow |
 | `nonnull` | Non-null variant | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `idx` | Built-in function | Safe nested array access | #DCDCAA yellow / #61AFEF blue |
+| `invariant` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+| `invariant_violation` | Built-in function | Raise an invariant error | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `json_decode` | Built-in function | JSON to value | #DCDCAA yellow / #61AFEF blue |
+| `json_encode` | Built-in function | Value to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `strlen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

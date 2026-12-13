@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 8 |
 | Official reference | https://www.smlnj.org/doc/ |
 
 ## Colour key
@@ -155,6 +155,64 @@ Standard ML formalised ML's type inference and added a rigorous module system wi
 | `1.0E-9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `#"A"` | Character | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Fixed-width integer | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `word` | Unsigned word | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable text | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `datatype` | Algebraic data type | #4EC9B0 teal / #E5C07B yellow |
+| `ref` | Mutable cell | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Int.toString` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Filter a list | #DCDCAA yellow / #61AFEF blue |
+| `List.foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `raise` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.size` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

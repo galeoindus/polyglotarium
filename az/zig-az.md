@@ -8,7 +8,7 @@
 | Operators and punctuation | 14 |
 | Number / literal forms | 10 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://ziglang.org/documentation/master/ |
 
 ## Colour key
@@ -181,6 +181,42 @@ Zig is a systems language that aims to replace C: no hidden control flow, no hid
 | `?T` | Optional value | #4EC9B0 teal / #E5C07B yellow |
 | `!T` | Error union | #4EC9B0 teal / #E5C07B yellow |
 | `anyerror` | Any error value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@as` | Built-in function | Coerce to a type | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@compileError` | Built-in function | Fail the build with a message | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@import` | Built-in function | Load the standard library or a file | #DCDCAA yellow / #61AFEF blue |
+| `@intCast` | Built-in function | Convert between integer widths | #DCDCAA yellow / #61AFEF blue |
+| `@intFromFloat` | Built-in function | Float to integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+| `@ptrCast` | Built-in function | Reinterpret a pointer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `@sizeOf` | Built-in function | Size of a type in bytes | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 20 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 7 |
 | Official reference | https://www.dyalog.com/documentation.htm |
 
 ## Colour key
@@ -73,6 +73,31 @@ APL evaluates right to left with no operator precedence, and works on whole arra
 | `1E9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `'text'` | Character vector | #569CD6 blue / #D19A66 orange |
 | `\u2372` | Exponentiation symbol, not a number | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `numeric array` | Numbers of any rank, complex allowed | #4EC9B0 teal / #E5C07B yellow |
+| `character array` | Text vectors and matrices | #4EC9B0 teal / #E5C07B yellow |
+| `nested array` | Arrays containing arrays | #4EC9B0 teal / #E5C07B yellow |
+| `boxed array` | Any value inside a uniform array | #4EC9B0 teal / #E5C07B yellow |
+| `namespace` | Grouping of names and functions | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `⍴` | Built-in function | Shape of an array, or reshape | #DCDCAA yellow / #61AFEF blue |
+| `⍳` | Built-in function | Generate indices | #DCDCAA yellow / #61AFEF blue |
+| `⍋ / ⍒` | Built-in function | Grade up and down for sorting | #DCDCAA yellow / #61AFEF blue |
+| `⌈ / ⌊` | Built-in function | Ceiling and floor | #DCDCAA yellow / #61AFEF blue |
+| `+/` | Built-in function | Sum of a vector | #DCDCAA yellow / #61AFEF blue |
+| `⍕` | Built-in function | Format a number as text | #DCDCAA yellow / #61AFEF blue |
+| `⍎` | Built-in function | Execute a character vector as code | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

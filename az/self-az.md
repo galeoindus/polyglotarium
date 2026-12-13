@@ -7,8 +7,8 @@
 | Words in the A–Z list | 17 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://selflanguage.org/ |
 
 ## Colour key
@@ -123,6 +123,52 @@ Self removed classes entirely: objects are cloned and extended, and everything i
 | `'text'` | String | #569CD6 blue / #D19A66 orange |
 | `( )` | Block, a closure | #569CD6 blue / #D19A66 orange |
 | `\| \|` | Empty object literal | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `smallInteger` | Tagged integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `block` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `morph` | Graphical object | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Shallow copy | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `do:` | Built-in function | Apply a block to each element | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ifTrue:` | Built-in function | Run a block if true | #DCDCAA yellow / #61AFEF blue |
+| `isNil` | Built-in function | Is the object nil | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLine` | Built-in function | Print a value and a newline | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `whileTrue:` | Built-in function | Loop while true | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://webassembly.github.io/spec/core/text/index.html |
 
 ## Colour key
@@ -151,6 +151,50 @@ WebAssembly is a portable binary format; WAT is its text form, used for reading 
 | `(memory 1)` | One page, 64 KiB | #569CD6 blue / #D19A66 orange |
 | `(data "text")` | Bytes written into memory | #569CD6 blue / #D19A66 orange |
 | `(; comment ;)` | Block comment in WAT | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `i32` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `i64` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `f32` | 32-bit float | #4EC9B0 teal / #E5C07B yellow |
+| `f64` | 64-bit float | #4EC9B0 teal / #E5C07B yellow |
+| `v128` | 128-bit SIMD vector | #4EC9B0 teal / #E5C07B yellow |
+| `funcref / externref` | Reference to a function or host value | #4EC9B0 teal / #E5C07B yellow |
+| `memory` | Linear byte array | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Array of references | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `call` | Built-in function | Call a function | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `drop` | Built-in function | Discard the top of the stack | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `i32.add` | Built-in function | Add two 32-bit integers | #DCDCAA yellow / #61AFEF blue |
+| `i32.load` | Built-in function | Read 4 bytes from memory | #DCDCAA yellow / #61AFEF blue |
+| `i32.mul` | Built-in function | Multiply two 32-bit integers | #DCDCAA yellow / #61AFEF blue |
+| `i32.store` | Built-in function | Write 4 bytes to memory | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `local.get` | Built-in function | Push a local onto the stack | #DCDCAA yellow / #61AFEF blue |
+| `local.set` | Built-in function | Pop into a local | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

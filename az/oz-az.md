@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://mozart.github.io/mozart-v1/doc-1.4.0/ |
 
 ## Colour key
@@ -149,6 +149,62 @@ Oz unifies several paradigms around dataflow variables: a thread suspends until 
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `[1 2 3]` | List | #569CD6 blue / #D19A66 orange |
 | `r(1:2)` | Record | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Arbitrary-precision whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `atom` | Symbolic constant | #4EC9B0 teal / #E5C07B yellow |
+| `string` | List of characters | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Labelled tuple | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `procedure / function` | Callable values | #4EC9B0 teal / #E5C07B yellow |
+| `cell` | Mutable reference | #4EC9B0 teal / #E5C07B yellow |
+| `port` | External I/O channel | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `FoldL` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `IsDet` | Built-in function | Is the variable bound | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Length of a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Show` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+| `System.showInfo` | Built-in function | Print information | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Wait` | Built-in function | Wait until a variable is bound | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

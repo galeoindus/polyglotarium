@@ -7,8 +7,8 @@
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://moonscript.org/reference/ |
 
 ## Colour key
@@ -138,6 +138,47 @@ MoonScript compiles to Lua with indentation-based syntax, implicit returns and c
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
 | `"#{x}"` | Interpolation | #569CD6 blue / #D19A66 orange |
 | `[[text]]` | Long string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Array, map and object in one | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+| `nil` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ipairs` | Built-in function | Iterate the array part | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pairs` | Built-in function | Iterate all table keys | #DCDCAA yellow / #61AFEF blue |
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `require` | Built-in function | Load a module | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `tonumber` | Built-in function | Convert to a number | #DCDCAA yellow / #61AFEF blue |
+| `tostring` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+| `type` | Built-in function | Type name of a value | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

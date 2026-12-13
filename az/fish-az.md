@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 4 |
+| Built-ins listed | 8 |
 | Official reference | https://fishshell.com/docs/current/ |
 
 ## Colour key
@@ -139,6 +139,56 @@ Fish is a friendly interactive shell, deliberately not POSIX-compatible. Scripts
 | `"text"` | String, variables expand | #569CD6 blue / #D19A66 orange |
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
 | `$var` | Variable expansion | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only value type | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Variables can hold several values | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Only inside math | #4EC9B0 teal / #E5C07B yellow |
+| `status code` | 0 to 255 from the last command | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `contains` | Built-in function | Membership test | #DCDCAA yellow / #61AFEF blue |
+| `count` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echo` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `math` | Built-in function | Evaluate an arithmetic expression | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `set` | Built-in function | Assign a variable | #DCDCAA yellow / #61AFEF blue |
+| `string` | Built-in function | String manipulation commands | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

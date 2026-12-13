@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://coq.inria.fr/ |
 
 ## Colour key
@@ -160,6 +160,55 @@ Coq (Rocq) is a proof assistant: you state a theorem and build a proof term that
 | `Q` | Rational type from QArith | #569CD6 blue / #D19A66 orange |
 | `"text"` | String literal | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Prop` | Types of propositions, proofs live here | #4EC9B0 teal / #E5C07B yellow |
+| `Set` | Computational types | #4EC9B0 teal / #E5C07B yellow |
+| `Type` | The type of types | #4EC9B0 teal / #E5C07B yellow |
+| `nat` | Natural numbers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+| `prod` | Pair, written A * B | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `apply` | Built-in function | Apply a hypothesis or lemma | #DCDCAA yellow / #61AFEF blue |
+| `auto` | Built-in function | Apply a search tactic | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `induction` | Built-in function | Prove by induction on a term | #DCDCAA yellow / #61AFEF blue |
+| `intros` | Built-in function | Introduce hypotheses into the goal | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lia` | Built-in function | Solve linear integer arithmetic | #DCDCAA yellow / #61AFEF blue |
+| `lra` | Built-in function | Solve linear real arithmetic | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reflexivity` | Built-in function | Close a goal that is equal to itself | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `simpl` | Built-in function | Simplify the goal | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

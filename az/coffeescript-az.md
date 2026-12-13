@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://coffeescript.org/ |
 
 ## Colour key
@@ -156,6 +156,53 @@ CoffeeScript compiles to JavaScript. It popularised features ES6 later adopted; 
 | `"text"` | Interpolated double-quoted string | #569CD6 blue / #D19A66 orange |
 | `'text'` | Literal single-quoted string | #569CD6 blue / #D19A66 orange |
 | `"#{x}"` | String interpolation | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Ordered list | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Property bag | #4EC9B0 teal / #E5C07B yellow |
+| `Function` | Callable, with arrow syntax | #4EC9B0 teal / #E5C07B yellow |
+| `RegExp` | Regular expression | #4EC9B0 teal / #E5C07B yellow |
+| `null / undefined` | Absence | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `console.log` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSON.stringify` | Built-in function | Value to JSON text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `parseFloat` | Built-in function | Text to number | #DCDCAA yellow / #61AFEF blue |
+| `parseInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setTimeout` | Built-in function | Run a function later | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

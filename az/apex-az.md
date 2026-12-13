@@ -8,7 +8,7 @@
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
 | Data types | 11 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/ |
 
 ## Colour key
@@ -172,6 +172,37 @@ Apex is Java-like but runs in a multitenant cloud with hard governor limits on C
 | `Set<T>` | Unique collection | #4EC9B0 teal / #E5C07B yellow |
 | `Map<K,V>` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `SObject` | Any Salesforce record | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Database.query` | Built-in function | Run a SOQL query | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSON.serialize` | Built-in function | Object to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Math.round` | Built-in function | Round a decimal | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.isBlank` | Built-in function | True if empty or whitespace | #DCDCAA yellow / #61AFEF blue |
+| `String.join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `System.assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+| `System.debug` | Built-in function | Write to the debug log | #DCDCAA yellow / #61AFEF blue |
+| `System.now` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

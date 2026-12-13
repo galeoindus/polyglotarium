@@ -7,8 +7,8 @@
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://en.wikipedia.org/wiki/K_(programming_language) |
 
 ## Colour key
@@ -75,6 +75,34 @@ K is an extremely terse array language built for speed on in-memory data. Its de
 | `0N` | Null integer | #569CD6 blue / #D19A66 orange |
 | ``a`b`c` | Symbol vector | #569CD6 blue / #D19A66 orange |
 | `"text"` | Character vector | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | 64-bit whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name, backtick prefixed | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered vector of one type | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Keys mapped to values | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Columnar dictionary of vectors | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+/` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+| `#` | Built-in function | Count items | #DCDCAA yellow / #61AFEF blue |
+| `!` | Built-in function | Enumerate | #DCDCAA yellow / #61AFEF blue |
+| `?` | Built-in function | Distinct values | #DCDCAA yellow / #61AFEF blue |
+| `_` | Built-in function | Drop items or floor a number | #DCDCAA yellow / #61AFEF blue |
+| `$` | Built-in function | Format a value as text | #DCDCAA yellow / #61AFEF blue |
+| `\|` | Built-in function | Reverse | #DCDCAA yellow / #61AFEF blue |
+| `,` | Built-in function | Join lists | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

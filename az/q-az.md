@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://code.kx.com/q/ |
 
 ## Colour key
@@ -152,6 +152,67 @@ q is the language of kdb+, a columnar time-series database. Tables are first-cla
 | `0W` | Positive infinity | #569CD6 blue / #D19A66 orange |
 | ``sym` | Symbol | #569CD6 blue / #D19A66 orange |
 | `"text"` | Char vector | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `long` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `short / byte` | Narrower integers | #4EC9B0 teal / #E5C07B yellow |
+| `real / float` | 32 and 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Typed vector | #4EC9B0 teal / #E5C07B yellow |
+| `dictionary` | Keys to values | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Columnar dictionary | #4EC9B0 teal / #E5C07B yellow |
+| `keyed table` | Table indexed by a key column | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `asc / desc` | Built-in function | Sort indices | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of rows or items | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `distinct` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enlist` | Built-in function | Wrap a value in a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `max / min` | Built-in function | Largest and smallest | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string` | Built-in function | Format as text | #DCDCAA yellow / #61AFEF blue |
+| `sum / avg` | Built-in function | Total and mean | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `til` | Built-in function | First n integers | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

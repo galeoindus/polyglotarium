@@ -7,8 +7,8 @@
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://www.unison-lang.org/docs/ |
 
 ## Colour key
@@ -153,6 +153,61 @@ In Unison, code is identified by a hash of its content rather than a file path, 
 | `"text"` | Text | #569CD6 blue / #D19A66 orange |
 | `[]` | Empty list | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Nat` | Natural number | #4EC9B0 teal / #E5C07B yellow |
+| `Int` | Integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | UTF-8 string | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `Map / Set` | Persistent collections | #4EC9B0 teal / #E5C07B yellow |
+| `Optional / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `Duration / Instant` | Time values | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.trace` | Built-in function | Trace a value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fail` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `List.fold-left` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Optional.getOrElse` | Built-in function | Fallback for an absent value | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLine` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Text.size` | Built-in function | Length of text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

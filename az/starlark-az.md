@@ -7,8 +7,8 @@
 | Words in the A–Z list | 15 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://bazel.build/rules/language |
 
 ## Colour key
@@ -131,6 +131,72 @@ Starlark is a Python dialect for configuration: no I/O, no recursion, determinis
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'''text'''` | Multi-line string | #569CD6 blue / #D19A66 orange |
 | `True/False` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `None` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `int` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Mutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `dict` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `set` | Unique values, in Bazel | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `any / all` | Built-in function | Do any or all items satisfy a test | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fail` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sorted` | Built-in function | Return a sorted list | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zip` | Built-in function | Pair up two sequences | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

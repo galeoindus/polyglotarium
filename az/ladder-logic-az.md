@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.plcopen.org/ |
 
 ## Colour key
@@ -136,6 +136,65 @@ Ladder logic draws relay circuits: rungs with contacts and coils, scanned top to
 | `1000` | Preset value for a timer | #569CD6 blue / #D19A66 orange |
 | `0 / 1` | Boolean FALSE and TRUE | #569CD6 blue / #D19A66 orange |
 | `32767` | Maximum INT on a 16-bit PLC | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `BOOL` | Bit, true or false | #4EC9B0 teal / #E5C07B yellow |
+| `INT` | 16-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `DINT` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `REAL` | 32-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `TIMER` | Timer structure | #4EC9B0 teal / #E5C07B yellow |
+| `COUNTER` | Counter structure | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection of a type | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ADD / SUB / MUL / DIV` | Built-in function | Arithmetic instructions | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CTU / CTD` | Built-in function | Count up and count down | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GRT / LES / EQU` | Built-in function | Comparison instructions | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `JSR` | Built-in function | Jump to a subroutine | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MOV` | Built-in function | Move a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RES` | Built-in function | Reset a timer or counter | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TOF` | Built-in function | Timer off delay | #DCDCAA yellow / #61AFEF blue |
+| `TON` | Built-in function | Timer on delay | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

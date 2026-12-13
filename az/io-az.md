@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 6 |
 | Official reference | https://iolanguage.org/ |
 
 ## Colour key
@@ -159,6 +159,46 @@ Io is a minimal prototype-based language: everything is a message send, and obje
 | `0.18` | Double | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `Sequence` | String builder | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | Integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `Sequence` | Immutable string | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value collection | #4EC9B0 teal / #E5C07B yellow |
+| `Block` | Closure | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Everything, by cloning | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `clone` | Built-in function | Copy an object | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list` | Built-in function | Create a list | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Map clone` | Built-in function | Create a map | #DCDCAA yellow / #61AFEF blue |
+| `method` | Built-in function | Define a method on an object | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a value | #DCDCAA yellow / #61AFEF blue |
+| `println` | Built-in function | Write a value with a newline | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

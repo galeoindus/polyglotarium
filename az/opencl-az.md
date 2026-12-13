@@ -8,7 +8,7 @@
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://registry.khronos.org/OpenCL/ |
 
 ## Colour key
@@ -152,6 +152,47 @@ OpenCL runs kernels across GPUs, CPUs and accelerators from any vendor. Memory s
 | `float4` | Four-lane vector | #4EC9B0 teal / #E5C07B yellow |
 | `image2d_t` | 2D image handle | #4EC9B0 teal / #E5C07B yellow |
 | `sampler_t` | Sampling configuration | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `atomic_add` | Built-in function | Atomic add in global memory | #DCDCAA yellow / #61AFEF blue |
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `barrier` | Built-in function | Synchronise the work-group | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `dot` | Built-in function | Dot product of two vectors | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `get_global_id` | Built-in function | Global work-item index | #DCDCAA yellow / #61AFEF blue |
+| `get_group_id` | Built-in function | Work-group index | #DCDCAA yellow / #61AFEF blue |
+| `get_local_id` | Built-in function | Index within the work-group | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `normalize` | Built-in function | Unit vector | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sqrt` | Built-in function | Square root | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

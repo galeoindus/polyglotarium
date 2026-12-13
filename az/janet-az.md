@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://janet-lang.org/docs/ |
 
 ## Colour key
@@ -162,6 +162,67 @@ Janet is a small Lisp built for embedding: fast start-up, a single binary, PEG p
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `@[1 2]` | Mutable array | #569CD6 blue / #D19A66 orange |
 | `{:a 1}` | Table | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | 64-bit integer or double | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable byte string | #4EC9B0 teal / #E5C07B yellow |
+| `symbol / keyword` | Interned names | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `table` | Mutable hash map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Immutable hash map | #4EC9B0 teal / #E5C07B yellow |
+| `buffer` | Mutable byte buffer | #4EC9B0 teal / #E5C07B yellow |
+| `fiber` | Coroutine | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Transform a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a value | #DCDCAA yellow / #61AFEF blue |
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string/format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `table/get` | Built-in function | Read a table key | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

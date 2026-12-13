@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 6 |
 | Number / literal forms | 4 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://scratch.mit.edu/ |
 
 ## Colour key
@@ -133,6 +133,63 @@ Scratch is a visual, block-based language for learners. There is no text syntax:
 | `0.18` | Decimal number | #569CD6 blue / #D19A66 orange |
 | `( )` | Reporter block, returns a value | #569CD6 blue / #D19A66 orange |
 | `true/false` | Boolean blocks, hexagonal | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Double-precision value | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | Reporter block, hexagonal | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `sprite` | An actor in the project | #4EC9B0 teal / #E5C07B yellow |
+| `costume / sound` | Assets attached to a sprite | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ask and wait` | Built-in function | Prompt the user for input | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `contains` | Built-in function | Does the list contain a value | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `item of` | Built-in function | One element of a list | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Concatenate two strings | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length of` | Built-in function | Number of characters | #DCDCAA yellow / #61AFEF blue |
+| `letter of` | Built-in function | One character of a string | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pick random` | Built-in function | Random number in a range | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `round` | Built-in function | Round to the nearest integer | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

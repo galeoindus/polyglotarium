@@ -7,8 +7,8 @@
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/ |
 
 ## Colour key
@@ -149,6 +149,62 @@ PL/SQL runs inside the Oracle database: blocks, procedures, packages, triggers a
 | `'text'` | VARCHAR2 literal | #569CD6 blue / #D19A66 orange |
 | `SYSDATE` | Current date and time | #569CD6 blue / #D19A66 orange |
 | `NULL` | No value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `NUMBER` | Exact decimal, up to 38 digits | #4EC9B0 teal / #E5C07B yellow |
+| `BINARY_FLOAT / BINARY_DOUBLE` | IEEE-754 floating point | #4EC9B0 teal / #E5C07B yellow |
+| `VARCHAR2` | Variable-length text | #4EC9B0 teal / #E5C07B yellow |
+| `CHAR` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `CLOB / BLOB` | Large text and binary objects | #4EC9B0 teal / #E5C07B yellow |
+| `DATE` | Date and time to the second | #4EC9B0 teal / #E5C07B yellow |
+| `TIMESTAMP` | Date and time with fractional seconds | #4EC9B0 teal / #E5C07B yellow |
+| `BOOLEAN` | Only inside PL/SQL, not SQL | #4EC9B0 teal / #E5C07B yellow |
+| `%TYPE / %ROWTYPE` | Anchor to a column or row | #4EC9B0 teal / #E5C07B yellow |
+| `REF CURSOR` | Pointer to a result set | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `COALESCE` | Built-in function | First non-null value | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DBMS_OUTPUT.PUT_LINE` | Built-in function | Print a line for debugging | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NVL` | Built-in function | Replace null with a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RAISE_APPLICATION_ERROR` | Built-in function | Raise a custom error | #DCDCAA yellow / #61AFEF blue |
+| `ROUND` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SQL%ROWCOUNT` | Built-in function | Rows affected by the last statement | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TO_CHAR` | Built-in function | Convert to text with a format | #DCDCAA yellow / #61AFEF blue |
+| `TO_DATE` | Built-in function | Convert text to a date | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

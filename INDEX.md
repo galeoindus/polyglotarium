@@ -5,10 +5,10 @@ Two files for every language: a **profile** in `languages/` and an **A to Z dict
 | Collection | Files | Words |
 |---|---|---|
 | Language profiles (`languages/`) | 145 | 80,453 |
-| A to Z dictionaries (`az/`) | 145 | 239,701 |
-| **Total** | **290** | **320,154** |
+| A to Z dictionaries (`az/`) | 145 | 276,670 |
+| **Total** | **290** | **357,123** |
 
-Words and symbols defined across the A to Z dictionaries: **10,595** (keywords 4,428 · operators 1,624 · number forms 1,240 · types 514 · built-ins 817 · standard-library entries 1,972).
+Words and symbols defined across the A to Z dictionaries: **12,259** (keywords 4,428 · operators 1,624 · number forms 1,240 · types 1,301 · built-ins 1,694 · standard-library entries 1,972).
 
 ## Part 1 — Language profiles
 
@@ -164,151 +164,151 @@ Words and symbols defined across the A to Z dictionaries: **10,595** (keywords 4
 
 | # | Language | File | Words | Defined terms |
 |---|---|---|---|---|
-| 1 | ABAP | `az/abap-az.md` | 1593 | 77 |
-| 2 | ActionScript | `az/actionscript-az.md` | 1321 | 60 |
-| 3 | Ada | `az/ada-az.md` | 1610 | 79 |
-| 4 | ALGOL | `az/algol-az.md` | 1123 | 35 |
-| 5 | Apex | `az/apex-az.md` | 1659 | 78 |
-| 6 | APL | `az/apl-az.md` | 982 | 47 |
-| 7 | AppleScript | `az/applescript-az.md` | 1293 | 53 |
+| 1 | ABAP | `az/abap-az.md` | 1833 | 85 |
+| 2 | ActionScript | `az/actionscript-az.md` | 1620 | 74 |
+| 3 | Ada | `az/ada-az.md` | 1813 | 86 |
+| 4 | ALGOL | `az/algol-az.md` | 1373 | 47 |
+| 5 | Apex | `az/apex-az.md` | 1866 | 86 |
+| 6 | APL | `az/apl-az.md` | 1232 | 59 |
+| 7 | AppleScript | `az/applescript-az.md` | 1645 | 70 |
 | 8 | Assembly | `az/assembly-az.md` | 2242 | 93 |
-| 9 | AutoHotkey | `az/autohotkey-az.md` | 1284 | 55 |
-| 10 | AWK | `az/awk-az.md` | 1453 | 54 |
-| 11 | Ballerina | `az/ballerina-az.md` | 1488 | 71 |
+| 9 | AutoHotkey | `az/autohotkey-az.md` | 1630 | 72 |
+| 10 | AWK | `az/awk-az.md` | 1765 | 67 |
+| 11 | Ballerina | `az/ballerina-az.md` | 1704 | 79 |
 | 12 | Bash | `az/bash-az.md` | 2127 | 87 |
-| 13 | BASIC | `az/basic-az.md` | 1257 | 49 |
-| 14 | Batch | `az/batch-az.md` | 1189 | 48 |
-| 15 | Befunge | `az/befunge-az.md` | 1080 | 42 |
-| 16 | Bicep | `az/bicep-az.md` | 1095 | 44 |
-| 17 | Brainfuck | `az/brainfuck-az.md` | 676 | 19 |
+| 13 | BASIC | `az/basic-az.md` | 1596 | 62 |
+| 14 | Batch | `az/batch-az.md` | 1471 | 59 |
+| 15 | Befunge | `az/befunge-az.md` | 1274 | 51 |
+| 16 | Bicep | `az/bicep-az.md` | 1455 | 60 |
+| 17 | Brainfuck | `az/brainfuck-az.md` | 809 | 24 |
 | 18 | C | `az/c-az.md` | 3662 | 183 |
 | 19 | C# | `az/c-sharp-az.md` | 3991 | 204 |
-| 20 | Cairo | `az/cairo-az.md` | 1416 | 58 |
-| 21 | Carbon | `az/carbon-az.md` | 1280 | 52 |
-| 22 | Chapel | `az/chapel-az.md` | 1414 | 58 |
+| 20 | Cairo | `az/cairo-az.md` | 1679 | 72 |
+| 21 | Carbon | `az/carbon-az.md` | 1562 | 65 |
+| 22 | Chapel | `az/chapel-az.md` | 1795 | 75 |
 | 23 | Clojure | `az/clojure-az.md` | 2375 | 112 |
 | 24 | COBOL | `az/cobol-az.md` | 2179 | 92 |
-| 25 | CoffeeScript | `az/coffeescript-az.md` | 1284 | 52 |
-| 26 | Common Lisp | `az/common-lisp-az.md` | 1508 | 71 |
-| 27 | Coq | `az/coq-az.md` | 1378 | 58 |
+| 25 | CoffeeScript | `az/coffeescript-az.md` | 1579 | 66 |
+| 26 | Common Lisp | `az/common-lisp-az.md` | 1781 | 80 |
+| 27 | Coq | `az/coq-az.md` | 1726 | 74 |
 | 28 | C++ | `az/cpp-az.md` | 3134 | 170 |
-| 29 | Crystal | `az/crystal-az.md` | 1443 | 65 |
-| 30 | CSS | `az/css-az.md` | 1619 | 70 |
-| 31 | D | `az/d-az.md` | 1401 | 67 |
+| 29 | Crystal | `az/crystal-az.md` | 1807 | 82 |
+| 30 | CSS | `az/css-az.md` | 1964 | 85 |
+| 31 | D | `az/d-az.md` | 1779 | 83 |
 | 32 | Dart | `az/dart-az.md` | 2830 | 134 |
-| 33 | Datalog | `az/datalog-az.md` | 1014 | 34 |
-| 34 | Dhall | `az/dhall-az.md` | 1090 | 44 |
-| 35 | Eiffel | `az/eiffel-az.md` | 1288 | 56 |
+| 33 | Datalog | `az/datalog-az.md` | 1267 | 44 |
+| 34 | Dhall | `az/dhall-az.md` | 1426 | 61 |
+| 35 | Eiffel | `az/eiffel-az.md` | 1634 | 72 |
 | 36 | Elixir | `az/elixir-az.md` | 2307 | 117 |
-| 37 | Elm | `az/elm-az.md` | 1425 | 62 |
-| 38 | Emacs Lisp | `az/emacs-lisp-az.md` | 1314 | 59 |
+| 37 | Elm | `az/elm-az.md` | 1762 | 79 |
+| 38 | Emacs Lisp | `az/emacs-lisp-az.md` | 1728 | 77 |
 | 39 | Erlang | `az/erlang-az.md` | 2202 | 104 |
-| 40 | Euphoria | `az/euphoria-az.md` | 1273 | 52 |
-| 41 | F# | `az/f-sharp-az.md` | 1485 | 66 |
-| 42 | Factor | `az/factor-az.md` | 1327 | 54 |
-| 43 | Fish | `az/fish-az.md` | 1294 | 56 |
-| 44 | Forth | `az/forth-az.md` | 1438 | 55 |
+| 40 | Euphoria | `az/euphoria-az.md` | 1590 | 64 |
+| 41 | F# | `az/f-sharp-az.md` | 1886 | 86 |
+| 42 | Factor | `az/factor-az.md` | 1704 | 71 |
+| 43 | Fish | `az/fish-az.md` | 1594 | 68 |
+| 44 | Forth | `az/forth-az.md` | 1770 | 68 |
 | 45 | Fortran | `az/fortran-az.md` | 2240 | 98 |
-| 46 | GDScript | `az/gdscript-az.md` | 1721 | 81 |
-| 47 | Gleam | `az/gleam-az.md` | 1328 | 60 |
-| 48 | GLSL | `az/glsl-az.md` | 1456 | 55 |
+| 46 | GDScript | `az/gdscript-az.md` | 1953 | 89 |
+| 47 | Gleam | `az/gleam-az.md` | 1539 | 68 |
+| 48 | GLSL | `az/glsl-az.md` | 1703 | 63 |
 | 49 | Go | `az/go-az.md` | 3226 | 166 |
-| 50 | GraphQL | `az/graphql-az.md` | 1110 | 43 |
-| 51 | Groovy | `az/groovy-az.md` | 1353 | 60 |
-| 52 | Hack | `az/hack-az.md` | 1590 | 77 |
+| 50 | GraphQL | `az/graphql-az.md` | 1407 | 58 |
+| 51 | Groovy | `az/groovy-az.md` | 1705 | 76 |
+| 52 | Hack | `az/hack-az.md` | 1805 | 85 |
 | 53 | Haskell | `az/haskell-az.md` | 2318 | 110 |
-| 54 | Haxe | `az/haxe-az.md` | 1525 | 68 |
-| 55 | HCL (Terraform) | `az/hcl-terraform-az.md` | 1299 | 53 |
-| 56 | HLSL | `az/hlsl-az.md` | 1273 | 51 |
-| 57 | HTML | `az/html-az.md` | 1268 | 50 |
-| 58 | Idris | `az/idris-az.md` | 1351 | 56 |
-| 59 | Io | `az/io-az.md` | 1294 | 50 |
-| 60 | J | `az/j-az.md` | 1217 | 51 |
-| 61 | Janet | `az/janet-az.md` | 1337 | 58 |
+| 54 | Haxe | `az/haxe-az.md` | 1857 | 85 |
+| 55 | HCL (Terraform) | `az/hcl-terraform-az.md` | 1626 | 68 |
+| 56 | HLSL | `az/hlsl-az.md` | 1513 | 59 |
+| 57 | HTML | `az/html-az.md` | 1527 | 61 |
+| 58 | Idris | `az/idris-az.md` | 1758 | 75 |
+| 59 | Io | `az/io-az.md` | 1554 | 62 |
+| 60 | J | `az/j-az.md` | 1505 | 66 |
+| 61 | Janet | `az/janet-az.md` | 1719 | 76 |
 | 62 | Java | `az/java-az.md` | 3773 | 189 |
 | 63 | JavaScript | `az/javascript-az.md` | 3711 | 185 |
 | 64 | Julia | `az/julia-az.md` | 2421 | 117 |
-| 65 | K | `az/k-az.md` | 945 | 40 |
-| 66 | Koka | `az/koka-az.md` | 1181 | 51 |
+| 65 | K | `az/k-az.md` | 1210 | 55 |
+| 66 | Koka | `az/koka-az.md` | 1565 | 68 |
 | 67 | Kotlin | `az/kotlin-az.md` | 2963 | 146 |
-| 68 | LabVIEW | `az/labview-az.md` | 1268 | 45 |
-| 69 | Ladder Logic | `az/ladder-logic-az.md` | 1237 | 45 |
-| 70 | Lean | `az/lean-az.md` | 1436 | 59 |
-| 71 | Liquid | `az/liquid-az.md` | 1222 | 48 |
+| 68 | LabVIEW | `az/labview-az.md` | 1684 | 63 |
+| 69 | Ladder Logic | `az/ladder-logic-az.md` | 1609 | 61 |
+| 70 | Lean | `az/lean-az.md` | 1803 | 76 |
+| 71 | Liquid | `az/liquid-az.md` | 1571 | 63 |
 | 72 | Lisp | `az/lisp-az.md` | 2356 | 101 |
-| 73 | Logo | `az/logo-az.md` | 1104 | 40 |
+| 73 | Logo | `az/logo-az.md` | 1410 | 52 |
 | 74 | Lua | `az/lua-az.md` | 2009 | 85 |
-| 75 | MATLAB | `az/matlab-az.md` | 1537 | 71 |
-| 76 | Mercury | `az/mercury-az.md` | 1269 | 58 |
-| 77 | Modula-2 | `az/modula-2-az.md` | 1375 | 57 |
-| 78 | Mojo | `az/mojo-az.md` | 1511 | 68 |
-| 79 | MoonScript | `az/moonscript-az.md` | 1186 | 48 |
-| 80 | Motoko | `az/motoko-az.md` | 1354 | 60 |
-| 81 | Move | `az/move-az.md` | 1355 | 55 |
-| 82 | Nemerle | `az/nemerle-az.md` | 1234 | 51 |
-| 83 | NetLogo | `az/netlogo-az.md` | 1224 | 49 |
-| 84 | Nim | `az/nim-az.md` | 1415 | 67 |
-| 85 | Nix | `az/nix-az.md` | 1270 | 52 |
-| 86 | Oberon | `az/oberon-az.md` | 1327 | 54 |
-| 87 | Objective-C | `az/objective-c-az.md` | 1545 | 70 |
-| 88 | OCaml | `az/ocaml-az.md` | 1513 | 69 |
-| 89 | Odin | `az/odin-az.md` | 1428 | 65 |
-| 90 | OpenCL | `az/opencl-az.md` | 1338 | 55 |
-| 91 | Oz | `az/oz-az.md` | 1280 | 55 |
-| 92 | Pascal / Delphi | `az/pascal-delphi-az.md` | 1519 | 66 |
+| 75 | MATLAB | `az/matlab-az.md` | 1806 | 80 |
+| 76 | Mercury | `az/mercury-az.md` | 1600 | 75 |
+| 77 | Modula-2 | `az/modula-2-az.md` | 1700 | 75 |
+| 78 | Mojo | `az/mojo-az.md` | 1757 | 76 |
+| 79 | MoonScript | `az/moonscript-az.md` | 1464 | 61 |
+| 80 | Motoko | `az/motoko-az.md` | 1723 | 79 |
+| 81 | Move | `az/move-az.md` | 1678 | 69 |
+| 82 | Nemerle | `az/nemerle-az.md` | 1551 | 67 |
+| 83 | NetLogo | `az/netlogo-az.md` | 1575 | 65 |
+| 84 | Nim | `az/nim-az.md` | 1830 | 87 |
+| 85 | Nix | `az/nix-az.md` | 1641 | 69 |
+| 86 | Oberon | `az/oberon-az.md` | 1668 | 70 |
+| 87 | Objective-C | `az/objective-c-az.md` | 1709 | 78 |
+| 88 | OCaml | `az/ocaml-az.md` | 1916 | 89 |
+| 89 | Odin | `az/odin-az.md` | 1818 | 82 |
+| 90 | OpenCL | `az/opencl-az.md` | 1564 | 63 |
+| 91 | Oz | `az/oz-az.md` | 1653 | 73 |
+| 92 | Pascal / Delphi | `az/pascal-delphi-az.md` | 1972 | 87 |
 | 93 | Perl | `az/perl-az.md` | 2316 | 105 |
 | 94 | PHP | `az/php-az.md` | 3084 | 148 |
-| 95 | PL/I | `az/pl-i-az.md` | 1384 | 56 |
-| 96 | PL/SQL | `az/pl-sql-az.md` | 1406 | 65 |
-| 97 | PostScript | `az/postscript-az.md` | 1249 | 49 |
+| 95 | PL/I | `az/pl-i-az.md` | 1787 | 74 |
+| 96 | PL/SQL | `az/pl-sql-az.md` | 1812 | 83 |
+| 97 | PostScript | `az/postscript-az.md` | 1584 | 65 |
 | 98 | PowerShell | `az/powershell-az.md` | 2261 | 103 |
-| 99 | Processing | `az/processing-az.md` | 1458 | 60 |
+| 99 | Processing | `az/processing-az.md` | 1808 | 75 |
 | 100 | Prolog | `az/prolog-az.md` | 2237 | 95 |
-| 101 | PureScript | `az/purescript-az.md` | 1381 | 63 |
+| 101 | PureScript | `az/purescript-az.md` | 1748 | 80 |
 | 102 | Python | `az/python-az.md` | 3960 | 212 |
-| 103 | Q | `az/q-az.md` | 1339 | 56 |
-| 104 | Q# | `az/q-sharp-az.md` | 1241 | 49 |
+| 103 | Q | `az/q-az.md` | 1735 | 74 |
+| 104 | Q# | `az/q-sharp-az.md` | 1613 | 67 |
 | 105 | R | `az/r-az.md` | 2204 | 98 |
-| 106 | Racket | `az/racket-az.md` | 1445 | 65 |
-| 107 | Raku | `az/raku-az.md` | 1544 | 66 |
-| 108 | REBOL | `az/rebol-az.md` | 1379 | 53 |
-| 109 | Rexx | `az/rexx-az.md` | 1364 | 57 |
-| 110 | Ring | `az/ring-az.md` | 1383 | 56 |
-| 111 | Roc | `az/roc-az.md` | 1327 | 55 |
-| 112 | RPG | `az/rpg-az.md` | 1285 | 54 |
+| 106 | Racket | `az/racket-az.md` | 1829 | 84 |
+| 107 | Raku | `az/raku-az.md` | 1920 | 84 |
+| 108 | REBOL | `az/rebol-az.md` | 1747 | 72 |
+| 109 | Rexx | `az/rexx-az.md` | 1657 | 68 |
+| 110 | Ring | `az/ring-az.md` | 1706 | 69 |
+| 111 | Roc | `az/roc-az.md` | 1658 | 72 |
+| 112 | RPG | `az/rpg-az.md` | 1661 | 70 |
 | 113 | Ruby | `az/ruby-az.md` | 2456 | 118 |
 | 114 | Rust | `az/rust-az.md` | 3765 | 190 |
-| 115 | SAS | `az/sas-az.md` | 1387 | 57 |
+| 115 | SAS | `az/sas-az.md` | 1702 | 71 |
 | 116 | Scala | `az/scala-az.md` | 2545 | 119 |
-| 117 | Scheme | `az/scheme-az.md` | 1235 | 53 |
-| 118 | Scratch | `az/scratch-az.md` | 1303 | 47 |
-| 119 | Self | `az/self-az.md` | 1102 | 42 |
-| 120 | Simula | `az/simula-az.md` | 1244 | 49 |
-| 121 | Smalltalk | `az/smalltalk-az.md` | 1326 | 56 |
-| 122 | SNOBOL | `az/snobol-az.md` | 1245 | 47 |
+| 117 | Scheme | `az/scheme-az.md` | 1642 | 71 |
+| 118 | Scratch | `az/scratch-az.md` | 1656 | 61 |
+| 119 | Self | `az/self-az.md` | 1390 | 55 |
+| 120 | Simula | `az/simula-az.md` | 1554 | 65 |
+| 121 | Smalltalk | `az/smalltalk-az.md` | 1700 | 74 |
+| 122 | SNOBOL | `az/snobol-az.md` | 1573 | 60 |
 | 123 | Solidity | `az/solidity-az.md` | 2501 | 105 |
 | 124 | SQL | `az/sql-az.md` | 2830 | 129 |
-| 125 | Standard ML | `az/standard-ml-az.md` | 1382 | 58 |
-| 126 | Starlark | `az/starlark-az.md` | 1133 | 43 |
-| 127 | Stata | `az/stata-az.md` | 1361 | 54 |
+| 125 | Standard ML | `az/standard-ml-az.md` | 1770 | 78 |
+| 126 | Starlark | `az/starlark-az.md` | 1535 | 61 |
+| 127 | Stata | `az/stata-az.md` | 1705 | 68 |
 | 128 | Swift | `az/swift-az.md` | 3013 | 145 |
-| 129 | SystemVerilog | `az/systemverilog-az.md` | 1369 | 57 |
-| 130 | T-SQL | `az/t-sql-az.md` | 1454 | 62 |
-| 131 | Tcl | `az/tcl-az.md` | 1405 | 60 |
+| 129 | SystemVerilog | `az/systemverilog-az.md` | 1745 | 75 |
+| 130 | T-SQL | `az/t-sql-az.md` | 1866 | 80 |
+| 131 | Tcl | `az/tcl-az.md` | 1737 | 75 |
 | 132 | TypeScript | `az/typescript-az.md` | 3290 | 160 |
-| 133 | Unison | `az/unison-az.md` | 1299 | 54 |
-| 134 | V | `az/v-az.md` | 1371 | 60 |
-| 135 | Vala | `az/vala-az.md` | 1336 | 58 |
-| 136 | VBScript | `az/vbscript-az.md` | 1304 | 54 |
-| 137 | Verilog | `az/verilog-az.md` | 1419 | 55 |
-| 138 | Vimscript | `az/vimscript-az.md` | 1349 | 57 |
-| 139 | Visual Basic (.NET) | `az/visual-basic-net-az.md` | 1523 | 68 |
-| 140 | WebAssembly (WAT) | `az/webassembly-wat-az.md` | 1395 | 55 |
-| 141 | Wolfram Language | `az/wolfram-language-az.md` | 1466 | 65 |
-| 142 | XQuery | `az/xquery-az.md` | 1353 | 55 |
-| 143 | XSLT | `az/xslt-az.md` | 1081 | 49 |
-| 144 | Zig | `az/zig-az.md` | 1789 | 88 |
-| 145 | Zsh | `az/zsh-az.md` | 1368 | 57 |
+| 133 | Unison | `az/unison-az.md` | 1658 | 71 |
+| 134 | V | `az/v-az.md` | 1730 | 78 |
+| 135 | Vala | `az/vala-az.md` | 1687 | 75 |
+| 136 | VBScript | `az/vbscript-az.md` | 1667 | 70 |
+| 137 | Verilog | `az/verilog-az.md` | 1739 | 68 |
+| 138 | Vimscript | `az/vimscript-az.md` | 1701 | 73 |
+| 139 | Visual Basic (.NET) | `az/visual-basic-net-az.md` | 1931 | 87 |
+| 140 | WebAssembly (WAT) | `az/webassembly-wat-az.md` | 1726 | 71 |
+| 141 | Wolfram Language | `az/wolfram-language-az.md` | 1849 | 84 |
+| 142 | XQuery | `az/xquery-az.md` | 1691 | 73 |
+| 143 | XSLT | `az/xslt-az.md` | 1436 | 65 |
+| 144 | Zig | `az/zig-az.md` | 2012 | 96 |
+| 145 | Zsh | `az/zsh-az.md` | 1708 | 70 |
 
 ## What each file contains
 

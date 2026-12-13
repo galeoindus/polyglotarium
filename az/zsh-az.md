@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://zsh.sourceforge.io/Doc/ |
 
 ## Colour key
@@ -153,6 +153,62 @@ Zsh is a POSIX-compatible shell with better globbing, spelling correction, theme
 | `1.5` | No floats — use zsh/mathfunc or awk | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, expands variables | #569CD6 blue / #D19A66 orange |
 | `'text'` | Literal string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only real type | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Only in arithmetic expansion | #4EC9B0 teal / #E5C07B yellow |
+| `array` | 1-indexed list of strings | #4EC9B0 teal / #E5C07B yellow |
+| `associative array` | Key-value map with typeset -A | #4EC9B0 teal / #E5C07B yellow |
+| `glob pattern` | Pattern matched against paths | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `autoload` | Built-in function | Load a function on first use | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `emulate` | Built-in function | Run with another shell's behaviour | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write output | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `read` | Built-in function | Read a line into a variable | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setopt` | Built-in function | Enable a shell option | #DCDCAA yellow / #61AFEF blue |
+| `source` | Built-in function | Run a file in this shell | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `typeset` | Built-in function | Declare a variable with attributes | #DCDCAA yellow / #61AFEF blue |
+
+### Z
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `zstyle` | Built-in function | Configure completion behaviour | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

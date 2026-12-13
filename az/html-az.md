@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 7 |
 | Number / literal forms | 5 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 6 |
 | Official reference | https://html.spec.whatwg.org/ |
 
 ## Colour key
@@ -142,6 +142,45 @@ HTML is markup, not a programming language: it describes structure and meaning. 
 | `<meta charset="utf-8">` | Declares the text encoding | #569CD6 blue / #D19A66 orange |
 | `width="100"` | Pixel attribute | #569CD6 blue / #D19A66 orange |
 | `lang="hi"` | Declares the content language | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `element` | A node with a tag, attributes and children | #4EC9B0 teal / #E5C07B yellow |
+| `attribute` | Name-value pair on an element | #4EC9B0 teal / #E5C07B yellow |
+| `text node` | Character data | #4EC9B0 teal / #E5C07B yellow |
+| `document` | The root of the DOM tree | #4EC9B0 teal / #E5C07B yellow |
+| `fragment` | A detached group of nodes | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&amp;` | Built-in function | Escape an ampersand | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&lt; / &gt;` | Built-in function | Escape angle brackets | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `&nbsp;` | Built-in function | Non-breaking space | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `&#8377;` | Built-in function | Rupee sign entity | #DCDCAA yellow / #61AFEF blue |
+| `<br>` | Built-in function | Line break | #DCDCAA yellow / #61AFEF blue |
+| `<hr>` | Built-in function | Thematic break | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

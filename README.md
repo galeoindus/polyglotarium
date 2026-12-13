@@ -3,10 +3,12 @@
 **A complete coding reference: 145 programming languages, each with a profile and an A-to-Z dictionary of every keyword, operator, number format, data type and built-in it has.**
 
 ![languages](https://img.shields.io/badge/languages-145-blue)
-![words](https://img.shields.io/badge/words%20defined-10%2C595-brightgreen)
+![words](https://img.shields.io/badge/words%20defined-12%2C259-brightgreen)
 ![files](https://img.shields.io/badge/files-294-informational)
 ![format](https://img.shields.io/badge/format-Markdown-lightgrey)
 ![licence](https://img.shields.io/badge/licence-MIT-green)
+
+[About this project](ABOUT.md) · [Coverage](COVERAGE.md) · [Index](INDEX.md) · [Validate](tools/check_kb.py)
 
 ---
 
@@ -31,11 +33,11 @@ Plus `00_MASTER.md`, which is the part no cheat sheet gives you: the whole histo
 | Keywords and reserved words defined | **4,428** |
 | Operators and punctuation marks | **1,624** |
 | Number and literal forms | **1,240** |
-| Data types | **514** |
-| Built-in functions and library names | **817** |
+| Data types | **1,301** |
+| Built-in functions and library names | **1,694** |
 | Standard library modules, packages and headers | **1,972** |
-| **Total words and symbols defined** | **10,595** |
-| Total words written | **~326,000** |
+| **Total words and symbols defined** | **12,259** |
+| Total words written | **~363,000** |
 | Files | 296 Markdown files |
 
 Exact per-language counts are in **[COVERAGE.md](COVERAGE.md)**, including what is deliberately not exhaustive.

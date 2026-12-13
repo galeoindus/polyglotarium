@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://en.wikipedia.org/wiki/BASIC |
 
 ## Colour key
@@ -146,6 +146,62 @@ Classic BASIC used line numbers and `GOTO`. Modern dialects (FreeBASIC, QB64, BB
 | `3.14` | Floating point | #569CD6 blue / #D19A66 orange |
 | `0.18` | Floating point | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `INTEGER` | Whole numbers, dialect dependent width | #4EC9B0 teal / #E5C07B yellow |
+| `SINGLE / DOUBLE` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `STRING` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `ARRAY` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `VARIANT` | Any type, in later dialects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ABS / SQR` | Built-in function | Absolute value and square root | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHR$ / ASC` | Built-in function | Character and code point | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INT / FIX` | Built-in function | Round down and truncate | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEFT$ / RIGHT$` | Built-in function | Substring from either end | #DCDCAA yellow / #61AFEF blue |
+| `LEN` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MID$` | Built-in function | Substring from a position | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `RND` | Built-in function | Pseudo-random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `STR$ / VAL` | Built-in function | Number to text and back | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

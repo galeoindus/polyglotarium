@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 9 |
 | Official reference | https://www.jsoftware.com/ |
 
 ## Colour key
@@ -108,6 +108,39 @@ J is APL's ASCII descendant: array operations written as short, right-to-left ex
 | `_42` | Negative number, underscore not minus | #569CD6 blue / #D19A66 orange |
 | `'text'` | Character vector | #569CD6 blue / #D19A66 orange |
 | `a. ` | Alphabet, all byte values | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `noun` | Array of any rank | #4EC9B0 teal / #E5C07B yellow |
+| `verb` | Function on arrays | #4EC9B0 teal / #E5C07B yellow |
+| `adverb` | Modifier of a verb | #4EC9B0 teal / #E5C07B yellow |
+| `conjunction` | Combines two verbs | #4EC9B0 teal / #E5C07B yellow |
+| `box` | Array holding any value | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Text as a character array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `i.` | Built-in function | Integers from zero | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+/` | Built-in function | Sum a list | #DCDCAA yellow / #61AFEF blue |
+| `*/` | Built-in function | Product of a list | #DCDCAA yellow / #61AFEF blue |
+| `+/ % #` | Built-in function | Mean, the classic idiom | #DCDCAA yellow / #61AFEF blue |
+| `#` | Built-in function | Count items or shape | #DCDCAA yellow / #61AFEF blue |
+| `\|.` | Built-in function | Reverse | #DCDCAA yellow / #61AFEF blue |
+| `~.` | Built-in function | Unique values | #DCDCAA yellow / #61AFEF blue |
+| `{` | Built-in function | Index or select | #DCDCAA yellow / #61AFEF blue |
+| `;` | Built-in function | Link boxed values | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

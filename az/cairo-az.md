@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 6 |
 | Official reference | https://book.cairo-lang.org/ |
 
 ## Colour key
@@ -164,6 +164,38 @@ Cairo 1 resembles Rust and compiles to a provable instruction set for Starknet. 
 | `'text'` | Short string, up to 31 bytes | #569CD6 blue / #D19A66 orange |
 | `"long text"` | Byte array string | #569CD6 blue / #D19A66 orange |
 | `true/false` | Booleans | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `felt252` | Field element, the base type | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u256` | Bounded integers | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Growable array | #4EC9B0 teal / #E5C07B yellow |
+| `Span` | Read-only view of an array | #4EC9B0 teal / #E5C07B yellow |
+| `Option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | Ok or Err | #4EC9B0 teal / #E5C07B yellow |
+| `ContractAddress` | Starknet account address | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `array::append` | Built-in function | Add to an array | #DCDCAA yellow / #61AFEF blue |
+| `array::len` | Built-in function | Length of an array | #DCDCAA yellow / #61AFEF blue |
+| `array::new` | Built-in function | Create an empty array | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic!` | Built-in function | Abort the transaction | #DCDCAA yellow / #61AFEF blue |
+| `print!` | Built-in function | Debug output | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

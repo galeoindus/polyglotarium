@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 7 |
 | Official reference | https://www.isi.edu/~pedro/Teaching/CSCI565-Spring15/Resources/verilog.pdf |
 
 ## Colour key
@@ -157,6 +157,57 @@ Verilog describes digital circuits: modules with ports, combinational logic with
 | `1'bx` | Unknown value | #569CD6 blue / #D19A66 orange |
 | `1'bz` | High impedance | #569CD6 blue / #D19A66 orange |
 | `0.18` | Real, simulation only, not synthesisable | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `wire` | Net driven continuously | #4EC9B0 teal / #E5C07B yellow |
+| `reg` | Variable holding its value | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | 32-bit signed, for testbenches | #4EC9B0 teal / #E5C07B yellow |
+| `real / time` | Floating point and time, simulation only | #4EC9B0 teal / #E5C07B yellow |
+| `bit vectors` | Declared widths such as [7:0] | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Memory or vector array | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$display` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `$dumpfile / $dumpvars` | Built-in function | Record waveforms | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$finish` | Built-in function | End the simulation | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$monitor` | Built-in function | Print when a signal changes | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$random` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$signed / $unsigned` | Built-in function | Change the interpretation of bits | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `$time` | Built-in function | Current simulation time | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

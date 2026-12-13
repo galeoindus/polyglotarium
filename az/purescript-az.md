@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://book.purescript.org/ |
 
 ## Colour key
@@ -155,6 +155,61 @@ PureScript compiles to readable JavaScript with Haskell-style types: purity, typ
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | Array | #569CD6 blue / #D19A66 orange |
 | `unit` | The single value of Unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 32-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Number` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable array | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields with row types | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `Effect / Aff` | Synchronous and asynchronous effects | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `identity` | Built-in function | Return the value unchanged | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+| `log` | Built-in function | Print to the console | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `pure` | Built-in function | Lift a value into an effect | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

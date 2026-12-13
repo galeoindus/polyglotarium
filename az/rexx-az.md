@@ -7,8 +7,8 @@
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 3 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/zos/3.1.0?topic=rexx-restructured-extended-executor |
 
 ## Colour key
@@ -148,6 +148,55 @@ Rexx was designed so non-programmers could write useful scripts: everything is a
 | `'text'` | String, single or double quotes | #569CD6 blue / #D19A66 orange |
 | `'00'x` | Hexadecimal string | #569CD6 blue / #D19A66 orange |
 | `NUMERIC DIGITS 20` | Set arithmetic precision | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | The only type; numbers are strings evaluated as needed | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Arbitrary-precision decimal arithmetic | #4EC9B0 teal / #E5C07B yellow |
+| `stem` | Array-like variable with compound names | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `FORMAT` | Built-in function | Format a number | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LENGTH` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `POS` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `PULL` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SAY` | Built-in function | Write a line of output | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRANSLATE` | Built-in function | Replace characters | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WORDS` | Built-in function | Number of words | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

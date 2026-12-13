@@ -8,7 +8,7 @@
 | Operators and punctuation | 11 |
 | Number / literal forms | 11 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.apple.com/documentation/objectivec |
 
 ## Colour key
@@ -167,6 +167,22 @@ Objective-C adds Smalltalk-style message passing to C. It powered Apple apps for
 | `NSDictionary` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
 | `NSNumber` | Boxed number | #4EC9B0 teal / #E5C07B yellow |
 | `NSObject` | Root class | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `NSArray arrayWithObjects` | Built-in function | Create an array | #DCDCAA yellow / #61AFEF blue |
+| `NSDate date` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+| `NSDictionary dictionaryWithObjectsAndKeys` | Built-in function | Create a dictionary | #DCDCAA yellow / #61AFEF blue |
+| `NSFileManager defaultManager` | Built-in function | Shared file manager | #DCDCAA yellow / #61AFEF blue |
+| `NSJSONSerialization` | Built-in function | Parse or build JSON | #DCDCAA yellow / #61AFEF blue |
+| `NSLog` | Built-in function | Print a formatted line | #DCDCAA yellow / #61AFEF blue |
+| `NSNumber numberWithInt` | Built-in function | Box an integer | #DCDCAA yellow / #61AFEF blue |
+| `NSString stringWithFormat` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

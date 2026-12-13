@@ -7,8 +7,8 @@
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 14 |
 | Number / literal forms | 11 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 9 |
 | Official reference | https://ocaml.org/docs/ |
 
 ## Colour key
@@ -157,6 +157,64 @@ OCaml is a pragmatic functional language with an exceptionally strong module sys
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `'A'` | char | #569CD6 blue / #D19A66 orange |
 | `{a = 1}` | Record | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 63-bit integer on a 64-bit build | #4EC9B0 teal / #E5C07B yellow |
+| `int64 / int32` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `float` | 64-bit floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One byte | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable bytes | #4EC9B0 teal / #E5C07B yellow |
+| `bytes` | Mutable bytes | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable linked list | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Mutable fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `option / result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+| `record / variant` | Named fields and alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Array.length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `failwith` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int_of_string` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.fold_left` | Built-in function | Fold a list | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print_endline` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+| `print_string` | Built-in function | Print text | #DCDCAA yellow / #61AFEF blue |
+| `Printf.printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string_of_int` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

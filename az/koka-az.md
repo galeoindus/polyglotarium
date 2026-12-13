@@ -7,8 +7,8 @@
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://koka-lang.github.io/koka/doc/index.html |
 
 ## Colour key
@@ -131,6 +131,71 @@ Koka tracks effects in types: a function declares whether it throws, reads state
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | List | #569CD6 blue / #D19A66 orange |
 | `Nil` | Unit value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Immutable sequence | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Immutable indexed array | #4EC9B0 teal / #E5C07B yellow |
+| `maybe` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `either` | Left or Right | #4EC9B0 teal / #E5C07B yellow |
+| `effect` | A declared capability | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `catch` | Built-in function | Handle an exception | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int/parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `throw` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

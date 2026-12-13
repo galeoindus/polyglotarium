@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 10 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://odin-lang.org/docs/ |
 
 ## Colour key
@@ -158,6 +158,66 @@ Odin is a C-like language for modern systems work: slices, maps, `defer`, explic
 | `1_000` | Digit separator | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | ``raw`` | Raw string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 64-bit signed integer by default | #4EC9B0 teal / #E5C07B yellow |
+| `i8..i64 / u8..u64` | Fixed-width integers | #4EC9B0 teal / #E5C07B yellow |
+| `f16 / f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `rune` | Unicode code point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Pointer and length, immutable | #4EC9B0 teal / #E5C07B yellow |
+| `slice` | Pointer and length, growable view | #4EC9B0 teal / #E5C07B yellow |
+| `map` | Hash table | #4EC9B0 teal / #E5C07B yellow |
+| `struct / union` | Named fields and tagged alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `append` | Built-in function | Add to a slice | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cap` | Built-in function | Capacity of a slice | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Copy between slices | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `delete` | Built-in function | Remove a map key | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `fmt.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `make` | Built-in function | Create a slice, map or channel | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/ |
 
 ## Colour key
@@ -144,6 +144,56 @@ AppleScript reads like English but is strict about phrasing. Apple is de-emphasi
 | `{"a", "b"}` | List | #569CD6 blue / #D19A66 orange |
 | `{key:value}` | Record | #569CD6 blue / #D19A66 orange |
 | `missing value` | No value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole numbers | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `record` | Named properties | #4EC9B0 teal / #E5C07B yellow |
+| `alias` | Reference to a file | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+| `missing value` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `beep` | Built-in function | Play the system alert | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `choose file` | Built-in function | Prompt for a file | #DCDCAA yellow / #61AFEF blue |
+| `current date` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display dialog` | Built-in function | Show a dialog box | #DCDCAA yellow / #61AFEF blue |
+| `display notification` | Built-in function | Show a notification | #DCDCAA yellow / #61AFEF blue |
+| `do shell script` | Built-in function | Run a shell command | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `text item delimiters` | Built-in function | Join or split text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

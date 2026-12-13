@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://mercurylang.org/ |
 
 ## Colour key
@@ -134,6 +134,51 @@ Mercury is a typed, pure logic language: modes and determinism declarations let 
 | `0.18` | float | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'A'` | character | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Machine-sized integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | yes or no | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `map / set` | Ordered collections | #4EC9B0 teal / #E5C07B yellow |
+| `maybe` | Present or absent | #4EC9B0 teal / #E5C07B yellow |
+| `io.state` | Threaded state for input and output | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.to_string` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `io.nl` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `io.write_int` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `io.write_string` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list.foldl` | Built-in function | Fold a list | #DCDCAA yellow / #61AFEF blue |
+| `list.map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.length` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

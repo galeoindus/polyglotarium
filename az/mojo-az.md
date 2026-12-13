@@ -8,7 +8,7 @@
 | Operators and punctuation | 14 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.modular.com/mojo/ |
 
 ## Colour key
@@ -172,6 +172,52 @@ Mojo aims to be a superset of Python that is fast enough for AI kernels: `fn` fo
 | `List` | Dynamic array | #4EC9B0 teal / #E5C07B yellow |
 | `Optional` | Value or None | #4EC9B0 teal / #E5C07B yellow |
 | `DType` | Tensor element type | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `abs / min / max` | Built-in function | Numeric helpers | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `enumerate` | Built-in function | Index and value pairs | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int / float` | Built-in function | Convert numbers | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `range` | Built-in function | Generate a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `str` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

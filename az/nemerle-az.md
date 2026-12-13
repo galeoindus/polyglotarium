@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 6 |
 | Official reference | https://github.com/rsdn/nemerle |
 
 ## Colour key
@@ -146,6 +146,50 @@ Nemerle brought pattern matching, variants and macros to .NET before C# had them
 | `0.18m` | decimal, exact | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `$var` | String interpolation | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `long` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `float / double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `decimal` | Exact decimal | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list / array` | Immutable list and fixed array | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group | #4EC9B0 teal / #E5C07B yellow |
+| `variant` | Algebraic data type | #4EC9B0 teal / #E5C07B yellow |
+| `option` | Some or None | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ignore` | Built-in function | Discard a returned value | #DCDCAA yellow / #61AFEF blue |
+| `int.Parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+| `printfn` | Built-in function | Formatted output with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.Format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

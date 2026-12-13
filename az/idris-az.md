@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://idris2.readthedocs.io/ |
 
 ## Colour key
@@ -147,6 +147,68 @@ Idris has dependent types: a type can depend on a value, so the compiler can pro
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `Z` | Integer type from Data.ZZ | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | Fixed-width integer | #4EC9B0 teal / #E5C07B yellow |
+| `Integer` | Arbitrary-precision integer | #4EC9B0 teal / #E5C07B yellow |
+| `Nat` | Natural numbers | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Vect` | Length-indexed vector | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Either` | Optional and alternative | #4EC9B0 teal / #E5C07B yellow |
+| `IO` | Effectful computation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `believe_me` | Built-in function | Unsafe cast, for proofs you cannot state | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cast` | Built-in function | Convert between numeric types | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Length of a list or vector | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printLn` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+| `putStrLn` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `show` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `the` | Built-in function | Give an explicit type to an expression | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

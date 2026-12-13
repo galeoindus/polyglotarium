@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 13 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://guide.elm-lang.org/ |
 
 ## Colour key
@@ -164,6 +164,51 @@ Elm is purely functional and compiles to JavaScript. There are no run-time excep
 | `"""text"""` | Multi-line string | #569CD6 blue / #D19A66 orange |
 | `True/False` | Bool | #569CD6 blue / #D19A66 orange |
 | `()` | Unit | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | IEEE-754 double | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One Unicode character | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Linked list | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed, for fast random access | #4EC9B0 teal / #E5C07B yellow |
+| `Dict / Set` | Key-value and unique collections | #4EC9B0 teal / #E5C07B yellow |
+| `Maybe / Result` | Optional and fallible | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Debug.log` | Built-in function | Print a value during development | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `List.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `List.foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `List.map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Maybe.withDefault` | Built-in function | Fallback for an absent value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `String.join` | Built-in function | Join text | #DCDCAA yellow / #61AFEF blue |
+| `String.split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+| `String.toInt` | Built-in function | Parse an integer | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

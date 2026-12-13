@@ -7,8 +7,8 @@
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/sql/t-sql/language-reference |
 
 ## Colour key
@@ -170,6 +170,62 @@ T-SQL is Microsoft's SQL dialect with procedural extensions: variables, TRY/CATC
 | `'text'` | varchar literal | #569CD6 blue / #D19A66 orange |
 | `N'text'` | nvarchar literal, Unicode | #569CD6 blue / #D19A66 orange |
 | `NULL` | Unknown value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `tinyint / smallint / int / bigint` | 1, 2, 4, 8-byte integers | #4EC9B0 teal / #E5C07B yellow |
+| `decimal / numeric` | Exact fixed-point, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `money / smallmoney` | 64 and 32-bit currency, four decimals | #4EC9B0 teal / #E5C07B yellow |
+| `float / real` | Approximate floating point | #4EC9B0 teal / #E5C07B yellow |
+| `char / varchar / nchar / nvarchar` | Fixed and variable text | #4EC9B0 teal / #E5C07B yellow |
+| `date / datetime2 / datetimeoffset` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `bit` | 0 or 1 | #4EC9B0 teal / #E5C07B yellow |
+| `uniqueidentifier` | GUID | #4EC9B0 teal / #E5C07B yellow |
+| `varbinary` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `xml / json` | Structured documents | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHARINDEX` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+| `CONVERT / CAST` | Built-in function | Change a data type | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `GETDATE` | Built-in function | Current date and time | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ISNULL / COALESCE` | Built-in function | Replace null with a value | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `LEN` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ROW_NUMBER` | Built-in function | Sequential number in a window | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `STRING_AGG` | Built-in function | Join values into text | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTRING` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

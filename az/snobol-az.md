@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://www.regressive.org/snobol4/ |
 
 ## Colour key
@@ -142,6 +142,62 @@ SNOBOL made pattern matching the central language construct, decades before regu
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `&ANCHOR` | Pattern anchor control | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text, the primary type | #4EC9B0 teal / #E5C07B yellow |
+| `pattern` | A first-class matching expression | #4EC9B0 teal / #E5C07B yellow |
+| `array / table` | Indexed and associative collections | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CHAR` | Built-in function | Character from a code | #DCDCAA yellow / #61AFEF blue |
+| `CODE` | Built-in function | Code of a character | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DUPL` | Built-in function | Repeat a string | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `EVAL` | Built-in function | Evaluate a string as a number | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INTEGER` | Built-in function | Convert to an integer | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `REPLACE` | Built-in function | Replace characters | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SIZE` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TRIM` | Built-in function | Remove trailing blanks | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

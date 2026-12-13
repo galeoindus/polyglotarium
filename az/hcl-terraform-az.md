@@ -7,8 +7,8 @@
 | Words in the A–Z list | 22 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://developer.hashicorp.com/terraform/language |
 
 ## Colour key
@@ -143,6 +143,54 @@ HCL is HashiCorp's declarative configuration language. Terraform compares your d
 | `<<EOT` | Heredoc string | #569CD6 blue / #D19A66 orange |
 | `[]` | Empty list | #569CD6 blue / #D19A66 orange |
 | `{}` | Empty map | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text, with ${} interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `list / tuple` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `map / object` | Named values | #4EC9B0 teal / #E5C07B yellow |
+| `set` | Unique unordered values | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `file` | Built-in function | Read a file at plan time | #DCDCAA yellow / #61AFEF blue |
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+| `jsonencode` | Built-in function | Value to JSON | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `lookup` | Built-in function | Read a map key with a default | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `merge` | Built-in function | Merge maps | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `split` | Built-in function | Split text into a list | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

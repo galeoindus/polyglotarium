@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 11 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.racket-lang.org/ |
 
 ## Colour key
@@ -166,6 +166,63 @@ Racket is built for language creation: `#lang` chooses a dialect and macros let 
 | `(sqrt -1)` | Complex number | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `#\A` | Character | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `integer` | Exact, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `rational` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `real` | Inexact floating point | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Mutable text | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `list / pair` | Linked structure | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Fixed-size mutable array | #4EC9B0 teal / #E5C07B yellow |
+| `hash` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `displayln` | Built-in function | Print a value with a newline | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `foldl` | Built-in function | Fold from the left | #DCDCAA yellow / #61AFEF blue |
+| `format` | Built-in function | Build a formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted output | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

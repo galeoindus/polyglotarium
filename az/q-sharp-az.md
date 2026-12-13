@@ -7,8 +7,8 @@
 | Words in the A–Z list | 23 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/azure/quantum/ |
 
 ## Colour key
@@ -146,6 +146,62 @@ Q# describes quantum operations: allocate qubits, apply gates, measure. It runs 
 | `One / Zero` | Qubit measurement results | #569CD6 blue / #D19A66 orange |
 | `PauliX` | Quantum gate constant | #569CD6 blue / #D19A66 orange |
 | `H` | Hadamard gate constant | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int` | 64-bit integer | #4EC9B0 teal / #E5C07B yellow |
+| `Double` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Qubit` | A qubit handle | #4EC9B0 teal / #E5C07B yellow |
+| `Result` | One or Zero from measurement | #4EC9B0 teal / #E5C07B yellow |
+| `Pauli` | Pauli operator constant | #4EC9B0 teal / #E5C07B yellow |
+| `Range` | Start, step and end | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Immutable array | #4EC9B0 teal / #E5C07B yellow |
+| `Operation` | Callable quantum operation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `AssertQubit` | Built-in function | Assert a qubit's state | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CNOT` | Built-in function | Controlled NOT gate | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DumpMachine` | Built-in function | Show the quantum state | #DCDCAA yellow / #61AFEF blue |
+
+### H
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `H` | Built-in function | Hadamard gate | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `M` | Built-in function | Measure a qubit | #DCDCAA yellow / #61AFEF blue |
+| `Message` | Built-in function | Print for debugging | #DCDCAA yellow / #61AFEF blue |
+| `MResetZ` | Built-in function | Measure and reset | #DCDCAA yellow / #61AFEF blue |
+
+### X
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `X / Y / Z` | Built-in function | Pauli gates | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

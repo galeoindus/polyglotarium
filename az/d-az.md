@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 11 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://dlang.org/spec/spec.html |
 
 ## Colour key
@@ -142,6 +142,60 @@ D is a cleaner C++ with modules instead of headers, built-in dynamic arrays and 
 | `"text"` | Immutable string | #569CD6 blue / #D19A66 orange |
 | ``raw`` | Wysiwyg string | #569CD6 blue / #D19A66 orange |
 | `r"raw"` | Raw string | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `byte / ubyte` | 8-bit | #4EC9B0 teal / #E5C07B yellow |
+| `short / int / long` | 16, 32, 64-bit signed | #4EC9B0 teal / #E5C07B yellow |
+| `float / double / real` | Floating point, real is 80-bit on x86 | #4EC9B0 teal / #E5C07B yellow |
+| `char / wchar / dchar` | UTF-8, UTF-16, UTF-32 code units | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable array of char | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Slice, pointer plus length | #4EC9B0 teal / #E5C07B yellow |
+| `class / struct` | Reference and value types | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `array / sort` | Built-in function | Copy to array and sort | #DCDCAA yellow / #61AFEF blue |
+| `assert` | Built-in function | Fail if a condition is false | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `min / max` | Built-in function | Smaller and larger value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readln` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to!` | Built-in function | Convert between types | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `writefln` | Built-in function | Formatted print | #DCDCAA yellow / #61AFEF blue |
+| `writeln` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

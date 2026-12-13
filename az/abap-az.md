@@ -8,7 +8,7 @@
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
 | Data types | 10 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://help.sap.com/docs/abap-cloud |
 
 ## Colour key
@@ -162,6 +162,47 @@ ABAP is case-insensitive. Classic statements end with a full stop; modern ABAP a
 | `x` | Raw bytes | #4EC9B0 teal / #E5C07B yellow |
 | `STANDARD TABLE` | Internal table, the core structure | #4EC9B0 teal / #E5C07B yellow |
 | `STRUCTURE` | Grouped fields | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `condense` | Built-in function | Collapse repeated spaces | #DCDCAA yellow / #61AFEF blue |
+| `CONV` | Built-in function | Convert between compatible types | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `lines` | Built-in function | Number of rows in a table | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `REDUCE` | Built-in function | Fold an internal table into a value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `strlen` | Built-in function | Length of a character field | #DCDCAA yellow / #61AFEF blue |
+| `sy-subrc` | Built-in function | Return code of the last statement | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `to_upper` | Built-in function | Uppercase a string | #DCDCAA yellow / #61AFEF blue |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `VALUE` | Built-in function | Build a structure or table inline | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

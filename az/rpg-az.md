@@ -7,8 +7,8 @@
 | Words in the A–Z list | 29 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.ibm.com/docs/en/i/7.5?topic=rpg-iv |
 
 ## Colour key
@@ -134,6 +134,65 @@ RPG is IBM's report program generator for business data on midrange systems. Fre
 | `x'1F'` | Hexadecimal literal | #569CD6 blue / #D19A66 orange |
 | `(*HIVAL)` | Highest key value | #569CD6 blue / #D19A66 orange |
 | `(*LOVAL)` | Lowest key value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `packed decimal` | Exact decimal, the business default | #4EC9B0 teal / #E5C07B yellow |
+| `zoned decimal` | Decimal stored one digit per byte | #4EC9B0 teal / #E5C07B yellow |
+| `integer` | Binary integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point, rarely used | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `indicator` | One-bit true or false | #4EC9B0 teal / #E5C07B yellow |
+| `data structure` | Grouped fields, with overlays | #4EC9B0 teal / #E5C07B yellow |
+| `pointer` | Reference to storage | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%CHAR` | Built-in function | Convert a value to text | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%DATE` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `%DEC` | Built-in function | Convert text to a number | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%EOF` | Built-in function | End of file reached | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%FOUND` | Built-in function | Was the last file operation successful | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%LEN` | Built-in function | Length of a field | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%SUBST` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `%TRIM` | Built-in function | Remove trailing spaces | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

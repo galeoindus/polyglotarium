@@ -7,8 +7,8 @@
 | Words in the A–Z list | 30 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 5 |
+| Built-ins listed | 8 |
 | Official reference | https://forth-standard.org/ |
 
 ## Colour key
@@ -161,6 +161,57 @@ Forth is a stack machine you program by defining words. The compiler is part of 
 | `TRUE / FALSE` | Flag values, often -1 and 0 | #569CD6 blue / #D19A66 orange |
 | `." text"` | Printed string | #569CD6 blue / #D19A66 orange |
 | `S" text"` | String pushed as an address and length | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `cell` | One machine word, usually 64-bit | #4EC9B0 teal / #E5C07B yellow |
+| `double cell` | Two cells for wide values | #4EC9B0 teal / #E5C07B yellow |
+| `flag` | Cell holding true (often -1) or false (0) | #4EC9B0 teal / #E5C07B yellow |
+| `address` | Pointer into memory | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Address plus length on the stack | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ALLOT` | Built-in function | Reserve memory | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `DUP / DROP` | Built-in function | Duplicate or discard the top value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `EMIT` | Built-in function | Print one character | #DCDCAA yellow / #61AFEF blue |
+
+### K
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `KEY` | Built-in function | Read one character | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SWAP / OVER` | Built-in function | Reorder the stack | #DCDCAA yellow / #61AFEF blue |
+
+### Symbols and non-letter tokens
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `."` | Built-in function | Print a string | #DCDCAA yellow / #61AFEF blue |
+| `.` | Built-in function | Print a number | #DCDCAA yellow / #61AFEF blue |
+| `@ / !` | Built-in function | Fetch from and store to memory | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

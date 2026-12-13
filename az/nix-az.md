@@ -7,8 +7,8 @@
 | Words in the A–Z list | 18 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://nixos.org/manual/nix/stable/language/ |
 
 ## Colour key
@@ -143,6 +143,66 @@ Nix is a lazy, pure functional language used to describe packages and systems, s
 | `${x}` | String interpolation | #569CD6 blue / #D19A66 orange |
 | `{a = 1;}` | Attribute set | #569CD6 blue / #D19A66 orange |
 | `[1 2]` | List | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | Integer | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text with ${} interpolation | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `null` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `list` | Ordered values | #4EC9B0 teal / #E5C07B yellow |
+| `attribute set` | Named values | #4EC9B0 teal / #E5C07B yellow |
+| `function` | Lambda | #4EC9B0 teal / #E5C07B yellow |
+| `path` | Filesystem path | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `attrNames` | Built-in function | Names of an attribute set | #DCDCAA yellow / #61AFEF blue |
+| `attrValues` | Built-in function | Values of an attribute set | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching items | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `import` | Built-in function | Evaluate another file | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each item | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `readFile` | Built-in function | Read a file | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `toString` | Built-in function | Convert to text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

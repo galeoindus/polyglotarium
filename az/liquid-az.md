@@ -7,8 +7,8 @@
 | Words in the A–Z list | 24 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 7 |
+| Built-ins listed | 8 |
 | Official reference | https://shopify.github.io/liquid/ |
 
 ## Colour key
@@ -135,6 +135,64 @@ Liquid is a safe template language: no arbitrary code, only tags and filters. It
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `money` | Shopify filter for currency, use it | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `number` | Integer or float | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `nil` | No value | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `hash` | Named values, accessed by key | #4EC9B0 teal / #E5C07B yellow |
+| `drop` | Object exposing methods as data | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `assign` | Built-in function | Create a variable | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `capture` | Built-in function | Capture output into a variable | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `date` | Built-in function | Format a date | #DCDCAA yellow / #61AFEF blue |
+
+### J
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `join` | Built-in function | Join a list into text | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `money` | Built-in function | Format a price | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `size` | Built-in function | Number of items | #DCDCAA yellow / #61AFEF blue |
+| `split` | Built-in function | Split text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `upcase / downcase` | Built-in function | Change case | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

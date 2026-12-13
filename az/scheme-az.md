@@ -7,8 +7,8 @@
 | Words in the A–Z list | 22 |
 | Operators and punctuation | 9 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://standards.scheme.org/ |
 
 ## Colour key
@@ -137,6 +137,72 @@ Scheme is a minimalist Lisp: a tiny core, lexical scoping, proper tail calls and
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `#\A` | Character | #569CD6 blue / #D19A66 orange |
 | `#t / #f` | True and false | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `number` | Exact integers and rationals, inexact reals | #4EC9B0 teal / #E5C07B yellow |
+| `boolean` | #t or #f | #4EC9B0 teal / #E5C07B yellow |
+| `character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `pair / list` | Cons cells | #4EC9B0 teal / #E5C07B yellow |
+| `vector` | Fixed-size array | #4EC9B0 teal / #E5C07B yellow |
+| `procedure` | Callable value | #4EC9B0 teal / #E5C07B yellow |
+| `port` | Input or output channel | #4EC9B0 teal / #E5C07B yellow |
+| `continuation` | Captured rest of the computation | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `apply` | Built-in function | Call a function with a list of arguments | #DCDCAA yellow / #61AFEF blue |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `display` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `error` | Built-in function | Raise an error | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a function to each element | #DCDCAA yellow / #61AFEF blue |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `newline` | Built-in function | Print a line break | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string-append` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

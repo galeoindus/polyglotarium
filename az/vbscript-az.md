@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://learn.microsoft.com/en-us/previous-versions/t0aew7h6(v=vs.85) |
 
 ## Colour key
@@ -140,6 +140,60 @@ VBScript is Microsoft's lightweight scripting language for Windows. It survives 
 | `1e-9` | Scientific | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes | #569CD6 blue / #D19A66 orange |
 | `True/False` | Boolean | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Variant` | The only type: number, string, date, object or empty | #4EC9B0 teal / #E5C07B yellow |
+| `Integer / Long` | 16 and 32-bit integers | #4EC9B0 teal / #E5C07B yellow |
+| `Double / Currency` | Floating point and exact currency | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Date` | Date and time | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | COM object reference | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Fixed or dynamic collection | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `CInt / CStr` | Built-in function | Convert between types | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InputBox` | Built-in function | Prompt for text | #DCDCAA yellow / #61AFEF blue |
+| `InStr` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Len` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Mid` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `MsgBox` | Built-in function | Show a message box | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Replace` | Built-in function | Replace text | #DCDCAA yellow / #61AFEF blue |
+
+### U
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `UBound` | Built-in function | Largest index of an array | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

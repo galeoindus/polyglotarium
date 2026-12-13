@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://portablesimula.github.io/github.io/ |
 
 ## Colour key
@@ -145,6 +145,50 @@ Simula introduced classes, objects, inheritance and coroutines for discrete-even
 | `'A'` | Character | #569CD6 blue / #D19A66 orange |
 | `"text"` | Text | #569CD6 blue / #D19A66 orange |
 | `true/false` | Boolean | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | Whole number | #4EC9B0 teal / #E5C07B yellow |
+| `Real` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `Character` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `Text` | String, growable | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Multi-dimensional collection | #4EC9B0 teal / #E5C07B yellow |
+| `Name` | Reference to an object | #4EC9B0 teal / #E5C07B yellow |
+| `Class` | Object template | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### B
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `blanks` | Built-in function | Generate spaces | #DCDCAA yellow / #61AFEF blue |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `copy` | Built-in function | Copy text | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `inint` | Built-in function | Read an integer | #DCDCAA yellow / #61AFEF blue |
+| `inreal` | Built-in function | Read a real number | #DCDCAA yellow / #61AFEF blue |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `outimage` | Built-in function | Write a newline | #DCDCAA yellow / #61AFEF blue |
+| `outint` | Built-in function | Write an integer | #DCDCAA yellow / #61AFEF blue |
+| `outreal` | Built-in function | Write a real number | #DCDCAA yellow / #61AFEF blue |
+| `outtext` | Built-in function | Write text | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

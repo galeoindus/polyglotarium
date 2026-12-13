@@ -8,7 +8,7 @@
 | Operators and punctuation | 10 |
 | Number / literal forms | 8 |
 | Data types | 9 |
-| Built-ins listed | 0 |
+| Built-ins listed | 8 |
 | Official reference | https://gleam.run/documentation/ |
 
 ## Colour key
@@ -142,6 +142,42 @@ Gleam is a small statically typed language on the Erlang VM and JavaScript. Ther
 | `Result(a, e)` | Ok or Error | #4EC9B0 teal / #E5C07B yellow |
 | `BitArray` | Raw bytes | #4EC9B0 teal / #E5C07B yellow |
 | `Nil` | No value | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `int.parse` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+| `int.to_string` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+| `io.println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `list.filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+| `list.map` | Built-in function | Transform a list | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `result.map` | Built-in function | Transform a successful value | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `string.concat` | Built-in function | Join strings | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

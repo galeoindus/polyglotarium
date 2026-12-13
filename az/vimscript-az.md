@@ -7,8 +7,8 @@
 | Words in the A–Z list | 27 |
 | Operators and punctuation | 11 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://vimhelp.org/ |
 
 ## Colour key
@@ -141,6 +141,60 @@ Vimscript configures and extends Vim: mappings, autocommands, functions and plug
 | `'text'` | String, single quotes, literal | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, double quotes, with escapes | #569CD6 blue / #D19A66 orange |
 | `v:true / v:false` | Boolean values in legacy Vim | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Number` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `List` | Ordered collection | #4EC9B0 teal / #E5C07B yellow |
+| `Dictionary` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `Blob` | Binary data | #4EC9B0 teal / #E5C07B yellow |
+| `Funcref` | Reference to a function | #4EC9B0 teal / #E5C07B yellow |
+| `Channel / Job` | External process handle | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `echom` | Built-in function | Print a message and keep it in history | #DCDCAA yellow / #61AFEF blue |
+| `expand` | Built-in function | Expand a filename or wildcard | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `getline` | Built-in function | Read a buffer line | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `matchstr` | Built-in function | Extract a regex match | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `printf` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `setline` | Built-in function | Replace a buffer line | #DCDCAA yellow / #61AFEF blue |
+| `substitute` | Built-in function | Replace text with a pattern | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

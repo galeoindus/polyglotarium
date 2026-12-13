@@ -7,8 +7,8 @@
 | Words in the A–Z list | 31 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 12 |
+| Built-ins listed | 9 |
 | Official reference | https://www.freepascal.org/docs.html |
 
 ## Colour key
@@ -168,6 +168,75 @@ Pascal is a small, structured teaching language; Delphi extended it into a fast 
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `1.0E-9` | Scientific | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | 16 or 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Int64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Byte / Word` | 8 and 16-bit unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `Real / Double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Currency` | Exact fixed-point, use for money | #4EC9B0 teal / #E5C07B yellow |
+| `Boolean` | True or False | #4EC9B0 teal / #E5C07B yellow |
+| `Char` | One character | #4EC9B0 teal / #E5C07B yellow |
+| `String / AnsiString` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Indexed collection | #4EC9B0 teal / #E5C07B yellow |
+| `Record` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `Set` | Bit set | #4EC9B0 teal / #E5C07B yellow |
+| `Pointer` | Reference to memory | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Copy` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `IntToStr` | Built-in function | Integer to text | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Length` | Built-in function | Length of a string or array | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Pos` | Built-in function | Position of a substring | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `ReadLn` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+| `Round` | Built-in function | Round to the nearest integer | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `StrToInt` | Built-in function | Text to integer | #DCDCAA yellow / #61AFEF blue |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `WriteLn` | Built-in function | Write a line | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

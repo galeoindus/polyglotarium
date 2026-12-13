@@ -7,8 +7,8 @@
 | Words in the A–Z list | 25 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 10 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.vlang.io/ |
 
 ## Colour key
@@ -154,6 +154,57 @@ V aims to be simple, fast and safe: immutable variables by default, no null, no 
 | `0.18` | f64 | #569CD6 blue / #D19A66 orange |
 | `"text"` | String, immutable | #569CD6 blue / #D19A66 orange |
 | `'text'` | String in older syntax | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `int` | 32-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `i64` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `u8..u64` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `f32 / f64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Immutable UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `array` | Fixed-size collection | #4EC9B0 teal / #E5C07B yellow |
+| `map` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+| `struct` | Named fields | #4EC9B0 teal / #E5C07B yellow |
+| `sum type` | Tagged alternatives | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `cap` | Built-in function | Capacity of an array | #DCDCAA yellow / #61AFEF blue |
+| `copy` | Built-in function | Copy between arrays | #DCDCAA yellow / #61AFEF blue |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `eprintln` | Built-in function | Print to standard error | #DCDCAA yellow / #61AFEF blue |
+| `exit` | Built-in function | End the program | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `len` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `panic` | Built-in function | Abort with a message | #DCDCAA yellow / #61AFEF blue |
+| `println` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sizeof` | Built-in function | Size of a type in bytes | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

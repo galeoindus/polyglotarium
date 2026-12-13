@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 10 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 6 |
+| Built-ins listed | 8 |
 | Official reference | https://support.sas.com/documentation/ |
 
 ## Colour key
@@ -156,6 +156,48 @@ SAS is a statistical analysis system built around data steps and procedures. It 
 | `'01JAN2026'd` | Date literal | #569CD6 blue / #D19A66 orange |
 | `.` | Missing numeric value | #569CD6 blue / #D19A66 orange |
 | `''` | Missing character value | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `numeric` | IEEE-754 double, the only numeric type | #4EC9B0 teal / #E5C07B yellow |
+| `character` | Fixed-length text | #4EC9B0 teal / #E5C07B yellow |
+| `date` | Days since 1 January 1960 | #4EC9B0 teal / #E5C07B yellow |
+| `datetime` | Seconds since 1 January 1960 | #4EC9B0 teal / #E5C07B yellow |
+| `dataset` | Table of variables and observations | #4EC9B0 teal / #E5C07B yellow |
+| `format / informat` | Display and input rules | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `INPUT` | Built-in function | Read a value with an informat | #DCDCAA yellow / #61AFEF blue |
+| `INTCK` | Built-in function | Number of intervals between dates | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `PUT` | Built-in function | Write a value with a format | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `SCAN` | Built-in function | Split text into words | #DCDCAA yellow / #61AFEF blue |
+| `SUBSTR` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+| `SUM / MEAN` | Built-in function | Aggregate functions | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `TODAY` | Built-in function | Current date | #DCDCAA yellow / #61AFEF blue |
+| `TRIM / STRIP` | Built-in function | Remove trailing or all spaces | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

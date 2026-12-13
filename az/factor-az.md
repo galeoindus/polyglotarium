@@ -7,8 +7,8 @@
 | Words in the A–Z list | 26 |
 | Operators and punctuation | 8 |
 | Number / literal forms | 7 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://docs.factorcode.org/ |
 
 ## Colour key
@@ -152,6 +152,66 @@ Factor is a stack language: words consume and produce values on a stack, and quo
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `f` | Float literal suffix | #569CD6 blue / #D19A66 orange |
 | `t / f` | True and false | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `fixnum / bignum` | Integers, arbitrary precision | #4EC9B0 teal / #E5C07B yellow |
+| `float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `ratio` | Exact fraction | #4EC9B0 teal / #E5C07B yellow |
+| `complex` | Complex number | #4EC9B0 teal / #E5C07B yellow |
+| `string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `array / vector` | Fixed and growable sequences | #4EC9B0 teal / #E5C07B yellow |
+| `quotation` | Function literal | #4EC9B0 teal / #E5C07B yellow |
+| `tuple` | Fixed group of values | #4EC9B0 teal / #E5C07B yellow |
+| `hashtable` | Key-value map | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `drop` | Built-in function | Discard the top value | #DCDCAA yellow / #61AFEF blue |
+| `dup` | Built-in function | Duplicate the top value | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `filter` | Built-in function | Keep matching elements | #DCDCAA yellow / #61AFEF blue |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `length` | Built-in function | Number of elements | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `map` | Built-in function | Apply a quotation to each element | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `print` | Built-in function | Print a value | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `reduce` | Built-in function | Fold a sequence | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `swap` | Built-in function | Exchange the top two values | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

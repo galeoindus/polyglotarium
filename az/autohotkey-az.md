@@ -7,8 +7,8 @@
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 8 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 9 |
 | Official reference | https://www.autohotkey.com/docs/v2/ |
 
 ## Colour key
@@ -138,6 +138,56 @@ AutoHotkey v2 is a modern expression-based language; v1 scripts are not compatib
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
 | `{a: 1}` | Object literal | #569CD6 blue / #D19A66 orange |
 | `[1, 2]` | Array literal | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Integer` | 64-bit signed integer | #4EC9B0 teal / #E5C07B yellow |
+| `Float` | Double-precision number | #4EC9B0 teal / #E5C07B yellow |
+| `String` | Text, UTF-16 internally | #4EC9B0 teal / #E5C07B yellow |
+| `Object` | Associative array or class instance | #4EC9B0 teal / #E5C07B yellow |
+| `Array` | Integer-keyed object | #4EC9B0 teal / #E5C07B yellow |
+| `Map` | Key-value object | #4EC9B0 teal / #E5C07B yellow |
+| `Buffer` | Raw memory block | #4EC9B0 teal / #E5C07B yellow |
+| `VarRef` | Reference to another variable | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Format` | Built-in function | Formatted string | #DCDCAA yellow / #61AFEF blue |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `InputBox` | Built-in function | Prompt for text | #DCDCAA yellow / #61AFEF blue |
+| `InStr` | Built-in function | Find a substring | #DCDCAA yellow / #61AFEF blue |
+
+### M
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `MsgBox` | Built-in function | Show a message box | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Round` | Built-in function | Round a number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `Sleep` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+| `StrLen` | Built-in function | Length of a string | #DCDCAA yellow / #61AFEF blue |
+| `StrReplace` | Built-in function | Replace text | #DCDCAA yellow / #61AFEF blue |
+| `SubStr` | Built-in function | Part of a string | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

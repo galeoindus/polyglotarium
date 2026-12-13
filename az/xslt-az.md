@@ -7,8 +7,8 @@
 | Words in the A–Z list | 21 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 6 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 8 |
+| Built-ins listed | 8 |
 | Official reference | https://www.w3.org/TR/xslt-30/ |
 
 ## Colour key
@@ -89,6 +89,55 @@ XSLT transforms XML into XML, HTML or text by matching templates to nodes. It is
 | `1` | Position in a predicate | #569CD6 blue / #D19A66 orange |
 | `"text"` | String | #569CD6 blue / #D19A66 orange |
 | `'text'` | String, single quotes | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `node()` | Any node in the source tree | #4EC9B0 teal / #E5C07B yellow |
+| `element() / attribute()` | Typed node kinds | #4EC9B0 teal / #E5C07B yellow |
+| `xs:string` | Text | #4EC9B0 teal / #E5C07B yellow |
+| `xs:integer / xs:decimal` | Exact numbers | #4EC9B0 teal / #E5C07B yellow |
+| `xs:double` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `xs:date / xs:dateTime` | Dates and times | #4EC9B0 teal / #E5C07B yellow |
+| `sequence` | Ordered values, may be empty | #4EC9B0 teal / #E5C07B yellow |
+| `map / array` | XSLT 3.0 maps and arrays | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `count` | Built-in function | Number of nodes | #DCDCAA yellow / #61AFEF blue |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `format-number` | Built-in function | Format a number with a pattern | #DCDCAA yellow / #61AFEF blue |
+
+### K
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `key` | Built-in function | Look up nodes by a declared key | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sum` | Built-in function | Total of a node set | #DCDCAA yellow / #61AFEF blue |
+
+### X
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `xsl:apply-templates` | Built-in function | Process child nodes | #DCDCAA yellow / #61AFEF blue |
+| `xsl:for-each` | Built-in function | Iterate a node set | #DCDCAA yellow / #61AFEF blue |
+| `xsl:if / xsl:choose` | Built-in function | Conditional processing | #DCDCAA yellow / #61AFEF blue |
+| `xsl:value-of` | Built-in function | Output the value of an expression | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 

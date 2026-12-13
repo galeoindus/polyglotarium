@@ -7,8 +7,8 @@
 | Words in the A–Z list | 28 |
 | Operators and punctuation | 12 |
 | Number / literal forms | 9 |
-| Data types | 0 |
-| Built-ins listed | 0 |
+| Data types | 9 |
+| Built-ins listed | 8 |
 | Official reference | https://crystal-lang.org/reference/ |
 
 ## Colour key
@@ -166,6 +166,61 @@ Crystal is Ruby-like syntax with global type inference and native compilation. U
 | `"text"` | Interpolated string | #569CD6 blue / #D19A66 orange |
 | `'A'` | Char | #569CD6 blue / #D19A66 orange |
 | `#{x}` | Interpolation | #569CD6 blue / #D19A66 orange |
+
+## Part 4 — Data types
+
+| Type | What it holds | Colour |
+|---|---|---|
+| `Int32 / Int64` | Signed integers | #4EC9B0 teal / #E5C07B yellow |
+| `UInt8..UInt64` | Unsigned integers | #4EC9B0 teal / #E5C07B yellow |
+| `Float32 / Float64` | Floating point | #4EC9B0 teal / #E5C07B yellow |
+| `Bool` | true or false | #4EC9B0 teal / #E5C07B yellow |
+| `String` | UTF-8 text | #4EC9B0 teal / #E5C07B yellow |
+| `Symbol` | Interned name | #4EC9B0 teal / #E5C07B yellow |
+| `Array / Hash / Set` | Collections | #4EC9B0 teal / #E5C07B yellow |
+| `Tuple / NamedTuple` | Fixed groups | #4EC9B0 teal / #E5C07B yellow |
+| `Nil` | Absence, part of a union | #4EC9B0 teal / #E5C07B yellow |
+
+## Part 5 — Built-ins you will use daily, A to Z
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `exit` | Built-in function | End the program | #DCDCAA yellow / #61AFEF blue |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `gets` | Built-in function | Read a line of input | #DCDCAA yellow / #61AFEF blue |
+
+### P
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `puts` | Built-in function | Print a line | #DCDCAA yellow / #61AFEF blue |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `raise` | Built-in function | Raise an exception | #DCDCAA yellow / #61AFEF blue |
+| `rand` | Built-in function | Random number | #DCDCAA yellow / #61AFEF blue |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `sleep` | Built-in function | Pause execution | #DCDCAA yellow / #61AFEF blue |
+| `spawn` | Built-in function | Run a fiber concurrently | #DCDCAA yellow / #61AFEF blue |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `typeof` | Built-in function | Compile-time type of an expression | #DCDCAA yellow / #61AFEF blue |
+
 
 ## Part 6 — Source, comments and encoding
 
