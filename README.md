@@ -16,7 +16,29 @@
 
 **The reference** — 145 languages, 12,259 words and symbols, the part you read.
 
-**The skill** — `skill/`, a loadable coding skill that turns the reference into an operating discipline: route the task, pin the facts, run the numeric gate, check the way the user sees it, and report Found / Changed / Checked / Not checked. Start at [`skill/SKILL.md`](skill/SKILL.md).
+**The skill** — `skill/`, the coding master skill: a loadable package that turns the reference into an operating discipline. Install it and an agent routes the task, looks the facts up, runs the numeric gate, checks the way the user sees it, and reports Found / Changed / Checked / Not checked.
+
+```
+skill/
+├── SKILL.md              entry: load order, guarantees, routing, limits
+├── core/gate.md          route the request to one module
+├── core/SKILL.md         the ten-step operating core
+├── modules/              choose · coding · review · debug · port · data · teach
+├── references/           12 depth files: numeric safety, security, testing,
+│                         architecture, performance, tooling, legacy, i18n,
+│                         quality laws, review checklist, language choice, AI
+├── scripts/              lookup.py · check_kb.py · selfcheck.py
+├── evals/                12 behavioural cases with acceptance checks
+└── kb/                   the reference, resolved from the repository root
+```
+
+```bash
+python3 skill/scripts/lookup.py --lang go --part 7   # what Go's machine actually does
+python3 skill/scripts/check_kb.py                    # is the reference consistent?
+python3 skill/scripts/selfcheck.py                   # is the skill wired correctly?
+```
+
+Start at [`skill/SKILL.md`](skill/SKILL.md) or [`skill/README.md`](skill/README.md).
 
 ---
 

@@ -1,43 +1,53 @@
 # Polyglotarium — the coding master skill
 
-A skill package, not a reference book. The reference is the data layer; this is the operating layer an agent loads before it touches code.
+Install it, and the agent stops guessing: it routes the task, looks the facts up, runs the numeric gate, checks the way you will see it, and tells you what it did not check.
 
-## What it does
+**145 languages · 12,259 defined terms · 7 modules · 12 references · 12 evals**
 
-- Routes any coding task to the right workflow: choose a language, write a module, review a PR, port between languages, fix a bug, answer "how do I do X in Y".
-- Enforces the numeric gate that catches money, time, ID and encoding bugs before they ship.
-- Carries a reply contract: Found / Changed / Checked / Not checked — nothing claimed as verified that did not run.
-- Looks facts up instead of recalling them: 145 languages, 12,259 defined terms.
-
-## Layout
-
-```
-SKILL.md                 the skill: routing, five steps, decision trees, failure modes
-references/
-  language-choice.md     constraint ladder, per-task table, migration rules
-  numeric-safety.md      money, integers, IDs, time, encoding — with the per-language table
-  quality-laws.md        twenty laws plus the check that proves each one
-  review-checklist.md    review by consequence, with red flags
-scripts/
-  lookup.py              search the reference from the command line
-  check_kb.py            validate the reference (pairs, sections, tables, counts)
-kb/                      the reference itself: master, index, coverage, 145 profiles, 145 dictionaries
-```
-
-## Use it
+## Install
 
 ```bash
-python3 scripts/lookup.py python yield
-python3 scripts/lookup.py --lang go --part 7
-python3 scripts/lookup.py --lang rust --toc
-python3 scripts/lookup.py --list
-python3 scripts/check_kb.py
+git clone https://github.com/galeoindus/polyglotarium.git
+cp -r polyglotarium/skill ~/.claude/skills/polyglotarium      # or your agent's skills directory
 ```
 
-## Install as a skill
+The front matter in `SKILL.md` is what makes it load. Any agent that reads skill folders will pick it up by name.
 
-Copy this folder into your skills directory as `polyglotarium`. The front matter in `SKILL.md` is what makes it load: it names the skill and describes when to trigger it — any task that writes, reviews, ports or debugs code.
+## Try it
+
+```bash
+cd skill
+python3 scripts/lookup.py python yield          # a word, in one language
+python3 scripts/lookup.py --lang go --part 7    # what Go's machine actually does
+python3 scripts/lookup.py --list                # all 145 languages
+python3 scripts/check_kb.py                     # is the reference consistent?
+python3 scripts/selfcheck.py                    # is the skill wired correctly?
+```
+
+## What the agent gets
+
+| Layer | Contents |
+|---|---|
+| Entry | `SKILL.md` — load order, guarantees, routing, limits |
+| Operating | `core/gate.md` (route), `core/SKILL.md` (ten steps) |
+| Task modules | choose · coding · review · debug · port · data · teach |
+| Depth | 12 references: numeric safety, security, testing, architecture, performance, tooling, legacy, i18n, quality laws, review checklist, language choice, AI-assisted coding |
+| Data | `kb/` — 145 profiles and 145 A-to-Z dictionaries |
+| Proof | `scripts/check_kb.py`, `scripts/selfcheck.py`, `evals/agent-evals.json` |
+
+## What makes it different
+
+Most coding skills are a list of good advice. This one is a workflow with a data layer:
+
+- **It looks facts up.** Keyword counts, overflow behaviour, decimal exactness, string encoding — read from `kb/`, never recalled.
+- **It has a numeric gate.** Six questions that catch the bugs which survive a test suite: money in floats, wrapped counters, zoneless timestamps, numeric IDs, byte-counted text, double rounding.
+- **It has a reply contract.** Found / Changed / Checked / Not checked. Nothing called verified that did not run.
+- **It checks itself.** Two validators and twelve behavioural evals, all runnable offline.
 
 ## What it is not
 
-Not a compiler, not a playground, not full API documentation, not a package index. It is the discipline plus the words, and it says so where it matters.
+Not a compiler or playground. Not full API documentation — the standard library is mapped at module level. Not a package index: NumPy, React and Spring are out of scope by design. Not a replacement for writing code.
+
+## Licence
+
+MIT. See `../LICENSE`.
