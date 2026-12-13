@@ -1,0 +1,171 @@
+# XQuery — A to Z (complete reference)
+
+**एक नज़र में (हिंदी):** XQuery में कोड लिखने के लिए जो कुछ भी चाहिए — A से Z तक हर keyword, operator, संख्या का format, data type, built-in और comment — सब एक जगह, रंग के साथ।
+
+| | |
+|---|---|
+| Words in the A–Z list | 25 |
+| Operators and punctuation | 11 |
+| Number / literal forms | 8 |
+| Data types | 0 |
+| Built-ins listed | 0 |
+| Official reference | https://www.w3.org/TR/xquery-31/ |
+
+## Colour key
+
+Colours are theme choices, not language rules. Pairs below are VS Code Dark+ / One Dark.
+
+| Category | Colour |
+|---|---|
+| Control keyword | #C586C0 mauve / #C678DD purple |
+| Keyword | #569CD6 blue / #C678DD purple |
+| Literal / constant | #569CD6 blue / #D19A66 orange |
+
+XQuery queries XML and JSON: FLWOR expressions build new documents from existing ones. It is used in XML databases and publishing pipelines.
+
+---
+
+## Part 1 — Keywords, A to Z
+
+### A
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `attribute` | Keyword | Construct an attribute | #569CD6 blue / #C678DD purple |
+
+### C
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `case` | Control keyword | Type branch | #C586C0 mauve / #C678DD purple |
+
+### D
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `declare` | Keyword | Declare a function or variable | #569CD6 blue / #C678DD purple |
+| `default` | Control keyword | Fallback branch | #C586C0 mauve / #C678DD purple |
+
+### E
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `element` | Keyword | Construct an element | #569CD6 blue / #C678DD purple |
+| `else` | Control keyword | False branch | #C586C0 mauve / #C678DD purple |
+| `empty-sequence` | Literal / constant | No items | #569CD6 blue / #D19A66 orange |
+| `every` | Keyword | Universal quantifier | #569CD6 blue / #C678DD purple |
+
+### F
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `false` | Literal / constant | Boolean false | #569CD6 blue / #D19A66 orange |
+| `for` | Control keyword | Bind each item of a sequence | #C586C0 mauve / #C678DD purple |
+| `function` | Keyword | Declare a function | #569CD6 blue / #C678DD purple |
+
+### G
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `group by` | Keyword | Group the results | #569CD6 blue / #C678DD purple |
+
+### I
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `if` | Control keyword | Conditional | #C586C0 mauve / #C678DD purple |
+| `import` | Keyword | Import a module | #569CD6 blue / #C678DD purple |
+
+### L
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `let` | Keyword | Bind a value | #569CD6 blue / #C678DD purple |
+
+### N
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `namespace` | Keyword | Declare a namespace | #569CD6 blue / #C678DD purple |
+
+### O
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `order by` | Keyword | Sort the results | #569CD6 blue / #C678DD purple |
+
+### R
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `return` | Control keyword | Build the output | #C586C0 mauve / #C678DD purple |
+
+### S
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `satisfies` | Keyword | Condition for a quantifier | #569CD6 blue / #C678DD purple |
+| `some` | Keyword | Existential quantifier | #569CD6 blue / #C678DD purple |
+
+### T
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `then` | Control keyword | True branch | #C586C0 mauve / #C678DD purple |
+| `true` | Literal / constant | Boolean true | #569CD6 blue / #D19A66 orange |
+| `typeswitch` | Control keyword | Branch on the type of a value | #C586C0 mauve / #C678DD purple |
+
+### V
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `variable` | Keyword | Declare a variable | #569CD6 blue / #C678DD purple |
+
+### W
+
+| Word | Category | What it does | Colour |
+|---|---|---|---|
+| `where` | Control keyword | Filter | #C586C0 mauve / #C678DD purple |
+
+## Part 2 — Operators and punctuation
+
+| Token | Category | What it does | Colour |
+|---|---|---|---|
+| `+ - * /` | Operator | Arithmetic | #D4D4D4 grey / #56B6C2 cyan |
+| `=` | Operator | General comparison, value equality | #D4D4D4 grey / #56B6C2 cyan |
+| `eq` | Operator | Value equality | #D4D4D4 grey / #56B6C2 cyan |
+| `ne / lt / gt` | Operator | Value comparison | #D4D4D4 grey / #56B6C2 cyan |
+| `and or not` | Operator | Logical | #D4D4D4 grey / #56B6C2 cyan |
+| `\|\|` | Operator | String concatenation, XQuery 3.1 | #D4D4D4 grey / #56B6C2 cyan |
+| `\|` | Operator | Union of node sequences | #D4D4D4 grey / #56B6C2 cyan |
+| `to` | Operator | Range, as in 1 to 10 | #D4D4D4 grey / #56B6C2 cyan |
+| `:= ` | Operator | Assignment in a declaration | #D4D4D4 grey / #56B6C2 cyan |
+| `! ` | Operator | Simple map operator | #D4D4D4 grey / #56B6C2 cyan |
+| `=>` | Operator | Arrow operator | #D4D4D4 grey / #56B6C2 cyan |
+
+## Part 3 — Numbers, literals and escape sequences
+
+| Form | What it means | Colour |
+|---|---|---|
+| `42` | xs:integer | #569CD6 blue / #D19A66 orange |
+| `42.5` | xs:decimal, exact | #569CD6 blue / #D19A66 orange |
+| `3.14e0` | xs:double | #569CD6 blue / #D19A66 orange |
+| `0.18` | xs:decimal | #569CD6 blue / #D19A66 orange |
+| `"text"` | String | #569CD6 blue / #D19A66 orange |
+| `<a>text</a>` | Direct element constructor | #569CD6 blue / #D19A66 orange |
+| `@attr` | Attribute reference | #569CD6 blue / #D19A66 orange |
+| `()` | Empty sequence | #569CD6 blue / #D19A66 orange |
+
+## Part 6 — Source, comments and encoding
+
+| Fact | Detail |
+|---|---|
+| File extension | `.xq`, `.xqy`, `.xquery` |
+| Encoding | UTF-8 |
+| Comment | `(: :)` nested |
+| Tooling | BaseX, Saxon, MarkLogic, eXist-db |
+| Model | Sequences of items, no nulls |
+
+## Part 7 — What the machine actually runs
+
+XQuery is interpreted or compiled to bytecode by the processor, and the data model is a sequence of items rather than rows or objects — there is no null, only the empty sequence. `xs:decimal` is exact, so money is safe; `xs:double` is IEEE-754 and is not. Because the language is typed optionally, schema-aware processors can catch type errors before evaluation.
