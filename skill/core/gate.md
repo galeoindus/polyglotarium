@@ -7,7 +7,7 @@ Every coding turn starts here. The gate costs one table lookup and prevents the 
 Write these six lines internally before you touch a file. Do not show them unless the user asks.
 
 ```
-task:      choose | write | review | debug | port | data | teach
+task:      choose | write | review | debug | port | data | teach | web | audit | ship
 language:  <name, or "undecided">
 stage:     greenfield | feature | bug | migration | legacy
 risk:      low | medium | high | critical
@@ -31,6 +31,19 @@ If `risk` is high or critical (money, auth, personal data, deployment, deletion)
 | "explain", "teach", "learn", "onboard", "what is a monad" | `modules/teach.md` | `kb/languages/<lang>.md` |
 | "slow", "optimise", "performance", "memory" | `modules/coding.md` + performance reference | `references/performance.md` |
 | "secure", "auth", "secrets", "vulnerability" | `modules/review.md` | `references/security.md` |
+| "the page looks wrong", "on my phone", "the button does nothing", a screenshot, CSS, layout, responsive, accessibility, "it freezes" | `modules/web.md` | `references/web-quality.md` |
+| "deep audit", "check the whole repo", "find the defects", a repository you did not write | `modules/audit.md` | `references/review-checklist.md` |
+| "deploy", "works locally but not in production", headers, CSP, cache, CI, release, rollback | `modules/ship.md` | `references/security.md` |
+
+## 2b. Run the preflight when the repository is unfamiliar
+
+```bash
+python3 scripts/preflight.py /path/to/repo
+```
+
+It prints the stack, the entry points, the gates that already exist, which
+modules apply, and what is missing. It reads and never writes, so a report can
+never be mistaken for a change. Use it before reading files one by one.
 
 ## 3. Depth gate
 

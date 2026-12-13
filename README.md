@@ -1,6 +1,6 @@
 # Polyglotarium
 
-**A complete coding reference: 145 programming languages, each with a profile and an A-to-Z dictionary of every keyword, operator, number format, data type and built-in it has.**
+**A complete coding reference: 145 programming languages, each with a profile and an A-to-Z dictionary of every keyword, operator, number format, data type and built-in it has — plus a skill that covers the browser, the deploy and the audit, where real defects actually live.**
 
 ![languages](https://img.shields.io/badge/languages-145-blue)
 ![words](https://img.shields.io/badge/words%20defined-12%2C259-brightgreen)
@@ -24,11 +24,13 @@ skill/
 ├── core/gate.md          route the request to one module
 ├── core/SKILL.md         the ten-step operating core
 ├── modules/              choose · coding · review · debug · port · data · teach
-├── references/           12 depth files: numeric safety, security, testing,
+│                         web · audit · ship
+├── references/           13 depth files: numeric safety, security, testing,
 │                         architecture, performance, tooling, legacy, i18n,
-│                         quality laws, review checklist, language choice, AI
-├── scripts/              lookup.py · check_kb.py · selfcheck.py
-├── evals/                12 behavioural cases with acceptance checks
+│                         quality laws, review checklist, language choice, AI,
+│                         web quality (contrast, focus, layout, motion)
+├── scripts/              lookup.py · check_kb.py · selfcheck.py · preflight.py
+├── evals/                18 behavioural cases with acceptance checks
 └── kb/                   the reference, resolved from the repository root
 ```
 
@@ -36,6 +38,7 @@ skill/
 python3 skill/scripts/lookup.py --lang go --part 7   # what Go's machine actually does
 python3 skill/scripts/check_kb.py                    # is the reference consistent?
 python3 skill/scripts/selfcheck.py                   # is the skill wired correctly?
+python3 skill/scripts/preflight.py /path/to/repo     # what a repository is, and what to run
 ```
 
 Start at [`skill/SKILL.md`](skill/SKILL.md) or [`skill/README.md`](skill/README.md).

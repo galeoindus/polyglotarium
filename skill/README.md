@@ -2,7 +2,7 @@
 
 Install it, and the agent stops guessing: it routes the task, looks the facts up, runs the numeric gate, checks the way you will see it, and tells you what it did not check.
 
-**145 languages · 12,259 defined terms · 7 modules · 12 references · 12 evals**
+**145 languages · 12,259 defined terms · 10 modules · 13 references · 18 evals**
 
 ## Install
 
@@ -31,7 +31,7 @@ python3 scripts/selfcheck.py                    # is the skill wired correctly?
 | Entry | `SKILL.md` — load order, guarantees, routing, limits |
 | Operating | `core/gate.md` (route), `core/SKILL.md` (ten steps) |
 | Task modules | choose · coding · review · debug · port · data · teach |
-| Depth | 12 references: numeric safety, security, testing, architecture, performance, tooling, legacy, i18n, quality laws, review checklist, language choice, AI-assisted coding |
+| Depth | 13 references: numeric safety, security, testing, architecture, performance, tooling, legacy, i18n, quality laws, review checklist, language choice, AI-assisted coding, web quality |
 | Data | `kb/` — 145 profiles and 145 A-to-Z dictionaries |
 | Proof | `scripts/check_kb.py`, `scripts/selfcheck.py`, `evals/agent-evals.json` |
 
