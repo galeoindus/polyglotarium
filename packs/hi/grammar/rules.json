@@ -1,101 +1,193 @@
 {
-  "schema": "polyglot.rules/1",
-  "note": "Transfer rules that are data rather than code: English prepositions → Hindi postpositions, and the clause patterns the engine knows by name.",
-  "prepositions": {
-    "in": "में",
-    "at": "पर",
-    "on": "पर",
-    "to": "को",
-    "from": "से",
-    "with": "के साथ",
-    "for": "के लिए",
-    "of": "का",
-    "by": "से",
-    "about": "के बारे में",
-    "under": "के नीचे",
-    "over": "के ऊपर",
-    "above": "के ऊपर",
-    "below": "के नीचे",
-    "near": "के पास",
-    "behind": "के पीछे",
-    "between": "के बीच",
-    "after": "के बाद",
-    "before": "से पहले",
-    "during": "के दौरान",
-    "without": "के बिना",
-    "against": "के ख़िलाफ़",
-    "towards": "की ओर",
-    "until": "तक",
-    "since": "से",
-    "into": "में",
-    "onto": "पर",
-    "through": "के ज़रिए",
-    "among": "में से",
-    "beside": "के पास",
-    "inside": "के अंदर",
-    "outside": "के बाहर",
-    "in front of": "के सामने"
+ "schema": "polyglot.rules/1",
+ "note": "Transfer rules that are data rather than code: English prepositions → Hindi postpositions, and the clause patterns the engine knows by name.",
+ "prepositions": {
+  "in": "में",
+  "at": "पर",
+  "on": "पर",
+  "to": "को",
+  "from": "से",
+  "with": "के साथ",
+  "for": "के लिए",
+  "of": "का",
+  "by": "से",
+  "about": "के बारे में",
+  "under": "के नीचे",
+  "over": "के ऊपर",
+  "above": "के ऊपर",
+  "below": "के नीचे",
+  "near": "के पास",
+  "behind": "के पीछे",
+  "between": "के बीच",
+  "after": "के बाद",
+  "before": "से पहले",
+  "during": "के दौरान",
+  "without": "के बिना",
+  "against": "के ख़िलाफ़",
+  "towards": "की ओर",
+  "until": "तक",
+  "since": "से",
+  "into": "में",
+  "onto": "पर",
+  "through": "के ज़रिए",
+  "among": "में से",
+  "beside": "के पास",
+  "inside": "के अंदर",
+  "outside": "के बाहर",
+  "in front of": "के सामने"
+ },
+ "patterns": [
+  {
+   "name": "dative experiencer",
+   "english": [
+    "like",
+    "love",
+    "enjoy",
+    "prefer"
+   ],
+   "hindi": "मुझे चाय पसंद है",
+   "rule": "The subject takes the dative (मुझे/उसे/हमें), the object stays direct, and पसंद agrees with the object."
   },
-  "patterns": [
-    {
-      "name": "dative experiencer",
-      "english": [
-        "like",
-        "love",
-        "enjoy",
-        "prefer"
-      ],
-      "hindi": "मुझे चाय पसंद है",
-      "rule": "The subject takes the dative (मुझे/उसे/हमें), the object stays direct, and पसंद agrees with the object."
-    },
-    {
-      "name": "चाहिए",
-      "english": [
-        "want"
-      ],
-      "hindi": "मुझे पानी चाहिए",
-      "rule": "No verb agreement: चाहिए is invariant and the subject is dative."
-    },
-    {
-      "name": "ज़रूरत",
-      "english": [
-        "need"
-      ],
-      "hindi": "मुझे किताब की ज़रूरत है",
-      "rule": "The needed thing takes का/की/के, and है agrees with ज़रूरत (feminine)."
-    },
-    {
-      "name": "possession",
-      "english": [
-        "have"
-      ],
-      "hindi": "मेरे पास किताब है",
-      "rule": "के पास + होना; the possessor takes the genitive, not the nominative."
-    },
-    {
-      "name": "ergative perfective",
-      "english": [
-        "transitive verb in the simple past"
-      ],
-      "hindi": "मैंने किताब पढ़ी",
-      "rule": "Transitive perfectives put ने on the subject and agree with the object."
-    },
-    {
-      "name": "no articles",
-      "english": [
-        "a",
-        "an",
-        "the"
-      ],
-      "hindi": "किताब मेज़ पर है",
-      "rule": "Hindi has no articles; 'a' survives only as the numeral एक."
-    }
-  ],
-  "agreement": {
-    "present_simple": "verb agrees with the subject in person, gender and number",
-    "present_continuous": "रहा/रही/रहे agrees with the subject; the copula agrees in person",
-    "present_perfect": "the perfective participle agrees with the subject, except in ergative clauses",
-    "past_simple": "ergative clauses agree with the object; others with the subject",
-    "future_simple": "the future ending carries person, gender and number"
+  {
+   "name": "चाहिए",
+   "english": [
+    "want"
+   ],
+   "hindi": "मुझे पानी चाहिए",
+   "rule": "No verb agreement: चाहिए is invariant and the subject is dative."
+  },
+  {
+   "name": "ज़रूरत",
+   "english": [
+    "need"
+   ],
+   "hindi": "मुझे किताब की ज़रूरत है",
+   "rule": "The needed thing takes का/की/के, and है agrees with ज़रूरत (feminine)."
+  },
+  {
+   "name": "possession",
+   "english": [
+    "have"
+   ],
+   "hindi": "मेरे पास किताब है",
+   "rule": "के पास + होना; the possessor takes the genitive, not the nominative."
+  },
+  {
+   "name": "ergative perfective",
+   "english": [
+    "transitive verb in the simple past"
+   ],
+   "hindi": "मैंने किताब पढ़ी",
+   "rule": "Transitive perfectives put ने on the subject and agree with the object."
+  },
+  {
+   "name": "no articles",
+   "english": [
+    "a",
+    "an",
+    "the"
+   ],
+   "hindi": "किताब मेज़ पर है",
+   "rule": "Hindi has no articles; 'a' survives only as the numeral एक."
   }
+ ],
+ "agreement": {
+  "present_simple": "verb agrees with the subject in person, gender and number",
+  "present_continuous": "रहा/रही/रहे agrees with the subject; the copula agrees in person",
+  "present_perfect": "the perfective participle agrees with the subject, except in ergative clauses",
+  "past_simple": "ergative clauses agree with the object; others with the subject",
+  "future_simple": "the future ending carries person, gender and number"
+ },
+ "rules": [
+  {
+   "id": "hi.rule.word_order",
+   "name": "SOV order",
+   "scope": "syntax",
+   "example": {
+    "hi": "मैं किताब पढ़ता हूँ।",
+    "en": "I read a book."
+   },
+   "note": "the verb closes the clause"
+  },
+  {
+   "id": "hi.rule.postposition",
+   "name": "postpositions",
+   "scope": "syntax",
+   "example": {
+    "hi": "मेज़ पर",
+    "en": "on the table"
+   },
+   "note": "the relational word follows its host"
+  },
+  {
+   "id": "hi.rule.ergative_ne",
+   "name": "ergative ने",
+   "scope": "morphology",
+   "example": {
+    "hi": "उसने किताब पढ़ी।",
+    "en": "He read the book."
+   },
+   "note": "a transitive perfective subject takes ने"
+  },
+  {
+   "id": "hi.rule.object_agreement",
+   "name": "object agreement",
+   "scope": "morphology",
+   "example": {
+    "hi": "उसने किताब पढ़ी।",
+    "en": "He read the book."
+   },
+   "note": "with ने the participle agrees with the object"
+  },
+  {
+   "id": "hi.rule.copula_agreement",
+   "name": "copula agreement",
+   "scope": "morphology",
+   "example": {
+    "hi": "मैं शिक्षक हूँ।",
+    "en": "I am a teacher."
+   },
+   "note": "the copula carries person"
+  },
+  {
+   "id": "hi.rule.habitual_past",
+   "name": "habitual past",
+   "scope": "tense",
+   "example": {
+    "hi": "वह रोज़ आता था।",
+    "en": "He used to come every day."
+   },
+   "note": "-ता था is 'used to', not past continuous"
+  },
+  {
+   "id": "hi.rule.converb",
+   "name": "converb -कर",
+   "scope": "discourse",
+   "example": {
+    "hi": "खाना खाकर वह सो गया।",
+    "en": "He ate and then fell asleep."
+   },
+   "note": "the dependent clause carries no tense"
+  },
+  {
+   "id": "hi.rule.relative_correlative",
+   "name": "जो … वह",
+   "scope": "discourse",
+   "example": {
+    "hi": "जो आया, वह मेरा भाई है।",
+    "en": "The one who came is my brother."
+   },
+   "note": "the correlative pronoun is dropped in English"
+  },
+  {
+   "id": "hi.rule.negation",
+   "name": "नहीं before the verb",
+   "scope": "syntax",
+   "example": {
+    "hi": "मैं नहीं जाता।",
+    "en": "I do not go."
+   },
+   "note": "negation precedes the verb group"
+  }
+ ]
 }

@@ -1,0 +1,2505 @@
+{
+ "schema": "polyglotarium/graph-relations/1",
+ "description": "Hand-authored typed lexical relations over the Hindi seed lexicon. Endpoints name a word and the concept it is being used in, so each relation holds between senses, not bare strings.",
+ "relation_types": [
+  "synonym_of",
+  "antonym_of",
+  "hypernym_of",
+  "part_of",
+  "derived_from"
+ ],
+ "directions": {
+  "synonym_of": "symmetric",
+  "antonym_of": "symmetric",
+  "hypernym_of": "hyponym -> hypernym",
+  "part_of": "part -> whole",
+  "derived_from": "derived word -> base word"
+ },
+ "relations": [
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "माँ",
+    "concept": "mother"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "माता",
+    "concept": "mother"
+   },
+   "note": "माँ is everyday speech; माता is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पिता",
+    "concept": "father"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "बाप",
+    "concept": "father"
+   },
+   "note": "बाप is informal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बेटा",
+    "concept": "son"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पुत्र",
+    "concept": "son"
+   },
+   "note": "पुत्र is formal/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बेटी",
+    "concept": "daughter"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पुत्री",
+    "concept": "daughter"
+   },
+   "note": "पुत्री is formal/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पति",
+    "concept": "husband"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "शौहर",
+    "concept": "husband"
+   },
+   "note": "शौहर is Urdu-origin, colloquial"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पत्नी",
+    "concept": "wife"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "बीवी",
+    "concept": "wife"
+   },
+   "note": "बीवी is colloquial"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दोस्त",
+    "concept": "friend"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मित्र",
+    "concept": "friend"
+   },
+   "note": "मित्र is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "आँख",
+    "concept": "eye"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "नेत्र",
+    "concept": "eye"
+   },
+   "note": "नेत्र is the Sanskritic register"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दिल",
+    "concept": "heart"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "हृदय",
+    "concept": "heart"
+   },
+   "note": "दिल Urdu-origin, हृदय Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "घोड़ा",
+    "concept": "horse"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अश्व",
+    "concept": "horse"
+   },
+   "note": "अश्व is literary"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "शेर",
+    "concept": "lion"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सिंह",
+    "concept": "lion"
+   },
+   "note": "सिंह is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बंदर",
+    "concept": "monkey"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वानर",
+    "concept": "monkey"
+   },
+   "note": "वानर is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "साँप",
+    "concept": "snake"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सर्प",
+    "concept": "snake"
+   },
+   "note": "सर्प is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मछली",
+    "concept": "fish"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मत्स्य",
+    "concept": "fish"
+   },
+   "note": "मत्स्य is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वृक्ष",
+    "concept": "tree"
+   },
+   "note": "वृक्ष is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "फूल",
+    "concept": "flower"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पुष्प",
+    "concept": "flower"
+   },
+   "note": "पुष्प is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पानी",
+    "concept": "water"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जल",
+    "concept": "water"
+   },
+   "note": "जल is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "आग",
+    "concept": "fire"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अग्नि",
+    "concept": "fire"
+   },
+   "note": "अग्नि is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हवा",
+    "concept": "air"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वायु",
+    "concept": "air"
+   },
+   "note": "वायु is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नदी",
+    "concept": "river"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "दरिया",
+    "concept": "river"
+   },
+   "note": "दरिया is Urdu-origin"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "समुद्र",
+    "concept": "sea"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सागर",
+    "concept": "sea"
+   },
+   "note": "two Sanskritic synonyms"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सूरज",
+    "concept": "sun"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सूर्य",
+    "concept": "sun"
+   },
+   "note": "सूर्य is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चाँद",
+    "concept": "moon"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "चंद्रमा",
+    "concept": "moon"
+   },
+   "note": "चंद्रमा is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जंगल",
+    "concept": "forest"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वन",
+    "concept": "forest"
+   },
+   "note": "वन is literary/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चीनी",
+    "concept": "sugar"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "शक्कर",
+    "concept": "sugar"
+   },
+   "note": "शक्कर is Urdu-origin"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नमक",
+    "concept": "salt"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "लवण",
+    "concept": "salt"
+   },
+   "note": "लवण is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "खाना",
+    "concept": "food"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "भोजन",
+    "concept": "food"
+   },
+   "note": "भोजन is formal; खाना also the verb 'to eat'"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "घर",
+    "concept": "house"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "गृह",
+    "concept": "house"
+   },
+   "note": "गृह is formal/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "कमरा",
+    "concept": "room"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "कक्ष",
+    "concept": "room"
+   },
+   "note": "कक्ष is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "किताब",
+    "concept": "book"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पुस्तक",
+    "concept": "book"
+   },
+   "note": "पुस्तक is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पैसा",
+    "concept": "money"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "धन",
+    "concept": "money"
+   },
+   "note": "धन is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "स्कूल",
+    "concept": "school"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "विद्यालय",
+    "concept": "school"
+   },
+   "note": "विद्यालय is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "शहर",
+    "concept": "city"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "नगर",
+    "concept": "city"
+   },
+   "note": "नगर is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गाँव",
+    "concept": "village"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "ग्राम",
+    "concept": "village"
+   },
+   "note": "ग्राम is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "रास्ता",
+    "concept": "road"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मार्ग",
+    "concept": "road"
+   },
+   "note": "मार्ग is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "देश",
+    "concept": "country"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "राष्ट्र",
+    "concept": "country"
+   },
+   "note": "राष्ट्र is the political term"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "समय",
+    "concept": "time"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वक़्त",
+    "concept": "time"
+   },
+   "note": "वक़्त is Urdu-origin"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दिन",
+    "concept": "day"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "दिवस",
+    "concept": "day"
+   },
+   "note": "दिवस is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "रात",
+    "concept": "night"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रात्रि",
+    "concept": "night"
+   },
+   "note": "रात्रि is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सुबह",
+    "concept": "morning"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "प्रभात",
+    "concept": "morning"
+   },
+   "note": "प्रभात is literary"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "साल",
+    "concept": "year"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "वर्ष",
+    "concept": "year"
+   },
+   "note": "वर्ष is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "महीना",
+    "concept": "month"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मास",
+    "concept": "month"
+   },
+   "note": "मास is Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हफ़्ता",
+    "concept": "week"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सप्ताह",
+    "concept": "week"
+   },
+   "note": "सप्ताह is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ज़िंदगी",
+    "concept": "life"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जीवन",
+    "concept": "life"
+   },
+   "note": "ज़िंदगी is Urdu-origin, जीवन formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मौत",
+    "concept": "death"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मृत्यु",
+    "concept": "death"
+   },
+   "note": "मृत्यु is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ख़ुशी",
+    "concept": "joy"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "आनंद",
+    "concept": "joy"
+   },
+   "note": "आनंद is closer to 'delight/bliss'"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सच",
+    "concept": "truth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सत्य",
+    "concept": "truth"
+   },
+   "note": "सत्य is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सवाल",
+    "concept": "question"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "प्रश्न",
+    "concept": "question"
+   },
+   "note": "प्रश्न is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जवाब",
+    "concept": "answer"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "उत्तर",
+    "concept": "answer"
+   },
+   "note": "उत्तर is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मदद",
+    "concept": "help"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सहायता",
+    "concept": "help"
+   },
+   "note": "सहायता is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "काम",
+    "concept": "work"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "कार्य",
+    "concept": "work"
+   },
+   "note": "कार्य is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नया",
+    "concept": "new"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "नवीन",
+    "concept": "new"
+   },
+   "note": "नवीन is formal"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सुंदर",
+    "concept": "beautiful"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "ख़ूबसूरत",
+    "concept": "beautiful"
+   },
+   "note": "ख़ूबसूरत is Urdu-origin"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गरम",
+    "concept": "hot"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "उष्ण",
+    "concept": "hot"
+   },
+   "note": "उष्ण is formal/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ठंडा",
+    "concept": "cold"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "शीतल",
+    "concept": "cold"
+   },
+   "note": "शीतल is literary"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पशु",
+    "concept": "animal"
+   },
+   "note": "पशु usually means beast/livestock"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "शरीर",
+    "concept": "body"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "देह",
+    "concept": "body"
+   },
+   "note": "देह is literary"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ख़ून",
+    "concept": "blood"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रक्त",
+    "concept": "blood"
+   },
+   "note": "रक्त is formal/Sanskritic"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दुख",
+    "concept": "sorrow"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "शोक",
+    "concept": "sorrow"
+   },
+   "note": "शोक is closer to 'mourning'"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "भारत",
+    "concept": "india"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "हिंदुस्तान",
+    "concept": "india"
+   },
+   "note": "both name the same country"
+  },
+  {
+   "type": "synonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "प्यार",
+    "concept": "love"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "प्रेम",
+    "concept": "love"
+   },
+   "note": "प्रेम is formal/Sanskritic"
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बड़ा",
+    "concept": "big"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "छोटा",
+    "concept": "small"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "अच्छा",
+    "concept": "good"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "बुरा",
+    "concept": "bad"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नया",
+    "concept": "new"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पुराना",
+    "concept": "old"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गरम",
+    "concept": "hot"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "ठंडा",
+    "concept": "cold"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ख़ुशी",
+    "concept": "joy"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "दुख",
+    "concept": "sorrow"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सच",
+    "concept": "truth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "झूठ",
+    "concept": "lie"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दिन",
+    "concept": "day"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रात",
+    "concept": "night"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "आना",
+    "concept": "come"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जाना",
+    "concept": "go"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "देना",
+    "concept": "give"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "लेना",
+    "concept": "take"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जीना",
+    "concept": "live"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मरना",
+    "concept": "die"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हँसना",
+    "concept": "laugh"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रोना",
+    "concept": "cry"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सफ़ेद",
+    "concept": "white"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "काला",
+    "concept": "black"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "लंबा",
+    "concept": "long"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "छोटा",
+    "concept": "small"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ऊँचा",
+    "concept": "high"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "नीचा",
+    "concept": "low"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "तेज़",
+    "concept": "fast"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "धीमा",
+    "concept": "slow"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "अमीर",
+    "concept": "rich"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "गरीब",
+    "concept": "poor"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "भारी",
+    "concept": "heavy"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "हल्का",
+    "concept": "light_weight"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सही",
+    "concept": "correct"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "ग़लत",
+    "concept": "wrong"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गीला",
+    "concept": "wet"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सूखा",
+    "concept": "dry"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "खुला",
+    "concept": "open"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "बंद",
+    "concept": "closed"
+   }
+  },
+  {
+   "type": "antonym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सोना",
+    "concept": "sleep"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जागना",
+    "concept": "wake"
+   }
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "कुत्ता",
+    "concept": "dog"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बिल्ली",
+    "concept": "cat"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गाय",
+    "concept": "cow"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "भैंस",
+    "concept": "buffalo"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बकरी",
+    "concept": "goat"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "घोड़ा",
+    "concept": "horse"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हाथी",
+    "concept": "elephant"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "शेर",
+    "concept": "lion"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चूहा",
+    "concept": "mouse"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बंदर",
+    "concept": "monkey"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "साँप",
+    "concept": "snake"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मछली",
+    "concept": "fish"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मगर",
+    "concept": "crocodile"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चिड़िया",
+    "concept": "bird"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पक्षी",
+    "concept": "bird"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पक्षी",
+    "concept": "bird"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "आम",
+    "concept": "mango"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फल",
+    "concept": "fruit"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "केला",
+    "concept": "banana"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फल",
+    "concept": "fruit"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गुलाब",
+    "concept": "rose"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फूल",
+    "concept": "flower"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पौधा",
+    "concept": "plant"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "फूल",
+    "concept": "flower"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पौधा",
+    "concept": "plant"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पत्ता",
+    "concept": "leaf"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पौधा",
+    "concept": "plant"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जड़",
+    "concept": "root"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पौधा",
+    "concept": "plant"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "टहनी",
+    "concept": "branch"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "गेहूँ",
+    "concept": "wheat"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अनाज",
+    "concept": "grain"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चावल",
+    "concept": "rice"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अनाज",
+    "concept": "grain"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "रोटी",
+    "concept": "bread"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "खाना",
+    "concept": "food"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मिठाई",
+    "concept": "sweetmeat"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "खाना",
+    "concept": "food"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सूरज",
+    "concept": "sun"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "तारा",
+    "concept": "star"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "कुर्सी",
+    "concept": "chair"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फर्नीचर",
+    "concept": "furniture"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मेज़",
+    "concept": "table"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फर्नीचर",
+    "concept": "furniture"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बिस्तर",
+    "concept": "bed"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "फर्नीचर",
+    "concept": "furniture"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "काला",
+    "concept": "black"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सफ़ेद",
+    "concept": "white"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "लाल",
+    "concept": "red"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हरा",
+    "concept": "green"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नीला",
+    "concept": "blue"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पीला",
+    "concept": "yellow"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रंग",
+    "concept": "colour"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बस",
+    "concept": "bus"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "गाड़ी",
+    "concept": "vehicle"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "सिर",
+    "concept": "head"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बाल",
+    "concept": "hair"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "आँख",
+    "concept": "eye"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "कान",
+    "concept": "ear"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नाक",
+    "concept": "nose"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "मुँह",
+    "concept": "mouth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दाँत",
+    "concept": "tooth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "जीभ",
+    "concept": "tongue"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "हाथ",
+    "concept": "hand"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "उँगली",
+    "concept": "finger"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पैर",
+    "concept": "foot"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "कंधा",
+    "concept": "shoulder"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पेट",
+    "concept": "belly"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दिल",
+    "concept": "heart"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "चेहरा",
+    "concept": "face"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "ख़ून",
+    "concept": "blood"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "माँ",
+    "concept": "mother"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पिता",
+    "concept": "father"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "भाई",
+    "concept": "brother"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बहन",
+    "concept": "sister"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बेटा",
+    "concept": "son"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "बेटी",
+    "concept": "daughter"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दादा",
+    "concept": "grandfather"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "दादी",
+    "concept": "grandmother"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नाना",
+    "concept": "grandfather"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "नानी",
+    "concept": "grandmother"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पति",
+    "concept": "husband"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "hypernym_of",
+   "from": {
+    "lang": "hi",
+    "word": "पत्नी",
+    "concept": "wife"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "रिश्तेदार",
+    "concept": "relative"
+   },
+   "note": "hyponym -> hypernym"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "अंग",
+    "concept": "body_part"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "शरीर",
+    "concept": "body"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "उँगली",
+    "concept": "finger"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "हाथ",
+    "concept": "hand"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "दाँत",
+    "concept": "tooth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मुँह",
+    "concept": "mouth"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "जीभ",
+    "concept": "tongue"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मुँह",
+    "concept": "mouth"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "कान",
+    "concept": "ear"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सिर",
+    "concept": "head"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "आँख",
+    "concept": "eye"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "चेहरा",
+    "concept": "face"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "नाक",
+    "concept": "nose"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "चेहरा",
+    "concept": "face"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "मुँह",
+    "concept": "mouth"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "चेहरा",
+    "concept": "face"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "पत्ता",
+    "concept": "leaf"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "जड़",
+    "concept": "root"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "टहनी",
+    "concept": "branch"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "फल",
+    "concept": "fruit"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पेड़",
+    "concept": "tree"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "दरवाज़ा",
+    "concept": "door"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "घर",
+    "concept": "house"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "खिड़की",
+    "concept": "window"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "घर",
+    "concept": "house"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "छत",
+    "concept": "roof"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "घर",
+    "concept": "house"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "कमरा",
+    "concept": "room"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "घर",
+    "concept": "house"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "पहिया",
+    "concept": "wheel"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "गाड़ी",
+    "concept": "vehicle"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "पूँछ",
+    "concept": "tail"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "पंख",
+    "concept": "wing"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पक्षी",
+    "concept": "bird"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "सींग",
+    "concept": "horn"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "जानवर",
+    "concept": "animal"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "part_of",
+   "from": {
+    "lang": "hi",
+    "word": "काग़ज़",
+    "concept": "paper"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "किताब",
+    "concept": "book"
+   },
+   "note": "part -> whole"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "मिठाई",
+    "concept": "sweetmeat"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मीठा",
+    "concept": "sweet"
+   },
+   "note": "मिठाई 'sweetmeat' from मीठा 'sweet'"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "मिठास",
+    "concept": "sweetness"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मीठा",
+    "concept": "sweet"
+   },
+   "note": "मिठास 'sweetness' from मीठा 'sweet'"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "बचपन",
+    "concept": "childhood"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "बच्चा",
+    "concept": "child"
+   },
+   "note": "बचपन 'childhood' from बच्चा 'child' (-पन)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "पढ़ाई",
+    "concept": "studies"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "पढ़ना",
+    "concept": "read"
+   },
+   "note": "पढ़ाई 'studies' from पढ़ना 'to read/study' (-आई)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "हँसी",
+    "concept": "laughter"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "हँसना",
+    "concept": "laugh"
+   },
+   "note": "हँसी 'laughter' from हँसना 'to laugh' (-ई)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "दूधवाला",
+    "concept": "milkman"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "दूध",
+    "concept": "milk"
+   },
+   "note": "दूधवाला 'milkman' from दूध 'milk' (-वाला)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "चायवाला",
+    "concept": "tea_seller"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "चाय",
+    "concept": "tea"
+   },
+   "note": "चायवाला 'tea seller' from चाय 'tea' (-वाला)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "मछुआरा",
+    "concept": "fisherman"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "मछली",
+    "concept": "fish"
+   },
+   "note": "मछुआरा 'fisherman' from मछली 'fish' (-आरा)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "लोहार",
+    "concept": "blacksmith"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "लोहा",
+    "concept": "iron"
+   },
+   "note": "लोहार 'blacksmith' from लोहा 'iron' (-आर)"
+  },
+  {
+   "type": "derived_from",
+   "from": {
+    "lang": "hi",
+    "word": "सुनार",
+    "concept": "goldsmith"
+   },
+   "to": {
+    "lang": "hi",
+    "word": "सोना",
+    "concept": "gold"
+   },
+   "note": "सुनार 'goldsmith' from सोना 'gold'"
+  }
+ ]
+}

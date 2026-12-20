@@ -1,5 +1,28 @@
 # Changelog
 
+## 5.2.0 — 2026-12-20
+
+Five system-wide layers, each built by a separate sub-agent and integrated here.
+
+- **Knowledge graph** (`polyglot/knowledge/graph.py`): 3,564 nodes and 8,528 edges
+  linking concepts, words, senses, script letters, idioms and names; typed
+  relations (`synonym_of`, `antonym_of`, `hypernym_of`, `part_of`, `derived_from`)
+  are asserted only where the packs can ground them — 49 of 179 seed relations
+  survive, the other 130 are reported, not invented. `polyglot graph --stats`.
+- **Cross-language alignment** (`polyglot/knowledge/alignment_graph.py`): concept,
+  orthography and cognate evidence with a confidence score; no shared concept, no
+  alignment.
+- **Learning pipeline** (`polyglot/learning/`): stage → validate → promote, with a
+  rule registry and a log; nothing reaches a live pack without validation.
+  Adapter in `polyglot/packs.py` so the pipeline reads this repo's lexicon layout.
+- **Quality harness** (`polyglot/evaluation/`): six-dimension rubric with evidence on
+  every score, per language and per direction, baseline comparison.
+- **Completeness tracking** (`polyglot/knowledge/completeness.py`): every pack
+  measured from its files, tier earned not claimed. It found two overclaims:
+  Hindi claims `complete`, measures `usable` (56.9); English claims `complete`,
+  measures `scaffold` (25.8).
+- 169 tests pass; `validate` clean; browser engine still 47/47.
+
 ## 5.1.0 — 2026-12-20
 
 The v5 tree, integrated into a working app.

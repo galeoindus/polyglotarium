@@ -5242,6 +5242,742 @@
    "pos": "adj",
    "hi": "बड़ा",
    "declinable": true
+  },
+  {
+   "hi": "जुगाड़",
+   "en": "a workaround, a jugaad",
+   "pos": "noun",
+   "roman": "jugāṛ",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "जुगाड़",
+   "plural_roman": "jugāṛ",
+   "note": "improvised fix; no single English word"
+  },
+  {
+   "hi": "अदा",
+   "en": "grace, manner",
+   "pos": "noun",
+   "roman": "adā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "अदाएँ",
+   "plural_roman": "adāem̐",
+   "note": "charm of bearing"
+  },
+  {
+   "hi": "नज़ाकत",
+   "en": "delicacy, finesse",
+   "pos": "noun",
+   "roman": "nazākat",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "नज़ाकत",
+   "plural_roman": "nazākat"
+  },
+  {
+   "hi": "तकलीफ़",
+   "en": "trouble, hardship",
+   "pos": "noun",
+   "roman": "takalīf",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "तकलीफ़ें",
+   "plural_roman": "takalīfeṃ"
+  },
+  {
+   "hi": "बेचैनी",
+   "en": "restlessness",
+   "pos": "noun",
+   "roman": "becainī",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "बेचैनियाँ",
+   "plural_roman": "becainiyām̐"
+  },
+  {
+   "hi": "घमंड",
+   "en": "arrogance",
+   "pos": "noun",
+   "roman": "ghamṃḍ",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "घमंड",
+   "plural_roman": "ghamṃḍ"
+  },
+  {
+   "hi": "स्नेह",
+   "en": "affection",
+   "pos": "noun",
+   "roman": "sneh",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "स्नेह",
+   "plural_roman": "sneh"
+  },
+  {
+   "hi": "अपनापन",
+   "en": "a sense of belonging",
+   "pos": "noun",
+   "roman": "apanāpan",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अपनापन",
+   "plural_roman": "apanāpan"
+  },
+  {
+   "hi": "बेबसी",
+   "en": "helplessness",
+   "pos": "noun",
+   "roman": "bebasī",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "बेबसी",
+   "plural_roman": "bebasī"
+  },
+  {
+   "hi": "हिम्मत",
+   "en": "courage",
+   "pos": "noun",
+   "roman": "himmat",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "हिम्मत",
+   "plural_roman": "himmat"
+  },
+  {
+   "hi": "शुक्रिया",
+   "en": "thanks",
+   "pos": "interj",
+   "roman": "śukriyā",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "धन्यवाद",
+   "en": "thank you",
+   "pos": "interj",
+   "roman": "dhanyavād",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "नमस्ते",
+   "en": "hello, greetings",
+   "pos": "interj",
+   "roman": "namaste",
+   "source": "hindi-first",
+   "gender": "m",
+   "note": "both hello and goodbye"
+  },
+  {
+   "hi": "अलविदा",
+   "en": "goodbye",
+   "pos": "interj",
+   "roman": "alavidā",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "क्षमा",
+   "en": "forgiveness",
+   "pos": "noun",
+   "roman": "kṣamā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "क्षमा",
+   "plural_roman": "kṣamā"
+  },
+  {
+   "hi": "आशीर्वाद",
+   "en": "blessing",
+   "pos": "noun",
+   "roman": "āśīrvād",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "आशीर्वाद",
+   "plural_roman": "āśīrvād"
+  },
+  {
+   "hi": "कृपा",
+   "en": "grace, kindness",
+   "pos": "noun",
+   "roman": "kr̥pā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "कृपा",
+   "plural_roman": "kr̥pā"
+  },
+  {
+   "hi": "भरोसा",
+   "en": "trust",
+   "pos": "noun",
+   "roman": "bharosā",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "भरोसा",
+   "plural_roman": "bharosā"
+  },
+  {
+   "hi": "इंतज़ार",
+   "en": "wait",
+   "pos": "noun",
+   "roman": "iṃtazār",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "इंतज़ार",
+   "plural_roman": "iṃtazār"
+  },
+  {
+   "hi": "शिकायत",
+   "en": "complaint",
+   "pos": "noun",
+   "roman": "śikāyat",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "शिकायतें",
+   "plural_roman": "śikāyateṃ"
+  },
+  {
+   "hi": "हलचल",
+   "en": "commotion",
+   "pos": "noun",
+   "roman": "halacal",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "हलचल",
+   "plural_roman": "halacal"
+  },
+  {
+   "hi": "ठहराव",
+   "en": "poise, stillness",
+   "pos": "noun",
+   "roman": "ṭhaharāv",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "ठहराव",
+   "plural_roman": "ṭhaharāv"
+  },
+  {
+   "hi": "बहाना",
+   "en": "excuse, pretext",
+   "pos": "noun",
+   "roman": "bahānā",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "बहाने",
+   "plural_roman": "bahāne"
+  },
+  {
+   "hi": "हौसला",
+   "en": "spirit, morale",
+   "pos": "noun",
+   "roman": "hausalā",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "हौसले",
+   "plural_roman": "hausale"
+  },
+  {
+   "hi": "कसम",
+   "en": "oath",
+   "pos": "noun",
+   "roman": "kasam",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "कसमें",
+   "plural_roman": "kasameṃ"
+  },
+  {
+   "hi": "दुआ",
+   "en": "prayer, good wish",
+   "pos": "noun",
+   "roman": "duā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "दुआएँ",
+   "plural_roman": "duāem̐"
+  },
+  {
+   "hi": "शगुन",
+   "en": "omen, auspicious sign",
+   "pos": "noun",
+   "roman": "śagun",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "शगुन",
+   "plural_roman": "śagun"
+  },
+  {
+   "hi": "रिवाज",
+   "en": "custom",
+   "pos": "noun",
+   "roman": "rivāj",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "रिवाज",
+   "plural_roman": "rivāj"
+  },
+  {
+   "hi": "परंपरा",
+   "en": "tradition",
+   "pos": "noun",
+   "roman": "parṃparā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "परंपराएँ",
+   "plural_roman": "parṃparāem̐"
+  },
+  {
+   "hi": "संस्कार",
+   "en": "values, upbringing",
+   "pos": "noun",
+   "roman": "sṃskār",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "संस्कार",
+   "plural_roman": "sṃskār"
+  },
+  {
+   "hi": "मर्यादा",
+   "en": "dignity, limit of propriety",
+   "pos": "noun",
+   "roman": "maryādā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "मर्यादाएँ",
+   "plural_roman": "maryādāem̐"
+  },
+  {
+   "hi": "लिहाज़",
+   "en": "consideration, regard",
+   "pos": "noun",
+   "roman": "lihāz",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "लिहाज़",
+   "plural_roman": "lihāz"
+  },
+  {
+   "hi": "बंदोबस्त",
+   "en": "arrangement",
+   "pos": "noun",
+   "roman": "bṃdobasta",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "बंदोबस्त",
+   "plural_roman": "bṃdobasta"
+  },
+  {
+   "hi": "इंतज़ाम",
+   "en": "arrangement, management",
+   "pos": "noun",
+   "roman": "iṃtazām",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "इंतज़ाम",
+   "plural_roman": "iṃtazām"
+  },
+  {
+   "hi": "रवैया",
+   "en": "attitude",
+   "pos": "noun",
+   "roman": "ravaiyā",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "रवैए",
+   "plural_roman": "ravaie"
+  },
+  {
+   "hi": "सोच",
+   "en": "thinking, outlook",
+   "pos": "noun",
+   "roman": "soc",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "सोच",
+   "plural_roman": "soc"
+  },
+  {
+   "hi": "जिज्ञासा",
+   "en": "curiosity",
+   "pos": "noun",
+   "roman": "jijñāsā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "जिज्ञासाएँ",
+   "plural_roman": "jijñāsāem̐"
+  },
+  {
+   "hi": "उत्सुकता",
+   "en": "eagerness",
+   "pos": "noun",
+   "roman": "utsukatā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "उत्सुकताएँ",
+   "plural_roman": "utsukatāem̐"
+  },
+  {
+   "hi": "संकोच",
+   "en": "hesitation",
+   "pos": "noun",
+   "roman": "sṃkoc",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "संकोच",
+   "plural_roman": "sṃkoc"
+  },
+  {
+   "hi": "चिंता",
+   "en": "worry",
+   "pos": "noun",
+   "roman": "ciṃtā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "चिंताएँ",
+   "plural_roman": "ciṃtāem̐"
+  },
+  {
+   "hi": "बेक़सूर",
+   "en": "innocent",
+   "pos": "adj",
+   "roman": "beqasūr",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "ख़ास",
+   "en": "special",
+   "pos": "adj",
+   "roman": "ḵẖās",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "अनोखा",
+   "en": "unusual, one of a kind",
+   "pos": "adj",
+   "roman": "anokhā",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "बेमिसाल",
+   "en": "unmatched",
+   "pos": "adj",
+   "roman": "bemisāl",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "सराहनीय",
+   "en": "praiseworthy",
+   "pos": "adj",
+   "roman": "sarāhanīy",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "चौकस",
+   "en": "alert",
+   "pos": "adj",
+   "roman": "caukas",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "बेतुका",
+   "en": "absurd, pointless",
+   "pos": "adj",
+   "roman": "betukā",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "हास्यास्पद",
+   "en": "ridiculous",
+   "pos": "adj",
+   "roman": "hāsyāspad",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "अनर्थ",
+   "en": "meaninglessness, mischief, ruin",
+   "pos": "noun",
+   "roman": "anartha",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अनर्थ",
+   "plural_roman": "anartha",
+   "note": "an+artha: the opposite of meaning; also used for harm"
+  },
+  {
+   "hi": "अर्थ",
+   "en": "meaning, sense, wealth",
+   "pos": "noun",
+   "roman": "artha",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अर्थ",
+   "plural_roman": "artha",
+   "note": "three senses: meaning, purpose, money"
+  },
+  {
+   "hi": "व्यर्थ",
+   "en": "useless, in vain",
+   "pos": "adj",
+   "roman": "vyartha",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "सार्थक",
+   "en": "meaningful",
+   "pos": "adj",
+   "roman": "sārthak",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "निरर्थक",
+   "en": "meaningless",
+   "pos": "adj",
+   "roman": "nirarthak",
+   "source": "hindi-first",
+   "gender": "m"
+  },
+  {
+   "hi": "संदर्भ",
+   "en": "context, reference",
+   "pos": "noun",
+   "roman": "sṃdarbha",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "संदर्भ",
+   "plural_roman": "sṃdarbha"
+  },
+  {
+   "hi": "लक्षण",
+   "en": "symptom, characteristic",
+   "pos": "noun",
+   "roman": "lakṣaṇ",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "लक्षण",
+   "plural_roman": "lakṣaṇ"
+  },
+  {
+   "hi": "व्यंजना",
+   "en": "suggestion, implied meaning",
+   "pos": "noun",
+   "roman": "vyaṃjanā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "व्यंजनाएँ",
+   "plural_roman": "vyaṃjanāem̐",
+   "note": "the third power of a word, after अभिधा and लक्षणा"
+  },
+  {
+   "hi": "लक्षणा",
+   "en": "figurative meaning",
+   "pos": "noun",
+   "roman": "lakṣaṇā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "लक्षणाएँ",
+   "plural_roman": "lakṣaṇāem̐"
+  },
+  {
+   "hi": "अभिधा",
+   "en": "literal meaning",
+   "pos": "noun",
+   "roman": "abhidhā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "अभिधाएँ",
+   "plural_roman": "abhidhāem̐"
+  },
+  {
+   "hi": "व्युत्पत्ति",
+   "en": "etymology",
+   "pos": "noun",
+   "roman": "vyutpatti",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "व्युत्पत्तियाँ",
+   "plural_roman": "vyutpattiyām̐"
+  },
+  {
+   "hi": "पर्यायवाची",
+   "en": "synonym",
+   "pos": "noun",
+   "roman": "paryāyavācī",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "पर्यायवाची",
+   "plural_roman": "paryāyavācī"
+  },
+  {
+   "hi": "विलोम",
+   "en": "antonym",
+   "pos": "noun",
+   "roman": "vilom",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "विलोम",
+   "plural_roman": "vilom"
+  },
+  {
+   "hi": "अनेकार्थी",
+   "en": "polysemous word",
+   "pos": "noun",
+   "roman": "anekārthī",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अनेकार्थी",
+   "plural_roman": "anekārthī"
+  },
+  {
+   "hi": "उपमा",
+   "en": "simile",
+   "pos": "noun",
+   "roman": "upamā",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "उपमाएँ",
+   "plural_roman": "upamāem̐"
+  },
+  {
+   "hi": "रूपक",
+   "en": "metaphor",
+   "pos": "noun",
+   "roman": "rūpak",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "रूपक",
+   "plural_roman": "rūpak"
+  },
+  {
+   "hi": "कहावत",
+   "en": "proverb, saying",
+   "pos": "noun",
+   "roman": "kahāvat",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "कहावतें",
+   "plural_roman": "kahāvateṃ"
+  },
+  {
+   "hi": "लोकोक्ति",
+   "en": "folk proverb",
+   "pos": "noun",
+   "roman": "lokokti",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "लोकोक्तियाँ",
+   "plural_roman": "lokoktiyām̐"
+  },
+  {
+   "hi": "मुहावरा",
+   "en": "idiom",
+   "pos": "noun",
+   "roman": "muhāvarā",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "मुहावरे",
+   "plural_roman": "muhāvare"
+  },
+  {
+   "hi": "शब्दकोश",
+   "en": "dictionary",
+   "pos": "noun",
+   "roman": "śabdakoś",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "शब्दकोश",
+   "plural_roman": "śabdakoś"
+  },
+  {
+   "hi": "वाक्य",
+   "en": "sentence",
+   "pos": "noun",
+   "roman": "vākya",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "वाक्य",
+   "plural_roman": "vākya"
+  },
+  {
+   "hi": "उच्चारण",
+   "en": "pronunciation",
+   "pos": "noun",
+   "roman": "uccāraṇ",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "उच्चारण",
+   "plural_roman": "uccāraṇ"
+  },
+  {
+   "hi": "वर्तनी",
+   "en": "spelling",
+   "pos": "noun",
+   "roman": "vartanī",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "वर्तनियाँ",
+   "plural_roman": "vartaniyām̐"
+  },
+  {
+   "hi": "लिपि",
+   "en": "script",
+   "pos": "noun",
+   "roman": "lipi",
+   "source": "hindi-first",
+   "gender": "f",
+   "plural": "लिपियाँ",
+   "plural_roman": "lipiyām̐"
+  },
+  {
+   "hi": "व्याकरण",
+   "en": "grammar",
+   "pos": "noun",
+   "roman": "vyākaraṇ",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "व्याकरण",
+   "plural_roman": "vyākaraṇ"
+  },
+  {
+   "hi": "अनुवाद",
+   "en": "translation",
+   "pos": "noun",
+   "roman": "anuvād",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अनुवाद",
+   "plural_roman": "anuvād"
+  },
+  {
+   "hi": "भाषांतर",
+   "en": "translation (between languages)",
+   "pos": "noun",
+   "roman": "bhāṣāṃtar",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "भाषांतर",
+   "plural_roman": "bhāṣāṃtar"
+  },
+  {
+   "hi": "अर्थांतर",
+   "en": "shift of meaning",
+   "pos": "noun",
+   "roman": "arthāṃtar",
+   "source": "hindi-first",
+   "gender": "m",
+   "plural": "अर्थांतर",
+   "plural_roman": "arthāṃtar"
   }
  ]
 }

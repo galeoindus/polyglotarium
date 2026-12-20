@@ -277,6 +277,65 @@ def cmd_concepts(args) -> int:
     return 0
 
 
+def cmd_graph(args) -> int:
+    from .knowledge.graph import KnowledgeGraph
+    graph = KnowledgeGraph()
+    if args.stats:
+        stats = graph.stats()
+        print(f"nodes {stats['node_total']} · edges {stats['edge_total']} · "
+              f"concepts {stats['concepts']} · languages {', '.join(stats['languages'])}")
+        for kind, count in sorted(stats["nodes"].items()):
+            print(f"  node {kind:<14} {count}")
+        for kind, count in sorted(stats["edges"].items()):
+            print(f"  edge {kind:<14} {count}")
+        if graph.ungrounded_relations:
+            print(f"  seed relations skipped (not in the packs): {graph.ungrounded_relations}")
+        return 0
+    if args.ambiguous:
+        rows = graph.ambiguous_words()
+        for row in rows[: args.limit]:
+            print(f"{row['surface']:<16} {len(row['concepts'])} concepts: {', '.join(row['concepts'])}")
+        print(f"\n{len(rows)} ambiguous surface forms")
+        return 0
+    node = " ".join(args.node) if args.node else ""
+    if not node:
+        print("usage: polyglot graph <node> | --stats | --ambiguous", file=sys.stderr)
+        return 2
+    result = graph.resolve(node)
+    print(json.dumps(result, ensure_ascii=False, indent=2)[:4000])
+    return 0
+
+
+def cmd_completeness(args) -> int:
+    from .knowledge.completeness import measure_all
+    rows = measure_all()
+    if args.pack:
+        rows = [r for r in rows if r.code == args.pack]
+    if args.json:
+        print(json.dumps([r.as_dict() for r in rows], ensure_ascii=False, indent=2))
+        return 0
+    print(f"{'code':<8}{'language':<20}{'claimed':<16}{'measured':<12}{'score':>6}")
+    for r in sorted(rows, key=lambda x: -x.score):
+        flag = " !" if r.overclaims else ""
+        print(f"{r.code:<8}{r.name[:19]:<20}{str(r.claimed_tier):<16}{r.measured_tier:<12}{r.score:6.1f}{flag}")
+    bad = [r for r in rows if r.overclaims]
+    if bad:
+        print(f"\n{len(bad)} pack(s) claim more than they earn")
+    return 1 if (bad and args.strict) else 0
+
+
+def cmd_align(args) -> int:
+    from .knowledge.alignment_graph import AlignmentGraph
+    graph = AlignmentGraph()
+    report = graph.report() if hasattr(graph, "report") else {}
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2)[:8000])
+        return 0
+    for pair, data in (report.get("pairs") or {}).items():
+        print(f"{pair:<10} aligned {data.get('aligned', 0):<5} mean {data.get('mean_confidence', 0):.3f}")
+    return 0
+
+
 def cmd_new_pack(args) -> int:
     from .pack import Pack
 
@@ -495,6 +554,23 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=40)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_concepts)
+
+    p = sub.add_parser("graph", help="the knowledge graph: a node, its stats, or its ambiguities")
+    p.add_argument("node", nargs="*")
+    p.add_argument("--stats", action="store_true")
+    p.add_argument("--ambiguous", action="store_true")
+    p.add_argument("--limit", type=int, default=40)
+    p.set_defaults(func=cmd_graph)
+
+    p = sub.add_parser("completeness", help="measure every language's real completeness")
+    p.add_argument("--pack")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--strict", action="store_true")
+    p.set_defaults(func=cmd_completeness)
+
+    p = sub.add_parser("align", help="cross-language alignment report")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_align)
 
     p = sub.add_parser("new-pack", help="scaffold a language pack on the Hindi pattern")
     p.add_argument("code", help="ISO 639-1 code, e.g. mr")
