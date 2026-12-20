@@ -22,9 +22,6 @@ dependencies = []
 [project.scripts]
 polyglot = "polyglot.cli:main"
 
-[project.urls]
-Homepage = "https://github.com/galeoindus/polyglotarium"
-
 [tool.setuptools]
 packages = ["polyglot"]
 

@@ -309,7 +309,6 @@
     "sources": [
       {
         "name": "Polyglotarium Hindi pack",
-        "url": "https://github.com/galeoindus/polyglotarium",
         "use": "Project-authored bilingual lexicon, script inventory, grammar and tests."
       },
       {

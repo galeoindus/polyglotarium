@@ -43,7 +43,7 @@ Open `http://localhost:8000`.
 
 ## Deploy to Cloudflare Pages
 
-Use the repository in the Cloudflare Pages dashboard with:
+The repository is private and access is limited to its maintainers. In the Cloudflare Pages dashboard, use:
 
 - Build command: `python3 tools/build_site.py`
 - Build output directory: `dist`
