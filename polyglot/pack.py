@@ -32,6 +32,7 @@ class Pack:
     proper_nouns: dict = field(default_factory=dict)
     meanings: dict = field(default_factory=dict)
     name_groups: dict = field(default_factory=dict)
+    discourse: dict = field(default_factory=dict)
 
     # ---- construction -------------------------------------------------
     @classmethod
@@ -78,13 +79,18 @@ class Pack:
                 for k, v in group.items()
             }
 
+        discourse: dict = {}
+        if grammar.get("discourse"):
+            with open(path / grammar["discourse"], encoding="utf-8") as fh:
+                discourse = json.load(fh)
+
         meanings: dict = {}
         if manifest.get("meanings"):
             with open(path / manifest["meanings"], encoding="utf-8") as fh:
                 meanings = json.load(fh)
 
         return cls(path, manifest, inventory, lexicon, pronouns, prepositions, proper,
-                   meanings, groups)
+                   meanings, groups, discourse)
 
     # ---- views ---------------------------------------------------------
     @property

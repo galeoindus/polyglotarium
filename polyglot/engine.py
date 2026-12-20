@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from . import transliterate
+from .discourse import Discourse
 from .grammar_en_hi import EnglishToHindi
 from .grammar_hi_en import HindiToEnglish
 from .pack import Pack
@@ -52,9 +53,13 @@ class Translator:
             self.pack.lexicon, self.pack.pronouns_by_en(), self.pack.prepositions,
             proper_nouns=self.pack.proper_nouns,
         )
+        self.discourse = Discourse(self.pack.discourse)
         self.hi_en = HindiToEnglish(
-            self.pack.lexicon, self.pack.pronouns_by_hi(), self.pack.proper_nouns
+            self.pack.lexicon, self.pack.pronouns_by_hi(), self.pack.proper_nouns,
+            discourse=self.pack.discourse,
         )
+        self.hi_en.discourse = self.discourse
+        self.en_hi.discourse = self.discourse
 
     # ------------------------------------------------------------------
     def detect(self, text: str) -> str:
@@ -99,14 +104,14 @@ class Translator:
                 out_parts.append(hindi_or_english)
                 continue
             if src == "en":
-                hindi, sent_notes = self._en_to_hi(sentence, gender, honorific)
+                hindi, sent_notes = self._en_chain(sentence, gender, honorific)
                 sent_notes = sent_notes
                 sentence_out = hindi
                 if sentence.rstrip().endswith("?") and not sentence_out.endswith("?"):
                     sentence_out = sentence_out.rstrip("।. ") + "?"
                 missing = self._unknown_en(sentence)
             else:
-                english, sent_notes = self.hi_en.translate(sentence, gender)
+                english, sent_notes = self._hi_chain(sentence, gender)
                 sentence_out = english
                 missing = self._unknown_hi(sentence)
             unknowns.extend(missing)
@@ -150,6 +155,206 @@ class Translator:
                 if hindi == stripped:
                     return english.title()
         return None
+
+    # ------------------------------------------------------------------
+    # clause chains
+    # ------------------------------------------------------------------
+    def _en_chain(self, sentence: str, gender: str, honorific: str) -> tuple[str, list[str]]:
+        """English sentence with more than one clause → Hindi clause chain."""
+        words = [t.lower for t in tokenize_en(sentence) if t.kind == "word"]
+        if "," in sentence and len(words) > 2 and words[0] in ("when", "because", "although",
+                                                               "if", "while", "after", "before", "since"):
+            head, _, tail = sentence.partition(",")
+            head_words = [t.lower for t in tokenize_en(head) if t.kind == "word"]
+            tail_words = [t.lower for t in tokenize_en(tail) if t.kind == "word"]
+            if len(head_words) > 1 and tail_words:
+                connective = self.discourse.hi_for(head_words[0]) or "जब"
+                row = self.discourse.connectives.get(connective, {})
+                sub_text, sub_notes = self.en_hi.translate(" ".join(head_words[1:]), gender, honorific)
+                main_text, main_notes = self.en_hi.translate(" ".join(tail_words), gender, honorific)
+                if row.get("clause") == "hi-first":
+                    return f"{connective} {sub_text}, {main_text}", ["clause chain: subordinated"] + sub_notes + main_notes
+                return f"{main_text} {connective} {sub_text}", ["clause chain: subordinated"] + sub_notes + main_notes
+        chain = self.discourse.split_en(words)
+        if chain.kind == "single" or len([sp for sp in chain.spans if sp.words]) < 2:
+            return self._en_to_hi(sentence, gender, honorific)
+
+        notes = [f"clause chain: {chain.kind}"]
+        spans = [sp for sp in chain.spans if sp.words]
+        rendered = []
+        for span in spans:
+            text, sub_notes = self.en_hi.translate(" ".join(span.words), gender, honorific)
+            rendered.append((span, text.rstrip("।. "), sub_notes))
+        notes.extend(n for _, _, sub in rendered for n in sub)
+        by_span = {id(sp): text for sp, text, _ in rendered}
+
+        if chain.kind == "reported":
+            return f"{rendered[0][1]} कि {rendered[-1][1]}", notes
+
+        if chain.kind == "coordinated":
+            joiner = self.discourse.hi_for(spans[0].connective or "and") or "और"
+            return f"{rendered[0][1]} {joiner} {rendered[1][1]}", notes
+
+        if chain.kind == "subordinated":
+            sub_span = next((sp for sp in spans if sp.role == "subordinate"), None)
+            if sub_span is None:
+                return self._en_to_hi(sentence, gender, honorific)
+            connective = self.discourse.hi_for(sub_span.connective or "because") or "क्योंकि"
+            row = self.discourse.connectives.get(connective, {})
+            sub_text = by_span[id(sub_span)]
+            main_text = next(t for sp, t, _ in rendered if sp is not sub_span)
+            if row.get("clause") == "hi-first":
+                return f"{connective} {sub_text}, {main_text}", notes
+            return f"{main_text} {connective} {sub_text}", notes
+        return self._en_to_hi(sentence, gender, honorific)
+
+    def _hi_chain(self, sentence: str, gender: str) -> tuple[str, list[str]]:
+        """Hindi sentence with more than one clause → English clause chain."""
+        words = [t.text for t in tokenize_hi(normalize(sentence)) if t.kind == "word"]
+        chain = self.discourse.split_hi(words)
+        if chain.kind == "single" or len([sp for sp in chain.spans if sp.words]) < 2:
+            return self.hi_en.translate(sentence, gender)
+
+        notes = [f"clause chain: {chain.kind}"]
+        spans = [sp for sp in chain.spans if sp.words]
+        rendered = []
+        for span in spans:
+            text, sub_notes = self.hi_en.translate(" ".join(span.words), gender)
+            rendered.append((span, text.rstrip("."), sub_notes))
+        notes.extend(n for _, _, sub in rendered for n in sub)
+        by_span = {id(sp): text for sp, text, _ in rendered}
+
+        if chain.kind == "reported":
+            comp = self._backshift(rendered[-1][1])
+            if comp[:1].isupper() and not comp.startswith("I "):
+                comp = comp[0].lower() + comp[1:]
+            return f"{rendered[0][1]} that {comp}.", notes
+
+        if chain.kind == "coordinated":
+            joiner = self.discourse.en_for(spans[0].connective or "और") or "and"
+            second = rendered[1][1]
+            return f"{rendered[0][1]}, {joiner} {second[0].lower() + second[1:]}.", notes
+
+        if chain.kind == "converb":
+            main_span = spans[-1]
+            subject = self._subject_words(main_span.words) or self._subject_words(spans[0].words)
+            if spans[0].converb == "बिना":
+                return self._negative_converb(spans[0], main_span, subject, gender), notes
+            clauses = []
+            for span in spans[:-1]:
+                words = list(span.words)
+                stem_entry = self.pack.lexicon.by_root.get(words[-1]) if words else None
+                if stem_entry is not None:
+                    from . import morphology as morph
+                    words = words[:-1] + [morph.perfective(stem_entry.as_verb(), "m", "sg")]
+                head = " ".join(subject + words) if subject else " ".join(words)
+                clause, _ = self.hi_en.translate(head, gender)
+                clauses.append(clause.rstrip("."))
+            last = rendered[-1][1]
+            if len(clauses) == 1:
+                joined = f"{clauses[0]}, and then {last[0].lower() + last[1:]}"
+            else:
+                joined = ", ".join(clauses + [last[0].lower() + last[1:]])
+            return joined[0].upper() + joined[1:] + ".", notes
+
+        if False:
+            second = rendered[1][1]
+            subject = self._subject_words(spans[1].words) or self._subject_words(spans[0].words)
+            first_words = list(spans[0].words)
+            # the converb leaves a bare stem; give it a finite perfective so the clause stands alone
+            stem_entry, _ = (self.pack.lexicon.by_root.get(first_words[-1]), "") if first_words else (None, "")
+            if stem_entry is not None:
+                from . import morphology as morph
+                first_words = first_words[:-1] + [morph.perfective(stem_entry.as_verb(), "m", "sg")]
+            head = " ".join(subject + first_words) if subject else " ".join(first_words)
+            clause, _ = self.hi_en.translate(head, gender)
+            return f"{clause.rstrip('.')}, and then {second[0].lower() + second[1:]}.", notes
+
+        if chain.kind == "subordinated":
+            sub_span = next((sp for sp in spans if sp.role == "subordinate"), None)
+            if sub_span is None:
+                return self.hi_en.translate(sentence, gender)
+            connective = self.discourse.en_for(sub_span.connective or "क्योंकि") or "because"
+            sub_text = by_span[id(sub_span)]
+            main_text = next(t for sp, t, _ in rendered if sp is not sub_span)
+            if connective in ("because", "so", "whereas", "so that"):
+                return f"{main_text} {connective} {sub_text[0].lower() + sub_text[1:]}.", notes
+            return f"{connective.capitalize()} {sub_text[0].lower() + sub_text[1:]}, {main_text[0].lower() + main_text[1:]}.", notes
+
+        if chain.kind == "relative":
+            return self._relative_en(spans, rendered[0][1], rendered[1][1]), notes
+        return self.hi_en.translate(sentence, gender)
+
+    def _relative_en(self, spans, rel_text: str, main_text: str) -> str:
+        """जो लड़का वहाँ खड़ा है, वह मेरा भाई है → The boy who is standing there is my brother."""
+        rel_span = spans[0]
+        drop = {"जो", "जिस", "जिन", "जिसने", "जिन्होंने", "जिसे", "जिन्हें", "जिसका", "जिनका"}
+        noun_words = [w for w in rel_span.words if w not in drop]
+        if not noun_words:
+            return f"{rel_text}, {main_text[0].lower() + main_text[1:]}."
+        noun = noun_words[0]
+        entry, _ = self.pack.lexicon.lookup_hi(noun)
+        english_noun = entry.en if entry else ""
+        if not english_noun:
+            return f"{rel_text}, {main_text[0].lower() + main_text[1:]}."
+        human = bool(entry and "human" in (entry.tags or []))
+        pronoun = "who" if human else "that"
+        clause = ""
+        full, _ = self.hi_en.translate(" ".join(noun_words), "m")
+        full = full.rstrip(".").strip()
+        for lead in (f"The {english_noun} ", f"A {english_noun} ", "It ", "He ", "She ", "They "):
+            if full.startswith(lead):
+                clause = full[len(lead):].strip()
+                break
+        if clause.startswith("is "):
+            clause = clause
+        head = f"the {english_noun} {pronoun}" + (f" {clause}" if clause else "")
+        tail = main_text
+        for lead in ("He ", "She ", "It ", "They ", "That ", "This "):
+            if tail.startswith(lead):
+                tail = tail[len(lead):]
+                break
+        sentence = f"{head[0].upper() + head[1:]} {tail[0].lower() + tail[1:] if tail else ''}".strip()
+        return sentence.rstrip(".") + "."
+
+    def _negative_converb(self, span, main_span, subject: list[str], gender: str) -> str:
+        """बिना कहे वह चला गया → He left without saying a word."""
+        content = [w for w in span.words if w not in ("बिना", "के")]
+        if not content:
+            return "without a word"
+        verb = None
+        for w in content:
+            stem = w[:-1] if w.endswith("े") else w
+            verb = self.pack.lexicon.by_root.get(stem) or self.pack.lexicon.by_root.get(w)
+            if verb is not None:
+                break
+        gerund = ""
+        if verb is not None:
+            lemma = verb.en
+            gerund = lemma[:-1] + "ing" if lemma.endswith("e") else lemma + "ing"
+        main_text = self.hi_en.translate(" ".join(main_span.words), gender)[0].rstrip(".")
+        phrase = f"without {gerund}" if gerund else "without a word"
+        return f"{main_text.rstrip('.')} {phrase}."
+
+    def _subject_words(self, words: list[str]) -> list[str]:
+        for w in words:
+            if w in self.pack.pronouns_by_hi():
+                return [w]
+        for w in words:
+            entry, _ = self.pack.lexicon.lookup_hi(w)
+            if entry and entry.pos == "noun":
+                return [w]
+        return []
+
+    @staticmethod
+    def _backshift(text: str) -> str:
+        """Reported speech pulls the tense back: will → would, is → was."""
+        swaps = [(" will ", " would "), (" is ", " was "), (" are ", " were "),
+                 (" can ", " could "), (" has ", " had "), (" have ", " had ")]
+        out = f" {text} "
+        for old, new in swaps:
+            out = out.replace(old, new, 1)
+        return out.strip().rstrip(".")
 
     def _idiom(self, sentence: str, src: str) -> tuple[str, str] | None:
         """A whole sentence that is an idiom is translated as one unit."""

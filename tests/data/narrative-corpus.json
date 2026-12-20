@@ -1,0 +1,985 @@
+{
+  "en_hi": [
+    {
+      "en": "The house that her grandfather had built stood at the end of the lane, empty and waiting.",
+      "hi": "जो घर उसके दादा ने बनाया था, वह गली के आख़िर में ख़ाली पड़ा इंतज़ार कर रहा था।",
+      "features": [
+        "relative-correlative",
+        "past-perfect"
+      ],
+      "note": "Hindi needs the correlative जो…वह frame; a prenominal relative ('उसके दादा द्वारा बनाया घर') would read like a legal document, and the trailing 'waiting' must become a second predicate, not an adjective."
+    },
+    {
+      "en": "Ramesh sold the buffalo at the Tuesday market and came home with the money tied in his waistband.",
+      "hi": "रमेश ने मंगलवार के बाज़ार में भैंस बेच दी थी और पैसे कमर में बाँधकर घर लौट आया था।",
+      "features": [
+        "ergative-perfective-ne",
+        "compound-verb",
+        "converb",
+        "clause-chaining"
+      ],
+      "note": "ने attaches only to the transitive perfective बेच दी; the second clause is intransitive and must drop it, and बेच देना/लौट आना are completive light-verb compounds that bare बेची/लौटा lose."
+    },
+    {
+      "en": "The boy did not like walking to school in the rain, and he needed his mother to see him to the gate.",
+      "hi": "बारिश में स्कूल जाना उस लड़के को पसंद नहीं था, और उसे फाटक तक माँ के साथ चलने की ज़रूरत थी।",
+      "features": [
+        "dative-experiencer",
+        "negation",
+        "clause-chaining"
+      ],
+      "note": "पसंद and ज़रूरत both take a dative subject (उसे…था); the natural error is nominative 'वह पसंद नहीं था', which reverses who feels the dislike."
+    },
+    {
+      "en": "The summer heat took the little town in its grip and killed the old tailor in a single night.",
+      "hi": "गर्मी ने क़स्बे को अपनी चपेट में ले लिया और एक ही रात में बूढ़े दर्ज़ी को मार डाला।",
+      "features": [
+        "ergative-perfective-ne",
+        "compound-verb",
+        "emphasis-particles"
+      ],
+      "note": "मार डालना is one lexical unit with डालना as light verb; rendering it as 'killed and threw' or as plain 'मारा' destroys the completive, and ही carries 'a single'."
+    },
+    {
+      "en": "Picking up the lantern, he stepped into the yard and listened for the night train.",
+      "hi": "लालटेन उठाकर वह आँगन में आया और रात की गाड़ी की आहट सुनने लगा।",
+      "features": [
+        "converb",
+        "clause-chaining",
+        "continuous"
+      ],
+      "note": "The -कर converb has no subject of its own and must share it with the main clause; expanding it to 'he picked up … and then he stepped' flattens the narrative and can wrongly imply sequence."
+    },
+    {
+      "en": "Everyone in the mohalla knew that the shopkeeper watered his milk.",
+      "hi": "मोहल्ले के सब लोग जानते थे कि दुकानदार दूध में पानी मिलाता है।",
+      "features": [
+        "ki-complement",
+        "habitual"
+      ],
+      "note": "The कि-clause keeps the habitual imperfective मिलाता है inside a past frame; a mechanical tense-agreement to 'मिलाया' would report one specific morning."
+    },
+    {
+      "en": "The stationmaster said, “The train is four hours late, and nobody here can tell you why.”",
+      "hi": "स्टेशन मास्टर ने कहा, “गाड़ी चार घंटे देर से है, और यहाँ कोई नहीं बता सकता कि क्यों।”",
+      "features": [
+        "reported-speech",
+        "question",
+        "ki-complement"
+      ],
+      "note": "Hindi narrative keeps direct speech in quotes with no tense backshift; converting to indirect speech forces a कि-clause, changes pronouns, and makes the elliptical 'कि क्यों' ungrammatical."
+    },
+    {
+      "en": "Uncle, will you take a little more tea? You have come a long way on foot.",
+      "hi": "चाचा जी, थोड़ी और चाय लेंगे? आप बहुत दूर से पैदल आए हैं।",
+      "features": [
+        "honorifics",
+        "question"
+      ],
+      "note": "आप governs the -एंगे/-इए endings and plural agreement (आए हैं); using तुम forms to an elder is a social error, not merely a grammatical one."
+    },
+    {
+      "en": "She caught her son by the wrist and said, “You will not go near that river again, do you hear?”",
+      "hi": "उसने बेटे की कलाई पकड़ ली और कहा, “तू उस नदी के पास फिर कभी नहीं जाएगा, सुन रहा है?”",
+      "features": [
+        "honorifics",
+        "ergative-perfective-ne",
+        "compound-verb",
+        "reported-speech",
+        "question"
+      ],
+      "note": "The mother uses तू to her small son; the same words with आप would read as sarcasm, and पकड़ ली needs the completive लेना for the sudden grab."
+    },
+    {
+      "en": "It was in this very room that the letter had been written.",
+      "hi": "इसी कमरे में वह चिट्ठी लिखी गई थी।",
+      "features": [
+        "emphasis-particles",
+        "passive",
+        "past-perfect"
+      ],
+      "note": "The English cleft ('it was … that') collapses into the enclitic ही fused to इसी; a translator who keeps the cleft produces word order Hindi cannot use."
+    },
+    {
+      "en": "He did not even look at the food, and as for the money, he never mentioned it.",
+      "hi": "उसने खाने की तरफ़ भी नहीं देखा, और पैसों की तो बात ही नहीं की।",
+      "features": [
+        "emphasis-particles",
+        "negation",
+        "ergative-perfective-ne"
+      ],
+      "note": "भी after तरफ़ means 'even', while तो…ही is a fixed topicalising pair; translating तो as 'then' or भी as 'also' reverses the emphasis."
+    },
+    {
+      "en": "Every winter the old woman would spread her quilt on the roof and sleep under the stars.",
+      "hi": "हर जाड़े में बूढ़ी औरत अपनी रज़ाई छत पर बिछाती और तारों के नीचे सो जाती थी।",
+      "features": [
+        "habitual",
+        "compound-verb",
+        "past-perfect"
+      ],
+      "note": "English 'would' here is habitual, not conditional; Hindi needs imperfective -ती थी, and सो जाती थी keeps the settled habit that plain सोती थी weakens."
+    },
+    {
+      "en": "When the letter arrived it was raining, and the children were still asleep.",
+      "hi": "जब चिट्ठी आई, तब बारिश हो रही थी और बच्चे अभी सो रहे थे।",
+      "features": [
+        "continuous",
+        "clause-chaining"
+      ],
+      "note": "The जब…तब frame is obligatory and तब cannot be dropped; the progressive needs रहा थी, not the simple past, or the two clauses lose their background/event contrast."
+    },
+    {
+      "en": "Nobody in the family had ever seen the sea, so nobody could describe it.",
+      "hi": "परिवार में किसी ने भी समुद्र कभी नहीं देखा था, इसलिए कोई उसका हाल बता भी नहीं सकता था।",
+      "features": [
+        "negation",
+        "clause-chaining",
+        "ergative-perfective-ne"
+      ],
+      "note": "नहीं sits before the verb and pairs with किसी ने…भी; the English double negative is not double in Hindi, and नहीं must fall inside सकता था's scope, not outside it."
+    },
+    {
+      "en": "Where had the key been kept all these years, and who had decided to give it to her now?",
+      "hi": "यह चाबी इतने सालों से कहाँ रखी थी, और अब किसने तय किया कि इसे उसी को दिया जाए?",
+      "features": [
+        "question",
+        "ergative-perfective-ne",
+        "ki-complement"
+      ],
+      "note": "The wh-word stays in situ before the verb; fronting it English-style is ungrammatical, and the second question needs किसने (agent) rather than कौन."
+    },
+    {
+      "en": "He put the bundle under the cot and hung the lantern beside the door.",
+      "hi": "उसने गठरी खटिया के नीचे रख दी और लालटेन दरवाज़े के पास टाँग दी।",
+      "features": [
+        "postpositions",
+        "compound-verb",
+        "ergative-perfective-ne"
+      ],
+      "note": "Postpositions follow the noun and inflect (के नीचे, दरवाज़े के पास); 'नीचे खटिया' or a bare पास without के is the usual English-order slip."
+    },
+    {
+      "en": "The road to the temple ran along the river and passed in front of the school.",
+      "hi": "मंदिर तक जाने वाली सड़क नदी के किनारे-किनारे जाती थी और स्कूल के सामने से गुज़रती थी।",
+      "features": [
+        "postpositions",
+        "habitual",
+        "clause-chaining"
+      ],
+      "note": "'Past the school' is स्कूल के सामने से, not स्कूल के पास; the reduplicated किनारे-किनारे is what makes 'along' durative."
+    },
+    {
+      "en": "What the old man wanted was not money but someone to listen to him until morning.",
+      "hi": "बूढ़े को पैसा नहीं, बस कोई ऐसा चाहिए था जो सुबह तक उसकी बातें सुनता रहे।",
+      "features": [
+        "dative-experiencer",
+        "relative-correlative",
+        "continuous"
+      ],
+      "note": "चाहिए is invariable and takes a dative subject; the correlative is folded into कोई ऐसा…जो, and सुनता रहे must be the subjunctive continuative, not a past form."
+    },
+    {
+      "en": "She took the child in her arms and carried him all the way home without a word.",
+      "hi": "उसने बच्चे को गोद में उठा लिया और बिना कुछ कहे उसे घर तक ले आई।",
+      "features": [
+        "compound-verb",
+        "converb",
+        "negation"
+      ],
+      "note": "उठा लेना marks the action as complete and self-directed; and बिना कुछ कहे is the fixed negative converb, whose subject must match the main clause."
+    },
+    {
+      "en": "The sparrows settled on the wire and would not move even when the train passed.",
+      "hi": "गौरैयाँ तार पर बैठ गईं और गाड़ी निकलने पर भी नहीं उड़ीं।",
+      "features": [
+        "compound-verb",
+        "emphasis-particles",
+        "negation"
+      ],
+      "note": "बैठ जाना conveys settling into place (plain बैठीं is static), and the concessive पर भी is what carries 'even when' — नहीं उड़ीं alone would not."
+    },
+    {
+      "en": "The teacher told the class that the examination would be held after the rains.",
+      "hi": "मास्टर जी ने कक्षा में कहा कि परीक्षा बारिश के बाद होगी।",
+      "features": [
+        "reported-speech",
+        "ki-complement"
+      ],
+      "note": "Hindi has no tense backshift: होगी stays future inside a past reporting frame, and 'would' must not become a conditional in Hindi."
+    },
+    {
+      "en": "Sir, may I ask where you were posted before you came to this town?",
+      "hi": "साहब, पूछ सकता हूँ कि इस शहर में आने से पहले आप कहाँ तैनात थे?",
+      "features": [
+        "honorifics",
+        "question",
+        "ki-complement"
+      ],
+      "note": "आप forces plural थे; the singular 'था' with आप is a common but marked error, and the polite frame is पूछ सकता हूँ, not पूछूँ।"
+    },
+    {
+      "en": "Although the shop had opened only last month, it already had more customers than the one across the road.",
+      "hi": "हालाँकि दुकान पिछले महीने ही खुली थी, फिर भी सामने वाली दुकान से ज़्यादा ग्राहक उसके पास थे।",
+      "features": [
+        "clause-chaining",
+        "emphasis-particles",
+        "past-perfect"
+      ],
+      "note": "हालाँकि must be answered by फिर भी in the main clause; a bare लेकिन is the calque of English 'although … but' that Hindi rejects in careful prose."
+    },
+    {
+      "en": "The bus never came, so they had to walk the last four miles in the dark.",
+      "hi": "बस आई ही नहीं, इसलिए आख़िरी चार मील उन्हें अँधेरे में पैदल चलना पड़ा।",
+      "features": [
+        "clause-chaining",
+        "emphasis-particles",
+        "negation",
+        "causative"
+      ],
+      "note": "'Had to walk' is the obligative चलना पड़ा, which reassigns the subject to oblique/dative — a literal 'उन्होंने चला' is wrong."
+    },
+    {
+      "en": "The photograph of her mother hung above the bed, its frame cracked by the monsoon damp.",
+      "hi": "माँ की तस्वीर पलंग के ऊपर टँगी थी, उसका फ़्रेम बरसात की नमी से चटक गया था।",
+      "features": [
+        "postpositions",
+        "compound-verb",
+        "past-perfect"
+      ],
+      "note": "Two stacked postpositions (पलंग के ऊपर) plus the causal से; and चटक गया is a compound whose जाना marks the change of state English gives as a participle."
+    },
+    {
+      "en": "Have you eaten anything since morning, or shall I warm the dal?",
+      "hi": "सुबह से कुछ खाया कि नहीं, या दाल गरम कर दूँ?",
+      "features": [
+        "question",
+        "compound-verb",
+        "clause-chaining"
+      ],
+      "note": "The alternative question needs the tag कि नहीं; 'क्या खाया?' asks about a specific meal, and कर दूँ needs the light verb to sound like an offer rather than a plan."
+    },
+    {
+      "en": "My father never raised his voice, and he never once forgot a promise.",
+      "hi": "मेरे पिता कभी आवाज़ नहीं उठाते थे, और किसी वादे को कभी नहीं भूले।",
+      "features": [
+        "habitual",
+        "negation"
+      ],
+      "note": "Habitual negation needs imperfective नहीं उठाते थे; 'नहीं उठाया' reports one occasion, and भूले takes the -ए form that agrees with the honorific plural father."
+    },
+    {
+      "en": "As for the money, it had been spent long before the month ended.",
+      "hi": "पैसे तो महीना ख़त्म होने से बहुत पहले ही ख़र्च हो चुके थे।",
+      "features": [
+        "emphasis-particles",
+        "perfect",
+        "past-perfect",
+        "passive"
+      ],
+      "note": "तो here is a topic marker ('as for'), not 'then'; and हो चुके थे adds the 'already/complete' sense that plain 'ख़र्च हुए' misses."
+    },
+    {
+      "en": "The man who had lent them the cart came back for it at dusk.",
+      "hi": "जिस आदमी ने उन्हें बैलगाड़ी उधार दी थी, वह शाम होते-होते उसे लेने आ गया।",
+      "features": [
+        "relative-correlative",
+        "ergative-perfective-ne",
+        "compound-verb"
+      ],
+      "note": "The correlative वह must appear in the main clause; dropping it, as English allows, leaves the Hindi sentence headless."
+    },
+    {
+      "en": "Having bolted the door, she sat down by the stove and waited for the water to boil.",
+      "hi": "दरवाज़ा बंद करके वह चूल्हे के पास बैठ गई और पानी उबलने का इंतज़ार करने लगी।",
+      "features": [
+        "converb",
+        "compound-verb",
+        "postpositions"
+      ],
+      "note": "करके is the normal narrative variant of कर; बैठ गई marks settled posture, and करने लगी is inceptive, not plain past."
+    },
+    {
+      "en": "Do you need anything from the market before it closes?",
+      "hi": "बाज़ार बंद होने से पहले आपको कुछ चाहिए?",
+      "features": [
+        "dative-experiencer",
+        "question",
+        "honorifics"
+      ],
+      "note": "चाहिए takes a dative subject and needs no copula; inserting 'है' ('चाहिए है') is the commonest learner error in this frame."
+    },
+    {
+      "en": "When the rains came in July, the river rose so fast that the ferryman stopped ferrying people across, and the village waited three days for the water to fall.",
+      "hi": "जब जुलाई में बारिश आई, तब नदी इतनी तेज़ बढ़ी कि नाविक ने पार ले जाना बंद कर दिया, और गाँव तीन दिन पानी उतरने का इंतज़ार करता रहा।",
+      "features": [
+        "clause-chaining",
+        "ergative-perfective-ne",
+        "compound-verb",
+        "continuous"
+      ],
+      "note": "Three links — जब…तब, इतनी…कि result, और — with every verb final; the result clause cannot be fronted the way English can move it, and the final करता रहा is continuative."
+    },
+    {
+      "en": "It was said in the village that the well had been dug by a woman whose name no one remembered.",
+      "hi": "गाँव में कहा जाता था कि कुँआ एक ऐसी औरत ने खोदा था जिसका नाम अब किसी को याद नहीं था।",
+      "features": [
+        "passive",
+        "ki-complement",
+        "relative-correlative",
+        "negation"
+      ],
+      "note": "Hindi converts 'had been dug by a woman' into an active ergative (औरत ने खोदा था); keeping a passive here produces stiff translationese."
+    },
+    {
+      "en": "Why did you hide the letter from me, and who told you to do it?",
+      "hi": "तुमने मुझसे चिट्ठी क्यों छिपाई, और किसने कहा था कि ऐसा करो?",
+      "features": [
+        "honorifics",
+        "question",
+        "ergative-perfective-ne",
+        "reported-speech"
+      ],
+      "note": "तुम takes -आ/-ई forms; आप would turn an intimate quarrel into a formal rebuke, and the quoted order needs the subjunctive करो, not करते हो."
+    },
+    {
+      "en": "The moneylender's men beat the tenant so badly that he gave up the field and left the village.",
+      "hi": "महाजन के आदमियों ने किसान को इतना पीटा कि उसने खेत छोड़ दिया और गाँव छोड़कर चला गया।",
+      "features": [
+        "ergative-perfective-ne",
+        "compound-verb",
+        "clause-chaining",
+        "converb"
+      ],
+      "note": "छोड़ देना and चला जाना are completive; bare 'खेत छोड़ा' sounds like a temporary pause, and the result कि-clause needs its own subject and its own ने."
+    },
+    {
+      "en": "She writes to her brother every month, but she has not written since the accident.",
+      "hi": "वह हर महीने भाई को चिट्ठी लिखती है, लेकिन हादसे के बाद से एक भी नहीं लिखी।",
+      "features": [
+        "habitual",
+        "perfect",
+        "negation",
+        "clause-chaining"
+      ],
+      "note": "The contrast is carried by लिखती है vs नहीं लिखी; adding 'है' ('नहीं लिखा है') shifts to a present-perfect reading the English does not have."
+    },
+    {
+      "en": "Is this the same train that used to stop here at midnight?",
+      "hi": "क्या यही वह गाड़ी है जो आधी रात को यहाँ रुकती थी?",
+      "features": [
+        "question",
+        "emphasis-particles",
+        "relative-correlative",
+        "habitual"
+      ],
+      "note": "क्या…है frames the yes/no question while यही carries 'the same'; the वह…जो pair is obligatory even though English uses a bare relative."
+    },
+    {
+      "en": "Beyond the fields, between the canal and the sugar mill, a new road was being laid.",
+      "hi": "खेतों के पार, नहर और चीनी मिल के बीच, एक नई सड़क बन रही थी।",
+      "features": [
+        "postpositions",
+        "continuous",
+        "passive"
+      ],
+      "note": "बीच takes के and coordinates two obliques; 'नहर और मिल बीच' without के is the giveaway, and बन रही थी is the active-form passive Hindi prefers."
+    },
+    {
+      "en": "He remembered that his mother used to keep the keys in the tin box behind the flour jar.",
+      "hi": "उसे याद था कि माँ चाबियाँ आटे के डिब्बे के पीछे टिन के बक्से में रखती थीं।",
+      "features": [
+        "ki-complement",
+        "habitual",
+        "postpositions",
+        "dative-experiencer"
+      ],
+      "note": "Memory takes a dative experiencer (उसे याद था), and the embedded clause keeps habitual -ती थीं with honorific plural agreement for माँ."
+    },
+    {
+      "en": "The headmaster announced that from Monday the school would begin at eight, and asked the parents to be on time.",
+      "hi": "प्रधानाचार्य ने घोषणा की कि सोमवार से स्कूल आठ बजे शुरू होगा, और अभिभावकों से समय पर पहुँचने का अनुरोध किया।",
+      "features": [
+        "reported-speech",
+        "ki-complement",
+        "honorifics"
+      ],
+      "note": "English lets one verb of saying carry two complements; Hindi needs two predicates (घोषणा की … अनुरोध किया), and a single कहा flattens the notice register."
+    },
+    {
+      "en": "Why didn't anyone tell me the well had run dry?",
+      "hi": "किसी ने मुझे क्यों नहीं बताया कि कुँआ सूख गया है?",
+      "features": [
+        "question",
+        "negation",
+        "ki-complement",
+        "ergative-perfective-ne",
+        "compound-verb"
+      ],
+      "note": "किसी ने…नहीं is the required negative-agreement pattern; 'किसी ने बताया नहीं' misplaces नहीं, and सूख गया है keeps the present relevance."
+    },
+    {
+      "en": "Laughing, she wiped her hands on her sari and went back to the oven.",
+      "hi": "हँसते-हँसते उसने अपने हाथ साड़ी से पोंछे और तंदूर की तरफ़ लौट गई।",
+      "features": [
+        "converb",
+        "compound-verb",
+        "emphasis-particles"
+      ],
+      "note": "The reduplicated हँसते-हँसते is 'while laughing'; a literal हँसकर changes it to 'having laughed once', and लौट गई needs जाना for going back for good."
+    },
+    {
+      "en": "The bride did not want a big wedding, but the family wanted the whole village to see it.",
+      "hi": "दुल्हन को बड़ी शादी नहीं चाहिए थी, लेकिन परिवार चाहता था कि पूरा गाँव उसे देखे।",
+      "features": [
+        "dative-experiencer",
+        "negation",
+        "ki-complement",
+        "clause-chaining"
+      ],
+      "note": "Negation falls before चाहिए (नहीं चाहिए थी, not 'चाहिए नहीं थी'), and the second wish cannot reuse the dative frame because its subject is the family."
+    },
+    {
+      "en": "By the time the letter reached her she had already left for the city, and nobody knew her address.",
+      "hi": "जब तक चिट्ठी उस तक पहुँची, वह शहर जा चुकी थी, और किसी को पता नहीं था कि वह कहाँ रहेगी।",
+      "features": [
+        "past-perfect",
+        "clause-chaining",
+        "negation",
+        "ki-complement"
+      ],
+      "note": "'By the time' is जब तक…तब तक; जब alone would make the two events simultaneous, and जा चुकी थी is the only natural 'had already left'."
+    },
+    {
+      "en": "Although the train was late and the platform was crowded with people waiting since dawn, the old woman would not sit down, afraid to miss her son stepping off.",
+      "hi": "हालाँकि गाड़ी देर से थी और प्लेटफ़ॉर्म पर भोर से इंतज़ार करती भीड़ थी, फिर भी बूढ़ी औरत बैठी नहीं — कहीं बेटा उतरते ही छूट न जाए।",
+      "features": [
+        "clause-chaining",
+        "relative-correlative",
+        "compound-verb",
+        "dative-experiencer",
+        "emphasis-particles",
+        "ki-complement",
+        "negation"
+      ],
+      "note": "हालाँकि…फिर भी keeps the concession, and 'the moment he stepped off' is the fixed उतरते ही with ही as subordinator — not 'जब वह उतरे'; कहीं…न जाए carries the fear."
+    }
+  ],
+  "hi_en": [
+    {
+      "hi": "गाँव के बाहर एक पुरानी बावली थी, जिसमें बरसात के दिनों में पानी भर जाता था।",
+      "en": "Beyond the village stood an old stepwell that filled with water during the rains.",
+      "features": [
+        "sov-to-svo",
+        "relative-correlative",
+        "habitual"
+      ],
+      "note": "Hindi fronts the locative and ends on the verb, so English must invert to 'Beyond the village stood…'; the correlative जिसमें becomes a restrictive relative."
+    },
+    {
+      "hi": "सुबह-सुबह माँ ने चूल्हा जलाया और चाय बनाकर बच्चों को जगाया।",
+      "en": "Early in the morning Mother lit the stove, made the tea and woke the children.",
+      "features": [
+        "sov-to-svo",
+        "ergative-perfective-ne",
+        "converb",
+        "compound-verb"
+      ],
+      "note": "One ने governs three coordinated verbs; English drops it, and the -कर converb becomes a plain 'and' — 'having made' would sound stilted."
+    },
+    {
+      "hi": "उसे अब भी अपने बचपन का वह आँगन याद आता है, जहाँ शाम को सब इकट्ठे बैठते थे।",
+      "en": "He still remembers the courtyard of his childhood, where everyone would gather in the evenings.",
+      "features": [
+        "sov-to-svo",
+        "dative-experiencer",
+        "relative-correlative",
+        "habitual"
+      ],
+      "note": "याद आना reverses the syntax — 'the courtyard comes to him' — so the translator must promote याद to the verb 'remembers' and drop the dative."
+    },
+    {
+      "hi": "चिट्ठी पढ़ते ही उसने अपना चश्मा उतार लिया और देर तक खिड़की के बाहर देखती रही।",
+      "en": "As soon as she had read the letter she took off her glasses and went on looking out of the window for a long time.",
+      "features": [
+        "sov-to-svo",
+        "compound-verb",
+        "continuous"
+      ],
+      "note": "उतार लिया is completive; and देखती रही is a continuative needing 'went on looking', not 'looked'."
+    },
+    {
+      "hi": "जिस लड़के ने पहली बार स्टेशन पर उसका नाम पुकारा था, उसने ही बाद में उसका हाथ माँगा।",
+      "en": "The boy who had first called her name at the station was the very one who later asked for her hand.",
+      "features": [
+        "sov-to-svo",
+        "relative-correlative",
+        "ergative-perfective-ne",
+        "emphasis-particles",
+        "past-perfect"
+      ],
+      "note": "The correlative उसने ही… must be split into 'the very one who'; keeping both pronouns in English produces a run-on, and ही carries the focus."
+    },
+    {
+      "hi": "उसे लगा कि शहर में उसका कोई नहीं है और उसे वापस लौट जाना चाहिए।",
+      "en": "She felt she had nobody in the city and ought to go back.",
+      "features": [
+        "sov-to-svo",
+        "ki-complement",
+        "dative-experiencer",
+        "clause-chaining"
+      ],
+      "note": "Two dative frames (लगा, चाहिए) must become two different English constructions, and the missing copula in 'कोई नहीं' has to be supplied."
+    },
+    {
+      "hi": "“गाड़ी दो घंटे देर से चल रही है,” टिकट बाबू ने कहा, “और तुम्हें कल सुबह तक यहीं रुकना पड़ेगा।”",
+      "en": "“The train is running two hours late,” the booking clerk said, “and you will have to stay here until tomorrow morning.”",
+      "features": [
+        "sov-to-svo",
+        "reported-speech",
+        "honorifics",
+        "continuous"
+      ],
+      "note": "रुकना पड़ेगा is an obligative with no agent, so English must supply 'you will have to'; and तुम fixes a curt, non-honorific register."
+    },
+    {
+      "hi": "“आप ज़रा अंदर आइए,” उसने कहा, “दादाजी आपसे मिलना चाहते थे।”",
+      "en": "“Please come in,” she said. “Grandfather wanted to see you.”",
+      "features": [
+        "sov-to-svo",
+        "honorifics",
+        "reported-speech"
+      ],
+      "note": "आप drives the -इए ending and the honorific plural चाहते थे; English marks none of it, so the politeness has to survive in the speech tag alone."
+    },
+    {
+      "hi": "क्या तुमने कभी सोचा है कि रात की गाड़ी इतनी देर से क्यों आती है?",
+      "en": "Have you ever wondered why the night train is always so late?",
+      "features": [
+        "sov-to-svo",
+        "question",
+        "ki-complement",
+        "habitual"
+      ],
+      "note": "क्या…है wraps a yes/no frame around an embedded wh-question; English must drop क्या and keep the wh-word inside the complement."
+    },
+    {
+      "hi": "मंडी में उसी दिन पता चला कि पिछले हफ़्ते पुल बह गया था।",
+      "en": "It was only that day, in the market, that they learned the bridge had been swept away the week before.",
+      "features": [
+        "sov-to-svo",
+        "emphasis-particles",
+        "ki-complement",
+        "passive"
+      ],
+      "note": "पता चला is impersonal ('it became known'), so no subject may be invented; and उसी दिन needs an English cleft to keep its focus."
+    },
+    {
+      "hi": "नदी के उस पार, पीपल के पेड़ के नीचे, एक छोटी-सी दुकान थी जहाँ चाय और बिस्कुट मिलते थे।",
+      "en": "Across the river, under a peepal tree, stood a tiny shop that sold tea and biscuits.",
+      "features": [
+        "sov-to-svo",
+        "postpositions",
+        "relative-correlative",
+        "habitual"
+      ],
+      "note": "Two stacked postpositional phrases precede the verb and must be reordered around the English verb; मिलते थे is 'sold / were available', not 'met'."
+    },
+    {
+      "hi": "थककर वह पेड़ की छाँव में बैठ गया, और नींद ऐसी आई कि शाम हो गई।",
+      "en": "Worn out, he sat down in the shade of a tree, and sleep came upon him so heavily that evening fell.",
+      "features": [
+        "sov-to-svo",
+        "compound-verb",
+        "converb",
+        "clause-chaining"
+      ],
+      "note": "बैठ गया is 'sat down and settled', not 'was sitting'; थककर becomes a participle, and शाम हो गई is impersonal 'evening fell'."
+    },
+    {
+      "hi": "हर रविवार को वह साइकिल पर बैठकर सात मील दूर अपनी बहन के घर चला जाता था।",
+      "en": "Every Sunday he would get on his bicycle and ride seven miles to his sister's house.",
+      "features": [
+        "sov-to-svo",
+        "habitual",
+        "converb",
+        "compound-verb"
+      ],
+      "note": "चला जाता था is habitual plus completive — 'would ride' keeps the habit but loses the 'all the way there'; and बैठकर must become 'get on', not 'sit'."
+    },
+    {
+      "hi": "जब वह लौटा, तब तक माँ ने खाना बना लिया था और बच्चे सो चुके थे।",
+      "en": "By the time he returned, Mother had cooked the meal and the children had gone to sleep.",
+      "features": [
+        "sov-to-svo",
+        "past-perfect",
+        "clause-chaining",
+        "compound-verb",
+        "ergative-perfective-ne"
+      ],
+      "note": "तब तक plus बना लिया था and सो चुके थे are two different perfects (completive vs 'already') that English collapses into one 'had'; only the first verb takes ने."
+    },
+    {
+      "hi": "बाहर बारिश हो रही थी और अंदर चूल्हे की आग पर कुछ पक रहा था।",
+      "en": "It was raining outside, and something was cooking over the stove inside.",
+      "features": [
+        "sov-to-svo",
+        "continuous",
+        "postpositions"
+      ],
+      "note": "Both clauses are रहा था progressives; the impersonal बारिश हो रही थी needs a dummy 'it', and आग पर is 'over the fire', not 'on the fire'."
+    },
+    {
+      "hi": "उसने किसी को कुछ नहीं बताया, न घर छोड़ा, न कोई चिट्ठी लिखी।",
+      "en": "He told no one anything; he neither left home nor wrote a single letter.",
+      "features": [
+        "sov-to-svo",
+        "negation",
+        "ergative-perfective-ne",
+        "clause-chaining"
+      ],
+      "note": "न…न is a paired negative that English renders 'neither…nor'; copying it as 'not…not' gives an ungrammatical double negative, and किसी को कुछ needs both indefinites."
+    },
+    {
+      "hi": "जब गाड़ी प्लेटफ़ॉर्म पर आकर रुकी, तब तक स्टेशन का चायवाला तीन बार चिल्ला चुका था।",
+      "en": "By the time the train drew in and stopped, the station tea-seller had already called out three times.",
+      "features": [
+        "sov-to-svo",
+        "clause-chaining",
+        "past-perfect",
+        "converb"
+      ],
+      "note": "आकर रुकी is converb plus main verb that English fuses into 'drew in and stopped'; जब…तब तक must become 'by the time', not 'when … then'."
+    },
+    {
+      "hi": "जो लोग एक बार इस मोहल्ले में रह चुके थे, वे जब भी लौटते, पुरानी चाय की दुकान ज़रूर ढूँढ़ते थे।",
+      "en": "People who had once lived in this lane always looked for the old tea shop whenever they came back.",
+      "features": [
+        "sov-to-svo",
+        "relative-correlative",
+        "past-perfect",
+        "habitual"
+      ],
+      "note": "जो…वे is a full correlative pair with जब भी…तब folded in; English reverses the order, so the correlative pronoun disappears and रह चुके थे must be 'had once lived'."
+    },
+    {
+      "hi": "मुझे बस इतना चाहिए कि कोई मेरी बात पूरी सुने।",
+      "en": "All I want is for someone to hear me out.",
+      "features": [
+        "sov-to-svo",
+        "dative-experiencer",
+        "ki-complement"
+      ],
+      "note": "चाहिए takes a dative subject plus a कि-clause; 'for someone to hear me out' is the only natural English, and बात पूरी सुनना is the idiom 'hear out'."
+    },
+    {
+      "hi": "“तू इतनी रात को अकेला कहाँ जा रहा है?” उसने दरवाज़े से झाँककर पूछा।",
+      "en": "“Where are you off to alone at this hour?” she asked, peering out of the doorway.",
+      "features": [
+        "sov-to-svo",
+        "honorifics",
+        "question",
+        "converb",
+        "continuous"
+      ],
+      "note": "तू signals scolding intimacy and has no English pronoun; the tone must be carried by 'at this hour', and झाँककर becomes a participle."
+    },
+    {
+      "hi": "सर्दी ने बूढ़े कुत्ते को मार डाला, और आँगन एकदम ख़ाली लगने लगा।",
+      "en": "The cold killed the old dog outright, and the yard suddenly felt empty.",
+      "features": [
+        "sov-to-svo",
+        "ergative-perfective-ne",
+        "compound-verb",
+        "continuous"
+      ],
+      "note": "ने makes the cold the agent, where English prefers 'the dog died of cold'; and लगने लगा is inceptive, only approximated by 'suddenly felt'."
+    },
+    {
+      "hi": "उसने बताया कि उसके पिता ने पहले कभी गाँव नहीं छोड़ा था, और अब वे शहर में रहने को मजबूर हैं।",
+      "en": "She said her father had never left the village before and was now forced to live in the city.",
+      "features": [
+        "sov-to-svo",
+        "reported-speech",
+        "ki-complement",
+        "negation",
+        "past-perfect",
+        "honorifics"
+      ],
+      "note": "The clause shifts from ergative singular (पिता ने) to honorific plural (वे…हैं); that agreement switch has to be resolved in English, and रहने को मजबूर is not word-for-word 'forced to live'."
+    },
+    {
+      "hi": "शहर में नया स्टेशन बन रहा था, और पुरानी इमारत को गिराया जा चुका था।",
+      "en": "A new station was being built in the city, and the old building had already been pulled down.",
+      "features": [
+        "sov-to-svo",
+        "passive",
+        "continuous",
+        "past-perfect"
+      ],
+      "note": "Hindi pairs an active-form passive (बन रहा था) with a true जा-passive; English needs two different passive tenses, 'was being built' and 'had been pulled down'."
+    },
+    {
+      "hi": "किसने कहा था कि मंडी में आज आलू सस्ते मिलेंगे?",
+      "en": "Who said potatoes would be cheap in the market today?",
+      "features": [
+        "sov-to-svo",
+        "question",
+        "reported-speech",
+        "ki-complement",
+        "ergative-perfective-ne"
+      ],
+      "note": "सस्ते मिलेंगे is 'will be available cheap', not 'will meet cheap'; and the कि-clause must be compressed into a bare complement in English."
+    },
+    {
+      "hi": "उस दिन बाज़ार में सब कुछ महँगा था, प्याज़ तो छोड़िए, धनिया भी सौ रुपये किलो था।",
+      "en": "Everything in the market was dear that day; never mind onions, even coriander was a hundred rupees a kilo.",
+      "features": [
+        "sov-to-svo",
+        "emphasis-particles",
+        "postpositions"
+      ],
+      "note": "तो छोड़िए is the idiom 'leave alone' and भी means 'even'; rendering तो as 'then' or भी as 'also' wrecks the sentence."
+    },
+    {
+      "hi": "वह रोज़ स्टेशन जाता था, क्योंकि उसे लगता था कि किसी दिन बेटा उसी गाड़ी से उतरेगा।",
+      "en": "He went to the station every day, because he believed that one day his son would step off that very train.",
+      "features": [
+        "sov-to-svo",
+        "clause-chaining",
+        "habitual",
+        "dative-experiencer",
+        "ki-complement",
+        "emphasis-particles"
+      ],
+      "note": "उसे लगता था is dative ('it seemed to him'), and उसी गाड़ी needs the focus 'that very train'; the habitual जाता था is 'went every day', not a single trip."
+    },
+    {
+      "hi": "चिट्ठी लिखकर, लिफ़ाफ़े में बंद करके, और मोहर लगाकर वह डाकखाने तक पैदल गया, लेकिन वहाँ ताला लगा था।",
+      "en": "Having written the letter, sealed it in an envelope and stamped it, he walked to the post office, only to find it locked.",
+      "features": [
+        "sov-to-svo",
+        "converb",
+        "clause-chaining",
+        "passive"
+      ],
+      "note": "Three -कर converbs share one subject and all become participles; and ताला लगा था means 'it was locked', not 'there was a lock'."
+    },
+    {
+      "hi": "पहले वह हर शाम नदी किनारे टहलता था; अब महीनों से बाहर नहीं निकला।",
+      "en": "He used to walk by the river every evening; now he has not stepped outside for months.",
+      "features": [
+        "sov-to-svo",
+        "habitual",
+        "perfect",
+        "negation",
+        "postpositions"
+      ],
+      "note": "महीनों से forces a perfect, so नहीं निकला is 'has not stepped' rather than 'did not step'; पहले…अब is what marks the habitual/perfect split."
+    },
+    {
+      "hi": "जिसे पढ़ना नहीं आता, वह दूसरों की चिट्ठियाँ कैसे पढ़ेगा?",
+      "en": "How can someone who cannot read read other people's letters?",
+      "features": [
+        "sov-to-svo",
+        "relative-correlative",
+        "question",
+        "habitual",
+        "negation",
+        "dative-experiencer"
+      ],
+      "note": "पढ़ना आता है is a dative-possessive idiom ('reading comes to him') that English must render as 'can read', and the rhetorical question takes the subjunctive पढ़ेगा."
+    },
+    {
+      "hi": "दादाजी ने बच्चों को बुलाकर कहा कि आज कोई स्कूल नहीं जाएगा।",
+      "en": "Grandfather called the children over and told them that nobody would go to school today.",
+      "features": [
+        "sov-to-svo",
+        "ergative-perfective-ne",
+        "honorifics",
+        "ki-complement",
+        "reported-speech",
+        "negation",
+        "converb"
+      ],
+      "note": "दादाजी takes a single ने but honorific plural elsewhere; and कोई…नहीं जाएगा is a general prohibition English renders with 'nobody would'."
+    },
+    {
+      "hi": "उसने चुपचाप अपनी थाली उठा ली और बिना कुछ कहे आँगन में चली गई।",
+      "en": "She quietly picked up her plate and went out into the yard without a word.",
+      "features": [
+        "sov-to-svo",
+        "compound-verb",
+        "converb",
+        "negation",
+        "ergative-perfective-ne"
+      ],
+      "note": "उठा ली agrees with feminine थाली while चली गई agrees with the subject; carrying one agreement across both verbs gets the gender wrong."
+    },
+    {
+      "hi": "स्टेशन के पीछे, पटरियों के बीच से एक पगडंडी निकलती थी जो सीधे बाज़ार तक जाती थी।",
+      "en": "Behind the station a footpath ran out from between the tracks and led straight to the market.",
+      "features": [
+        "sov-to-svo",
+        "postpositions",
+        "relative-correlative",
+        "habitual"
+      ],
+      "note": "के बीच से needs both के and से; 'between the tracks' alone loses the 'out of', and the जो-clause must be re-attached after the English verb."
+    },
+    {
+      "hi": "इस घर को अब सिर्फ़ एक नई छत की ज़रूरत है, बाक़ी सब ठीक है।",
+      "en": "This house now needs nothing but a new roof; everything else is sound.",
+      "features": [
+        "sov-to-svo",
+        "dative-experiencer",
+        "postpositions"
+      ],
+      "note": "ज़रूरत is a noun ('the need of a new roof') with the house as dative subject; English must promote it to the verb 'needs' and recast सिर्फ़ as 'nothing but'."
+    },
+    {
+      "hi": "क्या आप बता सकेंगे कि इस गली में कभी कोई लाइब्रेरी थी?",
+      "en": "Could you tell me whether there was ever a library in this lane?",
+      "features": [
+        "sov-to-svo",
+        "question",
+        "honorifics",
+        "ki-complement"
+      ],
+      "note": "आप takes the polite सकेंगे, not सकेगा; and after 'tell me' English requires an embedded 'whether', where Hindi keeps कि."
+    },
+    {
+      "hi": "गाड़ी छूट गई थी, इसलिए वह पूरी रात प्लेटफ़ॉर्म पर बैठा रहा और सुबह की गाड़ी का इंतज़ार करता रहा।",
+      "en": "He had missed the train, so he sat on the platform all night waiting for the morning one.",
+      "features": [
+        "sov-to-svo",
+        "clause-chaining",
+        "past-perfect",
+        "compound-verb",
+        "continuous"
+      ],
+      "note": "छूट गई थी marks inadvertent loss via जाना, and two continuatives (बैठा रहा, करता रहा) compress into one English participle."
+    },
+    {
+      "hi": "“मैं कल तक लौट आऊँगा,” उसने कहा, “और तुम मेरी राह न देखना।”",
+      "en": "“I'll be back by tomorrow,” he said, “and don't sit up waiting for me.”",
+      "features": [
+        "sov-to-svo",
+        "reported-speech",
+        "honorifics",
+        "negation",
+        "compound-verb"
+      ],
+      "note": "राह न देखना is literally 'don't look at the road', the idiom for waiting up; लौट आऊँगा carries the compound आना that English folds into 'be back'."
+    },
+    {
+      "hi": "कहा जाता है कि उस पुराने कुँए में एक औरत की आत्मा रहती है।",
+      "en": "They say a woman's spirit lives in that old well.",
+      "features": [
+        "sov-to-svo",
+        "passive",
+        "ki-complement",
+        "habitual"
+      ],
+      "note": "कहा जाता है is an impersonal passive that English prefers as 'they say'; and रहती है is habitual existence, not 'is living'."
+    },
+    {
+      "hi": "उसने कुछ नहीं कहा, बस मुस्कुरा दिया — और उसी मुस्कान से सब समझ गए।",
+      "en": "He said nothing, only smiled, and from that smile alone everyone understood.",
+      "features": [
+        "sov-to-svo",
+        "negation",
+        "emphasis-particles",
+        "ergative-perfective-ne",
+        "compound-verb"
+      ],
+      "note": "मुस्कुरा दिया is a completive light-verb form English can only render as 'smiled', and उसी…से is an emphatic instrumental needing 'that smile alone'."
+    },
+    {
+      "hi": "शाम को वह छत पर चढ़कर बैठ जाता और सूरज डूबते हुए देखता रहता था।",
+      "en": "In the evenings he would climb up to the roof, settle there and watch the sun go down.",
+      "features": [
+        "sov-to-svo",
+        "converb",
+        "habitual",
+        "compound-verb",
+        "continuous"
+      ],
+      "note": "Three stacked verbals become three English verbs; बैठ जाता is habitual plus settled, and देखता रहता था is continuative — both flattened by 'would'."
+    },
+    {
+      "hi": "हालाँकि डाकिया रोज़ आता था, फिर भी उसे उम्मीद नहीं थी कि बेटे की चिट्ठी कभी आएगी, क्योंकि पिछले तीन साल से कोई चिट्ठी नहीं आई थी।",
+      "en": "Although the postman came every day, he had no hope that a letter from his son would ever arrive, for none had come in three years.",
+      "features": [
+        "sov-to-svo",
+        "clause-chaining",
+        "ki-complement",
+        "negation",
+        "past-perfect",
+        "habitual",
+        "dative-experiencer"
+      ],
+      "note": "हालाँकि…फिर भी and क्योंकि stack three clauses; उसे उम्मीद नहीं थी negates a dative-experiencer noun, and नहीं आई थी must be 'had not come'."
+    },
+    {
+      "hi": "तुम्हें याद है न कि हम दोनों पहली बार इसी प्लेटफ़ॉर्म पर मिले थे?",
+      "en": "You remember, don't you, that the two of us first met on this very platform?",
+      "features": [
+        "sov-to-svo",
+        "question",
+        "ki-complement",
+        "emphasis-particles",
+        "honorifics"
+      ],
+      "note": "The tag न comes before the कि-clause and has no positional equivalent in English; इसी needs 'this very', and तुम keeps the exchange informal."
+    },
+    {
+      "hi": "मालिक ने मज़दूरों से ईंटें पटरियों के किनारे रखवा दीं और शाम से पहले काम ख़त्म करा दिया।",
+      "en": "The contractor had the bricks stacked beside the tracks and got the work finished before evening.",
+      "features": [
+        "sov-to-svo",
+        "ergative-perfective-ne",
+        "compound-verb",
+        "causative",
+        "postpositions"
+      ],
+      "note": "रखवा दीं and करा दिया are double causatives — ने marks the causer, से the agent — and English needs 'had … stacked' / 'got … finished', not 'kept' and 'did'."
+    },
+    {
+      "hi": "वह कुछ देर तक खिड़की के बाहर देखता रहा, पर गली में कोई नहीं दिख रहा था।",
+      "en": "For a while he kept looking out of the window, but no one was visible in the lane.",
+      "features": [
+        "sov-to-svo",
+        "continuous",
+        "negation",
+        "postpositions",
+        "clause-chaining"
+      ],
+      "note": "देखता रहा is a continuative past needing 'kept looking'; दिख रहा था is a stative progressive that English renders 'was visible'."
+    },
+    {
+      "hi": "जिस कमरे में उसकी माँ ने आख़िरी साँस ली थी, उसका दरवाज़ा अब तक बंद ही पड़ा था।",
+      "en": "The door of the room where his mother had breathed her last had stayed shut ever since.",
+      "features": [
+        "sov-to-svo",
+        "relative-correlative",
+        "past-perfect",
+        "emphasis-particles",
+        "postpositions"
+      ],
+      "note": "ही after बंद adds 'still, unresolvedly'; the correlative जिस…उसका must be recast as 'the door of the room where', and आख़िरी साँस लेना is the idiom for dying."
+    },
+    {
+      "hi": "जब शहर से लौटती गाड़ी प्लेटफ़ॉर्म पर आई, तब तक बूढ़े को नींद आ चुकी थी, और उसकी गोद में रखी चिट्ठी हवा से उड़कर पटरी पर जा पड़ी थी।",
+      "en": "By the time the train from the city pulled in, the old man had fallen asleep, and the letter on his lap had blown onto the tracks.",
+      "features": [
+        "sov-to-svo",
+        "clause-chaining",
+        "past-perfect",
+        "compound-verb",
+        "postpositions"
+      ],
+      "note": "Two pluperfects inside a जब…तब तक frame; आ चुकी थी and जा पड़ी थी are both compound verbs whose completive force English must spread over 'had fallen asleep' and 'had blown onto the tracks'."
+    }
+  ]
+}

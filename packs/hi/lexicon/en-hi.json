@@ -5206,6 +5206,42 @@
    "pos": "num",
    "hi": "लाख",
    "number": "sg"
+  },
+  {
+   "en": "standing",
+   "pos": "adj",
+   "hi": "खड़ा",
+   "declinable": true
+  },
+  {
+   "en": "sitting",
+   "pos": "adj",
+   "hi": "बैठा",
+   "declinable": true
+  },
+  {
+   "en": "asleep",
+   "pos": "adj",
+   "hi": "सोया",
+   "declinable": true
+  },
+  {
+   "en": "awake",
+   "pos": "adj",
+   "hi": "जागा",
+   "declinable": true
+  },
+  {
+   "en": "silent",
+   "pos": "adj",
+   "hi": "चुप",
+   "declinable": false
+  },
+  {
+   "en": "elder",
+   "pos": "adj",
+   "hi": "बड़ा",
+   "declinable": true
   }
  ]
 }

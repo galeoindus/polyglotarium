@@ -15,7 +15,8 @@
  "phrases": "lexicon/phrases.json",
  "grammar": {
   "pronouns": "grammar/pronouns.json",
-  "rules": "grammar/rules.json"
+  "rules": "grammar/rules.json",
+  "discourse": "grammar/discourse.json"
  },
  "capabilities": {
   "translate": [
@@ -65,12 +66,20 @@
    "polysemy",
    "kinship",
    "traps"
+  ],
+  "discourse": [
+   "connectives",
+   "converbs",
+   "compound_verbs",
+   "particles",
+   "relative_correlatives",
+   "reported_speech"
   ]
  },
  "limits": [
   "Rule-based transfer over a bounded lexicon: a word outside the lexicon is transliterated and reported, not guessed.",
   "Passive voice is rendered as an active Hindi clause and flagged in the notes.",
-  "Complex and compound sentences are translated clause by clause; conjunctions are carried across but not restructured.",
+  "Complex sentences are translated clause by clause: connectives, converbs, कि-complements and relative-correlatives are handled; deeply nested subordination is not.",
   "An idiom is translated as a unit only when it is a whole sentence; inside a longer sentence it is still translated word by word.",
   "Idioms outside lexicon/idioms.json are translated word by word and will read oddly.",
   "Hindi has no grammatical gender for the speaker, so 'I' takes the --gender flag (default masculine)."

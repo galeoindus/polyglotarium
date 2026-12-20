@@ -1,0 +1,637 @@
+{
+ "schema": "polyglot.discourse/1",
+ "note": "The layer a single-clause engine cannot see: how clauses are joined, what a light verb adds, and what a particle does to the word it follows. Both transfer modules read this file, so Hindi → English and English → Hindi share one account of the same facts.",
+ "connectives": [
+  {
+   "hi": "और",
+   "en": "and",
+   "type": "coordinating",
+   "clause": "both",
+   "note": "joins two events in sequence"
+  },
+  {
+   "hi": "लेकिन",
+   "en": "but",
+   "type": "coordinating",
+   "clause": "both",
+   "note": "contrast; मगर and पर are the same job"
+  },
+  {
+   "hi": "मगर",
+   "en": "but",
+   "type": "coordinating",
+   "clause": "both",
+   "note": "contrast, slightly more literary than लेकिन"
+  },
+  {
+   "hi": "पर",
+   "en": "but",
+   "type": "coordinating",
+   "clause": "both",
+   "note": "same word as the postposition पर (on) — position decides"
+  },
+  {
+   "hi": "या",
+   "en": "or",
+   "type": "coordinating",
+   "clause": "both",
+   "note": "alternative"
+  },
+  {
+   "hi": "क्योंकि",
+   "en": "because",
+   "type": "subordinating",
+   "clause": "hi-second",
+   "note": "the reason follows in Hindi, precedes in English"
+  },
+  {
+   "hi": "इसलिए",
+   "en": "so",
+   "type": "subordinating",
+   "clause": "hi-second",
+   "note": "the consequence follows in Hindi"
+  },
+  {
+   "hi": "हालाँकि",
+   "en": "although",
+   "type": "subordinating",
+   "clause": "hi-first",
+   "note": "concession; the main clause follows"
+  },
+  {
+   "hi": "जबकि",
+   "en": "whereas",
+   "type": "subordinating",
+   "clause": "hi-second",
+   "note": "contrast of facts"
+  },
+  {
+   "hi": "अगर",
+   "en": "if",
+   "type": "subordinating",
+   "clause": "hi-first",
+   "note": "the तो of the main clause is optional but usual"
+  },
+  {
+   "hi": "जब",
+   "en": "when",
+   "type": "subordinating",
+   "clause": "hi-first",
+   "note": "pairs with तब in the main clause"
+  },
+  {
+   "hi": "जैसे ही",
+   "en": "as soon as",
+   "type": "subordinating",
+   "clause": "hi-first",
+   "note": "immediate sequence"
+  },
+  {
+   "hi": "ताकि",
+   "en": "so that",
+   "type": "subordinating",
+   "clause": "hi-second",
+   "note": "purpose"
+  },
+  {
+   "hi": "जब तक",
+   "en": "until",
+   "type": "subordinating",
+   "clause": "hi-first",
+   "note": "limit in time"
+  },
+  {
+   "hi": "कि",
+   "en": "that",
+   "type": "complementiser",
+   "clause": "hi-second",
+   "note": "introduces a complement or reported speech"
+  }
+ ],
+ "converbs": [
+  {
+   "suffix": "कर",
+   "en": "having …, and then",
+   "example": "खाना खाकर वह सो गया।",
+   "translation": "He ate and then fell asleep.",
+   "note": "the first clause is completed before the second"
+  },
+  {
+   "suffix": "करके",
+   "en": "having …, and then",
+   "example": "काम करके वह घर गया।",
+   "translation": "Having done the work, he went home.",
+   "note": "same as कर, slightly more colloquial"
+  },
+  {
+   "suffix": "कर के",
+   "en": "having …, and then",
+   "example": "पत्र लिख कर के भेज दिया।",
+   "translation": "He wrote the letter and sent it off.",
+   "note": "spaced spelling of the same form"
+  },
+  {
+   "suffix": "ते ही",
+   "en": "as soon as …",
+   "example": "उसे देखते ही वह रुक गया।",
+   "translation": "As soon as he saw her, he stopped.",
+   "note": "immediate succession, no gap"
+  },
+  {
+   "suffix": "ते-ते",
+   "en": "while …-ing, in the course of",
+   "example": "चलते-चलते वह थक गया।",
+   "translation": "He grew tired as he walked.",
+   "note": "simultaneous or gradual"
+  }
+ ],
+ "light_verbs": [
+  {
+   "vector": "जाना",
+   "adds": "completion, change of state",
+   "english": "up / off / completely, or a change of state",
+   "example": "बच्चा सो गया।",
+   "translation": "The child fell asleep.",
+   "takes_ne": false
+  },
+  {
+   "vector": "लेना",
+   "adds": "done for oneself, or fully",
+   "english": "up (for oneself), fully",
+   "example": "मैंने किताब पढ़ ली।",
+   "translation": "I read the book through.",
+   "takes_ne": true
+  },
+  {
+   "vector": "देना",
+   "adds": "done for someone else, or outward",
+   "english": "out, for someone",
+   "example": "उसने मुझे पत्र लिख दिया।",
+   "translation": "He wrote the letter out for me.",
+   "takes_ne": true
+  },
+  {
+   "vector": "डालना",
+   "adds": "thoroughly, in one go, with force",
+   "english": "right through, away",
+   "example": "उसने सब कुछ तोड़ डाला।",
+   "translation": "He smashed everything up.",
+   "takes_ne": true
+  },
+  {
+   "vector": "बैठना",
+   "adds": "rashly, without thinking",
+   "english": "went and …",
+   "example": "मैं कुछ कह बैठा।",
+   "translation": "I went and said something.",
+   "takes_ne": false
+  },
+  {
+   "vector": "पड़ना",
+   "adds": "suddenly, involuntarily",
+   "english": "burst out …",
+   "example": "वह हँस पड़ी।",
+   "translation": "She burst out laughing.",
+   "takes_ne": false
+  },
+  {
+   "vector": "उठना",
+   "adds": "a sudden start",
+   "english": "started to …, cried out",
+   "example": "वह चौंक उठा।",
+   "translation": "He started in surprise.",
+   "takes_ne": false
+  },
+  {
+   "vector": "रखना",
+   "adds": "done in advance, result kept",
+   "english": "have … ready",
+   "example": "मैंने खाना बना रखा है।",
+   "translation": "I have the food ready.",
+   "takes_ne": true
+  },
+  {
+   "vector": "आना",
+   "adds": "movement towards, or completion",
+   "english": "over, in",
+   "example": "वह आ गया।",
+   "translation": "He has arrived.",
+   "takes_ne": false
+  },
+  {
+   "vector": "चुकना",
+   "adds": "completion, already done",
+   "english": "already, have done",
+   "example": "वह खाना बना चुकी थी।",
+   "translation": "She had already cooked the meal.",
+   "takes_ne": true
+  },
+  {
+   "vector": "मारना",
+   "adds": "force, contempt, reckless completeness",
+   "english": "the whole lot, blow",
+   "example": "उसने सारी कमाई उड़ा मारी।",
+   "translation": "He blew his entire earning.",
+   "takes_ne": true
+  }
+ ],
+ "particles": [
+  {
+   "hi": "ही",
+   "en": "only / very",
+   "position": "after the word it limits",
+   "example": "वह अभी ही आया।",
+   "translation": "He came just now.",
+   "note": "limits the word before it, not the verb"
+  },
+  {
+   "hi": "भी",
+   "en": "also / even",
+   "position": "after the word it includes",
+   "example": "उसने भी कहा।",
+   "translation": "He too said it.",
+   "note": "with stress it becomes 'even'"
+  },
+  {
+   "hi": "तो",
+   "en": "then / indeed / as for",
+   "position": "after the topic",
+   "example": "मुझे तो नहीं पता।",
+   "translation": "I for one do not know.",
+   "note": "marks the topic, not a sequence"
+  },
+  {
+   "hi": "तक",
+   "en": "even / up to",
+   "position": "after the word",
+   "example": "बच्चे तक जानते हैं।",
+   "translation": "Even the children know.",
+   "note": "as a postposition it is 'until'; as a particle it is 'even'"
+  }
+ ],
+ "relative_correlatives": [
+  {
+   "relative": "जो",
+   "correlative": "वह",
+   "english": "who / which / that",
+   "example": "जो लड़का वहाँ खड़ा है, वह मेरा भाई है।",
+   "translation": "The boy who is standing there is my brother."
+  },
+  {
+   "relative": "जिसने",
+   "correlative": "उसने",
+   "english": "the one who (ergative)",
+   "example": "जिसने यह काम किया, उसने सबको चौंका दिया।",
+   "translation": "Whoever did this surprised everyone."
+  },
+  {
+   "relative": "जिस",
+   "correlative": "उस",
+   "english": "the one that (oblique)",
+   "example": "जिस घर में वह रहता है, उसका नाम पुराना है।",
+   "translation": "The house he lives in has an old name."
+  },
+  {
+   "relative": "जहाँ",
+   "correlative": "वहाँ",
+   "english": "where … there",
+   "example": "जहाँ चाह, वहाँ राह।",
+   "translation": "Where there is a will, there is a way."
+  },
+  {
+   "relative": "जब",
+   "correlative": "तब",
+   "english": "when … then",
+   "example": "जब वह आया, तब बारिश हो रही थी।",
+   "translation": "When he came, it was raining."
+  },
+  {
+   "relative": "जैसा",
+   "correlative": "वैसा",
+   "english": "as … so",
+   "example": "जैसा तुमने कहा, वैसा ही हुआ।",
+   "translation": "It happened just as you said."
+  },
+  {
+   "relative": "जितना",
+   "correlative": "उतना",
+   "english": "as much … as",
+   "example": "जितना पढ़ोगे, उतना जानोगे।",
+   "translation": "The more you study, the more you will know."
+  }
+ ],
+ "narrative": {
+  "note": "How prose differs from conversation, for the transfer layer.",
+  "tense": "Narration runs on the simple past (गया, कहा) for events, the perfect for a state that still holds (वह चला गया है), the habitual for what used to happen (वह रोज़ आता था), and the continuous for the scene's background (बारिश हो रही थी).",
+  "word_order": "Hindi moves the focused element to the position before the verb; the verb stays last. English cannot copy this, so the emphasis has to be carried by stress words (only, even, just) or by cleft sentences.",
+  "honorifics": "आप, तुम and तू are three levels of 'you' and the verb agrees with the level; English has only 'you', so the level is lost unless the translator writes it in (sir, madam) or keeps it in the register of the surrounding words.",
+  "pronouns": "Hindi drops the subject pronoun once it is known and does not mark gender on वह; English must supply he/she/it from context, which the engine takes from the verb's gender agreement where the pack records it."
+ },
+ "compound_verbs": [
+  {
+   "hi": "सो जाना",
+   "en": "fall asleep",
+   "stem": "सो",
+   "vector": "जाना",
+   "example": "बच्चा सो गया।",
+   "translation": "The child fell asleep."
+  },
+  {
+   "hi": "हो जाना",
+   "en": "become, get done",
+   "stem": "हो",
+   "vector": "जाना",
+   "example": "काम हो गया।",
+   "translation": "The work got done."
+  },
+  {
+   "hi": "आ जाना",
+   "en": "arrive, come",
+   "stem": "आ",
+   "vector": "जाना",
+   "example": "वह आ गया।",
+   "translation": "He arrived."
+  },
+  {
+   "hi": "चले जाना",
+   "en": "go away, leave",
+   "stem": "चल",
+   "vector": "जाना",
+   "example": "वह चला गया।",
+   "translation": "He went away."
+  },
+  {
+   "hi": "मर जाना",
+   "en": "die",
+   "stem": "मर",
+   "vector": "जाना",
+   "example": "पेड़ मर गया।",
+   "translation": "The tree died."
+  },
+  {
+   "hi": "खो जाना",
+   "en": "get lost",
+   "stem": "खो",
+   "vector": "जाना",
+   "example": "चाबी खो गई।",
+   "translation": "The key got lost."
+  },
+  {
+   "hi": "बन जाना",
+   "en": "become, be made",
+   "stem": "बन",
+   "vector": "जाना",
+   "example": "वह डॉक्टर बन गया।",
+   "translation": "He became a doctor."
+  },
+  {
+   "hi": "समझ जाना",
+   "en": "understand (fully)",
+   "stem": "समझ",
+   "vector": "जाना",
+   "example": "मैं समझ गया।",
+   "translation": "I understood."
+  },
+  {
+   "hi": "बैठ जाना",
+   "en": "sit down",
+   "stem": "बैठ",
+   "vector": "जाना",
+   "example": "वह बैठ गया।",
+   "translation": "He sat down."
+  },
+  {
+   "hi": "उठ जाना",
+   "en": "get up, rise",
+   "stem": "उठ",
+   "vector": "जाना",
+   "example": "वह उठ गया।",
+   "translation": "He got up."
+  },
+  {
+   "hi": "खा लेना",
+   "en": "eat up",
+   "stem": "खा",
+   "vector": "लेना",
+   "example": "उसने खाना खा लिया।",
+   "translation": "He ate up the food."
+  },
+  {
+   "hi": "पढ़ लेना",
+   "en": "read through",
+   "stem": "पढ़",
+   "vector": "लेना",
+   "example": "मैंने किताब पढ़ ली।",
+   "translation": "I read the book through."
+  },
+  {
+   "hi": "सीख लेना",
+   "en": "learn (properly)",
+   "stem": "सीख",
+   "vector": "लेना",
+   "example": "उसने हिन्दी सीख ली।",
+   "translation": "He learnt Hindi."
+  },
+  {
+   "hi": "ले लेना",
+   "en": "take (for oneself)",
+   "stem": "ले",
+   "vector": "लेना",
+   "example": "उसने किताब ले ली।",
+   "translation": "He took the book."
+  },
+  {
+   "hi": "कह देना",
+   "en": "say out, tell",
+   "stem": "कह",
+   "vector": "देना",
+   "example": "उसने सब कह दिया।",
+   "translation": "He told everything."
+  },
+  {
+   "hi": "लिख देना",
+   "en": "write out",
+   "stem": "लिख",
+   "vector": "देना",
+   "example": "उसने पता लिख दिया।",
+   "translation": "He wrote the address down."
+  },
+  {
+   "hi": "दे देना",
+   "en": "give away, hand over",
+   "stem": "दे",
+   "vector": "देना",
+   "example": "उसने किताब दे दी।",
+   "translation": "He handed over the book."
+  },
+  {
+   "hi": "बता देना",
+   "en": "tell, let know",
+   "stem": "बता",
+   "vector": "देना",
+   "example": "उसने सच बता दिया।",
+   "translation": "He told the truth."
+  },
+  {
+   "hi": "रो पड़ना",
+   "en": "burst into tears",
+   "stem": "रो",
+   "vector": "पड़ना",
+   "example": "वह रो पड़ी।",
+   "translation": "She burst into tears."
+  },
+  {
+   "hi": "हँस पड़ना",
+   "en": "burst out laughing",
+   "stem": "हँस",
+   "vector": "पड़ना",
+   "example": "वह हँस पड़ा।",
+   "translation": "He burst out laughing."
+  },
+  {
+   "hi": "कह बैठना",
+   "en": "blurt out",
+   "stem": "कह",
+   "vector": "बैठना",
+   "example": "मैं कुछ कह बैठा।",
+   "translation": "I blurted something out."
+  },
+  {
+   "hi": "मार डालना",
+   "en": "kill",
+   "stem": "मार",
+   "vector": "डालना",
+   "example": "उसने उसे मार डाला।",
+   "translation": "He killed him."
+  },
+  {
+   "hi": "तोड़ डालना",
+   "en": "smash up",
+   "stem": "तोड़",
+   "vector": "डालना",
+   "example": "उसने सब तोड़ डाला।",
+   "translation": "He smashed everything up."
+  },
+  {
+   "hi": "बना रखना",
+   "en": "have ready",
+   "stem": "बना",
+   "vector": "रखना",
+   "example": "मैंने खाना बना रखा है।",
+   "translation": "I have the food ready."
+  },
+  {
+   "hi": "रो उठना",
+   "en": "burst into tears",
+   "stem": "रो",
+   "vector": "उठना",
+   "example": "बच्चा रो उठा।",
+   "translation": "The child burst into tears."
+  },
+  {
+   "hi": "हँस उठना",
+   "en": "burst out laughing",
+   "stem": "हँस",
+   "vector": "उठना",
+   "example": "सब हँस उठे।",
+   "translation": "Everyone burst out laughing."
+  },
+  {
+   "hi": "बोल उठना",
+   "en": "speak up",
+   "stem": "बोल",
+   "vector": "उठना",
+   "example": "वह अचानक बोल उठा।",
+   "translation": "He suddenly spoke up."
+  },
+  {
+   "hi": "उड़ा मारना",
+   "en": "blow (money), squander",
+   "stem": "उड़ा",
+   "vector": "मारना",
+   "example": "उसने सारी कमाई उड़ा मारी।",
+   "translation": "He blew his entire earning."
+  },
+  {
+   "hi": "फाड़ डालना",
+   "en": "tear to shreds",
+   "stem": "फाड़",
+   "vector": "डालना",
+   "example": "उसने काग़ज़ फाड़ डाले।",
+   "translation": "He tore the papers to shreds."
+  },
+  {
+   "hi": "कर डालना",
+   "en": "go ahead and do",
+   "stem": "कर",
+   "vector": "डालना",
+   "example": "उसने वह कर डाला।",
+   "translation": "He went ahead and did it."
+  },
+  {
+   "hi": "बन चुकना",
+   "en": "be already made",
+   "stem": "बन",
+   "vector": "चुकना",
+   "example": "खाना बन चुका था।",
+   "translation": "The meal had already been made."
+  },
+  {
+   "hi": "जल जाना",
+   "en": "get burnt",
+   "stem": "जल",
+   "vector": "जाना",
+   "example": "रोटियाँ जल गईं।",
+   "translation": "The bread got burnt."
+  },
+  {
+   "hi": "बढ़ जाना",
+   "en": "grow, thicken",
+   "stem": "बढ़",
+   "vector": "जाना",
+   "example": "अँधेरा बढ़ गया।",
+   "translation": "The darkness thickened."
+  },
+  {
+   "hi": "निकल जाना",
+   "en": "go out, leave",
+   "stem": "निकल",
+   "vector": "जाना",
+   "example": "वह बाहर निकल गया।",
+   "translation": "He went out."
+  },
+  {
+   "hi": "ले आना",
+   "en": "bring",
+   "stem": "ले",
+   "vector": "आना",
+   "example": "पानी ले आओ।",
+   "translation": "Bring some water."
+  },
+  {
+   "hi": "ले जाना",
+   "en": "take away",
+   "stem": "ले",
+   "vector": "जाना",
+   "example": "यह किताब ले जाओ।",
+   "translation": "Take this book away."
+  }
+ ],
+ "negative_converb": {
+  "note": "बिना + oblique infinitive + के, or -ए बिना, means 'without doing'.",
+  "examples": [
+   {
+    "hi": "बिना कहे वह चला गया।",
+    "en": "He left without saying a word."
+   },
+   {
+    "hi": "कुछ कहे बिना वह सो गई।",
+    "en": "She fell asleep without saying anything."
+   },
+   {
+    "hi": "बिना सोचे-समझे उसने सब कह दिया।",
+    "en": "Without thinking it over, he told everything."
+   }
+  ]
+ }
+}

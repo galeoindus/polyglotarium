@@ -26,7 +26,7 @@ def load(rel):
 
 def bundle() -> dict:
     return {
-        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "2.1.0"},
+        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "3.0.0"},
         "devanagari": load("script/devanagari.json"),
         "enHi": load("lexicon/en-hi.json"),
         "hiEn": load("lexicon/hi-en.json"),

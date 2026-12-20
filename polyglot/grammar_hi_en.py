@@ -74,6 +74,9 @@ IRREGULAR_PAST = {
     "show": ("showed", "shown"), "lead": ("led", "led"), "feed": ("fed", "fed"),
     "hide": ("hid", "hidden"), "ride": ("rode", "ridden"), "steal": ("stole", "stolen"),
     "sink": ("sank", "sunk"), "lie": ("lay", "lain"), "lay": ("laid", "laid"),
+    "fall": ("fell", "fallen"), "wake": ("woke", "woken"), "hang": ("hung", "hung"),
+    "shake": ("shook", "shaken"), "burst": ("burst", "burst"), "weep": ("wept", "wept"),
+    "smile": ("smiled", "smiled"), "climb": ("climbed", "climbed"),
     "like": ("liked", "liked"), "want": ("wanted", "wanted"), "need": ("needed", "needed"),
     "love": ("loved", "loved"), "hope": ("hoped", "hoped"),
 }
@@ -153,6 +156,7 @@ class Chunk:
     proper: bool = False
     adjective: Entry | None = None
     possessor: dict | None = None
+    particle: str | None = None
 
     def is_empty(self) -> bool:
         return not (self.entry or self.pronoun or self.proper or self.adjective or self.count)
@@ -170,18 +174,25 @@ class ParsedHindi:
     predicate: Chunk | None = None
     adverbs: list[str] = field(default_factory=list)
     modal: str | None = None
+    compound: dict | None = None
     verb_gender: str | None = None
 
 
 class HindiToEnglish:
-    def __init__(self, lexicon: Lexicon, pronouns_by_hi: dict, proper_nouns: dict | None = None):
+    def __init__(self, lexicon: Lexicon, pronouns_by_hi: dict, proper_nouns: dict | None = None,
+                 discourse: dict | None = None):
         self.lex = lexicon
         self.pronouns_by_hi = pronouns_by_hi
         self.proper_nouns = proper_nouns or {}
+        self.discourse = None
+        self.compounds = {}
+        for row in (discourse or {}).get("compound_verbs", []):
+            self.compounds[(row["stem"], row["vector"])] = row
         self.proper_nouns_hi = {
             deva: en.title() for en, deva in self.proper_nouns.items()
         }
         self.notes: list[str] = []
+        self.last_subject = None
         self.participles = self._index_participles()
 
     def _index_participles(self) -> dict[str, list[dict]]:
@@ -241,6 +252,30 @@ class HindiToEnglish:
         verb_words: list[str] = []
         while words and self._is_verbish(words[-1]) and len(verb_words) < 4:
             verb_words.insert(0, words.pop())
+
+        # compound verb: bare stem + vector (सो गया, पढ़ ली, खा लिया, रो पड़ी)
+        if words and verb_words:
+            for pos, candidate in enumerate(verb_words):
+                vector = self._vector_of(candidate)
+                if not vector:
+                    continue
+                stem = words[-1] if pos == 0 else verb_words[pos - 1]
+                if (stem, vector) not in self.compounds:
+                    continue
+                tense_from_vector = self._read_verb_group(verb_words)[1]
+                parsed.compound = self.compounds[(stem, vector)]
+                parsed.tense = tense_from_vector
+                stem_entry = self.lex.by_root.get(stem)
+                if stem_entry is not None:
+                    parsed.verb = stem_entry
+                    parsed.verb_lemma = stem_entry.en
+                if pos == 0:
+                    words.pop()
+                else:
+                    verb_words = verb_words[pos + 1:]
+                if pos == 0:
+                    verb_words = []
+                break
         # "खेल रहे हैं" — the bare root before रहा/रही/रहे is the main verb
         if verb_words and verb_words[0] in ("रहा", "रही", "रहे") and words:
             root_entry = self.lex.by_root.get(words[-1])
@@ -282,7 +317,16 @@ class HindiToEnglish:
             if chunk.is_empty():
                 continue
             if chunk.entry is not None and chunk.entry.pos == "adv":
-                parsed.adverbs.append(chunk.entry.en)
+                adverb = chunk.entry.en
+                if adverb == "tomorrow" and parsed.tense.startswith("past"):
+                    adverb = "yesterday"
+                elif adverb == "yesterday" and parsed.tense.startswith("future"):
+                    adverb = "tomorrow"
+                if chunk.particle == "ही":
+                    adverb = "only " + adverb
+                elif chunk.particle == "भी":
+                    adverb = adverb + " too"
+                parsed.adverbs.append(adverb)
                 continue
             if chunk.adjective is not None and parsed.subject is not None:
                 parsed.predicate = chunk
@@ -293,7 +337,47 @@ class HindiToEnglish:
             parsed.objects.append(chunk)
         if parsed.subject is None and parsed.objects:
             parsed.subject = parsed.objects.pop(0)
+        if parsed.subject is None and self.last_subject is not None:
+            parsed.subject = self.last_subject
+            self.notes.append("subject carried over from the previous sentence")
+        if parsed.subject is not None:
+            self.last_subject = parsed.subject
         return parsed
+
+    VECTOR_ROOTS = {"जाना": "जा", "लेना": "ले", "देना": "दे", "डालना": "डाल",
+                    "बैठना": "बैठ", "पड़ना": "पड़", "उठना": "उठ", "रखना": "रख", "आना": "आ"}
+
+    def _vector_forms(self) -> dict[str, str]:
+        """Every inflected form of every light verb → the vector it belongs to."""
+        if getattr(self, "_vectors", None) is not None:
+            return self._vectors
+        table: dict[str, str] = {}
+        for vector, root in self.VECTOR_ROOTS.items():
+            entry = self.lex.verb_by_hi(vector)
+            if entry is not None:
+                # the pack already knows this verb: use its real paradigm
+                for form, rows in self.lex.verb_forms.items():
+                    if any(r["entry"] is entry for r in rows):
+                        table.setdefault(form.split()[0], vector)
+                table.setdefault(root, vector)
+                continue
+            fake = {"hi": vector, "root": root,
+                    "perfective": {"m_sg": root + "ा", "f_sg": root + "ी",
+                                   "m_pl": root + "े", "f_pl": root + "ी"}}
+            for tense in ("past_simple", "present_simple", "future_simple",
+                          "present_perfect", "past_perfect"):
+                for gender in ("m", "f"):
+                    for number in ("sg", "pl"):
+                        for person in ("1", "2", "3"):
+                            form = morph.conjugate(fake, tense, person, gender, number)
+                            table.setdefault(form.split()[0], vector)
+            table.setdefault(root, vector)
+        self._vectors = table
+        return table
+
+    def _vector_of(self, form: str) -> str | None:
+        """Which light verb this form belongs to, if any."""
+        return self._vector_forms().get(form)
 
     def _is_verbish(self, word: str) -> bool:
         return (
@@ -301,6 +385,7 @@ class HindiToEnglish:
             or word in ("रहा", "रही", "रहे", "सकता", "सकती", "सकते", "चाहिए")
             or self.lex.verb_form(word) is not None
             or word in self.participles
+            or word in self._vector_forms()
         )
 
     def _read_verb_group(self, group: list[str], parsed_gender: list | None = None) -> tuple[Entry | None, str]:
@@ -328,6 +413,8 @@ class HindiToEnglish:
             if info:
                 kind = info["kind"]
                 if kind == "habitual":
+                    if copula_tense == "past":
+                        return info["entry"], "past_habitual"
                     return info["entry"], "present_simple"
                 if kind == "perfective":
                     if copula_tense == "present":
@@ -349,9 +436,12 @@ class HindiToEnglish:
         rows = self.participles.get(word)
         return rows[0] if rows else None
 
+    PARTICLES = {"ही": "only", "भी": "also", "तो": "", "तक": "even"}
+
     def _chunk(self, words: list[str]) -> list[Chunk]:
         chunks: list[Chunk] = []
         cur: list[str] = []
+        pending_particle: list[str] = []
         for w in words:
             if w in POSTPOSITIONS and cur:
                 chunks.append(self._make_chunk(cur, w))
@@ -373,6 +463,13 @@ class HindiToEnglish:
                     chunks.append(self._make_chunk(cur, None))
                     cur = []
                 chunks.append(self._make_chunk([w], None))
+                continue
+            if w in self.PARTICLES and cur:
+                pending_particle.append(w)
+                chunk = self._make_chunk(cur, None)
+                chunk.particle = w
+                chunks.append(chunk)
+                cur = []
                 continue
             cur.append(w)
         if cur:
@@ -430,7 +527,15 @@ class HindiToEnglish:
         if parsed.verb is not None and parsed.verb.en != lemma:
             lemma = parsed.verb.en
 
+        tail = ""
+        if parsed.compound is not None:
+            phrase = parsed.compound["en"]
+            lemma, _, tail = phrase.partition(" ")
+            tense = parsed.tense if parsed.tense != "present_simple" or tail else parsed.tense
+            self.notes.append(f"compound verb: {parsed.compound['hi']} → {phrase}")
         verb_phrase = self._english_verb(lemma, parsed.tense, person, number, parsed.negative)
+        if tail:
+            verb_phrase = verb_phrase + " " + tail
         if parsed.modal == "can":
             verb_phrase = ("can not " if parsed.negative else "can ") + lemma
 
@@ -492,6 +597,18 @@ class HindiToEnglish:
         return self._chunk_en(subj, subject=True), "3", subj.number
 
     def _chunk_en(self, chunk: Chunk, subject: bool = False, motion: bool = False) -> str:
+        text = self._chunk_en_plain(chunk, subject, motion)
+        if chunk.particle:
+            word = self.PARTICLES.get(chunk.particle, "")
+            if word == "only":
+                return "only " + text
+            if word == "also":
+                return text + " too"
+            if word == "even":
+                return "even " + text
+        return text
+
+    def _chunk_en_plain(self, chunk: Chunk, subject: bool = False, motion: bool = False) -> str:
         if chunk.pronoun:
             return self._pronoun_en(chunk.pronoun, subject)
 
@@ -570,6 +687,10 @@ class HindiToEnglish:
             if negative:
                 return base + " not"
             return base
+        if tense == "past_habitual":
+            if negative:
+                return "did not use to " + lemma
+            return "used to " + lemma
         if tense == "present_simple":
             if negative:
                 return ("does not " if is_third else "do not ") + lemma

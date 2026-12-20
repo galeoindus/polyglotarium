@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Polyglotarium — English ⇄ हिन्दी, offline</title>
 <meta name="description" content="A rule-based English–Hindi translator with its own language pack: Devanagari from the letter up, 1,700+ bilingual rows, idioms with their अनर्थ. Runs entirely in your browser.">
 <style>
@@ -89,8 +90,8 @@
 </head>
 <body>
 <header>
-  <h1>Polyglotarium <span class="hi">· हिन्दी ⇄ English</span></h1>
-  <p class="lede">A rule-based translator that carries its own language pack: Devanagari from the letter up, every word in both scripts, idioms with their <b>अनर्थ</b>. Nothing leaves this page — no server, no key, no model.</p>
+  <h1><img src="assets/logo.svg" alt="" width="44" height="44" style="vertical-align:middle;margin-right:10px">Polyglotarium <span class="hi">· हिन्दी ⇄ English</span></h1>
+  <p class="lede">A multilingual translation workspace: an explainable offline English–Hindi reference engine plus an optional Cloudflare AI translator for additional language pairs.</p>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -168,5 +169,6 @@
 <script>window.PACK_DATA = /*__DATA__*/;</script>
 <script>/*__ENGINE__*/</script>
 <script>/*__APP__*/</script>
+<script src="site/cloud-translate.js" defer></script>
 </body>
 </html>

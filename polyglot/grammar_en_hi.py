@@ -121,7 +121,7 @@ class EnglishToHindi:
             return clause
         if any(t.text == "?" for t in tokens):
             clause.question = "क्या"
-        if words[0] in WH_WORDS:
+        if words[0] in WH_WORDS and (clause.question or len(words) <= 6):
             clause.question = WH_WORDS[words[0]]
             words = words[1:]
         if not words:

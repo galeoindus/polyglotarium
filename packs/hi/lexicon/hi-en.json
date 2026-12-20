@@ -6383,6 +6383,48 @@
    "source": "forward"
   },
   {
+   "hi": "खड़ा",
+   "en": "standing",
+   "pos": "adj",
+   "roman": "khaṛā",
+   "source": "forward"
+  },
+  {
+   "hi": "बैठा",
+   "en": "sitting",
+   "pos": "adj",
+   "roman": "baiṭhā",
+   "source": "forward"
+  },
+  {
+   "hi": "सोया",
+   "en": "asleep",
+   "pos": "adj",
+   "roman": "soyā",
+   "source": "forward"
+  },
+  {
+   "hi": "जागा",
+   "en": "awake",
+   "pos": "adj",
+   "roman": "jāgā",
+   "source": "forward"
+  },
+  {
+   "hi": "चुप",
+   "en": "silent",
+   "pos": "adj",
+   "roman": "cup",
+   "source": "forward"
+  },
+  {
+   "hi": "बड़ा",
+   "en": "elder",
+   "pos": "adj",
+   "roman": "baṛā",
+   "source": "forward"
+  },
+  {
    "hi": "जुगाड़",
    "en": "a workaround, a jugaad",
    "pos": "noun",

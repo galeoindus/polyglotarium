@@ -1,6 +1,7 @@
 __pycache__/
-*.pyc
-*.egg-info/
-build/
-dist/
+*.py[cod]
 .venv/
+.env
+.wrangler/
+node_modules/
+.DS_Store

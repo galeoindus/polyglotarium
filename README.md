@@ -1,8 +1,10 @@
 # Polyglotarium
 
-**An offline, rule-based translation engine that carries its own language packs — starting with Hindi, described from the Devanagari letter up.**
+**A hybrid multilingual translation workspace: an auditable offline English–Hindi engine plus an optional Cloudflare Workers AI translation API.**
 
-![packs](https://img.shields.io/badge/packs-1%20(hindi)-blue)
+![version](https://img.shields.io/badge/version-3.0.0-blue)
+![packs](https://img.shields.io/badge/local%20packs-Hindi-blue)
+![cloud](https://img.shields.io/badge/cloudflare-Workers%20AI-orange)
 ![set](https://img.shields.io/badge/set-1%2C293%20rows%20in%20both%20scripts-brightgreen)
 ![entries](https://img.shields.io/badge/lexicon-608%20%2B%20688%20reverse-green)
 ![idioms](https://img.shields.io/badge/idioms-80%20with%20anarth-orange)
@@ -10,7 +12,9 @@
 ![site](https://img.shields.io/badge/site-index.html%20%C2%B7%20no%20build-blue)
 ![deps](https://img.shields.io/badge/dependencies-none-lightgrey)
 
-No API key. No model download. No network call. `pip install -e .` and translate.
+The local Python engine still runs offline with no key. The optional Cloudflare API adds broad neural translation when deployed and configured.
+
+**Version 3.0.0** · [changelog](CHANGELOG.md) · [releases](https://github.com/galeoindus/polyglotarium/releases)
 
 ```bash
 python3 -m polyglot translate "She reads a book."
@@ -19,6 +23,48 @@ python3 -m polyglot translate "She reads a book."
 python3 -m polyglot translate "वह एक किताब पढ़ती है।"
 # She reads the book.
 ```
+
+---
+
+## What this repository is
+
+A translation workspace in three layers, each one usable on its own.
+
+| Layer | What it does | Where |
+|---|---|---|
+| **Offline engine** | Translates English ⇄ Hindi with no network, no key and no model. Every word comes from a JSON lexicon; every rule is in Python and reports itself in `notes`. | `polyglot/`, `packs/hi/` |
+| **Browser build** | The same engine ported to JavaScript with the whole pack inlined, so the page translates on a phone with the radio off. | `site/`, `index.html` |
+| **Cloud layer (optional)** | A Cloudflare Worker that exposes the engine as an API and adds Workers AI (`@cf/meta/m2m100-1.2b`) for language pairs the local packs do not cover. | `worker/`, `wrangler.toml` |
+
+### What it can do
+
+- Translate English ⇄ Hindi offline: SOV order, postpositions, ergative perfectives, dative experiencers, tense and aspect, negation, questions, modals, honorifics.
+- Translate narrative prose clause by clause: connectives, `-kar` converbs, `ki` complements, reported speech with tense backshift, relative-correlative pairs, 36 compound verbs with their light-verb nuance, emphasis particles.
+- Explain itself: `--notes` names the rule that fired, `unknowns` lists every word the lexicon did not hold, and an unknown word is transliterated rather than guessed.
+- Read and teach the script: 171 Devanagari rows in both scripts — vowels, matras, consonants with place and manner, nukta letters, signs, 70 conjuncts, numerals, punctuation — plus akshara analysis, IAST/ISO 15919/ITRANS transliteration and Devanagari digits.
+- Hold a bilingual set: 614 words English→Hindi, 694 Hindi→English, 161 names, 35 phrases, 80 idioms each with its **anarth**, 75 meaning entries (polysemy, kinship, traps).
+- Ship a site with no build step: `index.html` is generated from the pack and needs no bundler, no server and no network.
+- Score itself: 114 Python tests, 6 Worker tests, a browser-vs-Python comparison, and a 90-pair gold narrative corpus.
+- Start another language: `polyglot new-pack` scaffolds a pack on the Hindi pattern, copying the Devanagari inventory.
+
+### What it cannot do
+
+- It is not a neural translator. Outside the lexicon it transliterates and says so; it will not paraphrase a novel.
+- Exact-match score on the 90-pair narrative corpus is currently **0/90** with **27.4%** token overlap. That number is published, not hidden — see `python3 tools/eval_corpus.py`.
+- Passive voice is rendered active and flagged; deeply nested subordination is not handled; idioms outside `idioms.json` read literally.
+- The cloud layer needs a deployed Worker and an `AI` binding; without it, only the offline Hindi path works.
+
+### Which version am I looking at
+
+Four places say the same thing, so a stale download is visible at a glance:
+
+```bash
+cat VERSION                        # 3.0.0
+python3 -m polyglot --version      # polyglot 3.0.0
+git describe --tags                # v3.0.0
+```
+
+The zip is named with its version — `polyglotarium-v3.0.0.zip` — and the badge at the top of this page carries the same number.
 
 ---
 
@@ -36,6 +82,18 @@ Deploying to Cloudflare Pages, GitHub Pages or Netlify needs **no build command 
 The browser engine is checked against the Python engine on 47 sentences (`node site/compare.js`), so the two do not drift.
 
 ---
+
+## Multilingual Cloudflare mode (new)
+
+The repository now includes a Cloudflare Worker API and a second translation panel in the website. The local engine remains the explainable English↔Hindi reference path; cloud translation uses Cloudflare Workers AI `@cf/meta/m2m100-1.2b` for configured language pairs. The language selector is populated from Wikimedia SiteMatrix, and explicitly marks which of those language codes are configured in the model. A Wikipedia language existing does **not** mean the AI model can translate it.
+
+```bash
+npm install
+npm run dev       # local Worker preview
+npm run deploy    # deploy to your Cloudflare account
+```
+
+See [`docs/cloudflare-deployment.md`](docs/cloudflare-deployment.md) for bindings, API routes, data sourcing, licensing notes, and production hardening.
 
 ## What this is
 
@@ -233,3 +291,7 @@ tools/               build_site.py · build_devanagari_doc.py · build_full_set_
 ## Licence
 
 MIT. The vocabulary and grammar notes are written for this project; the Unicode facts follow the Unicode Standard.
+
+## Data and quality boundaries
+
+Wikipedia is useful for concepts, terminology, multilingual article links and language metadata, but it is not a complete bilingual dictionary and article text is not automatically aligned translation training data. The included importer collects public Wikimedia language/project metadata only. Google Translate's published language list can be used as a coverage benchmark, but its proprietary translation engine and private training data are not copied. The Worker currently advertises only the language codes explicitly mapped to the configured M2M100 model. Translation quality varies by pair and domain; human review remains important.
