@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "en",
+  "module": "pronouns",
+  "status": "research_seeded",
+  "purpose": "Personal, demonstrative, interrogative, relative, reflexive and honorific pronouns.",
+  "records": [
+    {
+      "feature": "pronoun_system",
+      "value": "subject, object, possessive and reflexive forms",
+      "verification": "full person/number/case/politeness paradigms and examples pending"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/English_grammar"
+  ]
+}

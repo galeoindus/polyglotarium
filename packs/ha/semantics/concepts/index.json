@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ha",
+  "module": "concepts",
+  "status": "research_seeded",
+  "purpose": "Concept IDs, semantic roles, lexical relations, polysemy and entailment.",
+  "records": [
+    {
+      "feature": "concept_alignment",
+      "value": "Use stable language-neutral concept IDs; distinguish senses and grammatical constructions; never equate words solely by spelling.",
+      "verification": "architecture rule; language-specific lexicalizations and semantic roles to be populated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hausa_language"
+  ]
+}

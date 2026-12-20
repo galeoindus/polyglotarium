@@ -1,0 +1,41 @@
+{
+  "language_code": "sw",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "The Swahili grammar article describes a Bantu-style noun-class system with concord across nouns, adjectives and verbs. Verbs use prefixes for subject, tense and other features, and derivational suffixes can express causative/passive meanings. The general word order is SVO, while noun-class agreement is central to sentence structure.",
+  "grammar_features": {
+    "word_order": "SVO",
+    "gender": "noun classes rather than masculine/feminine gender",
+    "number": "class pairs often distinguish singular/plural",
+    "case": "grammatical relations mainly via word order/prepositions and verb concord",
+    "verbs": "subject/tense/object markers and derivational extensions",
+    "adpositions": "prepositions",
+    "pronouns": "person forms with noun-class agreement elsewhere",
+    "notes": [
+      "Noun-class concord needs a first-class feature matrix.",
+      "Verb templates encode subject, tense/aspect, object and extensions."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Swahili grammar",
+      "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://sw.wikipedia.org/wiki/Sarufi_ya_Kiswahili",
+      "language": "sw",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "empty_page",
+    "note": "The queried Swahili-language grammar title returned no article text; use specialist Swahili grammars and corpora before adding rules."
+  }
+}

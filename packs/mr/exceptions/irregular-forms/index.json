@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "mr",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Noun gender influences inflection and agreement.",
+        "Adjectives may be declinable or indeclinable.",
+        "Sanskrit-derived tatsama vocabulary has specific usage patterns."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Marathi_grammar"
+  ]
+}

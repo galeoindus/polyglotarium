@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "kn",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "person, proximity and formality",
+      "notes": [
+        "Old, Middle and Modern Kannada should not be combined blindly.",
+        "Historical grammatical treatises are a language-specific resource for the pack."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ"
+  ]
+}

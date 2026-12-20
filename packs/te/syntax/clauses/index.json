@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "te",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SOV",
+        "notes": [
+          "Sandhi must be modelled as a separate rule layer.",
+          "Historical and modern grammatical descriptions must be distinguished."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://te.wikipedia.org/wiki/తెలుగు_వ్యాకరణం"
+  ]
+}

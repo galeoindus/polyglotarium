@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "te",
+  "module": "script",
+  "status": "research_seeded",
+  "purpose": "Script inventory, graphemes, syllabaries, characters and orthographic units.",
+  "records": [
+    {
+      "feature": "writing_system",
+      "value": "Telugu",
+      "script_codes": [
+        "Telu"
+      ],
+      "scripts": [
+        {
+          "id": "Telu",
+          "name": "Telugu",
+          "direction": "ltr",
+          "status": "profile_seed"
+        }
+      ],
+      "verification": "script names are registry-level; full grapheme inventory not exhaustively encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://te.wikipedia.org/wiki/తెలుగు_వ్యాకరణం"
+  ]
+}

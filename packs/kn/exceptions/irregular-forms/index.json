@@ -1,0 +1,21 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "kn",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Old, Middle and Modern Kannada should not be combined blindly.",
+        "Historical grammatical treatises are a language-specific resource for the pack."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ"
+  ]
+}

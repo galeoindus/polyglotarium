@@ -1,4 +1,6 @@
-# Architecture
+# English–Hindi reference-engine architecture
+
+> This document explains the existing bounded English ⇄ Hindi rule engine only. The 29-language pack structure, universal concept layer, source provenance and readiness policy are documented in [architecture-v5.md](architecture-v5.md).
 
 How a sentence gets from one language to the other, and why each step is where it is.
 
@@ -138,7 +140,7 @@ Two details that are easy to get wrong and are handled here:
 
 ## 6. Testing
 
-81 tests, no external dependencies:
+126 automated tests, no runtime translation service dependency:
 
 | File | What it pins down |
 |---|---|

@@ -1,0 +1,161 @@
+{
+  "schema": "polyglot.pack-coverage/1",
+  "language": "ta",
+  "overall_status": "research_scaffold",
+  "modules_total": 29,
+  "modules": [
+    {
+      "key": "identity",
+      "path": "identity/language-profile/index.json",
+      "status": "profile_seeded"
+    },
+    {
+      "key": "script",
+      "path": "script/alphabet-system/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "phonology",
+      "path": "phonology/phonemes/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "prosody",
+      "path": "phonology/prosody/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "pronunciation",
+      "path": "pronunciation/rules/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "orthography",
+      "path": "orthography/normalization/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "lexicon",
+      "path": "lexicon/headwords/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "senses",
+      "path": "lexicon/senses/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "multiword",
+      "path": "lexicon/multiword/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "idioms",
+      "path": "lexicon/idioms/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "noun_morphology",
+      "path": "morphology/nouns/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "verb_morphology",
+      "path": "morphology/verbs/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "derivation",
+      "path": "morphology/derivation/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "parts_of_speech",
+      "path": "grammar/parts-of-speech/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "pronouns",
+      "path": "grammar/pronouns/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "function_words",
+      "path": "grammar/particles-and-function-words/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "word_order",
+      "path": "syntax/word-order/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "clauses",
+      "path": "syntax/clauses/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "concepts",
+      "path": "semantics/concepts/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "pragmatics",
+      "path": "pragmatics/registers/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "named_entities",
+      "path": "entities/named-entities/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "numerals",
+      "path": "numbers/numerals-dates/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "dialects",
+      "path": "dialects/varieties/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "generation",
+      "path": "generation/sentence-generation/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "transfer",
+      "path": "translation/transfer-rules/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "exceptions",
+      "path": "exceptions/irregular-forms/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "evaluation",
+      "path": "evaluation/test-cases/index.json",
+      "status": "not_curated"
+    },
+    {
+      "key": "sources",
+      "path": "sources/wikipedia-and-references/index.json",
+      "status": "research_seeded"
+    },
+    {
+      "key": "coverage",
+      "path": "coverage/completeness/index.json",
+      "status": "research_seeded"
+    }
+  ],
+  "research_seeded_modules": 19,
+  "modules_curated": 0,
+  "translation_enabled": false,
+  "limits": [
+    "Research-seeded facts are summaries, not full inflectional paradigms or a complete grammar.",
+    "Existing English-Hindi engine is bounded and does not imply broad language coverage.",
+    "No pack is marked complete based solely on a Wikipedia article."
+  ]
+}

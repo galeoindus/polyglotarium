@@ -1,0 +1,32 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "de",
+  "module": "identity",
+  "status": "profile_seeded",
+  "purpose": "Language identity, standard varieties, scripts and locale profile.",
+  "records": [
+    {
+      "feature": "language_identity",
+      "value": {
+        "language_code": "de",
+        "name": "German",
+        "native_name": "Deutsch",
+        "bcp47": "de",
+        "script_name": "Latin",
+        "iso_15924": "Latn",
+        "script_codes": [
+          "Latn"
+        ],
+        "language_family": "Indo-European / Germanic",
+        "varieties": [],
+        "standard_variety": "To be specified and reviewed.",
+        "direction": "ltr"
+      },
+      "verification": "registry seed; codes/scripts/varieties require language expert review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/German_grammar"
+  ]
+}

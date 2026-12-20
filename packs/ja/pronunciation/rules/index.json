@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ja",
+  "module": "pronunciation",
+  "status": "research_seeded",
+  "purpose": "Grapheme-to-phoneme, pronunciation variants and phonetic realization.",
+  "records": [
+    {
+      "feature": "pronunciation_coverage",
+      "value": "Grapheme-to-phoneme correspondences and dialect variants require a reviewed pronunciation corpus.",
+      "verification": "not_curated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Japanese_grammar"
+  ]
+}

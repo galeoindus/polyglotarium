@@ -1,0 +1,100 @@
+{
+  "schema": "polyglot.language-profile/2",
+  "status": "research_scaffold",
+  "identity": {
+    "language_code": "id",
+    "name": "Indonesian",
+    "native_name": "Bahasa Indonesia",
+    "bcp47": "id",
+    "script_name": "Latin",
+    "iso_15924": "Latn",
+    "script_codes": [
+      "Latn"
+    ],
+    "language_family": "Austronesian",
+    "varieties": [],
+    "standard_variety": "To be specified and reviewed.",
+    "direction": "ltr"
+  },
+  "orthography": {
+    "scripts": [
+      {
+        "id": "Latn",
+        "name": "Latin",
+        "direction": "ltr",
+        "status": "profile_seed"
+      }
+    ],
+    "direction": "ltr",
+    "normalization": {
+      "unicode": "NFC",
+      "notes": [
+        "Apply language-specific normalization only after orthographic review.",
+        "Preserve diacritics, tone marks, combining signs and meaningful script distinctions."
+      ]
+    }
+  },
+  "typology": {
+    "word_order": "SVO",
+    "morphology_type": "agglutinative/analytic",
+    "adposition": "unknown_pending_detail",
+    "alignment": "unknown_pending_detail",
+    "head_direction": "unknown_pending_detail",
+    "notes": [
+      "Do not conflate Indonesian and Malaysian Malay.",
+      "Voice/di- and meN- morphology and affix allomorphy need separate rules.",
+      "Reduplication can mark plurality, distribution or lexical meaning."
+    ]
+  },
+  "grammar_categories": {
+    "gender": {
+      "status": "research_seeded",
+      "summary": "no grammatical gender"
+    },
+    "number": {
+      "status": "research_seeded",
+      "summary": "plural often contextual/reduplicative; numerals and classifiers vary"
+    },
+    "case": {
+      "status": "research_seeded",
+      "summary": "no inflectional noun case system"
+    },
+    "tense_aspect_mood": {
+      "status": "research_seeded",
+      "summary": "affixes and voice; tense/aspect largely analytic"
+    }
+  },
+  "syntax": {
+    "canonical_word_order": "SVO",
+    "adpositions": "prepositions",
+    "pronouns": "person and social/register distinctions",
+    "notes": [
+      "Do not conflate Indonesian and Malaysian Malay.",
+      "Voice/di- and meN- morphology and affix allomorphy need separate rules.",
+      "Reduplication can mark plurality, distribution or lexical meaning."
+    ]
+  },
+  "pragmatics": {
+    "registers": [],
+    "politeness": "research_seeded; full paradigms pending",
+    "honorifics": "research_seeded; full paradigms pending"
+  },
+  "coverage": {
+    "overall": "research_scaffold",
+    "modules_total": 29,
+    "modules_with_source_notes": 4,
+    "modules_curated": 0,
+    "note": "Source-derived profile notes are not equivalent to a translation-ready language pack."
+  },
+  "provenance": {
+    "sources": [
+      "https://en.wikipedia.org/wiki/Malay_grammar",
+      "https://id.wikipedia.org/wiki/Tata_bahasa_Melayu"
+    ],
+    "last_reviewed": "2026-12-20",
+    "licensing_notes": [
+      "Paraphrase source facts and cite article URLs; do not bulk-copy Wikipedia text.",
+      "Retain contributors/license/attribution and review article quality notices."
+    ]
+  }
+}

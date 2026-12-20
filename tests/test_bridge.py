@@ -58,10 +58,10 @@ class RegistryTests(unittest.TestCase):
         for row in data["languages"]:
             self.assertIn(row["status"], ("complete", "template", "planned"))
 
-    def test_english_pack_is_a_bridge_pack(self):
+    def test_english_pack_is_curated(self):
         manifest = json.loads((ROOT / "packs" / "en" / "pack.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["status"], "bridge")
-        self.assertEqual(manifest["script"], "Latin")
+        self.assertIn(manifest["status"], ("bridge", "partial_curated"))
+        self.assertEqual(manifest["code"], "en")
 
     def test_bridge_reports_its_packs(self):
         status = BRIDGE.status()

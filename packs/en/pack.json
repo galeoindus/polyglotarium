@@ -1,32 +1,40 @@
 {
- "schema": "polyglot.pack/1",
- "code": "en",
- "name": "English",
- "native_name": "English",
- "script": "Latin",
- "direction": "ltr",
- "script_file": "script/latin.json",
- "lexicon": {
-  "en-concepts": "lexicon/en-concepts.json"
- },
- "concepts": "../../data/concepts.json",
- "grammar": {
-  "pronouns": "grammar/pronouns.json",
-  "rules": "grammar/rules.json"
- },
- "capabilities": {
-  "concepts": true,
-  "translate": [
-   "en-hi",
-   "hi-en"
-  ]
- },
- "limits": [
-  "English is the bridge language: its lexicon points at concept ids, and the syntax lives in the shared transfer modules."
- ],
- "sources": [
-  "Word list: the English side of packs/hi/lexicon/en-hi.json."
- ],
- "status": "bridge",
- "note": "The English side of the concept layer. Its words point at concept ids; the syntax lives in the shared transfer modules, so the two packs cannot disagree about meaning."
+  "schema": "polyglot.pack/3",
+  "code": "en",
+  "name": "English",
+  "native_name": "English",
+  "iso_639_1": "en",
+  "iso_639_3": "eng",
+  "bcp47": "en",
+  "status": "partial_curated",
+  "profile": "language-profile.json",
+  "knowledge_files": {
+    "lexicon": "knowledge/lexemes.json",
+    "senses": "knowledge/senses.json",
+    "phrases": "knowledge/phrases.json",
+    "idioms": "knowledge/idioms.json",
+    "examples": "knowledge/examples.json",
+    "grammar": "knowledge/grammar.json",
+    "script": "knowledge/script.json",
+    "evaluation": "knowledge/evaluation.json"
+  },
+  "external_links": {
+    "wikipedia": "https://en.wikipedia.org/",
+    "wiktionary": "https://en.wiktionary.org/",
+    "wikidata": "https://www.wikidata.org/",
+    "cldr": "https://www.unicode.org/cldr/"
+  },
+  "notes": [
+    "English is a partial profile pack in this release; its source-language lexicon is not yet independently complete.",
+    "Full grammar and lexicon curation is pending; research seed is not a complete pack."
+  ],
+  "architecture": "../../data/language-pack-architecture.json",
+  "wikipedia_sources": {
+    "primary_article": "https://en.wikipedia.org/wiki/English_grammar",
+    "primary_article_language": "en",
+    "additional_edition_article": null,
+    "additional_edition_language": null,
+    "english_reference": null
+  },
+  "translation_enabled": true
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "gu",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "person, formality and inclusive/exclusive distinctions need finer review",
+      "notes": [
+        "Noun gender and case endings affect agreement/declension.",
+        "Do not infer Gujarati rules from Hindi merely because both are Indo-Aryan."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Gujarati_grammar"
+  ]
+}

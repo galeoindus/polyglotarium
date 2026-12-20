@@ -1,0 +1,19 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "bho",
+  "module": "verb_morphology",
+  "status": "research_seeded",
+  "purpose": "Verb roots, conjugation, tense, aspect, mood, voice and agreement.",
+  "records": [
+    {
+      "feature": "verbal_categories",
+      "value": "unverified",
+      "agreement": "see language-specific pronoun and grammar notes",
+      "verification": "TAM paradigms and person/number/gender agreement tables remain to be encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Bhojpuri_language"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "language_code": "fa",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "Persian grammar is described as comparatively analytic and without grammatical gender. Standard word order is SOV; definite articles are generally absent, plural nouns often use -hâ, object marking uses râ, and verbs employ prefixes/suffixes for tense and person. Personal pronouns may be omitted when recoverable from verb morphology.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "no grammatical gender",
+    "number": "singular, plural",
+    "case": "object marker râ; no broad noun declension system",
+    "verbs": "past/imperfect/future and person marking through prefixes/suffixes",
+    "adpositions": "prepositions",
+    "pronouns": "gender-neutral, often omitted when recoverable",
+    "notes": [
+      "Ezafe links noun phrases and must be represented in syntax.",
+      "Colloquial and formal Persian differ in phonology and morphology.",
+      "Perso-Arabic orthography normalization must preserve meaningful distinctions."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Persian grammar",
+      "url": "https://en.wikipedia.org/wiki/Persian_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://fa.wikipedia.org/wiki/دستور_زبان_فارسی",
+      "language": "fa",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Persian-language grammar article describes SOV order, lack of grammatical gender, noun and verb grammar and word formation."
+  }
+}

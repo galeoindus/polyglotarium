@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "id",
+  "module": "phonology",
+  "status": "not_curated",
+  "purpose": "Phoneme inventory, allophones, distinctive features and phonotactics.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Malay_grammar"
+  ]
+}

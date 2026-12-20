@@ -1,0 +1,41 @@
+{
+  "language_code": "ta",
+  "retrieved": "2026-12-20",
+  "source_status": "native and English grammar articles; English article has original-research notice",
+  "wikipedia_summary": "Tamil Wikipedia describes traditional grammar through eḻuttu (letters), sol (words), poruḷ (meaning/content), yāppu (prosodic/poetic structure) and aṇi (rhetorical ornament), while also distinguishing literary, musical and dramatic Tamil. The English article describes Tamil as agglutinative with noun/verb inflection and a typical SOV pattern. The English article carries an original-research warning, so claims need corroboration.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "traditional rational/non-rational and person distinctions; detailed modern analysis needed",
+    "number": "singular, plural",
+    "case": "case suffixes",
+    "verbs": "suffixal marking for tense, mood, person/number and other categories",
+    "adpositions": "postpositions/case suffixes",
+    "pronouns": "person and honorific/social distinctions",
+    "notes": [
+      "Literary and spoken Tamil require separate variety profiles.",
+      "Do not collapse traditional grammar categories into modern linguistic categories without mapping.",
+      "Corroborate Wikipedia claims against scholarly grammars due to article notice."
+    ]
+  },
+  "sources": [
+    {
+      "title": "தமிழ் இலக்கணம்",
+      "url": "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்",
+      "language": "ta",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Additional English Wikipedia grammar article",
+      "url": "https://en.wikipedia.org/wiki/Tamil_grammar",
+      "language": "en",
+      "purpose": "secondary grammar overview",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found_with_quality_notice",
+    "note": "Tamil-language article presents traditional categories eḻuttu, sol, poruḷ, yāppu and aṇi; English article carried an original-research warning."
+  }
+}

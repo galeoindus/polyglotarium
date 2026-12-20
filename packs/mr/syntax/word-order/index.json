@@ -1,0 +1,19 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "mr",
+  "module": "word_order",
+  "status": "research_seeded",
+  "purpose": "Canonical order, constituent movement, phrase heads and information structure.",
+  "records": [
+    {
+      "feature": "canonical_word_order",
+      "value": "SOV",
+      "evidence": "Wikipedia grammar summary",
+      "verification": "needs linguistic review; constituent movement and clause-specific order are not yet encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Marathi_grammar"
+  ]
+}

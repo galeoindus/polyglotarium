@@ -222,8 +222,8 @@ class Pack:
         for key in REQUIRED_MANIFEST_KEYS:
             if key not in self.manifest:
                 problems.append(f"manifest: missing '{key}'")
-        if self.manifest.get("schema") != "polyglot.pack/1":
-            problems.append("manifest: schema must be 'polyglot.pack/1'")
+        if self.manifest.get("schema") not in ("polyglot.pack/1", "polyglot.pack/2", "polyglot.pack/3"):
+            problems.append("manifest: schema must be polyglot.pack/1, /2 or /3")
         if not self.manifest.get("script_file"):
             problems.append("manifest: no script_file")
         else:

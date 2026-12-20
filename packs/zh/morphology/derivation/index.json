@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "zh",
+  "module": "derivation",
+  "status": "research_seeded",
+  "purpose": "Affixes, compounding, reduplication, derivation and allomorphy.",
+  "records": [
+    {
+      "feature": "word_formation",
+      "value": "analytic/isolating",
+      "verification": "typological overview only; productive affix, compounding and reduplication inventories pending"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Chinese_grammar"
+  ]
+}

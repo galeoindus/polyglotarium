@@ -1,0 +1,41 @@
+{
+  "language_code": "ha",
+  "retrieved": "2026-12-20",
+  "source_status": "no dedicated grammar article found",
+  "wikipedia_summary": "The queried Hausa grammar title has no dedicated Wikipedia article; the source route points to general Hausa-language information instead. This does not substantiate a full grammar description. The pack therefore records the writing traditions and family identity only as initial metadata and leaves grammar features explicitly unverified pending specialist sources.",
+  "grammar_features": {
+    "word_order": "unverified",
+    "gender": "unverified",
+    "number": "unverified",
+    "case": "unverified",
+    "verbs": "unverified",
+    "adpositions": "unverified",
+    "pronouns": "unverified",
+    "notes": [
+      "No dedicated Hausa grammar article was available at the queried Wikipedia title.",
+      "Do not populate a translator rule set from generic Chadic typology; obtain Hausa-specific grammars and native review."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Hausa language",
+      "url": "https://en.wikipedia.org/wiki/Hausa_language",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://ha.wikipedia.org/",
+      "language": "ha",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "no dedicated grammar article found"
+    }
+  ],
+  "native_article_audit": {
+    "status": "no_dedicated_grammar_article",
+    "note": "The Hausa Wikipedia homepage was accessible, but no Hausa grammar article was found at the queried title."
+  }
+}

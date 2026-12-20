@@ -1,0 +1,40 @@
+{
+  "language_code": "te",
+  "retrieved": "2026-12-20",
+  "source_status": "native and English grammar articles available",
+  "wikipedia_summary": "Telugu Wikipedia records historical grammar works including Āndhraśabdacintāmaṇi and Bāla-vyākaraṇam. The English grammar article describes Telugu as agglutinative, generally SOV, with person, tense, case and number expressed through nominal and verbal inflection and with sandhi rules.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "grammatical gender/person classes need detailed verification",
+    "number": "singular, plural",
+    "case": "case suffixes",
+    "verbs": "person, tense and other features expressed by suffixes",
+    "adpositions": "postpositions/case suffixes",
+    "pronouns": "person and number; agreement requires paradigm tables",
+    "notes": [
+      "Sandhi must be modelled as a separate rule layer.",
+      "Historical and modern grammatical descriptions must be distinguished."
+    ]
+  },
+  "sources": [
+    {
+      "title": "తెలుగు వ్యాకరణం",
+      "url": "https://te.wikipedia.org/wiki/తెలుగు_వ్యాకరణం",
+      "language": "te",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Additional English Wikipedia grammar article",
+      "url": "https://en.wikipedia.org/wiki/Telugu_grammar",
+      "language": "en",
+      "purpose": "secondary grammar overview",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Telugu-language page records traditional grammar works and links to letters, words and sentence structure."
+  }
+}

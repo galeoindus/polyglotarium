@@ -1,0 +1,41 @@
+{
+  "language_code": "fr",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article; citation-needed notice",
+  "wikipedia_summary": "French grammar describes noun/pronoun gender and number, verb conjugation for mood, tense, aspect and voice, determiner/article systems, adjective agreement, prepositions, pronouns, negation and question formation. The English Wikipedia page carries a request for more citations, so individual claims need corroboration.",
+  "grammar_features": {
+    "word_order": "SVO",
+    "gender": "masculine, feminine",
+    "number": "singular, plural",
+    "case": "limited case marking, mainly pronouns",
+    "verbs": "tense, mood, aspect, voice and person/number agreement",
+    "adpositions": "prepositions",
+    "pronouns": "subject, object, stressed, clitic and relative forms",
+    "notes": [
+      "Clitic order and liaison/orthographic silence matter for generation and pronunciation.",
+      "Spoken and written usage differ in negation and pronoun patterns."
+    ]
+  },
+  "sources": [
+    {
+      "title": "French grammar",
+      "url": "https://en.wikipedia.org/wiki/French_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://fr.wikipedia.org/wiki/Grammaire_de_la_langue_française",
+      "language": "fr",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article; citation-needed notice"
+    }
+  ],
+  "native_article_audit": {
+    "status": "no_article_at_queried_title",
+    "note": "The queried French-language grammar title had no article; the English article has maintenance/citation caveats."
+  }
+}

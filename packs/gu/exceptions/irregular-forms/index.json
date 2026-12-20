@@ -1,0 +1,21 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "gu",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Noun gender and case endings affect agreement/declension.",
+        "Do not infer Gujarati rules from Hindi merely because both are Indo-Aryan."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Gujarati_grammar"
+  ]
+}

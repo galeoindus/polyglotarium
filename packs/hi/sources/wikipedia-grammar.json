@@ -1,0 +1,49 @@
+{
+  "language_code": "hi",
+  "retrieved": "2026-12-20",
+  "source_status": "native article available; reviewed as a starting source",
+  "wikipedia_summary": "हिन्दी व्याकरण के स्थानीय लेख में वर्ण विचार, शब्द विचार, वाक्य विचार और छन्द विचार जैसे अध्ययन-खंड बताए गए हैं। इसमें ध्वनि/वर्ण, शब्द-भेद और वाक्य-रचना शामिल हैं। अंग्रेज़ी विकिपीडिया का संबंधित लेख Hindi grammar से Hindustani grammar पर redirect होता है; इसलिए हिन्दी-विशिष्ट नियमों के लिए स्थानीय लेख और स्वतंत्र भाषावैज्ञानिक समीक्षा दोनों आवश्यक हैं।",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "masculine, feminine",
+    "number": "singular, plural",
+    "case": "oblique and postpositional marking; ergative pattern in perfective clauses",
+    "verbs": "habitual, progressive, perfective, tense and mood expressed through verb complexes",
+    "adpositions": "postpositions",
+    "pronouns": "person, number, politeness and oblique forms",
+    "notes": [
+      "Hindi has grammatical gender and agreement in many predicate/adjective constructions.",
+      "Perfective transitive clauses commonly show ergative subject marking (ने) with agreement patterns depending on the object.",
+      "Respect and politeness affect pronoun and verb selection."
+    ]
+  },
+  "sources": [
+    {
+      "title": "हिन्दी व्याकरण",
+      "url": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://hi.wikipedia.org/wiki/हिन्दी_व्याकरण",
+      "language": "hi",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "native article available; reviewed as a starting source"
+    },
+    {
+      "title": "Additional English Wikipedia grammar article",
+      "url": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "language": "en",
+      "purpose": "secondary grammar overview",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Hindi-language grammar article outlines varṇa, word, sentence and prosody/poetic grammar sections."
+  }
+}

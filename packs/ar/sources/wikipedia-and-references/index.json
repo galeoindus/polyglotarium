@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ar",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://en.wikipedia.org/wiki/Arabic_grammar",
+        "additional": "https://ar.wikipedia.org/wiki/نحو_عربي",
+        "source_quality": "dedicated article available; dialect scope must be explicit"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Arabic_grammar"
+  ]
+}

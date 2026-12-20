@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "en",
+  "module": "named_entities",
+  "status": "not_curated",
+  "purpose": "People, places, organizations, transliterations and entity aliases.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/English_grammar"
+  ]
+}

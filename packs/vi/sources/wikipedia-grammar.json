@@ -1,0 +1,41 @@
+{
+  "language_code": "vi",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "Vietnamese grammar is analytic, usually SVO and topic-prominent, with verb serialization, head-initial phrase structure and noun classifiers. Grammatical relations are expressed mainly through word combinations and particles rather than inflectional affixes; pronoun choice reflects social relationships.",
+  "grammar_features": {
+    "word_order": "SVO; topic-prominent restructuring",
+    "gender": "no grammatical gender",
+    "number": "not obligatorily marked on nouns",
+    "case": "no noun case inflection",
+    "verbs": "little/no inflection; tense/aspect conveyed by particles and context",
+    "adpositions": "prepositions/coverbs",
+    "pronouns": "kinship and social relationship terms strongly shape address",
+    "notes": [
+      "Tone marks are essential in orthography.",
+      "Classifier selection and serial verbs require structured data."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Vietnamese grammar",
+      "url": "https://en.wikipedia.org/wiki/Vietnamese_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://vi.wikipedia.org/wiki/Ngữ_pháp_tiếng_Việt",
+      "language": "vi",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Vietnamese-language article details word classes, phrase and sentence structure, particles, pronouns and active/passive patterns."
+  }
+}

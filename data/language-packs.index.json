@@ -1,0 +1,272 @@
+{
+  "schema": "polyglot.pack-index/2",
+  "updated": "2026-12-20",
+  "registered_languages": 29,
+  "translation_ready_languages": [
+    "en",
+    "hi"
+  ],
+  "packs": [
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "status": "partial_curated",
+      "profile": "/packs/hi/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "translationEnabled": true
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "status": "partial_curated",
+      "profile": "/packs/en/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/English_grammar",
+      "translationEnabled": true
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "status": "research_scaffold",
+      "profile": "/packs/ur/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "status": "scaffold_with_legacy_data",
+      "profile": "/packs/mr/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Marathi_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "status": "research_scaffold",
+      "profile": "/packs/bn/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Bengali_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ",
+      "status": "research_scaffold",
+      "profile": "/packs/pa/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Punjabi_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "nativeName": "ગુજરાતી",
+      "status": "research_scaffold",
+      "profile": "/packs/gu/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Gujarati_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri",
+      "nativeName": "भोजपुरी",
+      "status": "research_scaffold",
+      "profile": "/packs/bho/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Bhojpuri_language",
+      "translationEnabled": false
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "nativeName": "नेपाली",
+      "status": "research_scaffold",
+      "profile": "/packs/ne/language-profile.json",
+      "grammarSource": "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण",
+      "translationEnabled": false
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "nativeName": "संस्कृतम्",
+      "status": "research_scaffold",
+      "profile": "/packs/sa/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Sanskrit_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "status": "research_scaffold",
+      "profile": "/packs/ta/language-profile.json",
+      "grammarSource": "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்",
+      "translationEnabled": false
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "status": "research_scaffold",
+      "profile": "/packs/te/language-profile.json",
+      "grammarSource": "https://te.wikipedia.org/wiki/తెలుగు_వ్యాకరణం",
+      "translationEnabled": false
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "status": "research_scaffold",
+      "profile": "/packs/kn/language-profile.json",
+      "grammarSource": "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ",
+      "translationEnabled": false
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "status": "research_scaffold",
+      "profile": "/packs/ml/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Malayalam_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "status": "research_scaffold",
+      "profile": "/packs/es/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Spanish_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "status": "research_scaffold",
+      "profile": "/packs/fr/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/French_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "status": "research_scaffold",
+      "profile": "/packs/pt/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Portuguese_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "status": "research_scaffold",
+      "profile": "/packs/de/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/German_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "status": "research_scaffold",
+      "profile": "/packs/ru/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Russian_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "zh",
+      "name": "Mandarin Chinese",
+      "nativeName": "中文",
+      "status": "research_scaffold",
+      "profile": "/packs/zh/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Chinese_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "status": "research_scaffold",
+      "profile": "/packs/ja/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Japanese_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "nativeName": "한국어",
+      "status": "research_scaffold",
+      "profile": "/packs/ko/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Korean_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "status": "research_scaffold",
+      "profile": "/packs/ar/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Arabic_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "status": "research_scaffold",
+      "profile": "/packs/tr/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Turkish_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "status": "research_scaffold",
+      "profile": "/packs/vi/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Vietnamese_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "status": "research_scaffold",
+      "profile": "/packs/id/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Malay_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "nativeName": "فارسی",
+      "status": "research_scaffold",
+      "profile": "/packs/fa/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Persian_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "sw",
+      "name": "Swahili",
+      "nativeName": "Kiswahili",
+      "status": "research_scaffold",
+      "profile": "/packs/sw/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Swahili_grammar",
+      "translationEnabled": false
+    },
+    {
+      "code": "ha",
+      "name": "Hausa",
+      "nativeName": "Harshen Hausa",
+      "status": "research_scaffold",
+      "profile": "/packs/ha/language-profile.json",
+      "grammarSource": "https://en.wikipedia.org/wiki/Hausa_language",
+      "translationEnabled": false
+    }
+  ]
+}

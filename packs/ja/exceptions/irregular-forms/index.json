@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ja",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Particles and their scope need explicit entries.",
+        "Honorific/humble/polite registers affect verbs and vocabulary.",
+        "Kana and kanji segmentation plus pitch accent are separate layers."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Japanese_grammar"
+  ]
+}

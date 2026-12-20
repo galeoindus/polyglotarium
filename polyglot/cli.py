@@ -173,17 +173,26 @@ def cmd_stats(args) -> int:
 def cmd_validate(args) -> int:
     packs = [args.pack] if args.pack else [p.name for p in sorted(PACK_ROOT.iterdir()) if (p / "pack.json").exists()]
     failed = False
+    skipped = []
     for code in packs:
         manifest_path = PACK_ROOT / code / "pack.json"
-        status = ""
+        manifest = {}
         if manifest_path.exists():
-            status = json.loads(manifest_path.read_text(encoding="utf-8")).get("status", "")
-        if status == "bridge":
-            print(f"{code}: bridge pack — words point at concept ids, nothing to validate here")
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                failed = True
+                print(f"{code}: manifest is not valid JSON")
+                continue
+        status = manifest.get("status", "")
+        # a research scaffold has no lexicon or script yet: it is a plan, not a pack
+        if not manifest.get("script_file") or status in ("scaffold", "research_scaffold",
+                                                         "template", "bridge"):
+            skipped.append(code)
             continue
         pack = Pack.load(code)
         if pack.is_template:
-            print(f"{code}: template — structure only, nothing to validate")
+            skipped.append(code)
             continue
         problems = pack.validate()
         if problems:
@@ -194,6 +203,8 @@ def cmd_validate(args) -> int:
         else:
             print(f"{code}: ok — {pack.stats()['lexicon']['entries']} entries, "
                   f"{pack.inventory.counts()['consonants']} consonants")
+    if skipped:
+        print(f"{len(skipped)} scaffold(s) skipped (no lexicon yet): {', '.join(skipped)}")
     return 1 if failed else 0
 
 
@@ -223,16 +234,13 @@ def cmd_demo(args) -> int:
 
 def cmd_bridge(args) -> int:
     bridge = ConceptBridge()
-    text = " ".join(args.text)
-    result = bridge.translate(text, args.src, args.tgt)
+    result = bridge.translate(" ".join(args.text), args.src, args.tgt)
     if args.json:
         print(json.dumps(result.as_dict(), ensure_ascii=False, indent=2))
         return 0
     print(result.text)
     if result.coverage < 1.0:
         print(f"  coverage {result.coverage:.0%} · unknown: {', '.join(result.unknown)}", file=sys.stderr)
-    if result.note:
-        print(f"  {result.note}", file=sys.stderr)
     return 0
 
 
@@ -244,13 +252,12 @@ def cmd_languages(args) -> int:
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
-    print(f"{'code':<6}{'language':<20}{'script':<16}{'speakers':>10}  status")
+    print(f"{'code':<6}{'language':<22}{'script':<18}{'speakers':>10}  status")
     for row in rows:
         speakers = f"{row['native_speakers_millions']}M" if row.get("native_speakers_millions") else "—"
-        print(f"{row['code']:<6}{row['name']:<20}{row['script']:<16}{speakers:>10}  {row['status']}")
+        print(f"{row['code']:<6}{row['name']:<22}{row['script']:<18}{speakers:>10}  {row['status']}")
     status = bridge.status()
-    print(f"\n{status['languages']} languages · {status['with_pack']} with a pack · "
-          f"{status['concepts']} concepts")
+    print(f"\n{status['languages']} languages · {status['with_pack']} with a pack · {status['concepts']} concepts")
     return 0
 
 
@@ -263,10 +270,9 @@ def cmd_concepts(args) -> int:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
     for row in rows[: args.limit]:
-        langs = bridge.by_concept.get(row["id"], {})
-        forms = "  ".join(f"{code}:{(rows_[0].get('hi') or rows_[0].get('en'))}"
-                          for code, rows_ in langs.items())
-        print(f"{row['id']:<24} {forms}")
+        forms = bridge.by_concept.get(row["id"], {})
+        text = "  ".join(f"{code}:{(rows_[0].get('hi') or rows_[0].get('en'))}" for code, rows_ in forms.items())
+        print(f"{row['id']:<24} {text}")
     print(f"\n{len(rows)} concepts")
     return 0
 
@@ -480,7 +486,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_bridge)
 
     p = sub.add_parser("languages", help="the language registry and its status")
-    p.add_argument("--status", choices=["complete", "template", "planned"])
+    p.add_argument("--status", choices=["complete", "partial_curated", "scaffold", "research_scaffold", "planned"])
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_languages)
 

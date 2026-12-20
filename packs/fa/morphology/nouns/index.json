@@ -1,0 +1,20 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "fa",
+  "module": "noun_morphology",
+  "status": "research_seeded",
+  "purpose": "Noun classes, gender, number, case, declension and classifiers.",
+  "records": [
+    {
+      "feature": "noun_categories",
+      "gender": "no grammatical gender",
+      "number": "singular, plural",
+      "case": "object marker râ; no broad noun declension system",
+      "verification": "Wikipedia-derived summary; paradigms, suffix allomorphy and exceptions require review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Persian_grammar"
+  ]
+}

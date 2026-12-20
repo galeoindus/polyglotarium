@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ne",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण",
+        "additional": null,
+        "source_quality": "native and English grammar articles available"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण"
+  ]
+}

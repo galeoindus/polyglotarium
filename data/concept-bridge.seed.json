@@ -1,0 +1,349 @@
+{
+  "schema": "polyglot.concept-bridge/1",
+  "description": "Small authored demonstration set for concept-linked cross-language lookup. Not a production dictionary.",
+  "licensing": "Original project seed; independently review translations before production use.",
+  "concepts": [
+    {
+      "id": "polyglot:water",
+      "gloss_en": "water"
+    },
+    {
+      "id": "polyglot:book",
+      "gloss_en": "book"
+    },
+    {
+      "id": "polyglot:house",
+      "gloss_en": "house"
+    },
+    {
+      "id": "polyglot:language",
+      "gloss_en": "language"
+    },
+    {
+      "id": "polyglot:read",
+      "gloss_en": "read"
+    },
+    {
+      "id": "polyglot:go",
+      "gloss_en": "go"
+    },
+    {
+      "id": "polyglot:child",
+      "gloss_en": "child"
+    },
+    {
+      "id": "polyglot:good",
+      "gloss_en": "good"
+    },
+    {
+      "id": "polyglot:school",
+      "gloss_en": "school"
+    },
+    {
+      "id": "polyglot:friend",
+      "gloss_en": "friend"
+    }
+  ],
+  "lexicalizations": [
+    {
+      "concept_id": "polyglot:water",
+      "language": "en",
+      "lemma": "water",
+      "pos": "noun",
+      "gloss": "liquid essential for life",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:water",
+      "language": "hi",
+      "lemma": "पानी",
+      "pos": "noun",
+      "gloss": "liquid essential for life",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:water",
+      "language": "mr",
+      "lemma": "पाणी",
+      "pos": "noun",
+      "gloss": "liquid essential for life",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:book",
+      "language": "en",
+      "lemma": "book",
+      "pos": "noun",
+      "gloss": "written or printed work",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:book",
+      "language": "hi",
+      "lemma": "किताब",
+      "pos": "noun",
+      "gloss": "written or printed work",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:book",
+      "language": "mr",
+      "lemma": "पुस्तक",
+      "pos": "noun",
+      "gloss": "written or printed work",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:house",
+      "language": "en",
+      "lemma": "house",
+      "pos": "noun",
+      "gloss": "building used as a dwelling",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:house",
+      "language": "hi",
+      "lemma": "घर",
+      "pos": "noun",
+      "gloss": "building used as a dwelling",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:house",
+      "language": "mr",
+      "lemma": "घर",
+      "pos": "noun",
+      "gloss": "building used as a dwelling",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:language",
+      "language": "en",
+      "lemma": "language",
+      "pos": "noun",
+      "gloss": "system of communication",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:language",
+      "language": "hi",
+      "lemma": "भाषा",
+      "pos": "noun",
+      "gloss": "system of communication",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:language",
+      "language": "mr",
+      "lemma": "भाषा",
+      "pos": "noun",
+      "gloss": "system of communication",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:read",
+      "language": "en",
+      "lemma": "read",
+      "pos": "verb",
+      "gloss": "interpret written text",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:read",
+      "language": "hi",
+      "lemma": "पढ़ना",
+      "pos": "verb",
+      "gloss": "interpret written text",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:read",
+      "language": "mr",
+      "lemma": "वाचणे",
+      "pos": "verb",
+      "gloss": "interpret written text",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:go",
+      "language": "en",
+      "lemma": "go",
+      "pos": "verb",
+      "gloss": "move or travel to a place",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:go",
+      "language": "hi",
+      "lemma": "जाना",
+      "pos": "verb",
+      "gloss": "move or travel to a place",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:go",
+      "language": "mr",
+      "lemma": "जाणे",
+      "pos": "verb",
+      "gloss": "move or travel to a place",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:child",
+      "language": "en",
+      "lemma": "child",
+      "pos": "noun",
+      "gloss": "young human being",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:child",
+      "language": "hi",
+      "lemma": "बच्चा",
+      "pos": "noun",
+      "gloss": "young human being",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:child",
+      "language": "mr",
+      "lemma": "मूल",
+      "pos": "noun",
+      "gloss": "young human being",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:good",
+      "language": "en",
+      "lemma": "good",
+      "pos": "adjective",
+      "gloss": "having desirable qualities",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:good",
+      "language": "hi",
+      "lemma": "अच्छा",
+      "pos": "adjective",
+      "gloss": "having desirable qualities",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:good",
+      "language": "mr",
+      "lemma": "चांगला",
+      "pos": "adjective",
+      "gloss": "having desirable qualities",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:school",
+      "language": "en",
+      "lemma": "school",
+      "pos": "noun",
+      "gloss": "institution for education",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:school",
+      "language": "hi",
+      "lemma": "विद्यालय",
+      "pos": "noun",
+      "gloss": "institution for education",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:school",
+      "language": "mr",
+      "lemma": "शाळा",
+      "pos": "noun",
+      "gloss": "institution for education",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:friend",
+      "language": "en",
+      "lemma": "friend",
+      "pos": "noun",
+      "gloss": "person one knows and likes",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:friend",
+      "language": "hi",
+      "lemma": "दोस्त",
+      "pos": "noun",
+      "gloss": "person one knows and likes",
+      "confidence": 0.99,
+      "evidence": "project-authored seed; requires editorial review",
+      "source_id": "polyglotarium-seed-v1"
+    },
+    {
+      "concept_id": "polyglot:friend",
+      "language": "mr",
+      "lemma": "मित्र",
+      "pos": "noun",
+      "gloss": "person one knows and likes",
+      "confidence": 0.95,
+      "evidence": "project-authored seed; requires Marathi native-speaker review",
+      "source_id": "polyglotarium-seed-v1"
+    }
+  ]
+}

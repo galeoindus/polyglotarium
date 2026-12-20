@@ -1,0 +1,20 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "en",
+  "module": "noun_morphology",
+  "status": "research_seeded",
+  "purpose": "Noun classes, gender, number, case, declension and classifiers.",
+  "records": [
+    {
+      "feature": "noun_categories",
+      "gender": "no productive grammatical gender on common nouns; natural gender in pronouns",
+      "number": "singular, plural",
+      "case": "limited noun case; personal pronoun case and possessive marking",
+      "verification": "Wikipedia-derived summary; paradigms, suffix allomorphy and exceptions require review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/English_grammar"
+  ]
+}

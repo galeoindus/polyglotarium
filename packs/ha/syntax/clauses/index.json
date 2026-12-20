@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ha",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "unverified",
+        "notes": [
+          "No dedicated Hausa grammar article was available at the queried Wikipedia title.",
+          "Do not populate a translator rule set from generic Chadic typology; obtain Hausa-specific grammars and native review."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hausa_language"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ur",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Hindustani grammar is a shared reference, not a complete Urdu-specific description.",
+        "Perso-Arabic Nastaliq orthography and Urdu register need separate pack data."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hindustani_grammar"
+  ]
+}

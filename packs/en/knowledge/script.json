@@ -1,0 +1,10 @@
+{
+  "scripts": [
+    {
+      "id": "Latn",
+      "type": "alphabet"
+    }
+  ],
+  "characters": [],
+  "orthographic_rules": []
+}

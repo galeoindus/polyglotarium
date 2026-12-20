@@ -1,0 +1,32 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "en",
+  "module": "identity",
+  "status": "profile_seeded",
+  "purpose": "Language identity, standard varieties, scripts and locale profile.",
+  "records": [
+    {
+      "feature": "language_identity",
+      "value": {
+        "language_code": "en",
+        "name": "English",
+        "native_name": "English",
+        "bcp47": "en",
+        "script_name": "Latin",
+        "iso_15924": "Latn",
+        "script_codes": [
+          "Latn"
+        ],
+        "language_family": "Indo-European / Germanic",
+        "varieties": [],
+        "standard_variety": "To be specified and reviewed.",
+        "direction": "ltr"
+      },
+      "verification": "registry seed; codes/scripts/varieties require language expert review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/English_grammar"
+  ]
+}

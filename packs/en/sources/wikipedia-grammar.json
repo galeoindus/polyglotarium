@@ -1,0 +1,34 @@
+{
+  "language_code": "en",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "English grammar covers words, phrases, clauses and texts. The article notes that personal pronouns retain case contrasts more strongly than nouns, while grammatical roles are substantially expressed through word order, prepositions and the possessive construction.",
+  "grammar_features": {
+    "word_order": "SVO",
+    "gender": "no productive grammatical gender on common nouns; natural gender in pronouns",
+    "number": "singular, plural",
+    "case": "limited noun case; personal pronoun case and possessive marking",
+    "verbs": "tense, aspect, mood, voice, agreement mainly in person/number in limited forms",
+    "adpositions": "prepositions",
+    "pronouns": "subject, object, possessive and reflexive forms",
+    "notes": [
+      "Word order is an important grammatical signal.",
+      "Articles distinguish definiteness and indefiniteness.",
+      "Auxiliaries carry much of tense, aspect, voice and question formation."
+    ]
+  },
+  "sources": [
+    {
+      "title": "English grammar",
+      "url": "https://en.wikipedia.org/wiki/English_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "English-language grammar overview covers words, phrases, clauses, sentence structure and inflection."
+  }
+}

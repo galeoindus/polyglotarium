@@ -1,0 +1,25 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ja",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SOV",
+        "notes": [
+          "Particles and their scope need explicit entries.",
+          "Honorific/humble/polite registers affect verbs and vocabulary.",
+          "Kana and kanji segmentation plus pitch accent are separate layers."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Japanese_grammar"
+  ]
+}

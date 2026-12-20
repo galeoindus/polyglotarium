@@ -1,0 +1,36 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "zh",
+  "module": "script",
+  "status": "research_seeded",
+  "purpose": "Script inventory, graphemes, syllabaries, characters and orthographic units.",
+  "records": [
+    {
+      "feature": "writing_system",
+      "value": "Han (Simplified/Traditional)",
+      "script_codes": [
+        "Hans",
+        "Hant"
+      ],
+      "scripts": [
+        {
+          "id": "Hans",
+          "name": "Han (Simplified/Traditional)",
+          "direction": "ltr",
+          "status": "profile_seed"
+        },
+        {
+          "id": "Hant",
+          "name": "Hant",
+          "direction": "ltr",
+          "status": "profile_seed"
+        }
+      ],
+      "verification": "script names are registry-level; full grapheme inventory not exhaustively encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Chinese_grammar"
+  ]
+}

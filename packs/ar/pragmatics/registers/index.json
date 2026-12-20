@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ar",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "independent and clitic forms; gender/number distinctions",
+      "notes": [
+        "Classical, Modern Standard and each dialect need separate profiles.",
+        "Root-pattern morphology, clitics, hamza and diacritics require dedicated rules."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Arabic_grammar"
+  ]
+}

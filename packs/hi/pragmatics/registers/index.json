@@ -1,0 +1,23 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "hi",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "person, number, politeness and oblique forms",
+      "notes": [
+        "Hindi has grammatical gender and agreement in many predicate/adjective constructions.",
+        "Perfective transitive clauses commonly show ergative subject marking (ने) with agreement patterns depending on the object.",
+        "Respect and politeness affect pronoun and verb selection."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hindustani_grammar"
+  ]
+}

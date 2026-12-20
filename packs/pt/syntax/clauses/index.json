@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "pt",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SVO",
+        "notes": [
+          "Brazilian and European Portuguese require variant-specific rules.",
+          "Clitic placement, contractions and nasal phonology need separate treatment."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Portuguese_grammar"
+  ]
+}

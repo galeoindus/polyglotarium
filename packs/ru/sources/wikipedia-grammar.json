@@ -1,0 +1,42 @@
+{
+  "language_code": "ru",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "Russian grammar is highly inflectional. Nouns use six main cases and three genders; articles are absent. Verbs encode aspect and tense and include conjugation classes and verbs of motion. The article also discusses pronouns, adjectives, numerals and multiple negation.",
+  "grammar_features": {
+    "word_order": "flexible; SVO is a neutral baseline, information structure changes order",
+    "gender": "masculine, feminine, neuter",
+    "number": "singular, plural",
+    "case": "nominative, genitive, dative, accusative, instrumental, prepositional",
+    "verbs": "aspect pairs, tense, mood, person/number and motion verb systems",
+    "adpositions": "prepositions govern case",
+    "pronouns": "case and gender/number agreement",
+    "notes": [
+      "Perfective/imperfective aspect is lexical and grammatical; store verb pairs.",
+      "Stress and mobile stress patterns need lexeme-level data.",
+      "Multiple negation is grammatical and must not be normalized away."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Russian grammar",
+      "url": "https://en.wikipedia.org/wiki/Russian_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://ru.wikipedia.org/wiki/Русская_грамматика",
+      "language": "ru",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Russian-language article outlines morphology and syntax and points to academic grammar references."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "vi",
+  "module": "pronouns",
+  "status": "research_seeded",
+  "purpose": "Personal, demonstrative, interrogative, relative, reflexive and honorific pronouns.",
+  "records": [
+    {
+      "feature": "pronoun_system",
+      "value": "kinship and social relationship terms strongly shape address",
+      "verification": "full person/number/case/politeness paradigms and examples pending"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Vietnamese_grammar"
+  ]
+}

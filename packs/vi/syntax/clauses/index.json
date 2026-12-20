@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "vi",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SVO",
+        "notes": [
+          "Tone marks are essential in orthography.",
+          "Classifier selection and serial verbs require structured data."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Vietnamese_grammar"
+  ]
+}

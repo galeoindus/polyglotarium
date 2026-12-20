@@ -1,0 +1,41 @@
+{
+  "language_code": "ur",
+  "retrieved": "2026-12-20",
+  "source_status": "shared Hindustani article; Urdu-specific validation required",
+  "wikipedia_summary": "The English Wikipedia title Urdu grammar redirects to Hindustani grammar. The shared grammatical description covers SOV order, postpositions, gender/number/case inflection, pronoun case forms, aspect-tense-mood verb complexes and ergative marking in perfective contexts. Urdu-specific register, script and vocabulary must be documented separately from Hindi.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "masculine, feminine",
+    "number": "singular, plural",
+    "case": "oblique/postpositional; ergative in perfective transitive clauses",
+    "verbs": "aspect-tense-mood constructions and light verbs",
+    "adpositions": "postpositions",
+    "pronouns": "case and politeness distinctions",
+    "notes": [
+      "Hindustani grammar is a shared reference, not a complete Urdu-specific description.",
+      "Perso-Arabic Nastaliq orthography and Urdu register need separate pack data."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Hindustani grammar",
+      "url": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://ur.wikipedia.org/wiki/ہندوستانی_قواعد",
+      "language": "ur",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "shared Hindustani article; Urdu-specific validation required"
+    }
+  ],
+  "native_article_audit": {
+    "status": "shared_hindustani_article",
+    "note": "Urdu title resolves to shared Hindustani grammar; Urdu script, vocabulary and register need separate sources."
+  }
+}

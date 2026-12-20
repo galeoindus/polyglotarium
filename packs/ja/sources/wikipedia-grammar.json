@@ -1,0 +1,42 @@
+{
+  "language_code": "ja",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "Japanese grammar is agglutinative and synthetic, normally SOV, with particles marking grammatical roles and a topic-comment structure. Nouns generally lack grammatical gender and number. Verbs inflect for tense/aspect/voice/polarity but not person. i-adjectives and na-adjectives have different behavior, and honorific speech is extensive.",
+  "grammar_features": {
+    "word_order": "SOV; topic-comment structure",
+    "gender": "no grammatical gender",
+    "number": "not obligatorily marked on nouns",
+    "case": "case particles mark grammatical relations",
+    "verbs": "inflect for tense/aspect/voice/polarity, not person",
+    "adpositions": "postpositions/particles",
+    "pronouns": "context-sensitive, register-rich; often omitted",
+    "notes": [
+      "Particles and their scope need explicit entries.",
+      "Honorific/humble/polite registers affect verbs and vocabulary.",
+      "Kana and kanji segmentation plus pitch accent are separate layers."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Japanese grammar",
+      "url": "https://en.wikipedia.org/wiki/Japanese_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://ja.wikipedia.org/wiki/日本語の文法",
+      "language": "ja",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "general_language_article_not_grammar_title",
+    "note": "The queried Japanese title resolved to a general Japanese-language article rather than a dedicated grammar article; use the separate English Japanese grammar article as the grammar lead."
+  }
+}

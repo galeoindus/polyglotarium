@@ -1,0 +1,42 @@
+{
+  "language_code": "id",
+  "retrieved": "2026-12-20",
+  "source_status": "redirected shared Malay article; Indonesian-specific research needed",
+  "wikipedia_summary": "The page reached from Indonesian grammar redirects to Malay grammar. It describes affixation, compounding and reduplication; no grammatical gender; plurality often expressed by context, numerals or reduplication; and tense inferred through context/adverbs rather than verb inflection. Indonesian-specific standard grammar and usage must be verified separately from Malaysian Malay.",
+  "grammar_features": {
+    "word_order": "SVO as a common neutral pattern; voice affects argument order",
+    "gender": "no grammatical gender",
+    "number": "plural often contextual/reduplicative; numerals and classifiers vary",
+    "case": "no inflectional noun case system",
+    "verbs": "affixes and voice; tense/aspect largely analytic",
+    "adpositions": "prepositions",
+    "pronouns": "person and social/register distinctions",
+    "notes": [
+      "Do not conflate Indonesian and Malaysian Malay.",
+      "Voice/di- and meN- morphology and affix allomorphy need separate rules.",
+      "Reduplication can mark plurality, distribution or lexical meaning."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Malay grammar (redirect from Indonesian grammar)",
+      "url": "https://en.wikipedia.org/wiki/Malay_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://id.wikipedia.org/wiki/Tata_bahasa_Melayu",
+      "language": "id",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "redirected shared Malay article; Indonesian-specific research needed"
+    }
+  ],
+  "native_article_audit": {
+    "status": "related_malay_article_with_translation_notice",
+    "note": "The Indonesian Wikipedia page is about Malay grammar and carries a notice that it needs translation from Malay; do not equate it with a complete Indonesian grammar."
+  }
+}

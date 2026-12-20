@@ -1,0 +1,20 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "es",
+  "module": "noun_morphology",
+  "status": "research_seeded",
+  "purpose": "Noun classes, gender, number, case, declension and classifiers.",
+  "records": [
+    {
+      "feature": "noun_categories",
+      "gender": "masculine, feminine",
+      "number": "singular, plural",
+      "case": "limited case on personal pronouns",
+      "verification": "Wikipedia-derived summary; paradigms, suffix allomorphy and exceptions require review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Spanish_grammar"
+  ]
+}

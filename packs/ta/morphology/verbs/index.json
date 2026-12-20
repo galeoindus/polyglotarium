@@ -1,0 +1,19 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ta",
+  "module": "verb_morphology",
+  "status": "research_seeded",
+  "purpose": "Verb roots, conjugation, tense, aspect, mood, voice and agreement.",
+  "records": [
+    {
+      "feature": "verbal_categories",
+      "value": "suffixal marking for tense, mood, person/number and other categories",
+      "agreement": "see language-specific pronoun and grammar notes",
+      "verification": "TAM paradigms and person/number/gender agreement tables remain to be encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்"
+  ]
+}

@@ -1,7 +1,7 @@
 // Compare the browser engine against the Python engine on the same sentences.
 // Usage: node site/compare.js
 //
-// This file is an ES module because package.json sets "type": "module".
+// ES module, because package.json sets "type": "module".
 
 import fs from 'node:fs';
 import path from 'node:path';

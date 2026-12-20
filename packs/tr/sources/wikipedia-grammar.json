@@ -1,0 +1,41 @@
+{
+  "language_code": "tr",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available",
+  "wikipedia_summary": "Turkish grammar is agglutinative: suffixes build much of the nominal and verbal grammar, and suffix allomorphs follow vowel harmony. Turkish has no grammatical gender, uses a T–V politeness distinction and typically SOV order. Nouns take case suffixes and verbs express person/tense/mood and negation through suffixes.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "no grammatical gender",
+    "number": "singular, plural",
+    "case": "nominative, accusative, dative, locative, ablative, genitive",
+    "verbs": "person, tense, aspect, mood, voice and negation by suffixes",
+    "adpositions": "postpositions and case suffixes",
+    "pronouns": "person, number and politeness distinctions",
+    "notes": [
+      "Vowel harmony governs suffix variants.",
+      "Morphological segmentation and suffix ordering are core."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Turkish grammar",
+      "url": "https://en.wikipedia.org/wiki/Turkish_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://tr.wikipedia.org/wiki/Türkçe_gramer",
+      "language": "tr",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available"
+    }
+  ],
+  "native_article_audit": {
+    "status": "no_article_at_queried_title",
+    "note": "The queried Turkish-language grammar title had no article; the English Turkish grammar article is the current starting point."
+  }
+}

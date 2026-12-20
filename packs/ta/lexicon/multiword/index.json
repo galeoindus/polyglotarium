@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ta",
+  "module": "multiword",
+  "status": "not_curated",
+  "purpose": "Collocations, compounds, fixed expressions and multiword units.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்"
+  ]
+}

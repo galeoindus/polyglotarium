@@ -1,0 +1,42 @@
+{
+  "language_code": "zh",
+  "retrieved": "2026-12-20",
+  "source_status": "dedicated article available; scope is Mandarin/Standard Chinese",
+  "wikipedia_summary": "The article is specifically about Modern Standard Chinese. It describes a largely non-inflecting system with SVO order, topic-prominent structures, modifiers before head nouns, classifiers with numerals, aspect particles, wh-in-situ questions and particle-based negation. Word/character boundaries and compounding are important.",
+  "grammar_features": {
+    "word_order": "SVO; topic-comment structures common",
+    "gender": "no grammatical gender",
+    "number": "no obligatory noun plural inflection; plural markers are restricted",
+    "case": "no noun case inflection",
+    "verbs": "aspect particles rather than tense inflection; resultative/serial verb structures",
+    "adpositions": "coverbs/prepositions and localizers",
+    "pronouns": "person distinctions; plural marking patterns",
+    "notes": [
+      "Store simplified/traditional orthography and regional pronunciation separately.",
+      "Classifiers are obligatory in many numeral+noun phrases.",
+      "Tone and segmentation need first-class handling."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Chinese grammar",
+      "url": "https://en.wikipedia.org/wiki/Chinese_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://zh.wikipedia.org/wiki/汉语语法",
+      "language": "zh",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "dedicated article available; scope is Mandarin/Standard Chinese"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found_with_edit_notice",
+    "note": "Chinese-language grammar page covers morphology, word classes, structural particles and sentence types, with an editing/quality notice."
+  }
+}

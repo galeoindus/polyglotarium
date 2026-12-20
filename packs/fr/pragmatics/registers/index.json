@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "fr",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "subject, object, stressed, clitic and relative forms",
+      "notes": [
+        "Clitic order and liaison/orthographic silence matter for generation and pronunciation.",
+        "Spoken and written usage differ in negation and pronoun patterns."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/French_grammar"
+  ]
+}

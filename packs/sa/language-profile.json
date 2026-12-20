@@ -1,0 +1,100 @@
+{
+  "schema": "polyglot.language-profile/2",
+  "status": "research_scaffold",
+  "identity": {
+    "language_code": "sa",
+    "name": "Sanskrit",
+    "native_name": "संस्कृतम्",
+    "bcp47": "sa",
+    "script_name": "Devanagari (modern common); multiple historical scripts",
+    "iso_15924": "Deva",
+    "script_codes": [
+      "Deva"
+    ],
+    "language_family": "Indo-European / Indo-Aryan",
+    "varieties": [],
+    "standard_variety": "To be specified and reviewed.",
+    "direction": "ltr"
+  },
+  "orthography": {
+    "scripts": [
+      {
+        "id": "Deva",
+        "name": "Devanagari (modern common)",
+        "direction": "ltr",
+        "status": "profile_seed"
+      }
+    ],
+    "direction": "ltr",
+    "normalization": {
+      "unicode": "NFC",
+      "notes": [
+        "Apply language-specific normalization only after orthographic review.",
+        "Preserve diacritics, tone marks, combining signs and meaningful script distinctions."
+      ]
+    }
+  },
+  "typology": {
+    "word_order": "SOV (flexible via inflection)",
+    "morphology_type": "highly fusional/inflectional",
+    "adposition": "unknown_pending_detail",
+    "alignment": "unknown_pending_detail",
+    "head_direction": "unknown_pending_detail",
+    "notes": [
+      "Vedic and Classical Sanskrit need separate profiles.",
+      "Sandhi and samāsa (compounding) require first-class modules.",
+      "Pāṇinian rule references should be independently checked before encoding formal rules."
+    ]
+  },
+  "grammar_categories": {
+    "gender": {
+      "status": "research_seeded",
+      "summary": "masculine, feminine, neuter"
+    },
+    "number": {
+      "status": "research_seeded",
+      "summary": "singular, dual, plural"
+    },
+    "case": {
+      "status": "research_seeded",
+      "summary": "eight traditional nominal cases"
+    },
+    "tense_aspect_mood": {
+      "status": "research_seeded",
+      "summary": "person, number, tense, mood, voice and verb classes; rich conjugation"
+    }
+  },
+  "syntax": {
+    "canonical_word_order": "SOV (flexible via inflection)",
+    "adpositions": "case endings; postpositions not the main system",
+    "pronouns": "declined by case, gender/number agreement patterns",
+    "notes": [
+      "Vedic and Classical Sanskrit need separate profiles.",
+      "Sandhi and samāsa (compounding) require first-class modules.",
+      "Pāṇinian rule references should be independently checked before encoding formal rules."
+    ]
+  },
+  "pragmatics": {
+    "registers": [],
+    "politeness": "research_seeded; full paradigms pending",
+    "honorifics": "research_seeded; full paradigms pending"
+  },
+  "coverage": {
+    "overall": "research_scaffold",
+    "modules_total": 29,
+    "modules_with_source_notes": 4,
+    "modules_curated": 0,
+    "note": "Source-derived profile notes are not equivalent to a translation-ready language pack."
+  },
+  "provenance": {
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanskrit_grammar",
+      "https://hi.wikipedia.org/wiki/संस्कृत_व्याकरण"
+    ],
+    "last_reviewed": "2026-12-20",
+    "licensing_notes": [
+      "Paraphrase source facts and cite article URLs; do not bulk-copy Wikipedia text.",
+      "Retain contributors/license/attribution and review article quality notices."
+    ]
+  }
+}

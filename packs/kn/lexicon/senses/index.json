@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "kn",
+  "module": "senses",
+  "status": "not_curated",
+  "purpose": "Sense inventory, definitions, semantic domains and disambiguation.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ"
+  ]
+}

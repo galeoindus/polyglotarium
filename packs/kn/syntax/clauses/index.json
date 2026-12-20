@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "kn",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SOV",
+        "notes": [
+          "Old, Middle and Modern Kannada should not be combined blindly.",
+          "Historical grammatical treatises are a language-specific resource for the pack."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ"
+  ]
+}

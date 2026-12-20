@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ta",
+  "module": "idioms",
+  "status": "not_curated",
+  "purpose": "Idioms, proverbs, figurative senses, literal glosses and examples.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்"
+  ]
+}

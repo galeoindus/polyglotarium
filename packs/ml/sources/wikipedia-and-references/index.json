@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ml",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://en.wikipedia.org/wiki/Malayalam_grammar",
+        "additional": "https://ml.wikipedia.org/wiki/മലയാള_വ്യാകരണം",
+        "source_quality": "English grammar article available; native-title page empty"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Malayalam_grammar"
+  ]
+}

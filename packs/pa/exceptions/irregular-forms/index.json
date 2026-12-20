@@ -1,0 +1,21 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "pa",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Gurmukhi and Shahmukhi are separate orthographic paths and directions.",
+        "Standard variety and regional dialects must be distinguished."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Punjabi_grammar"
+  ]
+}

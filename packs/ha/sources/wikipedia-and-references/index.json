@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ha",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://en.wikipedia.org/wiki/Hausa_language",
+        "additional": "https://ha.wikipedia.org/",
+        "source_quality": "no dedicated grammar article found"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hausa_language"
+  ]
+}

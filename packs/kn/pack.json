@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.pack/3",
+  "code": "kn",
+  "name": "Kannada",
+  "native_name": "ಕನ್ನಡ",
+  "status": "research_scaffold",
+  "profile": "language-profile.json",
+  "knowledge_files": {},
+  "external_links": {},
+  "architecture": "../../data/language-pack-architecture.json",
+  "wikipedia_sources": {
+    "primary_article": "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ",
+    "primary_article_language": "kn",
+    "additional_edition_article": null,
+    "additional_edition_language": null,
+    "english_reference": "https://en.wikipedia.org/wiki/Kannada_grammar"
+  },
+  "notes": [
+    "Full grammar and lexicon curation is pending; research seed is not a complete pack."
+  ],
+  "translation_enabled": false,
+  "capabilities": {
+    "translate": [],
+    "status": "research_only"
+  },
+  "limits": [
+    "Translation is intentionally disabled: this language pack is a research scaffold, not a validated translator."
+  ]
+}

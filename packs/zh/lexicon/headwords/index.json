@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "zh",
+  "module": "lexicon",
+  "status": "not_curated",
+  "purpose": "Headwords, lemmas, part of speech, inflection links and usage labels.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Chinese_grammar"
+  ]
+}

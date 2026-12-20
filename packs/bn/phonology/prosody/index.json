@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "bn",
+  "module": "prosody",
+  "status": "research_seeded",
+  "purpose": "Stress, tone, pitch, length, rhythm and intonation.",
+  "records": [
+    {
+      "feature": "prosody_coverage",
+      "value": "Stress, tone, pitch accent, vowel length and intonation remain to be documented from a specialist source.",
+      "verification": "not_curated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Bengali_grammar"
+  ]
+}

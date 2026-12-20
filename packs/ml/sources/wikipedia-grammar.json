@@ -1,0 +1,41 @@
+{
+  "language_code": "ml",
+  "retrieved": "2026-12-20",
+  "source_status": "English grammar article available; native-title page empty",
+  "wikipedia_summary": "The English Wikipedia grammar article describes Malayalam as Dravidian and agglutinative, generally SOV, with noun case/number inflection and verb tense, mood and causative morphology. It discusses pronouns, sandhi, negation and copula constructions. The queried Malayalam-language Wikipedia title currently has no article text, so the native page is not treated as evidence.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "modern verb agreement generally limited; older forms show richer distinctions",
+    "number": "singular, plural",
+    "case": "seven or eight case distinctions described in the source",
+    "verbs": "tense, mood and causativity; archaic forms may encode additional agreement",
+    "adpositions": "postpositions",
+    "pronouns": "person, number and honorific forms",
+    "notes": [
+      "Modern, literary and colloquial Malayalam should be separated.",
+      "Sanskrit influence in vocabulary and style needs explicit provenance."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Malayalam grammar",
+      "url": "https://en.wikipedia.org/wiki/Malayalam_grammar",
+      "language": "en",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Native-language Wikipedia article",
+      "url": "https://ml.wikipedia.org/wiki/മലയാള_വ്യാകരണം",
+      "language": "ml",
+      "purpose": "language-specific reference",
+      "accessed": "2026-12-20",
+      "quality_note": "English grammar article available; native-title page empty"
+    }
+  ],
+  "native_article_audit": {
+    "status": "empty_page",
+    "note": "Malayalam-language grammar title returned no article text; the English grammar article is only a starting reference."
+  }
+}

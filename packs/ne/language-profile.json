@@ -1,0 +1,98 @@
+{
+  "schema": "polyglot.language-profile/2",
+  "status": "research_scaffold",
+  "identity": {
+    "language_code": "ne",
+    "name": "Nepali",
+    "native_name": "नेपाली",
+    "bcp47": "ne",
+    "script_name": "Devanagari",
+    "iso_15924": "Deva",
+    "script_codes": [
+      "Deva"
+    ],
+    "language_family": "Indo-European / Indo-Aryan",
+    "varieties": [],
+    "standard_variety": "To be specified and reviewed.",
+    "direction": "ltr"
+  },
+  "orthography": {
+    "scripts": [
+      {
+        "id": "Deva",
+        "name": "Devanagari",
+        "direction": "ltr",
+        "status": "profile_seed"
+      }
+    ],
+    "direction": "ltr",
+    "normalization": {
+      "unicode": "NFC",
+      "notes": [
+        "Apply language-specific normalization only after orthographic review.",
+        "Preserve diacritics, tone marks, combining signs and meaningful script distinctions."
+      ]
+    }
+  },
+  "typology": {
+    "word_order": "SOV",
+    "morphology_type": "inflectional",
+    "adposition": "unknown_pending_detail",
+    "alignment": "unknown_pending_detail",
+    "head_direction": "unknown_pending_detail",
+    "notes": [
+      "Honorificity and social register affect pronoun choice.",
+      "Do not assume every noun has obligatory grammatical gender marking."
+    ]
+  },
+  "grammar_categories": {
+    "gender": {
+      "status": "research_seeded",
+      "summary": "lexical/natural gender; some derivational feminine marking"
+    },
+    "number": {
+      "status": "research_seeded",
+      "summary": "singular; plural marker -harū"
+    },
+    "case": {
+      "status": "research_seeded",
+      "summary": "postpositional/case marking"
+    },
+    "tense_aspect_mood": {
+      "status": "research_seeded",
+      "summary": "inflected tense/aspect and person patterns"
+    }
+  },
+  "syntax": {
+    "canonical_word_order": "SOV",
+    "adpositions": "postpositions",
+    "pronouns": "formal/informal person distinctions",
+    "notes": [
+      "Honorificity and social register affect pronoun choice.",
+      "Do not assume every noun has obligatory grammatical gender marking."
+    ]
+  },
+  "pragmatics": {
+    "registers": [],
+    "politeness": "research_seeded; full paradigms pending",
+    "honorifics": "research_seeded; full paradigms pending"
+  },
+  "coverage": {
+    "overall": "research_scaffold",
+    "modules_total": 29,
+    "modules_with_source_notes": 4,
+    "modules_curated": 0,
+    "note": "Source-derived profile notes are not equivalent to a translation-ready language pack."
+  },
+  "provenance": {
+    "sources": [
+      "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण",
+      "https://en.wikipedia.org/wiki/Nepali_grammar"
+    ],
+    "last_reviewed": "2026-12-20",
+    "licensing_notes": [
+      "Paraphrase source facts and cite article URLs; do not bulk-copy Wikipedia text.",
+      "Retain contributors/license/attribution and review article quality notices."
+    ]
+  }
+}

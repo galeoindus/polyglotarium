@@ -1,0 +1,21 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "bho",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Dedicated grammar sources are still required; avoid importing Hindi forms as Bhojpuri facts.",
+        "Record regional variety (e.g. Northern/Southern/Western) before lexicon curation."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Bhojpuri_language"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "kn",
+  "module": "script",
+  "status": "research_seeded",
+  "purpose": "Script inventory, graphemes, syllabaries, characters and orthographic units.",
+  "records": [
+    {
+      "feature": "writing_system",
+      "value": "Kannada",
+      "script_codes": [
+        "Knda"
+      ],
+      "scripts": [
+        {
+          "id": "Knda",
+          "name": "Kannada",
+          "direction": "ltr",
+          "status": "profile_seed"
+        }
+      ],
+      "verification": "script names are registry-level; full grapheme inventory not exhaustively encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ"
+  ]
+}

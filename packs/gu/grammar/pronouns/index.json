@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "gu",
+  "module": "pronouns",
+  "status": "research_seeded",
+  "purpose": "Personal, demonstrative, interrogative, relative, reflexive and honorific pronouns.",
+  "records": [
+    {
+      "feature": "pronoun_system",
+      "value": "person, formality and inclusive/exclusive distinctions need finer review",
+      "verification": "full person/number/case/politeness paradigms and examples pending"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Gujarati_grammar"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "pa",
+  "module": "script",
+  "status": "research_seeded",
+  "purpose": "Script inventory, graphemes, syllabaries, characters and orthographic units.",
+  "records": [
+    {
+      "feature": "writing_system",
+      "value": "Gurmukhi; Shahmukhi",
+      "script_codes": [
+        "Guru",
+        "Arab"
+      ],
+      "scripts": [
+        {
+          "id": "Guru",
+          "name": "Gurmukhi",
+          "direction": "ltr",
+          "status": "profile_seed"
+        },
+        {
+          "id": "Arab",
+          "name": "Shahmukhi",
+          "direction": "rtl",
+          "status": "profile_seed"
+        }
+      ],
+      "verification": "script names are registry-level; full grapheme inventory not exhaustively encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Punjabi_grammar"
+  ]
+}

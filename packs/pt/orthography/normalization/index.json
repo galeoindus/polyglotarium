@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "pt",
+  "module": "orthography",
+  "status": "research_seeded",
+  "purpose": "Spelling, punctuation, Unicode normalization, segmentation and script variants.",
+  "records": [
+    {
+      "feature": "orthography_baseline",
+      "value": {
+        "scripts": "Latin",
+        "direction": "ltr",
+        "unicode_normalization": "NFC (default storage baseline; language-specific exceptions pending)"
+      },
+      "verification": "script direction and normalization are starting metadata, not a complete spelling standard"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Portuguese_grammar"
+  ]
+}

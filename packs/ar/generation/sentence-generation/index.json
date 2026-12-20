@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ar",
+  "module": "generation",
+  "status": "not_curated",
+  "purpose": "Agreement, ordering, morphology realization and punctuation generation.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Arabic_grammar"
+  ]
+}

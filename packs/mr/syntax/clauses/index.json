@@ -1,0 +1,25 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "mr",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "SOV",
+        "notes": [
+          "Noun gender influences inflection and agreement.",
+          "Adjectives may be declinable or indeclinable.",
+          "Sanskrit-derived tatsama vocabulary has specific usage patterns."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Marathi_grammar"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "sa",
+  "module": "parts_of_speech",
+  "status": "research_seeded",
+  "purpose": "Parts of speech, subcategories, tests and distribution.",
+  "records": [
+    {
+      "feature": "word_class_inventory",
+      "value": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "adposition_or_particle",
+        "conjunction",
+        "interjection",
+        "numeral"
+      ],
+      "note": "Initial inventory of grammatical categories; boundaries and subtypes are language-specific and need source-backed curation.",
+      "verification": "research_seeded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+  ]
+}

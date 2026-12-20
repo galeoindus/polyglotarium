@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "es",
+  "module": "numerals",
+  "status": "not_curated",
+  "purpose": "Number words, classifiers, dates, time, units, currencies and formatting.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Spanish_grammar"
+  ]
+}

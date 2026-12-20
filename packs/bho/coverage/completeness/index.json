@@ -1,0 +1,18 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "bho",
+  "module": "coverage",
+  "status": "research_seeded",
+  "purpose": "Per-module status, counts, gaps, evidence quality and readiness gates.",
+  "records": [
+    {
+      "feature": "readiness_gate",
+      "value": "Do not enable translation until script, morphology, grammar, lexicon, generation and evaluation have been reviewed.",
+      "verification": "required"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Bhojpuri_language"
+  ]
+}

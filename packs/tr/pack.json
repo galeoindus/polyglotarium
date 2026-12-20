@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.pack/3",
+  "code": "tr",
+  "name": "Turkish",
+  "native_name": "Türkçe",
+  "status": "research_scaffold",
+  "profile": "language-profile.json",
+  "knowledge_files": {},
+  "external_links": {},
+  "architecture": "../../data/language-pack-architecture.json",
+  "wikipedia_sources": {
+    "primary_article": "https://en.wikipedia.org/wiki/Turkish_grammar",
+    "primary_article_language": "en",
+    "additional_edition_article": "https://tr.wikipedia.org/wiki/Türkçe_gramer",
+    "additional_edition_language": "tr",
+    "english_reference": null
+  },
+  "notes": [
+    "Full grammar and lexicon curation is pending; research seed is not a complete pack."
+  ],
+  "translation_enabled": false,
+  "capabilities": {
+    "translate": [],
+    "status": "research_only"
+  },
+  "limits": [
+    "Translation is intentionally disabled: this language pack is a research scaffold, not a validated translator."
+  ]
+}

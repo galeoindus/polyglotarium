@@ -1,0 +1,40 @@
+{
+  "language_code": "ne",
+  "retrieved": "2026-12-20",
+  "source_status": "native and English grammar articles available",
+  "wikipedia_summary": "The Nepali Wikipedia grammar article divides description into वर्ण विभाग, शब्द विभाग and वाक्य विभाग. The English article notes derivational gender pairs/suffixes for some nouns, plural -harū, declinable and indeclinable adjectives, postpositions, formal pronoun distinctions and inflected verb forms.",
+  "grammar_features": {
+    "word_order": "SOV",
+    "gender": "lexical/natural gender; some derivational feminine marking",
+    "number": "singular; plural marker -harū",
+    "case": "postpositional/case marking",
+    "verbs": "inflected tense/aspect and person patterns",
+    "adpositions": "postpositions",
+    "pronouns": "formal/informal person distinctions",
+    "notes": [
+      "Honorificity and social register affect pronoun choice.",
+      "Do not assume every noun has obligatory grammatical gender marking."
+    ]
+  },
+  "sources": [
+    {
+      "title": "नेपाली व्याकरण",
+      "url": "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण",
+      "language": "ne",
+      "purpose": "grammar overview or language overview",
+      "accessed": "2026-12-20",
+      "license": "CC BY-SA 4.0 (Wikipedia text; see article footer for exact licensing)"
+    },
+    {
+      "title": "Additional English Wikipedia grammar article",
+      "url": "https://en.wikipedia.org/wiki/Nepali_grammar",
+      "language": "en",
+      "purpose": "secondary grammar overview",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "native_article_audit": {
+    "status": "article_found",
+    "note": "Nepali-language article organizes grammar into letter, word and sentence sections."
+  }
+}

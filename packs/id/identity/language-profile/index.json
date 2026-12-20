@@ -1,0 +1,32 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "id",
+  "module": "identity",
+  "status": "profile_seeded",
+  "purpose": "Language identity, standard varieties, scripts and locale profile.",
+  "records": [
+    {
+      "feature": "language_identity",
+      "value": {
+        "language_code": "id",
+        "name": "Indonesian",
+        "native_name": "Bahasa Indonesia",
+        "bcp47": "id",
+        "script_name": "Latin",
+        "iso_15924": "Latn",
+        "script_codes": [
+          "Latn"
+        ],
+        "language_family": "Austronesian",
+        "varieties": [],
+        "standard_variety": "To be specified and reviewed.",
+        "direction": "ltr"
+      },
+      "verification": "registry seed; codes/scripts/varieties require language expert review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Malay_grammar"
+  ]
+}

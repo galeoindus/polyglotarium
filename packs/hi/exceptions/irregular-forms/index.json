@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "hi",
+  "module": "exceptions",
+  "status": "research_seeded",
+  "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions.",
+  "records": [
+    {
+      "feature": "known_research_notes",
+      "value": [
+        "Hindi has grammatical gender and agreement in many predicate/adjective constructions.",
+        "Perfective transitive clauses commonly show ergative subject marking (ने) with agreement patterns depending on the object.",
+        "Respect and politeness affect pronoun and verb selection."
+      ],
+      "verification": "source-derived leads, not exception rules; irregular paradigms remain uncurated"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hindustani_grammar"
+  ]
+}

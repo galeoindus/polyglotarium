@@ -14,6 +14,7 @@ build step and no configuration.
 
 import json
 import os
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, "packs", "hi")
@@ -24,18 +25,9 @@ def load(rel):
         return json.load(fh)
 
 
-def load_data(rel):
-    with open(os.path.join(ROOT, "data", rel), encoding="utf-8") as fh:
-        return json.load(fh)
-
-
 def bundle() -> dict:
     return {
-        "concepts": load_data("concepts.json"),
-        "languages": load_data("languages.json"),
-        "enConcepts": json.load(open(os.path.join(ROOT, "packs", "en", "lexicon", "en-concepts.json"), encoding="utf-8")),
-        "hiConcepts": json.load(open(os.path.join(PACK, "lexicon", "hi-concepts.json"), encoding="utf-8")),
-        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "3.1.0"},
+        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "5.0.0"},
         "devanagari": load("script/devanagari.json"),
         "enHi": load("lexicon/en-hi.json"),
         "hiEn": load("lexicon/hi-en.json"),
@@ -46,6 +38,11 @@ def bundle() -> dict:
         "pronouns": load("grammar/pronouns.json")["pronouns"],
         "rules": load("grammar/rules.json"),
     }
+
+
+def load_root(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def read(rel: str) -> str:
@@ -59,9 +56,13 @@ def main() -> None:
     # keep the payload from closing the script tag early
     payload = payload.replace("</", "<\\/")
 
+    registry = json.dumps(load_root("data/language-registry.json"), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    concepts = json.dumps(load_root("data/concept-bridge.seed.json"), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     template = read("site/template.html")
     html = (template
             .replace("/*__DATA__*/", payload)
+            .replace("/*__LANGS__*/", registry)
+            .replace("/*__CONCEPTS__*/", concepts)
             .replace("/*__ENGINE__*/", read("site/engine.js"))
             .replace("/*__APP__*/", read("site/app.js")))
 
@@ -73,12 +74,15 @@ def main() -> None:
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(html)
 
+    # Cloudflare Pages output directory: one HTML file plus the textless brand mark.
+    dist = os.path.join(ROOT, "dist")
+    shutil.copyfile(out, os.path.join(dist, "index.html"))
+
     rows = (sum(len(data["devanagari"][k]) for k in
                 ("vowels", "matras", "consonants", "nukta", "signs", "conjuncts", "numerals", "punctuation"))
             + len(data["enHi"]["entries"]) + len(data["hiEn"]["entries"])
-            + len(data["idioms"]["idioms"]) + len(data["names"]["flat"]) + len(data["phrases"]["phrases"])
-            + len(data["concepts"]["concepts"]) + len(data["languages"]["languages"]))
-    print(f"wrote index.html — {os.path.getsize(out) / 1024:.1f} KB, {rows} rows of pack data inlined")
+            + len(data["idioms"]["idioms"]) + len(data["names"]["flat"]) + len(data["phrases"]["phrases"]))
+    print(f"wrote index.html and dist/ — {os.path.getsize(out) / 1024:.1f} KB; {rows} Hindi reference rows, {len(load_root('data/language-registry.json')['languages'])} registered language packs inlined")
 
 
 if __name__ == "__main__":

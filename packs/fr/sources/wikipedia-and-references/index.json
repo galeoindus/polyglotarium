@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "fr",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://en.wikipedia.org/wiki/French_grammar",
+        "additional": "https://fr.wikipedia.org/wiki/Grammaire_de_la_langue_française",
+        "source_quality": "dedicated article; citation-needed notice"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/French_grammar"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "sa",
+  "module": "script",
+  "status": "research_seeded",
+  "purpose": "Script inventory, graphemes, syllabaries, characters and orthographic units.",
+  "records": [
+    {
+      "feature": "writing_system",
+      "value": "Devanagari (modern common); multiple historical scripts",
+      "script_codes": [
+        "Deva"
+      ],
+      "scripts": [
+        {
+          "id": "Deva",
+          "name": "Devanagari (modern common)",
+          "direction": "ltr",
+          "status": "profile_seed"
+        }
+      ],
+      "verification": "script names are registry-level; full grapheme inventory not exhaustively encoded"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+  ]
+}

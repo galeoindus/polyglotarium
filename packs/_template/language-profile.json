@@ -1,0 +1,114 @@
+{
+  "schema": "polyglot.language-profile/1",
+  "status": "scaffold",
+  "identity": {},
+  "orthography": {
+    "scripts": [],
+    "direction": "ltr",
+    "normalization": {
+      "unicode": "NFC",
+      "case_folding": "locale-aware",
+      "notes": []
+    }
+  },
+  "typology": {
+    "word_order": "unknown",
+    "adposition": "unknown",
+    "alignment": "unknown",
+    "head_direction": "unknown",
+    "notes": []
+  },
+  "morphology": {
+    "profile": "unknown",
+    "features": {},
+    "inflectional_categories": [],
+    "derivation": [],
+    "clitics": [],
+    "allomorphy": []
+  },
+  "syntax": {
+    "clause_patterns": [],
+    "negation": {},
+    "questions": {},
+    "agreement": {},
+    "voice": {},
+    "subordination": {},
+    "information_structure": {}
+  },
+  "grammar_categories": {
+    "gender": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "number": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "case": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "tense": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "aspect": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "mood": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    },
+    "voice": {
+      "status": "unknown",
+      "values": [],
+      "realization": []
+    }
+  },
+  "pragmatics": {
+    "registers": [],
+    "politeness": {},
+    "pronoun_system": {},
+    "honorifics": {},
+    "discourse_markers": []
+  },
+  "tokenization": {
+    "word_boundary": "unknown",
+    "sentence_boundary": "unknown",
+    "clitics": "unknown",
+    "abbreviations": [],
+    "exceptions": []
+  },
+  "coverage": {
+    "lexicon": {
+      "status": "scaffold",
+      "entries": 0
+    },
+    "grammar": {
+      "status": "scaffold",
+      "rules": 0
+    },
+    "script": {
+      "status": "scaffold",
+      "inventory_items": 0
+    },
+    "evaluation": {
+      "status": "missing",
+      "examples": 0
+    }
+  },
+  "provenance": {
+    "sources": [],
+    "licensing_notes": [
+      "Every imported record must retain source URL, license, attribution, revision/date and transformation history."
+    ],
+    "last_reviewed": null
+  }
+}

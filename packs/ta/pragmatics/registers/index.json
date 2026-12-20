@@ -1,0 +1,23 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ta",
+  "module": "pragmatics",
+  "status": "research_seeded",
+  "purpose": "Register, politeness, honorifics, discourse markers, implicature and speech acts.",
+  "records": [
+    {
+      "feature": "register_and_politeness",
+      "value": "person and honorific/social distinctions",
+      "notes": [
+        "Literary and spoken Tamil require separate variety profiles.",
+        "Do not collapse traditional grammar categories into modern linguistic categories without mapping.",
+        "Corroborate Wikipedia claims against scholarly grammars due to article notice."
+      ],
+      "verification": "needs full paradigm, discourse particles and native-speaker review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்"
+  ]
+}

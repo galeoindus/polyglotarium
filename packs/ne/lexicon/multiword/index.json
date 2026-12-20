@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ne",
+  "module": "multiword",
+  "status": "not_curated",
+  "purpose": "Collocations, compounds, fixed expressions and multiword units.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण"
+  ]
+}

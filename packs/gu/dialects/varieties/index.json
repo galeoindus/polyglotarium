@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "gu",
+  "module": "dialects",
+  "status": "not_curated",
+  "purpose": "Regional dialects, sociolects, standardization and code-switching.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Gujarati_grammar"
+  ]
+}

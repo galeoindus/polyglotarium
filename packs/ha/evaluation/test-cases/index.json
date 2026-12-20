@@ -1,0 +1,12 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ha",
+  "module": "evaluation",
+  "status": "not_curated",
+  "purpose": "Gold sentences, contrastive tests, human review and regression results.",
+  "records": [],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hausa_language"
+  ]
+}

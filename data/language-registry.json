@@ -1,0 +1,1096 @@
+{
+  "schema": "polyglot.language-registry/2",
+  "generated": "2026-12-20",
+  "source": "Live Polyglotarium Languages registry inspected 2026-12-20",
+  "languages": [
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "script": "Devanagari",
+      "scriptCode": "Deva",
+      "scriptCodes": [
+        "Deva"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "partial_curated",
+      "translationEnabled": true,
+      "summary": "हिन्दी व्याकरण के स्थानीय लेख में वर्ण विचार, शब्द विचार, वाक्य विचार और छन्द विचार जैसे अध्ययन-खंड बताए गए हैं। इसमें ध्वनि/वर्ण, शब्द-भेद और वाक्य-रचना शामिल हैं। अंग्रेज़ी विकिपीडिया का संबंधित लेख Hindi grammar से Hindustani grammar पर redirect होता है; इसलिए हिन्दी-विशिष्ट नियमों के लिए स्थानीय लेख और स्वतंत्र भाषावैज्ञानिक समीक्षा दोनों आवश्यक हैं।",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "oblique and postpositional marking; ergative pattern in perfective clauses",
+        "verbs": "habitual, progressive, perfective, tense and mood expressed through verb complexes",
+        "adpositions": "postpositions",
+        "pronouns": "person, number, politeness and oblique forms",
+        "notes": [
+          "Hindi has grammatical gender and agreement in many predicate/adjective constructions.",
+          "Perfective transitive clauses commonly show ergative subject marking (ने) with agreement patterns depending on the object.",
+          "Respect and politeness affect pronoun and verb selection."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "localWikipediaUrl": "https://hi.wikipedia.org/wiki/हिन्दी_व्याकरण",
+      "localWikipediaLanguage": "hi",
+      "sourceQuality": "native article available; reviewed as a starting source",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Hindi-language grammar article outlines varṇa, word, sentence and prosody/poetic grammar sections."
+      }
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Indo-European / Germanic",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "partial_curated",
+      "translationEnabled": true,
+      "summary": "English grammar covers words, phrases, clauses and texts. The article notes that personal pronouns retain case contrasts more strongly than nouns, while grammatical roles are substantially expressed through word order, prepositions and the possessive construction.",
+      "grammar": {
+        "word_order": "SVO",
+        "gender": "no productive grammatical gender on common nouns; natural gender in pronouns",
+        "number": "singular, plural",
+        "case": "limited noun case; personal pronoun case and possessive marking",
+        "verbs": "tense, aspect, mood, voice, agreement mainly in person/number in limited forms",
+        "adpositions": "prepositions",
+        "pronouns": "subject, object, possessive and reflexive forms",
+        "notes": [
+          "Word order is an important grammatical signal.",
+          "Articles distinguish definiteness and indefiniteness.",
+          "Auxiliaries carry much of tense, aspect, voice and question formation."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/English_grammar",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "English-language grammar overview covers words, phrases, clauses, sentence structure and inflection."
+      }
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "script": "Arabic (Nastaliq)",
+      "scriptCode": "Arab",
+      "scriptCodes": [
+        "Arab"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "rtl",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The English Wikipedia title Urdu grammar redirects to Hindustani grammar. The shared grammatical description covers SOV order, postpositions, gender/number/case inflection, pronoun case forms, aspect-tense-mood verb complexes and ergative marking in perfective contexts. Urdu-specific register, script and vocabulary must be documented separately from Hindi.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "oblique/postpositional; ergative in perfective transitive clauses",
+        "verbs": "aspect-tense-mood constructions and light verbs",
+        "adpositions": "postpositions",
+        "pronouns": "case and politeness distinctions",
+        "notes": [
+          "Hindustani grammar is a shared reference, not a complete Urdu-specific description.",
+          "Perso-Arabic Nastaliq orthography and Urdu register need separate pack data."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+      "localWikipediaUrl": "https://ur.wikipedia.org/wiki/ہندوستانی_قواعد",
+      "localWikipediaLanguage": "ur",
+      "sourceQuality": "shared Hindustani article; Urdu-specific validation required",
+      "nativeArticleAudit": {
+        "status": "shared_hindustani_article",
+        "note": "Urdu title resolves to shared Hindustani grammar; Urdu script, vocabulary and register need separate sources."
+      }
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "script": "Devanagari",
+      "scriptCode": "Deva",
+      "scriptCodes": [
+        "Deva"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "scaffold_with_legacy_data",
+      "translationEnabled": false,
+      "summary": "The English Wikipedia grammar article describes Marathi as typically SOV, with nouns inflecting for masculine, feminine and neuter gender, number and case. It lists several case relations and describes adjective classes and verb tense/aspect. The Marathi-language article introduces grammar through language structure, letters, words and sentences, with historical and lexical context.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "masculine, feminine, neuter",
+        "number": "singular, plural",
+        "case": "nominative, accusative, instrumental, dative, genitive, locative and ablative distinctions are described",
+        "verbs": "tense/aspect and agreement patterns; voice distinctions",
+        "adpositions": "postpositions/case suffixes",
+        "pronouns": "person, number, politeness and case forms",
+        "notes": [
+          "Noun gender influences inflection and agreement.",
+          "Adjectives may be declinable or indeclinable.",
+          "Sanskrit-derived tatsama vocabulary has specific usage patterns."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Marathi_grammar",
+      "localWikipediaUrl": "https://mr.wikipedia.org/wiki/मराठी_व्याकरण",
+      "localWikipediaLanguage": "mr",
+      "sourceQuality": "dedicated English and native-language articles available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Marathi-language page covers grammar, language structure, word classes and sentence forms; use with the English grammar overview."
+      }
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "script": "Bengali",
+      "scriptCode": "Beng",
+      "scriptCodes": [
+        "Beng"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The English article distinguishes Standard Colloquial Bengali (Cholit Bhasha) from Sadhu Bhasha, describes personal-pronoun distinctions by person, proximity and honorific level, noun case marking, classifiers for counting, adjective placement and inflected verb forms. The Bengali-language grammar article provides historical and descriptive context but carries a citation-quality notice.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "no grammatical gender agreement in the ordinary modern system",
+        "number": "singular, plural; classifiers in counting expressions",
+        "case": "nominative, objective and genitive plus postpositional marking",
+        "verbs": "rich inflection for tense/aspect/person/honorific distinctions",
+        "adpositions": "postpositions",
+        "pronouns": "person, proximity and honorific levels",
+        "notes": [
+          "Register selection (Cholit vs Sadhu) is important.",
+          "Numeral + classifier + noun patterns must be represented.",
+          "Honorific pronouns and verb forms are a core agreement feature."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Bengali_grammar",
+      "localWikipediaUrl": "https://bn.wikipedia.org/wiki/বাংলা_ব্যাকরণ",
+      "localWikipediaLanguage": "bn",
+      "sourceQuality": "dedicated English article; native article has citation-needed notice",
+      "nativeArticleAudit": {
+        "status": "article_found_with_quality_notice",
+        "note": "Bengali-language grammar article exists but displayed a citation/verification notice; corroborate every rule."
+      }
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ",
+      "script": "Gurmukhi; Shahmukhi",
+      "scriptCode": "Guru",
+      "scriptCodes": [
+        "Guru",
+        "Arab"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr (Gurmukhi); rtl (Shahmukhi)",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The English grammar article describes Modern Standard Punjabi as SOV with postpositions, two grammatical genders, number and case distinctions, declinable/indeclinable adjective classes, personal pronoun forms and a politeness distinction. The native-language article outlines sound, word, sentence and meaning study and covers both Gurmukhi and Shahmukhi scripts.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "multiple case forms and postpositional marking",
+        "verbs": "aspect and mood prominent; copula and verb paradigms require detailed review",
+        "adpositions": "postpositions",
+        "pronouns": "person, number and T–V politeness distinction",
+        "notes": [
+          "Gurmukhi and Shahmukhi are separate orthographic paths and directions.",
+          "Standard variety and regional dialects must be distinguished."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Punjabi_grammar",
+      "localWikipediaUrl": "https://pa.wikipedia.org/wiki/ਪੰਜਾਬੀ_ਵਿਆਕਰਨ",
+      "localWikipediaLanguage": "pa",
+      "sourceQuality": "dedicated English and native-language articles available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Punjabi-language article outlines sound, word, sentence and meaning study and Gurmukhi/Shahmukhi writing."
+      }
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "nativeName": "ગુજરાતી",
+      "script": "Gujarati",
+      "scriptCode": "Gujr",
+      "scriptCodes": [
+        "Gujr"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The English Wikipedia article describes three genders, two numbers, case marking, declinable and indeclinable adjectives, postpositions, pronouns with formality/inclusivity distinctions and tense/aspect verb morphology. The Gujarati-language Wikipedia page queried for the native title currently contains no article text, so its local source is recorded as unavailable rather than treated as evidence.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "masculine, feminine, neuter",
+        "number": "singular, plural",
+        "case": "nominative, oblique/vocative and limited locative distinctions",
+        "verbs": "tense/aspect with morphological inflection",
+        "adpositions": "postpositions",
+        "pronouns": "person, formality and inclusive/exclusive distinctions need finer review",
+        "notes": [
+          "Noun gender and case endings affect agreement/declension.",
+          "Do not infer Gujarati rules from Hindi merely because both are Indo-Aryan."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Gujarati_grammar",
+      "localWikipediaUrl": "https://gu.wikipedia.org/wiki/ગુજરાતી_વ્યાકરણ",
+      "localWikipediaLanguage": "gu",
+      "sourceQuality": "English article available; native-title page empty",
+      "nativeArticleAudit": {
+        "status": "empty_page",
+        "note": "Gujarati-language grammar title returned no article text; English grammar article is the current reference lead."
+      }
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri",
+      "nativeName": "भोजपुरी",
+      "script": "Devanagari; Kaithi (historical)",
+      "scriptCode": "Deva",
+      "scriptCodes": [
+        "Deva",
+        "Kthi"
+      ],
+      "family": "Indo-European / Eastern Indo-Aryan / Bihari",
+      "direction": "ltr",
+      "wordOrder": "unknown (comparative hypothesis SOV; verify)",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The consulted Wikipedia article is about Bhojpuri as a language, not a dedicated grammar article. It describes its Indo-Aryan/Eastern Indo-Aryan classification, regional varieties, Devanagari use and historical Kaithi script, and sociolinguistic contact with Hindi. This is useful for identity/script/dialect metadata but does not substantiate a full grammar inventory.",
+      "grammar": {
+        "word_order": "unverified",
+        "gender": "unverified",
+        "number": "unverified",
+        "case": "unverified",
+        "verbs": "unverified",
+        "adpositions": "unverified",
+        "pronouns": "unverified",
+        "notes": [
+          "Dedicated grammar sources are still required; avoid importing Hindi forms as Bhojpuri facts.",
+          "Record regional variety (e.g. Northern/Southern/Western) before lexicon curation."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Bhojpuri_language",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "language article only; no dedicated grammar article used",
+      "nativeArticleAudit": {
+        "status": "no_dedicated_grammar_article",
+        "note": "A Bhojpuri language overview was available, but no dedicated grammar article was used; detailed grammar remains unverified."
+      }
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "nativeName": "नेपाली",
+      "script": "Devanagari",
+      "scriptCode": "Deva",
+      "scriptCodes": [
+        "Deva"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The Nepali Wikipedia grammar article divides description into वर्ण विभाग, शब्द विभाग and वाक्य विभाग. The English article notes derivational gender pairs/suffixes for some nouns, plural -harū, declinable and indeclinable adjectives, postpositions, formal pronoun distinctions and inflected verb forms.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "lexical/natural gender; some derivational feminine marking",
+        "number": "singular; plural marker -harū",
+        "case": "postpositional/case marking",
+        "verbs": "inflected tense/aspect and person patterns",
+        "adpositions": "postpositions",
+        "pronouns": "formal/informal person distinctions",
+        "notes": [
+          "Honorificity and social register affect pronoun choice.",
+          "Do not assume every noun has obligatory grammatical gender marking."
+        ]
+      },
+      "wikipediaUrl": "https://ne.wikipedia.org/wiki/नेपाली_व्याकरण",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "native and English grammar articles available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Nepali-language article organizes grammar into letter, word and sentence sections."
+      }
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "nativeName": "संस्कृतम्",
+      "script": "Devanagari (modern common); multiple historical scripts",
+      "scriptCode": "Deva",
+      "scriptCodes": [
+        "Deva"
+      ],
+      "family": "Indo-European / Indo-Aryan",
+      "direction": "ltr",
+      "wordOrder": "SOV (flexible via inflection)",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The Sanskrit grammar article describes a highly inflected nominal and verbal system, compounds, phonology and the historical grammatical tradition including Pāṇini. It distinguishes Vedic and Classical Sanskrit and treats declension, conjugation and sandhi as essential components.",
+      "grammar": {
+        "word_order": "flexible; SOV is common",
+        "gender": "masculine, feminine, neuter",
+        "number": "singular, dual, plural",
+        "case": "eight traditional nominal cases",
+        "verbs": "person, number, tense, mood, voice and verb classes; rich conjugation",
+        "adpositions": "case endings; postpositions not the main system",
+        "pronouns": "declined by case, gender/number agreement patterns",
+        "notes": [
+          "Vedic and Classical Sanskrit need separate profiles.",
+          "Sandhi and samāsa (compounding) require first-class modules.",
+          "Pāṇinian rule references should be independently checked before encoding formal rules."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Sanskrit_grammar",
+      "localWikipediaUrl": "https://hi.wikipedia.org/wiki/संस्कृत_व्याकरण",
+      "localWikipediaLanguage": "hi",
+      "sourceQuality": "dedicated grammar article available",
+      "nativeArticleAudit": {
+        "status": "secondary_article_in_hindi_edition",
+        "note": "A Sanskrit grammar article was available in the Hindi Wikipedia edition; this is not a Sanskrit-language-edition source."
+      }
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "script": "Tamil",
+      "scriptCode": "Taml",
+      "scriptCodes": [
+        "Taml"
+      ],
+      "family": "Dravidian / South",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Tamil Wikipedia describes traditional grammar through eḻuttu (letters), sol (words), poruḷ (meaning/content), yāppu (prosodic/poetic structure) and aṇi (rhetorical ornament), while also distinguishing literary, musical and dramatic Tamil. The English article describes Tamil as agglutinative with noun/verb inflection and a typical SOV pattern. The English article carries an original-research warning, so claims need corroboration.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "traditional rational/non-rational and person distinctions; detailed modern analysis needed",
+        "number": "singular, plural",
+        "case": "case suffixes",
+        "verbs": "suffixal marking for tense, mood, person/number and other categories",
+        "adpositions": "postpositions/case suffixes",
+        "pronouns": "person and honorific/social distinctions",
+        "notes": [
+          "Literary and spoken Tamil require separate variety profiles.",
+          "Do not collapse traditional grammar categories into modern linguistic categories without mapping.",
+          "Corroborate Wikipedia claims against scholarly grammars due to article notice."
+        ]
+      },
+      "wikipediaUrl": "https://ta.wikipedia.org/wiki/தமிழ்_இலக்கணம்",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "native and English grammar articles; English article has original-research notice",
+      "nativeArticleAudit": {
+        "status": "article_found_with_quality_notice",
+        "note": "Tamil-language article presents traditional categories eḻuttu, sol, poruḷ, yāppu and aṇi; English article carried an original-research warning."
+      }
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "script": "Telugu",
+      "scriptCode": "Telu",
+      "scriptCodes": [
+        "Telu"
+      ],
+      "family": "Dravidian / South-Central",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Telugu Wikipedia records historical grammar works including Āndhraśabdacintāmaṇi and Bāla-vyākaraṇam. The English grammar article describes Telugu as agglutinative, generally SOV, with person, tense, case and number expressed through nominal and verbal inflection and with sandhi rules.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "grammatical gender/person classes need detailed verification",
+        "number": "singular, plural",
+        "case": "case suffixes",
+        "verbs": "person, tense and other features expressed by suffixes",
+        "adpositions": "postpositions/case suffixes",
+        "pronouns": "person and number; agreement requires paradigm tables",
+        "notes": [
+          "Sandhi must be modelled as a separate rule layer.",
+          "Historical and modern grammatical descriptions must be distinguished."
+        ]
+      },
+      "wikipediaUrl": "https://te.wikipedia.org/wiki/తెలుగు_వ్యాకరణం",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "native and English grammar articles available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Telugu-language page records traditional grammar works and links to letters, words and sentence structure."
+      }
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "script": "Kannada",
+      "scriptCode": "Knda",
+      "scriptCodes": [
+        "Knda"
+      ],
+      "family": "Dravidian / South",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Kannada Wikipedia cites Kavirajamarga and Shabdamanidarpana as important grammatical works and outlines Kannada's alphabet and descriptive categories. The English grammar article describes noun classes/gender, six case relations, pronoun distinctions for person/proximity/formality, mostly indeclinable adjectives and SOV syntax.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "gender/person/animacy distinctions; paradigms need detailed review",
+        "number": "singular, plural",
+        "case": "six case relations described",
+        "verbs": "conjugation by tense/aspect/mood/person; negative and imperative patterns",
+        "adpositions": "postpositions/case suffixes",
+        "pronouns": "person, proximity and formality",
+        "notes": [
+          "Old, Middle and Modern Kannada should not be combined blindly.",
+          "Historical grammatical treatises are a language-specific resource for the pack."
+        ]
+      },
+      "wikipediaUrl": "https://kn.wikipedia.org/wiki/ಕನ್ನಡ_ವ್ಯಾಕರಣ",
+      "localWikipediaUrl": null,
+      "localWikipediaLanguage": null,
+      "sourceQuality": "native and English grammar articles available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Kannada-language article describes the writing system and historic grammar works including Kavirajamarga and Shabdamanidarpana."
+      }
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "script": "Malayalam",
+      "scriptCode": "Mlym",
+      "scriptCodes": [
+        "Mlym"
+      ],
+      "family": "Dravidian / South",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The English Wikipedia grammar article describes Malayalam as Dravidian and agglutinative, generally SOV, with noun case/number inflection and verb tense, mood and causative morphology. It discusses pronouns, sandhi, negation and copula constructions. The queried Malayalam-language Wikipedia title currently has no article text, so the native page is not treated as evidence.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "modern verb agreement generally limited; older forms show richer distinctions",
+        "number": "singular, plural",
+        "case": "seven or eight case distinctions described in the source",
+        "verbs": "tense, mood and causativity; archaic forms may encode additional agreement",
+        "adpositions": "postpositions",
+        "pronouns": "person, number and honorific forms",
+        "notes": [
+          "Modern, literary and colloquial Malayalam should be separated.",
+          "Sanskrit influence in vocabulary and style needs explicit provenance."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Malayalam_grammar",
+      "localWikipediaUrl": "https://ml.wikipedia.org/wiki/മലയാള_വ്യാകരണം",
+      "localWikipediaLanguage": "ml",
+      "sourceQuality": "English grammar article available; native-title page empty",
+      "nativeArticleAudit": {
+        "status": "empty_page",
+        "note": "Malayalam-language grammar title returned no article text; the English grammar article is only a starting reference."
+      }
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Indo-European / Romance",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Spanish grammar includes inflection on verbs, nouns, pronouns and adjectives for categories such as tense, aspect, mood, person, number and gender. The article details indicative/subjunctive/imperative forms, adjective-noun agreement and dialectal features such as voseo.",
+      "grammar": {
+        "word_order": "SVO (flexible due to inflection and discourse)",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "limited case on personal pronouns",
+        "verbs": "rich conjugation for tense, aspect, mood, person and number",
+        "adpositions": "prepositions",
+        "pronouns": "subject/object/reflexive; clitic placement matters",
+        "notes": [
+          "Regional variants (Spain and Latin America) and voseo must be tagged.",
+          "Subjunctive mood and clitic ordering need detailed rule tables."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Spanish_grammar",
+      "localWikipediaUrl": "https://es.wikipedia.org/wiki/Gramática_del_español",
+      "localWikipediaLanguage": "es",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Spanish-language article describes inflection, gender/number agreement, verb moods and conjugation, morphology and syntax."
+      }
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Indo-European / Romance",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "French grammar describes noun/pronoun gender and number, verb conjugation for mood, tense, aspect and voice, determiner/article systems, adjective agreement, prepositions, pronouns, negation and question formation. The English Wikipedia page carries a request for more citations, so individual claims need corroboration.",
+      "grammar": {
+        "word_order": "SVO",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "limited case marking, mainly pronouns",
+        "verbs": "tense, mood, aspect, voice and person/number agreement",
+        "adpositions": "prepositions",
+        "pronouns": "subject, object, stressed, clitic and relative forms",
+        "notes": [
+          "Clitic order and liaison/orthographic silence matter for generation and pronunciation.",
+          "Spoken and written usage differ in negation and pronoun patterns."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/French_grammar",
+      "localWikipediaUrl": "https://fr.wikipedia.org/wiki/Grammaire_de_la_langue_française",
+      "localWikipediaLanguage": "fr",
+      "sourceQuality": "dedicated article; citation-needed notice",
+      "nativeArticleAudit": {
+        "status": "no_article_at_queried_title",
+        "note": "The queried French-language grammar title had no article; the English article has maintenance/citation caveats."
+      }
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Indo-European / Romance",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Portuguese grammar includes gender and number inflection on nominals, distinct subject/object/prepositional pronoun forms, highly inflected verbs across tense, mood and voice, SVO clauses and null-subject constructions. Adjectives often follow nouns and agree in gender/number. The consulted article carries multiple maintenance notices.",
+      "grammar": {
+        "word_order": "SVO",
+        "gender": "masculine, feminine",
+        "number": "singular, plural",
+        "case": "pronoun case forms",
+        "verbs": "rich tense/mood/voice conjugation",
+        "adpositions": "prepositions",
+        "pronouns": "subject, object and prepositional forms; clitics",
+        "notes": [
+          "Brazilian and European Portuguese require variant-specific rules.",
+          "Clitic placement, contractions and nasal phonology need separate treatment."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Portuguese_grammar",
+      "localWikipediaUrl": "https://pt.wikipedia.org/wiki/Gramática_do_português",
+      "localWikipediaLanguage": "pt",
+      "sourceQuality": "dedicated article; multiple maintenance notices",
+      "nativeArticleAudit": {
+        "status": "no_article_at_queried_title",
+        "note": "The queried Portuguese-language title had no article; the Indonesian/English-language research notes must not be treated as a Portuguese grammar."
+      }
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Indo-European / Germanic",
+      "direction": "ltr",
+      "wordOrder": "V2 (main clauses); verb-final subordinate clauses",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "German grammar preserves three grammatical genders and four cases, uses articles and inflected adjective forms, and has a verb-second pattern in main clauses with verb-final subordinate clauses. The article also covers separable verbs, modal particles and noun case/gender; it carries a citation-needed notice.",
+      "grammar": {
+        "word_order": "V2 main clauses; verb-final subordinate clauses",
+        "gender": "masculine, feminine, neuter",
+        "number": "singular, plural",
+        "case": "nominative, accusative, dative, genitive",
+        "verbs": "person/number, tense, mood, voice; separable prefixes",
+        "adpositions": "prepositions, postpositions and circumpositions by item",
+        "pronouns": "case, gender, number and politeness forms",
+        "notes": [
+          "Noun gender must be stored with each lexeme and article.",
+          "Verb-second, bracket structure and case government are essential."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/German_grammar",
+      "localWikipediaUrl": "https://de.wikipedia.org/wiki/Deutsche_Grammatik",
+      "localWikipediaLanguage": "de",
+      "sourceQuality": "dedicated article; citation-needed notice",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "German-language article describes standard German grammar, word classes, word formation, inflection and sentence structure; dialect coverage is separate."
+      }
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "script": "Cyrillic",
+      "scriptCode": "Cyrl",
+      "scriptCodes": [
+        "Cyrl"
+      ],
+      "family": "Indo-European / Balto-Slavic",
+      "direction": "ltr",
+      "wordOrder": "flexible (canonical SVO)",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Russian grammar is highly inflectional. Nouns use six main cases and three genders; articles are absent. Verbs encode aspect and tense and include conjugation classes and verbs of motion. The article also discusses pronouns, adjectives, numerals and multiple negation.",
+      "grammar": {
+        "word_order": "flexible; SVO is a neutral baseline, information structure changes order",
+        "gender": "masculine, feminine, neuter",
+        "number": "singular, plural",
+        "case": "nominative, genitive, dative, accusative, instrumental, prepositional",
+        "verbs": "aspect pairs, tense, mood, person/number and motion verb systems",
+        "adpositions": "prepositions govern case",
+        "pronouns": "case and gender/number agreement",
+        "notes": [
+          "Perfective/imperfective aspect is lexical and grammatical; store verb pairs.",
+          "Stress and mobile stress patterns need lexeme-level data.",
+          "Multiple negation is grammatical and must not be normalized away."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Russian_grammar",
+      "localWikipediaUrl": "https://ru.wikipedia.org/wiki/Русская_грамматика",
+      "localWikipediaLanguage": "ru",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Russian-language article outlines morphology and syntax and points to academic grammar references."
+      }
+    },
+    {
+      "code": "zh",
+      "name": "Mandarin Chinese",
+      "nativeName": "中文",
+      "script": "Han (Simplified/Traditional)",
+      "scriptCode": "Hans",
+      "scriptCodes": [
+        "Hans",
+        "Hant"
+      ],
+      "family": "Sino-Tibetan / Sinitic",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The article is specifically about Modern Standard Chinese. It describes a largely non-inflecting system with SVO order, topic-prominent structures, modifiers before head nouns, classifiers with numerals, aspect particles, wh-in-situ questions and particle-based negation. Word/character boundaries and compounding are important.",
+      "grammar": {
+        "word_order": "SVO; topic-comment structures common",
+        "gender": "no grammatical gender",
+        "number": "no obligatory noun plural inflection; plural markers are restricted",
+        "case": "no noun case inflection",
+        "verbs": "aspect particles rather than tense inflection; resultative/serial verb structures",
+        "adpositions": "coverbs/prepositions and localizers",
+        "pronouns": "person distinctions; plural marking patterns",
+        "notes": [
+          "Store simplified/traditional orthography and regional pronunciation separately.",
+          "Classifiers are obligatory in many numeral+noun phrases.",
+          "Tone and segmentation need first-class handling."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Chinese_grammar",
+      "localWikipediaUrl": "https://zh.wikipedia.org/wiki/汉语语法",
+      "localWikipediaLanguage": "zh",
+      "sourceQuality": "dedicated article available; scope is Mandarin/Standard Chinese",
+      "nativeArticleAudit": {
+        "status": "article_found_with_edit_notice",
+        "note": "Chinese-language grammar page covers morphology, word classes, structural particles and sentence types, with an editing/quality notice."
+      }
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "script": "Japanese (Hiragana/Katakana/Kanji)",
+      "scriptCode": "Jpan",
+      "scriptCodes": [
+        "Jpan"
+      ],
+      "family": "Japonic",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Japanese grammar is agglutinative and synthetic, normally SOV, with particles marking grammatical roles and a topic-comment structure. Nouns generally lack grammatical gender and number. Verbs inflect for tense/aspect/voice/polarity but not person. i-adjectives and na-adjectives have different behavior, and honorific speech is extensive.",
+      "grammar": {
+        "word_order": "SOV; topic-comment structure",
+        "gender": "no grammatical gender",
+        "number": "not obligatorily marked on nouns",
+        "case": "case particles mark grammatical relations",
+        "verbs": "inflect for tense/aspect/voice/polarity, not person",
+        "adpositions": "postpositions/particles",
+        "pronouns": "context-sensitive, register-rich; often omitted",
+        "notes": [
+          "Particles and their scope need explicit entries.",
+          "Honorific/humble/polite registers affect verbs and vocabulary.",
+          "Kana and kanji segmentation plus pitch accent are separate layers."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Japanese_grammar",
+      "localWikipediaUrl": "https://ja.wikipedia.org/wiki/日本語の文法",
+      "localWikipediaLanguage": "ja",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "general_language_article_not_grammar_title",
+        "note": "The queried Japanese title resolved to a general Japanese-language article rather than a dedicated grammar article; use the separate English Japanese grammar article as the grammar lead."
+      }
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "nativeName": "한국어",
+      "script": "Hangul",
+      "scriptCode": "Hang",
+      "scriptCodes": [
+        "Hang"
+      ],
+      "family": "Koreanic",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Korean grammar is agglutinative, generally SOV, and has no grammatical gender on nouns. Verbs inflect for tense, aspect, mood and speech level/politeness. Honorifics strongly affect verb endings and pronouns; native Korean and Sino-Korean numeral systems coexist.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "no grammatical gender",
+        "number": "singular/plural distinctions; plural marker -들 is optional in many contexts",
+        "case": "case particles",
+        "verbs": "tense, aspect, mood, honorific and speech-level endings",
+        "adpositions": "postpositions/particles",
+        "pronouns": "social-level and honorific distinctions",
+        "notes": [
+          "Speech levels and honorific concord must be modelled.",
+          "Spacing and particle attachment are orthographic/grammatical features.",
+          "Two numeral systems have different selection domains."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Korean_grammar",
+      "localWikipediaUrl": "https://ko.wikipedia.org/wiki/한국어_문법",
+      "localWikipediaLanguage": "ko",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Korean-language grammar article covers parts of speech, nouns, pronouns, numerals, predicates, particles and honorifics."
+      }
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "script": "Arabic",
+      "scriptCode": "Arab",
+      "scriptCodes": [
+        "Arab"
+      ],
+      "family": "Afroasiatic / Semitic",
+      "direction": "rtl",
+      "wordOrder": "VSO (formal/classical tendency); SVO also occurs",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Arabic grammar includes morphology (ṣarf), syntax (naḥw), lexicon and rhetoric. Classical/Modern Standard Arabic preserve richer case and inflection than many colloquial dialects. The article describes root-pattern morphology, nominal declension, pronouns, 28 consonants and dialect-dependent syntax, with VSO commonly described for formal registers.",
+      "grammar": {
+        "word_order": "VSO in formal/classical descriptions; SVO and other orders vary by construction/dialect",
+        "gender": "masculine, feminine",
+        "number": "singular, dual, plural",
+        "case": "case endings in formal registers; reduced/absent in many colloquial varieties",
+        "verbs": "root-pattern derivation, person/number/gender, tense/aspect/mood",
+        "adpositions": "prepositions",
+        "pronouns": "independent and clitic forms; gender/number distinctions",
+        "notes": [
+          "Classical, Modern Standard and each dialect need separate profiles.",
+          "Root-pattern morphology, clitics, hamza and diacritics require dedicated rules."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Arabic_grammar",
+      "localWikipediaUrl": "https://ar.wikipedia.org/wiki/نحو_عربي",
+      "localWikipediaLanguage": "ar",
+      "sourceQuality": "dedicated article available; dialect scope must be explicit",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Arabic-language article discusses iʿrāb, declension, word classes and the history of Arabic grammatical analysis."
+      }
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Turkic / Oghuz",
+      "direction": "ltr",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Turkish grammar is agglutinative: suffixes build much of the nominal and verbal grammar, and suffix allomorphs follow vowel harmony. Turkish has no grammatical gender, uses a T–V politeness distinction and typically SOV order. Nouns take case suffixes and verbs express person/tense/mood and negation through suffixes.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "no grammatical gender",
+        "number": "singular, plural",
+        "case": "nominative, accusative, dative, locative, ablative, genitive",
+        "verbs": "person, tense, aspect, mood, voice and negation by suffixes",
+        "adpositions": "postpositions and case suffixes",
+        "pronouns": "person, number and politeness distinctions",
+        "notes": [
+          "Vowel harmony governs suffix variants.",
+          "Morphological segmentation and suffix ordering are core."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Turkish_grammar",
+      "localWikipediaUrl": "https://tr.wikipedia.org/wiki/Türkçe_gramer",
+      "localWikipediaLanguage": "tr",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "no_article_at_queried_title",
+        "note": "The queried Turkish-language grammar title had no article; the English Turkish grammar article is the current starting point."
+      }
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "script": "Latin (quốc ngữ)",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Austroasiatic / Vietic",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Vietnamese grammar is analytic, usually SVO and topic-prominent, with verb serialization, head-initial phrase structure and noun classifiers. Grammatical relations are expressed mainly through word combinations and particles rather than inflectional affixes; pronoun choice reflects social relationships.",
+      "grammar": {
+        "word_order": "SVO; topic-prominent restructuring",
+        "gender": "no grammatical gender",
+        "number": "not obligatorily marked on nouns",
+        "case": "no noun case inflection",
+        "verbs": "little/no inflection; tense/aspect conveyed by particles and context",
+        "adpositions": "prepositions/coverbs",
+        "pronouns": "kinship and social relationship terms strongly shape address",
+        "notes": [
+          "Tone marks are essential in orthography.",
+          "Classifier selection and serial verbs require structured data."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Vietnamese_grammar",
+      "localWikipediaUrl": "https://vi.wikipedia.org/wiki/Ngữ_pháp_tiếng_Việt",
+      "localWikipediaLanguage": "vi",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Vietnamese-language article details word classes, phrase and sentence structure, particles, pronouns and active/passive patterns."
+      }
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Austronesian",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The page reached from Indonesian grammar redirects to Malay grammar. It describes affixation, compounding and reduplication; no grammatical gender; plurality often expressed by context, numerals or reduplication; and tense inferred through context/adverbs rather than verb inflection. Indonesian-specific standard grammar and usage must be verified separately from Malaysian Malay.",
+      "grammar": {
+        "word_order": "SVO as a common neutral pattern; voice affects argument order",
+        "gender": "no grammatical gender",
+        "number": "plural often contextual/reduplicative; numerals and classifiers vary",
+        "case": "no inflectional noun case system",
+        "verbs": "affixes and voice; tense/aspect largely analytic",
+        "adpositions": "prepositions",
+        "pronouns": "person and social/register distinctions",
+        "notes": [
+          "Do not conflate Indonesian and Malaysian Malay.",
+          "Voice/di- and meN- morphology and affix allomorphy need separate rules.",
+          "Reduplication can mark plurality, distribution or lexical meaning."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Malay_grammar",
+      "localWikipediaUrl": "https://id.wikipedia.org/wiki/Tata_bahasa_Melayu",
+      "localWikipediaLanguage": "id",
+      "sourceQuality": "redirected shared Malay article; Indonesian-specific research needed",
+      "nativeArticleAudit": {
+        "status": "related_malay_article_with_translation_notice",
+        "note": "The Indonesian Wikipedia page is about Malay grammar and carries a notice that it needs translation from Malay; do not equate it with a complete Indonesian grammar."
+      }
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "nativeName": "فارسی",
+      "script": "Perso-Arabic",
+      "scriptCode": "Arab",
+      "scriptCodes": [
+        "Arab"
+      ],
+      "family": "Indo-European / Iranian",
+      "direction": "rtl",
+      "wordOrder": "SOV",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "Persian grammar is described as comparatively analytic and without grammatical gender. Standard word order is SOV; definite articles are generally absent, plural nouns often use -hâ, object marking uses râ, and verbs employ prefixes/suffixes for tense and person. Personal pronouns may be omitted when recoverable from verb morphology.",
+      "grammar": {
+        "word_order": "SOV",
+        "gender": "no grammatical gender",
+        "number": "singular, plural",
+        "case": "object marker râ; no broad noun declension system",
+        "verbs": "past/imperfect/future and person marking through prefixes/suffixes",
+        "adpositions": "prepositions",
+        "pronouns": "gender-neutral, often omitted when recoverable",
+        "notes": [
+          "Ezafe links noun phrases and must be represented in syntax.",
+          "Colloquial and formal Persian differ in phonology and morphology.",
+          "Perso-Arabic orthography normalization must preserve meaningful distinctions."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Persian_grammar",
+      "localWikipediaUrl": "https://fa.wikipedia.org/wiki/دستور_زبان_فارسی",
+      "localWikipediaLanguage": "fa",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "article_found",
+        "note": "Persian-language grammar article describes SOV order, lack of grammatical gender, noun and verb grammar and word formation."
+      }
+    },
+    {
+      "code": "sw",
+      "name": "Swahili",
+      "nativeName": "Kiswahili",
+      "script": "Latin",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn"
+      ],
+      "family": "Niger-Congo / Bantu",
+      "direction": "ltr",
+      "wordOrder": "SVO",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The Swahili grammar article describes a Bantu-style noun-class system with concord across nouns, adjectives and verbs. Verbs use prefixes for subject, tense and other features, and derivational suffixes can express causative/passive meanings. The general word order is SVO, while noun-class agreement is central to sentence structure.",
+      "grammar": {
+        "word_order": "SVO",
+        "gender": "noun classes rather than masculine/feminine gender",
+        "number": "class pairs often distinguish singular/plural",
+        "case": "grammatical relations mainly via word order/prepositions and verb concord",
+        "verbs": "subject/tense/object markers and derivational extensions",
+        "adpositions": "prepositions",
+        "pronouns": "person forms with noun-class agreement elsewhere",
+        "notes": [
+          "Noun-class concord needs a first-class feature matrix.",
+          "Verb templates encode subject, tense/aspect, object and extensions."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Swahili_grammar",
+      "localWikipediaUrl": "https://sw.wikipedia.org/wiki/Sarufi_ya_Kiswahili",
+      "localWikipediaLanguage": "sw",
+      "sourceQuality": "dedicated article available",
+      "nativeArticleAudit": {
+        "status": "empty_page",
+        "note": "The queried Swahili-language grammar title returned no article text; use specialist Swahili grammars and corpora before adding rules."
+      }
+    },
+    {
+      "code": "ha",
+      "name": "Hausa",
+      "nativeName": "Harshen Hausa",
+      "script": "Latin (Boko); Ajami (Arabic-derived)",
+      "scriptCode": "Latn",
+      "scriptCodes": [
+        "Latn",
+        "Arab"
+      ],
+      "family": "Afroasiatic / Chadic",
+      "direction": "ltr (Boko); rtl (Ajami)",
+      "wordOrder": "unverified",
+      "status": "research_scaffold",
+      "translationEnabled": false,
+      "summary": "The queried Hausa grammar title has no dedicated Wikipedia article; the source route points to general Hausa-language information instead. This does not substantiate a full grammar description. The pack therefore records the writing traditions and family identity only as initial metadata and leaves grammar features explicitly unverified pending specialist sources.",
+      "grammar": {
+        "word_order": "unverified",
+        "gender": "unverified",
+        "number": "unverified",
+        "case": "unverified",
+        "verbs": "unverified",
+        "adpositions": "unverified",
+        "pronouns": "unverified",
+        "notes": [
+          "No dedicated Hausa grammar article was available at the queried Wikipedia title.",
+          "Do not populate a translator rule set from generic Chadic typology; obtain Hausa-specific grammars and native review."
+        ]
+      },
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hausa_language",
+      "localWikipediaUrl": "https://ha.wikipedia.org/",
+      "localWikipediaLanguage": "ha",
+      "sourceQuality": "no dedicated grammar article found",
+      "nativeArticleAudit": {
+        "status": "no_dedicated_grammar_article",
+        "note": "The Hausa Wikipedia homepage was accessible, but no Hausa grammar article was found at the queried title."
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "hi",
+  "module": "sources",
+  "status": "research_seeded",
+  "purpose": "Wikipedia sources, scholarly references, licenses, revisions and review history.",
+  "records": [
+    {
+      "feature": "source_provenance",
+      "value": {
+        "primary": "https://en.wikipedia.org/wiki/Hindustani_grammar",
+        "additional": "https://hi.wikipedia.org/wiki/हिन्दी_व्याकरण",
+        "source_quality": "native article available; reviewed as a starting source"
+      },
+      "verification": "Wikipedia is a starting reference; corroborate with scholarly grammar and speakers"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Hindustani_grammar"
+  ]
+}

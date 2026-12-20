@@ -1,0 +1,24 @@
+{
+  "schema": "polyglot.language-module/1",
+  "language": "ar",
+  "module": "clauses",
+  "status": "research_seeded",
+  "purpose": "Clause types, subordination, coordination, questions, negation and voice.",
+  "records": [
+    {
+      "feature": "clause_structure_research",
+      "value": {
+        "word_order": "VSO (formal/classical tendency); SVO also occurs",
+        "notes": [
+          "Classical, Modern Standard and each dialect need separate profiles.",
+          "Root-pattern morphology, clitics, hamza and diacritics require dedicated rules."
+        ]
+      },
+      "verification": "negation, questions, coordination, subordination and voice paradigms need detailed review"
+    }
+  ],
+  "review_required": true,
+  "provenance": [
+    "https://en.wikipedia.org/wiki/Arabic_grammar"
+  ]
+}
