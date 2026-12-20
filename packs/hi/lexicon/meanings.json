@@ -1,0 +1,1060 @@
+{
+  "schema": "polyglot.meanings/1",
+  "note": "अर्थ और अनर्थ का स्तर। अर्थ = जो मतलब निकलता है; अनर्थ = जो मतलब ग़लत निकलता है — शब्दशः अनुवाद करने पर, या अंग्रेज़ी के एक शब्द में हिंदी के कई रिश्ते दबा देने पर। यह फ़ाइल उन जगहों की सूची है जहाँ एक-से-एक अनुवाद हानि करता है।",
+  "sections": {
+    "polysemy": "one Hindi word, several English words — the tense or the context decides",
+    "kinship": "one English word, several Hindi relations — 'uncle' is not a translation of चाचा",
+    "traps": "words whose word-for-word translation is wrong, and why"
+  },
+  "polysemy": [
+    {
+      "word": "कल",
+      "roman": "kal",
+      "senses": [
+        {
+          "en": "yesterday",
+          "when": "with a past-tense verb"
+        },
+        {
+          "en": "tomorrow",
+          "when": "with a future-tense verb"
+        }
+      ],
+      "example_hi": "कल वह आया। / कल वह आएगा।",
+      "example_en": "He came yesterday. / He will come tomorrow.",
+      "anarth": "Translating कल as 'tomorrow' inside a past sentence reverses the meaning completely. The verb, not the adverb, decides."
+    },
+    {
+      "word": "आम",
+      "roman": "ām",
+      "senses": [
+        {
+          "en": "mango",
+          "when": "as a noun"
+        },
+        {
+          "en": "common, ordinary",
+          "when": "as an adjective"
+        }
+      ],
+      "example_hi": "आम खाओ। / यह आम बात है।",
+      "example_en": "Eat a mango. / This is a common matter.",
+      "anarth": "'This is a mango matter' is the literal wreck of the second sentence."
+    },
+    {
+      "word": "अर्थ",
+      "roman": "arth",
+      "senses": [
+        {
+          "en": "meaning",
+          "when": "in grammar and literature"
+        },
+        {
+          "en": "wealth, money",
+          "when": "in economics and scripture"
+        },
+        {
+          "en": "purpose, goal",
+          "when": "in philosophy"
+        }
+      ],
+      "example_hi": "शब्द का अर्थ क्या है? / अर्थ के बिना जीवन सूना है।",
+      "example_en": "What is the meaning of the word? / Life is empty without purpose.",
+      "anarth": "Its own opposite is built in: अर्थ is meaning, and अनर्थ — the same word with अन् — is meaninglessness and ruin."
+    },
+    {
+      "word": "बस",
+      "roman": "bas",
+      "senses": [
+        {
+          "en": "bus",
+          "when": "as a noun"
+        },
+        {
+          "en": "enough, stop",
+          "when": "as an interjection"
+        },
+        {
+          "en": "only",
+          "when": "before a noun or number"
+        }
+      ],
+      "example_hi": "बस आ रही है। / बस, अब चलो। / बस दो लोग आए।",
+      "example_en": "The bus is coming. / Enough, let's go now. / Only two people came.",
+      "anarth": "'Bus, now go' is what a machine translator produces for the second sentence."
+    },
+    {
+      "word": "पर",
+      "roman": "par",
+      "senses": [
+        {
+          "en": "on, at",
+          "when": "postposition"
+        },
+        {
+          "en": "but",
+          "when": "conjunction"
+        },
+        {
+          "en": "wing, feather",
+          "when": "as a noun"
+        }
+      ],
+      "example_hi": "मेज़ पर रखो। / वह आया, पर देर से। / पक्षी के पर।",
+      "example_en": "Put it on the table. / He came, but late. / The bird's wings.",
+      "anarth": "Choosing 'but' for a postposition turns a location into a contrast."
+    },
+    {
+      "word": "मत",
+      "roman": "mat",
+      "senses": [
+        {
+          "en": "do not",
+          "when": "before a verb"
+        },
+        {
+          "en": "opinion",
+          "when": "as a noun"
+        },
+        {
+          "en": "vote",
+          "when": "in elections"
+        }
+      ],
+      "example_hi": "मत जाओ। / मेरा मत पूछो। / अपना मत दो।",
+      "example_en": "Do not go. / Ask my opinion. / Cast your vote.",
+      "anarth": "Reading 'opinion' in 'मत जाओ' produces nonsense; the position before a verb decides."
+    },
+    {
+      "word": "कर",
+      "roman": "kar",
+      "senses": [
+        {
+          "en": "do (verb root)",
+          "when": "before a tense ending"
+        },
+        {
+          "en": "tax",
+          "when": "as a noun"
+        },
+        {
+          "en": "hand",
+          "when": "in poetry and compounds"
+        }
+      ],
+      "example_hi": "यह करो। / आयकर भरो। / कर कमल।",
+      "example_en": "Do this. / Pay income tax. / Lotus hands.",
+      "anarth": "'Do this' and 'tax' share a spelling; only syntax separates them."
+    },
+    {
+      "word": "मन",
+      "roman": "man",
+      "senses": [
+        {
+          "en": "mind",
+          "when": "as a noun"
+        },
+        {
+          "en": "maund (a weight, about 40 kg)",
+          "when": "in trade"
+        }
+      ],
+      "example_hi": "मन लगाकर पढ़ो। / दो मन चावल।",
+      "example_en": "Study with your mind on it. / Two maunds of rice.",
+      "anarth": "'Two minds of rice' is the literal failure."
+    },
+    {
+      "word": "सीधा",
+      "roman": "sīdhā",
+      "senses": [
+        {
+          "en": "straight",
+          "when": "about a line or route"
+        },
+        {
+          "en": "simple, plain",
+          "when": "about a task"
+        },
+        {
+          "en": "naive, easily fooled",
+          "when": "about a person"
+        }
+      ],
+      "example_hi": "सीधा रास्ता। / सीधा सवाल। / वह बहुत सीधा है।",
+      "example_en": "A straight road. / A simple question. / He is very naive.",
+      "anarth": "Calling a person 'straight' in English is a compliment; सीधा as a character trait usually means too trusting."
+    },
+    {
+      "word": "तेज़",
+      "roman": "tez",
+      "senses": [
+        {
+          "en": "fast",
+          "when": "about movement"
+        },
+        {
+          "en": "sharp",
+          "when": "about a blade or a mind"
+        },
+        {
+          "en": "spicy",
+          "when": "about food"
+        },
+        {
+          "en": "loud",
+          "when": "about sound"
+        }
+      ],
+      "example_hi": "तेज़ गाड़ी। / तेज़ चाकू। / तेज़ खाना। / तेज़ आवाज़।",
+      "example_en": "A fast car. / A sharp knife. / Spicy food. / A loud voice.",
+      "anarth": "One English word cannot carry all four; picking 'fast' for food gives 'fast food', which is a different thing entirely."
+    },
+    {
+      "word": "हल्का",
+      "roman": "halkā",
+      "senses": [
+        {
+          "en": "light (weight)",
+          "when": "about weight"
+        },
+        {
+          "en": "mild",
+          "when": "about taste or illness"
+        },
+        {
+          "en": "pale",
+          "when": "about colour"
+        },
+        {
+          "en": "easy, slight",
+          "when": "about work"
+        }
+      ],
+      "example_hi": "हल्का बस्ता। / हल्का बुख़ार। / हल्का नीला। / हल्का काम।",
+      "example_en": "A light bag. / A mild fever. / Pale blue. / Easy work.",
+      "anarth": "'Light blue' works by luck; 'light fever' does not exist in English."
+    },
+    {
+      "word": "भारी",
+      "roman": "bhārī",
+      "senses": [
+        {
+          "en": "heavy",
+          "when": "about weight"
+        },
+        {
+          "en": "serious, grave",
+          "when": "about a matter"
+        },
+        {
+          "en": "expensive",
+          "when": "about price"
+        }
+      ],
+      "example_hi": "भारी पत्थर। / भारी मुद्दा। / भारी क़ीमत।",
+      "example_en": "A heavy stone. / A serious issue. / A high price.",
+      "anarth": "'Heavy price' survives in English, but 'heavy issue' does not mean grave."
+    },
+    {
+      "word": "ठीक",
+      "roman": "ṭhīk",
+      "senses": [
+        {
+          "en": "correct",
+          "when": "about an answer"
+        },
+        {
+          "en": "fine, well",
+          "when": "about health"
+        },
+        {
+          "en": "to repair",
+          "when": "with करना"
+        }
+      ],
+      "example_hi": "जवाब ठीक है। / मैं ठीक हूँ। / गाड़ी ठीक करो।",
+      "example_en": "The answer is correct. / I am fine. / Repair the car.",
+      "anarth": "'I am correct' is the literal mistranslation of मैं ठीक हूँ."
+    },
+    {
+      "word": "दिल",
+      "roman": "dil",
+      "senses": [
+        {
+          "en": "heart (organ)",
+          "when": "in medicine"
+        },
+        {
+          "en": "courage",
+          "when": "in idioms"
+        },
+        {
+          "en": "desire, affection",
+          "when": "in idioms"
+        }
+      ],
+      "example_hi": "दिल की बीमारी। / दिल बड़ा करो। / दिल लगाना।",
+      "example_en": "Heart disease. / Be generous (big-hearted). / To become attached.",
+      "anarth": "Translating दिल बड़ा करो as 'make the heart big' loses 'be generous' entirely."
+    },
+    {
+      "word": "जी",
+      "roman": "jī",
+      "senses": [
+        {
+          "en": "honorific particle after a name",
+          "when": "with names"
+        },
+        {
+          "en": "self, mind",
+          "when": "in compounds"
+        },
+        {
+          "en": "yes (respectful assent)",
+          "when": "as a reply"
+        }
+      ],
+      "example_hi": "राम जी आए। / जी घबराता है। / जी, बिलकुल।",
+      "example_en": "Ram ji has come. / The heart is uneasy. / Yes, absolutely.",
+      "anarth": "Translating जी as 'life' is a classic error; it is a particle of respect, not the noun."
+    },
+    {
+      "word": "खाना",
+      "roman": "khānā",
+      "senses": [
+        {
+          "en": "food, meal",
+          "when": "as a noun"
+        },
+        {
+          "en": "to eat",
+          "when": "as a verb"
+        }
+      ],
+      "example_hi": "खाना बनाओ। / खाना खाओ।",
+      "example_en": "Cook the food. / Eat your food.",
+      "anarth": "'Cook to eat' is what the noun-verb confusion produces."
+    },
+    {
+      "word": "पीना",
+      "roman": "pīnā",
+      "senses": [
+        {
+          "en": "to drink",
+          "when": "with liquids"
+        },
+        {
+          "en": "to smoke",
+          "when": "with सिगरेट, बीड़ी"
+        }
+      ],
+      "example_hi": "पानी पीना। / सिगरेट पीना।",
+      "example_en": "To drink water. / To smoke a cigarette.",
+      "anarth": "'To drink a cigarette' is the literal failure; Hindi uses one verb for both."
+    },
+    {
+      "word": "लगना",
+      "roman": "lagnā",
+      "senses": [
+        {
+          "en": "to feel, to seem",
+          "when": "with an adjective"
+        },
+        {
+          "en": "to be attached",
+          "when": "with मन"
+        },
+        {
+          "en": "to cost",
+          "when": "with a price"
+        },
+        {
+          "en": "to take (time)",
+          "when": "with time"
+        }
+      ],
+      "example_hi": "अच्छा लगता है। / मन लगता है। / दो रुपये लगे। / दो घंटे लगे।",
+      "example_en": "It feels good. / The mind is engaged. / It cost two rupees. / It took two hours.",
+      "anarth": "One Hindi verb, four English verbs; picking 'feel' everywhere produces 'it felt two hours'."
+    },
+    {
+      "word": "बनना",
+      "roman": "bannā",
+      "senses": [
+        {
+          "en": "to become",
+          "when": "with a noun or adjective"
+        },
+        {
+          "en": "to be made",
+          "when": "about a thing"
+        }
+      ],
+      "example_hi": "वह डॉक्टर बना। / खाना बना।",
+      "example_en": "He became a doctor. / The food was made.",
+      "anarth": "'The food became' is incomplete in English; the passive is the right reading."
+    },
+    {
+      "word": "उठाना",
+      "roman": "uṭhānā",
+      "senses": [
+        {
+          "en": "to lift, to pick up",
+          "when": "about an object"
+        },
+        {
+          "en": "to raise (a price, a question)",
+          "when": "about an abstract"
+        },
+        {
+          "en": "to wake someone",
+          "when": "about a person"
+        }
+      ],
+      "example_hi": "पत्थर उठाओ। / सवाल उठाओ। / उसे उठाओ।",
+      "example_en": "Lift the stone. / Raise the question. / Wake him up.",
+      "anarth": "'Lift the question' is not English; the abstract sense needs 'raise'."
+    },
+    {
+      "word": "देना",
+      "roman": "denā",
+      "senses": [
+        {
+          "en": "to give",
+          "when": "as a main verb"
+        },
+        {
+          "en": "light verb completing another verb",
+          "when": "after a noun or root"
+        }
+      ],
+      "example_hi": "किताब दो। / याद दो। / बता दो।",
+      "example_en": "Give the book. / Remind me. / Just tell me.",
+      "anarth": "'Give memory' and 'give tell' are what word-by-word translation produces for the light-verb uses."
+    },
+    {
+      "word": "चलना",
+      "roman": "calnā",
+      "senses": [
+        {
+          "en": "to walk",
+          "when": "about a person"
+        },
+        {
+          "en": "to run, to work",
+          "when": "about a machine"
+        },
+        {
+          "en": "to be valid, to be in force",
+          "when": "about a rule"
+        }
+      ],
+      "example_hi": "वह चलता है। / गाड़ी चलती है। / यह नियम चलता है।",
+      "example_en": "He walks. / The car runs. / This rule is in force.",
+      "anarth": "'The rule walks' — the third sense is invisible to a literal translator."
+    },
+    {
+      "word": "निकलना",
+      "roman": "nikalnā",
+      "senses": [
+        {
+          "en": "to come out",
+          "when": "about a place"
+        },
+        {
+          "en": "to leave",
+          "when": "about a journey"
+        },
+        {
+          "en": "to turn out, to prove",
+          "when": "about a result"
+        }
+      ],
+      "example_hi": "घर से निकलो। / अभी निकलो। / वह झूठा निकला।",
+      "example_en": "Come out of the house. / Leave now. / He turned out to be a liar.",
+      "anarth": "'He came out a liar' is understandable but wrong in register; the sense is 'turned out'."
+    },
+    {
+      "word": "छोड़ना",
+      "roman": "choṛnā",
+      "senses": [
+        {
+          "en": "to leave (a place or thing)",
+          "when": "with an object"
+        },
+        {
+          "en": "to quit",
+          "when": "with a job or habit"
+        },
+        {
+          "en": "to release",
+          "when": "with a captive"
+        }
+      ],
+      "example_hi": "उसे छोड़ो। / नौकरी छोड़ो। / पक्षी छोड़ो।",
+      "example_en": "Leave him alone. / Quit the job. / Release the bird.",
+      "anarth": "One English verb per sense; 'quit him' and 'release the job' both misfire."
+    },
+    {
+      "word": "भरना",
+      "roman": "bharnā",
+      "senses": [
+        {
+          "en": "to fill",
+          "when": "with a container"
+        },
+        {
+          "en": "to pay (a bill, a tax)",
+          "when": "with money"
+        },
+        {
+          "en": "to stuff",
+          "when": "with food"
+        }
+      ],
+      "example_hi": "बोतल भरो। / बिल भरो। / पेट भरो।",
+      "example_en": "Fill the bottle. / Pay the bill. / Stuff your stomach.",
+      "anarth": "'Fill the bill' exists in English but means something else entirely."
+    },
+    {
+      "word": "टूटना",
+      "roman": "ṭūṭnā",
+      "senses": [
+        {
+          "en": "to break",
+          "when": "about an object"
+        },
+        {
+          "en": "to be broken (of a promise, a heart)",
+          "when": "figurative"
+        }
+      ],
+      "example_hi": "गिलास टूटा। / दिल टूटा। / वादा टूटा।",
+      "example_en": "The glass broke. / The heart was broken. / The promise was broken.",
+      "anarth": "English uses three different verbs; one Hindi verb covers all three."
+    },
+    {
+      "word": "जाना",
+      "roman": "jānā",
+      "senses": [
+        {
+          "en": "to go",
+          "when": "as a main verb"
+        },
+        {
+          "en": "completive light verb",
+          "when": "after another root"
+        }
+      ],
+      "example_hi": "वह गया। / वह मर गया। / खा गया।",
+      "example_en": "He went. / He died. / He ate it up.",
+      "anarth": "'He went dead' is the literal wreck of मर गया."
+    },
+    {
+      "word": "आना",
+      "roman": "ānā",
+      "senses": [
+        {
+          "en": "to come",
+          "when": "as a main verb"
+        },
+        {
+          "en": "to know how to",
+          "when": "with an infinitive"
+        },
+        {
+          "en": "to be due",
+          "when": "about a turn or a bill"
+        }
+      ],
+      "example_hi": "वह आया। / मुझे हिन्दी आती है। / बारी आई।",
+      "example_en": "He came. / I know Hindi. / The turn came.",
+      "anarth": "'Hindi comes to me' is the literal form; the meaning is 'I know Hindi'."
+    },
+    {
+      "word": "मिलना",
+      "roman": "milnā",
+      "senses": [
+        {
+          "en": "to meet",
+          "when": "about people"
+        },
+        {
+          "en": "to get, to receive",
+          "when": "about a thing"
+        },
+        {
+          "en": "to be found",
+          "when": "about an object"
+        }
+      ],
+      "example_hi": "कल मिलेंगे। / मुझे किताब मिली। / चाबी मिल गई।",
+      "example_en": "We will meet tomorrow. / I got the book. / The key was found.",
+      "anarth": "'The key met' is the literal error; a thing does not meet."
+    },
+    {
+      "word": "देखना",
+      "roman": "dekhnā",
+      "senses": [
+        {
+          "en": "to see, to look",
+          "when": "as a main verb"
+        },
+        {
+          "en": "to look after",
+          "when": "with a person"
+        },
+        {
+          "en": "to consider",
+          "when": "in deliberation"
+        }
+      ],
+      "example_hi": "फ़िल्म देखो। / बच्चे को देखो। / मैं देखता हूँ।",
+      "example_en": "Watch the film. / Look after the child. / I will see (about it).",
+      "anarth": "'See the child' for 'look after the child' is a real mistranslation, not a stylistic one."
+    },
+    {
+      "word": "समझना",
+      "roman": "samajhnā",
+      "senses": [
+        {
+          "en": "to understand",
+          "when": "with a clause"
+        },
+        {
+          "en": "to take someone for something",
+          "when": "with a complement"
+        }
+      ],
+      "example_hi": "मैं समझा। / मैंने उसे भाई समझा।",
+      "example_en": "I understood. / I took him for a brother.",
+      "anarth": "'I understood him a brother' — the second sense needs 'took for'."
+    },
+    {
+      "word": "मानना",
+      "roman": "mānnā",
+      "senses": [
+        {
+          "en": "to believe, to accept",
+          "when": "with a statement"
+        },
+        {
+          "en": "to consider",
+          "when": "with a complement"
+        },
+        {
+          "en": "to obey",
+          "when": "about a person"
+        }
+      ],
+      "example_hi": "यह मान लो। / उसे अपना भाई मानो। / माँ की बात मानो।",
+      "example_en": "Accept this. / Consider him your brother. / Obey your mother.",
+      "anarth": "'Believe your mother's words' is right; 'believe your mother' is not the same claim."
+    },
+    {
+      "word": "रहना",
+      "roman": "rahnā",
+      "senses": [
+        {
+          "en": "to stay, to live",
+          "when": "as a main verb"
+        },
+        {
+          "en": "continuous auxiliary",
+          "when": "after a root"
+        },
+        {
+          "en": "to remain",
+          "when": "about a state"
+        }
+      ],
+      "example_hi": "दिल्ली में रहता हूँ। / वह पढ़ रहा है। / बाक़ी रह गया।",
+      "example_en": "I live in Delhi. / He is reading. / The rest remained.",
+      "anarth": "Reading रहा as 'stayed' turns 'he is reading' into 'he stayed reading'."
+    },
+    {
+      "word": "डालना",
+      "roman": "ḍālnā",
+      "senses": [
+        {
+          "en": "to put, to pour",
+          "when": "with a container"
+        },
+        {
+          "en": "to add (an ingredient)",
+          "when": "in cooking"
+        },
+        {
+          "en": "to throw in",
+          "when": "figurative"
+        }
+      ],
+      "example_hi": "चाय में चीनी डालो। / नमक डालो। / नज़र डालो।",
+      "example_en": "Put sugar in the tea. / Add salt. / Take a look.",
+      "anarth": "'Put a look' is the literal failure of नज़र डालो."
+    },
+    {
+      "word": "लेना",
+      "roman": "lenā",
+      "senses": [
+        {
+          "en": "to take",
+          "when": "as a main verb"
+        },
+        {
+          "en": "to buy",
+          "when": "in a shop"
+        },
+        {
+          "en": "light verb",
+          "when": "after another root"
+        }
+      ],
+      "example_hi": "किताब लो। / दो किलो लो। / सीख लो।",
+      "example_en": "Take the book. / Buy two kilos. / Learn it properly.",
+      "anarth": "'Take two kilos' is understandable; 'buy' is what is meant."
+    },
+    {
+      "word": "हाथ",
+      "roman": "hāth",
+      "senses": [
+        {
+          "en": "hand",
+          "when": "anatomy"
+        },
+        {
+          "en": "arm",
+          "when": "the whole limb"
+        },
+        {
+          "en": "help",
+          "when": "in idioms"
+        }
+      ],
+      "example_hi": "हाथ धोओ। / हाथ पकड़ो। / हाथ बँटाओ।",
+      "example_en": "Wash your hands. / Hold my hand. / Lend a hand.",
+      "anarth": "English splits hand and arm; Hindi does not, so 'arm' must be inferred from context."
+    },
+    {
+      "word": "सिर",
+      "roman": "sir",
+      "senses": [
+        {
+          "en": "head",
+          "when": "anatomy"
+        },
+        {
+          "en": "top",
+          "when": "about a page or a list"
+        }
+      ],
+      "example_hi": "सिर में दर्द है। / पन्ने के सिर पर।",
+      "example_en": "I have a headache. / At the top of the page.",
+      "anarth": "'Head of the page' works in English by luck; 'head ache' does not."
+    },
+    {
+      "word": "पैर",
+      "roman": "pair",
+      "senses": [
+        {
+          "en": "foot",
+          "when": "the part that touches the ground"
+        },
+        {
+          "en": "leg",
+          "when": "the whole limb"
+        }
+      ],
+      "example_hi": "पैर में चोट है। / पैर लंबे हैं।",
+      "example_en": "The foot is hurt. / The legs are long.",
+      "anarth": "'Long feet' is the literal error; the sense is legs."
+    },
+    {
+      "word": "चाहिए",
+      "roman": "cāhie",
+      "senses": [
+        {
+          "en": "want",
+          "when": "with a thing"
+        },
+        {
+          "en": "need",
+          "when": "with a necessity"
+        },
+        {
+          "en": "should, ought",
+          "when": "with a verb"
+        }
+      ],
+      "example_hi": "मुझे चाय चाहिए। / डॉक्टर चाहिए। / तुम्हें जाना चाहिए।",
+      "example_en": "I want tea. / A doctor is needed. / You should go.",
+      "anarth": "'You want to go' and 'you should go' are different claims; चाहिए with a verb is obligation, not desire."
+    },
+    {
+      "word": "लगता है",
+      "roman": "lagtā hai",
+      "senses": [
+        {
+          "en": "it seems",
+          "when": "with a clause"
+        },
+        {
+          "en": "it takes (time, money)",
+          "when": "with a quantity"
+        }
+      ],
+      "example_hi": "लगता है वह आएगा। / दो घंटे लगते हैं।",
+      "example_en": "It seems he will come. / It takes two hours.",
+      "anarth": "'It seems two hours' is what a literal reading of the second sentence gives."
+    }
+  ],
+  "kinship": [
+    {
+      "hi": "चाचा",
+      "roman": "cācā",
+      "english_collapse": "uncle",
+      "precise": "father's younger brother",
+      "anarth": "'Uncle' erases the side of the family and the age order. Hindi keeps both, and the terms are not interchangeable."
+    },
+    {
+      "hi": "ताऊ",
+      "roman": "tāū",
+      "english_collapse": "uncle",
+      "precise": "father's elder brother",
+      "anarth": "Calling a ताऊ 'uncle' loses that he is the elder brother of the father, which decides his standing in the family."
+    },
+    {
+      "hi": "मामा",
+      "roman": "māmā",
+      "english_collapse": "uncle",
+      "precise": "mother's brother",
+      "anarth": "'Uncle' hides the mother's side — in many families the single most important distinction."
+    },
+    {
+      "hi": "फूफा",
+      "roman": "phūphā",
+      "english_collapse": "uncle",
+      "precise": "father's sister's husband",
+      "anarth": "A relation by marriage, not by blood; 'uncle' cannot say so."
+    },
+    {
+      "hi": "मौसा",
+      "roman": "mausā",
+      "english_collapse": "uncle",
+      "precise": "mother's sister's husband",
+      "anarth": "Again by marriage, again on the mother's side; English collapses all five into one word."
+    },
+    {
+      "hi": "चाची",
+      "roman": "cācī",
+      "english_collapse": "aunt",
+      "precise": "father's younger brother's wife",
+      "anarth": "'Aunt' does not say whose wife, which in Hindi decides how you address her."
+    },
+    {
+      "hi": "बुआ",
+      "roman": "buā",
+      "english_collapse": "aunt",
+      "precise": "father's sister",
+      "anarth": "A blood relation on the father's side; 'aunt' cannot distinguish her from a चाची."
+    },
+    {
+      "hi": "मौसी",
+      "roman": "mausī",
+      "english_collapse": "aunt",
+      "precise": "mother's sister",
+      "anarth": "The mother's side again; a translated 'aunt' loses it."
+    },
+    {
+      "hi": "दादा",
+      "roman": "dādā",
+      "english_collapse": "grandfather",
+      "precise": "father's father",
+      "anarth": "English 'grandfather' hides the paternal side; the Hindi term also carries authority in the family."
+    },
+    {
+      "hi": "नाना",
+      "roman": "nānā",
+      "english_collapse": "grandfather",
+      "precise": "mother's father",
+      "anarth": "A different house, a different set of obligations — invisible in translation."
+    },
+    {
+      "hi": "जेठ",
+      "roman": "jeṭh",
+      "english_collapse": "brother-in-law",
+      "precise": "husband's elder brother",
+      "anarth": "'Brother-in-law' can mean four different Hindi relations; here it decides who is addressed with respect."
+    },
+    {
+      "hi": "देवर",
+      "roman": "devar",
+      "english_collapse": "brother-in-law",
+      "precise": "husband's younger brother",
+      "anarth": "The age order is the meaning; dropping it changes the relationship entirely."
+    },
+    {
+      "hi": "साला",
+      "roman": "sālā",
+      "english_collapse": "brother-in-law",
+      "precise": "wife's brother",
+      "anarth": "It is also a mild abuse in banter, which 'brother-in-law' never is."
+    },
+    {
+      "hi": "ननद",
+      "roman": "nanad",
+      "english_collapse": "sister-in-law",
+      "precise": "husband's sister",
+      "anarth": "'Sister-in-law' also covers बहू and भाभी; the Hindi word is only the husband's sister."
+    },
+    {
+      "hi": "समधी",
+      "roman": "samadhī",
+      "english_collapse": "no English word",
+      "precise": "the father of one's child's spouse",
+      "anarth": "English has no term at all, so a translator must write a phrase — and usually writes 'in-law', which is not it."
+    },
+    {
+      "hi": "भतीजा / भांजा",
+      "roman": "bhatījā / bhāṃjā",
+      "english_collapse": "nephew",
+      "precise": "brother's son / sister's son",
+      "anarth": "English has one nephew; Hindi has two, and the difference decides inheritance and ritual duty."
+    },
+    {
+      "hi": "सगा / सौतेला",
+      "roman": "sagā / sautelā",
+      "english_collapse": "own / step",
+      "precise": "full relation / relation through remarriage",
+      "anarth": "Translating सौतेला as 'own' is a serious error; it is the opposite."
+    }
+  ],
+  "traps": [
+    {
+      "hi": "क्या",
+      "roman": "kyā",
+      "wrong": "what (always)",
+      "right": "what / a yes-no question marker / a rhetorical 'really?'",
+      "why": "At the start of a sentence it turns the clause into a question and adds no 'what': क्या आप आए? is 'Did you come?', not 'What you came?'"
+    },
+    {
+      "hi": "ही",
+      "roman": "hī",
+      "wrong": "only",
+      "right": "only / very / just (emphasis), placed after the word it limits",
+      "why": "अभी ही means 'just now'; वह ही means 'he himself'. Position carries the meaning."
+    },
+    {
+      "hi": "भी",
+      "roman": "bhī",
+      "wrong": "also (always)",
+      "right": "also / even",
+      "why": "उसने भी कहा can be 'he too said it' or, with stress, 'even he said it'."
+    },
+    {
+      "hi": "तो",
+      "roman": "to",
+      "wrong": "then (always)",
+      "right": "then / indeed / as for",
+      "why": "मुझे तो नहीं पता is 'I for one don't know', not 'then I don't know'."
+    },
+    {
+      "hi": "वाला",
+      "roman": "vālā",
+      "wrong": "one who is",
+      "right": "a suffix of the doer, the thing, or the future",
+      "why": "आने वाला is 'the one who is coming'; करने वाला is 'the doer'. It is not a word to be translated alone."
+    },
+    {
+      "hi": "अच्छा",
+      "roman": "acchā",
+      "wrong": "good",
+      "right": "good / fine / OK / oh really? (as an interjection)",
+      "why": "A rising अच्छा? means 'is that so?', which 'good' cannot say."
+    },
+    {
+      "hi": "बहुत",
+      "roman": "bahut",
+      "wrong": "very",
+      "right": "very / a lot / many",
+      "why": "बहुत लोग is 'many people'; 'very people' is the literal failure."
+    },
+    {
+      "hi": "थोड़ा",
+      "roman": "thoṛā",
+      "wrong": "little (small)",
+      "right": "a little / some / slightly",
+      "why": "थोड़ा पानी is 'a little water', not 'small water'."
+    },
+    {
+      "hi": "नहीं / ना / मत",
+      "roman": "nahīṃ / nā / mat",
+      "wrong": "not (all three)",
+      "right": "नहीं = no/not; ना = tag question or informal no; मत = prohibitive 'do not'",
+      "why": "मत जाओ is 'do not go'; नहीं जाओ is not idiomatic. The choice is grammatical, not stylistic."
+    },
+    {
+      "hi": "आप / तुम / तू",
+      "roman": "āp / tum / tū",
+      "wrong": "you (all three)",
+      "right": "polite you / familiar you / intimate you",
+      "why": "English 'you' erases the respect level, and Hindi verb agreement depends on it: आप हैं, तुम हो, तू है."
+    },
+    {
+      "hi": "अपना",
+      "roman": "apnā",
+      "wrong": "own (only)",
+      "right": "one's own, and it agrees with the thing owned, not the owner",
+      "why": "उसने अपनी किताब पढ़ी — अपनी is feminine because किताब is, even though the owner is masculine. 'His own book' hides the agreement."
+    },
+    {
+      "hi": "कोई",
+      "roman": "koī",
+      "wrong": "someone",
+      "right": "someone / anyone / some / any (in negatives and questions)",
+      "why": "कोई नहीं is 'nobody'; translating कोई as 'someone' in a negative gives the opposite."
+    },
+    {
+      "hi": "कुछ",
+      "roman": "kuch",
+      "wrong": "something",
+      "right": "something / anything / some / a little",
+      "why": "कुछ नहीं is 'nothing'; the negative flips it."
+    },
+    {
+      "hi": "शादी",
+      "roman": "śādī",
+      "wrong": "marriage (the state)",
+      "right": "wedding (the event); the state is विवाह or married life",
+      "why": "'My marriage is in December' is what a literal translation gives for दिसंबर में मेरी शादी है — the wedding is in December."
+    },
+    {
+      "hi": "कल",
+      "roman": "kal",
+      "wrong": "tomorrow",
+      "right": "yesterday or tomorrow, decided by the tense",
+      "why": "Repeated here because it is the single most common error: one word, two opposite days."
+    },
+    {
+      "hi": "अनर्थ",
+      "roman": "anartha",
+      "wrong": "no meaning",
+      "right": "meaninglessness, but also mischief and ruin",
+      "why": "In ordinary Hindi अनर्थ करना is 'to do harm', not 'to speak nonsense'. The philosophical sense and the everyday sense pull apart."
+    },
+    {
+      "hi": "साफ़",
+      "roman": "sāf",
+      "wrong": "clean",
+      "right": "clean / clear / plain / outright",
+      "why": "साफ़ इनकार is 'a flat refusal'; 'clean refusal' is not English."
+    },
+    {
+      "hi": "पक्का",
+      "roman": "pakkā",
+      "wrong": "ripe",
+      "right": "ripe / firm / certain / permanent",
+      "why": "पक्का इरादा is 'a firm intention', not a ripe one."
+    }
+  ]
+}

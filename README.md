@@ -3,9 +3,10 @@
 **An offline, rule-based translation engine that carries its own language packs — starting with Hindi, described from the Devanagari letter up.**
 
 ![packs](https://img.shields.io/badge/packs-1%20(hindi)-blue)
-![entries](https://img.shields.io/badge/lexicon-572%20entries-brightgreen)
-![script](https://img.shields.io/badge/script%20inventory-33%20consonants%20%C2%B7%2015%20vowels-orange)
-![tests](https://img.shields.io/badge/tests-81%20passing-success)
+![set](https://img.shields.io/badge/set-1%2C293%20rows%20in%20both%20scripts-brightgreen)
+![entries](https://img.shields.io/badge/lexicon-572%20%2B%20652%20reverse-green)
+![idioms](https://img.shields.io/badge/idioms-80%20with%20anarth-orange)
+![tests](https://img.shields.io/badge/tests-97%20passing-success)
 ![deps](https://img.shields.io/badge/dependencies-none-lightgrey)
 
 No API key. No model download. No network call. `pip install -e .` and translate.
@@ -28,14 +29,20 @@ A **pack** is a directory of JSON. It holds the script inventory (every vowel, c
 
 So a wrong translation has a location. You can open the file and point at the row.
 
-| Part | Where | What it answers |
-|---|---|---|
-| Script inventory | `packs/hi/script/devanagari.json` | what क is, where it is made in the mouth, which matra pairs with which vowel |
-| Lexicon | `packs/hi/lexicon/en-hi.json` | what *book* is in Hindi, its gender, its plural |
-| Pronouns | `packs/hi/grammar/pronouns.json` | मैं in the ergative is मैंने, and its genitive agrees with the thing possessed |
-| Rules | `packs/hi/grammar/rules.json` | *in* is में, and पसंद होना takes a dative subject |
-| Phrases | `packs/hi/lexicon/phrases.json` | *thank you* is धन्यवाद, not an assembled sentence |
-| Engine | `polyglot/` | tokenise → tag → transfer → inflect → join |
+| Part | Where | Rows | What it answers |
+|---|---|---|---|
+| Script inventory | `packs/hi/script/devanagari.json` | 171 | what क is, where it is made in the mouth, which matra pairs with which vowel — with an English name and description for every row |
+| Lexicon, English → Hindi | `packs/hi/lexicon/en-hi.json` | 572 | what *book* is in Hindi, its gender, its plural, its verb paradigm |
+| Lexicon, Hindi → English | `packs/hi/lexicon/hi-en.json` | 652 | what किताब is, romanised — explicit, not derived, including 80 Hindi-first words English needs a phrase for |
+| Names | `packs/hi/lexicon/proper-nouns.json` | 161 | places, people, languages, festivals, months, days, directions, institutions, texts |
+| Phrases | `packs/hi/lexicon/phrases.json` | 35 | *thank you* is धन्यवाद, not an assembled sentence |
+| Idioms | `packs/hi/lexicon/idioms.json` | 80 | शब्दार्थ, अर्थ, the English idiom, an example, and **अनर्थ** |
+| Meanings | `packs/hi/lexicon/meanings.json` | 75 | polysemy, kinship, traps — where word-for-word translation is wrong |
+| Pronouns | `packs/hi/grammar/pronouns.json` | 12 | मैं in the ergative is मैंने, and its genitive agrees with the thing possessed |
+| Rules | `packs/hi/grammar/rules.json` | 33 | *in* is में, and पसंद होना takes a dative subject |
+| Engine | `polyglot/` | — | tokenise → tag → transfer → inflect → join |
+
+**1,293 rows, every one of them in both scripts.** [`docs/full-set.md`](docs/full-set.md) prints the whole set as one document (3,370 lines); [`docs/bilingual-set.md`](docs/bilingual-set.md) explains how the layers fit together.
 
 ---
 
@@ -88,6 +95,10 @@ polyglot translit "किताब" --to iast               # kitāb
 polyglot translit "kitAb" --to deva               # किताब
 polyglot analyze "हिन्दी"                          # akshara by akshara
 polyglot digits "2026"                            # २०२६
+polyglot set                                      # the complete bilingual set, layer by layer
+polyglot idiom नाक                                 # मुहावरे with शब्दार्थ, अर्थ, अनर्थ
+polyglot meaning कल                                # polysemy, kinship, traps
+polyglot names festival                           # the bilingual name table
 polyglot validate                                 # is every pack internally consistent?
 ```
 
@@ -111,6 +122,8 @@ The Hindi pack handles the grammar that makes Hindi *not* English-with-different
 | **Question formation** | *Where are you?* → कहाँ आप हैं? |
 | **Tense and aspect** | habitual, continuous, perfect, simple past, future, imperative |
 | **Modals** | *I can read Hindi* → मैं हिन्दी पढ़ सकता हूँ |
+| **Idioms as units** | *to pull the wool over someone's eyes* → आँखों में धूल झोंकना, with the literal reading in the notes |
+| **Names in both scripts** | *Diwali* → दिवाली, *दिल्ली* → Delhi, 161 rows |
 | **Unknown words** | transliterated into Devanagari and reported, never silently dropped |
 
 Reverse direction does the same work backwards: it finds the verb at the end, reads the tense off the auxiliary, turns postpositions back into prepositions, restores articles, and inflects the English verb for its subject.
@@ -128,10 +141,13 @@ Reverse direction does the same work backwards: it finds the verb at the end, re
 | Signs (anusvara, candrabindu, visarga, virama, avagraha, ॐ, danda …) | **10** |
 | Conjuncts with examples | **70** |
 | Numerals | **10** |
-| Lexicon entries | **572** |
+| Lexicon entries, English → Hindi | **572** |
+| Lexicon entries, Hindi → English | **652** |
 | Verb forms indexed | **4,400+** |
 | Phrases | **35** |
-| Proper nouns (places, people, languages) | **90** |
+| Idioms and proverbs, each with अनर्थ | **80** |
+| Meaning entries (polysemy 40 · kinship 17 · traps 18) | **75** |
+| Names (places 50 · people 25 · languages 15 · festivals 24 · months 12 · days 7 · directions 8 · institutions 12 · texts 8) | **161** |
 
 Each letter carries its place of articulation, manner, voicing, aspiration, an example word and that word's meaning. [`docs/devanagari.md`](docs/devanagari.md) is the readable version — 500 lines, generated from the same JSON.
 
@@ -184,9 +200,9 @@ polyglot/            the engine
   pack.py            manifest loading and validation
   cli.py             the command line
 packs/hi/            the Hindi pack (data only)
-docs/                devanagari.md · architecture.md · pack-spec.md
+docs/                devanagari.md · bilingual-set.md · full-set.md · architecture.md · pack-spec.md
 tests/               81 tests: script, transliteration, morphology, translation, pack
-tools/               build_devanagari_doc.py
+tools/               build_devanagari_doc.py · build_full_set_doc.py
 ```
 
 ---

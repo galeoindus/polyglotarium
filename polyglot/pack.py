@@ -30,6 +30,8 @@ class Pack:
     pronouns: list[dict] = field(default_factory=list)
     prepositions: dict = field(default_factory=dict)
     proper_nouns: dict = field(default_factory=dict)
+    meanings: dict = field(default_factory=dict)
+    name_groups: dict = field(default_factory=dict)
 
     # ---- construction -------------------------------------------------
     @classmethod
@@ -48,6 +50,8 @@ class Pack:
             path,
             list(manifest["lexicon"].values()),
             manifest.get("phrases"),
+            manifest.get("reverse_lexicon"),
+            manifest.get("idioms"),
         )
 
         pronouns: list[dict] = []
@@ -63,16 +67,24 @@ class Pack:
             prepositions = rules.get("prepositions", {})
 
         proper: dict = {}
+        groups: dict = {}
         if manifest.get("proper_nouns"):
             with open(path / manifest["proper_nouns"], encoding="utf-8") as fh:
                 data = json.load(fh)
+            groups = {k: v for k, v in data.items() if isinstance(v, dict) and k != "flat"}
             proper = data.get("flat") or {
                 k.lower(): v
                 for group in data.values() if isinstance(group, dict)
                 for k, v in group.items()
             }
 
-        return cls(path, manifest, inventory, lexicon, pronouns, prepositions, proper)
+        meanings: dict = {}
+        if manifest.get("meanings"):
+            with open(path / manifest["meanings"], encoding="utf-8") as fh:
+                meanings = json.load(fh)
+
+        return cls(path, manifest, inventory, lexicon, pronouns, prepositions, proper,
+                   meanings, groups)
 
     # ---- views ---------------------------------------------------------
     @property
@@ -85,6 +97,26 @@ class Pack:
 
     def pronouns_by_en(self) -> dict[str, dict]:
         table: dict[str, dict] = {}
+        for row in self.lexicon.idioms:
+            for key in ("hi", "roman", "literal", "meaning", "english", "anarth"):
+                if not row.get(key):
+                    problems.append(f"idiom '{row.get('hi')}': missing '{key}'")
+
+        required = {"polysemy": ("word", "anarth"), "kinship": ("hi", "precise", "anarth"),
+                    "traps": ("hi", "right", "why")}
+        for group, keys in required.items():
+            for row in self.meanings.get(group, []):
+                for key in keys:
+                    if not row.get(key):
+                        problems.append(f"meanings/{group}: entry without '{key}'")
+
+        missing_reverse = [e.en for e in self.lexicon.entries
+                           if e.pos in ("noun", "verb", "adj")
+                           and e.hi not in self.lexicon.by_hi_explicit]
+        if missing_reverse:
+            problems.append(f"reverse lexicon: {len(missing_reverse)} headword(s) missing, "
+                            f"e.g. {missing_reverse[:3]}")
+
         for row in self.pronouns:
             for form in row.get("en", []):
                 table[form] = row
@@ -92,6 +124,26 @@ class Pack:
 
     def pronouns_by_hi(self) -> dict[str, dict]:
         table: dict[str, dict] = {}
+        for row in self.lexicon.idioms:
+            for key in ("hi", "roman", "literal", "meaning", "english", "anarth"):
+                if not row.get(key):
+                    problems.append(f"idiom '{row.get('hi')}': missing '{key}'")
+
+        required = {"polysemy": ("word", "anarth"), "kinship": ("hi", "precise", "anarth"),
+                    "traps": ("hi", "right", "why")}
+        for group, keys in required.items():
+            for row in self.meanings.get(group, []):
+                for key in keys:
+                    if not row.get(key):
+                        problems.append(f"meanings/{group}: entry without '{key}'")
+
+        missing_reverse = [e.en for e in self.lexicon.entries
+                           if e.pos in ("noun", "verb", "adj")
+                           and e.hi not in self.lexicon.by_hi_explicit]
+        if missing_reverse:
+            problems.append(f"reverse lexicon: {len(missing_reverse)} headword(s) missing, "
+                            f"e.g. {missing_reverse[:3]}")
+
         for row in self.pronouns:
             table[row["hi"]] = row
             for form in row.get("forms", {}).values():
@@ -108,6 +160,50 @@ class Pack:
             "lexicon": self.lexicon.stats(),
             "pronouns": len(self.pronouns),
             "prepositions": len(self.prepositions),
+            "names": len(self.proper_nouns),
+            "idioms": len(self.lexicon.idioms),
+            "meanings": {
+                key: len(value) for key, value in self.meanings.items()
+                if isinstance(value, list)
+            },
+        }
+
+    # ---- the complete set ---------------------------------------------
+    def set_map(self) -> dict:
+        """Every layer of the bilingual set, with counts and file paths."""
+        m = self.manifest
+        inv = self.inventory
+        return {
+            "script": {
+                "file": m["script_file"],
+                "layers": {
+                    "vowels": len(inv.vowels),
+                    "matras": len(inv.matras),
+                    "consonants": len(inv.consonants),
+                    "nukta_letters": len(inv.nukta),
+                    "signs": len(inv.signs),
+                    "conjuncts": len(inv.conjuncts),
+                    "numerals": len(inv.numerals),
+                    "punctuation": len(inv.punctuation),
+                },
+            },
+            "lexicon": {
+                "en-hi": {"file": m["lexicon"]["en-hi"], "entries": len(self.lexicon.entries)},
+                "hi-en": {"file": m.get("reverse_lexicon"), "entries": len(self.lexicon.reverse_entries)},
+                "phrases": {"file": m.get("phrases"), "entries": len(self.lexicon.phrases)},
+                "idioms": {"file": m.get("idioms"), "entries": len(self.lexicon.idioms)},
+                "names": {"file": m.get("proper_nouns"), "entries": len(self.proper_nouns)},
+            },
+            "grammar": {
+                "pronouns": {"file": m.get("grammar", {}).get("pronouns"), "entries": len(self.pronouns)},
+                "prepositions": {"file": m.get("grammar", {}).get("rules"), "entries": len(self.prepositions)},
+            },
+            "meanings": {
+                "file": m.get("meanings"),
+                "polysemy": len(self.meanings.get("polysemy", [])),
+                "kinship": len(self.meanings.get("kinship", [])),
+                "traps": len(self.meanings.get("traps", [])),
+            },
         }
 
     # ---- validation ----------------------------------------------------
@@ -153,6 +249,26 @@ class Pack:
                     problems.append(f"noun '{entry.en}' has gender '{entry.gender}'")
                 if not entry.hi:
                     problems.append(f"noun '{entry.en}' has no Hindi form")
+
+        for row in self.lexicon.idioms:
+            for key in ("hi", "roman", "literal", "meaning", "english", "anarth"):
+                if not row.get(key):
+                    problems.append(f"idiom '{row.get('hi')}': missing '{key}'")
+
+        required = {"polysemy": ("word", "anarth"), "kinship": ("hi", "precise", "anarth"),
+                    "traps": ("hi", "right", "why")}
+        for group, keys in required.items():
+            for row in self.meanings.get(group, []):
+                for key in keys:
+                    if not row.get(key):
+                        problems.append(f"meanings/{group}: entry without '{key}'")
+
+        missing_reverse = [e.en for e in self.lexicon.entries
+                           if e.pos in ("noun", "verb", "adj")
+                           and e.hi not in self.lexicon.by_hi_explicit]
+        if missing_reverse:
+            problems.append(f"reverse lexicon: {len(missing_reverse)} headword(s) missing, "
+                            f"e.g. {missing_reverse[:3]}")
 
         for row in self.pronouns:
             for key in ("dir", "obl", "dat", "erg", "gen_m_sg", "gen_f_sg"):

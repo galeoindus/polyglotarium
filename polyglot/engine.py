@@ -84,6 +84,18 @@ class Translator:
         segments: list[dict] = []
 
         for sentence in split_sentences(text):
+            name_out = self._bare_name(sentence, src)
+            if name_out is not None:
+                segments.append({"source": sentence, "target": name_out})
+                out_parts.append(name_out)
+                continue
+            idiom_out = self._idiom(sentence, src)
+            if idiom_out is not None:
+                hindi_or_english, idiom_note = idiom_out
+                segments.append({"source": sentence, "target": hindi_or_english})
+                notes.append(idiom_note)
+                out_parts.append(hindi_or_english)
+                continue
             if src == "en":
                 hindi, sent_notes = self._en_to_hi(sentence, gender, honorific)
                 sent_notes = sent_notes
@@ -121,6 +133,36 @@ class Translator:
         )
 
     # ------------------------------------------------------------------
+    def _bare_name(self, sentence: str, src: str) -> str | None:
+        """A single name is translated as a name, not turned into a clause."""
+        stripped = sentence.strip(" .!?।॥,")
+        words = stripped.split()
+        if len(words) > 3:
+            return None
+        key = stripped.lower()
+        if src == "en" and key in self.pack.proper_nouns:
+            return self.pack.proper_nouns[key]
+        if src == "hi":
+            for english, hindi in self.pack.proper_nouns.items():
+                if hindi == stripped:
+                    return english.title()
+        return None
+
+    def _idiom(self, sentence: str, src: str) -> tuple[str, str] | None:
+        """A whole sentence that is an idiom is translated as one unit."""
+        if src == "en":
+            words = [t.lower for t in tokenize_en(sentence) if t.kind == "word"]
+            idiom, n = self.pack.lexicon.match_idiom(words, "en")
+            if idiom and n >= len(words):
+                return idiom["hi"], (f"idiom: '{idiom['english']}' → {idiom['meaning']} "
+                                     f"(शब्दार्थ: {idiom['literal']})")
+            return None
+        words = [t.text for t in tokenize_hi(sentence) if t.kind == "word"]
+        idiom, n = self.pack.lexicon.match_idiom(words, "hi")
+        if idiom and n >= len(words):
+            return idiom["english"], (f"मुहावरा: {idiom['literal']} → {idiom['meaning']}")
+        return None
+
     def _en_to_hi(self, sentence: str, gender: str, honorific: str) -> tuple[str, list[str]]:
         words = [t.lower for t in tokenize_en(sentence) if t.kind == "word"]
         phrase, _ = self.pack.lexicon.match_phrase_en(words)
@@ -195,6 +237,37 @@ class Translator:
 
     def stats(self) -> dict:
         return self.pack.stats()
+
+    def set_map(self) -> dict:
+        return self.pack.set_map()
+
+    def idiom(self, query: str | None = None) -> list[dict]:
+        rows = self.pack.lexicon.idioms
+        if not query:
+            return rows
+        q = query.lower()
+        return [r for r in rows
+                if q in r["hi"].lower() or q in r["english"].lower()
+                or q in r["meaning"].lower() or q in r.get("roman", "").lower()]
+
+    def meaning(self, query: str) -> dict:
+        q = query.strip()
+        out = {"polysemy": [], "kinship": [], "traps": []}
+        for group, rows in self.pack.meanings.items():
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                haystack = " ".join(str(v) for v in row.values()).lower()
+                if q.lower() in haystack:
+                    out.setdefault(group, []).append(row)
+        return out
+
+    def names(self, query: str | None = None) -> dict[str, str]:
+        table = self.pack.proper_nouns
+        if not query:
+            return table
+        q = query.lower()
+        return {k: v for k, v in table.items() if q in k.lower() or q in v}
 
 
 def _replace_word(text: str, english: str, devanagari: str) -> str:

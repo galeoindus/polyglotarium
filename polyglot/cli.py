@@ -227,6 +227,92 @@ def cmd_packs(args) -> int:
     return 0
 
 
+def cmd_set(args) -> int:
+    translator = Translator(args.pack)
+    data = translator.set_map()
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+    print(f"pack: {translator.pack.name} ({translator.pack.code}) — the complete bilingual set\n")
+    for layer, groups in data.items():
+        print(f"{layer.upper()}")
+        for name, value in groups.items():
+            if isinstance(value, dict):
+                count = value.get("entries") or value.get("layers") or value
+                file = value.get("file", "")
+                if isinstance(count, dict):
+                    print(f"  {name:<12} {file}")
+                    for k, v in count.items():
+                        print(f"      {k:<16} {v}")
+                else:
+                    print(f"  {name:<12} {count:>5}  {file}")
+            else:
+                print(f"  {name:<12} {value:>5}")
+        print()
+    return 0
+
+
+def cmd_idiom(args) -> int:
+    translator = Translator(args.pack)
+    rows = translator.idiom(" ".join(args.query) if args.query else None)
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    if not rows:
+        print("no idiom matched", file=sys.stderr)
+        return 1
+    for row in rows:
+        print(f"{row['hi']}  ({row['roman']})  — {row['kind']}")
+        print(f"  शब्दार्थ  {row['literal']}")
+        print(f"  अर्थ      {row['meaning']}")
+        print(f"  English   {row['english']}")
+        print(f"  उदाहरण    {row['example_hi']}")
+        print(f"            {row['example_en']}")
+        print(f"  अनर्थ     {row['anarth']}")
+        print()
+    return 0
+
+
+def cmd_meaning(args) -> int:
+    translator = Translator(args.pack)
+    data = translator.meaning(" ".join(args.word))
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+    if not any(data.values()):
+        print("no entry matched", file=sys.stderr)
+        return 1
+    for row in data.get("polysemy", []):
+        print(f"{row['word']}  ({row['roman']}) — one word, several meanings")
+        for sense in row["senses"]:
+            print(f"  {sense['en']:<22} when {sense['when']}")
+        print(f"  उदाहरण  {row['example_hi']}")
+        print(f"          {row['example_en']}")
+        print(f"  अनर्थ   {row['anarth']}\n")
+    for row in data.get("kinship", []):
+        print(f"{row['hi']}  ({row['roman']}) → English says '{row['english_collapse']}'")
+        print(f"  precise  {row['precise']}")
+        print(f"  अनर्थ    {row['anarth']}\n")
+    for row in data.get("traps", []):
+        print(f"{row['hi']}  ({row['roman']})")
+        print(f"  wrong    {row['wrong']}")
+        print(f"  right    {row['right']}")
+        print(f"  why      {row['why']}\n")
+    return 0
+
+
+def cmd_names(args) -> int:
+    translator = Translator(args.pack)
+    table = translator.names(" ".join(args.query) if args.query else None)
+    if args.json:
+        print(json.dumps(table, ensure_ascii=False, indent=2))
+        return 0
+    for english, hindi in sorted(table.items()):
+        print(f"{english:<28} {hindi}")
+    print(f"\n{len(table)} names")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="polyglot",
@@ -291,6 +377,29 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--pack", default="hi")
     p.add_argument("--gender", default="m", choices=["m", "f"])
     p.set_defaults(func=cmd_demo)
+
+    p = sub.add_parser("set", help="the complete bilingual set: every layer and its size")
+    p.add_argument("--pack", default="hi")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_set)
+
+    p = sub.add_parser("idiom", help="search मुहावरे: literal, meaning, English, अनर्थ")
+    p.add_argument("query", nargs="*")
+    p.add_argument("--pack", default="hi")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_idiom)
+
+    p = sub.add_parser("meaning", help="अर्थ / अनर्थ: polysemy, kinship, traps")
+    p.add_argument("word", nargs="+")
+    p.add_argument("--pack", default="hi")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_meaning)
+
+    p = sub.add_parser("names", help="bilingual names: places, people, festivals, months, days")
+    p.add_argument("query", nargs="*")
+    p.add_argument("--pack", default="hi")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_names)
 
     p = sub.add_parser("packs", help="list installed packs")
     p.add_argument("--json", action="store_true")

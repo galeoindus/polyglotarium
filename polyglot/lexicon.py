@@ -78,11 +78,16 @@ class Entry:
 
 
 class Lexicon:
-    def __init__(self, entries: list[Entry], phrases: list[dict] | None = None):
+    def __init__(self, entries: list[Entry], phrases: list[dict] | None = None,
+                 reverse: list[Entry] | None = None,
+                 idioms: list[dict] | None = None):
         self.entries = entries
         self.phrases = phrases or []
+        self.reverse_entries = reverse or []
+        self.idioms = idioms or []
         self.by_en: dict[str, list[Entry]] = {}
         self.by_hi: dict[str, list[Entry]] = {}
+        self.by_hi_explicit: dict[str, Entry] = {}
         self.verb_forms: dict[str, list[dict]] = {}
         self.by_root: dict[str, Entry] = {}
         for e in entries:
@@ -90,12 +95,15 @@ class Lexicon:
             self.by_hi.setdefault(e.hi, []).append(e)
             if e.pos == "verb" and e.root:
                 self.by_root.setdefault(e.root, e)
+        for e in self.reverse_entries:
+            self.by_hi_explicit.setdefault(e.hi, e)
         self._index_verbs()
         self._index_phrase_tables()
 
     # ---- construction --------------------------------------------------
     @classmethod
-    def load(cls, pack_dir: str | Path, files: list[str], phrase_file: str | None = None) -> "Lexicon":
+    def load(cls, pack_dir: str | Path, files: list[str], phrase_file: str | None = None,
+             reverse_file: str | None = None, idiom_file: str | None = None) -> "Lexicon":
         pack_dir = Path(pack_dir)
         rows: list[dict] = []
         for rel in files:
@@ -108,7 +116,19 @@ class Lexicon:
             if path.exists():
                 with open(path, encoding="utf-8") as fh:
                     phrases = json.load(fh).get("phrases", [])
-        return cls([Entry.from_json(r) for r in rows], phrases)
+        reverse: list[Entry] = []
+        if reverse_file:
+            path = pack_dir / reverse_file
+            if path.exists():
+                with open(path, encoding="utf-8") as fh:
+                    reverse = [Entry.from_json(r) for r in json.load(fh).get("entries", [])]
+        idioms: list[dict] = []
+        if idiom_file:
+            path = pack_dir / idiom_file
+            if path.exists():
+                with open(path, encoding="utf-8") as fh:
+                    idioms = json.load(fh).get("idioms", [])
+        return cls([Entry.from_json(r) for r in rows], phrases, reverse, idioms)
 
     def _index_verbs(self) -> None:
         for e in self.entries:
@@ -182,6 +202,8 @@ class Lexicon:
         return None, "unknown"
 
     def lookup_hi(self, word: str) -> tuple[Entry | None, str]:
+        if word in self.by_hi_explicit:
+            return self.by_hi_explicit[word], "reverse-lexicon"
         if word in self.by_hi:
             return self._pick(self.by_hi[word]), "exact"
         for cand in self._hi_candidates(word):
@@ -237,12 +259,26 @@ class Lexicon:
         return None, 0
 
     # ---- stats ---------------------------------------------------------
+    def match_idiom(self, words: list[str], direction: str = "hi") -> tuple[dict | None, int]:
+        """Longest idiom whose words open the sentence, in either direction."""
+        key = "hi" if direction == "hi" else "english"
+        for n in (9, 8, 7, 6, 5, 4, 3, 2):
+            if len(words) < n:
+                continue
+            head = [w.lower().strip(",.!?।॥") for w in words[:n]]
+            for idiom in self.idioms:
+                if idiom.get(key, "").lower().split() == head:
+                    return idiom, n
+        return None, 0
+
     def stats(self) -> dict:
         by_pos: dict[str, int] = {}
         for e in self.entries:
             by_pos[e.pos] = by_pos.get(e.pos, 0) + 1
         return {
             "entries": len(self.entries),
+            "reverse_entries": len(self.reverse_entries),
+            "idioms": len(self.idioms),
             "by_pos": dict(sorted(by_pos.items(), key=lambda kv: -kv[1])),
             "phrases": len(self.phrases),
             "verb_forms": len(self.verb_forms),

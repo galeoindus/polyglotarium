@@ -54,13 +54,25 @@
    "akshara_analysis",
    "iast",
    "itrans"
+  ],
+  "set": [
+   "script_bilingual",
+   "lexicon_en_hi",
+   "lexicon_hi_en",
+   "names",
+   "idioms",
+   "meanings",
+   "polysemy",
+   "kinship",
+   "traps"
   ]
  },
  "limits": [
   "Rule-based transfer over a bounded lexicon: a word outside the lexicon is transliterated and reported, not guessed.",
   "Passive voice is rendered as an active Hindi clause and flagged in the notes.",
   "Complex and compound sentences are translated clause by clause; conjunctions are carried across but not restructured.",
-  "Idioms that are not in phrases.json are translated word by word and will read oddly.",
+  "An idiom is translated as a unit only when it is a whole sentence; inside a longer sentence it is still translated word by word.",
+  "Idioms outside lexicon/idioms.json are translated word by word and will read oddly.",
   "Hindi has no grammatical gender for the speaker, so 'I' takes the --gender flag (default masculine)."
  ],
  "sources": [
@@ -68,5 +80,8 @@
   "Hindi grammar: postpositional SOV, ergative perfective with ने, dative experiencer verbs, agreement in gender and number.",
   "Vocabulary: standard Modern Standard Hindi orthography, nukta written where it is standard (क़लम, ज़मीन, फ़ोन)."
  ],
- "proper_nouns": "lexicon/proper-nouns.json"
+ "proper_nouns": "lexicon/proper-nouns.json",
+ "reverse_lexicon": "lexicon/hi-en.json",
+ "idioms": "lexicon/idioms.json",
+ "meanings": "lexicon/meanings.json"
 }

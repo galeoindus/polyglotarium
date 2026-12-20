@@ -49,7 +49,9 @@
    "example": "अनार",
    "meaning": "pomegranate",
    "note": "inherent vowel — every bare consonant carries it",
-   "unicode": "U+0905"
+   "unicode": "U+0905",
+   "name_en": "a — short central vowel",
+   "description_en": "independent vowel अ, romanised a; short, central, open"
   },
   {
    "char": "आ",
@@ -62,7 +64,9 @@
    "example": "आम",
    "meaning": "mango",
    "note": "twice the length of अ",
-   "unicode": "U+0906"
+   "unicode": "U+0906",
+   "name_en": "ā — long central vowel",
+   "description_en": "independent vowel आ, romanised ā; long, central, open"
   },
   {
    "char": "इ",
@@ -75,7 +79,9 @@
    "example": "इमली",
    "meaning": "tamarind",
    "note": "",
-   "unicode": "U+0907"
+   "unicode": "U+0907",
+   "name_en": "i — short front vowel",
+   "description_en": "independent vowel इ, romanised i; short, front, close"
   },
   {
    "char": "ई",
@@ -88,7 +94,9 @@
    "example": "ईख",
    "meaning": "sugarcane",
    "note": "",
-   "unicode": "U+0908"
+   "unicode": "U+0908",
+   "name_en": "ī — long front vowel",
+   "description_en": "independent vowel ई, romanised ī; long, front, close"
   },
   {
    "char": "उ",
@@ -101,7 +109,9 @@
    "example": "उल्लू",
    "meaning": "owl",
    "note": "",
-   "unicode": "U+0909"
+   "unicode": "U+0909",
+   "name_en": "u — short back vowel",
+   "description_en": "independent vowel उ, romanised u; short, back, close, rounded"
   },
   {
    "char": "ऊ",
@@ -114,7 +124,9 @@
    "example": "ऊन",
    "meaning": "wool",
    "note": "",
-   "unicode": "U+090A"
+   "unicode": "U+090A",
+   "name_en": "ū — long back vowel",
+   "description_en": "independent vowel ऊ, romanised ū; long, back, close, rounded"
   },
   {
    "char": "ऋ",
@@ -127,7 +139,9 @@
    "example": "ऋषि",
    "meaning": "sage",
    "note": "vocalic r; in Hindi mostly in Sanskrit loanwords",
-   "unicode": "U+090B"
+   "unicode": "U+090B",
+   "name_en": "r̥ — short central vowel",
+   "description_en": "independent vowel ऋ, romanised r̥; short, central, close-mid"
   },
   {
    "char": "ॠ",
@@ -140,7 +154,9 @@
    "example": "ॠ",
    "meaning": "—",
    "note": "long vocalic r; Sanskrit only",
-   "unicode": "U+0960"
+   "unicode": "U+0960",
+   "name_en": "r̥̄ — long central vowel",
+   "description_en": "independent vowel ॠ, romanised r̥̄; long, central, close-mid"
   },
   {
    "char": "ऌ",
@@ -153,7 +169,9 @@
    "example": "ऌ",
    "meaning": "—",
    "note": "vocalic l; Sanskrit only",
-   "unicode": "U+090C"
+   "unicode": "U+090C",
+   "name_en": "ḷ — short central vowel",
+   "description_en": "independent vowel ऌ, romanised ḷ; short, central, close-mid"
   },
   {
    "char": "ए",
@@ -166,7 +184,9 @@
    "example": "एक",
    "meaning": "one",
    "note": "always long in Hindi",
-   "unicode": "U+090F"
+   "unicode": "U+090F",
+   "name_en": "e — long front vowel",
+   "description_en": "independent vowel ए, romanised e; long, front, close-mid"
   },
   {
    "char": "ऐ",
@@ -179,7 +199,9 @@
    "example": "ऐनक",
    "meaning": "spectacles",
    "note": "diphthong",
-   "unicode": "U+0910"
+   "unicode": "U+0910",
+   "name_en": "ai — long front vowel",
+   "description_en": "independent vowel ऐ, romanised ai; long, front, open-mid"
   },
   {
    "char": "ओ",
@@ -192,7 +214,9 @@
    "example": "ओस",
    "meaning": "dew",
    "note": "always long in Hindi",
-   "unicode": "U+0913"
+   "unicode": "U+0913",
+   "name_en": "o — long back vowel",
+   "description_en": "independent vowel ओ, romanised o; long, back, close-mid, rounded"
   },
   {
    "char": "औ",
@@ -205,7 +229,9 @@
    "example": "औरत",
    "meaning": "woman",
    "note": "diphthong",
-   "unicode": "U+0914"
+   "unicode": "U+0914",
+   "name_en": "au — long back vowel",
+   "description_en": "independent vowel औ, romanised au; long, back, open-mid, rounded"
   },
   {
    "char": "ऍ",
@@ -218,7 +244,9 @@
    "example": "ऍ",
    "meaning": "—",
    "note": "loanword vowel (English 'e' in bed)",
-   "unicode": "U+090D"
+   "unicode": "U+090D",
+   "name_en": "ĕ — short front vowel",
+   "description_en": "independent vowel ऍ, romanised ĕ; short, front, open-mid"
   },
   {
    "char": "ऑ",
@@ -231,7 +259,9 @@
    "example": "ऑफ़िस",
    "meaning": "office",
    "note": "loanword vowel (English 'o' in hot)",
-   "unicode": "U+0911"
+   "unicode": "U+0911",
+   "name_en": "ŏ — short back vowel",
+   "description_en": "independent vowel ऑ, romanised ŏ; short, back, open-mid, rounded"
   }
  ],
  "matras": [
@@ -241,7 +271,9 @@
    "name": "आ की मात्रा",
    "on_ka": "क का",
    "note": "follows the consonant",
-   "unicode": "U+093E"
+   "unicode": "U+093E",
+   "name_en": "ā-matra",
+   "description_en": "dependent form of आ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ि",
@@ -249,7 +281,9 @@
    "name": "इ की मात्रा",
    "on_ka": "क कि",
    "note": "written before the consonant it follows phonetically",
-   "unicode": "U+093F"
+   "unicode": "U+093F",
+   "name_en": "i-matra",
+   "description_en": "dependent form of इ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ी",
@@ -257,7 +291,9 @@
    "name": "ई की मात्रा",
    "on_ka": "क की",
    "note": "",
-   "unicode": "U+0940"
+   "unicode": "U+0940",
+   "name_en": "ī-matra",
+   "description_en": "dependent form of ई की मात्रा; attaches after a consonant"
   },
   {
    "char": "ु",
@@ -265,7 +301,9 @@
    "name": "उ की मात्रा",
    "on_ka": "क कु",
    "note": "small hook below",
-   "unicode": "U+0941"
+   "unicode": "U+0941",
+   "name_en": "u-matra",
+   "description_en": "dependent form of उ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ू",
@@ -273,7 +311,9 @@
    "name": "ऊ की मात्रा",
    "on_ka": "क कू",
    "note": "long hook below",
-   "unicode": "U+0942"
+   "unicode": "U+0942",
+   "name_en": "ū-matra",
+   "description_en": "dependent form of ऊ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ृ",
@@ -281,7 +321,9 @@
    "name": "ऋ की मात्रा",
    "on_ka": "क कृ",
    "note": "hook below, Sanskrit loans",
-   "unicode": "U+0943"
+   "unicode": "U+0943",
+   "name_en": "r̥-matra",
+   "description_en": "dependent form of ऋ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ॄ",
@@ -289,7 +331,9 @@
    "name": "ॠ की मात्रा",
    "on_ka": "क कॄ",
    "note": "Sanskrit only",
-   "unicode": "U+0944"
+   "unicode": "U+0944",
+   "name_en": "r̥̄-matra",
+   "description_en": "dependent form of ॠ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ॢ",
@@ -297,7 +341,9 @@
    "name": "ऌ की मात्रा",
    "on_ka": "क कॢ",
    "note": "Sanskrit only",
-   "unicode": "U+0962"
+   "unicode": "U+0962",
+   "name_en": "ḷ-matra",
+   "description_en": "dependent form of ऌ की मात्रा; attaches after a consonant"
   },
   {
    "char": "े",
@@ -305,7 +351,9 @@
    "name": "ए की मात्रा",
    "on_ka": "क के",
    "note": "one stroke above",
-   "unicode": "U+0947"
+   "unicode": "U+0947",
+   "name_en": "e-matra",
+   "description_en": "dependent form of ए की मात्रा; attaches after a consonant"
   },
   {
    "char": "ै",
@@ -313,7 +361,9 @@
    "name": "ऐ की मात्रा",
    "on_ka": "क कै",
    "note": "two strokes above",
-   "unicode": "U+0948"
+   "unicode": "U+0948",
+   "name_en": "ai-matra",
+   "description_en": "dependent form of ऐ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ो",
@@ -321,7 +371,9 @@
    "name": "ओ की मात्रा",
    "on_ka": "क को",
    "note": "े plus ा",
-   "unicode": "U+094B"
+   "unicode": "U+094B",
+   "name_en": "o-matra",
+   "description_en": "dependent form of ओ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ौ",
@@ -329,7 +381,9 @@
    "name": "औ की मात्रा",
    "on_ka": "क कौ",
    "note": "ै plus ा",
-   "unicode": "U+094C"
+   "unicode": "U+094C",
+   "name_en": "au-matra",
+   "description_en": "dependent form of औ की मात्रा; attaches after a consonant"
   },
   {
    "char": "ॅ",
@@ -337,7 +391,9 @@
    "name": "चंद्र ए की मात्रा",
    "on_ka": "क कॅ",
    "note": "loanwords",
-   "unicode": "U+0945"
+   "unicode": "U+0945",
+   "name_en": "ĕ-matra",
+   "description_en": "dependent form of चंद्र ए की मात्रा; attaches after a consonant"
   },
   {
    "char": "ॉ",
@@ -345,7 +401,9 @@
    "name": "चंद्र ओ की मात्रा",
    "on_ka": "क कॉ",
    "note": "loanwords",
-   "unicode": "U+0949"
+   "unicode": "U+0949",
+   "name_en": "ŏ-matra",
+   "description_en": "dependent form of चंद्र ओ की मात्रा; attaches after a consonant"
   },
   {
    "char": "्",
@@ -353,7 +411,9 @@
    "name": "हलंत / विराम",
    "on_ka": "क्",
    "note": "kills the inherent अ, joins consonants into a cluster",
-   "unicode": "U+094D"
+   "unicode": "U+094D",
+   "name_en": "virama (vowel killer)",
+   "description_en": "removes the inherent अ and joins the consonant to the next"
   }
  ],
  "consonants": [
@@ -369,7 +429,11 @@
    "varga": "क वर्ग",
    "example": "कमल",
    "meaning": "lotus",
-   "unicode": "U+0915"
+   "unicode": "U+0915",
+   "name_en": "ka",
+   "place_en": "velar",
+   "manner_en": "stop",
+   "description_en": "unvoiced unaspirated stop at the velar place"
   },
   {
    "char": "ख",
@@ -383,7 +447,11 @@
    "varga": "क वर्ग",
    "example": "खरगोश",
    "meaning": "rabbit",
-   "unicode": "U+0916"
+   "unicode": "U+0916",
+   "name_en": "kha",
+   "place_en": "velar",
+   "manner_en": "stop",
+   "description_en": "unvoiced aspirated stop at the velar place"
   },
   {
    "char": "ग",
@@ -397,7 +465,11 @@
    "varga": "क वर्ग",
    "example": "गमला",
    "meaning": "flowerpot",
-   "unicode": "U+0917"
+   "unicode": "U+0917",
+   "name_en": "ga",
+   "place_en": "velar",
+   "manner_en": "stop",
+   "description_en": "voiced unaspirated stop at the velar place"
   },
   {
    "char": "घ",
@@ -411,7 +483,11 @@
    "varga": "क वर्ग",
    "example": "घर",
    "meaning": "house",
-   "unicode": "U+0918"
+   "unicode": "U+0918",
+   "name_en": "gha",
+   "place_en": "velar",
+   "manner_en": "stop",
+   "description_en": "voiced aspirated stop at the velar place"
   },
   {
    "char": "ङ",
@@ -425,7 +501,11 @@
    "varga": "क वर्ग",
    "example": "वाङ्मय",
    "meaning": "literature",
-   "unicode": "U+0919"
+   "unicode": "U+0919",
+   "name_en": "ṅa",
+   "place_en": "velar",
+   "manner_en": "nasal",
+   "description_en": "voiced unaspirated nasal at the velar place"
   },
   {
    "char": "च",
@@ -439,7 +519,11 @@
    "varga": "च वर्ग",
    "example": "चम्मच",
    "meaning": "spoon",
-   "unicode": "U+091A"
+   "unicode": "U+091A",
+   "name_en": "ca",
+   "place_en": "palatal",
+   "manner_en": "stop",
+   "description_en": "unvoiced unaspirated stop at the palatal place"
   },
   {
    "char": "छ",
@@ -453,7 +537,11 @@
    "varga": "च वर्ग",
    "example": "छाता",
    "meaning": "umbrella",
-   "unicode": "U+091B"
+   "unicode": "U+091B",
+   "name_en": "cha",
+   "place_en": "palatal",
+   "manner_en": "stop",
+   "description_en": "unvoiced aspirated stop at the palatal place"
   },
   {
    "char": "ज",
@@ -467,7 +555,11 @@
    "varga": "च वर्ग",
    "example": "जहाज़",
    "meaning": "ship",
-   "unicode": "U+091C"
+   "unicode": "U+091C",
+   "name_en": "ja",
+   "place_en": "palatal",
+   "manner_en": "stop",
+   "description_en": "voiced unaspirated stop at the palatal place"
   },
   {
    "char": "झ",
@@ -481,7 +573,11 @@
    "varga": "च वर्ग",
    "example": "झरना",
    "meaning": "waterfall",
-   "unicode": "U+091D"
+   "unicode": "U+091D",
+   "name_en": "jha",
+   "place_en": "palatal",
+   "manner_en": "stop",
+   "description_en": "voiced aspirated stop at the palatal place"
   },
   {
    "char": "ञ",
@@ -495,7 +591,11 @@
    "varga": "च वर्ग",
    "example": "पञ्च",
    "meaning": "five (Sanskrit)",
-   "unicode": "U+091E"
+   "unicode": "U+091E",
+   "name_en": "ña",
+   "place_en": "palatal",
+   "manner_en": "nasal",
+   "description_en": "voiced unaspirated nasal at the palatal place"
   },
   {
    "char": "ट",
@@ -509,7 +609,11 @@
    "varga": "ट वर्ग",
    "example": "टमाटर",
    "meaning": "tomato",
-   "unicode": "U+091F"
+   "unicode": "U+091F",
+   "name_en": "ṭa",
+   "place_en": "retroflex",
+   "manner_en": "stop",
+   "description_en": "unvoiced unaspirated stop at the retroflex place"
   },
   {
    "char": "ठ",
@@ -523,7 +627,11 @@
    "varga": "ट वर्ग",
    "example": "ठंडा",
    "meaning": "cold",
-   "unicode": "U+0920"
+   "unicode": "U+0920",
+   "name_en": "ṭha",
+   "place_en": "retroflex",
+   "manner_en": "stop",
+   "description_en": "unvoiced aspirated stop at the retroflex place"
   },
   {
    "char": "ड",
@@ -537,7 +645,11 @@
    "varga": "ट वर्ग",
    "example": "डमरू",
    "meaning": "small drum",
-   "unicode": "U+0921"
+   "unicode": "U+0921",
+   "name_en": "ḍa",
+   "place_en": "retroflex",
+   "manner_en": "stop",
+   "description_en": "voiced unaspirated stop at the retroflex place"
   },
   {
    "char": "ढ",
@@ -551,7 +663,11 @@
    "varga": "ट वर्ग",
    "example": "ढक्कन",
    "meaning": "lid",
-   "unicode": "U+0922"
+   "unicode": "U+0922",
+   "name_en": "ḍha",
+   "place_en": "retroflex",
+   "manner_en": "stop",
+   "description_en": "voiced aspirated stop at the retroflex place"
   },
   {
    "char": "ण",
@@ -565,7 +681,11 @@
    "varga": "ट वर्ग",
    "example": "कारण",
    "meaning": "reason",
-   "unicode": "U+0923"
+   "unicode": "U+0923",
+   "name_en": "ṇa",
+   "place_en": "retroflex",
+   "manner_en": "nasal",
+   "description_en": "voiced unaspirated nasal at the retroflex place"
   },
   {
    "char": "त",
@@ -579,7 +699,11 @@
    "varga": "त वर्ग",
    "example": "तराज़ू",
    "meaning": "weighing scale",
-   "unicode": "U+0924"
+   "unicode": "U+0924",
+   "name_en": "ta",
+   "place_en": "dental",
+   "manner_en": "stop",
+   "description_en": "unvoiced unaspirated stop at the dental place"
   },
   {
    "char": "थ",
@@ -593,7 +717,11 @@
    "varga": "त वर्ग",
    "example": "थैला",
    "meaning": "bag",
-   "unicode": "U+0925"
+   "unicode": "U+0925",
+   "name_en": "tha",
+   "place_en": "dental",
+   "manner_en": "stop",
+   "description_en": "unvoiced aspirated stop at the dental place"
   },
   {
    "char": "द",
@@ -607,7 +735,11 @@
    "varga": "त वर्ग",
    "example": "दवात",
    "meaning": "inkwell",
-   "unicode": "U+0926"
+   "unicode": "U+0926",
+   "name_en": "da",
+   "place_en": "dental",
+   "manner_en": "stop",
+   "description_en": "voiced unaspirated stop at the dental place"
   },
   {
    "char": "ध",
@@ -621,7 +753,11 @@
    "varga": "त वर्ग",
    "example": "धनुष",
    "meaning": "bow",
-   "unicode": "U+0927"
+   "unicode": "U+0927",
+   "name_en": "dha",
+   "place_en": "dental",
+   "manner_en": "stop",
+   "description_en": "voiced aspirated stop at the dental place"
   },
   {
    "char": "न",
@@ -635,7 +771,11 @@
    "varga": "त वर्ग",
    "example": "नल",
    "meaning": "tap",
-   "unicode": "U+0928"
+   "unicode": "U+0928",
+   "name_en": "na",
+   "place_en": "dental",
+   "manner_en": "nasal",
+   "description_en": "voiced unaspirated nasal at the dental place"
   },
   {
    "char": "प",
@@ -649,7 +789,11 @@
    "varga": "प वर्ग",
    "example": "पतंग",
    "meaning": "kite",
-   "unicode": "U+092A"
+   "unicode": "U+092A",
+   "name_en": "pa",
+   "place_en": "labial",
+   "manner_en": "stop",
+   "description_en": "unvoiced unaspirated stop at the labial place"
   },
   {
    "char": "फ",
@@ -663,7 +807,11 @@
    "varga": "प वर्ग",
    "example": "फल",
    "meaning": "fruit",
-   "unicode": "U+092B"
+   "unicode": "U+092B",
+   "name_en": "pha",
+   "place_en": "labial",
+   "manner_en": "stop",
+   "description_en": "unvoiced aspirated stop at the labial place"
   },
   {
    "char": "ब",
@@ -677,7 +825,11 @@
    "varga": "प वर्ग",
    "example": "बकरी",
    "meaning": "goat",
-   "unicode": "U+092C"
+   "unicode": "U+092C",
+   "name_en": "ba",
+   "place_en": "labial",
+   "manner_en": "stop",
+   "description_en": "voiced unaspirated stop at the labial place"
   },
   {
    "char": "भ",
@@ -691,7 +843,11 @@
    "varga": "प वर्ग",
    "example": "भालू",
    "meaning": "bear",
-   "unicode": "U+092D"
+   "unicode": "U+092D",
+   "name_en": "bha",
+   "place_en": "labial",
+   "manner_en": "stop",
+   "description_en": "voiced aspirated stop at the labial place"
   },
   {
    "char": "म",
@@ -705,7 +861,11 @@
    "varga": "प वर्ग",
    "example": "मछली",
    "meaning": "fish",
-   "unicode": "U+092E"
+   "unicode": "U+092E",
+   "name_en": "ma",
+   "place_en": "labial",
+   "manner_en": "nasal",
+   "description_en": "voiced unaspirated nasal at the labial place"
   },
   {
    "char": "य",
@@ -719,7 +879,11 @@
    "varga": "अंत्यस्थ",
    "example": "यज्ञ",
    "meaning": "sacrifice",
-   "unicode": "U+092F"
+   "unicode": "U+092F",
+   "name_en": "ya",
+   "place_en": "palatal",
+   "manner_en": "semivowel",
+   "description_en": "voiced unaspirated semivowel at the palatal place"
   },
   {
    "char": "र",
@@ -733,7 +897,11 @@
    "varga": "अंत्यस्थ",
    "example": "रथ",
    "meaning": "chariot",
-   "unicode": "U+0930"
+   "unicode": "U+0930",
+   "name_en": "ra",
+   "place_en": "retroflex",
+   "manner_en": "semivowel",
+   "description_en": "voiced unaspirated semivowel at the retroflex place"
   },
   {
    "char": "ल",
@@ -747,7 +915,11 @@
    "varga": "अंत्यस्थ",
    "example": "लड्डू",
    "meaning": "sweet",
-   "unicode": "U+0932"
+   "unicode": "U+0932",
+   "name_en": "la",
+   "place_en": "dental",
+   "manner_en": "semivowel",
+   "description_en": "voiced unaspirated semivowel at the dental place"
   },
   {
    "char": "व",
@@ -761,7 +933,11 @@
    "varga": "अंत्यस्थ",
    "example": "वन",
    "meaning": "forest",
-   "unicode": "U+0935"
+   "unicode": "U+0935",
+   "name_en": "va",
+   "place_en": "labiodental",
+   "manner_en": "semivowel",
+   "description_en": "voiced unaspirated semivowel at the labiodental place"
   },
   {
    "char": "श",
@@ -775,7 +951,11 @@
    "varga": "ऊष्म",
    "example": "शेर",
    "meaning": "lion",
-   "unicode": "U+0936"
+   "unicode": "U+0936",
+   "name_en": "śa",
+   "place_en": "palatal",
+   "manner_en": "fricative",
+   "description_en": "unvoiced unaspirated fricative at the palatal place"
   },
   {
    "char": "ष",
@@ -789,7 +969,11 @@
    "varga": "ऊष्म",
    "example": "षट्कोण",
    "meaning": "hexagon",
-   "unicode": "U+0937"
+   "unicode": "U+0937",
+   "name_en": "ṣa",
+   "place_en": "retroflex",
+   "manner_en": "fricative",
+   "description_en": "unvoiced unaspirated fricative at the retroflex place"
   },
   {
    "char": "स",
@@ -803,7 +987,11 @@
    "varga": "ऊष्म",
    "example": "सड़क",
    "meaning": "road",
-   "unicode": "U+0938"
+   "unicode": "U+0938",
+   "name_en": "sa",
+   "place_en": "dental",
+   "manner_en": "fricative",
+   "description_en": "unvoiced unaspirated fricative at the dental place"
   },
   {
    "char": "ह",
@@ -817,7 +1005,11 @@
    "varga": "ऊष्म",
    "example": "हाथी",
    "meaning": "elephant",
-   "unicode": "U+0939"
+   "unicode": "U+0939",
+   "name_en": "ha",
+   "place_en": "velar",
+   "manner_en": "fricative",
+   "description_en": "voiced unaspirated fricative at the velar place"
   }
  ],
  "nukta": [
@@ -829,7 +1021,9 @@
    "note": "voiceless uvular stop, Persian/Arabic loans",
    "example": "क़लम",
    "meaning": "pen",
-   "unicode": "U+0915+U+093C"
+   "unicode": "U+0915+U+093C",
+   "name_en": "qa",
+   "description_en": "voiceless uvular stop, Persian/Arabic loans"
   },
   {
    "char": "ख़",
@@ -839,7 +1033,9 @@
    "note": "voiceless uvular fricative",
    "example": "ख़बर",
    "meaning": "news",
-   "unicode": "U+0916+U+093C"
+   "unicode": "U+0916+U+093C",
+   "name_en": "ḵẖa",
+   "description_en": "voiceless uvular fricative"
   },
   {
    "char": "ग़",
@@ -849,7 +1045,9 @@
    "note": "voiced uvular fricative",
    "example": "ग़ुबार",
    "meaning": "dust",
-   "unicode": "U+0917+U+093C"
+   "unicode": "U+0917+U+093C",
+   "name_en": "ġa",
+   "description_en": "voiced uvular fricative"
   },
   {
    "char": "ज़",
@@ -859,7 +1057,9 @@
    "note": "voiced alveolar fricative",
    "example": "ज़मीन",
    "meaning": "land",
-   "unicode": "U+091C+U+093C"
+   "unicode": "U+091C+U+093C",
+   "name_en": "za",
+   "description_en": "voiced alveolar fricative"
   },
   {
    "char": "ड़",
@@ -869,7 +1069,9 @@
    "note": "retroflex flap",
    "example": "बड़ा",
    "meaning": "big",
-   "unicode": "U+0921+U+093C"
+   "unicode": "U+0921+U+093C",
+   "name_en": "ṛa",
+   "description_en": "retroflex flap"
   },
   {
    "char": "ढ़",
@@ -879,7 +1081,9 @@
    "note": "retroflex aspirated flap",
    "example": "पढ़ना",
    "meaning": "to read",
-   "unicode": "U+0922+U+093C"
+   "unicode": "U+0922+U+093C",
+   "name_en": "ṛha",
+   "description_en": "retroflex aspirated flap"
   },
   {
    "char": "फ़",
@@ -889,7 +1093,9 @@
    "note": "voiceless labiodental fricative",
    "example": "फ़ोन",
    "meaning": "phone",
-   "unicode": "U+092B+U+093C"
+   "unicode": "U+092B+U+093C",
+   "name_en": "fa",
+   "description_en": "voiceless labiodental fricative"
   },
   {
    "char": "य़",
@@ -899,7 +1105,9 @@
    "note": "flapped y, Bengali loanwords",
    "example": "य़",
    "meaning": "—",
-   "unicode": "U+092F+U+093C"
+   "unicode": "U+092F+U+093C",
+   "name_en": "ẏa",
+   "description_en": "flapped y, Bengali loanwords"
   }
  ],
  "signs": [
@@ -910,7 +1118,9 @@
    "function": "nasalises the preceding vowel; before a stop it assimilates to that stop's nasal (सं + कल्प → संकल्प)",
    "example": "हिंदी",
    "meaning": "Hindi",
-   "unicode": "U+0902"
+   "unicode": "U+0902",
+   "name_en": "anusvara",
+   "description_en": "nasalises the preceding vowel; before a stop it assimilates to that stop's nasal (सं + कल्प → संकल्प)"
   },
   {
    "char": "ँ",
@@ -919,7 +1129,9 @@
    "function": "nasalises the vowel; common in भोँपू? no — e.g. हँसी, आँख",
    "example": "आँख",
    "meaning": "eye",
-   "unicode": "U+0901"
+   "unicode": "U+0901",
+   "name_en": "candrabindu",
+   "description_en": "nasalises the vowel; common in भोँपू? no — e.g. हँसी, आँख"
   },
   {
    "char": "ः",
@@ -928,7 +1140,9 @@
    "function": "final voiceless h; Sanskrit loans, often silent in Hindi",
    "example": "दुःख",
    "meaning": "sorrow",
-   "unicode": "U+0903"
+   "unicode": "U+0903",
+   "name_en": "visarga",
+   "description_en": "final voiceless h; Sanskrit loans, often silent in Hindi"
   },
   {
    "char": "्",
@@ -937,7 +1151,9 @@
    "function": "removes the inherent अ and joins the consonant to the next",
    "example": "क् + ष = क्ष",
    "meaning": "—",
-   "unicode": "U+094D"
+   "unicode": "U+094D",
+   "name_en": "virama",
+   "description_en": "removes the inherent अ and joins the consonant to the next"
   },
   {
    "char": "ऽ",
@@ -946,7 +1162,9 @@
    "function": "marks an elided अ in Sanskrit, e.g. सोऽहम्",
    "example": "सोऽहम्",
    "meaning": "I am that",
-   "unicode": "U+093D"
+   "unicode": "U+093D",
+   "name_en": "avagraha",
+   "description_en": "marks an elided अ in Sanskrit, e.g. सोऽहम्"
   },
   {
    "char": "ॐ",
@@ -955,7 +1173,9 @@
    "function": "sacred syllable, a ligature of अ+उ+ं",
    "example": "ॐ",
    "meaning": "om",
-   "unicode": "U+0950"
+   "unicode": "U+0950",
+   "name_en": "om",
+   "description_en": "sacred syllable, a ligature of अ+उ+ं"
   },
   {
    "char": "॰",
@@ -964,7 +1184,9 @@
    "function": "abbreviation mark, e.g. डॉ॰",
    "example": "डॉ॰",
    "meaning": "Dr.",
-   "unicode": "U+0970"
+   "unicode": "U+0970",
+   "name_en": "abbreviation mark",
+   "description_en": "abbreviation mark, e.g. डॉ॰"
   },
   {
    "char": "।",
@@ -973,7 +1195,9 @@
    "function": "full stop in Devanagari text",
    "example": "यह घर है।",
    "meaning": "This is a house.",
-   "unicode": "U+0964"
+   "unicode": "U+0964",
+   "name_en": "danda",
+   "description_en": "full stop in Devanagari text"
   },
   {
    "char": "॥",
@@ -982,7 +1206,9 @@
    "function": "ends a verse or a section",
    "example": "॥ १ ॥",
    "meaning": "verse 1",
-   "unicode": "U+0965"
+   "unicode": "U+0965",
+   "name_en": "double danda",
+   "description_en": "ends a verse or a section"
   },
   {
    "char": "ॱ",
@@ -991,7 +1217,9 @@
    "function": "combining dot used to derive loanword letters",
    "example": "ज़",
    "meaning": "z",
-   "unicode": "U+0971"
+   "unicode": "U+0971",
+   "name_en": "nukta",
+   "description_en": "combining dot used to derive loanword letters"
   }
  ],
  "numerals": [
@@ -1086,7 +1314,9 @@
    "iast": "kṣa",
    "note": "क + हलंत + ष; the most frequent cluster",
    "example": "क्षेत्र",
-   "meaning": "field"
+   "meaning": "field",
+   "name_en": "kṣa",
+   "description_en": "conjunct of क + ष"
   },
   {
    "char": "त्र",
@@ -1097,7 +1327,9 @@
    "iast": "tra",
    "note": "त + हलंत + र",
    "example": "त्रिशूल",
-   "meaning": "trident"
+   "meaning": "trident",
+   "name_en": "tra",
+   "description_en": "conjunct of त + र"
   },
   {
    "char": "ज्ञ",
@@ -1108,7 +1340,9 @@
    "iast": "jña",
    "note": "ज + हलंत + ञ; pronounced 'gy' in Hindi",
    "example": "ज्ञान",
-   "meaning": "knowledge"
+   "meaning": "knowledge",
+   "name_en": "jña",
+   "description_en": "conjunct of ज + ञ"
   },
   {
    "char": "श्र",
@@ -1119,7 +1353,9 @@
    "iast": "śra",
    "note": "श + हलंत + र",
    "example": "श्रम",
-   "meaning": "labour"
+   "meaning": "labour",
+   "name_en": "śra",
+   "description_en": "conjunct of श + र"
   },
   {
    "char": "द्य",
@@ -1130,7 +1366,9 @@
    "iast": "dya",
    "note": "द + हलंत + य",
    "example": "विद्या",
-   "meaning": "learning"
+   "meaning": "learning",
+   "name_en": "dya",
+   "description_en": "conjunct of द + य"
   },
   {
    "char": "द्व",
@@ -1141,7 +1379,9 @@
    "iast": "dva",
    "note": "द + हलंत + व",
    "example": "द्वार",
-   "meaning": "door"
+   "meaning": "door",
+   "name_en": "dva",
+   "description_en": "conjunct of द + व"
   },
   {
    "char": "द्ध",
@@ -1152,7 +1392,9 @@
    "iast": "ddha",
    "note": "द + हलंत + ध",
    "example": "बुद्ध",
-   "meaning": "the awakened one"
+   "meaning": "the awakened one",
+   "name_en": "ddha",
+   "description_en": "conjunct of द + ध"
   },
   {
    "char": "द्भ",
@@ -1163,7 +1405,9 @@
    "iast": "dbha",
    "note": "द + हलंत + भ",
    "example": "अद्भुत",
-   "meaning": "wonderful"
+   "meaning": "wonderful",
+   "name_en": "dbha",
+   "description_en": "conjunct of द + भ"
   },
   {
    "char": "द्म",
@@ -1174,7 +1418,9 @@
    "iast": "dma",
    "note": "द + हलंत + म",
    "example": "पद्म",
-   "meaning": "lotus"
+   "meaning": "lotus",
+   "name_en": "dma",
+   "description_en": "conjunct of द + म"
   },
   {
    "char": "द्र",
@@ -1185,7 +1431,9 @@
    "iast": "dra",
    "note": "द + हलंत + र",
    "example": "द्रव्य",
-   "meaning": "substance"
+   "meaning": "substance",
+   "name_en": "dra",
+   "description_en": "conjunct of द + र"
   },
   {
    "char": "न्द",
@@ -1196,7 +1444,9 @@
    "iast": "nda",
    "note": "न + हलंत + द",
    "example": "आनंद",
-   "meaning": "joy"
+   "meaning": "joy",
+   "name_en": "nda",
+   "description_en": "conjunct of न + द"
   },
   {
    "char": "न्द्र",
@@ -1208,7 +1458,9 @@
    "iast": "ndra",
    "note": "three-consonant cluster",
    "example": "चंद्र",
-   "meaning": "moon"
+   "meaning": "moon",
+   "name_en": "ndra",
+   "description_en": "conjunct of न + द + र"
   },
   {
    "char": "न्त",
@@ -1219,7 +1471,9 @@
    "iast": "nta",
    "note": "न + हलंत + त",
    "example": "संत",
-   "meaning": "saint"
+   "meaning": "saint",
+   "name_en": "nta",
+   "description_en": "conjunct of न + त"
   },
   {
    "char": "न्त्र",
@@ -1231,7 +1485,9 @@
    "iast": "ntra",
    "note": "three-consonant cluster",
    "example": "यंत्र",
-   "meaning": "machine"
+   "meaning": "machine",
+   "name_en": "ntra",
+   "description_en": "conjunct of न + त + र"
   },
   {
    "char": "म्प",
@@ -1242,7 +1498,9 @@
    "iast": "mpa",
    "note": "म + हलंत + प",
    "example": "संपर्क",
-   "meaning": "contact"
+   "meaning": "contact",
+   "name_en": "mpa",
+   "description_en": "conjunct of म + प"
   },
   {
    "char": "म्ब",
@@ -1253,7 +1511,9 @@
    "iast": "mba",
    "note": "म + हलंत + ब",
    "example": "अंबर",
-   "meaning": "sky"
+   "meaning": "sky",
+   "name_en": "mba",
+   "description_en": "conjunct of म + ब"
   },
   {
    "char": "म्भ",
@@ -1264,7 +1524,9 @@
    "iast": "mbha",
    "note": "म + हलंत + भ",
    "example": "अंभ",
-   "meaning": "water"
+   "meaning": "water",
+   "name_en": "mbha",
+   "description_en": "conjunct of म + भ"
   },
   {
    "char": "ल्ल",
@@ -1275,7 +1537,9 @@
    "iast": "lla",
    "note": "ल + हलंत + ल",
    "example": "फ़िल्ली? → बल्ला",
-   "meaning": "bat"
+   "meaning": "bat",
+   "name_en": "lla",
+   "description_en": "conjunct of ल + ल"
   },
   {
    "char": "ल्प",
@@ -1286,7 +1550,9 @@
    "iast": "lpa",
    "note": "ल + हलंत + प",
    "example": "अल्प",
-   "meaning": "little"
+   "meaning": "little",
+   "name_en": "lpa",
+   "description_en": "conjunct of ल + प"
   },
   {
    "char": "ल्य",
@@ -1297,7 +1563,9 @@
    "iast": "lya",
    "note": "ल + हलंत + य",
    "example": "मूल्य",
-   "meaning": "value"
+   "meaning": "value",
+   "name_en": "lya",
+   "description_en": "conjunct of ल + य"
   },
   {
    "char": "ष्ट",
@@ -1308,7 +1576,9 @@
    "iast": "ṣṭa",
    "note": "ष + हलंत + ट",
    "example": "कष्ट",
-   "meaning": "trouble"
+   "meaning": "trouble",
+   "name_en": "ṣṭa",
+   "description_en": "conjunct of ष + ट"
   },
   {
    "char": "ष्ठ",
@@ -1319,7 +1589,9 @@
    "iast": "ṣṭha",
    "note": "ष + हलंत + ठ",
    "example": "श्रेष्ठ",
-   "meaning": "best"
+   "meaning": "best",
+   "name_en": "ṣṭha",
+   "description_en": "conjunct of ष + ठ"
   },
   {
    "char": "ष्ण",
@@ -1330,7 +1602,9 @@
    "iast": "ṣṇa",
    "note": "ष + हलंत + ण",
    "example": "कृष्ण",
-   "meaning": "Krishna"
+   "meaning": "Krishna",
+   "name_en": "ṣṇa",
+   "description_en": "conjunct of ष + ण"
   },
   {
    "char": "स्ट",
@@ -1341,7 +1615,9 @@
    "iast": "sṭa",
    "note": "स + हलंत + ट",
    "example": "स्टेशन",
-   "meaning": "station"
+   "meaning": "station",
+   "name_en": "sṭa",
+   "description_en": "conjunct of स + ट"
   },
   {
    "char": "स्त",
@@ -1352,7 +1628,9 @@
    "iast": "sta",
    "note": "स + हलंत + त",
    "example": "स्त्री",
-   "meaning": "woman"
+   "meaning": "woman",
+   "name_en": "sta",
+   "description_en": "conjunct of स + त"
   },
   {
    "char": "स्त्र",
@@ -1364,7 +1642,9 @@
    "iast": "stra",
    "note": "three-consonant cluster",
    "example": "अस्त्र",
-   "meaning": "weapon"
+   "meaning": "weapon",
+   "name_en": "stra",
+   "description_en": "conjunct of स + त + र"
   },
   {
    "char": "स्थ",
@@ -1375,7 +1655,9 @@
    "iast": "stha",
    "note": "स + हलंत + थ",
    "example": "स्थान",
-   "meaning": "place"
+   "meaning": "place",
+   "name_en": "stha",
+   "description_en": "conjunct of स + थ"
   },
   {
    "char": "स्न",
@@ -1386,7 +1668,9 @@
    "iast": "sna",
    "note": "स + हलंत + न",
    "example": "स्नान",
-   "meaning": "bath"
+   "meaning": "bath",
+   "name_en": "sna",
+   "description_en": "conjunct of स + न"
   },
   {
    "char": "स्प",
@@ -1397,7 +1681,9 @@
    "iast": "spa",
    "note": "स + हलंत + प",
    "example": "स्पर्श",
-   "meaning": "touch"
+   "meaning": "touch",
+   "name_en": "spa",
+   "description_en": "conjunct of स + प"
   },
   {
    "char": "स्म",
@@ -1408,7 +1694,9 @@
    "iast": "sma",
    "note": "स + हलंत + म",
    "example": "स्मरण",
-   "meaning": "remembrance"
+   "meaning": "remembrance",
+   "name_en": "sma",
+   "description_en": "conjunct of स + म"
   },
   {
    "char": "स्व",
@@ -1419,7 +1707,9 @@
    "iast": "sva",
    "note": "स + हलंत + व",
    "example": "स्वर",
-   "meaning": "note, vowel"
+   "meaning": "note, vowel",
+   "name_en": "sva",
+   "description_en": "conjunct of स + व"
   },
   {
    "char": "क्र",
@@ -1430,7 +1720,9 @@
    "iast": "kra",
    "note": "क + हलंत + र",
    "example": "क्रम",
-   "meaning": "order"
+   "meaning": "order",
+   "name_en": "kra",
+   "description_en": "conjunct of क + र"
   },
   {
    "char": "क्त",
@@ -1441,7 +1733,9 @@
    "iast": "kta",
    "note": "क + हलंत + त",
    "example": "भक्त",
-   "meaning": "devotee"
+   "meaning": "devotee",
+   "name_en": "kta",
+   "description_en": "conjunct of क + त"
   },
   {
    "char": "क्य",
@@ -1452,7 +1746,9 @@
    "iast": "kya",
    "note": "क + हलंत + य",
    "example": "क्यों? → साक्य",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "kya",
+   "description_en": "conjunct of क + य"
   },
   {
    "char": "ग्य",
@@ -1463,7 +1759,9 @@
    "iast": "gya",
    "note": "ग + हलंत + य",
    "example": "भाग्य",
-   "meaning": "fate"
+   "meaning": "fate",
+   "name_en": "gya",
+   "description_en": "conjunct of ग + य"
   },
   {
    "char": "घ्न",
@@ -1474,7 +1772,9 @@
    "iast": "ghna",
    "note": "घ + हलंत + न",
    "example": "विघ्न",
-   "meaning": "obstacle"
+   "meaning": "obstacle",
+   "name_en": "ghna",
+   "description_en": "conjunct of घ + न"
   },
   {
    "char": "च्छ",
@@ -1485,7 +1785,9 @@
    "iast": "ccha",
    "note": "च + हलंत + छ",
    "example": "इच्छा",
-   "meaning": "wish"
+   "meaning": "wish",
+   "name_en": "ccha",
+   "description_en": "conjunct of च + छ"
   },
   {
    "char": "ञ्ज",
@@ -1496,7 +1798,9 @@
    "iast": "ñja",
    "note": "ञ + हलंत + ज",
    "example": "मंजू? → अंजलि",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "ñja",
+   "description_en": "conjunct of ञ + ज"
   },
   {
    "char": "ण्ड",
@@ -1507,7 +1811,9 @@
    "iast": "ṇḍa",
    "note": "ण + हलंत + ड",
    "example": "मंडल? → अंडा",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "ṇḍa",
+   "description_en": "conjunct of ण + ड"
   },
   {
    "char": "ण्य",
@@ -1518,7 +1824,9 @@
    "iast": "ṇya",
    "note": "ण + हलंत + य",
    "example": "पुण्य",
-   "meaning": "virtue"
+   "meaning": "virtue",
+   "name_en": "ṇya",
+   "description_en": "conjunct of ण + य"
   },
   {
    "char": "त्त",
@@ -1529,7 +1837,9 @@
    "iast": "tta",
    "note": "त + हलंत + त",
    "example": "उत्तम",
-   "meaning": "excellent"
+   "meaning": "excellent",
+   "name_en": "tta",
+   "description_en": "conjunct of त + त"
   },
   {
    "char": "त्र्य",
@@ -1541,7 +1851,9 @@
    "iast": "trya",
    "note": "three-consonant cluster",
    "example": "पत्र्य? → पात्र्य",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "trya",
+   "description_en": "conjunct of त + र + य"
   },
   {
    "char": "थ्य",
@@ -1552,7 +1864,9 @@
    "iast": "thya",
    "note": "थ + हलंत + य",
    "example": "स्वास्थ्य",
-   "meaning": "health"
+   "meaning": "health",
+   "name_en": "thya",
+   "description_en": "conjunct of थ + य"
   },
   {
    "char": "द्ध",
@@ -1563,7 +1877,9 @@
    "iast": "ddha",
    "note": "also written द् + ध",
    "example": "सिद्ध",
-   "meaning": "proven"
+   "meaning": "proven",
+   "name_en": "ddha",
+   "description_en": "conjunct of द + ध"
   },
   {
    "char": "न्य",
@@ -1574,7 +1890,9 @@
    "iast": "nya",
    "note": "न + हलंत + य",
    "example": "धन्य",
-   "meaning": "grateful"
+   "meaning": "grateful",
+   "name_en": "nya",
+   "description_en": "conjunct of न + य"
   },
   {
    "char": "न्न",
@@ -1585,7 +1903,9 @@
    "iast": "nna",
    "note": "न + हलंत + न",
    "example": "अन्न",
-   "meaning": "grain"
+   "meaning": "grain",
+   "name_en": "nna",
+   "description_en": "conjunct of न + न"
   },
   {
    "char": "ब्ध",
@@ -1596,7 +1916,9 @@
    "iast": "bdha",
    "note": "ब + हलंत + ध",
    "example": "लब्ध",
-   "meaning": "obtained"
+   "meaning": "obtained",
+   "name_en": "bdha",
+   "description_en": "conjunct of ब + ध"
   },
   {
    "char": "ब्य",
@@ -1607,7 +1929,9 @@
    "iast": "bya",
    "note": "ब + हलंत + य",
    "example": "अब्य? → लाब्य",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "bya",
+   "description_en": "conjunct of ब + य"
   },
   {
    "char": "म्न",
@@ -1618,7 +1942,9 @@
    "iast": "mna",
    "note": "म + हलंत + न",
    "example": "निम्न",
-   "meaning": "low"
+   "meaning": "low",
+   "name_en": "mna",
+   "description_en": "conjunct of म + न"
   },
   {
    "char": "म्य",
@@ -1629,7 +1955,9 @@
    "iast": "mya",
    "note": "म + हलंत + य",
    "example": "गम्य",
-   "meaning": "accessible"
+   "meaning": "accessible",
+   "name_en": "mya",
+   "description_en": "conjunct of म + य"
   },
   {
    "char": "र्य",
@@ -1640,7 +1968,9 @@
    "iast": "rya",
    "note": "र + हलंत + य",
    "example": "कार्य",
-   "meaning": "work"
+   "meaning": "work",
+   "name_en": "rya",
+   "description_en": "conjunct of र + य"
   },
   {
    "char": "र्व",
@@ -1651,7 +1981,9 @@
    "iast": "rva",
    "note": "र + हलंत + व",
    "example": "पर्व",
-   "meaning": "festival"
+   "meaning": "festival",
+   "name_en": "rva",
+   "description_en": "conjunct of र + व"
   },
   {
    "char": "र्ष",
@@ -1662,7 +1994,9 @@
    "iast": "rṣa",
    "note": "र + हलंत + ष",
    "example": "हर्ष",
-   "meaning": "joy"
+   "meaning": "joy",
+   "name_en": "rṣa",
+   "description_en": "conjunct of र + ष"
   },
   {
    "char": "र्श",
@@ -1673,7 +2007,9 @@
    "iast": "rśa",
    "note": "र + हलंत + श",
    "example": "दर्शन",
-   "meaning": "sight"
+   "meaning": "sight",
+   "name_en": "rśa",
+   "description_en": "conjunct of र + श"
   },
   {
    "char": "र्ह",
@@ -1684,7 +2020,9 @@
    "iast": "rha",
    "note": "र + हलंत + ह",
    "example": "गर्ह? → अर्ह",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "rha",
+   "description_en": "conjunct of र + ह"
   },
   {
    "char": "ह्म",
@@ -1695,7 +2033,9 @@
    "iast": "hma",
    "note": "ह + हलंत + म",
    "example": "ब्रह्म",
-   "meaning": "Brahman"
+   "meaning": "Brahman",
+   "name_en": "hma",
+   "description_en": "conjunct of ह + म"
   },
   {
    "char": "ह्न",
@@ -1706,7 +2046,9 @@
    "iast": "hna",
    "note": "ह + हलंत + न",
    "example": "चिह्न",
-   "meaning": "mark"
+   "meaning": "mark",
+   "name_en": "hna",
+   "description_en": "conjunct of ह + न"
   },
   {
    "char": "ह्य",
@@ -1717,7 +2059,9 @@
    "iast": "hya",
    "note": "ह + हलंत + य",
    "example": "सह्य",
-   "meaning": "tolerable"
+   "meaning": "tolerable",
+   "name_en": "hya",
+   "description_en": "conjunct of ह + य"
   },
   {
    "char": "ट्र",
@@ -1728,7 +2072,9 @@
    "iast": "ṭra",
    "note": "ट + हलंत + र, loanwords",
    "example": "ट्रेन",
-   "meaning": "train"
+   "meaning": "train",
+   "name_en": "ṭra",
+   "description_en": "conjunct of ट + र"
   },
   {
    "char": "ड्र",
@@ -1739,7 +2085,9 @@
    "iast": "ḍra",
    "note": "ड + हलंत + र, loanwords",
    "example": "ड्राइवर",
-   "meaning": "driver"
+   "meaning": "driver",
+   "name_en": "ḍra",
+   "description_en": "conjunct of ड + र"
   },
   {
    "char": "फ्र",
@@ -1750,7 +2098,9 @@
    "iast": "phra",
    "note": "फ + हलंत + र",
    "example": "फ्रॉक",
-   "meaning": "frock"
+   "meaning": "frock",
+   "name_en": "phra",
+   "description_en": "conjunct of फ + र"
   },
   {
    "char": "प्र",
@@ -1761,7 +2111,9 @@
    "iast": "pra",
    "note": "प + हलंत + र",
    "example": "प्रेम",
-   "meaning": "love"
+   "meaning": "love",
+   "name_en": "pra",
+   "description_en": "conjunct of प + र"
   },
   {
    "char": "ब्र",
@@ -1772,7 +2124,9 @@
    "iast": "bra",
    "note": "ब + हलंत + ब",
    "example": "ब्रह्म",
-   "meaning": "Brahman"
+   "meaning": "Brahman",
+   "name_en": "bra",
+   "description_en": "conjunct of ब + र"
   },
   {
    "char": "भ्र",
@@ -1783,7 +2137,9 @@
    "iast": "bhra",
    "note": "भ + हलंत + र",
    "example": "भ्रम",
-   "meaning": "illusion"
+   "meaning": "illusion",
+   "name_en": "bhra",
+   "description_en": "conjunct of भ + र"
   },
   {
    "char": "म्र",
@@ -1794,7 +2150,9 @@
    "iast": "mra",
    "note": "म + हलंत + र",
    "example": "नम्र",
-   "meaning": "humble"
+   "meaning": "humble",
+   "name_en": "mra",
+   "description_en": "conjunct of म + र"
   },
   {
    "char": "व्य",
@@ -1805,7 +2163,9 @@
    "iast": "vya",
    "note": "व + हलंत + य",
    "example": "व्यक्ति",
-   "meaning": "person"
+   "meaning": "person",
+   "name_en": "vya",
+   "description_en": "conjunct of व + य"
   },
   {
    "char": "व्र",
@@ -1816,7 +2176,9 @@
    "iast": "vra",
    "note": "व + हलंत + र",
    "example": "व्रत",
-   "meaning": "vow"
+   "meaning": "vow",
+   "name_en": "vra",
+   "description_en": "conjunct of व + र"
   },
   {
    "char": "श्य",
@@ -1827,7 +2189,9 @@
    "iast": "śya",
    "note": "श + हलंत + य",
    "example": "अश्य? → कश्यप",
-   "meaning": "—"
+   "meaning": "—",
+   "name_en": "śya",
+   "description_en": "conjunct of श + य"
   },
   {
    "char": "श्व",
@@ -1838,7 +2202,9 @@
    "iast": "śva",
    "note": "श + हलंत + व",
    "example": "अश्व",
-   "meaning": "horse"
+   "meaning": "horse",
+   "name_en": "śva",
+   "description_en": "conjunct of श + व"
   },
   {
    "char": "स्व",
@@ -1849,7 +2215,9 @@
    "iast": "sva",
    "note": "स + हलंत + व",
    "example": "स्वाद",
-   "meaning": "taste"
+   "meaning": "taste",
+   "name_en": "sva",
+   "description_en": "conjunct of स + व"
   }
  ],
  "punctuation": [
@@ -1858,70 +2226,80 @@
    "name_hi": "पूर्ण विराम",
    "devanagari_form": "।",
    "latin_form": ".",
-   "use": "sentence end"
+   "use": "sentence end",
+   "name_en": "full stop"
   },
   {
    "char": "॥",
    "name_hi": "दोहरा दंड",
    "devanagari_form": "॥",
    "latin_form": "||",
-   "use": "verse end"
+   "use": "verse end",
+   "name_en": "double danda"
   },
   {
    "char": ",",
    "name_hi": "अल्प विराम",
    "devanagari_form": ",",
    "latin_form": ",",
-   "use": "comma"
+   "use": "comma",
+   "name_en": "comma"
   },
   {
    "char": "?",
    "name_hi": "प्रश्न चिह्न",
    "devanagari_form": "?",
    "latin_form": "?",
-   "use": "question"
+   "use": "question",
+   "name_en": "question mark"
   },
   {
    "char": "!",
    "name_hi": "विस्मयादिबोधक",
    "devanagari_form": "!",
    "latin_form": "!",
-   "use": "exclamation"
+   "use": "exclamation",
+   "name_en": "exclamation mark"
   },
   {
    "char": "-",
    "name_hi": "योजक",
    "devanagari_form": "-",
    "latin_form": "-",
-   "use": "hyphen"
+   "use": "hyphen",
+   "name_en": "hyphen"
   },
   {
    "char": "‘ ’",
    "name_hi": "एकल उद्धरण",
    "devanagari_form": "‘ ’",
    "latin_form": "' '",
-   "use": "single quotes"
+   "use": "single quotes",
+   "name_en": "single quotes"
   },
   {
    "char": "“ ”",
    "name_hi": "दोहरा उद्धरण",
    "devanagari_form": "“ ”",
    "latin_form": "\" \"",
-   "use": "double quotes"
+   "use": "double quotes",
+   "name_en": "double quotes"
   },
   {
    "char": "(",
    "name_hi": "कोष्ठक आरंभ",
    "devanagari_form": "(",
    "latin_form": "(",
-   "use": "open bracket"
+   "use": "open bracket",
+   "name_en": "open bracket"
   },
   {
    "char": ")",
    "name_hi": "कोष्ठक अंत",
    "devanagari_form": ")",
    "latin_form": ")",
-   "use": "close bracket"
+   "use": "close bracket",
+   "name_en": "close bracket"
   }
  ],
  "structure": {
@@ -1929,5 +2307,17 @@
   "syllable": "One akshara = optional consonant cluster + one vowel. हिन्दी has 2 aksharas: हि + न् + दी.",
   "varga_order": "Consonants are arranged in five vargas (क च ट त प) by place of articulation, each with unvoiced, unvoiced-aspirated, voiced, voiced-aspirated and nasal members.",
   "schwa_deletion": "Word-final अ is normally not pronounced in Hindi: कमरा is kamrā, not kamarā. किताब is kitāb."
+ },
+ "bilingual": {
+  "note": "Every item carries an English name and description as well as its Devanagari form, so the script layer can be read and queried in either language.",
+  "fields": [
+   "char",
+   "name",
+   "name_en",
+   "iast",
+   "description_en",
+   "example",
+   "meaning"
+  ]
  }
 }
