@@ -1,10 +1,9 @@
 # Polyglotarium
 
-**A hybrid multilingual translation workspace: an auditable offline English–Hindi engine plus an optional Cloudflare Workers AI translation API.**
+**An offline, rule-based English–Hindi engine whose language packs meet at a shared concept layer — with a browser build, a script reference and a language registry.**
 
-![version](https://img.shields.io/badge/version-3.0.0-blue)
+![version](https://img.shields.io/badge/version-3.1.0-blue)
 ![packs](https://img.shields.io/badge/local%20packs-Hindi-blue)
-![cloud](https://img.shields.io/badge/cloudflare-Workers%20AI-orange)
 ![set](https://img.shields.io/badge/set-1%2C293%20rows%20in%20both%20scripts-brightgreen)
 ![entries](https://img.shields.io/badge/lexicon-608%20%2B%20688%20reverse-green)
 ![idioms](https://img.shields.io/badge/idioms-80%20with%20anarth-orange)
@@ -12,9 +11,9 @@
 ![site](https://img.shields.io/badge/site-index.html%20%C2%B7%20no%20build-blue)
 ![deps](https://img.shields.io/badge/dependencies-none-lightgrey)
 
-The local Python engine still runs offline with no key. The optional Cloudflare API adds broad neural translation when deployed and configured.
+No key, no model, no network. Every word comes from a JSON pack and every rule reports itself.
 
-**Version 3.0.0** · [changelog](CHANGELOG.md) · [releases](https://github.com/galeoindus/polyglotarium/releases)
+**Version 3.1.0** · [changelog](CHANGELOG.md) · [releases](https://github.com/galeoindus/polyglotarium/releases)
 
 ```bash
 python3 -m polyglot translate "She reads a book."
@@ -34,7 +33,7 @@ A translation workspace in three layers, each one usable on its own.
 |---|---|---|
 | **Offline engine** | Translates English ⇄ Hindi with no network, no key and no model. Every word comes from a JSON lexicon; every rule is in Python and reports itself in `notes`. | `polyglot/`, `packs/hi/` |
 | **Browser build** | The same engine ported to JavaScript with the whole pack inlined, so the page translates on a phone with the radio off. | `site/`, `index.html` |
-| **Cloud layer (optional)** | A Cloudflare Worker that exposes the engine as an API and adds Workers AI (`@cf/meta/m2m100-1.2b`) for language pairs the local packs do not cover. | `worker/`, `wrangler.toml` |
+| **Concept layer** | One id per meaning (`noun:book`). The Hindi pack and the English pack both point at the same ids, so two languages are compared through the concept, never word against word. | `data/concepts.json`, `packs/en/` |
 
 ### What it can do
 
@@ -45,6 +44,8 @@ A translation workspace in three layers, each one usable on its own.
 - Hold a bilingual set: 614 words English→Hindi, 694 Hindi→English, 161 names, 35 phrases, 80 idioms each with its **anarth**, 75 meaning entries (polysemy, kinship, traps).
 - Ship a site with no build step: `index.html` is generated from the pack and needs no bundler, no server and no network.
 - Score itself: 114 Python tests, 6 Worker tests, a browser-vs-Python comparison, and a 90-pair gold narrative corpus.
+- Bridge languages: `polyglot bridge "किताब" --from hi --to en` maps words through concepts, and reports coverage per sentence.
+- Read the registry: 29 languages with script, family, speaker figures (Ethnologue 2026 via Wikipedia) and pack status.
 - Start another language: `polyglot new-pack` scaffolds a pack on the Hindi pattern, copying the Devanagari inventory.
 
 ### What it cannot do
@@ -52,7 +53,7 @@ A translation workspace in three layers, each one usable on its own.
 - It is not a neural translator. Outside the lexicon it transliterates and says so; it will not paraphrase a novel.
 - Exact-match score on the 90-pair narrative corpus is currently **0/90** with **27.4%** token overlap. That number is published, not hidden — see `python3 tools/eval_corpus.py`.
 - Passive voice is rendered active and flagged; deeply nested subordination is not handled; idioms outside `idioms.json` read literally.
-- The cloud layer needs a deployed Worker and an `AI` binding; without it, only the offline Hindi path works.
+- The concept bridge maps words, not syntax: for a pair with no grammar module it returns a gloss and says so.
 
 ### Which version am I looking at
 
@@ -81,19 +82,24 @@ Deploying to Cloudflare Pages, GitHub Pages or Netlify needs **no build command 
 
 The browser engine is checked against the Python engine on 47 sentences (`node site/compare.js`), so the two do not drift.
 
----
+### The concept layer
 
-## Multilingual Cloudflare mode (new)
+`data/concepts.json` holds 614 ids, one per meaning. `packs/hi/lexicon/hi-concepts.json` and `packs/en/lexicon/en-concepts.json` both point at them:
 
-The repository now includes a Cloudflare Worker API and a second translation panel in the website. The local engine remains the explainable English↔Hindi reference path; cloud translation uses Cloudflare Workers AI `@cf/meta/m2m100-1.2b` for configured language pairs. The language selector is populated from Wikimedia SiteMatrix, and explicitly marks which of those language codes are configured in the model. A Wikipedia language existing does **not** mean the AI model can translate it.
-
-```bash
-npm install
-npm run dev       # local Worker preview
-npm run deploy    # deploy to your Cloudflare account
+```
+noun:book   →  hi किताब   ·  en book
+verb:go     →  hi जाना     ·  en go
 ```
 
-See [`docs/cloudflare-deployment.md`](docs/cloudflare-deployment.md) for bindings, API routes, data sourcing, licensing notes, and production hardening.
+That is why the two packs cannot drift apart, and why a third language can join by adding one concept map instead of a new pairwise table.
+
+```bash
+polyglot bridge "किताब" --from hi --to en     # book
+polyglot concepts book                        # noun:book  hi:किताब  en:book
+polyglot languages                            # 29 languages, script, speakers, status
+```
+
+---
 
 ## What this is
 

@@ -11,7 +11,7 @@ Quick start::
 
 from __future__ import annotations
 
-__version__ = "3.0.0"
+__version__ = "3.1.0"
 __all__ = ["Translator", "Translation", "Pack", "EnglishToHindi", "HindiToEnglish",
            "__version__"]
 

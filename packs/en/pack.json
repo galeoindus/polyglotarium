@@ -1,0 +1,32 @@
+{
+ "schema": "polyglot.pack/1",
+ "code": "en",
+ "name": "English",
+ "native_name": "English",
+ "script": "Latin",
+ "direction": "ltr",
+ "script_file": "script/latin.json",
+ "lexicon": {
+  "en-concepts": "lexicon/en-concepts.json"
+ },
+ "concepts": "../../data/concepts.json",
+ "grammar": {
+  "pronouns": "grammar/pronouns.json",
+  "rules": "grammar/rules.json"
+ },
+ "capabilities": {
+  "concepts": true,
+  "translate": [
+   "en-hi",
+   "hi-en"
+  ]
+ },
+ "limits": [
+  "English is the bridge language: its lexicon points at concept ids, and the syntax lives in the shared transfer modules."
+ ],
+ "sources": [
+  "Word list: the English side of packs/hi/lexicon/en-hi.json."
+ ],
+ "status": "bridge",
+ "note": "The English side of the concept layer. Its words point at concept ids; the syntax lives in the shared transfer modules, so the two packs cannot disagree about meaning."
+}

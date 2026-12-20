@@ -2,6 +2,27 @@
 
 All notable changes to this repository. Versions are git tags: `git tag -l`.
 
+## 3.1.0 — 2026-12-20
+
+Rebuilt around one idea: the packs meet at a concept, not at each other's words.
+
+- **Cloud layer removed.** No Worker, no Workers AI, no `wrangler.toml`, no API key.
+  The offline engine is the only engine.
+- **Concept layer** (`data/concepts.json`): 614 ids, one per meaning, generated from
+  the Hindi pack and shared by every pack.
+- **English pack** (`packs/en/`): Latin script inventory and `en-concepts.json`, built
+  on the same basis as the Hindi pack — the two cannot disagree about meaning.
+- **Hindi concept map** (`packs/hi/lexicon/hi-concepts.json`): Hindi words with gender
+  and plural, pointing at the same ids.
+- **Bridge** (`polyglot/bridge.py`): word and short-phrase transfer between any two
+  packs that share concepts, with per-sentence coverage and an unknown list.
+- **Language registry** (`data/languages.json`): 29 languages with script, family,
+  native-speaker figures (Ethnologue 2026 as tabulated on Wikipedia) and pack status.
+- **CLI**: `bridge`, `languages`, `concepts`.
+- **Site rebuilt**: new layout, no logo, no cloud panel; new Concepts and Languages
+  tabs; 520 KB, still one file, still no network.
+- Removed `assets/logo.svg` — the mark will be designed by the owner.
+
 ## 3.0.0 — 2026-12-20
 
 The hybrid release: the offline engine stays the explainable reference path, and a

@@ -1,0 +1,4306 @@
+{
+ "schema": "polyglot.lexicon/1",
+ "source": "hi",
+ "target": "concept",
+ "note": "Hindi side of the concept layer: every Hindi word the workspace knows, with gender and plural, pointing at the same concept ids as the English pack.",
+ "entries": [
+  {
+   "hi": "आदमी",
+   "concept": "noun:man",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "आदमी"
+  },
+  {
+   "hi": "औरत",
+   "concept": "noun:woman",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "औरतें"
+  },
+  {
+   "hi": "लड़का",
+   "concept": "noun:boy",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "लड़के"
+  },
+  {
+   "hi": "लड़की",
+   "concept": "noun:girl",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "लड़कियाँ"
+  },
+  {
+   "hi": "बच्चा",
+   "concept": "noun:child",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बच्चे"
+  },
+  {
+   "hi": "शिशु",
+   "concept": "noun:baby",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शिशु"
+  },
+  {
+   "hi": "पिता",
+   "concept": "noun:father",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पिता"
+  },
+  {
+   "hi": "माँ",
+   "concept": "noun:mother",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "माँएँ"
+  },
+  {
+   "hi": "भाई",
+   "concept": "noun:brother",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "भाई"
+  },
+  {
+   "hi": "बहन",
+   "concept": "noun:sister",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बहनें"
+  },
+  {
+   "hi": "बेटा",
+   "concept": "noun:son",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बेटे"
+  },
+  {
+   "hi": "बेटी",
+   "concept": "noun:daughter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बेटियाँ"
+  },
+  {
+   "hi": "पति",
+   "concept": "noun:husband",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पति"
+  },
+  {
+   "hi": "पत्नी",
+   "concept": "noun:wife",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "पत्नियाँ"
+  },
+  {
+   "hi": "दोस्त",
+   "concept": "noun:friend",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दोस्त"
+  },
+  {
+   "hi": "शिक्षक",
+   "concept": "noun:teacher",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शिक्षक"
+  },
+  {
+   "hi": "छात्र",
+   "concept": "noun:student",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "छात्र"
+  },
+  {
+   "hi": "डॉक्टर",
+   "concept": "noun:doctor",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "डॉक्टर"
+  },
+  {
+   "hi": "किसान",
+   "concept": "noun:farmer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "किसान"
+  },
+  {
+   "hi": "मज़दूर",
+   "concept": "noun:worker",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मज़दूर"
+  },
+  {
+   "hi": "राजा",
+   "concept": "noun:king",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "राजा"
+  },
+  {
+   "hi": "रानी",
+   "concept": "noun:queen",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रानियाँ"
+  },
+  {
+   "hi": "सैनिक",
+   "concept": "noun:soldier",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सैनिक"
+  },
+  {
+   "hi": "मेहमान",
+   "concept": "noun:guest",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मेहमान"
+  },
+  {
+   "hi": "पड़ोसी",
+   "concept": "noun:neighbour",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पड़ोसी"
+  },
+  {
+   "hi": "व्यक्ति",
+   "concept": "noun:person",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "व्यक्ति"
+  },
+  {
+   "hi": "लोग",
+   "concept": "noun:people",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "लोग"
+  },
+  {
+   "hi": "पुलिस",
+   "concept": "noun:police",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "पुलिस"
+  },
+  {
+   "hi": "परिवार",
+   "concept": "noun:family",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "परिवार"
+  },
+  {
+   "hi": "नाम",
+   "concept": "noun:name",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "नाम"
+  },
+  {
+   "hi": "सिर",
+   "concept": "noun:head",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सिर"
+  },
+  {
+   "hi": "आँख",
+   "concept": "noun:eye",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "आँखें"
+  },
+  {
+   "hi": "कान",
+   "concept": "noun:ear",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कान"
+  },
+  {
+   "hi": "नाक",
+   "concept": "noun:nose",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "नाक"
+  },
+  {
+   "hi": "मुँह",
+   "concept": "noun:mouth",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मुँह"
+  },
+  {
+   "hi": "हाथ",
+   "concept": "noun:hand",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "हाथ"
+  },
+  {
+   "hi": "पैर",
+   "concept": "noun:foot",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पैर"
+  },
+  {
+   "hi": "टाँग",
+   "concept": "noun:leg",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "टाँगें"
+  },
+  {
+   "hi": "बाल",
+   "concept": "noun:hair",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बाल"
+  },
+  {
+   "hi": "दिल",
+   "concept": "noun:heart",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दिल"
+  },
+  {
+   "hi": "पेट",
+   "concept": "noun:stomach",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पेट"
+  },
+  {
+   "hi": "दाँत",
+   "concept": "noun:tooth",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दाँत"
+  },
+  {
+   "hi": "उँगली",
+   "concept": "noun:finger",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "उँगलियाँ"
+  },
+  {
+   "hi": "चेहरा",
+   "concept": "noun:face",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चेहरे"
+  },
+  {
+   "hi": "खून",
+   "concept": "noun:blood",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "खून"
+  },
+  {
+   "hi": "आवाज़",
+   "concept": "noun:voice",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "आवाज़ें"
+  },
+  {
+   "hi": "शरीर",
+   "concept": "noun:body",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शरीर"
+  },
+  {
+   "hi": "मन",
+   "concept": "noun:mind",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मन"
+  },
+  {
+   "hi": "पानी",
+   "concept": "noun:water",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पानी"
+  },
+  {
+   "hi": "आग",
+   "concept": "noun:fire",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "आग"
+  },
+  {
+   "hi": "हवा",
+   "concept": "noun:air",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "हवा"
+  },
+  {
+   "hi": "धरती",
+   "concept": "noun:earth",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "धरती"
+  },
+  {
+   "hi": "आकाश",
+   "concept": "noun:sky",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "आकाश"
+  },
+  {
+   "hi": "सूरज",
+   "concept": "noun:sun",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सूरज"
+  },
+  {
+   "hi": "चाँद",
+   "concept": "noun:moon",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चाँद"
+  },
+  {
+   "hi": "तारा",
+   "concept": "noun:star",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "तारे"
+  },
+  {
+   "hi": "बारिश",
+   "concept": "noun:rain",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बारिश"
+  },
+  {
+   "hi": "बादल",
+   "concept": "noun:cloud",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बादल"
+  },
+  {
+   "hi": "पहाड़",
+   "concept": "noun:mountain",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पहाड़"
+  },
+  {
+   "hi": "नदी",
+   "concept": "noun:river",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "नदियाँ"
+  },
+  {
+   "hi": "समुद्र",
+   "concept": "noun:sea",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "समुद्र"
+  },
+  {
+   "hi": "पेड़",
+   "concept": "noun:tree",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पेड़"
+  },
+  {
+   "hi": "फूल",
+   "concept": "noun:flower",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "फूल"
+  },
+  {
+   "hi": "पत्ता",
+   "concept": "noun:leaf",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पत्ते"
+  },
+  {
+   "hi": "फल",
+   "concept": "noun:fruit",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "फल"
+  },
+  {
+   "hi": "बीज",
+   "concept": "noun:seed",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बीज"
+  },
+  {
+   "hi": "जंगल",
+   "concept": "noun:forest",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जंगल"
+  },
+  {
+   "hi": "खेत",
+   "concept": "noun:field",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "खेत"
+  },
+  {
+   "hi": "बगीचा",
+   "concept": "noun:garden",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बगीचे"
+  },
+  {
+   "hi": "पत्थर",
+   "concept": "noun:stone",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पत्थर"
+  },
+  {
+   "hi": "रेत",
+   "concept": "noun:sand",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रेत"
+  },
+  {
+   "hi": "मिट्टी",
+   "concept": "noun:soil",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मिट्टी"
+  },
+  {
+   "hi": "बर्फ़",
+   "concept": "noun:ice",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बर्फ़"
+  },
+  {
+   "hi": "रोशनी",
+   "concept": "noun:light",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रोशनी"
+  },
+  {
+   "hi": "अंधेरा",
+   "concept": "noun:darkness",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "अंधेरा"
+  },
+  {
+   "hi": "रात",
+   "concept": "noun:night",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रातें"
+  },
+  {
+   "hi": "दिन",
+   "concept": "noun:day",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दिन"
+  },
+  {
+   "hi": "सुबह",
+   "concept": "noun:morning",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सुबहें"
+  },
+  {
+   "hi": "शाम",
+   "concept": "noun:evening",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "शामें"
+  },
+  {
+   "hi": "दोपहर",
+   "concept": "noun:afternoon",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दोपहरें"
+  },
+  {
+   "hi": "हफ़्ता",
+   "concept": "noun:week",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "हफ़्ते"
+  },
+  {
+   "hi": "महीना",
+   "concept": "noun:month",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "महीने"
+  },
+  {
+   "hi": "साल",
+   "concept": "noun:year",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "साल"
+  },
+  {
+   "hi": "घंटा",
+   "concept": "noun:hour",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "घंटे"
+  },
+  {
+   "hi": "मिनट",
+   "concept": "noun:minute",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मिनट"
+  },
+  {
+   "hi": "समय",
+   "concept": "noun:time",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "समय"
+  },
+  {
+   "hi": "पल",
+   "concept": "noun:moment",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पल"
+  },
+  {
+   "hi": "मौसम",
+   "concept": "noun:season",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मौसम"
+  },
+  {
+   "hi": "गर्मी",
+   "concept": "noun:summer",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "गर्मी"
+  },
+  {
+   "hi": "सर्दी",
+   "concept": "noun:winter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सर्दी"
+  },
+  {
+   "hi": "बसंत",
+   "concept": "noun:spring",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बसंत"
+  },
+  {
+   "hi": "कुत्ता",
+   "concept": "noun:dog",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कुत्ते"
+  },
+  {
+   "hi": "बिल्ली",
+   "concept": "noun:cat",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बिल्लियाँ"
+  },
+  {
+   "hi": "गाय",
+   "concept": "noun:cow",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "गायें"
+  },
+  {
+   "hi": "घोड़ा",
+   "concept": "noun:horse",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "घोड़े"
+  },
+  {
+   "hi": "पक्षी",
+   "concept": "noun:bird",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पक्षी"
+  },
+  {
+   "hi": "मछली",
+   "concept": "noun:fish",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मछलियाँ"
+  },
+  {
+   "hi": "हाथी",
+   "concept": "noun:elephant",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "हाथी"
+  },
+  {
+   "hi": "शेर",
+   "concept": "noun:lion",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शेर"
+  },
+  {
+   "hi": "बाघ",
+   "concept": "noun:tiger",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बाघ"
+  },
+  {
+   "hi": "बंदर",
+   "concept": "noun:monkey",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बंदर"
+  },
+  {
+   "hi": "साँप",
+   "concept": "noun:snake",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "साँप"
+  },
+  {
+   "hi": "बकरी",
+   "concept": "noun:goat",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बकरियाँ"
+  },
+  {
+   "hi": "चूहा",
+   "concept": "noun:mouse",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चूहे"
+  },
+  {
+   "hi": "कीड़ा",
+   "concept": "noun:insect",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कीड़े"
+  },
+  {
+   "hi": "जानवर",
+   "concept": "noun:animal",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जानवर"
+  },
+  {
+   "hi": "खाना",
+   "concept": "noun:food",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "खाना"
+  },
+  {
+   "hi": "चावल",
+   "concept": "noun:rice",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चावल"
+  },
+  {
+   "hi": "रोटी",
+   "concept": "noun:bread",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रोटियाँ"
+  },
+  {
+   "hi": "दूध",
+   "concept": "noun:milk",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दूध"
+  },
+  {
+   "hi": "चाय",
+   "concept": "noun:tea",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "चाय"
+  },
+  {
+   "hi": "कॉफ़ी",
+   "concept": "noun:coffee",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कॉफ़ी"
+  },
+  {
+   "hi": "चीनी",
+   "concept": "noun:sugar",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "चीनी"
+  },
+  {
+   "hi": "नमक",
+   "concept": "noun:salt",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "नमक"
+  },
+  {
+   "hi": "तेल",
+   "concept": "noun:oil",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "तेल"
+  },
+  {
+   "hi": "सब्ज़ी",
+   "concept": "noun:vegetable",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सब्ज़ियाँ"
+  },
+  {
+   "hi": "आलू",
+   "concept": "noun:potato",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "आलू"
+  },
+  {
+   "hi": "प्याज़",
+   "concept": "noun:onion",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "प्याज़"
+  },
+  {
+   "hi": "टमाटर",
+   "concept": "noun:tomato",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "टमाटर"
+  },
+  {
+   "hi": "आम",
+   "concept": "noun:mango",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "आम"
+  },
+  {
+   "hi": "केला",
+   "concept": "noun:banana",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "केले"
+  },
+  {
+   "hi": "सेब",
+   "concept": "noun:apple",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सेब"
+  },
+  {
+   "hi": "संतरा",
+   "concept": "noun:orange",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "संतरे"
+  },
+  {
+   "hi": "नींबू",
+   "concept": "noun:lemon",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "नींबू"
+  },
+  {
+   "hi": "अंडा",
+   "concept": "noun:egg",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "अंडे"
+  },
+  {
+   "hi": "मांस",
+   "concept": "noun:meat",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मांस"
+  },
+  {
+   "hi": "मक्खन",
+   "concept": "noun:butter",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मक्खन"
+  },
+  {
+   "hi": "शहद",
+   "concept": "noun:honey",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शहद"
+  },
+  {
+   "hi": "मसाला",
+   "concept": "noun:spice",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मसाले"
+  },
+  {
+   "hi": "आटा",
+   "concept": "noun:flour",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "आटा"
+  },
+  {
+   "hi": "दाल",
+   "concept": "noun:lentil",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दालें"
+  },
+  {
+   "hi": "मिठाई",
+   "concept": "noun:sweet",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मिठाइयाँ"
+  },
+  {
+   "hi": "भोजन",
+   "concept": "noun:meal",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "भोजन"
+  },
+  {
+   "hi": "नाश्ता",
+   "concept": "noun:breakfast",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "नाश्ते"
+  },
+  {
+   "hi": "घर",
+   "concept": "noun:house",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "घर"
+  },
+  {
+   "hi": "कमरा",
+   "concept": "noun:room",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कमरे"
+  },
+  {
+   "hi": "दरवाज़ा",
+   "concept": "noun:door",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दरवाज़े"
+  },
+  {
+   "hi": "खिड़की",
+   "concept": "noun:window",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "खिड़कियाँ"
+  },
+  {
+   "hi": "दीवार",
+   "concept": "noun:wall",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दीवारें"
+  },
+  {
+   "hi": "फ़र्श",
+   "concept": "noun:floor",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "फ़र्श"
+  },
+  {
+   "hi": "छत",
+   "concept": "noun:roof",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "छतें"
+  },
+  {
+   "hi": "रसोई",
+   "concept": "noun:kitchen",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "रसोइयाँ"
+  },
+  {
+   "hi": "स्कूल",
+   "concept": "noun:school",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "स्कूल"
+  },
+  {
+   "hi": "कॉलेज",
+   "concept": "noun:college",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कॉलेज"
+  },
+  {
+   "hi": "विश्वविद्यालय",
+   "concept": "noun:university",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "विश्वविद्यालय"
+  },
+  {
+   "hi": "अस्पताल",
+   "concept": "noun:hospital",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "अस्पताल"
+  },
+  {
+   "hi": "बाज़ार",
+   "concept": "noun:market",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बाज़ार"
+  },
+  {
+   "hi": "दुकान",
+   "concept": "noun:shop",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दुकानें"
+  },
+  {
+   "hi": "बैंक",
+   "concept": "noun:bank",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बैंक"
+  },
+  {
+   "hi": "स्टेशन",
+   "concept": "noun:station",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "स्टेशन"
+  },
+  {
+   "hi": "हवाई अड्डा",
+   "concept": "noun:airport",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "हवाई अड्डे"
+  },
+  {
+   "hi": "शहर",
+   "concept": "noun:city",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शहर"
+  },
+  {
+   "hi": "गाँव",
+   "concept": "noun:village",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "गाँव"
+  },
+  {
+   "hi": "देश",
+   "concept": "noun:country",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "देश"
+  },
+  {
+   "hi": "राज्य",
+   "concept": "noun:state",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "राज्य"
+  },
+  {
+   "hi": "सड़क",
+   "concept": "noun:road",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सड़कें"
+  },
+  {
+   "hi": "गली",
+   "concept": "noun:street",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "गलियाँ"
+  },
+  {
+   "hi": "पुल",
+   "concept": "noun:bridge",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पुल"
+  },
+  {
+   "hi": "मंदिर",
+   "concept": "noun:temple",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मंदिर"
+  },
+  {
+   "hi": "मस्जिद",
+   "concept": "noun:mosque",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मस्जिदें"
+  },
+  {
+   "hi": "दफ़्तर",
+   "concept": "noun:office",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दफ़्तर"
+  },
+  {
+   "hi": "कारख़ाना",
+   "concept": "noun:factory",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कारख़ाने"
+  },
+  {
+   "hi": "होटल",
+   "concept": "noun:hotel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "होटल"
+  },
+  {
+   "hi": "रेस्तराँ",
+   "concept": "noun:restaurant",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "रेस्तराँ"
+  },
+  {
+   "hi": "उद्यान",
+   "concept": "noun:park",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "उद्यान"
+  },
+  {
+   "hi": "पुस्तकालय",
+   "concept": "noun:library",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पुस्तकालय"
+  },
+  {
+   "hi": "संग्रहालय",
+   "concept": "noun:museum",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "संग्रहालय"
+  },
+  {
+   "hi": "जगह",
+   "concept": "noun:place",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "जगहें"
+  },
+  {
+   "hi": "दुनिया",
+   "concept": "noun:world",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दुनिया"
+  },
+  {
+   "hi": "किताब",
+   "concept": "noun:book",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "किताबें"
+  },
+  {
+   "hi": "कलम",
+   "concept": "noun:pen",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कलमें"
+  },
+  {
+   "hi": "काग़ज़",
+   "concept": "noun:paper",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "काग़ज़"
+  },
+  {
+   "hi": "पेंसिल",
+   "concept": "noun:pencil",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "पेंसिलें"
+  },
+  {
+   "hi": "मेज़",
+   "concept": "noun:table",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मेज़ें"
+  },
+  {
+   "hi": "कुर्सी",
+   "concept": "noun:chair",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कुर्सियाँ"
+  },
+  {
+   "hi": "बिस्तर",
+   "concept": "noun:bed",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "बिस्तर"
+  },
+  {
+   "hi": "दीपक",
+   "concept": "noun:lamp",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दीपक"
+  },
+  {
+   "hi": "फ़ोन",
+   "concept": "noun:phone",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "फ़ोन"
+  },
+  {
+   "hi": "कंप्यूटर",
+   "concept": "noun:computer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कंप्यूटर"
+  },
+  {
+   "hi": "कार",
+   "concept": "noun:car",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कारें"
+  },
+  {
+   "hi": "बस",
+   "concept": "noun:bus",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बसें"
+  },
+  {
+   "hi": "ट्रेन",
+   "concept": "noun:train",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "ट्रेनें"
+  },
+  {
+   "hi": "साइकिल",
+   "concept": "noun:bicycle",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "साइकिलें"
+  },
+  {
+   "hi": "नाव",
+   "concept": "noun:boat",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "नावें"
+  },
+  {
+   "hi": "चाबी",
+   "concept": "noun:key",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "चाबियाँ"
+  },
+  {
+   "hi": "ताला",
+   "concept": "noun:lock",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "ताले"
+  },
+  {
+   "hi": "थैला",
+   "concept": "noun:bag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "थैले"
+  },
+  {
+   "hi": "डिब्बा",
+   "concept": "noun:box",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "डिब्बे"
+  },
+  {
+   "hi": "बोतल",
+   "concept": "noun:bottle",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बोतलें"
+  },
+  {
+   "hi": "प्याला",
+   "concept": "noun:cup",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "प्याले"
+  },
+  {
+   "hi": "थाली",
+   "concept": "noun:plate",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "थालियाँ"
+  },
+  {
+   "hi": "चम्मच",
+   "concept": "noun:spoon",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चम्मच"
+  },
+  {
+   "hi": "चाकू",
+   "concept": "noun:knife",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चाकू"
+  },
+  {
+   "hi": "कपड़ा",
+   "concept": "noun:cloth",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कपड़े"
+  },
+  {
+   "hi": "क़मीज़",
+   "concept": "noun:shirt",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "क़मीज़ें"
+  },
+  {
+   "hi": "जूता",
+   "concept": "noun:shoe",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जूते"
+  },
+  {
+   "hi": "अंगूठी",
+   "concept": "noun:ring",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "अंगूठियाँ"
+  },
+  {
+   "hi": "घड़ी",
+   "concept": "noun:watch",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "घड़ियाँ"
+  },
+  {
+   "hi": "पैसा",
+   "concept": "noun:money",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पैसे"
+  },
+  {
+   "hi": "सिक्का",
+   "concept": "noun:coin",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सिक्के"
+  },
+  {
+   "hi": "दाम",
+   "concept": "noun:price",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दाम"
+  },
+  {
+   "hi": "टिकट",
+   "concept": "noun:ticket",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "टिकट"
+  },
+  {
+   "hi": "चिट्ठी",
+   "concept": "noun:letter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "चिट्ठियाँ"
+  },
+  {
+   "hi": "संदेश",
+   "concept": "noun:message",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "संदेश"
+  },
+  {
+   "hi": "ख़बर",
+   "concept": "noun:news",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "ख़बरें"
+  },
+  {
+   "hi": "कहानी",
+   "concept": "noun:story",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कहानियाँ"
+  },
+  {
+   "hi": "गाना",
+   "concept": "noun:song",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "गाने"
+  },
+  {
+   "hi": "संगीत",
+   "concept": "noun:music",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "संगीत"
+  },
+  {
+   "hi": "फ़िल्म",
+   "concept": "noun:film",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "फ़िल्में"
+  },
+  {
+   "hi": "तस्वीर",
+   "concept": "noun:picture",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "तस्वीरें"
+  },
+  {
+   "hi": "खेल",
+   "concept": "noun:game",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "खेल"
+  },
+  {
+   "hi": "काम",
+   "concept": "noun:work",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "काम"
+  },
+  {
+   "hi": "नौकरी",
+   "concept": "noun:job",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "नौकरियाँ"
+  },
+  {
+   "hi": "व्यापार",
+   "concept": "noun:business",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "व्यापार"
+  },
+  {
+   "hi": "कंपनी",
+   "concept": "noun:company",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कंपनियाँ"
+  },
+  {
+   "hi": "सरकार",
+   "concept": "noun:government",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सरकारें"
+  },
+  {
+   "hi": "क़ानून",
+   "concept": "noun:law",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "क़ानून"
+  },
+  {
+   "hi": "युद्ध",
+   "concept": "noun:war",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "युद्ध"
+  },
+  {
+   "hi": "शांति",
+   "concept": "noun:peace",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "शांति"
+  },
+  {
+   "hi": "सवाल",
+   "concept": "noun:question",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सवाल"
+  },
+  {
+   "hi": "जवाब",
+   "concept": "noun:answer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जवाब"
+  },
+  {
+   "hi": "शब्द",
+   "concept": "noun:word",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "शब्द"
+  },
+  {
+   "hi": "भाषा",
+   "concept": "noun:language",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "भाषाएँ"
+  },
+  {
+   "hi": "संख्या",
+   "concept": "noun:number",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "संख्याएँ"
+  },
+  {
+   "hi": "रंग",
+   "concept": "noun:colour",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "रंग"
+  },
+  {
+   "hi": "कारण",
+   "concept": "noun:reason",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कारण"
+  },
+  {
+   "hi": "समस्या",
+   "concept": "noun:problem",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "समस्याएँ"
+  },
+  {
+   "hi": "विचार",
+   "concept": "noun:idea",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "विचार"
+  },
+  {
+   "hi": "सच",
+   "concept": "noun:truth",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सच"
+  },
+  {
+   "hi": "जीवन",
+   "concept": "noun:life",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जीवन"
+  },
+  {
+   "hi": "मृत्यु",
+   "concept": "noun:death",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मृत्यु"
+  },
+  {
+   "hi": "प्यार",
+   "concept": "noun:love",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "प्यार"
+  },
+  {
+   "hi": "डर",
+   "concept": "noun:fear",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "डर"
+  },
+  {
+   "hi": "आशा",
+   "concept": "noun:hope",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "आशाएँ"
+  },
+  {
+   "hi": "सपना",
+   "concept": "noun:dream",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "सपने"
+  },
+  {
+   "hi": "स्वास्थ्य",
+   "concept": "noun:health",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "स्वास्थ्य"
+  },
+  {
+   "hi": "दवा",
+   "concept": "noun:medicine",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "दवाएँ"
+  },
+  {
+   "hi": "बीमारी",
+   "concept": "noun:illness",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "बीमारियाँ"
+  },
+  {
+   "hi": "दर्द",
+   "concept": "noun:pain",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दर्द"
+  },
+  {
+   "hi": "ख़ुशी",
+   "concept": "noun:happiness",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "ख़ुशियाँ"
+  },
+  {
+   "hi": "दुख",
+   "concept": "noun:sorrow",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दुख"
+  },
+  {
+   "hi": "मदद",
+   "concept": "noun:help",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मदद"
+  },
+  {
+   "hi": "ग़लती",
+   "concept": "noun:mistake",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "ग़लतियाँ"
+  },
+  {
+   "hi": "कोशिश",
+   "concept": "noun:effort",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कोशिशें"
+  },
+  {
+   "hi": "सफलता",
+   "concept": "noun:success",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "सफलताएँ"
+  },
+  {
+   "hi": "मौक़ा",
+   "concept": "noun:chance",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "मौक़े"
+  },
+  {
+   "hi": "शुरुआत",
+   "concept": "noun:beginning",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "शुरुआतें"
+  },
+  {
+   "hi": "अंत",
+   "concept": "noun:end",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "अंत"
+  },
+  {
+   "hi": "हिस्सा",
+   "concept": "noun:part",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "हिस्से"
+  },
+  {
+   "hi": "तरफ़",
+   "concept": "noun:side",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "तरफ़ें"
+  },
+  {
+   "hi": "शिक्षा",
+   "concept": "noun:education",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "शिक्षा"
+  },
+  {
+   "hi": "परीक्षा",
+   "concept": "noun:exam",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "परीक्षाएँ"
+  },
+  {
+   "hi": "कक्षा",
+   "concept": "noun:class",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कक्षाएँ"
+  },
+  {
+   "hi": "पाठ",
+   "concept": "noun:lesson",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पाठ"
+  },
+  {
+   "hi": "ज्ञान",
+   "concept": "noun:knowledge",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "ज्ञान"
+  },
+  {
+   "hi": "विज्ञान",
+   "concept": "noun:science",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "विज्ञान"
+  },
+  {
+   "hi": "गणित",
+   "concept": "noun:mathematics",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "गणित"
+  },
+  {
+   "hi": "इतिहास",
+   "concept": "noun:history",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "इतिहास"
+  },
+  {
+   "hi": "कला",
+   "concept": "noun:art",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "कलाएँ"
+  },
+  {
+   "hi": "संस्कृति",
+   "concept": "noun:culture",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "संस्कृतियाँ"
+  },
+  {
+   "hi": "धर्म",
+   "concept": "noun:religion",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "धर्म"
+  },
+  {
+   "hi": "भगवान",
+   "concept": "noun:god",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "भगवान"
+  },
+  {
+   "hi": "प्रार्थना",
+   "concept": "noun:prayer",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "प्रार्थनाएँ"
+  },
+  {
+   "hi": "त्योहार",
+   "concept": "noun:festival",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "त्योहार"
+  },
+  {
+   "hi": "शादी",
+   "concept": "noun:marriage",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "शादियाँ"
+  },
+  {
+   "hi": "जन्मदिन",
+   "concept": "noun:birthday",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "जन्मदिन"
+  },
+  {
+   "hi": "हवा",
+   "concept": "noun:wind",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "हवाएँ"
+  },
+  {
+   "hi": "योजना",
+   "concept": "noun:plan",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "योजनाएँ"
+  },
+  {
+   "hi": "उम्र",
+   "concept": "noun:age",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "उम्रें"
+  },
+  {
+   "hi": "किस्मत",
+   "concept": "noun:luck",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "किस्मतें"
+  },
+  {
+   "hi": "वादा",
+   "concept": "noun:promise",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "वादे"
+  },
+  {
+   "hi": "मुस्कान",
+   "concept": "noun:smile",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मुस्कानें"
+  },
+  {
+   "hi": "ख़ामोशी",
+   "concept": "noun:silence",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "ख़ामोशियाँ"
+  },
+  {
+   "hi": "भारत",
+   "concept": "noun:india",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "भारत"
+  },
+  {
+   "hi": "घर",
+   "concept": "noun:home",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "घर"
+  },
+  {
+   "hi": "पूर्व",
+   "concept": "noun:east",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पूर्व"
+  },
+  {
+   "hi": "पश्चिम",
+   "concept": "noun:west",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "पश्चिम"
+  },
+  {
+   "hi": "उत्तर",
+   "concept": "noun:north",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "उत्तर"
+  },
+  {
+   "hi": "दक्षिण",
+   "concept": "noun:south",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दक्षिण"
+  },
+  {
+   "hi": "मातृभाषा",
+   "concept": "noun:mother-tongue",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "मातृभाषाएँ"
+  },
+  {
+   "hi": "लिपिक",
+   "concept": "noun:clerk",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "लिपिक"
+  },
+  {
+   "hi": "इंजीनियर",
+   "concept": "noun:engineer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "इंजीनियर"
+  },
+  {
+   "hi": "नर्स",
+   "concept": "noun:nurse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "नर्सें"
+  },
+  {
+   "hi": "चालक",
+   "concept": "noun:driver",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "चालक"
+  },
+  {
+   "hi": "रसोइया",
+   "concept": "noun:cook",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "रसोइये"
+  },
+  {
+   "hi": "दुकानदार",
+   "concept": "noun:shopkeeper",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "दुकानदार"
+  },
+  {
+   "hi": "नेता",
+   "concept": "noun:leader",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "नेता"
+  },
+  {
+   "hi": "लेखक",
+   "concept": "noun:writer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "लेखक"
+  },
+  {
+   "hi": "कवि",
+   "concept": "noun:poet",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "कवि"
+  },
+  {
+   "hi": "गायक",
+   "concept": "noun:singer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "गायक"
+  },
+  {
+   "hi": "खिलाड़ी",
+   "concept": "noun:player",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "खिलाड़ी"
+  },
+  {
+   "hi": "वैज्ञानिक",
+   "concept": "noun:scientist",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "वैज्ञानिक"
+  },
+  {
+   "hi": "न्यायाधीश",
+   "concept": "noun:judge",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "न्यायाधीश"
+  },
+  {
+   "hi": "अधिकारी",
+   "concept": "noun:officer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "अधिकारी"
+  },
+  {
+   "hi": "होना",
+   "concept": "verb:be",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रखना",
+   "concept": "verb:have",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जाना",
+   "concept": "verb:go",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आना",
+   "concept": "verb:come",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खाना",
+   "concept": "verb:eat",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पीना",
+   "concept": "verb:drink",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सोना",
+   "concept": "verb:sleep",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जागना",
+   "concept": "verb:wake",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बैठना",
+   "concept": "verb:sit",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चलना",
+   "concept": "verb:walk",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दौड़ना",
+   "concept": "verb:run",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पढ़ना",
+   "concept": "verb:read",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लिखना",
+   "concept": "verb:write",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बोलना",
+   "concept": "verb:speak",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कहना",
+   "concept": "verb:say",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बताना",
+   "concept": "verb:tell",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पूछना",
+   "concept": "verb:ask",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सुनना",
+   "concept": "verb:listen",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सुनना",
+   "concept": "verb:hear",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "देखना",
+   "concept": "verb:see",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "देखना",
+   "concept": "verb:look",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "देखना",
+   "concept": "verb:watch",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मिलना",
+   "concept": "verb:meet",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जानना",
+   "concept": "verb:know",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "समझना",
+   "concept": "verb:understand",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सोचना",
+   "concept": "verb:think",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चाहना",
+   "concept": "verb:want",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चाहना",
+   "concept": "verb:need",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पसंद करना",
+   "concept": "verb:like",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "प्यार करना",
+   "concept": "verb:love",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "देना",
+   "concept": "verb:give",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लेना",
+   "concept": "verb:take",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लाना",
+   "concept": "verb:bring",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भेजना",
+   "concept": "verb:send",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ख़रीदना",
+   "concept": "verb:buy",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बेचना",
+   "concept": "verb:sell",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बनाना",
+   "concept": "verb:make",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "करना",
+   "concept": "verb:do",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खेलना",
+   "concept": "verb:play",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खोलना",
+   "concept": "verb:open",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बंद करना",
+   "concept": "verb:close",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "शुरू करना",
+   "concept": "verb:start",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ख़त्म करना",
+   "concept": "verb:finish",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रुकना",
+   "concept": "verb:stop",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "इंतज़ार करना",
+   "concept": "verb:wait",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मदद करना",
+   "concept": "verb:help",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कोशिश करना",
+   "concept": "verb:try",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सीखना",
+   "concept": "verb:learn",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पढ़ाना",
+   "concept": "verb:teach",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रहना",
+   "concept": "verb:live",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मरना",
+   "concept": "verb:die",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मारना",
+   "concept": "verb:kill",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हँसना",
+   "concept": "verb:laugh",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रोना",
+   "concept": "verb:cry",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गाना",
+   "concept": "verb:sing",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नाचना",
+   "concept": "verb:dance",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तैरना",
+   "concept": "verb:swim",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "उड़ना",
+   "concept": "verb:fly",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चलाना",
+   "concept": "verb:drive",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "धोना",
+   "concept": "verb:wash",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पकाना",
+   "concept": "verb:cook",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बढ़ना",
+   "concept": "verb:grow",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तोड़ना",
+   "concept": "verb:break",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ढूँढ़ना",
+   "concept": "verb:find",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खोना",
+   "concept": "verb:lose",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जीतना",
+   "concept": "verb:win",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रखना",
+   "concept": "verb:keep",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "रखना",
+   "concept": "verb:put",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पहनना",
+   "concept": "verb:wear",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "धकेलना",
+   "concept": "verb:push",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खींचना",
+   "concept": "verb:pull",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चढ़ना",
+   "concept": "verb:climb",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गिरना",
+   "concept": "verb:fall",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लौटना",
+   "concept": "verb:return",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पहुँचना",
+   "concept": "verb:arrive",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "छोड़ना",
+   "concept": "verb:leave",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भूलना",
+   "concept": "verb:forget",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मानना",
+   "concept": "verb:believe",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बुलाना",
+   "concept": "verb:call",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दिखाना",
+   "concept": "verb:show",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "याद करना",
+   "concept": "verb:remember",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "साफ़ करना",
+   "concept": "verb:clean",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बदलना",
+   "concept": "verb:change",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हिलना",
+   "concept": "verb:move",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मुड़ना",
+   "concept": "verb:turn",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बनाना",
+   "concept": "verb:build",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चुकाना",
+   "concept": "verb:pay",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मुस्कुराना",
+   "concept": "verb:smile",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "यात्रा करना",
+   "concept": "verb:travel",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आशा करना",
+   "concept": "verb:hope",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "वादा करना",
+   "concept": "verb:promise",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अनुमति देना",
+   "concept": "verb:allow",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "काम करना",
+   "concept": "verb:work",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बात करना",
+   "concept": "verb:talk",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "इस्तेमाल करना",
+   "concept": "verb:use",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जवाब देना",
+   "concept": "verb:answer",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आराम करना",
+   "concept": "verb:rest",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "उगना",
+   "concept": "verb:rise",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बरसना",
+   "concept": "verb:rain",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "घुसना",
+   "concept": "verb:enter",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पढ़ना",
+   "concept": "verb:study",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ले जाना",
+   "concept": "verb:carry",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "काटना",
+   "concept": "verb:cut",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ठीक करना",
+   "concept": "verb:fix",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नफ़रत करना",
+   "concept": "verb:hate",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पकड़ना",
+   "concept": "verb:hold",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खड़ा होना",
+   "concept": "verb:stand",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "शुरू करना",
+   "concept": "verb:begin",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "धन्यवाद देना",
+   "concept": "verb:thank",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कामना करना",
+   "concept": "verb:wish",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "योजना बनाना",
+   "concept": "verb:plan",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "क़ीमत होना",
+   "concept": "verb:cost",
+   "pos": "verb",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अच्छा",
+   "concept": "adj:good",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बुरा",
+   "concept": "adj:bad",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बड़ा",
+   "concept": "adj:big",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "छोटा",
+   "concept": "adj:small",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लंबा",
+   "concept": "adj:long",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "छोटा",
+   "concept": "adj:short",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नया",
+   "concept": "adj:new",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पुराना",
+   "concept": "adj:old",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जवान",
+   "concept": "adj:young",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गरम",
+   "concept": "adj:hot",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ठंडा",
+   "concept": "adj:cold",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सुंदर",
+   "concept": "adj:beautiful",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बदसूरत",
+   "concept": "adj:ugly",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ख़ुश",
+   "concept": "adj:happy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दुखी",
+   "concept": "adj:sad",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नाराज़",
+   "concept": "adj:angry",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "थका",
+   "concept": "adj:tired",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भूखा",
+   "concept": "adj:hungry",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "प्यासा",
+   "concept": "adj:thirsty",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अमीर",
+   "concept": "adj:rich",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ग़रीब",
+   "concept": "adj:poor",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आसान",
+   "concept": "adj:easy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मुश्किल",
+   "concept": "adj:difficult",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तेज़",
+   "concept": "adj:fast",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "धीमा",
+   "concept": "adj:slow",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ऊँचा",
+   "concept": "adj:high",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नीचा",
+   "concept": "adj:low",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गहरा",
+   "concept": "adj:deep",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "साफ़",
+   "concept": "adj:clean",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गंदा",
+   "concept": "adj:dirty",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ख़ाली",
+   "concept": "adj:empty",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भरा",
+   "concept": "adj:full",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खुला",
+   "concept": "adj:open",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सच्चा",
+   "concept": "adj:true",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सही",
+   "concept": "adj:right",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ग़लत",
+   "concept": "adj:wrong",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ज़रूरी",
+   "concept": "adj:important",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "संभव",
+   "concept": "adj:possible",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "असंभव",
+   "concept": "adj:impossible",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मज़बूत",
+   "concept": "adj:strong",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कमज़ोर",
+   "concept": "adj:weak",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "स्वस्थ",
+   "concept": "adj:healthy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बीमार",
+   "concept": "adj:sick",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सुरक्षित",
+   "concept": "adj:safe",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ख़तरनाक",
+   "concept": "adj:dangerous",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "शांत",
+   "concept": "adj:quiet",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चमकीला",
+   "concept": "adj:bright",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भारी",
+   "concept": "adj:heavy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हल्का",
+   "concept": "adj:light",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कठिन",
+   "concept": "adj:hard",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नरम",
+   "concept": "adj:soft",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मीठा",
+   "concept": "adj:sweet",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कड़वा",
+   "concept": "adj:bitter",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खट्टा",
+   "concept": "adj:sour",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तीखा",
+   "concept": "adj:spicy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ताज़ा",
+   "concept": "adj:fresh",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सूखा",
+   "concept": "adj:dry",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गीला",
+   "concept": "adj:wet",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लाल",
+   "concept": "adj:red",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नीला",
+   "concept": "adj:blue",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हरा",
+   "concept": "adj:green",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पीला",
+   "concept": "adj:yellow",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "काला",
+   "concept": "adj:black",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सफ़ेद",
+   "concept": "adj:white",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भूरा",
+   "concept": "adj:brown",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गुलाबी",
+   "concept": "adj:pink",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नारंगी",
+   "concept": "adj:orange",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बैंगनी",
+   "concept": "adj:purple",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "स्लेटी",
+   "concept": "adj:grey",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पहला",
+   "concept": "adj:first",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आख़िरी",
+   "concept": "adj:last",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अगला",
+   "concept": "adj:next",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अलग",
+   "concept": "adj:different",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अपना",
+   "concept": "adj:own",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भारतीय",
+   "concept": "adj:indian",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अंग्रेज़ी",
+   "concept": "adj:english",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हिन्दी",
+   "concept": "adj:hindi",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दयालु",
+   "concept": "adj:kind",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बहादुर",
+   "concept": "adj:brave",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चतुर",
+   "concept": "adj:clever",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ईमानदार",
+   "concept": "adj:honest",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आलसी",
+   "concept": "adj:lazy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "व्यस्त",
+   "concept": "adj:busy",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आज़ाद",
+   "concept": "adj:free",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तैयार",
+   "concept": "adj:ready",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पतला",
+   "concept": "adj:thin",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मोटा",
+   "concept": "adj:fat",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लंबा",
+   "concept": "adj:tall",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पास",
+   "concept": "adj:near",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दूर",
+   "concept": "adj:far",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अन्य",
+   "concept": "adj:other",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कुछ",
+   "concept": "adj:few",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "थोड़ा",
+   "concept": "adj:little",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बहुत",
+   "concept": "adj:many",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ठीक",
+   "concept": "adj:fine",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "निश्चित",
+   "concept": "adj:sure",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "प्रसन्न",
+   "concept": "adj:glad",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "गर्वित",
+   "concept": "adj:proud",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "डरा",
+   "concept": "adj:afraid",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सावधान",
+   "concept": "adj:careful",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तेज़",
+   "concept": "adj:quick",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सादा",
+   "concept": "adj:simple",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पूरा",
+   "concept": "adj:whole",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आधा",
+   "concept": "adj:half",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "मुख्य",
+   "concept": "adj:main",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "असली",
+   "concept": "adj:real",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "प्रसिद्ध",
+   "concept": "adj:famous",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लोकप्रिय",
+   "concept": "adj:popular",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बहुत",
+   "concept": "adv:very",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "भी",
+   "concept": "adv:also",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सिर्फ़",
+   "concept": "adv:only",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हमेशा",
+   "concept": "adv:always",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कभी नहीं",
+   "concept": "adv:never",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कभी-कभी",
+   "concept": "adv:sometimes",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अक्सर",
+   "concept": "adv:often",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अब",
+   "concept": "adv:now",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तब",
+   "concept": "adv:then",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आज",
+   "concept": "adv:today",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कल",
+   "concept": "adv:tomorrow",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कल",
+   "concept": "adv:yesterday",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "यहाँ",
+   "concept": "adv:here",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "वहाँ",
+   "concept": "adv:there",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जल्दी",
+   "concept": "adv:quickly",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "धीरे",
+   "concept": "adv:slowly",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "फिर",
+   "concept": "adv:again",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "साथ",
+   "concept": "adv:together",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अकेले",
+   "concept": "adv:alone",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पहले ही",
+   "concept": "adv:already",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जल्द",
+   "concept": "adv:soon",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बाद में",
+   "concept": "adv:later",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "शायद",
+   "concept": "adv:maybe",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सचमुच",
+   "concept": "adv:really",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लगभग",
+   "concept": "adv:almost",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "काफ़ी",
+   "concept": "adv:enough",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ज़्यादा",
+   "concept": "adv:more",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कम",
+   "concept": "adv:less",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बहुत",
+   "concept": "adv:much",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "काफ़ी",
+   "concept": "adv:quite",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "कृपया",
+   "concept": "adv:please",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हाँ",
+   "concept": "adv:yes",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बाहर",
+   "concept": "adv:outside",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अंदर",
+   "concept": "adv:inside",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ऊपर",
+   "concept": "adv:up",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नीचे",
+   "concept": "adv:down",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जल्दी",
+   "concept": "adv:early",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "देर",
+   "concept": "adv:late",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अच्छी तरह",
+   "concept": "adv:well",
+   "pos": "adv",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "और",
+   "concept": "conj:and",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "या",
+   "concept": "conj:or",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लेकिन",
+   "concept": "conj:but",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "क्योंकि",
+   "concept": "conj:because",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अगर",
+   "concept": "conj:if",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "इसलिए",
+   "concept": "conj:so",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जबकि",
+   "concept": "conj:while",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हालाँकि",
+   "concept": "conj:although",
+   "pos": "conj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "शून्य",
+   "concept": "num:0",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "एक",
+   "concept": "num:1",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दो",
+   "concept": "num:2",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तीन",
+   "concept": "num:3",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चार",
+   "concept": "num:4",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पाँच",
+   "concept": "num:5",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "छह",
+   "concept": "num:6",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सात",
+   "concept": "num:7",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आठ",
+   "concept": "num:8",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नौ",
+   "concept": "num:9",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दस",
+   "concept": "num:10",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ग्यारह",
+   "concept": "num:11",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बारह",
+   "concept": "num:12",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तेरह",
+   "concept": "num:13",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चौदह",
+   "concept": "num:14",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पंद्रह",
+   "concept": "num:15",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सोलह",
+   "concept": "num:16",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सत्रह",
+   "concept": "num:17",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अठारह",
+   "concept": "num:18",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "उन्नीस",
+   "concept": "num:19",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बीस",
+   "concept": "num:20",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तीस",
+   "concept": "num:30",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चालीस",
+   "concept": "num:40",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पचास",
+   "concept": "num:50",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "साठ",
+   "concept": "num:60",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सत्तर",
+   "concept": "num:70",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "अस्सी",
+   "concept": "num:80",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नब्बे",
+   "concept": "num:90",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सौ",
+   "concept": "num:100",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हज़ार",
+   "concept": "num:1000",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "एक",
+   "concept": "num:one",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दो",
+   "concept": "num:two",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "तीन",
+   "concept": "num:three",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चार",
+   "concept": "num:four",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पाँच",
+   "concept": "num:five",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "छह",
+   "concept": "num:six",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सात",
+   "concept": "num:seven",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "आठ",
+   "concept": "num:eight",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "नौ",
+   "concept": "num:nine",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "दस",
+   "concept": "num:ten",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "ग्यारह",
+   "concept": "num:eleven",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बारह",
+   "concept": "num:twelve",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बीस",
+   "concept": "num:twenty",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "पचास",
+   "concept": "num:fifty",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सौ",
+   "concept": "num:hundred",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "हज़ार",
+   "concept": "num:thousand",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "लाख",
+   "concept": "num:million",
+   "pos": "num",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "खड़ा",
+   "concept": "adj:standing",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बैठा",
+   "concept": "adj:sitting",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "सोया",
+   "concept": "adj:asleep",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "जागा",
+   "concept": "adj:awake",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "चुप",
+   "concept": "adj:silent",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  },
+  {
+   "hi": "बड़ा",
+   "concept": "adj:elder",
+   "pos": "adj",
+   "gender": null,
+   "plural": null
+  }
+ ]
+}

@@ -24,9 +24,18 @@ def load(rel):
         return json.load(fh)
 
 
+def load_data(rel):
+    with open(os.path.join(ROOT, "data", rel), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def bundle() -> dict:
     return {
-        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "3.0.0"},
+        "concepts": load_data("concepts.json"),
+        "languages": load_data("languages.json"),
+        "enConcepts": json.load(open(os.path.join(ROOT, "packs", "en", "lexicon", "en-concepts.json"), encoding="utf-8")),
+        "hiConcepts": json.load(open(os.path.join(PACK, "lexicon", "hi-concepts.json"), encoding="utf-8")),
+        "meta": {"pack": "hi", "name": "Hindi", "script": "Devanagari", "version": "3.1.0"},
         "devanagari": load("script/devanagari.json"),
         "enHi": load("lexicon/en-hi.json"),
         "hiEn": load("lexicon/hi-en.json"),
@@ -67,7 +76,8 @@ def main() -> None:
     rows = (sum(len(data["devanagari"][k]) for k in
                 ("vowels", "matras", "consonants", "nukta", "signs", "conjuncts", "numerals", "punctuation"))
             + len(data["enHi"]["entries"]) + len(data["hiEn"]["entries"])
-            + len(data["idioms"]["idioms"]) + len(data["names"]["flat"]) + len(data["phrases"]["phrases"]))
+            + len(data["idioms"]["idioms"]) + len(data["names"]["flat"]) + len(data["phrases"]["phrases"])
+            + len(data["concepts"]["concepts"]) + len(data["languages"]["languages"]))
     print(f"wrote index.html — {os.path.getsize(out) / 1024:.1f} KB, {rows} rows of pack data inlined")
 
 
