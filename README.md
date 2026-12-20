@@ -42,7 +42,7 @@ So a wrong translation has a location. You can open the file and point at the ro
 | Rules | `packs/hi/grammar/rules.json` | 33 | *in* is में, and पसंद होना takes a dative subject |
 | Engine | `polyglot/` | — | tokenise → tag → transfer → inflect → join |
 
-**1,293 rows, every one of them in both scripts.** [`docs/full-set.md`](docs/full-set.md) prints the whole set as one document (3,370 lines); [`docs/bilingual-set.md`](docs/bilingual-set.md) explains how the layers fit together.
+**1,791 rows, every one of them in both scripts.** [`docs/full-set.md`](docs/full-set.md) prints the whole set as one document (3,370 lines); [`docs/bilingual-set.md`](docs/bilingual-set.md) explains how the layers fit together.
 
 ---
 

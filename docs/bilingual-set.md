@@ -28,7 +28,7 @@ polyglot names festival         # the bilingual name table
 | 8 | Pronouns | 12 | `grammar/pronouns.json` | every pronoun in every case, including the four genitives |
 | 9 | Prepositions | 33 | `grammar/rules.json` | English preposition → Hindi postposition, plus the named clause patterns |
 
-**Total: 1,293 rows, each one carrying both scripts.**
+**Total: 1,791 rows, each one carrying both scripts.**
 
 ---
 
