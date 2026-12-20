@@ -19,8 +19,8 @@ polyglot names festival         # the bilingual name table
 | # | Layer | Rows | File | Answers |
 |---|---|---|---|---|
 | 1 | Script inventory | 171 | `script/devanagari.json` | what each letter is, where it is made in the mouth, which matra belongs to which vowel |
-| 2 | Words, English → Hindi | 572 | `lexicon/en-hi.json` | what *book* is, its gender, its plural, its verb paradigm |
-| 3 | Words, Hindi → English | 652 | `lexicon/hi-en.json` | what किताब is, with romanisation and — for the 80 Hindi-first words — what English needs a phrase for |
+| 2 | Words, English → Hindi | 608 | `lexicon/en-hi.json` | what *book* is, its gender, its plural, its verb paradigm |
+| 3 | Words, Hindi → English | 688 | `lexicon/hi-en.json` | what किताब is, with romanisation and — for the 80 Hindi-first words — what English needs a phrase for |
 | 4 | Names | 161 | `lexicon/proper-nouns.json` | places, people, languages, festivals, months, days, directions, institutions, texts |
 | 5 | Phrases | 35 | `lexicon/phrases.json` | whole sentences that should never be assembled word by word |
 | 6 | Idioms | 80 | `lexicon/idioms.json` | शब्दार्थ, अर्थ, the English idiom, an example, and अनर्थ |
@@ -28,7 +28,7 @@ polyglot names festival         # the bilingual name table
 | 8 | Pronouns | 12 | `grammar/pronouns.json` | every pronoun in every case, including the four genitives |
 | 9 | Prepositions | 33 | `grammar/rules.json` | English preposition → Hindi postposition, plus the named clause patterns |
 
-**Total: 1,791 rows, each one carrying both scripts.**
+**Total: 1,863 rows, each one carrying both scripts.**
 
 ---
 

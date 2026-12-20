@@ -9,8 +9,8 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | Part | Layer | Rows |
 |---|---|---|
 | 1 | Script — vowels, matras, consonants, nukta, signs, conjuncts, numerals, punctuation | 171 |
-| 2 | Words, English → Hindi | 572 |
-| 3 | Words, Hindi → English | 652 |
+| 2 | Words, English → Hindi | 608 |
+| 3 | Words, Hindi → English | 688 |
 | 4 | Names | 161 |
 | 5 | Phrases | 35 |
 | 6 | Idioms — शब्दार्थ, अर्थ, English, अनर्थ | 80 |
@@ -241,6 +241,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | English | **अंग्रेज़ी** |  | adj |  |  |
 | Hindi | **हिन्दी** |  | adj |  |  |
 | Indian | **भारतीय** |  | adj |  |  |
+| afraid | **डरा** |  | adj |  |  |
 | angry | **नाराज़** |  | adj |  |  |
 | bad | **बुरा** |  | adj |  |  |
 | beautiful | **सुंदर** |  | adj |  |  |
@@ -252,6 +253,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | bright | **चमकीला** |  | adj |  |  |
 | brown | **भूरा** |  | adj |  |  |
 | busy | **व्यस्त** |  | adj |  |  |
+| careful | **सावधान** |  | adj |  |  |
 | clean | **साफ़** |  | adj |  |  |
 | clever | **चतुर** |  | adj |  |  |
 | cold | **ठंडा** |  | adj |  |  |
@@ -263,16 +265,21 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | dry | **सूखा** |  | adj |  |  |
 | easy | **आसान** |  | adj |  |  |
 | empty | **ख़ाली** |  | adj |  |  |
+| famous | **प्रसिद्ध** |  | adj |  |  |
 | far | **दूर** |  | adj |  |  |
 | fast | **तेज़** |  | adj |  |  |
 | fat | **मोटा** |  | adj |  |  |
+| few | **कुछ** |  | adj |  |  |
+| fine | **ठीक** |  | adj |  |  |
 | first | **पहला** |  | adj |  |  |
 | free | **आज़ाद** |  | adj |  |  |
 | fresh | **ताज़ा** |  | adj |  |  |
 | full | **भरा** |  | adj |  |  |
+| glad | **प्रसन्न** |  | adj |  |  |
 | good | **अच्छा** |  | adj |  |  |
 | green | **हरा** |  | adj |  |  |
 | grey | **स्लेटी** |  | adj |  |  |
+| half | **आधा** |  | adj |  |  |
 | happy | **ख़ुश** |  | adj |  |  |
 | hard | **कठिन** |  | adj |  |  |
 | healthy | **स्वस्थ** |  | adj |  |  |
@@ -287,21 +294,29 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | last | **आख़िरी** |  | adj |  |  |
 | lazy | **आलसी** |  | adj |  |  |
 | light | **हल्का** |  | adj |  |  |
+| little | **थोड़ा** |  | adj |  |  |
 | long | **लंबा** |  | adj |  |  |
 | low | **नीचा** |  | adj |  |  |
+| main | **मुख्य** |  | adj |  |  |
+| many | **बहुत** |  | adj |  |  |
 | near | **पास** |  | adj |  |  |
 | new | **नया** |  | adj |  |  |
 | next | **अगला** |  | adj |  |  |
 | old | **पुराना** |  | adj |  |  |
 | open | **खुला** |  | adj |  |  |
 | orange | **नारंगी** |  | adj |  |  |
+| other | **अन्य** |  | adj |  |  |
 | own | **अपना** |  | adj |  |  |
 | pink | **गुलाबी** |  | adj |  |  |
 | poor | **ग़रीब** |  | adj |  |  |
+| popular | **लोकप्रिय** |  | adj |  |  |
 | possible | **संभव** |  | adj |  |  |
+| proud | **गर्वित** |  | adj |  |  |
 | purple | **बैंगनी** |  | adj |  |  |
+| quick | **तेज़** |  | adj |  |  |
 | quiet | **शांत** |  | adj |  |  |
 | ready | **तैयार** |  | adj |  |  |
+| real | **असली** |  | adj |  |  |
 | red | **लाल** |  | adj |  |  |
 | rich | **अमीर** |  | adj |  |  |
 | right | **सही** |  | adj |  |  |
@@ -309,12 +324,14 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | safe | **सुरक्षित** |  | adj |  |  |
 | short | **छोटा** |  | adj |  |  |
 | sick | **बीमार** |  | adj |  |  |
+| simple | **सादा** |  | adj |  |  |
 | slow | **धीमा** |  | adj |  |  |
 | small | **छोटा** |  | adj |  |  |
 | soft | **नरम** |  | adj |  |  |
 | sour | **खट्टा** |  | adj |  |  |
 | spicy | **तीखा** |  | adj |  |  |
 | strong | **मज़बूत** |  | adj |  |  |
+| sure | **निश्चित** |  | adj |  |  |
 | sweet | **मीठा** |  | adj |  |  |
 | tall | **लंबा** |  | adj |  |  |
 | thin | **पतला** |  | adj |  |  |
@@ -325,6 +342,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | weak | **कमज़ोर** |  | adj |  |  |
 | wet | **गीला** |  | adj |  |  |
 | white | **सफ़ेद** |  | adj |  |  |
+| whole | **पूरा** |  | adj |  |  |
 | wrong | **ग़लत** |  | adj |  |  |
 | yellow | **पीला** |  | adj |  |  |
 | young | **जवान** |  | adj |  |  |
@@ -376,6 +394,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | so | **इसलिए** |  | conj |  |  |
 | while | **जबकि** |  | conj |  |  |
 | afternoon | **दोपहर** |  | noun | f | दोपहरें |
+| age | **उम्र** |  | noun | f | उम्रें |
 | air | **हवा** |  | noun | f | हवा |
 | airport | **हवाई अड्डा** |  | noun | m | हवाई अड्डे |
 | animal | **जानवर** |  | noun | m | जानवर |
@@ -519,6 +538,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | lion | **शेर** |  | noun | m | शेर |
 | lock | **ताला** |  | noun | m | ताले |
 | love | **प्यार** |  | noun | m | प्यार |
+| luck | **किस्मत** |  | noun | f | किस्मतें |
 | man | **आदमी** |  | noun | m | आदमी |
 | mango | **आम** |  | noun | m | आम |
 | market | **बाज़ार** |  | noun | m | बाज़ार |
@@ -571,6 +591,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | phone | **फ़ोन** |  | noun | m | फ़ोन |
 | picture | **तस्वीर** |  | noun | f | तस्वीरें |
 | place | **जगह** |  | noun | f | जगहें |
+| plan | **योजना** |  | noun | f | योजनाएँ |
 | plate | **थाली** |  | noun | f | थालियाँ |
 | player | **खिलाड़ी** |  | noun | m | खिलाड़ी |
 | poet | **कवि** |  | noun | m | कवि |
@@ -579,6 +600,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | prayer | **प्रार्थना** |  | noun | f | प्रार्थनाएँ |
 | price | **दाम** |  | noun | m | दाम |
 | problem | **समस्या** |  | noun | f | समस्याएँ |
+| promise | **वादा** |  | noun | m | वादे |
 | queen | **रानी** |  | noun | f | रानियाँ |
 | question | **सवाल** |  | noun | m | सवाल |
 | rain | **बारिश** |  | noun | f | बारिश |
@@ -604,9 +626,11 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | shop | **दुकान** |  | noun | f | दुकानें |
 | shopkeeper | **दुकानदार** |  | noun | m | दुकानदार |
 | side | **तरफ़** |  | noun | f | तरफ़ें |
+| silence | **ख़ामोशी** |  | noun | f | ख़ामोशियाँ |
 | singer | **गायक** |  | noun | m | गायक |
 | sister | **बहन** |  | noun | f | बहनें |
 | sky | **आकाश** |  | noun | m | आकाश |
+| smile | **मुस्कान** |  | noun | f | मुस्कानें |
 | snake | **साँप** |  | noun | m | साँप |
 | soil | **मिट्टी** |  | noun | f | मिट्टी |
 | soldier | **सैनिक** |  | noun | m | सैनिक |
@@ -653,6 +677,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | week | **हफ़्ता** |  | noun | m | हफ़्ते |
 | west | **पश्चिम** |  | noun | m | पश्चिम |
 | wife | **पत्नी** |  | noun | f | पत्नियाँ |
+| wind | **हवा** |  | noun | f | हवाएँ |
 | window | **खिड़की** |  | noun | f | खिड़कियाँ |
 | winter | **सर्दी** |  | noun | f | सर्दी |
 | woman | **औरत** |  | noun | f | औरतें |
@@ -714,19 +739,23 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | arrive | **पहुँचना** |  | verb |  |  |
 | ask | **पूछना** |  | verb |  |  |
 | be | **होना** |  | verb |  |  |
+| begin | **शुरू करना** |  | verb |  |  |
 | believe | **मानना** |  | verb |  |  |
 | break | **तोड़ना** |  | verb |  |  |
 | bring | **लाना** |  | verb |  |  |
 | build | **बनाना** |  | verb |  |  |
 | buy | **ख़रीदना** |  | verb |  |  |
 | call | **बुलाना** |  | verb |  |  |
+| carry | **ले जाना** |  | verb |  |  |
 | change | **बदलना** |  | verb |  |  |
 | clean | **साफ़ करना** |  | verb |  |  |
 | climb | **चढ़ना** |  | verb |  |  |
 | close | **बंद करना** |  | verb |  |  |
 | come | **आना** |  | verb |  |  |
 | cook | **पकाना** |  | verb |  |  |
+| cost | **क़ीमत होना** |  | verb |  |  |
 | cry | **रोना** |  | verb |  |  |
+| cut | **काटना** |  | verb |  |  |
 | dance | **नाचना** |  | verb |  |  |
 | die | **मरना** |  | verb |  |  |
 | do | **करना** |  | verb |  |  |
@@ -737,14 +766,17 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | fall | **गिरना** |  | verb |  |  |
 | find | **ढूँढ़ना** |  | verb |  |  |
 | finish | **ख़त्म करना** |  | verb |  |  |
+| fix | **ठीक करना** |  | verb |  |  |
 | fly | **उड़ना** |  | verb |  |  |
 | forget | **भूलना** |  | verb |  |  |
 | give | **देना** |  | verb |  |  |
 | go | **जाना** |  | verb |  |  |
 | grow | **बढ़ना** |  | verb |  |  |
+| hate | **नफ़रत करना** |  | verb |  |  |
 | have | **रखना** |  | verb |  |  |
 | hear | **सुनना** |  | verb |  |  |
 | help | **मदद करना** |  | verb |  |  |
+| hold | **पकड़ना** |  | verb |  |  |
 | hope | **आशा करना** |  | verb |  |  |
 | keep | **रखना** |  | verb |  |  |
 | kill | **मारना** |  | verb |  |  |
@@ -764,6 +796,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | need | **चाहना** |  | verb |  |  |
 | open | **खोलना** |  | verb |  |  |
 | pay | **चुकाना** |  | verb |  |  |
+| plan | **योजना बनाना** |  | verb |  |  |
 | play | **खेलना** |  | verb |  |  |
 | promise | **वादा करना** |  | verb |  |  |
 | pull | **खींचना** |  | verb |  |  |
@@ -786,6 +819,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | sleep | **सोना** |  | verb |  |  |
 | smile | **मुस्कुराना** |  | verb |  |  |
 | speak | **बोलना** |  | verb |  |  |
+| stand | **खड़ा होना** |  | verb |  |  |
 | start | **शुरू करना** |  | verb |  |  |
 | stop | **रुकना** |  | verb |  |  |
 | study | **पढ़ना** |  | verb |  |  |
@@ -794,6 +828,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | talk | **बात करना** |  | verb |  |  |
 | teach | **पढ़ाना** |  | verb |  |  |
 | tell | **बताना** |  | verb |  |  |
+| thank | **धन्यवाद देना** |  | verb |  |  |
 | think | **सोचना** |  | verb |  |  |
 | travel | **यात्रा करना** |  | verb |  |  |
 | try | **कोशिश करना** |  | verb |  |  |
@@ -808,6 +843,7 @@ Generated from the pack by `tools/build_full_set_doc.py`. If a row here is wrong
 | watch | **देखना** |  | verb |  |  |
 | wear | **पहनना** |  | verb |  |  |
 | win | **जीतना** |  | verb |  |  |
+| wish | **कामना करना** |  | verb |  |  |
 | work | **काम करना** |  | verb |  |  |
 | write | **लिखना** |  | verb |  |  |
 
@@ -839,6 +875,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **अनुवाद** | anuvād | translation | noun | m | अनुवाद | hindi-first |
 | **अनेकार्थी** | anekārthī | polysemous word | noun | m | अनेकार्थी | hindi-first |
 | **अनोखा** | anokhā | unusual, one of a kind | adj | m |  | hindi-first |
+| **अन्य** | anya | other | adj |  |  | forward |
 | **अपना** | apanā | own | adj |  |  | forward |
 | **अपनापन** | apanāpan | a sense of belonging | noun | m | अपनापन | hindi-first |
 | **अब** | ab | now | adv |  |  | forward |
@@ -849,6 +886,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **अलग** | alag | different | adj |  |  | forward |
 | **अलविदा** | alavidā | goodbye | interj | m |  | hindi-first |
 | **असंभव** | asṃbhav | impossible | adj |  |  | forward |
+| **असली** | asalī | real | adj |  |  | forward |
 | **अस्पताल** | aspatāl | hospital | noun | m | अस्पताल | forward |
 | **अस्सी** | assī | 80 | num |  |  | forward |
 | **आँख** | ām̐kh | eye | noun | f | आँखें | forward |
@@ -861,6 +899,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **आठ** | āṭh | 8 | num |  |  | forward |
 | **आठ** | āṭh | eight | num |  |  | forward |
 | **आदमी** | ādamī | man | noun | m | आदमी | forward |
+| **आधा** | ādhā | half | adj |  |  | forward |
 | **आना** | ānā | come | verb |  |  | forward |
 | **आम** | ām | mango | noun | m | आम | forward |
 | **आम** | ām | common, ordinary | adj | m |  | hindi-first |
@@ -889,6 +928,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **उद्यान** | udyān | park | noun | m | उद्यान | forward |
 | **उन्नीस** | unnīs | 19 | num |  |  | forward |
 | **उपमा** | upamā | simile | noun | f | उपमाएँ | hindi-first |
+| **उम्र** | umra | age | noun | f | उम्रें | forward |
 | **ऊँचा** | ūm̐cā | high | adj |  |  | forward |
 | **ऊपर** | ūpar | up | adv |  |  | forward |
 | **एक** | ek | 1 | num |  |  | forward |
@@ -918,19 +958,24 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **कहावत** | kahāvat | proverb, saying | noun | f | कहावतें | hindi-first |
 | **क़मीज़** | qamīz | shirt | noun | f | क़मीज़ें | forward |
 | **क़ानून** | qānūn | law | noun | m | क़ानून | forward |
+| **क़ीमत होना** | qīmat honā | cost | verb |  |  | forward |
 | **काग़ज़** | kāġaz | paper | noun | m | काग़ज़ | forward |
+| **काटना** | kāṭanā | cut | verb |  |  | forward |
 | **कान** | kān | ear | noun | m | कान | forward |
 | **काफ़ी** | kāfī | enough | adv |  |  | forward |
 | **काफ़ी** | kāfī | quite | adv |  |  | forward |
 | **काम** | kām | work | noun | m | काम | forward |
 | **काम करना** | kām karanā | work | verb |  |  | forward |
+| **कामना करना** | kāmanā karanā | wish | verb |  |  | forward |
 | **कार** | kār | car | noun | f | कारें | forward |
 | **कारख़ाना** | kāraḵẖānā | factory | noun | m | कारख़ाने | forward |
 | **कारण** | kāraṇ | reason | noun | m | कारण | forward |
 | **काला** | kālā | black | adj |  |  | forward |
 | **किताब** | kitāb | book | noun | f | किताबें | forward |
 | **किसान** | kisān | farmer | noun | m | किसान | forward |
+| **किस्मत** | kismat | luck | noun | f | किस्मतें | forward |
 | **कीड़ा** | kīṛā | insect | noun | m | कीड़े | forward |
+| **कुछ** | kuch | few | adj |  |  | forward |
 | **कुत्ता** | kuttā | dog | noun | m | कुत्ते | forward |
 | **कुर्सी** | kursī | chair | noun | f | कुर्सियाँ | forward |
 | **कृपया** | kr̥payā | please | adv |  |  | forward |
@@ -943,10 +988,12 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **क्योंकि** | kyoṃki | because | conj |  |  | forward |
 | **क्षमा** | kṣamā | forgiveness | noun | f | क्षमा | hindi-first |
 | **खट्टा** | khaṭṭā | sour | adj |  |  | forward |
+| **खड़ा होना** | khaṛā honā | stand | verb |  |  | forward |
 | **ख़तरनाक** | ḵẖataranāk | dangerous | adj |  |  | forward |
 | **ख़त्म करना** | ḵẖatma karanā | finish | verb |  |  | forward |
 | **ख़बर** | ḵẖabar | news | noun | f | ख़बरें | forward |
 | **ख़रीदना** | ḵẖarīdanā | buy | verb |  |  | forward |
+| **ख़ामोशी** | ḵẖāmośī | silence | noun | f | ख़ामोशियाँ | forward |
 | **ख़ाली** | ḵẖālī | empty | adj |  |  | forward |
 | **ख़ास** | ḵẖās | special | adj | m |  | hindi-first |
 | **ख़ुश** | ḵẖuś | happy | adj |  |  | forward |
@@ -967,6 +1014,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **गणित** | gaṇit | mathematics | noun | m | गणित | forward |
 | **गरम** | garam | hot | adj |  |  | forward |
 | **गर्मी** | garmī | summer | noun | f | गर्मी | forward |
+| **गर्वित** | garvit | proud | adj |  |  | forward |
 | **गली** | galī | street | noun | f | गलियाँ | forward |
 | **गहरा** | gaharā | deep | adj |  |  | forward |
 | **ग़रीब** | ġarīb | poor | adj |  |  | forward |
@@ -1050,7 +1098,10 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **ट्रेन** | ṭren | train | noun | f | ट्रेनें | forward |
 | **ठंडा** | ṭhṃḍā | cold | adj |  |  | forward |
 | **ठहराव** | ṭhaharāv | poise, stillness | noun | m | ठहराव | hindi-first |
+| **ठीक** | ṭhīk | fine | adj |  |  | forward |
+| **ठीक करना** | ṭhīk karanā | fix | verb |  |  | forward |
 | **डर** | ḍar | fear | noun | m | डर | forward |
+| **डरा** | ḍarā | afraid | adj |  |  | forward |
 | **डिब्बा** | ḍibbā | box | noun | m | डिब्बे | forward |
 | **डॉक्टर** | ḍŏkṭar | doctor | noun | m | डॉक्टर | forward |
 | **ढूँढ़ना** | ḍhūm̐ṛhanā | find | verb |  |  | forward |
@@ -1066,6 +1117,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **तीन** | tīn | three | num |  |  | forward |
 | **तीस** | tīs | 30 | num |  |  | forward |
 | **तेज़** | tez | fast | adj |  |  | forward |
+| **तेज़** | tez | quick | adj |  |  | forward |
 | **तेरह** | terah | 13 | num |  |  | forward |
 | **तेल** | tel | oil | noun | m | तेल | forward |
 | **तैयार** | taiyār | ready | adj |  |  | forward |
@@ -1075,6 +1127,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **थका** | thakā | tired | adj |  |  | forward |
 | **थाली** | thālī | plate | noun | f | थालियाँ | forward |
 | **थैला** | thailā | bag | noun | m | थैले | forward |
+| **थोड़ा** | thoṛā | little | adj |  |  | forward |
 | **दक्षिण** | dakṣiṇ | south | noun | m | दक्षिण | forward |
 | **दफ़्तर** | daftar | office | noun | m | दफ़्तर | forward |
 | **दयालु** | dayālu | kind | adj |  |  | forward |
@@ -1112,6 +1165,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **दौड़ना** | dauṛanā | run | verb |  |  | forward |
 | **धकेलना** | dhakelanā | push | verb |  |  | forward |
 | **धन्यवाद** | dhanyavād | thank you | interj | m |  | hindi-first |
+| **धन्यवाद देना** | dhanyavād denā | thank | verb |  |  | forward |
 | **धरती** | dharatī | earth | noun | f | धरती | forward |
 | **धर्म** | dharma | religion | noun | m | धर्म | forward |
 | **धीमा** | dhīmā | slow | adj |  |  | forward |
@@ -1119,6 +1173,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **धोना** | dhonā | wash | verb |  |  | forward |
 | **नज़ाकत** | nazākat | delicacy, finesse | noun | f | नज़ाकत | hindi-first |
 | **नदी** | nadī | river | noun | f | नदियाँ | forward |
+| **नफ़रत करना** | nafarat karanā | hate | verb |  |  | forward |
 | **नब्बे** | nabbe | 90 | num |  |  | forward |
 | **नमक** | namak | salt | noun | m | नमक | forward |
 | **नमस्ते** | namaste | hello, greetings | interj | m |  | hindi-first |
@@ -1133,6 +1188,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **नाव** | nāv | boat | noun | f | नावें | forward |
 | **नाश्ता** | nāśtā | breakfast | noun | m | नाश्ते | forward |
 | **निरर्थक** | nirarthak | meaningless | adj | m |  | hindi-first |
+| **निश्चित** | niścit | sure | adj |  |  | forward |
 | **नींबू** | nīṃbū | lemon | noun | m | नींबू | forward |
 | **नीचा** | nīcā | low | adj |  |  | forward |
 | **नीचे** | nīce | down | adv |  |  | forward |
@@ -1143,6 +1199,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **नौकरी** | naukarī | job | noun | f | नौकरियाँ | forward |
 | **न्यायाधीश** | nyāyādhīś | judge | noun | m | न्यायाधीश | forward |
 | **पंद्रह** | pṃdrah | 15 | num |  |  | forward |
+| **पकड़ना** | pakaṛanā | hold | verb |  |  | forward |
 | **पकाना** | pakānā | cook | verb |  |  | forward |
 | **पक्षी** | pakṣī | bird | noun | m | पक्षी | forward |
 | **पचास** | pacās | 50 | num |  |  | forward |
@@ -1181,6 +1238,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **पुलिस** | pulis | police | noun | f | पुलिस | forward |
 | **पुस्तकालय** | pustakālay | library | noun | m | पुस्तकालय | forward |
 | **पूछना** | pūchanā | ask | verb |  |  | forward |
+| **पूरा** | pūrā | whole | adj |  |  | forward |
 | **पूर्व** | pūrva | east | noun | m | पूर्व | forward |
 | **पेंसिल** | peṃsil | pencil | noun | f | पेंसिलें | forward |
 | **पेट** | peṭ | stomach | noun | m | पेट | forward |
@@ -1192,6 +1250,8 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **प्यार करना** | pyār karanā | love | verb |  |  | forward |
 | **प्याला** | pyālā | cup | noun | m | प्याले | forward |
 | **प्यासा** | pyāsā | thirsty | adj |  |  | forward |
+| **प्रसन्न** | prasanna | glad | adj |  |  | forward |
+| **प्रसिद्ध** | prasiddha | famous | adj |  |  | forward |
 | **प्रार्थना** | prārthanā | prayer | noun | f | प्रार्थनाएँ | forward |
 | **फल** | phal | fruit | noun | m | फल | forward |
 | **फ़र्श** | farśa | floor | noun | m | फ़र्श | forward |
@@ -1219,6 +1279,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **बहन** | bahan | sister | noun | f | बहनें | forward |
 | **बहादुर** | bahādur | brave | adj |  |  | forward |
 | **बहाना** | bahānā | excuse, pretext | noun | m | बहाने | hindi-first |
+| **बहुत** | bahut | many | adj |  |  | forward |
 | **बहुत** | bahut | very | adv |  |  | forward |
 | **बहुत** | bahut | much | adv |  |  | forward |
 | **बाघ** | bāgh | tiger | noun | m | बाघ | forward |
@@ -1293,8 +1354,10 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **मिलना** | milanā | meet | verb |  |  | forward |
 | **मीठा** | mīṭhā | sweet | adj |  |  | forward |
 | **मुँह** | mum̐h | mouth | noun | m | मुँह | forward |
+| **मुख्य** | mukhya | main | adj |  |  | forward |
 | **मुड़ना** | muṛanā | turn | verb |  |  | forward |
 | **मुश्किल** | muśkil | difficult | adj |  |  | forward |
+| **मुस्कान** | muskān | smile | noun | f | मुस्कानें | forward |
 | **मुस्कुराना** | muskurānā | smile | verb |  |  | forward |
 | **मुहावरा** | muhāvarā | idiom | noun | m | मुहावरे | hindi-first |
 | **मृत्यु** | mr̥tyu | death | noun | f | मृत्यु | forward |
@@ -1308,6 +1371,8 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **यात्रा करना** | yātrā karanā | travel | verb |  |  | forward |
 | **याद करना** | yād karanā | remember | verb |  |  | forward |
 | **युद्ध** | yuddha | war | noun | m | युद्ध | forward |
+| **योजना** | yojanā | plan | noun | f | योजनाएँ | forward |
+| **योजना बनाना** | yojanā banānā | plan | verb |  |  | forward |
 | **रंग** | rṃg | colour | noun | m | रंग | forward |
 | **रखना** | rakhanā | have | verb |  |  | forward |
 | **रखना** | rakhanā | keep | verb |  |  | forward |
@@ -1342,15 +1407,18 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **लिपि** | lipi | script | noun | f | लिपियाँ | hindi-first |
 | **लिपिक** | lipik | clerk | noun | m | लिपिक | forward |
 | **लिहाज़** | lihāz | consideration, regard | noun | m | लिहाज़ | hindi-first |
+| **ले जाना** | le jānā | carry | verb |  |  | forward |
 | **लेकिन** | lekin | but | conj |  |  | forward |
 | **लेखक** | lekhak | writer | noun | m | लेखक | forward |
 | **लेना** | lenā | take | verb |  |  | forward |
+| **लोकप्रिय** | lokapriy | popular | adj |  |  | forward |
 | **लोकोक्ति** | lokokti | folk proverb | noun | f | लोकोक्तियाँ | hindi-first |
 | **लोग** | log | people | noun | m | लोग | forward |
 | **लौटना** | lauṭanā | return | verb |  |  | forward |
 | **वर्तनी** | vartanī | spelling | noun | f | वर्तनियाँ | hindi-first |
 | **वहाँ** | vahām̐ | there | adv |  |  | forward |
 | **वाक्य** | vākya | sentence | noun | m | वाक्य | hindi-first |
+| **वादा** | vādā | promise | noun | m | वादे | forward |
 | **वादा करना** | vādā karanā | promise | verb |  |  | forward |
 | **विचार** | vicār | idea | noun | m | विचार | forward |
 | **विज्ञान** | vijñān | science | noun | m | विज्ञान | forward |
@@ -1382,6 +1450,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **शुक्रिया** | śukriyā | thanks | interj | m |  | hindi-first |
 | **शुरुआत** | śuruāt | beginning | noun | f | शुरुआतें | forward |
 | **शुरू करना** | śurū karanā | start | verb |  |  | forward |
+| **शुरू करना** | śurū karanā | begin | verb |  |  | forward |
 | **शून्य** | śūnya | 0 | num |  |  | forward |
 | **शेर** | śer | lion | noun | m | शेर | forward |
 | **संकोच** | sṃkoc | hesitation | noun | m | संकोच | hindi-first |
@@ -1420,10 +1489,12 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **सात** | sāt | 7 | num |  |  | forward |
 | **सात** | sāt | seven | num |  |  | forward |
 | **साथ** | sāth | together | adv |  |  | forward |
+| **सादा** | sādā | simple | adj |  |  | forward |
 | **साफ़** | sāf | clean | adj |  |  | forward |
 | **साफ़ करना** | sāf karanā | clean | verb |  |  | forward |
 | **सार्थक** | sārthak | meaningful | adj | m |  | hindi-first |
 | **साल** | sāl | year | noun | m | साल | forward |
+| **सावधान** | sāvadhān | careful | adj |  |  | forward |
 | **सिक्का** | sikkā | coin | noun | m | सिक्के | forward |
 | **सिर** | sir | head | noun | m | सिर | forward |
 | **सिर्फ़** | sirf | only | adv |  |  | forward |
@@ -1458,6 +1529,7 @@ The reverse dictionary is explicit, not derived: every Hindi headword with its E
 | **हलचल** | halacal | commotion | noun | f | हलचल | hindi-first |
 | **हल्का** | halkā | light | adj |  |  | forward |
 | **हवा** | havā | air | noun | f | हवा | forward |
+| **हवा** | havā | wind | noun | f | हवाएँ | forward |
 | **हवाई अड्डा** | havāī aḍḍā | airport | noun | m | हवाई अड्डे | forward |
 | **हाँ** | hām̐ | yes | adv |  |  | forward |
 | **हाथ** | hāth | hand | noun | m | हाथ | forward |

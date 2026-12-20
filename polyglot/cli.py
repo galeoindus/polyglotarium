@@ -174,6 +174,9 @@ def cmd_validate(args) -> int:
     failed = False
     for code in packs:
         pack = Pack.load(code)
+        if pack.is_template:
+            print(f"{code}: template — structure only, nothing to validate")
+            continue
         problems = pack.validate()
         if problems:
             failed = True
@@ -207,6 +210,16 @@ def cmd_demo(args) -> int:
         back = translator.translate(result.text)
         print(f"EN↺ {back.text}")
         print()
+    return 0
+
+
+def cmd_new_pack(args) -> int:
+    from .pack import Pack
+
+    target = Pack.scaffold(args.code, args.name, args.native,
+                           script=args.script, script_source=args.from_pack)
+    print(f"created {target}")
+    print("next: fill lexicon/ and grammar/, then run `polyglot validate`")
     return 0
 
 
@@ -400,6 +413,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--pack", default="hi")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_names)
+
+    p = sub.add_parser("new-pack", help="scaffold a language pack on the Hindi pattern")
+    p.add_argument("code", help="ISO 639-1 code, e.g. mr")
+    p.add_argument("--name", required=True, help="English name, e.g. Marathi")
+    p.add_argument("--native", required=True, help="native name, e.g. मराठी")
+    p.add_argument("--script", default="Devanagari")
+    p.add_argument("--from-pack", default="hi", help="pack to copy the script inventory from")
+    p.set_defaults(func=cmd_new_pack)
 
     p = sub.add_parser("packs", help="list installed packs")
     p.add_argument("--json", action="store_true")

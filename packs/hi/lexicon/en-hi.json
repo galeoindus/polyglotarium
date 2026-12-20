@@ -2331,6 +2331,62 @@
    "tags": []
   },
   {
+   "en": "wind",
+   "pos": "noun",
+   "hi": "हवा",
+   "gender": "f",
+   "plural": "हवाएँ",
+   "tags": []
+  },
+  {
+   "en": "plan",
+   "pos": "noun",
+   "hi": "योजना",
+   "gender": "f",
+   "plural": "योजनाएँ",
+   "tags": []
+  },
+  {
+   "en": "age",
+   "pos": "noun",
+   "hi": "उम्र",
+   "gender": "f",
+   "plural": "उम्रें",
+   "tags": []
+  },
+  {
+   "en": "luck",
+   "pos": "noun",
+   "hi": "किस्मत",
+   "gender": "f",
+   "plural": "किस्मतें",
+   "tags": []
+  },
+  {
+   "en": "promise",
+   "pos": "noun",
+   "hi": "वादा",
+   "gender": "m",
+   "plural": "वादे",
+   "tags": []
+  },
+  {
+   "en": "smile",
+   "pos": "noun",
+   "hi": "मुस्कान",
+   "gender": "f",
+   "plural": "मुस्कानें",
+   "tags": []
+  },
+  {
+   "en": "silence",
+   "pos": "noun",
+   "hi": "ख़ामोशी",
+   "gender": "f",
+   "plural": "ख़ामोशियाँ",
+   "tags": []
+  },
+  {
    "en": "india",
    "pos": "noun",
    "hi": "भारत",
@@ -3844,6 +3900,149 @@
    "transitivity": "transitive"
   },
   {
+   "en": "carry",
+   "pos": "verb",
+   "hi": "ले जाना",
+   "root": "ले जा",
+   "perfective": {
+    "m_sg": "ले गया",
+    "f_sg": "ले गई",
+    "m_pl": "ले गए",
+    "f_pl": "ले गई"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "cut",
+   "pos": "verb",
+   "hi": "काटना",
+   "root": "काट",
+   "perfective": {
+    "m_sg": "काटा",
+    "f_sg": "काटी",
+    "m_pl": "काटे",
+    "f_pl": "काटी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "fix",
+   "pos": "verb",
+   "hi": "ठीक करना",
+   "root": "ठीक कर",
+   "perfective": {
+    "m_sg": "ठीक किया",
+    "f_sg": "ठीक की",
+    "m_pl": "ठीक किए",
+    "f_pl": "ठीक की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "hate",
+   "pos": "verb",
+   "hi": "नफ़रत करना",
+   "root": "नफ़रत कर",
+   "perfective": {
+    "m_sg": "नफ़रत की",
+    "f_sg": "नफ़रत की",
+    "m_pl": "नफ़रत किए",
+    "f_pl": "नफ़रत की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "hold",
+   "pos": "verb",
+   "hi": "पकड़ना",
+   "root": "पकड़",
+   "perfective": {
+    "m_sg": "पकड़ा",
+    "f_sg": "पकड़ी",
+    "m_pl": "पकड़े",
+    "f_pl": "पकड़ी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "stand",
+   "pos": "verb",
+   "hi": "खड़ा होना",
+   "root": "खड़ा हो",
+   "perfective": {
+    "m_sg": "खड़ा हुआ",
+    "f_sg": "खड़ी हुई",
+    "m_pl": "खड़े हुए",
+    "f_pl": "खड़ी हुई"
+   },
+   "transitivity": "intransitive"
+  },
+  {
+   "en": "begin",
+   "pos": "verb",
+   "hi": "शुरू करना",
+   "root": "शुरू कर",
+   "perfective": {
+    "m_sg": "शुरू किया",
+    "f_sg": "शुरू की",
+    "m_pl": "शुरू किए",
+    "f_pl": "शुरू की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "thank",
+   "pos": "verb",
+   "hi": "धन्यवाद देना",
+   "root": "धन्यवाद दे",
+   "perfective": {
+    "m_sg": "धन्यवाद दिया",
+    "f_sg": "धन्यवाद दी",
+    "m_pl": "धन्यवाद दिए",
+    "f_pl": "धन्यवाद दी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "wish",
+   "pos": "verb",
+   "hi": "कामना करना",
+   "root": "कामना कर",
+   "perfective": {
+    "m_sg": "कामना की",
+    "f_sg": "कामना की",
+    "m_pl": "कामना किए",
+    "f_pl": "कामना की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "plan",
+   "pos": "verb",
+   "hi": "योजना बनाना",
+   "root": "योजना बना",
+   "perfective": {
+    "m_sg": "योजना बनाई",
+    "f_sg": "योजना बनाई",
+    "m_pl": "योजना बनाए",
+    "f_pl": "योजना बनाई"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "en": "cost",
+   "pos": "verb",
+   "hi": "क़ीमत होना",
+   "root": "क़ीमत हो",
+   "perfective": {
+    "m_sg": "क़ीमत हुई",
+    "f_sg": "क़ीमत हुई",
+    "m_pl": "क़ीमत हुए",
+    "f_pl": "क़ीमत हुई"
+   },
+   "transitivity": "intransitive"
+  },
+  {
    "en": "good",
    "pos": "adj",
    "hi": "अच्छा",
@@ -4381,6 +4580,114 @@
    "en": "far",
    "pos": "adj",
    "hi": "दूर",
+   "declinable": false
+  },
+  {
+   "en": "other",
+   "pos": "adj",
+   "hi": "अन्य",
+   "declinable": false
+  },
+  {
+   "en": "few",
+   "pos": "adj",
+   "hi": "कुछ",
+   "declinable": false
+  },
+  {
+   "en": "little",
+   "pos": "adj",
+   "hi": "थोड़ा",
+   "declinable": true
+  },
+  {
+   "en": "many",
+   "pos": "adj",
+   "hi": "बहुत",
+   "declinable": false
+  },
+  {
+   "en": "fine",
+   "pos": "adj",
+   "hi": "ठीक",
+   "declinable": false
+  },
+  {
+   "en": "sure",
+   "pos": "adj",
+   "hi": "निश्चित",
+   "declinable": false
+  },
+  {
+   "en": "glad",
+   "pos": "adj",
+   "hi": "प्रसन्न",
+   "declinable": false
+  },
+  {
+   "en": "proud",
+   "pos": "adj",
+   "hi": "गर्वित",
+   "declinable": false
+  },
+  {
+   "en": "afraid",
+   "pos": "adj",
+   "hi": "डरा",
+   "declinable": true
+  },
+  {
+   "en": "careful",
+   "pos": "adj",
+   "hi": "सावधान",
+   "declinable": false
+  },
+  {
+   "en": "quick",
+   "pos": "adj",
+   "hi": "तेज़",
+   "declinable": false
+  },
+  {
+   "en": "simple",
+   "pos": "adj",
+   "hi": "सादा",
+   "declinable": true
+  },
+  {
+   "en": "whole",
+   "pos": "adj",
+   "hi": "पूरा",
+   "declinable": true
+  },
+  {
+   "en": "half",
+   "pos": "adj",
+   "hi": "आधा",
+   "declinable": true
+  },
+  {
+   "en": "main",
+   "pos": "adj",
+   "hi": "मुख्य",
+   "declinable": false
+  },
+  {
+   "en": "real",
+   "pos": "adj",
+   "hi": "असली",
+   "declinable": false
+  },
+  {
+   "en": "famous",
+   "pos": "adj",
+   "hi": "प्रसिद्ध",
+   "declinable": false
+  },
+  {
+   "en": "popular",
+   "pos": "adj",
+   "hi": "लोकप्रिय",
    "declinable": false
   },
   {

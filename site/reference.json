@@ -1,0 +1,190 @@
+[
+ {
+  "in": "I am a teacher.",
+  "out": "मैं एक शिक्षक हूँ।"
+ },
+ {
+  "in": "She reads a book.",
+  "out": "वह एक किताब पढ़ती है।"
+ },
+ {
+  "in": "They went to Delhi.",
+  "out": "वे दिल्ली गए।"
+ },
+ {
+  "in": "I do not like tea.",
+  "out": "मुझे चाय पसंद नहीं है।"
+ },
+ {
+  "in": "He gave me a pen.",
+  "out": "उसने मुझे एक कलम दी।"
+ },
+ {
+  "in": "The book is on the table.",
+  "out": "किताब मेज़ पर है।"
+ },
+ {
+  "in": "Where are you?",
+  "out": "कहाँ आप हैं?"
+ },
+ {
+  "in": "I can read Hindi.",
+  "out": "मैं हिन्दी पढ़ सकता हूँ।"
+ },
+ {
+  "in": "We will go tomorrow.",
+  "out": "हम कल जाएँगे।"
+ },
+ {
+  "in": "This is my house.",
+  "out": "यह मेरा घर है।"
+ },
+ {
+  "in": "I am reading a book.",
+  "out": "मैं एक किताब पढ़ रहा हूँ।"
+ },
+ {
+  "in": "She is reading a book.",
+  "out": "वह एक किताब पढ़ रही है।"
+ },
+ {
+  "in": "He is not a doctor.",
+  "out": "वह एक डॉक्टर नहीं है।"
+ },
+ {
+  "in": "We have finished the work.",
+  "out": "हमने काम ख़त्म किया है।"
+ },
+ {
+  "in": "I want water.",
+  "out": "मुझे पानी चाहिए।"
+ },
+ {
+  "in": "I have two brothers.",
+  "out": "मेरे पास 2 भाई हैं।"
+ },
+ {
+  "in": "Do you have a pen?",
+  "out": "आपके पास एक कलम है?"
+ },
+ {
+  "in": "What is your name?",
+  "out": "आपका नाम क्या है?"
+ },
+ {
+  "in": "Please give me water.",
+  "out": "मुझे पानी दो।"
+ },
+ {
+  "in": "The boy runs quickly.",
+  "out": "लड़का जल्दी दौड़ता है।"
+ },
+ {
+  "in": "My mother cooks food.",
+  "out": "मेरी माँ खाना पकाती है।"
+ },
+ {
+  "in": "We saw three birds.",
+  "out": "हमने 3 पक्षी देखे।"
+ },
+ {
+  "in": "She will come tomorrow.",
+  "out": "वह कल आएगी।"
+ },
+ {
+  "in": "He works in a bank.",
+  "out": "वह एक बैंक में काम करता है।"
+ },
+ {
+  "in": "My brother studies in a college.",
+  "out": "मेरा भाई एक कॉलेज में पढ़ता है।"
+ },
+ {
+  "in": "The sun rises in the east.",
+  "out": "सूरज पूर्व में उगता है।"
+ },
+ {
+  "in": "thank you",
+  "out": "धन्यवाद।"
+ },
+ {
+  "in": "how are you",
+  "out": "आप कैसे हैं?"
+ },
+ {
+  "in": "हाथ साफ़ होना",
+  "out": "to be light-fingered"
+ },
+ {
+  "in": "to pull the wool over someone's eyes",
+  "out": "आँखों में धूल झोंकना।"
+ },
+ {
+  "in": "Diwali",
+  "out": "दिवाली"
+ },
+ {
+  "in": "दिवाली",
+  "out": "Diwali"
+ },
+ {
+  "in": "मैं एक शिक्षक हूँ।",
+  "out": "I am a teacher."
+ },
+ {
+  "in": "वह किताब पढ़ती है।",
+  "out": "She reads the book."
+ },
+ {
+  "in": "हम कल जाएँगे।",
+  "out": "We will go tomorrow."
+ },
+ {
+  "in": "मुझे चाय पसंद है।",
+  "out": "I like tea."
+ },
+ {
+  "in": "उसने मुझे एक कलम दी।",
+  "out": "He gave me a pen."
+ },
+ {
+  "in": "यह मेरा घर है।",
+  "out": "This is my house."
+ },
+ {
+  "in": "आप कैसे हैं?",
+  "out": "How are you?"
+ },
+ {
+  "in": "सूरज पूर्व में उगता है।",
+  "out": "The sun rises in the east."
+ },
+ {
+  "in": "मैंने काम किया है।",
+  "out": "I have done the work."
+ },
+ {
+  "in": "बच्चे बगीचे में खेल रहे हैं।",
+  "out": "Children are playing in gardens."
+ },
+ {
+  "in": "वे दिल्ली गए।",
+  "out": "They went to Delhi."
+ },
+ {
+  "in": "I carry a bag.",
+  "out": "मैं एक थैला ले जाता हूँ।"
+ },
+ {
+  "in": "She hates lies.",
+  "out": "वह लिएस नफ़रत करती है।"
+ },
+ {
+  "in": "He cut the fruit.",
+  "out": "वह फल काटता है।"
+ },
+ {
+  "in": "The shop is closed.",
+  "out": "दुकान बंद किया है।"
+ }
+]

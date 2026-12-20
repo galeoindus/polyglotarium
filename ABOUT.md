@@ -16,6 +16,8 @@ Polyglotarium translates between English and Hindi offline. It has no model, no 
 
 **Bidirectional.** English → Hindi and Hindi → English, with the same lexicon read from both ends.
 
+**In the browser too.** `index.html` carries the pack, the rules and the interface in one file, with no network calls and no build step to deploy — so the same engine answers in a terminal and on a phone.
+
 **Honest.** `pack.json` carries a `limits` list. Unknown words are transliterated and reported, never silently dropped. Passive voice is flagged. `polyglot validate` fails if the numbers in the manifest disagree with the files.
 
 ---

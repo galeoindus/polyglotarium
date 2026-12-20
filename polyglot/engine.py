@@ -79,6 +79,7 @@ class Translator:
             return Translation(text, text, src, tgt, notes=["source and target are the same"])
 
         out_parts: list[str] = []
+        bare_names = 0
         notes: list[str] = []
         unknowns: list[str] = []
         segments: list[dict] = []
@@ -88,6 +89,7 @@ class Translator:
             if name_out is not None:
                 segments.append({"source": sentence, "target": name_out})
                 out_parts.append(name_out)
+                bare_names += 1
                 continue
             idiom_out = self._idiom(sentence, src)
             if idiom_out is not None:
@@ -114,7 +116,8 @@ class Translator:
 
         if src == "en":
             joined = " ".join(out_parts)
-            joined = self._punctuate_hindi(joined)
+            if not (bare_names and bare_names == len(out_parts)):
+                joined = self._punctuate_hindi(joined)
             if devanagari_digits:
                 joined = to_devanagari_digits(joined)
         else:

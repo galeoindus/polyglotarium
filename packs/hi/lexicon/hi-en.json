@@ -2961,6 +2961,76 @@
    "plural_roman": "janmadin"
   },
   {
+   "hi": "हवा",
+   "en": "wind",
+   "pos": "noun",
+   "roman": "havā",
+   "source": "forward",
+   "gender": "f",
+   "plural": "हवाएँ",
+   "plural_roman": "havāem̐"
+  },
+  {
+   "hi": "योजना",
+   "en": "plan",
+   "pos": "noun",
+   "roman": "yojanā",
+   "source": "forward",
+   "gender": "f",
+   "plural": "योजनाएँ",
+   "plural_roman": "yojanāem̐"
+  },
+  {
+   "hi": "उम्र",
+   "en": "age",
+   "pos": "noun",
+   "roman": "umra",
+   "source": "forward",
+   "gender": "f",
+   "plural": "उम्रें",
+   "plural_roman": "umreṃ"
+  },
+  {
+   "hi": "किस्मत",
+   "en": "luck",
+   "pos": "noun",
+   "roman": "kismat",
+   "source": "forward",
+   "gender": "f",
+   "plural": "किस्मतें",
+   "plural_roman": "kismateṃ"
+  },
+  {
+   "hi": "वादा",
+   "en": "promise",
+   "pos": "noun",
+   "roman": "vādā",
+   "source": "forward",
+   "gender": "m",
+   "plural": "वादे",
+   "plural_roman": "vāde"
+  },
+  {
+   "hi": "मुस्कान",
+   "en": "smile",
+   "pos": "noun",
+   "roman": "muskān",
+   "source": "forward",
+   "gender": "f",
+   "plural": "मुस्कानें",
+   "plural_roman": "muskāneṃ"
+  },
+  {
+   "hi": "ख़ामोशी",
+   "en": "silence",
+   "pos": "noun",
+   "roman": "ḵẖāmośī",
+   "source": "forward",
+   "gender": "f",
+   "plural": "ख़ामोशियाँ",
+   "plural_roman": "ḵẖāmośiyām̐"
+  },
+  {
    "hi": "भारत",
    "en": "india",
    "pos": "noun",
@@ -4734,6 +4804,171 @@
    "transitivity": "transitive"
   },
   {
+   "hi": "ले जाना",
+   "en": "carry",
+   "pos": "verb",
+   "roman": "le jānā",
+   "source": "forward",
+   "root": "ले जा",
+   "perfective": {
+    "m_sg": "ले गया",
+    "f_sg": "ले गई",
+    "m_pl": "ले गए",
+    "f_pl": "ले गई"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "काटना",
+   "en": "cut",
+   "pos": "verb",
+   "roman": "kāṭanā",
+   "source": "forward",
+   "root": "काट",
+   "perfective": {
+    "m_sg": "काटा",
+    "f_sg": "काटी",
+    "m_pl": "काटे",
+    "f_pl": "काटी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "ठीक करना",
+   "en": "fix",
+   "pos": "verb",
+   "roman": "ṭhīk karanā",
+   "source": "forward",
+   "root": "ठीक कर",
+   "perfective": {
+    "m_sg": "ठीक किया",
+    "f_sg": "ठीक की",
+    "m_pl": "ठीक किए",
+    "f_pl": "ठीक की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "नफ़रत करना",
+   "en": "hate",
+   "pos": "verb",
+   "roman": "nafarat karanā",
+   "source": "forward",
+   "root": "नफ़रत कर",
+   "perfective": {
+    "m_sg": "नफ़रत की",
+    "f_sg": "नफ़रत की",
+    "m_pl": "नफ़रत किए",
+    "f_pl": "नफ़रत की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "पकड़ना",
+   "en": "hold",
+   "pos": "verb",
+   "roman": "pakaṛanā",
+   "source": "forward",
+   "root": "पकड़",
+   "perfective": {
+    "m_sg": "पकड़ा",
+    "f_sg": "पकड़ी",
+    "m_pl": "पकड़े",
+    "f_pl": "पकड़ी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "खड़ा होना",
+   "en": "stand",
+   "pos": "verb",
+   "roman": "khaṛā honā",
+   "source": "forward",
+   "root": "खड़ा हो",
+   "perfective": {
+    "m_sg": "खड़ा हुआ",
+    "f_sg": "खड़ी हुई",
+    "m_pl": "खड़े हुए",
+    "f_pl": "खड़ी हुई"
+   },
+   "transitivity": "intransitive"
+  },
+  {
+   "hi": "शुरू करना",
+   "en": "begin",
+   "pos": "verb",
+   "roman": "śurū karanā",
+   "source": "forward",
+   "root": "शुरू कर",
+   "perfective": {
+    "m_sg": "शुरू किया",
+    "f_sg": "शुरू की",
+    "m_pl": "शुरू किए",
+    "f_pl": "शुरू की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "धन्यवाद देना",
+   "en": "thank",
+   "pos": "verb",
+   "roman": "dhanyavād denā",
+   "source": "forward",
+   "root": "धन्यवाद दे",
+   "perfective": {
+    "m_sg": "धन्यवाद दिया",
+    "f_sg": "धन्यवाद दी",
+    "m_pl": "धन्यवाद दिए",
+    "f_pl": "धन्यवाद दी"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "कामना करना",
+   "en": "wish",
+   "pos": "verb",
+   "roman": "kāmanā karanā",
+   "source": "forward",
+   "root": "कामना कर",
+   "perfective": {
+    "m_sg": "कामना की",
+    "f_sg": "कामना की",
+    "m_pl": "कामना किए",
+    "f_pl": "कामना की"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "योजना बनाना",
+   "en": "plan",
+   "pos": "verb",
+   "roman": "yojanā banānā",
+   "source": "forward",
+   "root": "योजना बना",
+   "perfective": {
+    "m_sg": "योजना बनाई",
+    "f_sg": "योजना बनाई",
+    "m_pl": "योजना बनाए",
+    "f_pl": "योजना बनाई"
+   },
+   "transitivity": "transitive"
+  },
+  {
+   "hi": "क़ीमत होना",
+   "en": "cost",
+   "pos": "verb",
+   "roman": "qīmat honā",
+   "source": "forward",
+   "root": "क़ीमत हो",
+   "perfective": {
+    "m_sg": "क़ीमत हुई",
+    "f_sg": "क़ीमत हुई",
+    "m_pl": "क़ीमत हुए",
+    "f_pl": "क़ीमत हुई"
+   },
+   "transitivity": "intransitive"
+  },
+  {
    "hi": "अच्छा",
    "en": "good",
    "pos": "adj",
@@ -5361,6 +5596,132 @@
    "en": "far",
    "pos": "adj",
    "roman": "dūr",
+   "source": "forward"
+  },
+  {
+   "hi": "अन्य",
+   "en": "other",
+   "pos": "adj",
+   "roman": "anya",
+   "source": "forward"
+  },
+  {
+   "hi": "कुछ",
+   "en": "few",
+   "pos": "adj",
+   "roman": "kuch",
+   "source": "forward"
+  },
+  {
+   "hi": "थोड़ा",
+   "en": "little",
+   "pos": "adj",
+   "roman": "thoṛā",
+   "source": "forward"
+  },
+  {
+   "hi": "बहुत",
+   "en": "many",
+   "pos": "adj",
+   "roman": "bahut",
+   "source": "forward"
+  },
+  {
+   "hi": "ठीक",
+   "en": "fine",
+   "pos": "adj",
+   "roman": "ṭhīk",
+   "source": "forward"
+  },
+  {
+   "hi": "निश्चित",
+   "en": "sure",
+   "pos": "adj",
+   "roman": "niścit",
+   "source": "forward"
+  },
+  {
+   "hi": "प्रसन्न",
+   "en": "glad",
+   "pos": "adj",
+   "roman": "prasanna",
+   "source": "forward"
+  },
+  {
+   "hi": "गर्वित",
+   "en": "proud",
+   "pos": "adj",
+   "roman": "garvit",
+   "source": "forward"
+  },
+  {
+   "hi": "डरा",
+   "en": "afraid",
+   "pos": "adj",
+   "roman": "ḍarā",
+   "source": "forward"
+  },
+  {
+   "hi": "सावधान",
+   "en": "careful",
+   "pos": "adj",
+   "roman": "sāvadhān",
+   "source": "forward"
+  },
+  {
+   "hi": "तेज़",
+   "en": "quick",
+   "pos": "adj",
+   "roman": "tez",
+   "source": "forward"
+  },
+  {
+   "hi": "सादा",
+   "en": "simple",
+   "pos": "adj",
+   "roman": "sādā",
+   "source": "forward"
+  },
+  {
+   "hi": "पूरा",
+   "en": "whole",
+   "pos": "adj",
+   "roman": "pūrā",
+   "source": "forward"
+  },
+  {
+   "hi": "आधा",
+   "en": "half",
+   "pos": "adj",
+   "roman": "ādhā",
+   "source": "forward"
+  },
+  {
+   "hi": "मुख्य",
+   "en": "main",
+   "pos": "adj",
+   "roman": "mukhya",
+   "source": "forward"
+  },
+  {
+   "hi": "असली",
+   "en": "real",
+   "pos": "adj",
+   "roman": "asalī",
+   "source": "forward"
+  },
+  {
+   "hi": "प्रसिद्ध",
+   "en": "famous",
+   "pos": "adj",
+   "roman": "prasiddha",
+   "source": "forward"
+  },
+  {
+   "hi": "लोकप्रिय",
+   "en": "popular",
+   "pos": "adj",
+   "roman": "lokapriy",
    "source": "forward"
   },
   {

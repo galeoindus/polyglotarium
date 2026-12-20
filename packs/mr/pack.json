@@ -1,0 +1,36 @@
+{
+ "schema": "polyglot.pack/1",
+ "code": "mr",
+ "name": "Marathi",
+ "native_name": "मराठी",
+ "script": "Devanagari",
+ "direction": "ltr",
+ "script_file": "script/devanagari.json",
+ "lexicon": {
+  "en-mr": "lexicon/en-mr.json"
+ },
+ "reverse_lexicon": "lexicon/mr-en.json",
+ "phrases": "lexicon/phrases.json",
+ "proper_nouns": "lexicon/proper-nouns.json",
+ "idioms": "lexicon/idioms.json",
+ "meanings": "lexicon/meanings.json",
+ "grammar": {
+  "pronouns": "grammar/pronouns.json",
+  "rules": "grammar/rules.json"
+ },
+ "capabilities": {
+  "translate": [
+   "en-mr",
+   "mr-en"
+  ],
+  "tenses": [
+   "present_simple"
+  ]
+ },
+ "limits": [
+  "Scaffolded pack: the lexicon and grammar tables are empty. Fill them before use.",
+  "The transfer modules in polyglot/grammar_en_hi.py and grammar_hi_en.py implement Hindi syntax; Marathi needs its own if the syntax differs."
+ ],
+ "sources": [],
+ "status": "template"
+}

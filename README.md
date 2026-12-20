@@ -4,9 +4,10 @@
 
 ![packs](https://img.shields.io/badge/packs-1%20(hindi)-blue)
 ![set](https://img.shields.io/badge/set-1%2C293%20rows%20in%20both%20scripts-brightgreen)
-![entries](https://img.shields.io/badge/lexicon-572%20%2B%20652%20reverse-green)
+![entries](https://img.shields.io/badge/lexicon-608%20%2B%20688%20reverse-green)
 ![idioms](https://img.shields.io/badge/idioms-80%20with%20anarth-orange)
-![tests](https://img.shields.io/badge/tests-97%20passing-success)
+![tests](https://img.shields.io/badge/tests-111%20passing-success)
+![site](https://img.shields.io/badge/site-index.html%20%C2%B7%20no%20build-blue)
 ![deps](https://img.shields.io/badge/dependencies-none-lightgrey)
 
 No API key. No model download. No network call. `pip install -e .` and translate.
@@ -21,6 +22,21 @@ python3 -m polyglot translate "वह एक किताब पढ़ती ह
 
 ---
 
+## The site
+
+`index.html` at the repository root is the whole thing in one file: the pack is inlined as JSON, the transfer layer is ported to JavaScript, and the interface has six tabs — Translate, Script, Dictionary, Idioms, Meanings, Names. It makes no network calls.
+
+```bash
+open index.html                        # or: python3 -m http.server
+python3 tools/build_site.py            # rebuild it after changing the pack
+```
+
+Deploying to Cloudflare Pages, GitHub Pages or Netlify needs **no build command and no output directory**: the file is already at the root, so a plain "connect the repository" deployment serves it. That is what makes the deployed site work.
+
+The browser engine is checked against the Python engine on 47 sentences (`node site/compare.js`), so the two do not drift.
+
+---
+
 ## What this is
 
 Polyglotarium is a translation system built the way a reference book is built: **every fact is a row you can read, check and correct.**
@@ -32,8 +48,8 @@ So a wrong translation has a location. You can open the file and point at the ro
 | Part | Where | Rows | What it answers |
 |---|---|---|---|
 | Script inventory | `packs/hi/script/devanagari.json` | 171 | what क is, where it is made in the mouth, which matra pairs with which vowel — with an English name and description for every row |
-| Lexicon, English → Hindi | `packs/hi/lexicon/en-hi.json` | 572 | what *book* is in Hindi, its gender, its plural, its verb paradigm |
-| Lexicon, Hindi → English | `packs/hi/lexicon/hi-en.json` | 652 | what किताब is, romanised — explicit, not derived, including 80 Hindi-first words English needs a phrase for |
+| Lexicon, English → Hindi | `packs/hi/lexicon/en-hi.json` | 608 | what *book* is in Hindi, its gender, its plural, its verb paradigm |
+| Lexicon, Hindi → English | `packs/hi/lexicon/hi-en.json` | 688 | what किताब is, romanised — explicit, not derived, including 80 Hindi-first words English needs a phrase for |
 | Names | `packs/hi/lexicon/proper-nouns.json` | 161 | places, people, languages, festivals, months, days, directions, institutions, texts |
 | Phrases | `packs/hi/lexicon/phrases.json` | 35 | *thank you* is धन्यवाद, not an assembled sentence |
 | Idioms | `packs/hi/lexicon/idioms.json` | 80 | शब्दार्थ, अर्थ, the English idiom, an example, and **अनर्थ** |
@@ -42,7 +58,7 @@ So a wrong translation has a location. You can open the file and point at the ro
 | Rules | `packs/hi/grammar/rules.json` | 33 | *in* is में, and पसंद होना takes a dative subject |
 | Engine | `polyglot/` | — | tokenise → tag → transfer → inflect → join |
 
-**1,791 rows, every one of them in both scripts.** [`docs/full-set.md`](docs/full-set.md) prints the whole set as one document (3,370 lines); [`docs/bilingual-set.md`](docs/bilingual-set.md) explains how the layers fit together.
+**1,863 rows, every one of them in both scripts.** [`docs/full-set.md`](docs/full-set.md) prints the whole set as one document (3,370 lines); [`docs/bilingual-set.md`](docs/bilingual-set.md) explains how the layers fit together.
 
 ---
 
@@ -96,6 +112,7 @@ polyglot translit "kitAb" --to deva               # किताब
 polyglot analyze "हिन्दी"                          # akshara by akshara
 polyglot digits "2026"                            # २०२६
 polyglot set                                      # the complete bilingual set, layer by layer
+polyglot new-pack mr --name Marathi --native मराठी  # scaffold a pack on the Hindi pattern
 polyglot idiom नाक                                 # मुहावरे with शब्दार्थ, अर्थ, अनर्थ
 polyglot meaning कल                                # polysemy, kinship, traps
 polyglot names festival                           # the bilingual name table
@@ -141,8 +158,8 @@ Reverse direction does the same work backwards: it finds the verb at the end, re
 | Signs (anusvara, candrabindu, visarga, virama, avagraha, ॐ, danda …) | **10** |
 | Conjuncts with examples | **70** |
 | Numerals | **10** |
-| Lexicon entries, English → Hindi | **572** |
-| Lexicon entries, Hindi → English | **652** |
+| Lexicon entries, English → Hindi | **608** |
+| Lexicon entries, Hindi → English | **688** |
 | Verb forms indexed | **4,400+** |
 | Phrases | **35** |
 | Idioms and proverbs, each with अनर्थ | **80** |
@@ -173,6 +190,10 @@ Coverage is stated, not implied. `polyglot validate` fails the build if the numb
 
 The engine knows nothing about Hindi that is not in `packs/hi/`. A second Devanagari language reuses the script inventory and ships its own lexicon, pronouns and rules:
 
+```bash
+polyglot new-pack mr --name Marathi --native मराठी   # creates the structure, copies the script inventory
+```
+
 ```
 packs/mr/
 ├── pack.json                    manifest: code, script, files, capabilities, limits
@@ -202,7 +223,9 @@ polyglot/            the engine
 packs/hi/            the Hindi pack (data only)
 docs/                devanagari.md · bilingual-set.md · full-set.md · architecture.md · pack-spec.md
 tests/               81 tests: script, transliteration, morphology, translation, pack
-tools/               build_devanagari_doc.py · build_full_set_doc.py
+site/                engine.js (browser port) · app.js · template.html · compare.js
+index.html           the built site — one file, no build step to deploy
+tools/               build_site.py · build_devanagari_doc.py · build_full_set_doc.py · gen_reverse_lexicon.py
 ```
 
 ---
