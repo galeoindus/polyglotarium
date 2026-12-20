@@ -1,0 +1,72 @@
+{
+ "schema": "polyglot.pack/1",
+ "code": "hi",
+ "name": "Hindi",
+ "native_name": "हिन्दी",
+ "script": "Devanagari",
+ "native_script_name": "देवनागरी",
+ "iso_639_1": "hi",
+ "iso_639_3": "hin",
+ "direction": "ltr",
+ "script_file": "script/devanagari.json",
+ "lexicon": {
+  "en-hi": "lexicon/en-hi.json"
+ },
+ "phrases": "lexicon/phrases.json",
+ "grammar": {
+  "pronouns": "grammar/pronouns.json",
+  "rules": "grammar/rules.json"
+ },
+ "capabilities": {
+  "translate": [
+   "en-hi",
+   "hi-en"
+  ],
+  "tenses": [
+   "present_simple",
+   "present_continuous",
+   "present_perfect",
+   "past_simple",
+   "past_continuous",
+   "past_perfect",
+   "future_simple",
+   "imperative"
+  ],
+  "agreement": [
+   "person",
+   "gender",
+   "number",
+   "honorific"
+  ],
+  "case_marking": [
+   "nominative",
+   "oblique",
+   "dative",
+   "ergative",
+   "genitive",
+   "ablative"
+  ],
+  "script_tools": [
+   "varnamala",
+   "matras",
+   "conjuncts",
+   "numerals",
+   "akshara_analysis",
+   "iast",
+   "itrans"
+  ]
+ },
+ "limits": [
+  "Rule-based transfer over a bounded lexicon: a word outside the lexicon is transliterated and reported, not guessed.",
+  "Passive voice is rendered as an active Hindi clause and flagged in the notes.",
+  "Complex and compound sentences are translated clause by clause; conjunctions are carried across but not restructured.",
+  "Idioms that are not in phrases.json are translated word by word and will read oddly.",
+  "Hindi has no grammatical gender for the speaker, so 'I' takes the --gender flag (default masculine)."
+ ],
+ "sources": [
+  "Devanagari inventory: Unicode Standard chapter 12 (South and Central Asia), Devanagari block U+0900–U+097F.",
+  "Hindi grammar: postpositional SOV, ergative perfective with ने, dative experiencer verbs, agreement in gender and number.",
+  "Vocabulary: standard Modern Standard Hindi orthography, nukta written where it is standard (क़लम, ज़मीन, फ़ोन)."
+ ],
+ "proper_nouns": "lexicon/proper-nouns.json"
+}

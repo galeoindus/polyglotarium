@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyglotarium"
+version = "2.0.0"
+description = "An offline, rule-based translation engine with self-contained language packs — Hindi first, described from the Devanagari letter up."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Bhola Kumar", email = "galeoindo@gmail.com"}]
+keywords = ["translation", "hindi", "devanagari", "nlp", "rule-based", "offline"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Hindi",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.scripts]
+polyglot = "polyglot.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/galeoindus/polyglotarium"
+
+[tool.setuptools]
+packages = ["polyglot"]
+
+[tool.setuptools.package-data]
+polyglot = ["../packs/**/*.json"]

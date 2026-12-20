@@ -1,0 +1,310 @@
+{
+  "schema": "polyglot.pronouns/1",
+  "note": "Every Hindi pronoun in every case the grammar layer needs. The genitive forms agree with the thing possessed, not with the possessor.",
+  "pronouns": [
+    {
+      "en": [
+        "i",
+        "me",
+        "my",
+        "mine",
+        "myself"
+      ],
+      "hi": "मैं",
+      "person": "1",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "first person singular",
+      "forms": {
+        "dir": "मैं",
+        "obl": "मुझ",
+        "dat": "मुझे",
+        "erg": "मैंने",
+        "gen_m_sg": "मेरा",
+        "gen_f_sg": "मेरी",
+        "gen_m_pl": "मेरे",
+        "gen_f_pl": "मेरी",
+        "abl": "मुझसे",
+        "loc": "मुझमें"
+      }
+    },
+    {
+      "en": [
+        "we",
+        "us",
+        "our",
+        "ours",
+        "ourselves"
+      ],
+      "hi": "हम",
+      "person": "1",
+      "number": "pl",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "first person plural",
+      "forms": {
+        "dir": "हम",
+        "obl": "हम",
+        "dat": "हमें",
+        "erg": "हमने",
+        "gen_m_sg": "हमारा",
+        "gen_f_sg": "हमारी",
+        "gen_m_pl": "हमारे",
+        "gen_f_pl": "हमारी",
+        "abl": "हमसे",
+        "loc": "हममें"
+      }
+    },
+    {
+      "en": [
+        "you",
+        "your",
+        "yours",
+        "yourself",
+        "yourselves"
+      ],
+      "hi": "आप",
+      "person": "2",
+      "number": "pl",
+      "gender": "m",
+      "honorific": "polite",
+      "gloss": "second person, polite — the default for 'you'",
+      "forms": {
+        "dir": "आप",
+        "obl": "आप",
+        "dat": "आपको",
+        "erg": "आपने",
+        "gen_m_sg": "आपका",
+        "gen_f_sg": "आपकी",
+        "gen_m_pl": "आपके",
+        "gen_f_pl": "आपकी",
+        "abl": "आपसे",
+        "loc": "आपमें"
+      }
+    },
+    {
+      "en": [
+        "he",
+        "him",
+        "his",
+        "himself"
+      ],
+      "hi": "वह",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "third person singular masculine",
+      "forms": {
+        "dir": "वह",
+        "obl": "उस",
+        "dat": "उसे",
+        "erg": "उसने",
+        "gen_m_sg": "उसका",
+        "gen_f_sg": "उसकी",
+        "gen_m_pl": "उसके",
+        "gen_f_pl": "उसकी",
+        "abl": "उससे",
+        "loc": "उसमें"
+      }
+    },
+    {
+      "en": [
+        "she",
+        "her",
+        "hers",
+        "herself"
+      ],
+      "hi": "वह",
+      "person": "3",
+      "number": "sg",
+      "gender": "f",
+      "honorific": "neutral",
+      "gloss": "third person singular feminine",
+      "forms": {
+        "dir": "वह",
+        "obl": "उस",
+        "dat": "उसे",
+        "erg": "उसने",
+        "gen_m_sg": "उसका",
+        "gen_f_sg": "उसकी",
+        "gen_m_pl": "उसके",
+        "gen_f_pl": "उसकी",
+        "abl": "उससे",
+        "loc": "उसमें"
+      }
+    },
+    {
+      "en": [
+        "it",
+        "its",
+        "itself"
+      ],
+      "hi": "यह",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "third person singular neuter — Hindi has no neuter, so masculine by default",
+      "forms": {
+        "dir": "यह",
+        "obl": "इस",
+        "dat": "इसे",
+        "erg": "इसने",
+        "gen_m_sg": "इसका",
+        "gen_f_sg": "इसकी",
+        "gen_m_pl": "इसके",
+        "gen_f_pl": "इसकी",
+        "abl": "इससे",
+        "loc": "इसमें"
+      }
+    },
+    {
+      "en": [
+        "they",
+        "them",
+        "their",
+        "theirs",
+        "themselves"
+      ],
+      "hi": "वे",
+      "person": "3",
+      "number": "pl",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "third person plural",
+      "forms": {
+        "dir": "वे",
+        "obl": "उन",
+        "dat": "उन्हें",
+        "erg": "उन्होंने",
+        "gen_m_sg": "उनका",
+        "gen_f_sg": "उनकी",
+        "gen_m_pl": "उनके",
+        "gen_f_pl": "उनकी",
+        "abl": "उनसे",
+        "loc": "उनमें"
+      }
+    },
+    {
+      "en": [
+        "this",
+        "these"
+      ],
+      "hi": "यह",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "proximal demonstrative",
+      "forms": {
+        "dir": "यह",
+        "obl": "इस",
+        "dat": "इसे",
+        "erg": "इसने",
+        "gen_m_sg": "इसका",
+        "gen_f_sg": "इसकी",
+        "gen_m_pl": "इसके",
+        "gen_f_pl": "इसकी",
+        "abl": "इससे",
+        "loc": "इसमें"
+      }
+    },
+    {
+      "en": [
+        "that",
+        "those"
+      ],
+      "hi": "वह",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "distal demonstrative",
+      "forms": {
+        "dir": "वह",
+        "obl": "उस",
+        "dat": "उसे",
+        "erg": "उसने",
+        "gen_m_sg": "उसका",
+        "gen_f_sg": "उसकी",
+        "gen_m_pl": "उसके",
+        "gen_f_pl": "उसकी",
+        "abl": "उससे",
+        "loc": "उसमें"
+      }
+    },
+    {
+      "en": [
+        "someone",
+        "somebody"
+      ],
+      "hi": "कोई",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "indefinite person",
+      "forms": {
+        "dir": "कोई",
+        "obl": "किसी",
+        "dat": "किसी को",
+        "erg": "किसी ने",
+        "gen_m_sg": "किसी का",
+        "gen_f_sg": "किसी की",
+        "gen_m_pl": "किसी के",
+        "gen_f_pl": "किसी की",
+        "abl": "किसी से",
+        "loc": "किसी में"
+      }
+    },
+    {
+      "en": [
+        "everyone",
+        "everybody"
+      ],
+      "hi": "सब",
+      "person": "3",
+      "number": "pl",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "every person",
+      "forms": {
+        "dir": "सब",
+        "obl": "सब",
+        "dat": "सबको",
+        "erg": "सबने",
+        "gen_m_sg": "सबका",
+        "gen_f_sg": "सबकी",
+        "gen_m_pl": "सबके",
+        "gen_f_pl": "सबकी",
+        "abl": "सबसे",
+        "loc": "सबमें"
+      }
+    },
+    {
+      "en": [
+        "nothing"
+      ],
+      "hi": "कुछ नहीं",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "honorific": "neutral",
+      "gloss": "no thing",
+      "forms": {
+        "dir": "कुछ नहीं",
+        "obl": "कुछ नहीं",
+        "dat": "कुछ नहीं",
+        "erg": "कुछ नहीं",
+        "gen_m_sg": "कुछ नहीं",
+        "gen_f_sg": "कुछ नहीं",
+        "gen_m_pl": "कुछ नहीं",
+        "gen_f_pl": "कुछ नहीं",
+        "abl": "कुछ नहीं",
+        "loc": "कुछ नहीं"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1933 @@
+{
+ "schema": "polyglot.script/1",
+ "script": "Devanagari",
+ "native_name": "देवनागरी",
+ "iso_15924": "Deva",
+ "unicode_block": "U+0900–U+097F (Devanagari), U+1CD0–U+1CFF (Vedic extensions)",
+ "type": "abugida",
+ "direction": "left-to-right",
+ "inherent_vowel": "अ (a)",
+ "languages_written": [
+  "Hindi (हिन्दी)",
+  "Marathi (मराठी)",
+  "Nepali (नेपाली)",
+  "Sanskrit (संस्कृतम्)",
+  "Konkani (कोंकणी)",
+  "Bhojpuri (भोजपुरी)",
+  "Maithili (मैथिली)",
+  "Magahi (मगही)",
+  "Dogri (डोगरी)",
+  "Sindhi (सिन्धी)",
+  "Kashmiri (कॉशुर)",
+  "Santali (संताली)",
+  "Bodo (बड़ो)",
+  "Manipuri (মৈতৈলোন্ — Bengali script)",
+  "Rajasthani (राजस्थानी)",
+  "Chhattisgarhi (छत्तीसगढ़ी)",
+  "Haryanvi (हरियाणवी)",
+  "Awadhi (अवधी)",
+  "Braj (ब्रजभाषा)"
+ ],
+ "counts": {
+  "independent_vowels": 15,
+  "matras": 15,
+  "consonants": 33,
+  "nukta_letters": 8,
+  "signs": 10,
+  "numerals": 10,
+  "conjuncts": 70
+ },
+ "vowels": [
+  {
+   "char": "अ",
+   "iast": "a",
+   "name": "अकार",
+   "length": "short",
+   "backness": "central",
+   "height": "open",
+   "rounded": false,
+   "example": "अनार",
+   "meaning": "pomegranate",
+   "note": "inherent vowel — every bare consonant carries it",
+   "unicode": "U+0905"
+  },
+  {
+   "char": "आ",
+   "iast": "ā",
+   "name": "आकार",
+   "length": "long",
+   "backness": "central",
+   "height": "open",
+   "rounded": false,
+   "example": "आम",
+   "meaning": "mango",
+   "note": "twice the length of अ",
+   "unicode": "U+0906"
+  },
+  {
+   "char": "इ",
+   "iast": "i",
+   "name": "इकार",
+   "length": "short",
+   "backness": "front",
+   "height": "close",
+   "rounded": false,
+   "example": "इमली",
+   "meaning": "tamarind",
+   "note": "",
+   "unicode": "U+0907"
+  },
+  {
+   "char": "ई",
+   "iast": "ī",
+   "name": "ईकार",
+   "length": "long",
+   "backness": "front",
+   "height": "close",
+   "rounded": false,
+   "example": "ईख",
+   "meaning": "sugarcane",
+   "note": "",
+   "unicode": "U+0908"
+  },
+  {
+   "char": "उ",
+   "iast": "u",
+   "name": "उकार",
+   "length": "short",
+   "backness": "back",
+   "height": "close",
+   "rounded": true,
+   "example": "उल्लू",
+   "meaning": "owl",
+   "note": "",
+   "unicode": "U+0909"
+  },
+  {
+   "char": "ऊ",
+   "iast": "ū",
+   "name": "ऊकार",
+   "length": "long",
+   "backness": "back",
+   "height": "close",
+   "rounded": true,
+   "example": "ऊन",
+   "meaning": "wool",
+   "note": "",
+   "unicode": "U+090A"
+  },
+  {
+   "char": "ऋ",
+   "iast": "r̥",
+   "name": "ऋकार",
+   "length": "short",
+   "backness": "central",
+   "height": "close-mid",
+   "rounded": false,
+   "example": "ऋषि",
+   "meaning": "sage",
+   "note": "vocalic r; in Hindi mostly in Sanskrit loanwords",
+   "unicode": "U+090B"
+  },
+  {
+   "char": "ॠ",
+   "iast": "r̥̄",
+   "name": "ॠकार",
+   "length": "long",
+   "backness": "central",
+   "height": "close-mid",
+   "rounded": false,
+   "example": "ॠ",
+   "meaning": "—",
+   "note": "long vocalic r; Sanskrit only",
+   "unicode": "U+0960"
+  },
+  {
+   "char": "ऌ",
+   "iast": "ḷ",
+   "name": "ऌकार",
+   "length": "short",
+   "backness": "central",
+   "height": "close-mid",
+   "rounded": false,
+   "example": "ऌ",
+   "meaning": "—",
+   "note": "vocalic l; Sanskrit only",
+   "unicode": "U+090C"
+  },
+  {
+   "char": "ए",
+   "iast": "e",
+   "name": "एकार",
+   "length": "long",
+   "backness": "front",
+   "height": "close-mid",
+   "rounded": false,
+   "example": "एक",
+   "meaning": "one",
+   "note": "always long in Hindi",
+   "unicode": "U+090F"
+  },
+  {
+   "char": "ऐ",
+   "iast": "ai",
+   "name": "ऐकार",
+   "length": "long",
+   "backness": "front",
+   "height": "open-mid",
+   "rounded": false,
+   "example": "ऐनक",
+   "meaning": "spectacles",
+   "note": "diphthong",
+   "unicode": "U+0910"
+  },
+  {
+   "char": "ओ",
+   "iast": "o",
+   "name": "ओकार",
+   "length": "long",
+   "backness": "back",
+   "height": "close-mid",
+   "rounded": true,
+   "example": "ओस",
+   "meaning": "dew",
+   "note": "always long in Hindi",
+   "unicode": "U+0913"
+  },
+  {
+   "char": "औ",
+   "iast": "au",
+   "name": "औकार",
+   "length": "long",
+   "backness": "back",
+   "height": "open-mid",
+   "rounded": true,
+   "example": "औरत",
+   "meaning": "woman",
+   "note": "diphthong",
+   "unicode": "U+0914"
+  },
+  {
+   "char": "ऍ",
+   "iast": "ĕ",
+   "name": "चंद्र ए",
+   "length": "short",
+   "backness": "front",
+   "height": "open-mid",
+   "rounded": false,
+   "example": "ऍ",
+   "meaning": "—",
+   "note": "loanword vowel (English 'e' in bed)",
+   "unicode": "U+090D"
+  },
+  {
+   "char": "ऑ",
+   "iast": "ŏ",
+   "name": "चंद्र ओ",
+   "length": "short",
+   "backness": "back",
+   "height": "open-mid",
+   "rounded": true,
+   "example": "ऑफ़िस",
+   "meaning": "office",
+   "note": "loanword vowel (English 'o' in hot)",
+   "unicode": "U+0911"
+  }
+ ],
+ "matras": [
+  {
+   "char": "ा",
+   "iast": "ā",
+   "name": "आ की मात्रा",
+   "on_ka": "क का",
+   "note": "follows the consonant",
+   "unicode": "U+093E"
+  },
+  {
+   "char": "ि",
+   "iast": "i",
+   "name": "इ की मात्रा",
+   "on_ka": "क कि",
+   "note": "written before the consonant it follows phonetically",
+   "unicode": "U+093F"
+  },
+  {
+   "char": "ी",
+   "iast": "ī",
+   "name": "ई की मात्रा",
+   "on_ka": "क की",
+   "note": "",
+   "unicode": "U+0940"
+  },
+  {
+   "char": "ु",
+   "iast": "u",
+   "name": "उ की मात्रा",
+   "on_ka": "क कु",
+   "note": "small hook below",
+   "unicode": "U+0941"
+  },
+  {
+   "char": "ू",
+   "iast": "ū",
+   "name": "ऊ की मात्रा",
+   "on_ka": "क कू",
+   "note": "long hook below",
+   "unicode": "U+0942"
+  },
+  {
+   "char": "ृ",
+   "iast": "r̥",
+   "name": "ऋ की मात्रा",
+   "on_ka": "क कृ",
+   "note": "hook below, Sanskrit loans",
+   "unicode": "U+0943"
+  },
+  {
+   "char": "ॄ",
+   "iast": "r̥̄",
+   "name": "ॠ की मात्रा",
+   "on_ka": "क कॄ",
+   "note": "Sanskrit only",
+   "unicode": "U+0944"
+  },
+  {
+   "char": "ॢ",
+   "iast": "ḷ",
+   "name": "ऌ की मात्रा",
+   "on_ka": "क कॢ",
+   "note": "Sanskrit only",
+   "unicode": "U+0962"
+  },
+  {
+   "char": "े",
+   "iast": "e",
+   "name": "ए की मात्रा",
+   "on_ka": "क के",
+   "note": "one stroke above",
+   "unicode": "U+0947"
+  },
+  {
+   "char": "ै",
+   "iast": "ai",
+   "name": "ऐ की मात्रा",
+   "on_ka": "क कै",
+   "note": "two strokes above",
+   "unicode": "U+0948"
+  },
+  {
+   "char": "ो",
+   "iast": "o",
+   "name": "ओ की मात्रा",
+   "on_ka": "क को",
+   "note": "े plus ा",
+   "unicode": "U+094B"
+  },
+  {
+   "char": "ौ",
+   "iast": "au",
+   "name": "औ की मात्रा",
+   "on_ka": "क कौ",
+   "note": "ै plus ा",
+   "unicode": "U+094C"
+  },
+  {
+   "char": "ॅ",
+   "iast": "ĕ",
+   "name": "चंद्र ए की मात्रा",
+   "on_ka": "क कॅ",
+   "note": "loanwords",
+   "unicode": "U+0945"
+  },
+  {
+   "char": "ॉ",
+   "iast": "ŏ",
+   "name": "चंद्र ओ की मात्रा",
+   "on_ka": "क कॉ",
+   "note": "loanwords",
+   "unicode": "U+0949"
+  },
+  {
+   "char": "्",
+   "iast": "",
+   "name": "हलंत / विराम",
+   "on_ka": "क्",
+   "note": "kills the inherent अ, joins consonants into a cluster",
+   "unicode": "U+094D"
+  }
+ ],
+ "consonants": [
+  {
+   "char": "क",
+   "iast": "ka",
+   "name": "ककार",
+   "place": "कंठ्य (velar)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "क वर्ग",
+   "example": "कमल",
+   "meaning": "lotus",
+   "unicode": "U+0915"
+  },
+  {
+   "char": "ख",
+   "iast": "kha",
+   "name": "खकार",
+   "place": "कंठ्य (velar)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "क वर्ग",
+   "example": "खरगोश",
+   "meaning": "rabbit",
+   "unicode": "U+0916"
+  },
+  {
+   "char": "ग",
+   "iast": "ga",
+   "name": "गकार",
+   "place": "कंठ्य (velar)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "क वर्ग",
+   "example": "गमला",
+   "meaning": "flowerpot",
+   "unicode": "U+0917"
+  },
+  {
+   "char": "घ",
+   "iast": "gha",
+   "name": "घकार",
+   "place": "कंठ्य (velar)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "क वर्ग",
+   "example": "घर",
+   "meaning": "house",
+   "unicode": "U+0918"
+  },
+  {
+   "char": "ङ",
+   "iast": "ṅa",
+   "name": "ङकार",
+   "place": "कंठ्य (velar)",
+   "manner": "अनुनासिक (nasal)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": true,
+   "varga": "क वर्ग",
+   "example": "वाङ्मय",
+   "meaning": "literature",
+   "unicode": "U+0919"
+  },
+  {
+   "char": "च",
+   "iast": "ca",
+   "name": "चकार",
+   "place": "तालव्य (palatal)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "च वर्ग",
+   "example": "चम्मच",
+   "meaning": "spoon",
+   "unicode": "U+091A"
+  },
+  {
+   "char": "छ",
+   "iast": "cha",
+   "name": "छकार",
+   "place": "तालव्य (palatal)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "च वर्ग",
+   "example": "छाता",
+   "meaning": "umbrella",
+   "unicode": "U+091B"
+  },
+  {
+   "char": "ज",
+   "iast": "ja",
+   "name": "जकार",
+   "place": "तालव्य (palatal)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "च वर्ग",
+   "example": "जहाज़",
+   "meaning": "ship",
+   "unicode": "U+091C"
+  },
+  {
+   "char": "झ",
+   "iast": "jha",
+   "name": "झकार",
+   "place": "तालव्य (palatal)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "च वर्ग",
+   "example": "झरना",
+   "meaning": "waterfall",
+   "unicode": "U+091D"
+  },
+  {
+   "char": "ञ",
+   "iast": "ña",
+   "name": "ञकार",
+   "place": "तालव्य (palatal)",
+   "manner": "अनुनासिक (nasal)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": true,
+   "varga": "च वर्ग",
+   "example": "पञ्च",
+   "meaning": "five (Sanskrit)",
+   "unicode": "U+091E"
+  },
+  {
+   "char": "ट",
+   "iast": "ṭa",
+   "name": "टकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ट वर्ग",
+   "example": "टमाटर",
+   "meaning": "tomato",
+   "unicode": "U+091F"
+  },
+  {
+   "char": "ठ",
+   "iast": "ṭha",
+   "name": "ठकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "ट वर्ग",
+   "example": "ठंडा",
+   "meaning": "cold",
+   "unicode": "U+0920"
+  },
+  {
+   "char": "ड",
+   "iast": "ḍa",
+   "name": "डकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ट वर्ग",
+   "example": "डमरू",
+   "meaning": "small drum",
+   "unicode": "U+0921"
+  },
+  {
+   "char": "ढ",
+   "iast": "ḍha",
+   "name": "ढकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "ट वर्ग",
+   "example": "ढक्कन",
+   "meaning": "lid",
+   "unicode": "U+0922"
+  },
+  {
+   "char": "ण",
+   "iast": "ṇa",
+   "name": "णकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "अनुनासिक (nasal)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": true,
+   "varga": "ट वर्ग",
+   "example": "कारण",
+   "meaning": "reason",
+   "unicode": "U+0923"
+  },
+  {
+   "char": "त",
+   "iast": "ta",
+   "name": "तकार",
+   "place": "दंत्य (dental)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "त वर्ग",
+   "example": "तराज़ू",
+   "meaning": "weighing scale",
+   "unicode": "U+0924"
+  },
+  {
+   "char": "थ",
+   "iast": "tha",
+   "name": "थकार",
+   "place": "दंत्य (dental)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "त वर्ग",
+   "example": "थैला",
+   "meaning": "bag",
+   "unicode": "U+0925"
+  },
+  {
+   "char": "द",
+   "iast": "da",
+   "name": "दकार",
+   "place": "दंत्य (dental)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "त वर्ग",
+   "example": "दवात",
+   "meaning": "inkwell",
+   "unicode": "U+0926"
+  },
+  {
+   "char": "ध",
+   "iast": "dha",
+   "name": "धकार",
+   "place": "दंत्य (dental)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "त वर्ग",
+   "example": "धनुष",
+   "meaning": "bow",
+   "unicode": "U+0927"
+  },
+  {
+   "char": "न",
+   "iast": "na",
+   "name": "नकार",
+   "place": "दंत्य (dental)",
+   "manner": "अनुनासिक (nasal)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": true,
+   "varga": "त वर्ग",
+   "example": "नल",
+   "meaning": "tap",
+   "unicode": "U+0928"
+  },
+  {
+   "char": "प",
+   "iast": "pa",
+   "name": "पकार",
+   "place": "ओष्ठ्य (labial)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "प वर्ग",
+   "example": "पतंग",
+   "meaning": "kite",
+   "unicode": "U+092A"
+  },
+  {
+   "char": "फ",
+   "iast": "pha",
+   "name": "फकार",
+   "place": "ओष्ठ्य (labial)",
+   "manner": "स्पर्श (stop)",
+   "voiced": false,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "प वर्ग",
+   "example": "फल",
+   "meaning": "fruit",
+   "unicode": "U+092B"
+  },
+  {
+   "char": "ब",
+   "iast": "ba",
+   "name": "बकार",
+   "place": "ओष्ठ्य (labial)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "प वर्ग",
+   "example": "बकरी",
+   "meaning": "goat",
+   "unicode": "U+092C"
+  },
+  {
+   "char": "भ",
+   "iast": "bha",
+   "name": "भकार",
+   "place": "ओष्ठ्य (labial)",
+   "manner": "स्पर्श (stop)",
+   "voiced": true,
+   "aspirated": true,
+   "nasal": false,
+   "varga": "प वर्ग",
+   "example": "भालू",
+   "meaning": "bear",
+   "unicode": "U+092D"
+  },
+  {
+   "char": "म",
+   "iast": "ma",
+   "name": "मकार",
+   "place": "ओष्ठ्य (labial)",
+   "manner": "अनुनासिक (nasal)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": true,
+   "varga": "प वर्ग",
+   "example": "मछली",
+   "meaning": "fish",
+   "unicode": "U+092E"
+  },
+  {
+   "char": "य",
+   "iast": "ya",
+   "name": "यकार",
+   "place": "तालव्य (palatal)",
+   "manner": "अंत्यस्थ (semivowel)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "अंत्यस्थ",
+   "example": "यज्ञ",
+   "meaning": "sacrifice",
+   "unicode": "U+092F"
+  },
+  {
+   "char": "र",
+   "iast": "ra",
+   "name": "रकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "अंत्यस्थ (semivowel)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "अंत्यस्थ",
+   "example": "रथ",
+   "meaning": "chariot",
+   "unicode": "U+0930"
+  },
+  {
+   "char": "ल",
+   "iast": "la",
+   "name": "लकार",
+   "place": "दंत्य (dental)",
+   "manner": "अंत्यस्थ (semivowel)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "अंत्यस्थ",
+   "example": "लड्डू",
+   "meaning": "sweet",
+   "unicode": "U+0932"
+  },
+  {
+   "char": "व",
+   "iast": "va",
+   "name": "वकार",
+   "place": "दंत्योष्ठ्य (labiodental)",
+   "manner": "अंत्यस्थ (semivowel)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "अंत्यस्थ",
+   "example": "वन",
+   "meaning": "forest",
+   "unicode": "U+0935"
+  },
+  {
+   "char": "श",
+   "iast": "śa",
+   "name": "शकार",
+   "place": "तालव्य (palatal)",
+   "manner": "ऊष्म (fricative)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ऊष्म",
+   "example": "शेर",
+   "meaning": "lion",
+   "unicode": "U+0936"
+  },
+  {
+   "char": "ष",
+   "iast": "ṣa",
+   "name": "षकार",
+   "place": "मूर्धन्य (retroflex)",
+   "manner": "ऊष्म (fricative)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ऊष्म",
+   "example": "षट्कोण",
+   "meaning": "hexagon",
+   "unicode": "U+0937"
+  },
+  {
+   "char": "स",
+   "iast": "sa",
+   "name": "सकार",
+   "place": "दंत्य (dental)",
+   "manner": "ऊष्म (fricative)",
+   "voiced": false,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ऊष्म",
+   "example": "सड़क",
+   "meaning": "road",
+   "unicode": "U+0938"
+  },
+  {
+   "char": "ह",
+   "iast": "ha",
+   "name": "हकार",
+   "place": "कंठ्य (velar)",
+   "manner": "ऊष्म (fricative)",
+   "voiced": true,
+   "aspirated": false,
+   "nasal": false,
+   "varga": "ऊष्म",
+   "example": "हाथी",
+   "meaning": "elephant",
+   "unicode": "U+0939"
+  }
+ ],
+ "nukta": [
+  {
+   "char": "क़",
+   "iast": "qa",
+   "name": "क़",
+   "derivation": "क + ़",
+   "note": "voiceless uvular stop, Persian/Arabic loans",
+   "example": "क़लम",
+   "meaning": "pen",
+   "unicode": "U+0915+U+093C"
+  },
+  {
+   "char": "ख़",
+   "iast": "ḵẖa",
+   "name": "ख़",
+   "derivation": "ख + ़",
+   "note": "voiceless uvular fricative",
+   "example": "ख़बर",
+   "meaning": "news",
+   "unicode": "U+0916+U+093C"
+  },
+  {
+   "char": "ग़",
+   "iast": "ġa",
+   "name": "ग़",
+   "derivation": "ग + ़",
+   "note": "voiced uvular fricative",
+   "example": "ग़ुबार",
+   "meaning": "dust",
+   "unicode": "U+0917+U+093C"
+  },
+  {
+   "char": "ज़",
+   "iast": "za",
+   "name": "ज़",
+   "derivation": "ज + ़",
+   "note": "voiced alveolar fricative",
+   "example": "ज़मीन",
+   "meaning": "land",
+   "unicode": "U+091C+U+093C"
+  },
+  {
+   "char": "ड़",
+   "iast": "ṛa",
+   "name": "ड़",
+   "derivation": "ड + ़",
+   "note": "retroflex flap",
+   "example": "बड़ा",
+   "meaning": "big",
+   "unicode": "U+0921+U+093C"
+  },
+  {
+   "char": "ढ़",
+   "iast": "ṛha",
+   "name": "ढ़",
+   "derivation": "ढ + ़",
+   "note": "retroflex aspirated flap",
+   "example": "पढ़ना",
+   "meaning": "to read",
+   "unicode": "U+0922+U+093C"
+  },
+  {
+   "char": "फ़",
+   "iast": "fa",
+   "name": "फ़",
+   "derivation": "फ + ़",
+   "note": "voiceless labiodental fricative",
+   "example": "फ़ोन",
+   "meaning": "phone",
+   "unicode": "U+092B+U+093C"
+  },
+  {
+   "char": "य़",
+   "iast": "ẏa",
+   "name": "य़",
+   "derivation": "य + ़",
+   "note": "flapped y, Bengali loanwords",
+   "example": "य़",
+   "meaning": "—",
+   "unicode": "U+092F+U+093C"
+  }
+ ],
+ "signs": [
+  {
+   "char": "ं",
+   "name": "अनुस्वार",
+   "iast": "ṃ",
+   "function": "nasalises the preceding vowel; before a stop it assimilates to that stop's nasal (सं + कल्प → संकल्प)",
+   "example": "हिंदी",
+   "meaning": "Hindi",
+   "unicode": "U+0902"
+  },
+  {
+   "char": "ँ",
+   "name": "चंद्रबिंदु",
+   "iast": "m̐",
+   "function": "nasalises the vowel; common in भोँपू? no — e.g. हँसी, आँख",
+   "example": "आँख",
+   "meaning": "eye",
+   "unicode": "U+0901"
+  },
+  {
+   "char": "ः",
+   "name": "विसर्ग",
+   "iast": "ḥ",
+   "function": "final voiceless h; Sanskrit loans, often silent in Hindi",
+   "example": "दुःख",
+   "meaning": "sorrow",
+   "unicode": "U+0903"
+  },
+  {
+   "char": "्",
+   "name": "हलंत (virama)",
+   "iast": "",
+   "function": "removes the inherent अ and joins the consonant to the next",
+   "example": "क् + ष = क्ष",
+   "meaning": "—",
+   "unicode": "U+094D"
+  },
+  {
+   "char": "ऽ",
+   "name": "अवग्रह",
+   "iast": "’",
+   "function": "marks an elided अ in Sanskrit, e.g. सोऽहम्",
+   "example": "सोऽहम्",
+   "meaning": "I am that",
+   "unicode": "U+093D"
+  },
+  {
+   "char": "ॐ",
+   "name": "प्रणव / ओम्",
+   "iast": "oṃ",
+   "function": "sacred syllable, a ligature of अ+उ+ं",
+   "example": "ॐ",
+   "meaning": "om",
+   "unicode": "U+0950"
+  },
+  {
+   "char": "॰",
+   "name": "संक्षिप्ति चिह्न",
+   "iast": "",
+   "function": "abbreviation mark, e.g. डॉ॰",
+   "example": "डॉ॰",
+   "meaning": "Dr.",
+   "unicode": "U+0970"
+  },
+  {
+   "char": "।",
+   "name": "पूर्ण विराम (danda)",
+   "iast": "|",
+   "function": "full stop in Devanagari text",
+   "example": "यह घर है।",
+   "meaning": "This is a house.",
+   "unicode": "U+0964"
+  },
+  {
+   "char": "॥",
+   "name": "दोहरा दंड",
+   "iast": "||",
+   "function": "ends a verse or a section",
+   "example": "॥ १ ॥",
+   "meaning": "verse 1",
+   "unicode": "U+0965"
+  },
+  {
+   "char": "ॱ",
+   "name": "नुक़्ता (standalone)",
+   "iast": "",
+   "function": "combining dot used to derive loanword letters",
+   "example": "ज़",
+   "meaning": "z",
+   "unicode": "U+0971"
+  }
+ ],
+ "numerals": [
+  {
+   "char": "०",
+   "value": 0,
+   "name_hi": "शून्य",
+   "iast": "śūnya",
+   "name_en": "zero",
+   "unicode": "U+0966"
+  },
+  {
+   "char": "१",
+   "value": 1,
+   "name_hi": "एक",
+   "iast": "ek",
+   "name_en": "one",
+   "unicode": "U+0967"
+  },
+  {
+   "char": "२",
+   "value": 2,
+   "name_hi": "दो",
+   "iast": "do",
+   "name_en": "two",
+   "unicode": "U+0968"
+  },
+  {
+   "char": "३",
+   "value": 3,
+   "name_hi": "तीन",
+   "iast": "tīn",
+   "name_en": "three",
+   "unicode": "U+0969"
+  },
+  {
+   "char": "४",
+   "value": 4,
+   "name_hi": "चार",
+   "iast": "cār",
+   "name_en": "four",
+   "unicode": "U+096A"
+  },
+  {
+   "char": "५",
+   "value": 5,
+   "name_hi": "पाँच",
+   "iast": "pāñc",
+   "name_en": "five",
+   "unicode": "U+096B"
+  },
+  {
+   "char": "६",
+   "value": 6,
+   "name_hi": "छह",
+   "iast": "chah",
+   "name_en": "six",
+   "unicode": "U+096C"
+  },
+  {
+   "char": "७",
+   "value": 7,
+   "name_hi": "सात",
+   "iast": "sāt",
+   "name_en": "seven",
+   "unicode": "U+096D"
+  },
+  {
+   "char": "८",
+   "value": 8,
+   "name_hi": "आठ",
+   "iast": "āṭh",
+   "name_en": "eight",
+   "unicode": "U+096E"
+  },
+  {
+   "char": "९",
+   "value": 9,
+   "name_hi": "नौ",
+   "iast": "nau",
+   "name_en": "nine",
+   "unicode": "U+096F"
+  }
+ ],
+ "conjuncts": [
+  {
+   "char": "क्ष",
+   "parts": [
+    "क",
+    "ष"
+   ],
+   "iast": "kṣa",
+   "note": "क + हलंत + ष; the most frequent cluster",
+   "example": "क्षेत्र",
+   "meaning": "field"
+  },
+  {
+   "char": "त्र",
+   "parts": [
+    "त",
+    "र"
+   ],
+   "iast": "tra",
+   "note": "त + हलंत + र",
+   "example": "त्रिशूल",
+   "meaning": "trident"
+  },
+  {
+   "char": "ज्ञ",
+   "parts": [
+    "ज",
+    "ञ"
+   ],
+   "iast": "jña",
+   "note": "ज + हलंत + ञ; pronounced 'gy' in Hindi",
+   "example": "ज्ञान",
+   "meaning": "knowledge"
+  },
+  {
+   "char": "श्र",
+   "parts": [
+    "श",
+    "र"
+   ],
+   "iast": "śra",
+   "note": "श + हलंत + र",
+   "example": "श्रम",
+   "meaning": "labour"
+  },
+  {
+   "char": "द्य",
+   "parts": [
+    "द",
+    "य"
+   ],
+   "iast": "dya",
+   "note": "द + हलंत + य",
+   "example": "विद्या",
+   "meaning": "learning"
+  },
+  {
+   "char": "द्व",
+   "parts": [
+    "द",
+    "व"
+   ],
+   "iast": "dva",
+   "note": "द + हलंत + व",
+   "example": "द्वार",
+   "meaning": "door"
+  },
+  {
+   "char": "द्ध",
+   "parts": [
+    "द",
+    "ध"
+   ],
+   "iast": "ddha",
+   "note": "द + हलंत + ध",
+   "example": "बुद्ध",
+   "meaning": "the awakened one"
+  },
+  {
+   "char": "द्भ",
+   "parts": [
+    "द",
+    "भ"
+   ],
+   "iast": "dbha",
+   "note": "द + हलंत + भ",
+   "example": "अद्भुत",
+   "meaning": "wonderful"
+  },
+  {
+   "char": "द्म",
+   "parts": [
+    "द",
+    "म"
+   ],
+   "iast": "dma",
+   "note": "द + हलंत + म",
+   "example": "पद्म",
+   "meaning": "lotus"
+  },
+  {
+   "char": "द्र",
+   "parts": [
+    "द",
+    "र"
+   ],
+   "iast": "dra",
+   "note": "द + हलंत + र",
+   "example": "द्रव्य",
+   "meaning": "substance"
+  },
+  {
+   "char": "न्द",
+   "parts": [
+    "न",
+    "द"
+   ],
+   "iast": "nda",
+   "note": "न + हलंत + द",
+   "example": "आनंद",
+   "meaning": "joy"
+  },
+  {
+   "char": "न्द्र",
+   "parts": [
+    "न",
+    "द",
+    "र"
+   ],
+   "iast": "ndra",
+   "note": "three-consonant cluster",
+   "example": "चंद्र",
+   "meaning": "moon"
+  },
+  {
+   "char": "न्त",
+   "parts": [
+    "न",
+    "त"
+   ],
+   "iast": "nta",
+   "note": "न + हलंत + त",
+   "example": "संत",
+   "meaning": "saint"
+  },
+  {
+   "char": "न्त्र",
+   "parts": [
+    "न",
+    "त",
+    "र"
+   ],
+   "iast": "ntra",
+   "note": "three-consonant cluster",
+   "example": "यंत्र",
+   "meaning": "machine"
+  },
+  {
+   "char": "म्प",
+   "parts": [
+    "म",
+    "प"
+   ],
+   "iast": "mpa",
+   "note": "म + हलंत + प",
+   "example": "संपर्क",
+   "meaning": "contact"
+  },
+  {
+   "char": "म्ब",
+   "parts": [
+    "म",
+    "ब"
+   ],
+   "iast": "mba",
+   "note": "म + हलंत + ब",
+   "example": "अंबर",
+   "meaning": "sky"
+  },
+  {
+   "char": "म्भ",
+   "parts": [
+    "म",
+    "भ"
+   ],
+   "iast": "mbha",
+   "note": "म + हलंत + भ",
+   "example": "अंभ",
+   "meaning": "water"
+  },
+  {
+   "char": "ल्ल",
+   "parts": [
+    "ल",
+    "ल"
+   ],
+   "iast": "lla",
+   "note": "ल + हलंत + ल",
+   "example": "फ़िल्ली? → बल्ला",
+   "meaning": "bat"
+  },
+  {
+   "char": "ल्प",
+   "parts": [
+    "ल",
+    "प"
+   ],
+   "iast": "lpa",
+   "note": "ल + हलंत + प",
+   "example": "अल्प",
+   "meaning": "little"
+  },
+  {
+   "char": "ल्य",
+   "parts": [
+    "ल",
+    "य"
+   ],
+   "iast": "lya",
+   "note": "ल + हलंत + य",
+   "example": "मूल्य",
+   "meaning": "value"
+  },
+  {
+   "char": "ष्ट",
+   "parts": [
+    "ष",
+    "ट"
+   ],
+   "iast": "ṣṭa",
+   "note": "ष + हलंत + ट",
+   "example": "कष्ट",
+   "meaning": "trouble"
+  },
+  {
+   "char": "ष्ठ",
+   "parts": [
+    "ष",
+    "ठ"
+   ],
+   "iast": "ṣṭha",
+   "note": "ष + हलंत + ठ",
+   "example": "श्रेष्ठ",
+   "meaning": "best"
+  },
+  {
+   "char": "ष्ण",
+   "parts": [
+    "ष",
+    "ण"
+   ],
+   "iast": "ṣṇa",
+   "note": "ष + हलंत + ण",
+   "example": "कृष्ण",
+   "meaning": "Krishna"
+  },
+  {
+   "char": "स्ट",
+   "parts": [
+    "स",
+    "ट"
+   ],
+   "iast": "sṭa",
+   "note": "स + हलंत + ट",
+   "example": "स्टेशन",
+   "meaning": "station"
+  },
+  {
+   "char": "स्त",
+   "parts": [
+    "स",
+    "त"
+   ],
+   "iast": "sta",
+   "note": "स + हलंत + त",
+   "example": "स्त्री",
+   "meaning": "woman"
+  },
+  {
+   "char": "स्त्र",
+   "parts": [
+    "स",
+    "त",
+    "र"
+   ],
+   "iast": "stra",
+   "note": "three-consonant cluster",
+   "example": "अस्त्र",
+   "meaning": "weapon"
+  },
+  {
+   "char": "स्थ",
+   "parts": [
+    "स",
+    "थ"
+   ],
+   "iast": "stha",
+   "note": "स + हलंत + थ",
+   "example": "स्थान",
+   "meaning": "place"
+  },
+  {
+   "char": "स्न",
+   "parts": [
+    "स",
+    "न"
+   ],
+   "iast": "sna",
+   "note": "स + हलंत + न",
+   "example": "स्नान",
+   "meaning": "bath"
+  },
+  {
+   "char": "स्प",
+   "parts": [
+    "स",
+    "प"
+   ],
+   "iast": "spa",
+   "note": "स + हलंत + प",
+   "example": "स्पर्श",
+   "meaning": "touch"
+  },
+  {
+   "char": "स्म",
+   "parts": [
+    "स",
+    "म"
+   ],
+   "iast": "sma",
+   "note": "स + हलंत + म",
+   "example": "स्मरण",
+   "meaning": "remembrance"
+  },
+  {
+   "char": "स्व",
+   "parts": [
+    "स",
+    "व"
+   ],
+   "iast": "sva",
+   "note": "स + हलंत + व",
+   "example": "स्वर",
+   "meaning": "note, vowel"
+  },
+  {
+   "char": "क्र",
+   "parts": [
+    "क",
+    "र"
+   ],
+   "iast": "kra",
+   "note": "क + हलंत + र",
+   "example": "क्रम",
+   "meaning": "order"
+  },
+  {
+   "char": "क्त",
+   "parts": [
+    "क",
+    "त"
+   ],
+   "iast": "kta",
+   "note": "क + हलंत + त",
+   "example": "भक्त",
+   "meaning": "devotee"
+  },
+  {
+   "char": "क्य",
+   "parts": [
+    "क",
+    "य"
+   ],
+   "iast": "kya",
+   "note": "क + हलंत + य",
+   "example": "क्यों? → साक्य",
+   "meaning": "—"
+  },
+  {
+   "char": "ग्य",
+   "parts": [
+    "ग",
+    "य"
+   ],
+   "iast": "gya",
+   "note": "ग + हलंत + य",
+   "example": "भाग्य",
+   "meaning": "fate"
+  },
+  {
+   "char": "घ्न",
+   "parts": [
+    "घ",
+    "न"
+   ],
+   "iast": "ghna",
+   "note": "घ + हलंत + न",
+   "example": "विघ्न",
+   "meaning": "obstacle"
+  },
+  {
+   "char": "च्छ",
+   "parts": [
+    "च",
+    "छ"
+   ],
+   "iast": "ccha",
+   "note": "च + हलंत + छ",
+   "example": "इच्छा",
+   "meaning": "wish"
+  },
+  {
+   "char": "ञ्ज",
+   "parts": [
+    "ञ",
+    "ज"
+   ],
+   "iast": "ñja",
+   "note": "ञ + हलंत + ज",
+   "example": "मंजू? → अंजलि",
+   "meaning": "—"
+  },
+  {
+   "char": "ण्ड",
+   "parts": [
+    "ण",
+    "ड"
+   ],
+   "iast": "ṇḍa",
+   "note": "ण + हलंत + ड",
+   "example": "मंडल? → अंडा",
+   "meaning": "—"
+  },
+  {
+   "char": "ण्य",
+   "parts": [
+    "ण",
+    "य"
+   ],
+   "iast": "ṇya",
+   "note": "ण + हलंत + य",
+   "example": "पुण्य",
+   "meaning": "virtue"
+  },
+  {
+   "char": "त्त",
+   "parts": [
+    "त",
+    "त"
+   ],
+   "iast": "tta",
+   "note": "त + हलंत + त",
+   "example": "उत्तम",
+   "meaning": "excellent"
+  },
+  {
+   "char": "त्र्य",
+   "parts": [
+    "त",
+    "र",
+    "य"
+   ],
+   "iast": "trya",
+   "note": "three-consonant cluster",
+   "example": "पत्र्य? → पात्र्य",
+   "meaning": "—"
+  },
+  {
+   "char": "थ्य",
+   "parts": [
+    "थ",
+    "य"
+   ],
+   "iast": "thya",
+   "note": "थ + हलंत + य",
+   "example": "स्वास्थ्य",
+   "meaning": "health"
+  },
+  {
+   "char": "द्ध",
+   "parts": [
+    "द",
+    "ध"
+   ],
+   "iast": "ddha",
+   "note": "also written द् + ध",
+   "example": "सिद्ध",
+   "meaning": "proven"
+  },
+  {
+   "char": "न्य",
+   "parts": [
+    "न",
+    "य"
+   ],
+   "iast": "nya",
+   "note": "न + हलंत + य",
+   "example": "धन्य",
+   "meaning": "grateful"
+  },
+  {
+   "char": "न्न",
+   "parts": [
+    "न",
+    "न"
+   ],
+   "iast": "nna",
+   "note": "न + हलंत + न",
+   "example": "अन्न",
+   "meaning": "grain"
+  },
+  {
+   "char": "ब्ध",
+   "parts": [
+    "ब",
+    "ध"
+   ],
+   "iast": "bdha",
+   "note": "ब + हलंत + ध",
+   "example": "लब्ध",
+   "meaning": "obtained"
+  },
+  {
+   "char": "ब्य",
+   "parts": [
+    "ब",
+    "य"
+   ],
+   "iast": "bya",
+   "note": "ब + हलंत + य",
+   "example": "अब्य? → लाब्य",
+   "meaning": "—"
+  },
+  {
+   "char": "म्न",
+   "parts": [
+    "म",
+    "न"
+   ],
+   "iast": "mna",
+   "note": "म + हलंत + न",
+   "example": "निम्न",
+   "meaning": "low"
+  },
+  {
+   "char": "म्य",
+   "parts": [
+    "म",
+    "य"
+   ],
+   "iast": "mya",
+   "note": "म + हलंत + य",
+   "example": "गम्य",
+   "meaning": "accessible"
+  },
+  {
+   "char": "र्य",
+   "parts": [
+    "र",
+    "य"
+   ],
+   "iast": "rya",
+   "note": "र + हलंत + य",
+   "example": "कार्य",
+   "meaning": "work"
+  },
+  {
+   "char": "र्व",
+   "parts": [
+    "र",
+    "व"
+   ],
+   "iast": "rva",
+   "note": "र + हलंत + व",
+   "example": "पर्व",
+   "meaning": "festival"
+  },
+  {
+   "char": "र्ष",
+   "parts": [
+    "र",
+    "ष"
+   ],
+   "iast": "rṣa",
+   "note": "र + हलंत + ष",
+   "example": "हर्ष",
+   "meaning": "joy"
+  },
+  {
+   "char": "र्श",
+   "parts": [
+    "र",
+    "श"
+   ],
+   "iast": "rśa",
+   "note": "र + हलंत + श",
+   "example": "दर्शन",
+   "meaning": "sight"
+  },
+  {
+   "char": "र्ह",
+   "parts": [
+    "र",
+    "ह"
+   ],
+   "iast": "rha",
+   "note": "र + हलंत + ह",
+   "example": "गर्ह? → अर्ह",
+   "meaning": "—"
+  },
+  {
+   "char": "ह्म",
+   "parts": [
+    "ह",
+    "म"
+   ],
+   "iast": "hma",
+   "note": "ह + हलंत + म",
+   "example": "ब्रह्म",
+   "meaning": "Brahman"
+  },
+  {
+   "char": "ह्न",
+   "parts": [
+    "ह",
+    "न"
+   ],
+   "iast": "hna",
+   "note": "ह + हलंत + न",
+   "example": "चिह्न",
+   "meaning": "mark"
+  },
+  {
+   "char": "ह्य",
+   "parts": [
+    "ह",
+    "य"
+   ],
+   "iast": "hya",
+   "note": "ह + हलंत + य",
+   "example": "सह्य",
+   "meaning": "tolerable"
+  },
+  {
+   "char": "ट्र",
+   "parts": [
+    "ट",
+    "र"
+   ],
+   "iast": "ṭra",
+   "note": "ट + हलंत + र, loanwords",
+   "example": "ट्रेन",
+   "meaning": "train"
+  },
+  {
+   "char": "ड्र",
+   "parts": [
+    "ड",
+    "र"
+   ],
+   "iast": "ḍra",
+   "note": "ड + हलंत + र, loanwords",
+   "example": "ड्राइवर",
+   "meaning": "driver"
+  },
+  {
+   "char": "फ्र",
+   "parts": [
+    "फ",
+    "र"
+   ],
+   "iast": "phra",
+   "note": "फ + हलंत + र",
+   "example": "फ्रॉक",
+   "meaning": "frock"
+  },
+  {
+   "char": "प्र",
+   "parts": [
+    "प",
+    "र"
+   ],
+   "iast": "pra",
+   "note": "प + हलंत + र",
+   "example": "प्रेम",
+   "meaning": "love"
+  },
+  {
+   "char": "ब्र",
+   "parts": [
+    "ब",
+    "र"
+   ],
+   "iast": "bra",
+   "note": "ब + हलंत + ब",
+   "example": "ब्रह्म",
+   "meaning": "Brahman"
+  },
+  {
+   "char": "भ्र",
+   "parts": [
+    "भ",
+    "र"
+   ],
+   "iast": "bhra",
+   "note": "भ + हलंत + र",
+   "example": "भ्रम",
+   "meaning": "illusion"
+  },
+  {
+   "char": "म्र",
+   "parts": [
+    "म",
+    "र"
+   ],
+   "iast": "mra",
+   "note": "म + हलंत + र",
+   "example": "नम्र",
+   "meaning": "humble"
+  },
+  {
+   "char": "व्य",
+   "parts": [
+    "व",
+    "य"
+   ],
+   "iast": "vya",
+   "note": "व + हलंत + य",
+   "example": "व्यक्ति",
+   "meaning": "person"
+  },
+  {
+   "char": "व्र",
+   "parts": [
+    "व",
+    "र"
+   ],
+   "iast": "vra",
+   "note": "व + हलंत + र",
+   "example": "व्रत",
+   "meaning": "vow"
+  },
+  {
+   "char": "श्य",
+   "parts": [
+    "श",
+    "य"
+   ],
+   "iast": "śya",
+   "note": "श + हलंत + य",
+   "example": "अश्य? → कश्यप",
+   "meaning": "—"
+  },
+  {
+   "char": "श्व",
+   "parts": [
+    "श",
+    "व"
+   ],
+   "iast": "śva",
+   "note": "श + हलंत + व",
+   "example": "अश्व",
+   "meaning": "horse"
+  },
+  {
+   "char": "स्व",
+   "parts": [
+    "स",
+    "व"
+   ],
+   "iast": "sva",
+   "note": "स + हलंत + व",
+   "example": "स्वाद",
+   "meaning": "taste"
+  }
+ ],
+ "punctuation": [
+  {
+   "char": "।",
+   "name_hi": "पूर्ण विराम",
+   "devanagari_form": "।",
+   "latin_form": ".",
+   "use": "sentence end"
+  },
+  {
+   "char": "॥",
+   "name_hi": "दोहरा दंड",
+   "devanagari_form": "॥",
+   "latin_form": "||",
+   "use": "verse end"
+  },
+  {
+   "char": ",",
+   "name_hi": "अल्प विराम",
+   "devanagari_form": ",",
+   "latin_form": ",",
+   "use": "comma"
+  },
+  {
+   "char": "?",
+   "name_hi": "प्रश्न चिह्न",
+   "devanagari_form": "?",
+   "latin_form": "?",
+   "use": "question"
+  },
+  {
+   "char": "!",
+   "name_hi": "विस्मयादिबोधक",
+   "devanagari_form": "!",
+   "latin_form": "!",
+   "use": "exclamation"
+  },
+  {
+   "char": "-",
+   "name_hi": "योजक",
+   "devanagari_form": "-",
+   "latin_form": "-",
+   "use": "hyphen"
+  },
+  {
+   "char": "‘ ’",
+   "name_hi": "एकल उद्धरण",
+   "devanagari_form": "‘ ’",
+   "latin_form": "' '",
+   "use": "single quotes"
+  },
+  {
+   "char": "“ ”",
+   "name_hi": "दोहरा उद्धरण",
+   "devanagari_form": "“ ”",
+   "latin_form": "\" \"",
+   "use": "double quotes"
+  },
+  {
+   "char": "(",
+   "name_hi": "कोष्ठक आरंभ",
+   "devanagari_form": "(",
+   "latin_form": "(",
+   "use": "open bracket"
+  },
+  {
+   "char": ")",
+   "name_hi": "कोष्ठक अंत",
+   "devanagari_form": ")",
+   "latin_form": ")",
+   "use": "close bracket"
+  }
+ ],
+ "structure": {
+  "principle": "An abugida: each consonant letter carries the inherent vowel अ. A matra replaces that vowel; a virama (्) removes it.",
+  "syllable": "One akshara = optional consonant cluster + one vowel. हिन्दी has 2 aksharas: हि + न् + दी.",
+  "varga_order": "Consonants are arranged in five vargas (क च ट त प) by place of articulation, each with unvoiced, unvoiced-aspirated, voiced, voiced-aspirated and nasal members.",
+  "schwa_deletion": "Word-final अ is normally not pronounced in Hindi: कमरा is kamrā, not kamarā. किताब is kitāb."
+ }
+}

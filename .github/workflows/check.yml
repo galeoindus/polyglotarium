@@ -6,12 +6,22 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate the knowledge base
-        run: python3 tools/check_kb.py
+      - name: Validate every pack
+        run: python3 -m polyglot validate
+      - name: Run the test suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Regenerate the Devanagari reference
+        run: |
+          python3 tools/build_devanagari_doc.py
+          git diff --exit-code docs/devanagari.md
+      - name: Smoke test the CLI
+        run: |
+          python3 -m polyglot translate "She reads a book."
+          python3 -m polyglot translate "वह एक किताब पढ़ती है।"
