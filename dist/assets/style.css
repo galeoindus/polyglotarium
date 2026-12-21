@@ -79,6 +79,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 table.nested{border:1px solid var(--line);border-radius:8px;font-size:13px}
 table.nested th{width:auto;background:none;color:var(--muted);font-weight:600}
 ul.inline-list{margin:0;padding-left:16px}
+ul.mini{list-style:none;padding:0}
+ul.mini li{margin:2px 0}
+ul.mini ul.mini{margin-left:12px}
 .modules{display:grid;gap:14px}
 .module{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .module-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}

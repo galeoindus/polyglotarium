@@ -253,6 +253,44 @@ def stat(value, label: str) -> str:
     return f'<div class="stat"><strong>{esc(value)}</strong><span>{esc(label)}</span></div>'
 
 
+MODULE_LABELS = {
+    "identity": "Language Profile",
+    "script": "Alphabet System",
+    "phonology": "Phoneme Inventory",
+    "prosody": "Prosody",
+    "pronunciation": "Pronunciation Rules",
+    "orthography": "Orthography & Normalization",
+    "lexicon": "Headwords",
+    "senses": "Senses",
+    "multiword": "Multiword Units",
+    "idioms": "Idioms",
+    "noun_morphology": "Noun Morphology",
+    "verb_morphology": "Verb Morphology",
+    "derivation": "Derivation",
+    "parts_of_speech": "Parts of Speech",
+    "pronouns": "Pronouns",
+    "function_words": "Function Words",
+    "word_order": "Word Order",
+    "clauses": "Clauses",
+    "concepts": "Concepts",
+    "pragmatics": "Registers & Pragmatics",
+    "named_entities": "Named Entities",
+    "numerals": "Numerals & Dates",
+    "dialects": "Dialect Varieties",
+    "generation": "Sentence Generation",
+    "exceptions": "Irregular Forms",
+    "sources": "Sources & References",
+    "coverage": "Completeness Ledger",
+}
+
+
+def module_label(mod) -> str:
+    key = mod.get("key") if isinstance(mod, dict) else None
+    if key in MODULE_LABELS:
+        return MODULE_LABELS[key]
+    return (mod.get("name") or key or "").replace("-", " ").title()
+
+
 # ---------------------------------------------------------------------- data
 
 def load_library() -> dict:
@@ -292,7 +330,7 @@ def load_library() -> dict:
             module_pages.append({
                 "key": key,
                 "name": mod.get("name"),
-                "label": (mod.get("name") or key or "").replace("-", " ").title(),
+                "label": module_label(mod),
                 "category": mod.get("category"),
                 "purpose": mod.get("purpose") or "",
                 "status": status_by_key.get(key) or ((record or {}).get("status") if isinstance(record, dict) else None) or "not_curated",
@@ -373,11 +411,11 @@ def render_value(value, depth: int = 0) -> str:
     if isinstance(value, dict):
         if depth >= 3:
             return '<span class="muted">—</span>'
-        rows = "".join(
-            f"<tr><th>{esc(str(k).replace('_', ' ').title())}</th><td>{render_value(v, depth + 1)}</td></tr>"
+        items = "".join(
+            f"<li><b>{esc(str(k).replace('_', ' ').title())}:</b> {render_value(v, depth + 1)}</li>"
             for k, v in value.items()
         )
-        return f"<table class=\"kv nested\"><tbody>{rows}</tbody></table>"
+        return f"<ul class=\"inline-list mini\">{items}</ul>"
     return esc(value)
 
 
@@ -437,7 +475,7 @@ def page_home(lib) -> str:
   </div>
   <p class="block-lede">Every pack is built from the same {len(lib["modules"])} modules, so two languages can be compared line by line instead of ad hoc.</p>
   <div class="chips">
-    {''.join(f'<a class="chip chip-link" href="modules/{esc(slug(m.get("key") or m.get("name")))}.html">{esc((m.get("name") or "").replace("-", " ").title())}</a>' for m in lib["modules"] if isinstance(m, dict))}
+    {''.join(f'<a class="chip chip-link" href="modules/{esc(slug(m.get("key") or m.get("name")))}.html">{esc(module_label(m))}</a>' for m in lib["modules"] if isinstance(m, dict))}
   </div>
 </section>
 
@@ -605,7 +643,7 @@ def page_modules(lib) -> str:
         covered = sum(1 for l in lib["languages"] for mm in l["modules"] if mm["key"] == m.get("key"))
         curated = sum(1 for l in lib["languages"] for mm in l["modules"] if mm["key"] == m.get("key") and mm["status"] in ("curated", "complete"))
         rows.append(
-            f'<tr><td><a href="{esc(slug(key))}.html">{esc((m.get("name") or "").replace("-", " ").title())}</a></td>'
+            f'<tr><td><a href="{esc(slug(key))}.html">{esc(module_label(m))}</a></td>'
             f'<td><span class="module-cat">{esc(m.get("category"))}</span></td>'
             f'<td>{esc(m.get("purpose"))}</td>'
             f'<td class="num">{covered}</td><td class="num">{curated}</td></tr>'
@@ -639,8 +677,8 @@ def page_module(lib, module) -> str:
                 )
     body = f"""
 <section class="wrap page-head">
-  <nav class="crumbs"><a href="../modules/">Modules</a> / <span>{esc((module.get('name') or '').replace('-', ' ').title())}</span></nav>
-  <h1>{esc((module.get('name') or '').replace('-', ' ').title())}</h1>
+  <nav class="crumbs"><a href="../modules/">Modules</a> / <span>{esc(module_label(module))}</span></nav>
+  <h1>{esc(module_label(module))}</h1>
   <p class="lede">{esc(module.get('purpose'))}</p>
   <p class="muted">Category: {esc(module.get('category'))} · key: <code>{esc(key)}</code></p>
 </section>
@@ -651,7 +689,7 @@ def page_module(lib, module) -> str:
   </table></div>
 </section>
 """
-    return layout((module.get("name") or "Module").replace("-", " ").title(), body, root="..", section="/modules/")
+    return layout(module_label(module), body, root="..", section="/modules/")
 
 
 def list_docs():
@@ -868,6 +906,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 table.nested{border:1px solid var(--line);border-radius:8px;font-size:13px}
 table.nested th{width:auto;background:none;color:var(--muted);font-weight:600}
 ul.inline-list{margin:0;padding-left:16px}
+ul.mini{list-style:none;padding:0}
+ul.mini li{margin:2px 0}
+ul.mini ul.mini{margin-left:12px}
 .modules{display:grid;gap:14px}
 .module{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .module-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -1012,7 +1053,7 @@ def main() -> None:
         items.append({"t": f"{lang['name']} — {lang['native']}", "d": f"Language pack · {lang['script']} · {lang['status']}", "href": f"/languages/{lang['code']}.html"})
     for m in lib["modules"]:
         if isinstance(m, dict):
-            items.append({"t": (m.get("name") or "").replace("-", " ").title(), "d": f"Module · {m.get('category')}", "href": f"/modules/{slug(m.get('key') or m.get('name'))}.html"})
+            items.append({"t": module_label(m), "d": f"Module · {m.get('category')}", "href": f"/modules/{slug(m.get('key') or m.get('name'))}.html"})
     for doc in docs:
         items.append({"t": doc["title"], "d": "Document", "href": f"/docs/{doc['slug']}.html"})
     for s in skills:
