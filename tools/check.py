@@ -40,10 +40,57 @@ def step(name, args):
     return res.returncode == 0
 
 
+KEY_PATTERNS = [
+    (r"AIza[0-9A-Za-z_\-]{30,}", "a Google API key"),
+    (r"AKIA[0-9A-Z]{16}", "an AWS access key id"),
+    (r"sk_live_[0-9A-Za-z]{16,}", "a Stripe live key"),
+    (r"ghp_[0-9A-Za-z]{30,}", "a GitHub token"),
+    (r"xox[baprs]-[0-9A-Za-z\-]{10,}", "a Slack token"),
+    (r"-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}", "a private key"),
+]
+KEY_EXTENSIONS = {".py", ".js", ".mjs", ".ts", ".sh", ".yml", ".yaml", ".json", ".toml", ".rb", ".go"}
+KEY_SKIP_DIRS = {".git", "dist", "node_modules", "target", "__pycache__", ".poly"}
+
+
+def check_key_literals() -> bool:
+    """No provider-shaped key may sit in this tree.
+
+    A public repository is scanned by GitHub, and a scanner cannot tell a test
+    fixture from a real leak. Build such a value from parts instead.
+    """
+    import re as _re
+
+    hits = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in KEY_SKIP_DIRS]
+        for name in filenames:
+            if os.path.splitext(name)[1] not in KEY_EXTENSIONS:
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    text = fh.read()
+            except OSError:
+                continue
+            for pattern, label in KEY_PATTERNS:
+                if _re.search(pattern, text):
+                    hits.append(f"{os.path.relpath(path, ROOT)} looks like {label}")
+    print("\n== key-shaped literals ==")
+    if hits:
+        for hit in hits:
+            print(f"  {hit}")
+        print("  split the value into parts so no scanner matches it")
+        print("-- key-shaped literals: FAILED")
+        return False
+    print("-- key-shaped literals: ok")
+    return True
+
+
 def main() -> int:
     rules = [os.path.join(RULES, n) for n in sorted(os.listdir(RULES)) if n.endswith(".sutra")]
     ok = True
 
+    ok &= check_key_literals()
     ok &= step("tests", [PY, "-m", "unittest", "discover", "-s", "tests"])
     ok &= step("site build", [PY, os.path.join("tools", "build_site.py")])
     ok &= step("rule grammar", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules, "--check"])

@@ -257,12 +257,17 @@ def main() -> int:
         z.writestr("resources.arsc",
                    b"\x02\x00\x0c\x00" + b"\x00" * 8 +
                    b"https://s3.amazonaws.com/example-bucket/data.json\x00" +
-                   b"AKIAIOSFODNN7EXAMPLE\x00" +
+                   b"AKIA" + b"IOSFODNN7" + b"EXAMPLE\x00" +
                    b"http://api.example.com/v1/login\x00" +
                    b"\x00" * 8)
+        # The fixture must contain key-shaped strings for the analyser to find,
+        # but a contiguous literal trips secret scanners on a public repo — and a
+        # scanner cannot tell a fixture from a leak. Assembled from parts on
+        # purpose: see the "no key-shaped literal" check in tools/check.py.
+        fake_key = "".join(["AIza", "SyD-", "EXAMPLE", "KEY-", "1234567890", "abcdefghij"])
         z.writestr("assets/config.json",
-                   b'{"api_key": "AIzaSyD-EXAMPLEKEY-1234567890abcdefghij", '
-                   b'"password": "hunter2prod", "base": "http://10.0.0.14:8080"}')
+                   ('{"api_key": "' + fake_key + '", '
+                    '"password": "hunter2prod", "base": "http://10.0.0.14:8080"}').encode())
         z.writestr("lib/arm64-v8a/libjiagu.so", b"\x7fELF" + b"\x00" * 120)
         z.writestr("lib/armeabi-v7a/libjiagu.so", b"\x7fELF" + b"\x00" * 100)
         z.writestr("META-INF/CERT.RSA", b"\x30\x82\x01\x00" + b"\x00" * 40)

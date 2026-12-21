@@ -14,13 +14,13 @@
   {
     "rule": "private_key_in_tree",
     "lang": "python",
-    "line": "-----BEGIN RSA PRIVATE KEY-----",
+    "line": "-----BEGIN PRIVATE KEY",
     "expect": "match"
   },
   {
     "rule": "hardcoded_credential",
     "lang": "python",
-    "line": "api_key = \"sk_live_9f8a7b6c5d4e3f21\"",
+    "line": "api_key = \"sk-demo-0123456789abcdef\"",
     "expect": "match"
   },
   {

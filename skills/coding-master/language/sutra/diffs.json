@@ -4,7 +4,7 @@
     "lang": "python",
     "title": "A key in the source",
     "why": "The moment it is committed it is public — forks, CI logs and clones keep a copy. Deleting the line later does not revoke it.",
-    "bad": "API_KEY = \"sk_live_9f8a7b6c5d4e3f21\"\nclient = Client(API_KEY)",
+    "bad": "API_KEY = \"sk-demo-0123456789abcdef\"\nclient = Client(API_KEY)",
     "good": "import os\n\nAPI_KEY = os.environ[\"API_KEY\"]   # fail loudly if unset\nclient = Client(API_KEY)"
   },
   {

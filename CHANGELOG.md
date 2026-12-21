@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.5.1 — 2026-12-21
+
+### Fixed
+
+- **A secret-scanning alert on a public repository.** `skills/coding-master/tests/make_fixtures.py` wrote a Google-key-shaped string into its synthetic APK fixture. It was a placeholder — `EXAMPLEKEY` — not a live credential, but a scanner cannot tell the difference and the alert was real. The value is now assembled from parts, so the fixture still contains a key for the analyser to find and no literal matches a scanner.
+- The Stripe-shaped example in the teaching data (`diffs.json`, `cases.json`) is now `sk-demo-…`, which no provider format matches.
+- The private-key case in the rule tests keeps the two markers the rule needs and drops the trailing dashes, so it never looks like a real key.
+
+### Added
+
+- `tools/check.py` now fails on a key-shaped literal anywhere in the code or data: Google, AWS, Stripe live, GitHub, Slack and PEM private keys. A scanner is not a person; the guard is there so the next fixture does not trip one.
+
 ## 7.5.0 — 2026-12-21
 
 The repository gets its own agent runtime.
