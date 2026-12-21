@@ -181,7 +181,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="{root}/">
-      <img src="{root}/assets/mark.svg" alt="" width="28" height="28">
+      <img src="{root}/assets/mark.svg" alt="" width="30" height="30">
       <span>{SITE}<em>{TAGLINE}</em></span>
     </a>
     <nav class="site-nav">{nav}</nav>
@@ -1180,14 +1180,20 @@ self.addEventListener('fetch', function (event) {
 """
 
 MARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
-<defs>
-<linearGradient id="pg" x1="0.05" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="0.52" stop-color="#6d28d9"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-<linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="64" height="64" rx="17" fill="url(#pg)"/>
-<rect width="64" height="64" rx="17" fill="url(#ps)"/>
-<path d="M42.5 21.5 C42.5 15.5 21.5 15.5 21.5 26 C21.5 34 42.5 30 42.5 38.5 C42.5 49 21.5 49 21.5 43" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round"/>
-<circle cx="46.5" cy="45.5" r="3.6" fill="#fb923c"/>
+  <defs>
+    <linearGradient id="s5bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d16"/><stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="s5ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#s5bg)"/>
+  <path d="M19 15 H11.5 V49 H19" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 15 H52.5 V49 H45" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 23 C40 18 26 18 26 26 C26 32 39 29 39 36 C39 44 25 44 25 39"
+        fill="none" stroke="url(#s5ink)" stroke-width="5.6" stroke-linecap="round"/>
+  <circle cx="43.5" cy="42" r="2.9" fill="#fb923c"/>
 </svg>"""
 
 

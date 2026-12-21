@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.2.1 — 2026-12-21
+
+### Changed
+
+- The mark is final: the letter S between two code brackets, on the dark tile, with the coral dot. It replaces the gradient S tile in the header, the favicon and both app icons.
+
 ## 7.2.0 — 2026-12-21
 
 The first interaction pass, following the v2.0 → v3.0 blueprint.
