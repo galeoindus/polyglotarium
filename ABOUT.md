@@ -1,6 +1,6 @@
-# About Coding Master
+# About Polyglotarium
 
-Coding Master is a skill pack for coding work: one entry point, sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and a set of small tools that check rather than assert.
+Polyglotarium is a coding knowledge library. It publishes **Coding Master**, a skill pack for coding work: one entry point, sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and a set of small tools that check rather than assert.
 
 ## The idea
 
@@ -17,6 +17,12 @@ Most failed coding turns fail the same three ways: the code was written against 
 ## The site
 
 The site is the same pack in a readable form, generated from the files by `tools/build_site.py`. It is static: no runtime engine, no API key, no network call. Editing a reference and pushing rebuilds it.
+
+Every language page opens with a **poster**: eight facts you can scan before reading a line of prose — paradigm, runtime, build tool, test runner, linter, formatter, debugger, profiler. The rest of the page is the reference itself.
+
+## Catching defects
+
+The repository checks itself. `python3 tools/check.py` runs the tests, the build, the rule grammar and a defect scan of this repository's own code with the rules it ships, failing on any high-severity finding. CI runs the same command on every push, so the pack is held to the standard it teaches.
 
 ## What it is not
 

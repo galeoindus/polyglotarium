@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crystal · Coding Master</title>
+<title>Crystal · Polyglotarium</title>
 <meta name="description" content="Crystal reference: toolchain, idioms, top defects, debugging and review checklist.">
-<meta property="og:title" content="Crystal · Coding Master">
+<meta property="og:title" content="Crystal · Polyglotarium">
 <meta property="og:description" content="Crystal reference: toolchain, idioms, top defects, debugging and review checklist.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -29,36 +29,133 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Crystal</span></nav>
   <h1>Crystal</h1>
-  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/crystal.md</code></p>
+  <p class="muted">Reference · 11 sections · <code>references/languages/crystal.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/crystal.md">edit on GitHub</a></p>
 </section>
+<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Object-oriented with modules, statically typed by whole-program inference, union types instead of null, macros for compile-time code generation</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code through LLVM; no VM; Boehm-Demers-Weiser conservative garbage collector</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>shards</code> + <code>shard.yml</code> (dependencies land in <code>lib/</code>); the compiler is the build tool</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>crystal spec</code> — the built-in <code>Spec</code> module, RSpec-style <code>describe</code>/<code>it</code>/<code>should</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Ameba (<code>ameba</code>), configured by <code>.ameba.yml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>crystal tool format</code> (<code>--check</code> for CI)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>None built in — <code>crystal build --debug</code> then gdb or lldb</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None bundled — <code>perf record</code> or Instruments against a <code>--release --debug</code> binary</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Ruby-like syntax, statically typed with full type inference, compiled to native, GC&#x27;d (Boehm), no nil surprises (union types, <code>Nil</code> explicit), macros for compile-time code. Fast to read, fast to run, small ecosystem.</p>
-<h2 id="commands">Commands</h2>
-<pre><code class="lang-bash">crystal run src/main.cr
-crystal build --release src/main.cr
+<p>Crystal is a statically typed, compiled language with Ruby-like syntax whose types are almost entirely inferred: there is no <code>Nil</code> by accident, because <code>Nil</code> is just one member of a union and the compiler forces you to handle it before calling a method on the value. Memory is managed by a conservative garbage collector, and the language distinguishes value types (<code>struct</code>, copied on assignment) from reference types (<code>class</code>, <code>Pointer</code>). Concurrency is fibers — cheap green threads the scheduler runs on one thread by default, so fibers interleave but never run in parallel; parallelism is opt-in in source, either by resizing the default execution context (<code>Fiber::ExecutionContext.default.resize(maximum: N)</code>) or by spawning a parallel context, and the older <code>-Dpreview_mt</code> model is the deprecated route to the same end. It is built by invoking <code>crystal build</code> (with <code>shards build</code> for the targets declared in <code>shard.yml</code>) and produces a single dynamically linked native executable; <code>--release</code> means <code>-O3 --single-module</code> and is required before any benchmark. Today it is used for CLI tools, small and fast HTTP services (Kemal, Lucky, Marten), scrapers and data-munging utilities — the niche is &quot;Ruby ergonomics, C-like deployment&quot;, and the cost of that niche is a small ecosystem and compile times that grow with every generic instantiation.</p>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>myapp/
+├── shard.yml               # name, version, authors, targets, dependencies, crystal version
+├── shard.lock              # exact resolved versions — commit for apps, ignore for libs
+├── src/
+│   ├── myapp.cr            # entry file: requires the rest of the tree
+│   └── myapp/
+│       ├── cli.cr
+│       └── version.cr
+├── spec/
+│   ├── spec_helper.cr      # require &quot;spec&quot; plus require &quot;../src/myapp&quot;
+│   └── myapp_spec.cr       # must end in _spec.cr or `crystal spec` ignores it
+├── lib/                    # shards installs dependencies here — never commit
+├── bin/                    # `shards build` writes the declared targets here
+├── docs/                   # `crystal docs` output
+└── .ameba.yml              # linter configuration</code></pre>
+<p>Beginners drop <code>.cr</code> files at the repository root instead of <code>src/</code>, which breaks <code>require &quot;../src/myapp&quot;</code> in the spec helper and leaves <code>shards build</code> with no target to build. The second mistake is naming a spec file <code>mytest.cr</code> rather than <code>mytest_spec.cr</code> — <code>crystal spec</code> only collects files matching <code>*_spec.cr</code>, so the test silently never runs. The third is committing <code>lib/</code> (shards owns it) while forgetting <code>shard.lock</code> in an application, which is the file that actually makes builds reproducible.</p>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code># create a project
+crystal init app myapp            # src/, spec/, shard.yml, .editorconfig, git init
+crystal init lib mylib            # library layout, shard.lock ignored
+cd myapp
+
+# dependencies
+shards install                    # resolve into lib/, write shard.lock
+shards update                     # ignore locks and re-resolve
+shards check                      # exit 1 if anything is missing
+shards list
+shards prune                      # drop unused shards from lib/
+
+# build and run
+shards build                      # builds the `targets:` entries into bin/
+shards build --release
+crystal build src/myapp.cr        # -&gt; ./myapp
+crystal build src/myapp.cr --release            # = -O3 --single-module
+crystal build src/myapp.cr --release --no-debug # smaller binary, no symbols
+crystal build src/myapp.cr --static             # fully static (Alpine Linux only)
+crystal run src/myapp.cr
+crystal run src/myapp.cr -- arg1 arg2           # program args after --
+crystal eval &#x27;puts 1 + 1&#x27;
+
+# test
 crystal spec
+crystal spec spec/myapp_spec.cr
+crystal spec spec/myapp_spec.cr:42              # one example, or one describe block
+crystal spec --tag &#x27;~slow&#x27;                      # exclude a tag
+crystal spec --no-color
+
+# format, lint, docs
 crystal tool format
+crystal tool format --check .
+ameba
+ameba --gen-config                              # write a starter .ameba.yml
 crystal docs
-crystal build --release --no-debug src/main.cr
-ameba                      # lint</code></pre>
-<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Calling a method on a <code>Nil</code> union</td><td>compile error (<code>undefined method for Nil</code>)</td><td><code>if x</code>, <code>x.try</code>, `x</td><td></td><td>default`</td></tr><tr><td><code>not_nil!</code> on a possibly-nil</td><td>runtime <code>NilAssertionError</code></td><td>handle the nil case properly</td></tr><tr><td>Type inference with an empty literal</td><td><code>Array(NoReturn)</code></td><td>annotate: <code>[] of Int32</code></td></tr><tr><td><code>rescue</code> swallowing</td><td>silent failure</td><td>log and re-raise</td></tr><tr><td>String mutation assumption</td><td>strings are mutable here, but sharing surprises</td><td><code>dup</code> before mutating shared data</td></tr><tr><td>Block capturing a mutated variable</td><td>unexpected value</td><td>capture a local copy</td></tr><tr><td>Float money</td><td>rounding</td><td>integer minor units / <code>BigDecimal</code></td></tr><tr><td>Unbounded <code>spawn</code></td><td>fiber explosion</td><td><code>Channel</code> with a bounded worker pool</td></tr><tr><td><code>select</code> on a closed channel</td><td><code>Channel::ClosedError</code></td><td>check <code>closed?</code></td></tr><tr><td>Macro overuse</td><td>unreadable errors</td><td>prefer generics/methods</td></tr></tbody></table></div>
+
+# type-check and inspect (compile only, do not run)
+crystal build --no-codegen src/myapp.cr         # fast type check
+crystal build --error-trace src/myapp.cr        # full inference trace on failure
+crystal tool expand -c src/myapp.cr:12:5 src/myapp.cr
+crystal tool context -c src/myapp.cr:12:5 src/myapp.cr
+crystal tool implementations -c src/myapp.cr:12:5 src/myapp.cr
+crystal tool hierarchy src/myapp.cr
+crystal tool dependencies src/myapp.cr
+crystal tool types src/myapp.cr
+crystal tool unreachable --check src/myapp.cr
+crystal tool flags
+
+# debug and profile
+crystal build --debug src/myapp.cr &amp;&amp; gdb ./myapp
+crystal build --release --debug src/myapp.cr &amp;&amp; perf record -g ./myapp
+crystal env
+crystal clear_cache                             # after a compiler upgrade misbehaves</code></pre>
+<p>The recipe that makes <code>shards build</code> produce a binary:</p>
+<pre><code># shard.yml
+name: myapp
+version: 0.1.0
+authors:
+  - Your Name &lt;you@example.com&gt;
+crystal: &quot;&gt;= 1.10.0&quot;
+license: MIT
+targets:
+  myapp:                    # `shards build` writes bin/myapp from this
+    main: src/myapp.cr
+dependencies:
+  kemal:
+    github: kemalcr/kemal
+    version: ~&gt; 1.4</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li>Let unions carry absence: return <code>String?</code> and narrow with <code>if value = maybe_value</code> — no sentinel strings, no exceptions for a missing row, and the compiler refuses the call until you have narrowed.</li><li>Annotate the boundary, not the middle. Inference is whole-program, so one untyped public method can turn a type error three files away into an incomprehensible message; a return-type annotation localises it.</li><li>Reach for <code>struct</code> for small, hot, immutable values. Structs are copied, cost no allocation, and never enter the GC&#x27;s heap — but a method that mutates a struct mutates a copy.</li><li>Use <code>case ... in</code> for exhaustive dispatch on a union or enum. The compiler rejects a missing branch, which is the cheapest way to survive adding a new variant.</li><li>Build strings with <code>String.build { |io| ... }</code> or <code>String::Builder</code> in any loop; <code>+=</code> inside a loop allocates a new string per iteration.</li><li>Define <code>#to_s(io : IO)</code> rather than only <code>#to_s</code> on types that get printed a lot; the IO form avoids an intermediate string allocation.</li><li>Use <code>Slice</code> and <code>StaticArray</code> for numeric buffers — a view over existing memory instead of a copy of it.</li><li>Keep macros for boilerplate and DSLs. A macro is expanded at compile time and its errors point at the expansion, so anything expressible with generics or a method should not be a macro.</li><li>Pass ownership between fibers through a <code>Channel</code> instead of sharing mutable state; that is the model the scheduler is built for.</li><li>Use <code>Hash#[]?</code> and <code>Array#[]?</code> when a key or index may be absent; <code>[]</code> raises, <code>[]?</code> returns <code>Nil</code>, and the difference is a runtime crash versus a union.</li><li>Type money as <code>BigDecimal</code> or as integer minor units, and time as <code>Time.utc</code> with an explicit <code>Time::Location</code>; <code>Float64</code> and <code>Time.local</code> both look right until the first reconciliation.</li><li>Rescue narrowly and re-raise or log: <code>rescue e : SpecificError</code> documents what can fail, while a bare <code>rescue</code> hides every bug in the block.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Calling a method on a <code>Nil</code>-including union</td><td>compile error <code>undefined method &#x27;foo&#x27; for Nil</code></td><td>narrow first: <code>if x</code>, <code>x.try(&amp;.foo)</code>, <code>x \|\| default</code></td></tr><tr><td><code>not_nil!</code> on a value that can be nil</td><td><code>NilAssertionError</code> at runtime, only on the bad path</td><td>handle the nil branch; keep <code>not_nil!</code> for proven invariants</td></tr><tr><td>Empty collection literal</td><td><code>Array(NoReturn)</code> or <code>Hash(NoReturn, NoReturn)</code>, then bizarre method errors</td><td>annotate: <code>[] of Int32</code>, <code>{} of String =&gt; Int32</code></td></tr><tr><td>Instance variable whose type cannot be inferred</td><td><code>can&#x27;t infer the type of instance variable &#x27;@x&#x27; of Foo</code></td><td>declare it: <code>@x : Int32</code></td></tr><tr><td>Struct passed to a method and mutated inside</td><td>the caller&#x27;s value is unchanged</td><td>return the new value, or use a <code>class</code> for shared mutable state</td></tr><tr><td><code>Hash#[]</code> on a possibly-missing key</td><td><code>KeyError</code> at runtime</td><td><code>h[key]?</code> plus a branch, or <code>h.fetch(key, default)</code></td></tr><tr><td><code>Array#[]</code> out of range</td><td><code>IndexError</code></td><td><code>arr[i]?</code>, or guard with <code>arr.size</code></td></tr><tr><td>Broad <code>rescue</code> around a block</td><td>real bugs swallowed, the program limps on with bad state</td><td>rescue a named exception class, log, and re-raise what you cannot handle</td></tr><tr><td>Unbounded <code>spawn</code></td><td>memory growth and scheduler thrash under load</td><td>a bounded worker pool fed by a <code>Channel</code></td></tr><tr><td>Unbuffered channel with no receiver</td><td>the program hangs with no error and no CPU use</td><td>give the channel a capacity, or guarantee a receiver before sending</td></tr><tr><td>Send or receive on a closed channel</td><td><code>Channel::ClosedError</code></td><td>check <code>closed?</code>, or treat close as the end-of-stream signal</td></tr><tr><td>Shared mutable object across fibers</td><td>wrong results only under parallelism, never in tests</td><td><code>Mutex</code>/<code>Atomic</code>, or move ownership through a channel</td></tr><tr><td>Exception raised inside a <code>spawn</code>ed fiber</td><td>the failure never reaches the spawning fiber; the work just stops</td><td>wrap the body in <code>begin/rescue</code> and report through a channel</td></tr><tr><td><code>Float64</code> for money</td><td>cent-level drift accumulating in totals</td><td>integer minor units or <code>BigDecimal</code></td></tr><tr><td>Mutating a <code>Hash</code>/<code>Set</code> key after insertion</td><td>the entry becomes unreachable</td><td>key on immutable values only</td></tr><tr><td>Macro-heavy DSL</td><td>errors point into expanded code and compile time explodes</td><td>move logic into methods and generics</td></tr><tr><td>A dependency added to <code>shard.yml</code> without <code>shards install</code></td><td><code>can&#x27;t find file</code> at compile time</td><td>run <code>shards install</code> and commit the updated lock</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p><code>crystal run</code> with <code>pp x</code>/<code>p x</code> (compile-time-ish pretty print) and <code>puts</code>. <code>crystal build --debug</code> then <code>gdb</code>/<code>lldb</code>. Stack traces from a <code>raise</code> include the file and line. <code>crystal tool hierarchy</code> for type structure. Because types are inferred, the error message often names a union — read the whole union before guessing.</p>
+<p>There is no Crystal debugger, so the workflow is: build with symbols, then drive gdb or lldb. <code>crystal build --debug src/myapp.cr</code> keeps DWARF information and disables the aggressive inlining that makes stack frames vanish; attach with <code>gdb ./myapp</code> (or <code>lldb ./myapp</code>), <code>break</code> on a function or a <code>file:line</code>, and <code>bt</code> for the backtrace. Crystal&#x27;s methods survive into the debug info in mangled form, so <code>break src/myapp/foo.cr:42</code> is the reliable way in, with tab-completion on the mangled symbol if you need a specific overload, though local variables in optimised builds may be shown as <code>&lt;optimized out&gt;</code>.</p>
+<p>A runtime stack trace from <code>raise</code> or an unhandled exception lists frames as <code>from src/myapp/foo.cr:12:7 in &#x27;Foo#bar&#x27;</code>. Read the top three frames: those are your code, and everything below is the standard library and the prelude. For a compile-time failure the trace is different — the compiler prints a chain like <code>instantiating &#x27;Foo#bar()&#x27;</code> and only the last line names the real type problem, which is why <code>--error-trace</code> matters.</p>
+<pre><code>crystal build --error-trace src/myapp.cr        # the whole inference chain, not just the leaf error
+crystal build --no-codegen src/myapp.cr         # type-check only; seconds instead of a full build
+crystal tool expand -c src/app.cr:10:5 src/app.cr   # what did this macro actually generate?
+crystal tool context -c src/app.cr:10:5 src/app.cr  # what type does the compiler think this is?
+crystal tool implementations -c src/app.cr:10:5 src/app.cr  # which overloads can this call reach?
+crystal tool hierarchy src/app.cr               # class/struct tree with sizes
+crystal tool unreachable --check src/app.cr     # dead code, and a CI gate for it
+crystal spec spec/foo_spec.cr:42                # rerun the single failing example</code></pre>
+<p>Three tells that identify the usual culprit: <code>undefined method &#x27;x&#x27; for Nil</code> always means a union you never narrowed, not a missing method — look for the <code>[]?</code>/<code>find</code>/<code>try</code> that produced it; a spec that passes alone and fails in the suite means leaked class-level or constant state, since the whole suite runs in one process; and a program that finishes its work but never exits means a fiber waiting on a channel that nobody will send to.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<p><code>undefined method &#x27;x&#x27; for Nil</code> → a nil union. <code>NilAssertionError</code> → a <code>not_nil!</code>. <code>can&#x27;t infer the type of instance variable</code> → annotate it. <code>Error: undefined constant</code> → a missing require. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>undefined method &#x27;foo&#x27; for Nil</code></td><td>the receiver&#x27;s type includes <code>Nil</code></td><td>narrow the union: <code>if x = maybe</code>, <code>x.try</code>, <code>x \|\| default</code></td></tr><tr><td><code>Nil assertion failed (NilAssertionError)</code></td><td>a <code>not_nil!</code> on a nil value</td><td>replace with a real branch; the assertion was the bug, not the fix</td></tr><tr><td><code>can&#x27;t infer the type of instance variable &#x27;@x&#x27; of Foo</code></td><td>the ivar is only assigned inside a branch</td><td>declare <code>@x : Int32</code>, or initialise it in <code>initialize</code></td></tr><tr><td><code>can&#x27;t infer the type of instance variable &#x27;@x&#x27;</code> on an empty literal</td><td><code>@x = []</code> gives no element type</td><td><code>@x = [] of Int32</code></td></tr><tr><td><code>no overload matches &#x27;Array(Int32)#[]&#x27; with type String</code></td><td>the argument type is wrong for every overload</td><td>read the listed overloads; usually a string where an index was expected</td></tr><tr><td><code>method Foo#bar must return String but it is returning (String \| Nil)</code></td><td>a branch returns nil from a typed method</td><td>handle the nil path, or widen the return type to <code>String?</code></td></tr><tr><td><code>undefined constant Foo</code></td><td>the file defining it was never required</td><td>add the <code>require &quot;./foo&quot;</code> on the path that needs it</td></tr><tr><td><code>can&#x27;t find file &#x27;foo&#x27;</code></td><td>wrong require path, or a shard that was never installed</td><td>fix the relative path, run <code>shards install</code></td></tr><tr><td><code>instantiating &#x27;Foo#bar()&#x27;:</code> followed by a type error</td><td>the compiler is showing the call chain to the failure</td><td>rerun with <code>--error-trace</code> and fix the innermost line</td></tr><tr><td><code>Index out of bounds (IndexError)</code></td><td>array or string index past the end</td><td><code>arr[i]?</code>, or guard with <code>size</code></td></tr><tr><td><code>Missing hash key: &quot;k&quot; (KeyError)</code></td><td><code>Hash#[]</code> on an absent key</td><td><code>h[&quot;k&quot;]?</code>, <code>fetch</code> with a default, or <code>has_key?</code></td></tr><tr><td><code>Closed stream (IO::Error)</code></td><td>reading or writing an IO that was closed</td><td>check <code>closed?</code>, or fix the ownership of the IO</td></tr><tr><td><code>Channel::ClosedError</code></td><td>send or receive after close</td><td>check <code>closed?</code>; a closed channel is an end-of-stream signal, not an error</td></tr><tr><td><code>undefined local variable or method &#x27;x&#x27;</code></td><td>a name the compiler cannot resolve in scope</td><td>check spelling, or the block parameter shadowing it</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p><code>--release</code> before measuring. Wins: avoid allocations in hot loops, <code>String::Builder</code> for concatenation, <code>Slice</code>/<code>StaticArray</code> for numeric work, bounded channels, <code>@[AlwaysInline]</code> only when measured, and prefer value types (<code>struct</code>) for small hot data.</p>
+<p>Cost concentrates in allocation and dispatch: every <code>class</code> instance, closure, string interpolation and array growth is a GC-visible allocation, and every call on a wide union may check several types. Compile-time inference is free at runtime, but large unions and heavy generics make the binary and the compile slow, which is a different problem people often confuse with runtime speed.</p>
+<p>Measure in this order: rebuild with <code>--release</code> before believing any number (an unoptimized build can be an order of magnitude slower and will send you after the wrong function), then <code>perf record -g ./myapp</code> and <code>perf report</code> for a profile, or <code>valgrind --tool=callgrind</code> for call counts; add <code>--debug</code> to the release build so the profile has symbols. Use <code>GC.stats</code> to check heap growth if you suspect allocation pressure.</p>
+<p>Wins, in the order they usually pay: build with <code>--release</code>; remove allocation from hot loops (string interpolation, temporary arrays, block-created closures); use <code>String::Builder</code> or <code>String.build</code> instead of <code>+=</code>; switch numeric buffers to <code>Slice</code>/<code>StaticArray</code>/<code>Pointer</code>; make small hot values <code>struct</code>s so they never reach the heap; replace <code>Array</code> scans with a <code>Hash</code>/<code>Set</code> index; and buffer IO (<code>IO::Buffered</code>, larger read buffers) instead of many small reads.</p>
+<p>A common waste of time is sprinkling <code>@[AlwaysInline]</code> on methods. LLVM already inlines what is worth inlining at <code>-O3</code>; the annotation mostly increases compile time and makes profiles harder to read. If a function is not being inlined, the reason is usually that it is large or virtual, and neither is fixed by the annotation.</p>
+<h2 id="security">Security</h2>
+<ul><li><strong>Shell injection through <code>Process.run</code> or backticks.</strong> Interpolating a user string into a command runs it through a shell. Pass an argv array (<code>Process.run(&quot;git&quot;, [&quot;log&quot;, path])</code>) so no shell parses the value.</li><li><strong>SQL built by string interpolation.</strong> <code>db.query(&quot;... WHERE id = #{id}&quot;)</code> is injection by construction; use the driver&#x27;s placeholder form <code>db.query(&quot;... WHERE id = ?&quot;, id)</code>.</li><li><strong>TLS verification disabled.</strong> Crystal&#x27;s <code>HTTP::Client</code> verifies by default, and the recurring defect is copying a snippet that passes an insecure <code>OpenSSL::SSL::Context::Client</code>. Leave verification on and add the CA instead.</li><li><strong>Predictable tokens from <code>Random</code>.</strong> <code>Random.rand</code>/<code>Random::Secure</code> are different things: use <code>Random::Secure.hex(32)</code> for anything security-relevant, never the default PRNG.</li><li><strong>Token comparison with <code>==</code>.</strong> String equality exits early and leaks timing; use a constant-time comparison for secrets and MACs.</li><li><strong>Path traversal in file handling.</strong> <code>File.read(File.join(dir, user_input))</code> escapes the directory on <code>../</code>. Expand and verify the resolved path still starts with the intended prefix.</li><li><strong>Unbounded deserialisation.</strong> <code>JSON.parse</code>/<code>YAML.parse</code> on attacker-controlled input can allocate enormous structures; prefer <code>JSON::Serializable</code> into typed fields and cap request body sizes at the server.</li><li><strong>Secrets captured at compile time.</strong> A macro that reads an environment variable and interpolates it bakes the value into the binary, where it is readable with <code>strings</code>.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every <code>not_nil!</code> justified; unions handled.</li><li>Empty collections annotated with an element type.</li><li><code>rescue</code> logs and re-raises or handles.</li><li>Fibers bounded by a pool.</li><li>Money as integers; time in UTC with explicit zones.</li><li><code>crystal tool format</code> and <code>ameba</code> clean.</li><li><code>crystal spec</code> covers the nil and empty paths.</li><li>Release build tested, not just the dev build.</li></ol></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+<ol><li>Every <code>not_nil!</code> is justified by an invariant stated nearby, and unions are narrowed rather than asserted.</li><li>Empty collection literals carry an element type (<code>[] of Int32</code>, <code>{} of String =&gt; Int32</code>).</li><li>Instance variables that are only conditionally assigned have explicit type annotations.</li><li><code>rescue</code> names a specific exception class, logs, and re-raises what it cannot handle.</li><li>Fibers are bounded by a pool; shared mutable state is behind a <code>Mutex</code>/<code>Atomic</code> or replaced by channel ownership.</li><li>Channels have a defined close protocol; sends and receives handle <code>closed?</code>.</li><li>Money is integer minor units or <code>BigDecimal</code>; time is UTC with an explicit location.</li><li>Hot loops do not build strings with <code>+=</code> or allocate closures per iteration.</li><li><code>crystal tool format --check</code> and <code>ameba</code> are clean on the changed files.</li><li><code>crystal spec</code> covers the nil, empty and error paths of the new code, not just the happy one.</li><li>The change has been built and exercised with <code>--release</code>, not only in a debug build.</li><li>Any new shard is in <code>shard.yml</code> with a version constraint, and <code>shard.lock</code> is updated.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a></aside>
 </section>
 <section class="wrap block"><nav class="pager"><a class="prev" href="coffeescript.html">← CoffeeScript</a><a class="next" href="cuda-opencl.html">CUDA / OpenCL →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

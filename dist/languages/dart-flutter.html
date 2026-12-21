@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dart / Flutter · Coding Master</title>
+<title>Dart / Flutter · Polyglotarium</title>
 <meta name="description" content="Dart / Flutter reference: toolchain, idioms, top defects, debugging and review checklist.">
-<meta property="og:title" content="Dart / Flutter · Coding Master">
+<meta property="og:title" content="Dart / Flutter · Polyglotarium">
 <meta property="og:description" content="Dart / Flutter reference: toolchain, idioms, top defects, debugging and review checklist.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -29,38 +29,124 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Dart / Flutter</span></nav>
   <h1>Dart / Flutter</h1>
-  <p class="muted">Reference · 6 sections · 3 KB · <code>references/languages/dart-flutter.md</code></p>
+  <p class="muted">Reference · 11 sections · <code>references/languages/dart-flutter.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/dart-flutter.md">edit on GitHub</a></p>
 </section>
+<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Class-based OOP with mixins, plus declarative widget UI. Static, sound null safety, nominal types with implicit interfaces; Dart 3 adds patterns, records, sealed classes</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dart VM with JIT in debug; AOT native code in release; web compiles to JavaScript or Wasm. Flutter renders through the Impeller engine (Skia remains on web)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>pub (<code>pubspec.yaml</code>, <code>flutter pub get</code>); <code>flutter build</code> drives Gradle on Android and Xcode/SwiftPM on iOS</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>flutter test</code> (package:test + flutter_test) for unit and widget tests; <code>integration_test</code> on device or emulator</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>dart analyze</code> driven by <code>analysis_options.yaml</code> with <code>package:flutter_lints</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>dart format</code> (no configuration; the style is fixed)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Dart DevTools plus the IDE debugger; <code>flutter run --start-paused</code> to attach before <code>main</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>DevTools Performance and Memory tabs on a <code>--profile</code> build; <code>flutter build --analyze-size</code> for app size</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Statically typed, sound null safety (<code>String?</code>), single-threaded event loop with isolates for parallelism, compiled (AOT/JIT). Flutter is a widget tree with immutable widgets and a rebuild model — most bugs are state or rebuild bugs, not language bugs.</p>
-<h2 id="commands">Commands</h2>
-<pre><code class="lang-bash">dart pub get
-dart run bin/main.dart
-dart test
-dart analyze            # treat as a gate
-dart format .
-flutter pub get &amp;&amp; flutter run
+<p>Dart is statically typed with sound null safety: <code>String</code> and <code>String?</code> are different types and the analyzer proves every dereference. Memory is a tracing garbage collector, so leaks come from listeners, controllers and streams that were never cancelled, not from reference cycles. Concurrency is single-threaded by design — one event loop per isolate, <code>async</code>/<code>await</code> over futures, and true parallelism only by spawning isolates, which do not share memory and pass messages by copy. Flutter is a tree of immutable widgets rebuilt from state; the framework diffs that tree, and most &quot;Flutter bugs&quot; are rebuild, identity or disposal bugs rather than language bugs. You build AOT for release and JIT for hot reload, and today the stack is used for Android and iOS apps, web, desktop, and embedded/automotive surfaces — with a strong presence in Indian fintech, e-commerce and enterprise apps that need one codebase across platforms.</p>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>my_app/
+  pubspec.yaml                deps, SDK constraint, assets, fonts, build hooks
+  pubspec.lock                committed for apps, not for published packages
+  analysis_options.yaml       lints + analyzer strictness: the real quality gate
+  lib/
+    main.dart                 runApp() and error handlers only
+    app.dart                  MaterialApp/theme/router wiring
+    features/&lt;feature&gt;/
+      data/                   API client, DTOs, repository implementations
+      domain/                 entities, repository interfaces, use cases
+      presentation/           widgets, pages, state notifiers
+    core/                     http client, failures/result type, extensions, constants
+    l10n/                     .arb files and generated localisations
+  test/                       unit + widget tests, mirrors lib/ layout
+  integration_test/           end-to-end tests that need a device
+  android/ ios/ web/          platform shells: generated, edit surgically
+  assets/                     images, fonts — must be declared in pubspec.yaml</code></pre>
+<p>Beginners put networking, JSON parsing and business rules directly in <code>build()</code> or in a <code>StatefulWidget</code>, which makes them re-run on every frame and impossible to unit test. They also flatten the app into <code>lib/screens/</code> and <code>lib/models/</code> so a feature&#x27;s UI and its data code drift apart, and they put tests beside the source instead of under <code>test/</code>, which means <code>flutter test</code> never finds them. Assets that are not declared in <code>pubspec.yaml</code>, and hand-edited <code>build.gradle</code>/<code>Info.plist</code> changes that a regeneration later wipes, are the other two classics.</p>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code># Create projects
+flutter create --org com.example --platforms=android,ios my_app
+flutter create --template=package my_pkg        # pure Dart package
+flutter create --template=plugin my_plugin      # plugin with native code
+flutter create --platforms=web .                # add a platform to an existing app
+
+# Dependencies
+flutter pub get
+flutter pub add http
+flutter pub add &quot;dev:integration_test:{sdk: flutter}&quot;
+flutter pub outdated
+flutter pub upgrade --major-versions
+flutter pub deps
+
+# Run
+flutter devices
+flutter run -d chrome
+flutter run --profile          # measure only in profile or release
+flutter run --start-paused     # wait for the debugger before main()
+
+# Build and package
+flutter build apk --release --split-per-abi
+flutter build appbundle --release
+flutter build ipa --release --obfuscate --split-debug-info=build/symbols
+flutter build web --wasm
+flutter build appbundle --analyze-size
+dart compile exe bin/main.dart        # standalone Dart CLI binary
+
+# Test
 flutter test
+flutter test test/features/cart/cart_test.dart
+flutter test --name &quot;applies discount&quot;
 flutter test --coverage
-flutter build apk --release
-flutter doctor -v
-flutter run --profile   # then DevTools for performance</code></pre>
-<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>!</code> on a nullable</td><td><code>Null check operator used on a null value</code></td><td><code>?.</code>, <code>??</code>, <code>if (x != null)</code></td></tr><tr><td><code>late</code> variable not initialised</td><td><code>LateInitializationError</code></td><td>initialise in <code>initState</code>, or make it nullable</td></tr><tr><td><code>setState</code> after dispose</td><td>&quot;setState() called after dispose()&quot;</td><td><code>if (!mounted) return;</code></td></tr><tr><td>Mutable list shared between widgets</td><td>unexpected rebuilds / no rebuild</td><td>new list instances, immutable models</td></tr><tr><td><code>Future</code> not awaited</td><td>race, unhandled error</td><td><code>await</code>, or <code>unawaited()</code> with a handler</td></tr><tr><td>Heavy work in <code>build</code></td><td>jank</td><td>move to <code>initState</code>, a service, or an isolate</td></tr><tr><td>Missing <code>key</code> in a list</td><td>wrong widget reuse, state attached to the wrong row</td><td><code>ValueKey(item.id)</code></td></tr><tr><td>Blocking the UI isolate</td><td>frozen UI</td><td><code>compute()</code>/<code>Isolate.run</code> for CPU work</td></tr><tr><td><code>BuildContext</code> used across an async gap</td><td>&quot;don&#x27;t use BuildContext across async gaps&quot;</td><td>check <code>mounted</code>, capture what you need before the await</td></tr><tr><td>JSON cast without checks</td><td><code>type &#x27;Null&#x27; is not a subtype of type &#x27;String&#x27;</code></td><td><code>as String?</code> + explicit defaults, or a codegen model</td></tr><tr><td><code>double</code> for money</td><td>rounding</td><td>integer minor units</td></tr><tr><td><code>DateTime.now()</code> in tests</td><td>flaky</td><td>inject a clock</td></tr></tbody></table></div>
+flutter test --update-goldens
+flutter test integration_test/app_test.dart -d &lt;device&gt;
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart
+
+# Lint, format, type-check
+flutter analyze
+dart analyze --fatal-infos
+dart fix --dry-run
+dart fix --apply
+dart format .
+dart format --set-exit-if-changed lib test      # CI gate
+
+# Codegen (json_serializable, freezed, riverpod_generator)
+dart run build_runner build --delete-conflicting-outputs
+dart run build_runner watch --delete-conflicting-outputs
+
+# Localisation
+flutter gen-l10n
+
+# Debug
+dart devtools
+flutter logs
+flutter run --verbose
+flutter run --profile --trace-startup
+flutter clean &amp;&amp; flutter pub get</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><strong><code>const</code> on every widget that can be const.</strong> Constant widgets are canonicalised and their subtrees are skipped during rebuild, so a missing <code>const</code> is a per-frame cost, not a style nit.</li><li><strong><code>build()</code> must be pure and cheap.</strong> No I/O, no <code>DateTime.now()</code>, no controller or subscription creation inside it — it runs many times per second and any side effect runs with it.</li><li><strong>Keep state above the widgets that read it; <code>setState</code> only for ephemeral, widget-local state.</strong> Hoisting state is what lets two widgets agree; <code>setState</code> at the root rebuilds everything below it.</li><li><strong>Give list children stable keys when the list can reorder, insert or filter.</strong> <code>ValueKey(item.id)</code> preserves element state across moves; <code>GlobalKey</code> is expensive and breaks <code>const</code>, so reserve it for reparenting.</li><li><strong>Dispose everything you create: controllers, <code>StreamSubscription</code>s, <code>FocusNode</code>s, <code>Timer</code>s, <code>AnimationController</code>s.</strong> The GC reclaims Dart objects but not the native resources and listener registrations behind them.</li><li><strong><code>!</code> is a claim the analyzer cannot check; prefer <code>?.</code>, <code>??</code>, or pattern matching (<code>if (x case final v?)</code>).</strong> A null check that fails at runtime is a crash in production and a passing build.</li><li><strong>Use Dart 3 sealed hierarchies for screen state and switch exhaustively.</strong> <code>sealed class State</code> plus <code>switch</code> without <code>default</code> makes adding a case a compile error everywhere it must be handled.</li><li><strong>CPU work belongs in an isolate (<code>Isolate.run</code>, <code>compute</code>), not in a microtask.</strong> <code>await</code> yields to the event loop but does not free the UI thread; only another isolate does.</li><li><strong>Every <code>Future</code> is awaited or explicitly handled.</strong> An unawaited future swallows its error and races the code after it; <code>unawaited(...)</code> is for fire-and-forget where you have attached a handler.</li><li><strong>A <code>BuildContext</code> is only valid while mounted.</strong> After any <code>await</code>, check <code>context.mounted</code> (or capture the <code>Navigator</code>/<code>ScaffoldMessenger</code> before the await) instead of touching context.</li><li><strong>Narrow <code>MediaQuery</code> reads.</strong> <code>MediaQuery.sizeOf(context)</code> rebuilds only on size changes, whereas <code>MediaQuery.of(context)</code> rebuilds on every inset change, including the keyboard.</li><li><strong>Model money as integer minor units, and inject a clock.</strong> <code>double</code> drifts, and <code>DateTime.now()</code> inside logic makes tests flaky and timezone-dependent.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>!</code> on a nullable</td><td><code>Null check operator used on a null value</code> at runtime</td><td><code>?.</code>, <code>??</code>, explicit null branch, or a non-nullable model</td></tr><tr><td><code>setState</code>/context use after an <code>await</code></td><td><code>setState() called after dispose</code>, or navigation on a dead context</td><td><code>if (!mounted) return;</code> after every await; capture <code>Navigator</code> first</td></tr><tr><td>Missing keys in dynamic lists</td><td>Wrong row keeps state after reorder; text fields swap values</td><td><code>ValueKey(item.id)</code> on each child</td></tr><tr><td>Undisposed controllers/subscriptions</td><td>Memory and CPU grow per navigation; duplicate stream events</td><td><code>dispose()</code> overrides; cancel in <code>deactivate</code>/<code>dispose</code></td></tr><tr><td>Rebuild storms</td><td>Jank, high CPU while idle</td><td><code>const</code> children, narrow <code>watch</code> scope, <code>ValueListenableBuilder</code>/<code>Selector</code>, split widgets</td></tr><tr><td>Heavy work in <code>build</code></td><td>Frame drops that scale with list length</td><td>Move to <code>initState</code>, a notifier, or a repository; cache results</td></tr><tr><td>CPU work on the UI isolate</td><td>Frozen UI during parse/encrypt/image processing</td><td><code>Isolate.run</code>/<code>compute</code> with sendable data</td></tr><tr><td>Unawaited future</td><td>Silent failure, race, &quot;works on my machine&quot;</td><td><code>await</code>, or <code>unawaited()</code> with a <code>.catchError</code></td></tr><tr><td>Mutating a model in place</td><td>UI does not rebuild: same instance, equal state</td><td>Immutable model + <code>copyWith</code>, or a new list instance</td></tr><tr><td><code>late</code> field never initialised</td><td><code>LateInitializationError</code> on first read</td><td>Initialise in <code>initState</code>, or make it nullable</td></tr><tr><td><code>Column</code>/<code>ListView</code> inside a scrollable</td><td><code>RenderFlex overflowed</code>, or unbounded-height exception</td><td><code>Expanded</code>/<code>Flexible</code>, <code>shrinkWrap</code>, or slivers with bounded constraints</td></tr><tr><td>Unbounded image decode</td><td>OOM or jank in image grids</td><td><code>Image</code> with <code>cacheWidth</code>, <code>ResizeImage</code>, or a caching package</td></tr><tr><td><code>double</code> money</td><td>Rounding errors in totals</td><td>Integer paise/cents, or <code>Decimal</code> package</td></tr><tr><td><code>DateTime.now()</code> in logic</td><td>Flaky tests, wrong day for other timezones</td><td>Inject a clock; store UTC, format in local time</td></tr><tr><td><code>static</code>/global mutable state</td><td>Hot reload shows new code with old state; bug vanishes on restart</td><td>Pass state explicitly; reset on restart when debugging</td></tr><tr><td>Inherited widget read in <code>initState</code></td><td><code>dependOnInheritedWidgetOfExactType</code> error</td><td>Read in <code>didChangeDependencies</code>, or use a post-frame callback</td></tr><tr><td>Platform channel from a background isolate</td><td><code>MissingPluginException</code> or silent no-op</td><td><code>BackgroundIsolateBinaryMessenger.ensureInitialized(token)</code> with a root isolate token</td></tr><tr><td>Layout from <code>MediaQuery.size</code></td><td>Wrong layout in split screen, foldables, web</td><td><code>LayoutBuilder</code> constraints instead of screen size</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p><code>flutter run</code> with DevTools: widget inspector for layout, performance overlay (<code>--profile</code>), memory tab for leaks, network tab for requests. <code>debugPrint</code> in Flutter (not <code>print</code> — it is throttled). Breakpoints in VS Code/Android Studio work normally. <code>flutter analyze</code> catches most null-safety mistakes before running. For layout overflow (&quot;A RenderFlex overflowed by N pixels&quot;), read the exact pixel amount and fix the constraint, not the text size.</p>
+<p><code>flutter run</code> attaches the VM service; open DevTools (<code>dart devtools</code>, or the link printed on run) for the widget inspector, performance timeline, memory and network views. Breakpoints in VS Code or Android Studio work normally; <code>flutter run --start-paused</code> stops before <code>main()</code> so you can set them before anything executes.</p>
+<pre><code>flutter run --profile                       # then DevTools &gt; Performance
+flutter run --start-paused                  # attach debugger before main()
+flutter logs                                # device logs, including native crashes
+flutter run --verbose                       # build/toolchain failures
+flutter analyze                             # most null-safety and async-gap bugs, statically
+flutter run --profile --trace-startup       # where launch time goes
+flutter build appbundle --analyze-size      # what is actually in the binary</code></pre>
+<p>Inside the app, <code>debugDumpApp()</code> prints the widget tree and <code>debugDumpRenderTree()</code> the layout tree with constraints and sizes; <code>debugPrint</code> is throttled and safe for logs where <code>print</code> can flood. Install <code>FlutterError.onError</code> and <code>PlatformDispatcher.instance.onError</code> (inside <code>runZonedGuarded</code>) so release builds report instead of silently showing a grey box, and override <code>ErrorWidget.builder</code> in debug to see the exception inline.</p>
+<p>A Dart stack trace reads top-down from the throw site; the useful part is the first frame in your own <code>lib/</code> code, not the framework frames above it. <code>setState() called during build</code> names the offending widget in the trace, and an async error trace ends at the <code>await</code> that resumed, so the cause is usually one frame earlier.</p>
+<p>Three tells that identify the usual culprit: a yellow-and-black overflow banner states the exact pixel overflow, so the bug is a constraint (unbounded child in a <code>Row</code>/<code>Column</code>), not a font size; a bug that disappears on hot reload but returns after a cold start is <code>static</code> or <code>late</code> state; and CPU that stays high while the screen is idle is a rebuild loop, visible immediately in DevTools&#x27; &quot;Track widget builds&quot;.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<p><code>RenderFlex overflowed</code> → an unbounded child in a Row/Column; wrap in <code>Expanded</code>/<code>Flexible</code>. <code>setState() called after dispose</code> → guard with <code>mounted</code>. <code>Null check operator used on a null value</code> → the <code>!</code>. <code>No Directionality widget found</code> → wrap in <code>MaterialApp</code>/<code>Directionality</code>. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Null check operator used on a null value</code></td><td>A <code>!</code> hit null</td><td>Replace with <code>?.</code>/<code>??</code>; find the upstream source that can be null</td></tr><tr><td><code>type &#x27;Null&#x27; is not a subtype of type &#x27;String&#x27; in type cast</code></td><td>JSON field missing or renamed</td><td>Parse with <code>as String?</code> and explicit defaults, or a generated model</td></tr><tr><td><code>setState() called after dispose()</code></td><td>Async callback landed after the widget died</td><td><code>if (!mounted) return;</code> before <code>setState</code></td></tr><tr><td><code>setState() or markNeedsBuild() called during build</code></td><td>State mutated synchronously while the tree is building</td><td>Schedule with <code>addPostFrameCallback</code>, or notify after the frame</td></tr><tr><td><code>A RenderFlex overflowed by N pixels on the right</code></td><td>Child does not fit the available width</td><td><code>Expanded</code>/<code>Flexible</code>, <code>Wrap</code>, or a scrollable</td></tr><tr><td><code>Vertical viewport was given unbounded height</code></td><td>A <code>ListView</code> inside an unbounded parent</td><td><code>Expanded</code>, <code>shrinkWrap: true</code>, or <code>CustomScrollView</code></td></tr><tr><td><code>No Directionality widget found</code></td><td>Widget rendered outside a <code>MaterialApp</code>/<code>Directionality</code></td><td>Wrap in <code>MaterialApp</code>, or pump the full app in the test</td></tr><tr><td><code>LateInitializationError: Field &#x27;x&#x27; has not been initialized</code></td><td><code>late</code> read before assignment</td><td>Initialise in <code>initState</code>, or drop <code>late</code></td></tr><tr><td><code>MissingPluginException(No implementation found for method …)</code></td><td>Plugin missing for this platform, or wrong isolate</td><td><code>flutter clean</code>, reinstall the app, check platform support, init the isolate messenger</td></tr><tr><td><code>Bad state: Cannot add new events after calling close</code></td><td>Emitting on a closed <code>StreamController</code></td><td>Guard with <code>isClosed</code>, or cancel the source before closing</td></tr><tr><td><code>Concurrent modification during iteration</code></td><td>List/map mutated while iterating</td><td>Iterate a copy: <code>for (final x in items.toList())</code></td></tr><tr><td><code>Unhandled Exception: …</code> with no app frames</td><td>Awaited future nobody caught</td><td><code>await</code> it, or attach a handler; add a global error handler</td></tr><tr><td><code>SocketException: Failed host lookup</code></td><td>No network, or missing <code>INTERNET</code> permission</td><td>Check connectivity; declare the permission in the manifest</td></tr><tr><td><code>Cannot use BuildContext across async gaps</code> (lint)</td><td>Context touched after an await</td><td>Check <code>context.mounted</code>; capture the dependency before awaiting</td></tr></tbody></table></div>
+<h2 id="performance">Performance</h2>
+<p>Cost sits in widget rebuilds, layout of unbounded lists, image decode, platform-view composition, and JSON or crypto on the main isolate. Never measure in debug mode — debug builds are JIT, unoptimised and several times slower, so a &quot;performance problem&quot; seen there usually is not one. Profile with DevTools on a <code>--profile</code> build of a release-mode binary.</p>
+<p>Wins in order:</p>
+<ol><li>Stop rebuilding more than necessary: <code>const</code> subtrees, split large widgets, scope notifiers to the smallest subtree, avoid <code>MediaQuery.of</code> deep in the tree.</li><li>Fix the list: <code>ListView.builder</code>/slivers instead of a <code>Column</code> of all children, correct <code>itemExtent</code> where rows are uniform, and lazy image loading.</li><li>Decode images at display size (<code>cacheWidth</code>/<code>ResizeImage</code>) and cache them; full-resolution decode is the single most common source of memory spikes and scroll jank.</li><li>Move CPU work off the UI isolate: JSON parsing of large payloads, encryption, image processing via <code>Isolate.run</code>.</li><li>Reduce tree depth and layout passes; <code>LayoutBuilder</code>/<code>CustomMultiChildLayout</code> beat nested <code>Row</code>s of <code>Expanded</code>s for complex grids.</li><li>Use <code>RepaintBoundary</code> around subtrees that animate independently — but only where a repaint is genuinely expensive.</li><li>Trim startup: defer initialisation off <code>main</code>, avoid synchronous work before <code>runApp</code>, and check <code>--trace-startup</code>.</li><li>Ship smaller: <code>--split-debug-info</code> with <code>--obfuscate</code>, <code>--split-per-abi</code>, tree-shake icons, and read <code>--analyze-size</code> before adding another package.</li></ol>
+<p>The optimisation that wastes time: adding <code>const</code> and <code>RepaintBoundary</code> everywhere as a reflex, or hunting shader-compilation jank. Impeller precompiles shaders at build time, so the shader warm-up workarounds of the Skia era are obsolete on iOS and on Android 10+.</p>
+<h2 id="security">Security</h2>
+<ul><li><strong>Secrets compiled into the app.</strong> Anything in <code>--dart-define</code>, a Dart string, or <code>pubspec</code> assets is recoverable from the APK/IPA. Keep API keys server-side; treat the client as public.</li><li><strong>Plaintext local storage.</strong> <code>shared_preferences</code>, a plain SQLite file, or a JSON file in the app directory is readable on a rooted/jailbroken device and in backups. Use <code>flutter_secure_storage</code> (Keychain/Keystore) for tokens, and set <code>android:allowBackup=&quot;false&quot;</code> or exclude the files.</li><li><strong>Disabled or broken TLS validation.</strong> A <code>badCertificateCallback</code> that returns <code>true</code>, an <code>HttpClient</code> with <code>badCertificateCallback</code> set in production, or cleartext traffic enabled (<code>usesCleartextTraffic=&quot;true&quot;</code>, <code>NSAllowsArbitraryLoads</code>) removes transport security entirely. Pin the certificate or public key, and fail closed on mismatch.</li><li><strong>Unvalidated WebView content and JS bridges.</strong> <code>JavaScriptChannel</code>/<code>addJavaScriptChannel</code> plus <code>loadRequest</code> of a URL from a push notification or deep link gives any page native capabilities. Allowlist hosts, disable JS where not needed, and never pass user data into <code>runJavaScript</code> unescaped.</li><li><strong>Unexported-safe Android components and deep links.</strong> Activities, receivers or services with <code>android:exported=&quot;true&quot;</code> and no permission check let other apps invoke them; unvalidated <code>myapp://</code> deep-link parameters enable token or amount injection. Set <code>exported=&quot;false&quot;</code> unless required, verify App Links with <code>autoVerify</code>, and validate every parameter server-side.</li><li><strong>Sensitive data leaking through logs, clipboard and screenshots.</strong> <code>print</code> of tokens ends up in logcat/Console; the app-switcher thumbnail and screenshots capture sensitive screens. Strip logs in release, add <code>FLAG_SECURE</code> on Android for sensitive screens, and avoid copying secrets to the clipboard.</li><li><strong>No tamper signal on high-value flows.</strong> A debugger attached, a rooted device or a repackaged APK can bypass client-side checks. Enforce limits server-side, and treat root/jailbreak detection as a signal that raises friction, never as the control itself.</li><li><strong>Dependency risk.</strong> Flutter apps routinely pull dozens of transitive packages with native code. Pin versions, review new plugins, and run <code>flutter pub outdated</code> in CI so an abandoned package is a decision rather than a surprise.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>No <code>!</code> without a proof of non-nullness.</li><li><code>mounted</code> checked after every <code>await</code> that touches <code>BuildContext</code>/<code>setState</code>.</li><li>Keys on list items that can reorder.</li><li>No heavy work in <code>build</code>.</li><li>Isolates for CPU-bound work.</li><li><code>dart analyze</code> clean; <code>dart format</code> applied.</li><li>Models immutable; JSON parsing validated.</li><li>Tests cover state transitions, not just widget rendering.</li></ol></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#review-checklist">Review checklist</a></aside>
+<ol><li>No <code>!</code> in production paths; every nullable has a handled branch.</li><li><code>mounted</code>/<code>context.mounted</code> checked after every <code>await</code> that touches state, context or navigation.</li><li>Every controller, subscription, timer and focus node has a matching <code>dispose</code>.</li><li>List children that can reorder have stable <code>ValueKey</code>s.</li><li><code>build()</code> contains no I/O, no object construction that belongs in <code>initState</code>, and no <code>DateTime.now()</code>.</li><li>CPU-heavy work goes through <code>Isolate.run</code>/<code>compute</code>, not the UI isolate.</li><li>State is hoisted to the smallest shared owner; <code>setState</code> is not called at the root for leaf changes.</li><li>Models are immutable with <code>copyWith</code>; money is integer minor units.</li><li>No secrets, tokens or debug endpoints in the diff; no <code>print</code> of sensitive data.</li><li><code>flutter analyze</code> and <code>dart format --set-exit-if-changed</code> pass with no new ignores.</li><li>New behaviour has a widget or unit test, and state transitions are tested, not just rendering.</li><li>Release build verified (<code>flutter build appbundle --release</code>) when platform config, plugins or assets changed.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a></aside>
 </section>
 <section class="wrap block"><nav class="pager"><a class="prev" href="d-lang.html">← D</a><a class="next" href="elixir.html">Elixir →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

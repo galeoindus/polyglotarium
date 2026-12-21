@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Performance and Profiling · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="Performance and Profiling · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>Performance and Profiling · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Performance and Profiling · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -30,7 +30,7 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Performance and Profiling</span></nav>
   <h1>Performance and Profiling</h1>
   <p class="lede">&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosystem, and the traps that make a benchmark lie.</p>
-  <p class="muted"><code>references/core/performance-profiling.md</code></p>
+  <p class="muted"><code>references/core/performance-profiling.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/performance-profiling.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
   <div class="doc-body"><p>&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosystem, and the traps that make a benchmark lie.</p>
@@ -53,7 +53,7 @@
 <h2 id="benchmarking-without-lying">Benchmarking without lying</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Trap</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td>Warm-up ignored</td><td>JIT-compiled languages look 10× slower than they are</td><td>discard the first N iterations</td></tr><tr><td>Dead-code elimination</td><td>the compiler removes the work you timed</td><td>consume the result (<code>black_box</code>, sum and print)</td></tr><tr><td>Unrealistic data</td><td>100 rows, all in cache</td><td>production-sized, production-shaped data</td></tr><tr><td>Single run</td><td>noise dominates</td><td>run N times, report median and p95</td></tr><tr><td>Shared machine</td><td>other load pollutes</td><td>pin CPU, quiet the machine, report variance</td></tr><tr><td>Measuring the wrong thing</td><td>timing the HTTP client, not the query</td><td>time the smallest unit that matters</td></tr><tr><td>Comparing across versions</td><td>dependency or hardware changed too</td><td>same environment, one variable</td></tr></tbody></table></div>
 <p>Tools that get this right: <code>hyperfine</code> (CLI), <code>criterion</code> (Rust), JMH (Java), <code>pytest-benchmark</code> (Python), <code>vitest bench</code> (JS), <code>go test -bench</code> with <code>-count=10</code>.</p>
-<pre><code class="lang-bash">hyperfine --warmup 3 &#x27;old_binary&#x27; &#x27;new_binary&#x27;</code></pre>
+<pre><code>hyperfine --warmup 3 &#x27;old_binary&#x27; &#x27;new_binary&#x27;</code></pre>
 <h2 id="fixing-by-bottleneck">Fixing, by bottleneck</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Bottleneck</th><th>Fix</th></tr></thead><tbody><tr><td>N+1 queries</td><td>batch/join, eager load, <code>IN (...)</code> instead of a query per id</td></tr><tr><td>Missing index</td><td>add the index the query plan wants; check with <code>EXPLAIN</code></td></tr><tr><td>Repeated work</td><td>cache with a correct key and a bound; memoise pure functions</td></tr><tr><td>Big payloads</td><td>paginate, project only needed fields, compress, stream</td></tr><tr><td>String building</td><td>buffer/builder, join, <code>String::with_capacity</code></td></tr><tr><td>Repeated allocation</td><td>reuse buffers, arena/pool, avoid intermediate collections</td></tr><tr><td>Lock contention</td><td>finer locks, per-key sharding, lock-free read paths, snapshots</td></tr><tr><td>Cold start</td><td>keep-warm, smaller dependency graph, lazy init off the critical path</td></tr><tr><td>Serialisation</td><td>a faster format or fewer round trips before a faster library</td></tr><tr><td>CPU-bound hot loop</td><td>better algorithm first, then vectorisation/SIMD, then a faster language</td></tr></tbody></table></div>
 <p><strong>Algorithm before micro-optimisation.</strong> Replacing an O(n²) scan with a hash set beats every instruction-level trick you will ever apply.</p>
@@ -69,7 +69,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

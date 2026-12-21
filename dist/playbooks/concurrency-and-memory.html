@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concurrency and Memory · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="Concurrency and Memory · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>Concurrency and Memory · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Concurrency and Memory · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -30,7 +30,7 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Concurrency and Memory</span></nav>
   <h1>Concurrency and Memory</h1>
   <p class="lede">Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn a slow leak into an outage. Both are largely findable by method, not luck.</p>
-  <p class="muted"><code>references/core/concurrency-and-memory.md</code></p>
+  <p class="muted"><code>references/core/concurrency-and-memory.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/concurrency-and-memory.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
   <div class="doc-body"><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn a slow leak into an outage. Both are largely findable by method, not luck.</p>
@@ -43,7 +43,7 @@
 <h3 id="memory-models-in-one-paragraph-each">Memory models, in one paragraph each</h3>
 <ul><li><strong>Java / C# / Go / Rust</strong>: a data race is undefined behaviour (Go says &quot;may crash&quot;). Synchronisation establishes happens-before; without it, the compiler and CPU may reorder. In practice: use the language&#x27;s provided primitives, and never assume a write becomes visible &quot;soon&quot;.</li><li><strong>Python / Ruby (CPython, MRI)</strong>: a global interpreter lock makes single bytecodes atomic, which tempts people into believing <code>x += 1</code> is safe. It is not — the read, add and write are separate. Use <code>threading.Lock</code> or a queue. CPU-bound work needs processes, not threads.</li><li><strong>JavaScript / Node</strong>: one thread, so no data races — but any long synchronous block stalls every request, and shared state across <code>await</code> points can still interleave logically. Assume anything can change across an <code>await</code>.</li><li><strong>C / C++</strong>: no safety net. <code>std::atomic</code> for scalars, mutex for invariants, and the thread sanitizer is the only practical way to find races.</li></ul>
 <h3 id="async-and-await-traps">Async and await traps</h3>
-<pre><code class="lang-python"># wrong: blocks the whole event loop
+<pre><code># wrong: blocks the whole event loop
 async def handler():
     time.sleep(2)                 # use asyncio.sleep
     data = open(&quot;big.csv&quot;).read() # use aiofiles / run_in_executor
@@ -84,7 +84,7 @@ async def add(item):
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

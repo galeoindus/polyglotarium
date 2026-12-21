@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gleam · Coding Master</title>
+<title>Gleam · Polyglotarium</title>
 <meta name="description" content="Gleam reference: toolchain, idioms, top defects, debugging and review checklist.">
-<meta property="og:title" content="Gleam · Coding Master">
+<meta property="og:title" content="Gleam · Polyglotarium">
 <meta property="og:description" content="Gleam reference: toolchain, idioms, top defects, debugging and review checklist.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -29,31 +29,128 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Gleam</span></nav>
   <h1>Gleam</h1>
-  <p class="muted">Reference · 5 sections · 1 KB · <code>references/languages/gleam.md</code></p>
+  <p class="muted">Reference · 11 sections · <code>references/languages/gleam.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/gleam.md">edit on GitHub</a></p>
 </section>
+<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Functional, statically typed with full inference; no typeclasses, no <code>null</code>, exhaustive <code>case</code>, <code>Result</code> for errors</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>BEAM (Erlang VM) or JavaScript (Node, Deno, Bun) — chosen per package</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>gleam</code> CLI (Rust) + Hex; <code>gleam.toml</code> + locked <code>manifest.toml</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>gleam test</code>, which calls <code>main</code> in <code>&lt;package&gt;_test</code>; <code>gleeunit</code> by default</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official; compiler warnings plus <code>gleam format --check</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>gleam format</code>, built into the CLI</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>echo</code> / <code>io.debug</code>; <code>gleam shell</code> for an Erlang REPL with <code>:observer</code> and <code>:dbg</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Erlang <code>:eprof</code> / <code>:fprof</code> / <code>eflame</code> via <code>gleam shell</code>; <code>node --prof</code> on the JS target</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Statically typed functional language on the BEAM (Erlang VM) or JavaScript. No null, no exceptions — <code>Result</code> and <code>Option</code> with exhaustive matching. Immutable data, pipelines, and interop with Erlang/Elixir or Node.</p>
-<h2 id="commands">Commands</h2>
-<pre><code class="lang-bash">gleam new app &amp;&amp; cd app
-gleam run
-gleam test
-gleam format
+<p>Gleam is a statically typed functional language with whole-program type inference, no <code>null</code>, no exceptions and no typeclasses: absence is <code>Option</code>, failure is <code>Result</code>, and every <code>case</code> must be exhaustive, so the compiler rejects the errors most languages defer to run time. It compiles to Erlang source for the BEAM and to JavaScript for Node, Deno and Bun, which means it inherits an existing runtime rather than shipping one — on the BEAM that is preemptive lightweight processes with per-process heaps and generational copying GC. Immutability is the default, and because the compiler emits Erlang, data is shared with Erlang and Elixir libraries without a serialisation boundary. Concurrency on the BEAM is OTP: <code>gleam/otp/actor</code> and supervisors over processes, with message passing instead of locks; on JavaScript it is the host&#x27;s single-threaded event loop. The <code>gleam</code> CLI resolves Hex packages, writes <code>manifest.toml</code>, and drives <code>erlc</code> or a JS bundler; it is used today for web services (<code>wisp</code>, <code>mist</code>), front ends (<code>lustre</code>), CLI tools and Erlang/Elixir-adjacent back ends.</p>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>my_app/
+├── gleam.toml               # package name, version, target = &quot;erlang&quot; | &quot;javascript&quot;, deps
+├── manifest.toml            # exact locked versions and hashes — commit this
+├── src/
+│   ├── my_app.gleam         # module named after the package; pub fn main() is the entry point
+│   └── my_app/
+│       ├── user.gleam       # module my_app/user, imported as `my_app/user`
+│       └── web.gleam        # module my_app/web
+├── test/
+│   └── my_app_test.gleam    # pub fn main() runs gleeunit; any pub fn ending _test is a test
+├── build/                   # compiler output: build/dev/erlang|javascript (gitignored)
+├── .github/workflows/test.yml   # generated CI: gleam test on both targets
+├── README.md
+└── .gitignore</code></pre>
+<p>Beginners most often expect <code>src/my_app/user.gleam</code> to be imported as <code>user</code> — the module name is the full path from <code>src</code>, so it is <code>my_app/user</code>, and a name that does not match the path is a compile error. The second mistake is putting helpers in <code>test/</code> and importing them from <code>src/</code>: test modules are not a dependency of the package, so <code>src</code> cannot see them. The third is committing <code>build/</code> (large, machine-specific) while forgetting <code>manifest.toml</code>, which is the file that actually makes builds reproducible.</p>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code># create a project (Erlang target by default; --template javascript for the JS target)
+gleam new my_app
+gleam new my_app --template javascript
+
+cd my_app
+
+# dependencies: Hex, pinned in manifest.toml; --dev for test-only packages
+gleam add lustre
+gleam add gleeunit --dev
+gleam add wisp@2
+
+# fetch exactly what manifest.toml says (what CI should run)
+gleam deps download
+
+# type-check only: no optimisation, no code generation — the fast loop
+gleam check
+
+# build (target comes from gleam.toml, or pass --target)
 gleam build
-gleam add package_name</code></pre>
+gleam build --target javascript
+
+# run: main in the package module, or a specific module
+gleam run
+gleam run -m my_app/cli
+gleam run --target javascript --runtime deno
+
+# tests: runs main in test/&lt;package&gt;_test.gleam
+gleam test
+gleam test --target javascript --runtime bun
+
+# format, and verify formatting in CI
+gleam format
+gleam format --check
+
+# an Erlang REPL with the package loaded — Erlang syntax, not Gleam
+gleam shell
+
+# docs and release artefacts
+gleam docs build
+gleam export erlang-shipment        # self-contained release directory for the BEAM
+gleam export javascript
+
+# dependency hygiene and publishing
+gleam deps outdated
+gleam publish</code></pre>
+<p>There is no separate lint or type-check binary: <code>gleam check</code> is the type check, and <code>gleam build --warnings-as-errors</code> is the CI gate that turns every warning into a failure.</p>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><strong><code>use</code> turns callbacks into straight-line code.</strong> <code>use user &lt;- result.try(fetch_user(id))</code> desugars to a trailing callback, so the error path is handled once and the happy path reads top to bottom. The callback is always the last parameter, which is why <code>use</code> composes with <code>|&gt;</code>.</li><li><strong>The pipe inserts into the first argument.</strong> <code>x |&gt; f(a)</code> means <code>f(x, a)</code>, so Gleam code puts the subject first by convention; use <code>_</code> to place it elsewhere — <code>&quot;1&quot; |&gt; string.append(&quot;2&quot;) |&gt; string.append(&quot;3&quot;, _)</code>.</li><li><strong><code>let assert</code> is a panic, not a check.</strong> It is for invariants the type system cannot express but you have proven; on data from outside the process it converts a handled error into a crash.</li><li><strong><code>todo</code> is a compile-time-allowed runtime panic.</strong> It is a placeholder, not an error value — <code>gleam publish</code> refuses a package that still contains one, as it does for <code>echo</code>.</li><li><strong>Errors are values, so they travel.</strong> Return <code>Result(a, MyError)</code> from the boundary and <code>result.try</code> between steps; keep <code>panic</code> for programmer error, never for input validation.</li><li><strong>Opaque types carry invariants.</strong> <code>pub opaque type Email { Email(String) }</code> hides the constructor so the only way to build one is a smart constructor that validates.</li><li><strong>No typeclasses means explicit dictionaries.</strong> Where another language reaches for a trait, pass a record of functions (<code>type Codec(a) { Codec(encode: fn(a) -&gt; String, decode: fn(String) -&gt; Result(a, Nil)) }</code>).</li><li><strong>Prefer <code>list.fold</code> and explicit accumulators over naive recursion.</strong> Both targets optimise self-recursive tail calls into loops, so an accumulator is O(1) stack; <code>list.append</code> inside a loop is O(n²) however it is written.</li><li><strong>Build strings with <code>string_builder</code>, not <code>&lt;&gt;</code> in a loop.</strong> <code>&lt;&gt;</code> allocates a new binary each time; the builder collects iodata and flattens once.</li><li><strong>Pattern matching is the control flow.</strong> Model states as custom types and match on them; a <code>_ -&gt;</code> catch-all in a <code>case</code> over your own type is the same defect as in any ML, it just hides better.</li><li><strong><code>@external</code> is the only door to the host.</strong> Wrap every Erlang or JavaScript call in a typed Gleam function that converts shapes at the boundary, so a <code>badarg</code> never escapes into your domain code.</li><li><strong>Target differences are real.</strong> <code>Int</code> is 64-bit on the BEAM but a JS number on the JavaScript target, and <code>gleam/erlang</code> does not exist there — decide the target in <code>gleam.toml</code> before writing target-specific code.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Panic on <code>let assert</code></td><td>process crash</td><td>return a <code>Result</code> and match it</td></tr><tr><td>Unhandled <code>Error</code></td><td>compile error (good)</td><td>propagate or convert at the boundary</td></tr><tr><td><code>todo</code> left in</td><td>panic at runtime</td><td>implement, or return a typed error</td></tr><tr><td>Unbounded list building</td><td>memory growth</td><td>use an iterator/stream, or a tail-recursive accumulator</td></tr><tr><td>Erlang interop type mismatch</td><td><code>badarg</code> from the BEAM side</td><td>wrap the call and convert types explicitly</td></tr><tr><td>Blocking call in a request handler</td><td>stalled process</td><td>use a Task, keep the handler short</td></tr><tr><td>Integer division surprise</td><td>truncated result</td><td>use <code>int.divide</code> deliberately, or floats</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>let assert</code> on external input</td><td>Process dies with <code>{badmatch, ...}</code> and takes the request with it</td><td>Pattern match and return a <code>Result</code>; keep <code>let assert</code> for proven invariants only</td></tr><tr><td><code>todo</code> left in a code path</td><td>Panic at run time in the branch nobody exercised</td><td>Implement it, or return a typed error; CI should grep for <code>todo</code></td></tr><tr><td><code>case</code> with a <code>_ -&gt;</code> catch-all over an owned type</td><td>A new variant silently takes the default branch</td><td>List every variant; the compiler already enforces exhaustiveness</td></tr><tr><td>Integer division and zero</td><td><code>/</code> on <code>Int</code> truncates, and division by zero panics</td><td>Convert to <code>Float</code> for fractional results; check the divisor at the boundary</td></tr><tr><td><code>Int</code> overflow on the JavaScript target</td><td>A value above 2^53 loses precision on JS but is exact on the BEAM</td><td>Keep ids and counters as <code>String</code> or <code>BitArray</code>; test both targets</td></tr><tr><td>Erlang interop returning an unexpected shape</td><td><code>{badarg, ...}</code> or <code>function_clause</code> from a call that type-checked</td><td>Wrap with <code>@external</code>, match the real shape, and convert to a Gleam type at the boundary</td></tr><tr><td>Blocking work inside an actor or request handler</td><td>Timeouts, growing mailboxes, <code>observer</code> shows one process pegged</td><td>Move the work to a <code>gleam/otp/task</code> or a separate actor; keep handlers short</td></tr><tr><td>Building lists with <code>append</code> in a loop</td><td>Memory climbs and time is quadratic</td><td>Prepend and reverse, or <code>list.fold</code>, or <code>list.append</code> once at the end</td></tr><tr><td>String concatenation in a loop</td><td>Allocation churn, GC pressure, slow responses</td><td><code>string_builder</code>/iodata, flattened once</td></tr><tr><td>Shadowing a binding with <code>let</code></td><td>The old value is gone and a later branch uses the wrong one</td><td>Rename the binding; a shadow that differs in type is the dangerous one</td></tr><tr><td>Comparing floats with <code>==</code></td><td>Equality that is never true for computed values</td><td>Compare with an epsilon, or keep money in <code>Int</code> minor units</td></tr><tr><td><code>pub</code> on every function</td><td>No module boundary; everything becomes API you cannot change</td><td>Expose only what the module is for; keep helpers private</td></tr><tr><td>Sub-binary holding a large parent</td><td>A small slice keeps a megabyte binary alive</td><td><code>binary.copy</code> the slice when you keep it long-term</td></tr><tr><td><code>gleam/javascript</code> code in a BEAM package</td><td>Compile error, or a target that silently lacks the function</td><td>Guard with <code>@target</code>, or split the package per target</td></tr><tr><td>Committing <code>build/</code> and not <code>manifest.toml</code></td><td>Builds differ per machine; CI resolves different versions</td><td>Gitignore <code>build/</code>, commit <code>manifest.toml</code></td></tr><tr><td>Unbounded <code>BitArray</code> accumulation</td><td>Memory grows with input size</td><td>Stream in chunks; cap the input length before decoding</td></tr><tr><td><code>echo</code>/<code>io.debug</code> shipped to production</td><td>Every request prints payloads, including personal data</td><td>Remove before release; the build tool warns on publish, not on deploy</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>The compiler is the first tool: exhaustive matching means most defects are caught before running. <code>gleam test</code> for the suite; <code>gleam run</code> for the app. On the BEAM you also get <code>:observer</code> and <code>:dbg</code> through Erlang interop. A crash reports the Erlang error tuple — read the reason, not the stack.</p>
+<p>The compiler is the primary debugger: exhaustive matching and no implicit conversions mean most defects are rejected before the program runs, and the messages name the expected and found types with a hint. What remains is runtime behaviour, and print debugging is the idiomatic first move — <code>echo</code> prints the value <em>and</em> the file and line, and returns the value so it drops into any expression or pipeline. When the question is about processes rather than values, drop into the BEAM.</p>
+<pre><code># print any expression with its source location, and keep the value
+#   [1, 2, 3] |&gt; echo |&gt; list.map(fn(x) { x * 2 })
+gleam run
+
+# type-check fast without codegen while bisecting a compile error
+gleam check
+
+# Erlang REPL with the package loaded — inspect live processes
+gleam shell
+#   :observer.start()
+#   :dbg.tracer()
+#   :sys.get_state(pid)
+
+# turn every warning into an error so nothing is missed in CI
+gleam build --warnings-as-errors
+
+# per-call timing, from the shell or from a test
+#   :timer.tc(fn -&gt; my_app/work() end)
+
+# JavaScript target under the Node inspector
+gleam build --target javascript
+node --inspect-brk build/dev/javascript/my_app/my_app.mjs
+
+# profile on the BEAM (from gleam shell)
+#   :eprof.start(); :eprof.profile(fn -&gt; ... end); :eprof.analyze()</code></pre>
+<p>A stack trace on the BEAM is not a stack trace in the Java sense: you get an error tuple (<code>{badmatch, {error, econnrefused}}</code>) plus a stacktrace of <code>{Module, Function, Arity, Location}</code> frames in <em>Erlang</em> names, because the Gleam module compiled to <code>my_app@user</code>. Read the reason in the tuple first — it names the failed match, the missing clause or the bad argument — and treat the frames as confirmation of which generated function raised.</p>
+<p>Three tells:</p>
+<ol><li><strong><code>{badmatch, X}</code></strong> — a <code>let assert</code> did not match. The payload <code>X</code> is the actual value; the fix is almost always at the call site that produced it, not at the assert.</li><li><strong><code>{case_clause, X}</code> or <code>function_clause</code></strong> — data arrived in a shape no pattern covers, usually from Erlang/JS interop or from JSON that was decoded too loosely.</li><li><strong>A timeout with a healthy CPU graph and a growing mailbox</strong> — one actor is doing blocking work; <code>:observer.start()</code> shows which process&#x27;s queue is climbing, and <code>:sys.get_state/1</code> shows what it is holding.</li></ol>
+<h2 id="error-decoder">Error decoder</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Type mismatch</code> with <code>Expected type: ..., found: ...</code></td><td>Two types that must unify do not</td><td>Fix the innermost expression; the hint usually names the function whose signature you misread</td></tr><tr><td><code>Unknown module</code></td><td>The import path does not exist, or the file is not under <code>src/</code></td><td>Module path is relative to <code>src</code> (<code>import my_app/user</code>); check the file name matches</td></tr><tr><td><code>Unknown variable</code></td><td>The name is not in scope or is private in the other module</td><td>Import it explicitly, or make it <code>pub</code> in its module</td></tr><tr><td><code>Unknown record field</code></td><td>The field is not on that type, or the type is a different variant</td><td>Check the custom type definition; records are single-constructor types in Gleam</td></tr><tr><td><code>This case expression does not have a pattern for all possible values</code></td><td>A <code>case</code> misses a variant</td><td>Add the branch the compiler lists; do not add <code>_ -&gt;</code></td></tr><tr><td><code>Unused variable: x</code> (warning)</td><td>A binding is never read</td><td>Prefix with <code>_</code> if intentional, otherwise it is a bug</td></tr><tr><td><code>Unused imported module</code> (warning)</td><td>A dead import, often after a refactor</td><td>Remove the import; with <code>--warnings-as-errors</code> CI catches these</td></tr><tr><td><code>Duplicate definition</code></td><td>Two functions or types share a name in one module</td><td>Rename one; Gleam has no overloading</td></tr><tr><td><code>This feature is not supported on the JavaScript target</code></td><td>BEAM-only API (<code>gleam/erlang</code>, some <code>BitArray</code> ops) in a JS build</td><td>Guard with <code>@target</code>, or move the code behind a target-specific module</td></tr><tr><td><code>gleam.toml not found</code></td><td>The command ran outside a package root</td><td><code>cd</code> to the directory holding <code>gleam.toml</code></td></tr><tr><td><code>There is a version conflict</code></td><td>Two dependencies require incompatible versions of a third</td><td>Loosen the constraint in <code>gleam.toml</code>, or <code>gleam add</code> the shared package explicitly</td></tr><tr><td><code>Failed to download</code> from Hex</td><td>Network, or a package name that does not exist</td><td>Check the name and <code>HEXPM_READ_API_KEY</code>/network; <code>gleam deps download</code> to retry</td></tr><tr><td><code>{badarg, ...}</code> at run time</td><td>An interop call got the wrong Erlang shape</td><td>Read the argument in the tuple; fix the conversion at the <code>@external</code> boundary</td></tr><tr><td><code>1 test failed</code> from <code>gleam test</code></td><td>A <code>gleeunit</code> assertion or a panic inside a test</td><td>Run the module directly with <code>gleam run -m my_app_test</code> for the full output</td></tr></tbody></table></div>
+<h2 id="performance">Performance</h2>
+<p>On the BEAM the cost is allocation and copying: every message copies its payload, every <code>&lt;&gt;</code> allocates, and every process has its own heap, so the wins are about allocation volume rather than instruction count. On the JavaScript target the same code can behave differently because there is one heap and no preemption.</p>
+<p>Measure first with <code>:timer.tc</code> around the suspect function, then <code>:eprof</code> or <code>:fprof</code> for call counts and inclusive time, and <code>:observer.start()</code> for process counts, run queues and memory. If a single request is slow, measure that request; if throughput is low, look at the run queue and the schedulers before touching the code.</p>
+<p>Wins, in order:</p>
+<ol><li>Replace <code>&lt;&gt;</code> chains and <code>list.append</code> in loops with <code>string_builder</code> / prepend-and-reverse. This is the single most common quadratic in Gleam code.</li><li>Stop copying big payloads between processes on every hop; send once, or hand over a reference to where the data already lives.</li><li><code>binary.copy</code> long-lived slices so a small value does not retain a large parent binary.</li><li>Move blocking work out of the request process into a <code>task</code>; a stalled handler shows up as latency for every caller on that actor.</li><li>Put read-heavy shared state in ETS rather than funnelling every read through one actor&#x27;s mailbox.</li><li>Shard a single global actor into one per entity, so unrelated callers stop serialising behind each other.</li><li>On the JS target, keep lists as iterators/streams where the collection is large, and avoid rebuilding whole arrays per step.</li></ol>
+<p>The waste of time: micro-tuning pattern matches, or hand-writing tail-recursive loops that <code>list.fold</code> already compiles to. The allocator, the mailbox and the query dominate; the shape of the recursion does not.</p>
+<h2 id="security">Security</h2>
+<ul><li><strong>Atom creation from user input.</strong> Atoms are never garbage collected; converting request data to atoms (via an Erlang interop call such as <code>binary_to_atom</code>) lets an attacker exhaust the atom table and kill the VM. Keep user data as <code>String</code> and match against a fixed set of atoms.</li><li><strong><code>let assert</code> and <code>todo</code> on the request path.</strong> Unvalidated input becomes a crash, and a crash loop is a denial of service. Validate at the boundary and return <code>Result</code>.</li><li><strong>String-built SQL.</strong> Gleam has no string interpolation safety net: passing a concatenated string to a database driver is injection. Use the driver&#x27;s parameterised query API with typed arguments.</li><li><strong>Loose JSON decoding.</strong> Decoding into records with defaults for missing fields turns an absent <code>role</code> into a privileged one. Require the fields and reject unknown shapes.</li><li><strong>Secrets printed by <code>echo</code> / <code>io.debug</code>.</strong> Both write to stderr and both survive into production if nobody removes them. Strip before deploy; log through a logger with levels instead.</li><li><strong>Session and cookie secrets left at defaults.</strong> <code>wisp</code> and <code>mist</code> need an explicit secret key and secure cookie flags; a default or empty key makes sessions forgeable.</li><li><strong>Open distribution on the BEAM.</strong> A node started with a known cookie and a listening distribution port exposes <code>:rpc</code> — full remote code execution. Bind to localhost, set a real cookie, and never expose the epmd port.</li><li><strong><code>@external</code> straight into <code>eval</code> or <code>innerHTML</code> on the JS target.</strong> The type system stops at the interop boundary; a DOM write of user data is XSS. Keep JS-side writes to <code>textContent</code>.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>No <code>let assert</code>/<code>todo</code> on data that can be malformed.</li><li>Every <code>Result</code> handled or propagated.</li><li>Tail-recursive accumulators for anything that can grow.</li><li>Erlang/JS interop wrapped with explicit type conversion.</li><li><code>gleam format</code> applied; tests cover the <code>Error</code> branch.</li></ol></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+<ol><li>No <code>let assert</code> or <code>todo</code> on data that came from outside the process.</li><li>Every <code>Result</code> is either propagated or explicitly converted; no <code>let assert Ok(_)</code> shortcut.</li><li>No <code>_ -&gt;</code> added to a <code>case</code> over a type the project owns.</li><li>Recursion uses accumulators or <code>list.fold</code>; no <code>list.append</code> or <code>&lt;&gt;</code> inside a loop.</li><li>Interop calls are wrapped in a typed function that converts shapes, with a test for the failure shape.</li><li>New <code>@external</code> declarations carry the correct arity and are covered by a test on each supported target.</li><li>Target-specific code is behind <code>@target</code>, and CI builds both targets if the package claims both.</li><li><code>pub</code> is used deliberately; module internals stay private.</li><li><code>manifest.toml</code> is updated and committed alongside <code>gleam.toml</code>.</li><li><code>gleam format --check</code> and <code>gleam build --warnings-as-errors</code> pass.</li><li>Tests cover the <code>Error</code> branch, not only the <code>Ok</code> path.</li><li>Nothing new logs request payloads, tokens or personal data.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a></aside>
 </section>
 <section class="wrap block"><nav class="pager"><a class="prev" href="fortran.html">← Fortran</a><a class="next" href="go.html">Go →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

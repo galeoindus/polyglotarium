@@ -1,5 +1,24 @@
 # Changelog
 
+## 7.1.0 — 2026-12-21
+
+The name stays Polyglotarium. The site and the pack got the depth pass.
+
+### Added
+
+- A `## Poster` block at the top of every language reference: eight scannable facts (paradigm, runtime, build tool, test runner, linter, formatter, debugger, profiler), rendered as a card strip on the page.
+- `tools/check.py` — one command that runs the tests, the site build, the Sutra rule grammar and a defect scan of this repository's own code, failing on a high-severity finding.
+- The defect scan in CI, with the report written to the job summary.
+- A filter on the Sutra page that narrows 89 rules by name, message or language.
+- `tools/mdrender.py` — a standalone markdown renderer with nested lists, so reference files render as written.
+
+### Changed
+
+- The site is titled **Polyglotarium** again, with Coding Master as the pack it publishes.
+- A refreshed stylesheet: sticky header with an active tab, poster strip, dark code blocks, tighter tables, hover states.
+- Two rules were too noisy and were tightened: `cleartext_endpoint` no longer fires on XML namespaces or localhost, and `open_without_encoding` now requires a real path argument. A scan of this repository went from seven findings to three, all low.
+- Every language reference was rewritten against a fixed eleven-section contract.
+
 ## 7.0.0 — 2026-12-21 · repository release for Coding Master 2.0.0
 
 The coding edition. The repository now holds the coding skill and nothing else.

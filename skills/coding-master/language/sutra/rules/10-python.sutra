@@ -65,9 +65,10 @@ rule open_without_encoding {
   severity med
   message "open() without an encoding uses the platform default, which is not UTF-8 everywhere."
   fix "Pass encoding=\"utf-8\" explicitly."
-  when  line matches /\bopen\s*\(/
+  when  line matches /\bopen\s*\(\s*["'a-zA-Z_.\/]/
   and   line not matches /encoding\s*=/
-  unless line matches /(rb|wb|ab)['"]/
+  unless line matches /(rb|wb|ab)["']/
+  unless line matches /(def\s+open|function\s+open|\.open\s*=)/
 }
 
 rule assert_used_for_validation {

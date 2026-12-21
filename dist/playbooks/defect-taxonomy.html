@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Defect Taxonomy · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="Defect Taxonomy · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>Defect Taxonomy · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Defect Taxonomy · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -30,7 +30,7 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Defect Taxonomy</span></nav>
   <h1>Defect Taxonomy</h1>
   <p class="lede">The catalogue of defects that actually ship, language-independent. Each entry gives the mechanism, how it shows up in practice, how to find it mechanically, and the fix. Language-specific syntax for the same defect is in ../languages/&lt;lang&gt;.md.</p>
-  <p class="muted"><code>references/core/defect-taxonomy.md</code></p>
+  <p class="muted"><code>references/core/defect-taxonomy.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/defect-taxonomy.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
   <div class="doc-body"><p>The catalogue of defects that actually ship, language-independent. Each entry gives the mechanism, how it shows up in practice, how to find it mechanically, and the fix. Language-specific syntax for the same defect is in <code>../languages/&lt;lang&gt;.md</code>.</p>
@@ -64,7 +64,7 @@
 <p><strong>23. Retry without idempotency.</strong> Mechanism: a retried write is applied twice. Symptom: duplicate rows, double charges, doubled counters. Find: every retry/queue/webhook handler. Fix: idempotency keys, dedupe on a natural key, make handlers safe to replay.</p>
 <h2 id="group-e-time-and-text">Group E — time and text</h2>
 <p><strong>24. Timezone / DST.</strong> Mechanism: a naive timestamp is interpreted in the host&#x27;s zone. Symptom: exactly 5:30, 1:00 or 30 minutes off; breaks twice a year. Find: every <code>now()</code>, <code>parse</code>, <code>format</code> without an explicit zone. Fix: store UTC with an explicit type, convert only at the edges, and never format a server timestamp in local time for an API.</p>
-<p><strong>25. Date arithmetic.</strong> Mechanism: &quot;add a month&quot; or &quot;add a year&quot; done with 30/365-day assumptions. Symptom: wrong end-of-month dates, leap-year off-by-one, off-by-one day after DST. Find: <code>+ 86400</code>, <code>+ 30 <em> 24 </em> 3600</code>, manual month maths. Fix: calendar-aware APIs (<code>relativedelta</code>, <code>Temporal</code>, <code>java.time</code>, <code>chrono</code> with calendar ops).</p>
+<p><strong>25. Date arithmetic.</strong> Mechanism: &quot;add a month&quot; or &quot;add a year&quot; done with 30/365-day assumptions. Symptom: wrong end-of-month dates, leap-year off-by-one, off-by-one day after DST. Find: <code>+ 86400</code>, <code>+ 30 * 24 * 3600</code>, manual month maths. Fix: calendar-aware APIs (<code>relativedelta</code>, <code>Temporal</code>, <code>java.time</code>, <code>chrono</code> with calendar ops).</p>
 <p><strong>26. Encoding.</strong> Mechanism: bytes decoded with the wrong codec, or a text-mode file written on a platform whose default is not UTF-8. Symptom: <code>Ã©</code>, <code>?</code>, <code>UnicodeDecodeError</code>, truncation. Find: every <code>open()</code> without <code>encoding=</code>, every <code>getBytes()</code> without a charset, every DB connection without a charset. Fix: UTF-8 everywhere, explicitly, including the DB, the HTTP headers and the file IO. Handle decode failure deliberately.</p>
 <p><strong>27. Unicode length vs bytes.</strong> Mechanism: string length is counted in bytes or UTF-16 units. Symptom: truncation splits a character (especially emoji and Indic scripts), <code>varchar(255)</code> rejects 200 characters. Find: <code>substr</code>/<code>slice</code> on user text, column length checks. Fix: operate on grapheme clusters or code points, size columns in characters with headroom, and validate with real multilingual data.</p>
 <p><strong>28. Locale-dependent behaviour.</strong> Mechanism: default collation, case folding or number parsing changes with <code>LANG</code>. Symptom: <code>sort</code> order differs in CI, <code>toUpperCase</code> on <code>i</code> in Turkish, <code>1,5</code> vs <code>1.5</code>. Find: sorting/formatting/parsing without an explicit locale. Fix: pass the locale explicitly; use <code>LANG=C.UTF-8</code> in build and CI; parse numbers with a fixed format.</p>
@@ -81,7 +81,7 @@
 <p><strong>40. Test that cannot fail.</strong> Mechanism: no assertion; assertion on a mock&#x27;s behaviour rather than the code&#x27;s; a test that catches every exception; snapshot tests regenerated on every run; a suite that silently skips. Symptom: green build, broken product. Find: count assertions per test; grep for <code>assert True</code>, <code>expect(true)</code>, empty test bodies, <code>skip</code>/<code>xfail</code> markers. Fix: every test asserts one observable behaviour and would fail if the code were reverted (verify by mutation: break the code, watch it fail).</p>
 <hr>
 <h2 id="running-the-sweep-mechanically">Running the sweep mechanically</h2>
-<pre><code class="lang-bash"># census, entry points, TODO/FIXME and smell patterns across a repo
+<pre><code># census, entry points, TODO/FIXME and smell patterns across a repo
 python3 scripts/py/cm_scan.py &lt;path&gt; --format md
 
 # raw greps for the highest-yield classes
@@ -98,7 +98,7 @@ rg -n &#x27;SELECT .* FROM .* WHERE&#x27; --type sql | head -50   # N+1 candidat
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

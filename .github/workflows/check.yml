@@ -14,11 +14,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check the pack and build the site
-        run: python3 -m unittest discover -s tests -v
-
-      - name: Build
-        run: python3 tools/build_site.py
+      - name: Tests, build, rule grammar and defect scan
+        run: python3 tools/check.py
 
       - name: The pack is the only content
         run: |

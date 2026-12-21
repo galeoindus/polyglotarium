@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>README.md · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="README.md · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>README.md · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="README.md · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
@@ -54,7 +54,7 @@
 <p>Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, <strong>Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina.</strong></p>
 <p>Every file has the same six sections: <strong>snapshot · layout and commands · idioms · top defects · debugging · review checklist</strong>.</p>
 <h2 id="using-it">Using it</h2>
-<pre><code class="lang-bash"># deep APK analysis — manifest, components, dex, signing, secrets, findings with fixes
+<pre><code># deep APK analysis — manifest, components, dex, signing, secrets, findings with fixes
 python3 scripts/py/cm_apk.py app.apk
 
 # defect report a person can act on: what is wrong, where, and the fix
@@ -77,7 +77,7 @@ cd tools/rust &amp;&amp; cargo build --release</code></pre>
 <p>As a skill: unzip and put the <code>coding-master/</code> folder where your agent reads skills, or upload the folder as a skill. The frontmatter <code>description</code> is the trigger.</p>
 <h2 id="the-new-language-sutra">The new language: Sutra</h2>
 <p>A rule is a condition and a consequence:</p>
-<pre><code class="lang-sutra">rule http_without_timeout {
+<pre><code>rule http_without_timeout {
   severity high
   message &quot;An outbound HTTP call with no timeout can block a worker forever.&quot;
   fix     &quot;Pass an explicit timeout: requests.get(url, timeout=(3.05, 30)).&quot;
@@ -87,24 +87,13 @@ cd tools/rust &amp;&amp; cargo build --release</code></pre>
 <p>Subjects <code>line</code>, <code>file</code>, <code>path</code>, <code>text</code>; tests <code>contains</code>, <code>matches</code>, <code>starts with</code>, <code>ends with</code>, <code>not</code>; combine with <code>and</code>/<code>or</code>/<code>not</code>/parentheses; <code>count matches /re/ &gt; N</code> for structural rules; <code>unless</code> for exclusions. No loops, no variables, no code execution — a rule file from an untrusted repository is safe to load. Full grammar in <code>language/sutra/SPEC.md</code>; 89 working rules in <code>language/sutra/rules/</code>.</p>
 <h2 id="verification-status-of-this-build">Verification status of this build</h2>
 <p>What was actually run while assembling this package:</p>
-<ul><li><strong><code>cm_apk.py</code></strong> — run against a synthetic APK built by <code>tests/make_fixtures.py</code>, which contains a</li></ul>
-<p>hand-encoded binary <code>AndroidManifest.xml</code> and a hand-encoded minimal <code>classes.dex</code>. It correctly read the package name, version, SDK levels, both permissions, all three components and their <code>exported</code> flags, the intent filter, the dex class/method tables (including the native method), the two ABIs, the packer library, the v1-only signing, and four distinct secret patterns. Writing an encoder was the only way to test a parser for a format with no sample available here.</p>
-<ul><li><strong><code>sutra.py</code></strong> — 89 rules parse; run against a fixture project it found the mutable default</li></ul>
-<p>argument, the <code>eval</code>, the swallowed exception, the unencoded <code>open()</code> and the Rust <code>unwrap()</code>; <code>--fail-on high</code> returns exit 1; a clean tree returns 0; JSON output verified.</p>
-<ul><li><strong><code>cm_scan.py</code>, <code>cm_triage.py</code>, <code>cm_unpack.py</code></strong> — as in 1.0: census and smell scan, traceback</li></ul>
-<p>triage (found <code>src/app.py:12</code>), and a zip containing <code>../../escaped.txt</code> refused with exit 1.</p>
-<ul><li><strong><code>cm_bundle.py</code></strong> — generates <code>ALL-LANGUAGES.md</code> (208 KB, 31,855 words) and <code>--check</code> confirms it</li></ul>
-<p>is in sync with the per-language files.</p>
-<ul><li><strong>Rust binaries (<code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code>)</strong> — <strong>not compiled</strong>: there is no</li></ul>
-<p>Rust toolchain in this sandbox and no network path to install one. They are dependency-free and written conservatively, but treat your first <code>cargo build --release</code> as the real test. Where a Rust binary fails to build, the Python twin does the same job (<code>sutra-check</code>&#x27;s twin is <code>sutra.py --check</code>).</p>
-<ul><li><strong>Language references</strong> — written from each language&#x27;s documented semantics and common failure</li></ul>
-<p>modes. Where a version matters, the file tells you to check the installed tool rather than trust a number in the text.</p>
+<ul><li><strong><code>cm_apk.py</code></strong> — run against a synthetic APK built by <code>tests/make_fixtures.py</code>, which contains a hand-encoded binary <code>AndroidManifest.xml</code> and a hand-encoded minimal <code>classes.dex</code>. It correctly read the package name, version, SDK levels, both permissions, all three components and their <code>exported</code> flags, the intent filter, the dex class/method tables (including the native method), the two ABIs, the packer library, the v1-only signing, and four distinct secret patterns. Writing an encoder was the only way to test a parser for a format with no sample available here.</li><li><strong><code>sutra.py</code></strong> — 89 rules parse; run against a fixture project it found the mutable default argument, the <code>eval</code>, the swallowed exception, the unencoded <code>open()</code> and the Rust <code>unwrap()</code>; <code>--fail-on high</code> returns exit 1; a clean tree returns 0; JSON output verified.</li><li><strong><code>cm_scan.py</code>, <code>cm_triage.py</code>, <code>cm_unpack.py</code></strong> — as in 1.0: census and smell scan, traceback triage (found <code>src/app.py:12</code>), and a zip containing <code>../../escaped.txt</code> refused with exit 1.</li><li><strong><code>cm_bundle.py</code></strong> — generates <code>ALL-LANGUAGES.md</code> (208 KB, 31,855 words) and <code>--check</code> confirms it is in sync with the per-language files.</li><li><strong>Rust binaries (<code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code>)</strong> — <strong>not compiled</strong>: there is no Rust toolchain in this sandbox and no network path to install one. They are dependency-free and written conservatively, but treat your first <code>cargo build --release</code> as the real test. Where a Rust binary fails to build, the Python twin does the same job (<code>sutra-check</code>&#x27;s twin is <code>sutra.py --check</code>).</li><li><strong>Language references</strong> — written from each language&#x27;s documented semantics and common failure modes. Where a version matters, the file tells you to check the installed tool rather than trust a number in the text.</li></ul>
 <h2 id="licence">Licence</h2>
 <p>Internal use. No warranty. Read a tool&#x27;s source before running it on anything you care about — including these.</p></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

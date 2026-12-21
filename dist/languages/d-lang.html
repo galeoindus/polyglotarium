@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D · Coding Master</title>
+<title>D · Polyglotarium</title>
 <meta name="description" content="D reference: toolchain, idioms, top defects, debugging and review checklist.">
-<meta property="og:title" content="D · Coding Master">
+<meta property="og:title" content="D · Polyglotarium">
 <meta property="og:description" content="D reference: toolchain, idioms, top defects, debugging and review checklist.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -29,30 +29,131 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>D</span></nav>
   <h1>D</h1>
-  <p class="muted">Reference · 5 sections · 2 KB · <code>references/languages/d-lang.md</code></p>
+  <p class="muted">Reference · 11 sections · <code>references/languages/d-lang.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/d-lang.md">edit on GitHub</a></p>
 </section>
+<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm (imperative, OO, generic, range-based) with static typing, templates, compile-time function evaluation; <code>@safe</code>/<code>@trusted</code>/<code>@system</code> memory-safety subset</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native, no VM; conservative garbage collector by default, <code>@nogc</code> / <code>-betterC</code> to opt out</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>dub</code> + <code>dub.json</code> or <code>dub.sdl</code>; compilers <code>dmd</code>, <code>ldc2</code>, <code>gdc</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>dub test</code>, which compiles with <code>-unittest</code> and runs <code>unittest { }</code> blocks</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>D-Scanner via <code>dub lint</code> (<code>--style-check</code>, <code>--syntax-check</code>)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>dfmt</code> (<code>--inplace</code>); configured through <code>.editorconfig</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>dub build --build=debug</code> then gdb or lldb on the binary</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>-profile=gc</code> for allocation sites, <code>-vgc</code> to list GC allocations, <code>perf</code>/<code>callgrind</code> for time</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Statically typed, compiled, C-like syntax with garbage collection (or manual/<code>@nogc</code>), templates, ranges, compile-time function evaluation (CTFE), <code>scope</code> guards for RAII, <code>@safe</code>/<code>@trusted</code>/<code>@system</code> for memory-safety checking. Interoperates with C directly.</p>
-<h2 id="commands">Commands</h2>
-<pre><code class="lang-bash">dub init myapp &amp;&amp; dub build &amp;&amp; dub test
-dmd -O -release -boundscheck=on app.d
-ldc2 -O3 -release app.d
-gdc -O2 app.d
-dub run --build=release</code></pre>
+<p>D is a statically typed, multi-paradigm language with C-like syntax, templates that are compiled rather than erased, compile-time function evaluation, and a memory-safety system expressed in function attributes: code is <code>@system</code> by default and becomes <code>@safe</code> once the compiler can prove no pointer arithmetic, no <code>cast</code> and no uninitialised reads occur, with <code>@trusted</code> as the explicit, auditable bridge. Memory is managed by a conservative, stop-the-world garbage collector that is on by default but can be avoided entirely with <code>@nogc</code>, scope-based RAII and explicit allocators — and dropped altogether with <code>-betterC</code>. Concurrency is deliberately thin in the language: <code>shared</code> data, <code>synchronized</code> blocks, <code>core.thread</code> and <code>std.concurrency</code> message passing, plus <code>std.parallelism</code> for data parallelism. It is built by <code>dub</code> (or by invoking <code>dmd</code>, <code>ldc2</code> or <code>gdc</code> directly) into a native executable or shared library, and it interops with C without a shim — that is its main draw. Today it is used for high-performance services and tooling (vibe.d web services, games and audio engines), as a faster C, and as a compile-time metaprogramming playground; the ecosystem is small, and most teams that adopt it do so for one specific hot component rather than a whole product.</p>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>myapp/
+├── dub.json                # or dub.sdl — package recipe: name, targetType, dependencies
+├── dub.selections.json     # resolved dependency versions — commit it
+├── source/
+│   └── app.d               # default source root; `void main()` lives here
+├── tests/                  # integration tests as a separate dub configuration
+├── views/                  # only for a vibe.d target: templates and static assets
+├── public/                 # only for a vibe.d target: served files
+└── .dub/                   # build cache and fetched packages — never commit</code></pre>
+<p>Beginners put <code>.d</code> files at the repository root, where <code>dub</code> never looks: it compiles <code>sourcePaths</code>, which defaults to <code>source/</code>, so a root-level file is simply not part of the build. The second mistake is mixing <code>dub.json</code> and <code>dub.sdl</code> in one project — <code>dub</code> reads one recipe and the other file becomes a silent source of confusion. The third is leaving <code>dub.selections.json</code> out of version control: it is the lock file, and without it CI resolves whatever versions are newest that day.</p>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code># create a project
+dub init myapp                    # dub.json + source/app.d + .gitignore
+dub init -f sdl -n myapp          # same, with dub.sdl and no interactive prompts
+dub init -t vibe.d mysite         # vibe.d HTTP server skeleton
+cd myapp
+
+# dependencies
+dub add vibe-d                    # adds a dependency to the recipe and fetches it
+dub add vibe-d@~&gt;0.10             # with a version spec
+dub fetch &lt;pkg&gt;                   # explicit fetch into the shared cache
+dub upgrade                       # update to the newest allowed versions
+dub describe                      # resolved build settings, as JSON
+
+# build and run
+dub build                         # debug build
+dub build --build=release         # -O -release -inline
+dub build --build=release-debug   # optimised, with symbols: the profiling build
+dub build --compiler=ldc2 --build=release
+dub run
+dub run -- arg1 arg2              # program args after --
+dub clean
+
+# test, coverage, lint, format
+dub test                          # compiles with -unittest and runs unittest blocks
+dub test --build=unittest-cov     # coverage; writes .lst files next to the sources
+dub lint --style-check            # D-Scanner style checks
+dub lint --syntax-check
+dub run dfmt -- --inplace source/ # format in place
+git diff --exit-code              # dfmt has no --check; this is the CI form of it
+
+# direct compiler use, no dub
+dmd -O -release -boundscheck=safeonly source/app.d
+dmd -i source/app.d               # single file, imports compiled automatically
+ldc2 -O3 -release source/app.d
+gdc -O2 source/app.d
+rdmd source/app.d                 # compile and run in one step
+
+# diagnostics
+dmd -g -debug -checkaction=context source/app.d     # assert messages with operand values
+dmd -verrors=context source/app.d                   # carets under the offending token
+dmd -vgc source/app.d                               # list GC allocations
+dmd -profile=gc source/app.d &amp;&amp; ./app               # allocation profile
+dmd -preview=dip1000 -preview=in -g source/app.d    # scope/escape checking on
+dmd -cov -unittest -main source/app.d &amp;&amp; ./app      # coverage into .lst files
+
+# debug
+dub build --build=debug &amp;&amp; gdb ./myapp</code></pre>
+<p>A recipe and a test, since D puts both in the source tree:</p>
+<pre><code>// dub.sdl — the fields that actually change behaviour
+name &quot;myapp&quot;
+description &quot;A minimal D application.&quot;
+authors &quot;You&quot;
+targetType &quot;executable&quot;
+mainSourceFile &quot;source/app.d&quot;
+dependency &quot;vibe-d&quot; version=&quot;~&gt;0.10.0&quot;
+dflags &quot;-preview=dip1000&quot; &quot;-preview=in&quot;</code></pre>
+<pre><code>// source/app.d — contracts, a unittest block, and @safe in one place
+import std.exception : assertThrown;
+
+@safe:
+
+int div(int a, int b)
+in (b != 0, &quot;division by zero&quot;)
+out (r; r * b &lt;= a)
+{
+    return a / b;
+}
+
+unittest
+{
+    assert(div(6, 3) == 2);
+    assertThrown!Error(div(1, 0));
+}</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li>Write <code>@safe</code> by default and let <code>@trusted</code> be rare and commented. The compiler&#x27;s proof is the only memory-safety guarantee you have, and every blanket <code>@trusted</code> on a module deletes it.</li><li>Treat a slice as a view, never as a copy. <code>arr[1 .. $]</code> aliases <code>arr</code>; <code>.dup</code> (or <code>.idup</code> for immutable) is what makes it independent, and forgetting it is the most common logic bug in D.</li><li>Use <code>scope(exit)</code> / <code>scope(success)</code> / <code>scope(failure)</code> for cleanup instead of a <code>try</code>/<code>finally</code> at the end of a long function; they run on every exit path, including exceptions and <code>return</code>.</li><li>Prefer ranges and <code>std.algorithm</code> pipelines to index loops: <code>arr.filter!(a =&gt; a.active).map!(a =&gt; a.id).array</code> is lazy until <code>.array</code>, so it allocates once, not per step.</li><li>Put <code>unittest</code> blocks next to the code they test. They compile out of release builds, run under <code>dub test</code>, and cost nothing at runtime.</li><li>Use <code>in</code>/<code>out</code>/<code>invariant</code> contracts for <em>internal</em> invariants only; they are stripped by <code>-release</code>, so they are not input validation.</li><li>Reach for <code>static if</code>, <code>__traits</code> and <code>mixin</code> instead of runtime reflection: template instantiation is the dispatch mechanism, and it costs nothing at run time.</li><li>Use <code>final switch</code> on an enum so a missing case is a compile error rather than a silently skipped branch.</li><li>Distinguish <code>Nullable!T</code> (for structs) from class references, which are already nullable — and check class references explicitly, since a null dereference is a segfault, not an exception.</li><li>Iterate with <code>foreach (ref x; arr)</code> when you intend to mutate, and <code>foreach (x; arr)</code> when you do not; the difference is a copy per element.</li><li>Build strings with <code>Appender!string</code> or <code>std.array.appender</code>; <code>a ~ b ~ c</code> in a loop reallocates and re-copies the whole string each time.</li><li>Mark latency-critical code <code>@nogc</code> early. It is far cheaper to keep a function allocation-free from the start than to retrofit it after the collector shows up in your tail latency.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Array slice aliasing</td><td>changing a slice changes the original</td><td><code>.dup</code> for an independent copy</td></tr><tr><td>Bounds error</td><td><code>RangeError</code> (only in safe builds)</td><td><code>-boundscheck=on</code> in tests, <code>@safe</code> where possible</td></tr><tr><td><code>@system</code> code untested</td><td>memory corruption</td><td>mark <code>@safe</code> by default; isolate <code>@system</code> with a comment</td></tr><tr><td>GC pause in a realtime path</td><td>latency spike</td><td><code>@nogc</code>, <code>-betterC</code>, or manual allocators</td></tr><tr><td>Template bloat</td><td>huge binaries</td><td><code>-release</code>, watch with <code>-vtemplates</code></td></tr><tr><td>Integer overflow</td><td>wraps in release</td><td><code>-checkaction=context</code> in debug, explicit <code>checked</code> logic</td></tr><tr><td><code>null</code> deref on a class reference</td><td>segfault</td><td>check, or use a struct + <code>Nullable</code></td></tr><tr><td>Range invalidation</td><td>wrong data after mutation</td><td>don&#x27;t mutate a container while iterating it</td></tr><tr><td>Dangling pointer from a slice of a local</td><td>garbage</td><td><code>dup</code>, or return an owned array</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Slice aliasing</td><td>mutating a &quot;copy&quot; changes the original array</td><td><code>.dup</code> at the boundary; document ownership</td></tr><tr><td>Bounds checks off in release</td><td>silent out-of-bounds read in <code>@system</code> code, or garbage output</td><td><code>-boundscheck=safeonly</code> (the release default) plus <code>@safe</code> where it matters</td></tr><tr><td><code>@trusted</code> applied to make code compile</td><td>real memory unsafety, and the audit trail says otherwise</td><td>keep <code>@trusted</code> to a single small function with a stated invariant</td></tr><tr><td>Null class reference dereferenced</td><td>segfault with no message</td><td>check before use, or <code>-check=nullderef=on</code> while hunting</td></tr><tr><td><code>assert</code> or contracts used as validation</td><td>checks vanish in <code>-release</code>, bad input reaches the logic</td><td>validate input explicitly; keep asserts for invariants</td></tr><tr><td>Struct passed by value and mutated in the callee</td><td>the caller&#x27;s struct is unchanged</td><td>return the modified struct, or pass <code>ref</code></td></tr><tr><td>Closure created in a loop</td><td>every closure captures the same loop variable; plus one allocation per iteration</td><td>capture a copy (<code>foreach (i; 0 .. n) { auto j = i; ... }</code>) or hoist the closure</td></tr><tr><td><code>~</code> string concatenation in a loop</td><td>quadratic time and heavy GC pressure</td><td><code>Appender!string</code>, <code>reserve</code>, then <code>.data</code></td></tr><tr><td>Appending to an array while holding a slice of it</td><td>the slice points into freed memory after reallocation</td><td>reserve capacity first, or collect into a separate array</td></tr><tr><td><code>cast</code> to <code>immutable</code> or <code>shared</code> and then mutate</td><td>undefined behaviour; strings are interned and shared</td><td>use <code>idup</code>/<code>to!string</code>, or keep a single owner</td></tr><tr><td>Range over a temporary</td><td>the range outlives the data it points at</td><td><code>.array</code> the result (which copies), or bind the container to a named variable first</td></tr><tr><td>GC allocation inside a <code>@nogc</code> function</td><td>compile error, and the usual &quot;fix&quot; is deleting <code>@nogc</code></td><td>find the allocation with <code>-vgc</code>, then use <code>Appender</code>, <code>scope</code> buffers or a custom allocator</td></tr><tr><td>Integer overflow</td><td>wraps silently and produces a plausible wrong answer</td><td>use <code>core.checkedint</code> or widen the type</td></tr><tr><td><code>__gshared</code> used for per-thread state</td><td>data races that only appear under load</td><td><code>shared</code> + <code>synchronized</code>, or <code>static</code> thread-local</td></tr><tr><td><code>catch (Exception)</code> treated as a catch-all</td><td>an <code>Error</code> (assert, range error, out of memory) is not an <code>Exception</code>, so it escapes and terminates the process</td><td>catch <code>Exception</code> for recoverable failures; treat <code>Error</code> as a bug and let it kill the program</td></tr><tr><td><code>switch</code> over an enum without <code>final</code></td><td>a new enum member silently does nothing</td><td><code>final switch</code>, so adding a member fails the build</td></tr><tr><td>Template-heavy code</td><td>minutes-long compiles and large binaries</td><td><code>-vtemplates</code> to see instantiation counts; move logic out of templates</td></tr><tr><td><code>dub.selections.json</code> not committed</td><td>CI resolves different dependency versions than the developer</td><td>commit the lock file</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Build with <code>-g -debug</code> and use <code>gdb</code>/<code>ddd</code>; <code>-checkaction=context</code> turns contract failures into readable messages. <code>@safe</code> catches most memory errors at compile time. <code>dub test</code> with bounds checks on. <code>pragma(msg, ...)</code> and <code>static assert</code> for compile-time inspection; <code>writeln</code> for runtime. <code>-profile=gc</code> shows allocation hot spots.</p>
+<p><code>dub build --build=debug</code> gives you <code>-g -debug</code>, which is what gdb and lldb need. Attach with <code>gdb ./myapp</code> (or <code>gdb --args ./myapp arg1</code>), <code>break source/app.d:42</code> or <code>break mymodule.myfunc</code>, then <code>run</code>, <code>bt</code>, <code>frame N</code>, <code>info locals</code>. D&#x27;s symbols are mangled but gdb understands them, so <code>p someVar</code> and <code>p *somePtr</code> work; <code>-gs</code> forces stack frames even in optimised builds, at a small cost. On Windows, <code>-gc</code> emits C-compatible debug info that the Visual Studio debugger and windbg can read.</p>
+<p>An uncaught exception prints a header line naming the type, the file and the line, then a trace: <code>core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3</code>. The first line is the real information — exception type, source location, and for <code>RangeError</code> the actual index and length, which usually tells you which assumption was wrong without any further debugging. Frames marked <code>??</code> have no debug info; rebuild with <code>-g</code> (and without <code>-release</code>) to resolve them.</p>
+<pre><code>dub build --build=debug &amp;&amp; gdb ./myapp        # symbols, then bt on the crash
+dmd -g -debug -checkaction=context app.d      # assert failures print the operand values
+dmd -verrors=context app.d                    # compiler carets under the exact token
+dmd -vgc app.d                                # every implicit GC allocation, per line
+dmd -profile=gc app.d &amp;&amp; ./app                # allocation hot spots with call sites
+dub test --build=unittest-cov &amp;&amp; cat source/*.lst   # line coverage, annotated
+dmd -cov -unittest -main app.d &amp;&amp; ./app       # same, without dub
+# compile-time inspection: pragma(msg, typeof(x)); static assert(false, &quot;here&quot;);</code></pre>
+<p>Three tells that identify the usual culprit: a <code>RangeError</code> with a plausible index and a shorter-than-expected length means a slice or a <code>$</code>-relative bound computed against the wrong container; a crash that only happens with <code>-release</code> means a check was stripped (assert, contract, or bounds check in <code>@system</code> code) or an integer now wraps; and corruption that only appears when a <code>@trusted</code> function is on the path means a <code>cast</code>, an <code>assumeUnique</code>, or a slice that outlived its owner.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3</code></td><td>an index or slice bound is wrong</td><td>fix the bound; keep <code>@safe</code> so this stays a throw and not a read of garbage</td></tr><tr><td><code>core.exception.AssertError@source/app.d(7): unittest failure</code></td><td>a <code>unittest</code> block&#x27;s <code>assert</code> failed</td><td>the message is empty by default; add a string or use <code>-checkaction=context</code></td></tr><tr><td><code>object.Exception@source/app.d(20): my message</code></td><td>an uncaught exception terminated the program</td><td>catch it, or fix the condition; the header line gives the throw site</td></tr><tr><td><code>core.exception.InvalidMemoryOperationError@(0): Invalid memory operation</code></td><td>the GC was used while the GC was running, usually from a destructor</td><td>move allocation out of destructors, or use <code>@nogc</code> there</td></tr><tr><td><code>Error: cannot implicitly convert expression ... of type int to string</code></td><td>D never converts implicitly between unrelated types</td><td><code>to!string(x)</code> from <code>std.conv</code>, or an explicit cast for a numeric conversion</td></tr><tr><td><code>Error: undefined identifier &#x27;foo&#x27;</code></td><td>missing import, or a name that is not in scope</td><td>add the <code>import</code>, or qualify it</td></tr><tr><td><code>Error: no property &#x27;bar&#x27; for type &#x27;Foo&#x27;</code></td><td>the member does not exist, or the type is a pointer to it</td><td>check the type: <code>typeof(x)</code> via <code>pragma(msg)</code> is the fast answer</td></tr><tr><td><code>Error: function &#x27;foo&#x27; is not callable using argument types (int)</code></td><td>no overload matches, usually an implicit-conversion assumption</td><td>convert at the call site with <code>to!T</code></td></tr><tr><td><code>Error: template instance foo!int does not match template declaration</code></td><td>the constraint on the template rejects the type</td><td>read the constraint; the failing <code>static if</code> is the reason</td></tr><tr><td><code>Error: @safe function &#x27;f&#x27; cannot call @system function &#x27;g&#x27;</code></td><td>an unsafe operation reached <code>@safe</code> code</td><td>isolate it in a small <code>@trusted</code> wrapper with a stated reason</td></tr><tr><td><code>Error: scope variable &#x27;x&#x27; may not be returned</code></td><td>DIP1000 escape analysis: a <code>scope</code> reference outlives its owner</td><td>return an owned copy, or drop <code>scope</code> and accept the GC</td></tr><tr><td><code>Error: module &#x27;std.foo&#x27; is in file &#x27;std/foo.d&#x27; which cannot be read</code></td><td>the import path is wrong or a dependency is missing</td><td>fix the <code>-I</code> paths, or <code>dub add</code> the package</td></tr><tr><td><code>Error: static assert &quot;...&quot; is false</code></td><td>a compile-time check in a template or a library rejected the instantiation</td><td>read the message; it is written for exactly this case</td></tr><tr><td><code>Deprecation: ...</code></td><td>the feature still works but is scheduled for removal</td><td>fix it now; <code>-de</code> turns deprecations into errors so CI notices</td></tr></tbody></table></div>
+<h2 id="performance">Performance</h2>
+<p>The cost in D is mostly allocation and instantiation. Every closure, <code>~</code>, <code>array</code>, <code>to!string</code> and <code>format</code> allocates through the collector, and a stop-the-world pause in the wrong place is what shows up as tail latency; separately, templates that instantiate per type inflate compile time and binary size, which people often mistake for a runtime problem.</p>
+<p>Measure in this order: build with <code>--build=release-debug</code> so the profile has symbols, then <code>perf record -g ./myapp</code> for time or <code>-profile=gc</code> for allocation sites; <code>-vgc</code> lists every implicit GC allocation per line and is the fastest way to find the one in a hot loop. Never benchmark a debug build — the difference is routinely 3-10x.</p>
+<p>Wins, in the order they usually pay: build with <code>-release -O -inline</code> (or <code>ldc2 -O3</code>, which optimises better than <code>dmd</code>); remove allocations from hot loops with <code>Appender</code>, <code>reserve</code> and preallocated buffers; mark the hot path <code>@nogc</code> so the compiler enforces it; avoid <code>format</code>/<code>to!string</code> in loops (they allocate and parse); pass large structs by <code>ref</code> instead of by value; batch IO through a buffered writer rather than many small writes; and use <code>std.parallelism</code> for data-parallel work instead of hand-rolled threads.</p>
+<p>A common waste of time is adding <code>-O3 -inline</code> and expecting a win on a program whose profile is dominated by GC allocation. The optimiser cannot remove the collector&#x27;s work, and the same code often gets faster from a single <code>Appender</code> substitution than from every flag combined.</p>
+<h2 id="security">Security</h2>
+<ul><li><strong>Blanket <code>@trusted</code>.</strong> A module-level <code>@trusted:</code> is how memory-unsafe code enters a codebase that believes it is <code>@safe</code>. Keep <code>@trusted</code> to one function, one invariant, one comment — that is the entire value of the attribute system.</li><li><strong><code>@system</code> C-interop code.</strong> <code>strcpy</code>, <code>sprintf</code> and fixed-size buffers are the classic D breach vector precisely because D makes calling C easy. Prefer <code>std.string</code>/<code>std.format</code> on D arrays, and bounds-check anything that crosses into C.</li><li><strong>SQL built by concatenation.</strong> D has no compile-time query type to stop you. Use the driver&#x27;s placeholders (<code>?</code> in <code>mysql-native</code>/<code>vibe.db</code>) and never interpolate.</li><li><strong>Casts that break immutability.</strong> <code>cast(string)</code> or <code>assumeUnique</code> on data that is still shared with another reference lets a later write corrupt interned strings or another thread&#x27;s view. Use <code>idup</code> and give one owner.</li><li><strong>Shell injection.</strong> <code>executeShell(&quot;cmd &quot; ~ userInput)</code> parses the value as shell syntax. Use <code>std.process.execute</code> with an argv array so nothing is re-parsed.</li><li><strong><code>= void</code> initialisation.</strong> Marking a buffer <code>= void</code> leaves whatever was on the stack or heap in it; if it is written out before being fully filled, that is an information leak. Initialise, or prove the fill covers the whole buffer.</li><li><strong>Validation that disappears in release.</strong> Assertions and contracts are stripped by <code>-release</code>, so any input check written as an <code>assert</code> is absent in production. Validate explicitly and return an error.</li><li><strong>Non-cryptographic randomness for tokens.</strong> <code>std.random</code>&#x27;s generators are statistically good and cryptographically useless. Use the OS entropy source for anything security-relevant.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li><code>@safe</code> by default; every <code>@system</code> block justified in a comment.</li><li>Bounds checks on in tests, and <code>@nogc</code> where latency matters.</li><li>Slices duplicated before mutation crosses a boundary.</li><li><code>scope(exit)</code>/<code>scope(failure)</code> used instead of manual cleanup.</li><li>Contracts (<code>in</code>/<code>out</code>/<code>invariant</code>) on public functions.</li><li><code>dub test</code> green; no compiler deprecations.</li></ol></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+<ol><li><code>@trusted</code> appears only on small functions, each with a stated invariant; nothing is blanket-<code>@trusted</code>.</li><li>Every slice that escapes a function is <code>.dup</code>ed or documented as a view.</li><li>No <code>assert</code> or contract is doing input validation — those checks do not survive a release build.</li><li><code>final switch</code> on enums; no <code>switch</code> that silently skips a new member.</li><li><code>@nogc</code> (or a stated reason not to have it) on the latency-critical path, and <code>-vgc</code> is clean there.</li><li><code>scope(exit)</code>/<code>scope(failure)</code> handle cleanup instead of duplicated code on each return path.</li><li>Closures inside loops capture a copy; no per-iteration allocation in a hot path.</li><li><code>dub test</code> is green and the new <code>unittest</code> blocks cover the failure path, not only the success path.</li><li><code>-boundscheck=safeonly</code> (or stricter) for the release build; nothing relies on a stripped check.</li><li><code>dub lint --style-check</code> is clean on the changed files, and <code>dfmt</code> leaves no diff.</li><li><code>dub.selections.json</code> is committed and unchanged by the build.</li><li>The change has been built and run with <code>--build=release</code>, not only in debug.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a></aside>
 </section>
 <section class="wrap block"><nav class="pager"><a class="prev" href="cuda-opencl.html">← CUDA / OpenCL</a><a class="next" href="dart-flutter.html">Dart / Flutter →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

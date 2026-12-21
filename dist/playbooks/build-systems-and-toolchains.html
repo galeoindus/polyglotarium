@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build Systems and Toolchains · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="Build Systems and Toolchains · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>Build Systems and Toolchains · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Build Systems and Toolchains · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -30,12 +30,12 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Build Systems and Toolchains</span></nav>
   <h1>Build Systems and Toolchains</h1>
   <p class="lede">Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed order.</p>
-  <p class="muted"><code>references/core/build-systems-and-toolchains.md</code></p>
+  <p class="muted"><code>references/core/build-systems-and-toolchains.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/build-systems-and-toolchains.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
   <div class="doc-body"><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed order.</p>
 <h2 id="the-build-systems-per-ecosystem">The build systems, per ecosystem</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Ecosystem</th><th>Build / package</th><th>Manifest</th><th>Lockfile</th><th>Run tests</th></tr></thead><tbody><tr><td>Python</td><td>pip, uv, poetry, hatch</td><td><code>pyproject.toml</code>, <code>requirements.txt</code></td><td><code>uv.lock</code>, <code>poetry.lock</code>, <code>requirements.lock</code></td><td><code>pytest</code></td></tr><tr><td>Rust</td><td>cargo</td><td><code>Cargo.toml</code></td><td><code>Cargo.lock</code></td><td><code>cargo test</code></td></tr><tr><td>Node</td><td>npm, pnpm, yarn, bun</td><td><code>package.json</code></td><td><code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code></td><td><code>npm test</code></td></tr><tr><td>Java</td><td>maven, gradle</td><td><code>pom.xml</code>, <code>build.gradle(.kts)</code></td><td>(none by default)</td><td><code>mvn test</code>, <code>gradle test</code></td></tr><tr><td>C#</td><td>msbuild, dotnet</td><td><code><em>.csproj</code>, <code></em>.sln</code>, <code>Directory.Build.props</code></td><td><code>packages.lock.json</code></td><td><code>dotnet test</code></td></tr><tr><td>C/C++</td><td>make, cmake, meson, bazel, autotools</td><td><code>Makefile</code>, <code>CMakeLists.txt</code>, <code>meson.build</code>, <code>BUILD</code></td><td>(none)</td><td><code>ctest</code>, <code>meson test</code></td></tr><tr><td>Go</td><td>go tool</td><td><code>go.mod</code></td><td><code>go.sum</code></td><td><code>go test ./...</code></td></tr><tr><td>Kotlin</td><td>gradle</td><td><code>build.gradle.kts</code></td><td><code>gradle.lockfile</code></td><td><code>gradle test</code></td></tr><tr><td>Swift</td><td>swiftpm, xcodebuild</td><td><code>Package.swift</code>, <code>*.xcodeproj</code></td><td><code>Package.resolved</code></td><td><code>swift test</code></td></tr><tr><td>Ruby</td><td>bundler</td><td><code>Gemfile</code>, <code>*.gemspec</code></td><td><code>Gemfile.lock</code></td><td><code>rspec</code></td></tr><tr><td>PHP</td><td>composer</td><td><code>composer.json</code></td><td><code>composer.lock</code></td><td><code>phpunit</code></td></tr><tr><td>Elixir</td><td>mix</td><td><code>mix.exs</code></td><td><code>mix.lock</code></td><td><code>mix test</code></td></tr><tr><td>Dart</td><td>pub</td><td><code>pubspec.yaml</code></td><td><code>pubspec.lock</code></td><td><code>dart test</code></td></tr><tr><td>Scala</td><td>sbt, mill</td><td><code>build.sbt</code></td><td>(none)</td><td><code>sbt test</code></td></tr><tr><td>Haskell</td><td>cabal, stack</td><td><code>*.cabal</code>, <code>stack.yaml</code></td><td><code>cabal.project.freeze</code>, <code>stack.lock</code></td><td><code>cabal test</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Ecosystem</th><th>Build / package</th><th>Manifest</th><th>Lockfile</th><th>Run tests</th></tr></thead><tbody><tr><td>Python</td><td>pip, uv, poetry, hatch</td><td><code>pyproject.toml</code>, <code>requirements.txt</code></td><td><code>uv.lock</code>, <code>poetry.lock</code>, <code>requirements.lock</code></td><td><code>pytest</code></td></tr><tr><td>Rust</td><td>cargo</td><td><code>Cargo.toml</code></td><td><code>Cargo.lock</code></td><td><code>cargo test</code></td></tr><tr><td>Node</td><td>npm, pnpm, yarn, bun</td><td><code>package.json</code></td><td><code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code></td><td><code>npm test</code></td></tr><tr><td>Java</td><td>maven, gradle</td><td><code>pom.xml</code>, <code>build.gradle(.kts)</code></td><td>(none by default)</td><td><code>mvn test</code>, <code>gradle test</code></td></tr><tr><td>C#</td><td>msbuild, dotnet</td><td><code>*.csproj</code>, <code>*.sln</code>, <code>Directory.Build.props</code></td><td><code>packages.lock.json</code></td><td><code>dotnet test</code></td></tr><tr><td>C/C++</td><td>make, cmake, meson, bazel, autotools</td><td><code>Makefile</code>, <code>CMakeLists.txt</code>, <code>meson.build</code>, <code>BUILD</code></td><td>(none)</td><td><code>ctest</code>, <code>meson test</code></td></tr><tr><td>Go</td><td>go tool</td><td><code>go.mod</code></td><td><code>go.sum</code></td><td><code>go test ./...</code></td></tr><tr><td>Kotlin</td><td>gradle</td><td><code>build.gradle.kts</code></td><td><code>gradle.lockfile</code></td><td><code>gradle test</code></td></tr><tr><td>Swift</td><td>swiftpm, xcodebuild</td><td><code>Package.swift</code>, <code>*.xcodeproj</code></td><td><code>Package.resolved</code></td><td><code>swift test</code></td></tr><tr><td>Ruby</td><td>bundler</td><td><code>Gemfile</code>, <code>*.gemspec</code></td><td><code>Gemfile.lock</code></td><td><code>rspec</code></td></tr><tr><td>PHP</td><td>composer</td><td><code>composer.json</code></td><td><code>composer.lock</code></td><td><code>phpunit</code></td></tr><tr><td>Elixir</td><td>mix</td><td><code>mix.exs</code></td><td><code>mix.lock</code></td><td><code>mix test</code></td></tr><tr><td>Dart</td><td>pub</td><td><code>pubspec.yaml</code></td><td><code>pubspec.lock</code></td><td><code>dart test</code></td></tr><tr><td>Scala</td><td>sbt, mill</td><td><code>build.sbt</code></td><td>(none)</td><td><code>sbt test</code></td></tr><tr><td>Haskell</td><td>cabal, stack</td><td><code>*.cabal</code>, <code>stack.yaml</code></td><td><code>cabal.project.freeze</code>, <code>stack.lock</code></td><td><code>cabal test</code></td></tr></tbody></table></div>
 <p><strong>Always use the project&#x27;s own command.</strong> If a <code>Makefile</code> has <code>make dev</code>, that is the run command, not <code>npm run dev</code>.</p>
 <h2 id="the-diagnosis-ladder">The diagnosis ladder</h2>
 <p>Work top to bottom; each step rules out a whole class.</p>
@@ -50,11 +50,11 @@
 <h3 id="1-read-the-first-error">1. Read the first error</h3>
 <p>Compilers cascade. One missing import produces forty errors, the first of which is the real one. Same for linker errors (the first undefined symbol is the cause), TypeScript (the first type error usually explains the rest), and C++ templates (the <em>instantiation</em> line names the real type).</p>
 <h3 id="2-toolchain-version">2. Toolchain version</h3>
-<pre><code class="lang-bash">node -v ; npm -v ; python --version ; rustc --version ; go version
+<pre><code>node -v ; npm -v ; python --version ; rustc --version ; go version
 java -version ; dotnet --info ; ruby -v ; php -v ; gcc --version ; cmake --version</code></pre>
 <p>Look for the project&#x27;s pin: <code>.nvmrc</code>, <code>.tool-versions</code>, <code>rust-toolchain.toml</code>, <code>.python-version</code>, <code>global.json</code>, <code>engines</code> in <code>package.json</code>, <code>&lt;TargetFramework&gt;</code> in a csproj, <code>sourceCompatibility</code> in gradle. A mismatch explains an enormous share of &quot;works on my machine&quot;.</p>
 <h3 id="3-dependencies">3. Dependencies</h3>
-<pre><code class="lang-bash">rm -rf node_modules &amp;&amp; npm ci                 # ci = from the lockfile, deterministic
+<pre><code>rm -rf node_modules &amp;&amp; npm ci                 # ci = from the lockfile, deterministic
 python -m venv .venv &amp;&amp; pip install -r requirements.txt --no-cache-dir
 cargo build --locked
 go mod download &amp;&amp; go mod verify
@@ -63,7 +63,7 @@ dotnet restore --force</code></pre>
 <p>&quot;No matching version found&quot; / &quot;unable to resolve dependency&quot; is a registry, version-range or network problem, not a code problem. Check the registry reachable, the proxy settings, and whether the lockfile is consistent with the manifest.</p>
 <h3 id="4-caches">4. Caches</h3>
 <p>The single most common cause of &quot;it built fine yesterday&quot;.</p>
-<pre><code class="lang-bash">cargo clean            # Rust
+<pre><code>cargo clean            # Rust
 npm cache clean --force; rm -rf node_modules .next dist
 go clean -modcache -cache
 mvn clean; gradle clean --refresh-dependencies
@@ -91,7 +91,7 @@ pip cache purge</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

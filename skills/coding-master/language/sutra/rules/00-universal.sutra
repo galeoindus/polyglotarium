@@ -40,6 +40,7 @@ rule cleartext_endpoint {
   message "A cleartext http:// endpoint is hardcoded."
   fix "Use https://. If this is a local dev server, keep it behind a config flag."
   when line matches /["']http:\/\/(?!localhost|127\.0\.0\.1)/
+  unless line matches /(w3\.org|xmlns|schema\.org|example\.com|localhost|127\.0\.0\.1|0\.0\.0\.0)/
 }
 
 rule debug_output_left {

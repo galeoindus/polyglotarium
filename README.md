@@ -1,8 +1,8 @@
-# Coding Master
+# Polyglotarium
 
-**One skill for every coding turn.** Write it, read it, break it, fix it, review it, port it — or open a stranger's archive or APK and tell the author exactly what is wrong and what to change.
+**A coding knowledge library, built around the Coding Master skill.** Write it, read it, break it, fix it, review it, port it — or open a stranger's archive or APK and tell the author exactly what is wrong and what to change.
 
-This repository holds the skill pack and the static site generated from it.
+This repository holds the skill pack and the static site generated from it. The site is titled Polyglotarium; the pack inside it is Coding Master.
 
 - **Site:** https://polyglotarium.pages.dev
 - **Skill version:** 2.0.0 · **Repository release:** 7.0.0
@@ -37,6 +37,14 @@ python3 tools/build_site.py            # writes dist/
 python3 -m unittest discover -s tests  # pack + build checks
 python3 -m http.server 8000 --directory dist
 ```
+
+## Check everything before you push
+
+```bash
+python3 tools/check.py
+```
+
+That runs the tests, the site build, the Sutra rule grammar, and a defect scan of this repository's own code with the skill's own rules — failing on any high-severity finding. CI runs the same command on every push and pull request, so a defect in this repo is caught by the rules this repo ships.
 
 The builder is defensive: a missing or malformed reference renders as an empty state on that page instead of failing the build, so editing one file can never take the site down.
 

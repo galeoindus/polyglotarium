@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sutra · Coding Master</title>
+<title>Sutra · Polyglotarium</title>
 <meta name="description" content="Sutra: 89 defect rules with severity, message and fix.">
-<meta property="og:title" content="Sutra · Coding Master">
+<meta property="og:title" content="Sutra · Polyglotarium">
 <meta property="og:description" content="Sutra: 89 defect rules with severity, message and fix.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/" class="on">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -49,6 +49,9 @@
 </section>
 <section class="wrap block">
   <h2>The rules</h2>
+  <p class="block-lede">Filter by rule name, message or language.</p>
+  <input class="filter" id="ruleFilter" type="search" placeholder="Filter the 89 rules…" autocomplete="off">
+  <p class="empty" id="ruleEmpty" hidden>No rule matches that filter.</p>
   <div class="modules">
 <article class="module">
   <header class="module-head">
@@ -144,12 +147,10 @@
   <h1>Sutra — a language for describing defects</h1>
 <p><strong>Sutra</strong> (सूत्र, &quot;thread&quot; — the aphorism that holds a system together) is a small declarative language for writing down what a defect <em>looks like</em> in source code, so a checker can find it, explain it, and tell the author how to fix it.</p>
 <p>It exists because a config file stops being expressive at exactly the point where defect rules start to matter. A TSV of substrings can say &quot;this line contains <code>except:</code>&quot;. It cannot say &quot;this line calls <code>requests.get</code> and the same line does not pass a <code>timeout</code>&quot;, or &quot;this file has more than ten TODOs&quot;, or &quot;this rule applies to Python and Ruby but not to C&quot;. Those are the rules that catch real defects. So: a real grammar, a real evaluator, and a one-screen spec.</p>
-<ul><li>Specification version: 1.0</li><li>Reference implementation: <code>scripts/py/sutra.py</code> (Python 3.9+, standard library only)</li><li>Rust tooling: <code>tools/rust/src/bin/sutra_check.rs</code> (std-only Rust) — a full grammar checker for</li></ul>
-<p>rule files, not a rule runner. Running rules is the reference implementation&#x27;s job; see §9.</p>
-<ul><li>Rule libraries: <code>rules/*.sutra</code></li></ul>
+<ul><li>Specification version: 1.0</li><li>Reference implementation: <code>scripts/py/sutra.py</code> (Python 3.9+, standard library only)</li><li>Rust tooling: <code>tools/rust/src/bin/sutra_check.rs</code> (std-only Rust) — a full grammar checker for rule files, not a rule runner. Running rules is the reference implementation&#x27;s job; see §9.</li><li>Rule libraries: <code>rules/*.sutra</code></li></ul>
 <hr>
 <h2 id="1-a-complete-program">1. A complete program</h2>
-<pre><code class="lang-sutra"># rules/python.sutra
+<pre><code># rules/python.sutra
 severity high
 language python
 
@@ -171,7 +172,7 @@ rule http_without_timeout {
 <div class="table-wrap"><table class="grid"><thead><tr><th>Token</th><th>Form</th></tr></thead><tbody><tr><td>Comment</td><td><code>#</code> to end of line</td></tr><tr><td>Identifier</td><td><code>[A-Za-z_][A-Za-z0-9_]*</code></td></tr><tr><td>String</td><td><code>&quot;...&quot;</code> with <code>\&quot;</code> and <code>\\</code> escapes</td></tr><tr><td>Regex</td><td><code>/.../</code> with <code>\/</code> escape, optional trailing <code>i</code> for case-insensitive: <code>/foo/i</code></td></tr><tr><td>Number</td><td><code>[0-9]+</code></td></tr><tr><td>Keyword</td><td><code>rule</code> <code>when</code> <code>unless</code> <code>and</code> <code>or</code> <code>not</code> <code>contains</code> <code>matches</code> <code>starts</code> <code>with</code> <code>ends</code> <code>count</code> <code>line</code> <code>file</code> <code>path</code> <code>text</code></td></tr><tr><td>Punctuation</td><td><code>{</code> <code>}</code> <code>(</code> <code>)</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> <code>==</code> <code>!=</code></td></tr></tbody></table></div>
 <p>Newlines are not significant. A rule ends at its closing <code>}</code>.</p>
 <h2 id="3-grammar">3. Grammar</h2>
-<pre><code class="lang-ebnf">program     = { statement } ;
+<pre><code>program     = { statement } ;
 statement   = rule | property ;
 
 rule        = &quot;rule&quot; IDENT &quot;{&quot; { property } predicate &quot;}&quot; ;
@@ -209,7 +210,7 @@ compare     = &quot;&lt;&quot; | &quot;&gt;&quot; | &quot;&lt;=&quot; | &quot;&g
 <p>Program-level <code>language</code> and <code>severity</code> set defaults for every rule that follows. A rule-level property always wins.</p>
 <h2 id="7-output">7. Output</h2>
 <p>Each match produces one finding:</p>
-<pre><code class="lang-json">{
+<pre><code>{
   &quot;rule&quot;: &quot;http_without_timeout&quot;,
   &quot;severity&quot;: &quot;high&quot;,
   &quot;language&quot;: &quot;python&quot;,
@@ -222,7 +223,7 @@ compare     = &quot;&lt;&quot; | &quot;&gt;&quot; | &quot;&lt;=&quot; | &quot;&g
 <p>The report groups findings by severity, then by file, and ends with the fixes — because the point of the tool is that the reader knows what to change.</p>
 <h2 id="8-worked-examples">8. Worked examples</h2>
 <p><strong>A rule that needs a second condition</strong> (the common case — a pattern that is only a defect in a context):</p>
-<pre><code class="lang-sutra">rule sql_string_built {
+<pre><code>rule sql_string_built {
   language python
   severity high
   message &quot;SQL built by string concatenation is an injection site.&quot;
@@ -231,14 +232,14 @@ compare     = &quot;&lt;&quot; | &quot;&gt;&quot; | &quot;&lt;=&quot; | &quot;&g
   and   line contains &quot;SELECT&quot;
 }</code></pre>
 <p><strong>A rule over the whole file</strong> (a structural smell no single line shows):</p>
-<pre><code class="lang-sutra">rule file_too_large {
+<pre><code>rule file_too_large {
   severity low
   message &quot;This file is over 1,500 lines — hard to review, hard to test.&quot;
   fix &quot;Split it by responsibility; extract the services it already implies.&quot;
   when count matches /\n/ &gt; 1500
 }</code></pre>
 <p><strong>A rule that excludes generated code:</strong></p>
-<pre><code class="lang-sutra">rule no_debug_print {
+<pre><code>rule no_debug_print {
   language &quot;*&quot;
   severity low
   message &quot;Debug output left in.&quot;
@@ -257,7 +258,7 @@ compare     = &quot;&lt;&quot; | &quot;&gt;&quot; | &quot;&lt;=&quot; | &quot;&g
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

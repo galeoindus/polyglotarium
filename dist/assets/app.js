@@ -24,6 +24,23 @@
       if(empty)empty.hidden=shown>0;
     });
   }
+  var ruleFilter=document.getElementById('ruleFilter');
+  if(ruleFilter){
+    var rows=[].slice.call(document.querySelectorAll('table.rules tbody tr'));
+    var ruleEmpty=document.getElementById('ruleEmpty');
+    ruleFilter.addEventListener('input',function(){
+      var q=ruleFilter.value.trim().toLowerCase(),shown=0;
+      rows.forEach(function(r){
+        var hit=r.textContent.toLowerCase().indexOf(q)>-1;
+        r.style.display=hit?'':'none'; if(hit)shown++;
+      });
+      if(ruleEmpty)ruleEmpty.hidden=shown>0;
+      document.querySelectorAll('.modules .module').forEach(function(m){
+        var any=[].slice.call(m.querySelectorAll('tbody tr')).some(function(r){return r.style.display!=='none'});
+        m.style.display=any?'':'none';
+      });
+    });
+  }
   var panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput'),list=document.getElementById('searchResults');
   var index=null;
   var depth=(location.pathname.match(/\//g)||[]).length;

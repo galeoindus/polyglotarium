@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SKILL.md · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="SKILL.md · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>SKILL.md · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="SKILL.md · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
@@ -35,9 +35,7 @@
 <p>Most failed coding turns fail the same three ways: the code was written against an imagined API instead of the real one, the fix was verified by something that cannot see the user&#x27;s problem, and the reply claimed more certainty than the work earned. Everything below exists to prevent those three.</p>
 <h2 id="0-route-before-you-type">0. Route before you type</h2>
 <p>Never start with the keyboard. Spend one minute on the map.</p>
-<ol><li><strong>What kind of turn is this?</strong> New code · bug fix · build/run error · failing test · review · refactor · performance · security · unknown repo or archive · port to another language.</li><li><strong>Is this an APK?</strong> If the file ends in <code>.apk</code>, that is its own route: <code>scripts/py/cm_apk.py</code></li></ol>
-<p>reads the manifest, permissions, components, dex class/method tables, resources, signing material and secrets. Read <code>references/core/apk-analysis.md</code> for how to interpret it.</p>
-<ol><li><strong>Which languages are actually in play?</strong> Usually one or two. Open their reference files — <code>references/languages/&lt;lang&gt;.md</code>. They carry the toolchain commands, the idioms that matter, the top defects for that language and its error decoder. Reading one costs far less than a wrong fix.</li><li><strong>Which cross-cutting playbook applies?</strong> See the map at the end. A race condition needs <code>concurrency-and-memory.md</code>; a mystery failure needs <code>debugging-playbook.md</code>; a ZIP needs <code>zip-and-repo-forensics.md</code>.</li><li><strong>Do you know the project&#x27;s own commands?</strong> Look for the build/test/lint entry points (<code>Makefile</code>, <code>package.json</code> scripts, <code>Cargo.toml</code>, <code>pom.xml</code>, <code>build.gradle</code>, <code>go.mod</code>, <code>pyproject.toml</code>, <code>CMakeLists.txt</code>, <code>.csproj</code>, <code>mix.exs</code>, <code>composer.json</code>). Use the project&#x27;s command, never your favourite global one.</li></ol>
+<ol><li><strong>What kind of turn is this?</strong> New code · bug fix · build/run error · failing test · review · refactor · performance · security · unknown repo or archive · port to another language.</li><li><strong>Is this an APK?</strong> If the file ends in <code>.apk</code>, that is its own route: <code>scripts/py/cm_apk.py</code> reads the manifest, permissions, components, dex class/method tables, resources, signing material and secrets. Read <code>references/core/apk-analysis.md</code> for how to interpret it.</li><li><strong>Which languages are actually in play?</strong> Usually one or two. Open their reference files — <code>references/languages/&lt;lang&gt;.md</code>. They carry the toolchain commands, the idioms that matter, the top defects for that language and its error decoder. Reading one costs far less than a wrong fix.</li><li><strong>Which cross-cutting playbook applies?</strong> See the map at the end. A race condition needs <code>concurrency-and-memory.md</code>; a mystery failure needs <code>debugging-playbook.md</code>; a ZIP needs <code>zip-and-repo-forensics.md</code>.</li><li><strong>Do you know the project&#x27;s own commands?</strong> Look for the build/test/lint entry points (<code>Makefile</code>, <code>package.json</code> scripts, <code>Cargo.toml</code>, <code>pom.xml</code>, <code>build.gradle</code>, <code>go.mod</code>, <code>pyproject.toml</code>, <code>CMakeLists.txt</code>, <code>.csproj</code>, <code>mix.exs</code>, <code>composer.json</code>). Use the project&#x27;s command, never your favourite global one.</li></ol>
 <p>Write the route down in one line before you continue, e.g. <code>route: bugfix · rust + sql · debugging-playbook + defect-taxonomy</code>. An unrecorded route is how a quick question gets an invented answer.</p>
 <h2 id="1-the-loop-applies-to-every-turn">1. The loop (applies to every turn)</h2>
 <p><strong>Reproduce → Localise → Hypothesise → Discriminate → Fix → Prove → Report.</strong></p>
@@ -73,7 +71,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

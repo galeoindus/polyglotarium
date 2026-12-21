@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Static Analysis, Linting and Mechanical Defect Detection · Coding Master</title>
-<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
-<meta property="og:title" content="Static Analysis, Linting and Mechanical Defect Detection · Coding Master">
-<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<title>Static Analysis, Linting and Mechanical Defect Detection · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Static Analysis, Linting and Mechanical Defect Detection · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -16,7 +16,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Coding Master<em>One skill for every coding turn</em></span>
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
@@ -30,7 +30,7 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Static Analysis, Linting and Mechanical Defect Detection</span></nav>
   <h1>Static Analysis, Linting and Mechanical Defect Detection</h1>
   <p class="lede">Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to turn on, and how to use findings without drowning in noise.</p>
-  <p class="muted"><code>references/core/static-analysis-and-linting.md</code></p>
+  <p class="muted"><code>references/core/static-analysis-and-linting.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/static-analysis-and-linting.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
   <div class="doc-body"><p>Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to turn on, and how to use findings without drowning in noise.</p>
@@ -42,7 +42,7 @@
 <p>If a tool in this table is not installed, say so and use what is available — <code>grep</code>-based scanning (<code>defect-taxonomy.md</code>) is always available and catches a real share of these classes.</p>
 <h2 id="the-universal-compiler-warning-discipline">The universal compiler-warning discipline</h2>
 <p>Turn warnings into errors and fix them all. Almost every warning is a defect that has not fired yet.</p>
-<pre><code class="lang-bash"># C / C++
+<pre><code># C / C++
 cc -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror ...
 # Go
 go vet ./... &amp;&amp; staticcheck ./...
@@ -58,7 +58,7 @@ mypy --strict src/  (start per-module, not repo-wide)</code></pre>
 <p>Run the <em>test suite</em> under the sanitizer, not just a smoke test. Most sanitizer findings need a code path that tests already exercise.</p>
 <h2 id="fuzzing-the-highest-yield-tool-nobody-runs">Fuzzing — the highest-yield tool nobody runs</h2>
 <p>Feed random input to a parser, a decoder, a protocol handler or an input validator and let the sanitizer catch the crash. Ten minutes of fuzzing on a hand-written parser finds more than a day of reading.</p>
-<pre><code class="lang-bash"># C/C++: libFuzzer
+<pre><code># C/C++: libFuzzer
 clang -g -O1 -fsanitize=fuzzer,address fuzz_target.c -o fuzz &amp;&amp; ./fuzz corpus/
 # Rust
 cargo fuzz run target_name
@@ -77,7 +77,7 @@ hypothesis: @given(st.text()) on the parse function</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

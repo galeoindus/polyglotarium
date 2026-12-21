@@ -24,6 +24,20 @@ class PackTest(unittest.TestCase):
             path = os.path.join(SKILL, "references", "languages", f"{lang}.md")
             self.assertTrue(os.path.exists(path), f"missing reference for {lang}")
 
+    def test_every_reference_opens_with_a_poster(self):
+        base = os.path.join(SKILL, "references", "languages")
+        for name in sorted(os.listdir(base)):
+            if not name.endswith(".md") or name in ("00-language-index.md", "ALL-LANGUAGES.md"):
+                continue
+            with open(os.path.join(base, name), encoding="utf-8") as fh:
+                text = fh.read()
+            heads = re.findall(r"^##\s+(.+)$", text, re.M)
+            self.assertTrue(heads, f"{name} has no sections")
+            self.assertEqual(heads[0].strip().lower(), "poster", f"{name} does not open with a poster")
+            rows = [l for l in text.splitlines() if l.strip().startswith("|")]
+            self.assertGreaterEqual(len(rows), 10, f"{name} poster table looks empty")
+            self.assertGreaterEqual(len(heads), 11, f"{name} is missing sections")
+
     def test_playbooks_are_present(self):
         base = os.path.join(SKILL, "references", "core")
         self.assertGreaterEqual(len([f for f in os.listdir(base) if f.endswith(".md")]), 14)
