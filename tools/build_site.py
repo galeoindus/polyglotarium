@@ -1133,7 +1133,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v1';
+const CACHE = 'polyglotarium-v2';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
