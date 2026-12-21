@@ -62,7 +62,7 @@ class PackTest(unittest.TestCase):
         out = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "audit_language_refs.py")],
                              capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        self.assertIn("60", out.stdout)
+        self.assertIn("66", out.stdout)
 
     def test_combined_language_reference_is_current(self):
         out = subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "py", "cm_bundle.py"), "--check"],
@@ -85,7 +85,7 @@ class PackTest(unittest.TestCase):
         manifest = json.loads(Path(SKILL, "manifest.json").read_text(encoding="utf-8"))
         evals = json.loads(Path(SKILL, "evals", "evals.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["version"], evals["version"])
-        self.assertEqual(manifest["version"], "2.3.0")
+        self.assertEqual(manifest["version"], "2.4.0")
         self.assertGreaterEqual(len(evals["evals"]), 10)
 
     def test_playbooks_are_present(self):

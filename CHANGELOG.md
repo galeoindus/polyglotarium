@@ -1,5 +1,48 @@
 # Changelog
 
+## 8.0.0 — 2026-12-21
+
+A breadth-and-legibility release: six languages the library did not cover, a
+single documented section template that every reference now satisfies, and a
+reading pass over the site.
+
+### Language references
+
+- Added six references, each with the full twelve sections: `gdscript.md`
+  (Godot), `webassembly-wat.md` (WebAssembly and WAT), `hcl-terraform.md`
+  (HCL, Terraform and OpenTofu), `nix.md` (Nix, flakes and NixOS),
+  `v-lang.md` (V) and `apl-j.md` (APL and J). Inventory: 60 → 66 languages.
+- Each new file carries a poster table, project layout, toolchain commands,
+  idioms, a defect table, debugging notes, an error decoder, performance,
+  security, a review checklist and primary sources, and states its own
+  pre-1.0 or licence caveats where they apply (V, Dyalog APL, Terraform vs
+  OpenTofu).
+- Corrected the documentation defect where the index, README, `ABOUT.md`,
+  `cm_bundle.py` and two site pages described the references as having "six
+  sections" when every file has had twelve since 7.6. The template is now
+  stated once, identically, everywhere.
+- `00-language-index.md` gained the six new entries plus two comparison rows
+  (Nix vs Docker, Terraform vs an SDK).
+- Regenerated `ALL-LANGUAGES.md` (66 files, ~1.39 MB) and refreshed the
+  manifest inventory, counts and hashes.
+
+### Coding Master 2.4.0
+
+- Manifest and eval versions move to 2.4.0 together; the version test now
+  asserts the current value rather than the previous one.
+- Language count assertions in the test suite and the audit follow the
+  manifest instead of a hard-coded 60.
+
+### Site
+
+- Reading ergonomics: sticky table headers, horizontal scroll confined to the
+  table or code block rather than the page, `scroll-margin-top` so anchors no
+  longer land under the header, and a visible `:target` highlight.
+- Prose line height, `text-wrap: pretty`/`balance` on headings and ledes, and
+  hover effects disabled on touch devices.
+- Build and static QA unchanged in contract: `tools/check.py` and
+  `tools/qa_site.py` still gate every page.
+
 ## 7.9.0 — 2026-12-21
 
 An evidence-and-verification release: the pack now distinguishes what has been

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The 60 language pages are practical engineering guides. They combine stable language concepts with fast-changing toolchains, runtimes and ecosystems. This policy prevents an old command or implementation detail from being presented as a timeless language guarantee.
+The 66 language pages are practical engineering guides. They combine stable language concepts with fast-changing toolchains, runtimes and ecosystems. This policy prevents an old command or implementation detail from being presented as a timeless language guarantee.
 
 ## Source hierarchy
 

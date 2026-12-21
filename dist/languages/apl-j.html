@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APL and J · Polyglotarium</title>
+<meta name="description" content="APL and J reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="APL and J · Polyglotarium">
+<meta property="og:description" content="APL and J reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>APL and J</span></nav>
+  <h1>APL and J</h1>
+  <p class="muted">Reference · 12 sections · <code>references/languages/apl-j.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/apl-j.md">edit on GitHub</a></p>
+</section>
+<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Array-oriented, functional, tacit-capable; every value is a multidimensional array (rank, shape, elements); one numeric type family (<code>bool</code>, <code>int</code>, <code>float</code>, <code>complex</code>, <code>char</code>, boxed) promoted automatically; no scalar loop primitives</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dyalog APL (commercial, free for non-commercial), GNU APL, April (Common Lisp), BQN and Q as descendants; J is a separate free implementation (Jsoftware) with ASCII-only syntax</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Tatin (Dyalog package manager), <code>]load</code>/<code>)load</code> of workspaces, <code>.dyalog</code>/<code>.apl</code> script files; J: <code>jconsole</code>, project folders, <code>load</code> of <code>.ijs</code> scripts</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Dyalog&#x27;s <code>]test</code> framework (unit tests in a namespace) or a hand-rolled <code>assert</code> verb; J: <code>test.ijs</code> scripts with <code>assert.</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None standard; <code>]box on</code> for readable display and <code>]rows</code>/<code>]cols</code> to see shape truncation honestly</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None; APL&#x27;s right-to-left evaluation and glyph density make formatting a matter of line length and naming, not whitespace</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>⎕STOP</code>/<code>⎕TRAP</code> (APL), <code>]trace</code> and <code>]dbg</code> in Dyalog, <code>)si</code>/<code>)sic</code> for the state indicator; J: <code>13!:0</code> error suspension and <code>dbg</code> locale</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Dyalog <code>⎕PROFILE</code> / <code>]profile</code>, J <code>6!:2</code> (time) and <code>7!:2</code> (space) around an expression</p></strong></div></div></section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>APL and J are array languages: there are no loops in the usual sense, because most primitive functions apply to a whole array at once. <code>+/⍳100</code> sums the first hundred integers; <code>⍋x</code> grades a vector; <code>∘.×</code> is an outer product. The mental shift is not syntactic but structural — you stop asking &quot;how do I iterate&quot; and start asking &quot;what is the shape of the answer&quot;, because shape (rank and dimensions) is part of every value and every primitive has rules for aligning shapes, broadcasting, or refusing with a <code>RANK ERROR</code>/<code>LENGTH ERROR</code>. APL&#x27;s primitives are single glyphs (<code>⍳ ⍴ ⌽ ↑ ↓ ⌈ ⌊ ⊂ ⊃ ⍋ ⍒ ⌹ ⍕ ⍎ ? | ∊ ⍷</code>) and its evaluation is strictly right-to-left with no operator precedence, so <code>2×3+4</code> is 14 and parentheses are how you control meaning. J keeps the same model but spells everything in ASCII: <code>+</code> plus, <code>+/</code> sum, <code>i.</code> iota, <code>$</code> shape, <code>|.</code> reverse, <code>#</code> tally, <code>{~</code> indexing, <code>^:</code> power, <code>@:</code> composition, <code>&amp;.</code> under. Both languages reward the same discipline: write small named verbs with an explicit rank, test the shape of intermediates, and keep a comment explaining the intent of a dense line, because dense lines are unreadable six months later even to their author. Where they earn their keep: financial and actuarial modelling, time-series analysis, simulation, protocol and binary data, and any problem that is naturally a table transformation. Where they hurt: GUI code, I/O-heavy services, and anything a new team member must maintain without training.</p>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>project/
+  src/
+    Main.dyalog          namespace with the public functions; ]load Main
+    Analysis.dyalog      one concern per file, exported names in a namespace
+    Tests.dyalog         ]test cases; run in CI with a headless interpreter
+  data/
+    input.csv            ⎕CSV / ⎕NGET read; never hard-code paths
+  build/
+    build.dyalog         ]build or a shell script that loads, tests, exports
+  README.md              the shape contract: what each verb takes and returns</code></pre>
+<p>In J the same layout uses <code>.ijs</code> scripts and locales: one file per locale (<code>coclass</code>), a <code>test/</code> folder run by <code>test.ijs</code>, and a <code>project.ijs</code> that loads everything in order. In both, the README must state each public verb&#x27;s argument ranks — an array language&#x27;s API is its shape contract, and a verb that works on a vector but silently does something odd on a matrix is the equivalent of an untyped function.</p>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code># Dyalog APL: script mode, headless, for CI
+dyalog -script tests.dyalog
+dyalog -script build.dyalog
+
+# inside a Dyalog session
+#   ]load src/Main.dyalog
+#   ]box on -style=max        readable nested display
+#   ]rows on                  show all rows, not the first few
+#   ]test                     run the test framework
+#   ]profile Application      timing per function
+#   )si                       state indicator: where the error happened
+
+# GNU APL (free implementation)
+apl --script tests.apl
+apl --noColor --silent -f program.apl
+
+# J
+jconsole project.ijs
+#   6!:2 &#x27;+/i.1e6&#x27;       time an expression (seconds)
+#   7!:2 &#x27;+/i.1e6&#x27;       space an expression (bytes)
+#   load &#x27;debug/dissect&#x27;  visual dataflow debugging</code></pre>
+<p>Pin the interpreter version in CI: Dyalog&#x27;s <code>⎕SE</code> and newer primitives (<code>⌺</code> stencil, <code>⍠</code> variant, namespace scripting <code>]</code> commands) are version-dependent, and GNU APL does not implement all of Dyalog&#x27;s extensions.</p>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><strong>Right to left, no precedence.</strong> <code>⍳2+3</code> is <code>⍳5</code>. Parenthesise whenever the reading order is not obvious; a wrong reading is a silent wrong answer, not an error.</li><li><strong>Monadic and dyadic forms are different functions.</strong> <code>⌽x</code> reverses; <code>a⌽x</code> rotates. <code>⍴x</code> is shape; <code>a⍴x</code> reshapes. Learn both columns of the primitive table before writing anything long.</li><li><strong>Shape is the type.</strong> <code>⍴</code> tells you rank and dimensions; <code>≡</code> compares with shape; <code>∊</code> flattens. When a result looks wrong, print <code>⍴</code> of the intermediate first.</li><li><strong><code>⍤</code> (rank) is how you control application.</strong> <code>+⌿⍤2</code> sums along a chosen axis of a higher-rank array; without rank, a primitive applies at its natural rank and surprises you on matrices.</li><li><strong><code>∘.</code> (outer product) builds tables.</strong> <code>a∘.+b</code> is the addition table; <code>∘.=</code> gives a comparison matrix that is the idiomatic way to test membership across arrays.</li><li><strong><code>⍣</code> (power) replaces loops.</strong> <code>f⍣n</code> applies <code>f</code> n times; <code>f⍣≡</code> applies until the result stops changing — the array-language <code>while</code>.</li><li><strong><code>⌺</code> (stencil) is the sliding window.</strong> Moving averages, neighbour counts and cellular automata are stencils, not index loops.</li><li><strong><code>⊂</code>/<code>⊃</code> box and unbox.</strong> A ragged collection is a boxed vector; remember that arithmetic does not go inside a box without <code>¨</code> (each).</li><li><strong><code>¨</code> (each) is not vectorisation.</strong> It is a loop in disguise: correct but slow. If a hot path is mostly <code>¨</code>, restructure to an array operation.</li><li><strong>J&#x27;s tacit style is composition, not obfuscation.</strong> <code>mean =: +/ % #</code> is a fork; write it when it reads as &quot;sum divided by count&quot;, not to compress a paragraph.</li><li><strong><code>@:</code> vs <code>@</code> in J is a rank decision.</strong> <code>u@:v</code> applies <code>u</code> to the whole result of <code>v</code>; <code>u@v</code> applies it at <code>v</code>&#x27;s rank. Choosing wrong gives a plausible but wrong shape.</li><li><strong><code>⎕IO</code> changes everything.</strong> Index origin 0 or 1 flips <code>⍳</code> and indexing; set it once at the top of the workspace and never mix.</li><li><strong>Keep a comment line above every dense line.</strong> <code>⍝ weighted mean of the last n columns</code> above the expression is not optional in a shared codebase.</li><li><strong>Name intermediate results.</strong> <code>avg←(+/x)÷⍴x</code> then use <code>avg</code>; a 60-glyph one-liner is unmaintainable even when it is correct.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Misreading right-to-left evaluation</td><td>A plausible but wrong number; no error at all</td><td>Parenthesise; add a comment showing the grouping</td></tr><tr><td><code>LENGTH ERROR</code></td><td>Dyadic function on arrays whose shapes do not conform</td><td>Print <code>⍴</code> of both arguments; use <code>⍤</code> rank or scalar extension deliberately</td></tr><tr><td><code>RANK ERROR</code></td><td>A verb applied to a higher rank than it handles</td><td>Specify rank with <code>⍤</code>; check the natural rank of the primitive</td></tr><tr><td>Scalar loop built with <code>¨</code></td><td>Correct output, very slow on large arrays</td><td>Rewrite as a whole-array operation or a stencil <code>⌺</code></td></tr><tr><td>Index origin confusion</td><td>Off-by-one throughout; results shifted by one row</td><td>Fix <code>⎕IO</code> at the workspace level and document it</td></tr><tr><td>Silent truncation in display</td><td><code>]rows</code>/<code>]cols</code> hide rows; a bug looks like correct output</td><td><code>]rows on</code>, and assert on shape rather than eyeballing</td></tr><tr><td>Comparing boxed with unboxed</td><td><code>0</code> or <code>1</code> where a vector was expected</td><td><code>⊃</code>/<code>∊</code> before comparison; <code>≡</code> for deep comparison</td></tr><tr><td>Numeric promotion surprises</td><td><code>÷</code> on integers gives floats; <code>⌈</code> on floats gives floats</td><td>Use <code>⌊</code>/<code>⌈</code> deliberately; test with <code>⎕DR</code> (data representation)</td></tr><tr><td>Integer division expectation</td><td><code>5÷2</code> is <code>2.5</code>, not <code>2</code></td><td>Use <code>⌊5÷2</code> for floor division</td></tr><tr><td>Tacit definition misread in J</td><td>Wrong rank or wrong order of composition</td><td>Write it as an explicit verb first, then refactor to tacit with a test</td></tr><tr><td>Global variables in a workspace</td><td>Two functions fight over a name; tests interfere</td><td>Namespaced/<code>coclass</code> state, explicit arguments</td></tr><tr><td>No tests because &quot;it&#x27;s a one-liner&quot;</td><td>A refactor silently changes behaviour</td><td><code>]test</code> cases per verb, asserting on shape and value</td></tr><tr><td><code>⎕TRAP</code> left enabled</td><td>Errors swallowed; the program continues with bad data</td><td>Clear traps after debugging; assert instead of trapping</td></tr><tr><td>Untested on empty arrays</td><td><code>⍴x</code> is <code>0</code>; reductions on empty give identity values, sometimes wrong ones</td><td>Explicitly test the empty case; <code>+/⍳0</code> is <code>0</code>, <code>⌈/⍳0</code> is not what beginners expect</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Errors in an array language name the primitive and the line, not the value — so the useful habit is to reproduce with small arrays and print shapes at every step. <code>)si</code> shows the suspended stack; <code>⎕STOP</code> breaks inside a function; <code>]trace</code> shows the values a function received and returned. In J, <code>dissect</code> is the strongest tool: it renders the parse tree and the value of every sub-expression, which is the only practical way to read a dense line.</p>
+<pre><code>      )si                       ⍝ where did it stop
+      ⍴x                        ⍝ shape of the argument
+      ⎕STOP &#x27;MyFunc&#x27;            ⍝ break on entry
+      ]trace &#x27;MyFunc&#x27;           ⍝ trace arguments and results
+      ]box on -style=max        ⍝ see nested structure honestly
+      5 5⍴⍳25                   ⍝ small reproducible case</code></pre>
+<pre><code>   load &#x27;debug/dissect&#x27;
+   dissect &#x27;+/ % # 1 2 3&#x27;      NB. every sub-expression, with values
+   6!:2 &#x27;verb big&#x27;             NB. time it before optimising
+   7!:2 &#x27;verb big&#x27;             NB. space it</code></pre>
+<p>Three tells:</p>
+<ol><li><strong>A wrong number with no error</strong> — almost always a rank or parenthesisation mistake. Print the shape of every intermediate.</li><li><strong><code>LENGTH ERROR</code> on data that worked yesterday</strong> — an input changed rank (a one-row table became a vector). Normalise with <code>⍴</code>/<code>,</code> at the boundary.</li><li><strong>Unexplained slowness</strong> — count the <code>¨</code>. Each is an interpreted loop; replace with rank or a stencil.</li></ol>
+<h2 id="error-decoder">Error decoder</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>SYNTAX ERROR</code></td><td>Malformed expression — unbalanced parenthesis, an operator with no operand</td><td>Check the caret position; APL operators take operands on both sides</td></tr><tr><td><code>VALUE ERROR</code></td><td>A name is undefined, or a function is used as a value</td><td>Define it, or check the namespace it was loaded into</td></tr><tr><td><code>DOMAIN ERROR</code></td><td>Argument outside the primitive&#x27;s domain (<code>⍟0</code>, <code>÷0</code>, <code>⍳¯1</code>)</td><td>Guard the input; check for a zero or negative length</td></tr><tr><td><code>INDEX ERROR</code></td><td>Index out of range — usually <code>⎕IO</code> or an off-by-one</td><td>Check <code>⎕IO</code> and <code>⍴</code> of the indexed array</td></tr><tr><td><code>LENGTH ERROR</code></td><td>Shapes do not conform for a dyadic function</td><td><code>⍴</code> both sides; align, or use <code>⍤</code> rank</td></tr><tr><td><code>RANK ERROR</code></td><td>Wrong rank for the function&#x27;s frame</td><td>Specify rank explicitly; reshape at the boundary</td></tr><tr><td><code>WS FULL</code></td><td>Workspace memory exhausted</td><td>Process in chunks, use <code>⎕WC</code>/<code>⎕EX</code> to free, or increase the workspace limit</td></tr><tr><td><code>NONCE ERROR</code></td><td>A construct the interpreter does not allow (e.g. assignment to a derived function)</td><td>Restructure the expression; check the version&#x27;s rules</td></tr><tr><td><code>LIMIT ERROR</code></td><td>A system limit (nesting depth, array size) exceeded</td><td>Reduce recursion depth; chunk the work</td></tr><tr><td><code>INTERRUPT</code></td><td>Manual break or a <code>⎕TRAP</code> firing</td><td>Clear the trap; <code>)reset</code> if the stack is corrupted</td></tr><tr><td><code>Unable to load package</code> (Tatin)</td><td>Dependency not resolved or a version conflict</td><td><code>]tatin.ListPackages</code>, pin versions, check the registry</td></tr><tr><td><code>Uncaught System Error</code> in J</td><td>An error inside a script that the loader could not attribute</td><td>Run the script line by line in <code>jconsole</code>; check <code>13!:11</code> for the last error</td></tr></tbody></table></div>
+<h2 id="performance">Performance</h2>
+<p>Array languages are fast when the work stays inside primitives and slow when it drops back into interpreted per-element application.</p>
+<ol><li><strong>Replace <code>¨</code> with rank or array operations.</strong> This is the single biggest win, often two orders of magnitude.</li><li><strong>Do not build arrays by appending.</strong> <code>x,←y</code> in a loop is quadratic; collect into a list and <code>↑</code>/<code>⍪</code> once, or preallocate with <code>⎕NEW</code>/<code>n⍴0</code>.</li><li><strong>Use <code>⍣≡</code> and <code>⌺</code> for iteration and windows</strong> instead of hand-rolled index arithmetic.</li><li><strong>Keep data in the interpreter&#x27;s own representation.</strong> Reading a CSV with <code>⎕CSV</code> and converting to numeric once beats converting per operation; <code>⎕DR</code> tells you what you actually have.</li><li><strong>Sort and group with <code>⍋</code>/<code>⍒</code>/<code>⊂</code> rather than repeated comparisons</strong> — grade-then-index is the idiomatic fast path.</li><li><strong>Measure with <code>⎕PROFILE</code> or <code>6!:2</code>/<code>7!:2</code></strong> before and after each change; dense code makes &quot;obvious&quot; optimisations unreliable.</li><li><strong>Memory matters more than in scalar languages</strong>: an outer product of two 100 000-element vectors is a 10¹⁰-element array. Compute reductions, not the full table.</li></ol>
+<h2 id="security">Security</h2>
+<p>Array-language code is usually internal analysis, which is exactly where secrets and unvalidated input slip in.</p>
+<ul><li><strong>Validate shapes and ranges at the boundary.</strong> A file or API response that arrives with the wrong rank produces either an error or a silently wrong answer; check <code>⍴</code> and element domains explicitly.</li><li><strong>Treat <code>⍎</code> (execute) as code injection.</strong> Building an expression from a string and executing it is arbitrary code execution; never do it with user input, and prefer a data-driven dispatch table.</li><li><strong>Careful with <code>⎕FIO</code>, <code>⎕SH</code>, <code>⎕CMD</code> and J&#x27;s <code>2!:</code> family.</strong> These call out to the shell; a path built from input is a command injection.</li><li><strong>Do not commit connection strings in workspace variables.</strong> <code>.dyalog</code> files are plain text; use environment variables read at start-up.</li><li><strong>Licence and distribution</strong>: Dyalog is commercial — check that the runtime you ship is licensed for the deployment, and that GNU APL or J (both free) meets the feature need.</li><li><strong>Log without dumping data.</strong> Array display can print an entire dataset into a log file; truncate with <code>]rows</code>/<code>]cols</code> deliberately.</li></ul>
+<h2 id="review-checklist">Review checklist</h2>
+<ul><li><code>⎕IO</code>/<code>⎕ML</code> fixed at the top of the workspace and documented.</li><li>Every public verb&#x27;s expected ranks and result shape are stated in the README or a comment.</li><li>Dense lines carry a one-line intent comment; intermediates are named.</li><li>No <code>¨</code> in hot paths without a measurement showing it is fine.</li><li>Tests cover empty arrays, single-element arrays, matrices, and the shape of results — not only values.</li><li>No <code>⍎</code>/<code>⎕SH</code>/<code>2!:</code> on user-supplied data.</li><li>Numeric types checked at boundaries (<code>⎕DR</code>), with deliberate floor/ceiling where integers are required.</li><li>Index origin, data representation and locale state are explicit, not inherited from a workspace someone saved years ago.</li><li>Interpreter version pinned in CI; GNU APL/J/Dyalog differences noted if more than one is supported.</li><li>Secrets read from the environment, never stored in the workspace.</li></ul>
+<h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
+<ul><li><a href="https://help.dyalog.com/latest/">Dyalog APL documentation</a></li><li><a href="https://help.dyalog.com/latest/#Language/Primitive%20Functions/Primitive%20Functions.htm">Dyalog APL primitive glossary</a></li><li><a href="https://www.gnu.org/software/apl/">GNU APL</a></li><li><a href="https://code.jsoftware.com/wiki/Main_Page">Jsoftware documentation</a></li><li><a href="https://code.jsoftware.com/wiki/Vocabulary/Nouns">J vocabulary</a></li><li><a href="https://mlochbaum.github.io/BQN/">BQN, a modern descendant</a></li><li><a href="https://www.dyalog.com/download-zone.htm">Dyalog releases</a></li></ul>
+<p>Version-sensitive: primitives added recently (<code>⌺</code> stencil, <code>⍠</code> variant, <code>⊆</code> partition) are Dyalog-specific and absent from GNU APL; <code>⎕CSV</code>, <code>⎕JSON</code>, <code>⎕XML</code> and <code>⎕R</code> are system functions whose behaviour has changed across Dyalog releases. Confirm the interpreter version (<code>⎕VER</code>/<code>]version</code>) before relying on a primitive or a system function, and test J&#x27;s <code>@</code>/<code>@:</code> rank behaviour against the installed J version.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="ada.html">← Ada</a><a class="next" href="assembly-x86-64.html">Assembly (x86-64) →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> v8.0.0 · The coding knowledge library. Coding Master skill v2.4.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

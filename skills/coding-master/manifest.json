@@ -1,11 +1,12 @@
 {
   "name": "coding-master",
-  "version": "2.3.0",
-  "description": "Independent coding workflow and reference library with 60 language guides, 14 playbooks, 91 Sutra rules, provenance guidance, and repeatable quality checks.",
+  "version": "2.4.0",
+  "description": "Independent coding workflow and reference library with 66 language guides, 14 playbooks, 91 Sutra rules, provenance guidance, and repeatable quality checks.",
   "languages": [
     "abap",
     "actionscript",
     "ada",
+    "apl-j",
     "assembly-x86-64",
     "ballerina",
     "bash-shell",
@@ -25,11 +26,13 @@
     "forth",
     "fortran",
     "fsharp",
+    "gdscript",
     "gleam",
     "go",
     "groovy-gradle",
     "haskell",
     "haxe",
+    "hcl-terraform",
     "html-css",
     "java",
     "javascript-typescript",
@@ -40,6 +43,7 @@
     "matlab-octave",
     "mojo",
     "nim",
+    "nix",
     "objective-c",
     "ocaml",
     "odin",
@@ -59,9 +63,11 @@
     "sql",
     "swift",
     "tcl-awk-sed",
+    "v-lang",
     "vala",
     "vbnet",
     "verilog-vhdl",
+    "webassembly-wat",
     "zig"
   ],
   "core_playbooks": [
@@ -91,11 +97,11 @@
     "70-sql-shell-android"
   ],
   "counts": {
-    "files": 109,
-    "languages": 60,
+    "files": 115,
+    "languages": 66,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 419313
+    "words": 453714
   },
   "tools": {
     "python": [
@@ -130,18 +136,18 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6831,
-      "sha256": "a35e5cd972b8353e"
+      "bytes": 7010,
+      "sha256": "d909558784b98459"
     },
     {
       "path": "SKILL.md",
-      "bytes": 18548,
-      "sha256": "615a4fd117eca787"
+      "bytes": 18610,
+      "sha256": "c106f18898af3d53"
     },
     {
       "path": "evals/evals.json",
       "bytes": 7812,
-      "sha256": "4ee990c6582b2045"
+      "sha256": "f1fcf7041e2a13a8"
     },
     {
       "path": "language/sutra/README.md",
@@ -275,13 +281,13 @@
     },
     {
       "path": "references/languages/00-language-index.md",
-      "bytes": 6745,
-      "sha256": "7698e0916f5981e2"
+      "bytes": 7655,
+      "sha256": "cbbebf3fe3a7d629"
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 1279216,
-      "sha256": "69e8e545df549423"
+      "bytes": 1391301,
+      "sha256": "69c937bdd8731ca5"
     },
     {
       "path": "references/languages/abap.md",
@@ -297,6 +303,11 @@
       "path": "references/languages/ada.md",
       "bytes": 22408,
       "sha256": "11cba8bb586bea38"
+    },
+    {
+      "path": "references/languages/apl-j.md",
+      "bytes": 16322,
+      "sha256": "02a5d89297537f93"
     },
     {
       "path": "references/languages/assembly-x86-64.md",
@@ -394,6 +405,11 @@
       "sha256": "d582b6b8813f9f4f"
     },
     {
+      "path": "references/languages/gdscript.md",
+      "bytes": 20738,
+      "sha256": "46298de75a5e26c8"
+    },
+    {
       "path": "references/languages/gleam.md",
       "bytes": 19396,
       "sha256": "eb51a8d18e3d1b20"
@@ -417,6 +433,11 @@
       "path": "references/languages/haxe.md",
       "bytes": 20015,
       "sha256": "c969189fcdd15c78"
+    },
+    {
+      "path": "references/languages/hcl-terraform.md",
+      "bytes": 19801,
+      "sha256": "a115f021d24185b2"
     },
     {
       "path": "references/languages/html-css.md",
@@ -467,6 +488,11 @@
       "path": "references/languages/nim.md",
       "bytes": 22049,
       "sha256": "3b427621590409aa"
+    },
+    {
+      "path": "references/languages/nix.md",
+      "bytes": 18310,
+      "sha256": "df1e5b9926e879ea"
     },
     {
       "path": "references/languages/objective-c.md",
@@ -564,6 +590,11 @@
       "sha256": "75413ccc6a6168df"
     },
     {
+      "path": "references/languages/v-lang.md",
+      "bytes": 16491,
+      "sha256": "64b7ae21851e293b"
+    },
+    {
       "path": "references/languages/vala.md",
       "bytes": 21118,
       "sha256": "f193f510eb92e478"
@@ -577,6 +608,11 @@
       "path": "references/languages/verilog-vhdl.md",
       "bytes": 21221,
       "sha256": "88a60465f576d486"
+    },
+    {
+      "path": "references/languages/webassembly-wat.md",
+      "bytes": 19826,
+      "sha256": "6b205e06ba65c25c"
     },
     {
       "path": "references/languages/zig.md",
@@ -595,8 +631,8 @@
     },
     {
       "path": "scripts/py/cm_bundle.py",
-      "bytes": 3187,
-      "sha256": "9bc2d93eb7f9336a"
+      "bytes": 3293,
+      "sha256": "e7e4dcb776b50208"
     },
     {
       "path": "scripts/py/cm_mcp.py",

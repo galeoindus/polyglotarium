@@ -485,7 +485,7 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 
 <section class="wrap block">
   <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All {len(langs)} →</a></div>
-  <p class="block-lede">Every reference carries the same six sections: snapshot · layout and commands · idioms that matter · top defects · debugging · review checklist.</p>
+  <p class="block-lede">Every reference carries the same twelve sections: poster · snapshot · project structure · toolchain · idioms that matter · top defects · debugging · error decoder · performance · security · review checklist · primary sources and version checks.</p>
   <div class="lang-grid">{lang_cards}</div>
 </section>
 
@@ -837,7 +837,7 @@ def page_evals(evals, notes) -> str:
 def page_docs_index(skill_md, readme_md, manifest) -> str:
     cards = f"""
 <a class="doc-card" href="skill.html"><strong>SKILL.md</strong><span>The entry point</span><p>Routing, the fix loop and the sweep — what the skill tells an agent to do, in order.</p></a>
-<a class="doc-card" href="readme.html"><strong>README.md</strong><span>What changed in 2.0</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
+<a class="doc-card" href="readme.html"><strong>README.md</strong><span>What changed in 2.0</span><p>Inventory, the 66 languages, the 14 playbooks and the tooling.</p></a>
 <a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
@@ -916,7 +916,7 @@ def page_install() -> str:
 cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
 
   <h2>As a person reading it</h2>
-  <p>Start at the language reference for whatever you are working in — <a href="../languages/">60 of them</a> — then open the playbook that matches the failure. Each language file has the same six sections, so you can jump straight to "Top defects" or "Debugging".</p>
+  <p>Start at the language reference for whatever you are working in — <a href="../languages/">66 of them</a> — then open the playbook that matches the failure. Each language file has the same twelve sections, so you can jump straight to "Top defects", "Error decoder" or "Debugging".</p>
 
   <h2>Give it to an agent (MCP)</h2>
   <p>The pack ships a Model Context Protocol server, so a coding agent can read the references and run the scanner itself. Standard library only, and nothing leaves the machine.</p>
@@ -1342,6 +1342,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .palette-box{width:min(100%,720px);border-radius:20px}
 .palette-box input{padding:19px 20px;font-size:16px}
 .palette-results a{min-height:44px}
+/* ---- reading ergonomics and mobile tables ---- */
+:root{--rule-soft:color-mix(in srgb,var(--line) 72%,transparent)}
+.doc-body h2,.doc-body h3,.doc-body h4{scroll-margin-top:96px}
+.doc-body :target{background:color-mix(in srgb,var(--indigo) 8%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--indigo) 8%,transparent)}
+.doc-body p,.doc-body li{line-height:1.68;text-wrap:pretty}
+.doc-body h2+p,.doc-body h2+ul,.doc-body h2+ol,.doc-body h2+table{margin-top:10px}
+.doc-body pre{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.doc-body pre code{font-size:.86em;line-height:1.62}
+.doc-body table{display:block;width:100%;overflow-x:auto;border-collapse:collapse}
+.doc-body table thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.doc-body blockquote{border-left:3px solid color-mix(in srgb,var(--indigo) 40%,transparent);padding-left:14px;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.doc-body hr{border:0;border-top:1px solid var(--rule-soft);margin:34px 0}
+.doc-body a{text-underline-offset:2px}
+.tag,.pill{letter-spacing:.01em}
+.lang-card h3,.doc-card strong{text-wrap:balance}
+@media (hover:none){.lang-card:hover,.doc-card:hover,.card:hover{transform:none}}
+@media (max-width:640px){.doc-body pre code{font-size:.8em}.doc-body table{font-size:13px}.doc-body h2{font-size:1.32em}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .site-foot{line-height:1.8}
 @media (max-width:640px){
@@ -1533,7 +1550,7 @@ def main() -> None:
     write("manifest.webmanifest", json.dumps({
         "name": "Polyglotarium",
         "short_name": "Polyglotarium",
-        "description": "A practical coding reference: 60 language guides, 14 engineering playbooks and 91 defect rules.",
+        "description": "A practical coding reference: 66 language guides, 14 engineering playbooks and 91 defect rules.",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",

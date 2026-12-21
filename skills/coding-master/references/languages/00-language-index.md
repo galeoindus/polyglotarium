@@ -2,7 +2,7 @@
 
 Pick by what the code in front of you actually is — read the file, not the folder name. If a project mixes languages (a Python API with a TypeScript frontend and SQL migrations), open each file that is in play.
 
-Every language file has the same six sections: **Snapshot · Layout and commands · Idioms · Top defects · Debugging · Review checklist.**
+Every language file has the same twelve sections: **Poster · Snapshot · Project structure · Toolchain · Idioms that matter · Top defects · Debugging · Error decoder · Performance · Security · Review checklist · Primary sources and version checks.**
 
 ## Mainstream
 
@@ -52,6 +52,10 @@ Every language file has the same six sections: **Snapshot · Layout and commands
 | Tcl / AWK / sed | `tcl-awk-sed.md` | one-liners, log munging, EDA tooling, legacy glue |
 | Verilog / VHDL | `verilog-vhdl.md` | digital design, FPGA, simulation |
 | CUDA / OpenCL | `cuda-opencl.md` | GPU kernels, numerical acceleration |
+| GDScript | `gdscript.md` | Godot 4 games, tools and editor plugins |
+| WebAssembly / WAT | `webassembly-wat.md` | browser and edge modules, WASI, reading compiled output |
+| HCL / Terraform | `hcl-terraform.md` | cloud infrastructure as code, OpenTofu, plan review |
+| Nix | `nix.md` | reproducible builds, dev shells, NixOS and flake-based systems |
 
 ## Choosing between close neighbours
 
@@ -63,6 +67,8 @@ Every language file has the same six sections: **Snapshot · Layout and commands
 | Go vs Rust vs Java | Go for services where simplicity and fast builds win, Rust for control and safety, Java where the ecosystem and the team are Java |
 | Bash vs Python | Bash under ~50 lines of glue with no data structures; Python the moment you need JSON, error handling or logic |
 | Kotlin vs Java | Kotlin for new Android and modern JVM services; Java where the codebase and tooling are Java |
+| Nix vs Docker | Nix for reproducible toolchains and dev shells on a shared machine; Docker for shipping a service artefact |
+| Terraform vs a cloud SDK | Terraform when the infrastructure is a reviewed artefact with state; an SDK when it is created inside an application |
 
 ## If the language is not here
 
@@ -91,6 +97,8 @@ ones that only appear in legacy or specialised work.
 | CoffeeScript | `coffeescript.md` | legacy Node/browser code that predates ES6 |
 | ActionScript | `actionscript.md` | Flash/AIR code that still has to be maintained or ported |
 | Ballerina | `ballerina.md` | integration services with network-first types |
+| V | `v-lang.md` | small native binaries from a C backend, no-GC services |
+| APL / J | `apl-j.md` | array-oriented analysis, tables, simulation, actuarial work |
 
 ## One file with everything
 

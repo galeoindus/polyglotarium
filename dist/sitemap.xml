@@ -12,6 +12,7 @@
   <url><loc>https://polyglotarium.pages.dev/languages/abap.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/actionscript.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/ada.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/apl-j.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/assembly-x86-64.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/ballerina.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/bash-shell.html</loc></url>
@@ -31,11 +32,13 @@
   <url><loc>https://polyglotarium.pages.dev/languages/fsharp.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/forth.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/fortran.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/gdscript.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/gleam.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/go.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/groovy-gradle.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/haskell.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/haxe.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/hcl-terraform.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/html-css.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/java.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/javascript-typescript.html</loc></url>
@@ -46,6 +49,7 @@
   <url><loc>https://polyglotarium.pages.dev/languages/matlab-octave.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/mojo.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/nim.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/nix.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/objective-c.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/ocaml.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/odin.html</loc></url>
@@ -65,9 +69,11 @@
   <url><loc>https://polyglotarium.pages.dev/languages/sql.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/swift.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/tcl-awk-sed.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/v-lang.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/vala.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/vbnet.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/verilog-vhdl.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/webassembly-wat.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/zig.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/ai-era-code-review.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/apk-analysis.html</loc></url>

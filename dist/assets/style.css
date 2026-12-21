@@ -314,6 +314,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .palette-box{width:min(100%,720px);border-radius:20px}
 .palette-box input{padding:19px 20px;font-size:16px}
 .palette-results a{min-height:44px}
+/* ---- reading ergonomics and mobile tables ---- */
+:root{--rule-soft:color-mix(in srgb,var(--line) 72%,transparent)}
+.doc-body h2,.doc-body h3,.doc-body h4{scroll-margin-top:96px}
+.doc-body :target{background:color-mix(in srgb,var(--indigo) 8%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--indigo) 8%,transparent)}
+.doc-body p,.doc-body li{line-height:1.68;text-wrap:pretty}
+.doc-body h2+p,.doc-body h2+ul,.doc-body h2+ol,.doc-body h2+table{margin-top:10px}
+.doc-body pre{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.doc-body pre code{font-size:.86em;line-height:1.62}
+.doc-body table{display:block;width:100%;overflow-x:auto;border-collapse:collapse}
+.doc-body table thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.doc-body blockquote{border-left:3px solid color-mix(in srgb,var(--indigo) 40%,transparent);padding-left:14px;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.doc-body hr{border:0;border-top:1px solid var(--rule-soft);margin:34px 0}
+.doc-body a{text-underline-offset:2px}
+.tag,.pill{letter-spacing:.01em}
+.lang-card h3,.doc-card strong{text-wrap:balance}
+@media (hover:none){.lang-card:hover,.doc-card:hover,.card:hover{transform:none}}
+@media (max-width:640px){.doc-body pre code{font-size:.8em}.doc-body table{font-size:13px}.doc-body h2{font-size:1.32em}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .site-foot{line-height:1.8}
 @media (max-width:640px){

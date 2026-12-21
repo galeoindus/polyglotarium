@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural audit for all 60 language references; does not claim fact-checking."""
+"""Structural audit for all language references; does not claim fact-checking."""
 from __future__ import annotations
 import json, re, sys
 from pathlib import Path

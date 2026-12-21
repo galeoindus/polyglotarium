@@ -1,12 +1,12 @@
 ---
 name: coding-master
-description: Coding workflow and reference library for implementing, debugging, testing, reviewing, securing and porting software. Use for feature work, defects, build errors, failing tests, refactors, performance, security reviews and unfamiliar repositories. Includes 60 language references, engineering playbooks, Sutra defect rules, analysis tools and evaluation cases. Verify APIs and versions against the project before changing code.
+description: Coding workflow and reference library for implementing, debugging, testing, reviewing, securing and porting software. Use for feature work, defects, build errors, failing tests, refactors, performance, security reviews and unfamiliar repositories. Includes 66 language references, engineering playbooks, Sutra defect rules, analysis tools and evaluation cases. Verify APIs and versions against the project before changing code.
 allowed-tools: bash read_file write_file patch search_files
 license: Internal use. No warranty.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   kind: master-coding-skill
-  languages: "60 language references (plus one combined file) + 14 cross-cutting playbooks"
+  languages: "66 language references (plus one combined file) + 14 cross-cutting playbooks"
   tools: "APK deep analysis, repo census, defect rules in the Sutra language, safe unpacking"
 ---
 
@@ -122,7 +122,7 @@ Read `references/core/zip-and-repo-forensics.md` first — it has the safety rul
 | `error-message-decoder.md` | you have an error message and need the cause fast |
 | `apk-analysis.md` | an Android package arrives, or "why is this app leaking data" |
 
-**Per language (`references/languages/`)** — `00-language-index.md` is the directory and the routing table, and covers **60 languages**: python, rust, javascript-typescript, java, c, cpp, csharp-dotnet, go, sql, kotlin, swift, ruby, php, scala, bash-shell, powershell, r, matlab-octave, dart-flutter, elixir, erlang, haskell, lua, perl, objective-c, assembly-x86-64, julia, zig, nim, crystal, fsharp, clojure, groovy-gradle, solidity, html-css, vbnet, fortran, cobol, ocaml, lisp-scheme-racket, elm, tcl-awk-sed, verilog-vhdl, cuda-opencl, ada, pascal-delphi, prolog, abap, sas, d-lang, vala, gleam, mojo, odin, smalltalk, forth, haxe, coffeescript, actionscript, ballerina.
+**Per language (`references/languages/`)** — `00-language-index.md` is the directory and the routing table, and covers **66 languages**: python, rust, javascript-typescript, java, c, cpp, csharp-dotnet, go, sql, kotlin, swift, ruby, php, scala, bash-shell, powershell, r, matlab-octave, dart-flutter, elixir, erlang, haskell, lua, perl, objective-c, assembly-x86-64, julia, zig, nim, crystal, fsharp, clojure, groovy-gradle, solidity, html-css, vbnet, fortran, cobol, ocaml, lisp-scheme-racket, elm, tcl-awk-sed, verilog-vhdl, cuda-opencl, ada, pascal-delphi, prolog, abap, sas, d-lang, vala, gleam, mojo, odin, smalltalk, forth, haxe, coffeescript, actionscript, ballerina, gdscript, webassembly-wat, hcl-terraform, nix, v-lang, apl-j.
 
 `ALL-LANGUAGES.md` in the same directory is all of them in one file (about 208 KB), generated
 by `cm_bundle.py`. Use it when you are searching for a symptom and do not know which language

@@ -1,6 +1,6 @@
 {
   "skill_name": "coding-master",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing. Includes version-evidence, security triage, assurance-language and accessibility QA scenarios.",
   "evals": [
     {

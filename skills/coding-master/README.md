@@ -2,13 +2,13 @@
 
 One skill for every coding turn: write it, read it, break it, fix it, review it, port it, open a stranger's archive — or a stranger's **APK** — and tell the author exactly what is wrong and what to change.
 
-**60 language references · 14 cross-cutting playbooks · one combined 208 KB languages file · 91 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.**
+**66 language references · 14 cross-cutting playbooks · one combined 208 KB languages file · 91 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.**
 
 ## What changed in 2.0
 
 | 1.0 | 2.0 |
 |---|---|
-| 44 languages | **60**, plus `ALL-LANGUAGES.md` — every language in one file |
+| 44 languages | **66**, plus `ALL-LANGUAGES.md` — every language in one file |
 | defect rules as a TSV of substrings | **Sutra**, a small declarative language for defects: conditions, negation, thresholds, and a `fix` for every finding |
 | repo census + triage | same, plus **deep APK analysis** (manifest, dex, resources, signing, secrets) |
 | 3 Rust binaries | 4, plus a grammar checker for the new rule language |
@@ -23,7 +23,7 @@ coding-master/
 ├── manifest.json                inventory with checksums
 ├── references/
 │   ├── core/                    14 cross-language playbooks (incl. apk-analysis)
-│   └── languages/               60 language files + index + ALL-LANGUAGES.md
+│   └── languages/               66 language files + index + ALL-LANGUAGES.md
 ├── language/sutra/              the defect-rule language: SPEC.md, README.md, rules/*.sutra
 ├── scripts/py/                  cm_apk · sutra · cm_scan · cm_triage · cm_unpack · cm_bundle
 ├── tools/rust/                  cm-scan · cm-triage · cm-map · sutra-check (std only) + rules
@@ -34,10 +34,10 @@ coding-master/
 ### The 14 cross-cutting playbooks
 `debugging-playbook` · `defect-taxonomy` (40 defect classes) · `static-analysis-and-linting` · `testing-strategy` · `performance-profiling` · `concurrency-and-memory` · `security-and-secrets` · `ai-era-code-review` · `zip-and-repo-forensics` · `cloning-and-studying-codebase` · `porting-between-languages` · `build-systems-and-toolchains` · `error-message-decoder` · **`apk-analysis`**
 
-### The 60 languages
-Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, **Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina.**
+### The 66 languages
+Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, **Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina, **GDScript, WebAssembly/WAT, HCL/Terraform, Nix, V, APL/J.****
 
-Every file has the same six sections: **snapshot · layout and commands · idioms · top defects · debugging · review checklist**.
+Every file has the same twelve sections: **poster · snapshot · project structure · toolchain · idioms that matter · top defects · debugging · error decoder · performance · security · review checklist · primary sources and version checks**.
 
 ## Using it
 

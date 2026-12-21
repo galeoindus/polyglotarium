@@ -21,8 +21,9 @@ HEADER = """# All languages — the complete reference in one file
 Generated from `references/languages/*.md` by `scripts/py/cm_bundle.py`. Do not edit
 this file by hand: edit the per-language file and regenerate, or the two will disagree.
 
-{count} languages. Each section has the same six parts: snapshot, layout and commands,
-idioms, top defects, debugging, review checklist.
+{count} languages. Each section has the same twelve parts: poster, snapshot, project
+structure, toolchain, idioms that matter, top defects, debugging, error decoder,
+performance, security, review checklist, primary sources and version checks.
 
 ## Contents
 

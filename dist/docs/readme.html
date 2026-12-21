@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>README.md · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium v8.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <meta property="og:title" content="README.md · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium v8.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -35,9 +35,9 @@
 </section>
 <section class="wrap block doc-body"><h1>Coding Master 2.0 — an all-in-one coding skill</h1>
 <p>One skill for every coding turn: write it, read it, break it, fix it, review it, port it, open a stranger&#x27;s archive — or a stranger&#x27;s <strong>APK</strong> — and tell the author exactly what is wrong and what to change.</p>
-<p><strong>60 language references · 14 cross-cutting playbooks · one combined 208 KB languages file · 91 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.</strong></p>
+<p><strong>66 language references · 14 cross-cutting playbooks · one combined 208 KB languages file · 91 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.</strong></p>
 <h2 id="what-changed-in-2-0">What changed in 2.0</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>1.0</th><th>2.0</th></tr></thead><tbody><tr><td>44 languages</td><td><strong>60</strong>, plus <code>ALL-LANGUAGES.md</code> — every language in one file</td></tr><tr><td>defect rules as a TSV of substrings</td><td><strong>Sutra</strong>, a small declarative language for defects: conditions, negation, thresholds, and a <code>fix</code> for every finding</td></tr><tr><td>repo census + triage</td><td>same, plus <strong>deep APK analysis</strong> (manifest, dex, resources, signing, secrets)</td></tr><tr><td>3 Rust binaries</td><td>4, plus a grammar checker for the new rule language</td></tr><tr><td>findings were hints</td><td>findings now carry <strong>what is wrong, where, and the exact fix</strong> — so the reader can fix it themselves</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>1.0</th><th>2.0</th></tr></thead><tbody><tr><td>44 languages</td><td><strong>66</strong>, plus <code>ALL-LANGUAGES.md</code> — every language in one file</td></tr><tr><td>defect rules as a TSV of substrings</td><td><strong>Sutra</strong>, a small declarative language for defects: conditions, negation, thresholds, and a <code>fix</code> for every finding</td></tr><tr><td>repo census + triage</td><td>same, plus <strong>deep APK analysis</strong> (manifest, dex, resources, signing, secrets)</td></tr><tr><td>3 Rust binaries</td><td>4, plus a grammar checker for the new rule language</td></tr><tr><td>findings were hints</td><td>findings now carry <strong>what is wrong, where, and the exact fix</strong> — so the reader can fix it themselves</td></tr></tbody></table></div>
 <h2 id="what-is-in-here">What is in here</h2>
 <pre><code>coding-master/
 ├── SKILL.md                     entry point: routing, the fix loop, the 12-question sweep
@@ -45,7 +45,7 @@
 ├── manifest.json                inventory with checksums
 ├── references/
 │   ├── core/                    14 cross-language playbooks (incl. apk-analysis)
-│   └── languages/               60 language files + index + ALL-LANGUAGES.md
+│   └── languages/               66 language files + index + ALL-LANGUAGES.md
 ├── language/sutra/              the defect-rule language: SPEC.md, README.md, rules/*.sutra
 ├── scripts/py/                  cm_apk · sutra · cm_scan · cm_triage · cm_unpack · cm_bundle
 ├── tools/rust/                  cm-scan · cm-triage · cm-map · sutra-check (std only) + rules
@@ -53,9 +53,9 @@
 └── evals/evals.json             test prompts</code></pre>
 <h3 id="the-14-cross-cutting-playbooks">The 14 cross-cutting playbooks</h3>
 <p><code>debugging-playbook</code> · <code>defect-taxonomy</code> (40 defect classes) · <code>static-analysis-and-linting</code> · <code>testing-strategy</code> · <code>performance-profiling</code> · <code>concurrency-and-memory</code> · <code>security-and-secrets</code> · <code>ai-era-code-review</code> · <code>zip-and-repo-forensics</code> · <code>cloning-and-studying-codebase</code> · <code>porting-between-languages</code> · <code>build-systems-and-toolchains</code> · <code>error-message-decoder</code> · <strong><code>apk-analysis</code></strong></p>
-<h3 id="the-60-languages">The 60 languages</h3>
-<p>Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, <strong>Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina.</strong></p>
-<p>Every file has the same six sections: <strong>snapshot · layout and commands · idioms · top defects · debugging · review checklist</strong>.</p>
+<h3 id="the-66-languages">The 66 languages</h3>
+<p>Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, <strong>Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina, </strong>GDScript, WebAssembly/WAT, HCL/Terraform, Nix, V, APL/J.****</p>
+<p>Every file has the same twelve sections: <strong>poster · snapshot · project structure · toolchain · idioms that matter · top defects · debugging · error decoder · performance · security · review checklist · primary sources and version checks</strong>.</p>
 <h2 id="using-it">Using it</h2>
 <pre><code># deep APK analysis — manifest, components, dex, signing, secrets, findings with fixes
 python3 scripts/py/cm_apk.py app.apk
@@ -96,7 +96,7 @@ cd tools/rust &amp;&amp; cargo build --release</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v8.0.0 · The coding knowledge library. Coding Master skill v2.4.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

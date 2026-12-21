@@ -3,71 +3,78 @@
 Generated from `references/languages/*.md` by `scripts/py/cm_bundle.py`. Do not edit
 this file by hand: edit the per-language file and regenerate, or the two will disagree.
 
-60 languages. Each section has the same six parts: snapshot, layout and commands,
-idioms, top defects, debugging, review checklist.
+66 languages. Each section has the same twelve parts: poster, snapshot, project
+structure, toolchain, idioms that matter, top defects, debugging, error decoder,
+performance, security, review checklist, primary sources and version checks.
 
 ## Contents
 
 1. [Abap](#1-abap)
 2. [Actionscript](#2-actionscript)
 3. [Ada](#3-ada)
-4. [Assembly X86 64](#4-assembly-x86-64)
-5. [Ballerina](#5-ballerina)
-6. [Bash Shell](#6-bash-shell)
-7. [C](#7-c)
-8. [Clojure](#8-clojure)
-9. [Cobol](#9-cobol)
-10. [Coffeescript](#10-coffeescript)
-11. [Cpp](#11-cpp)
-12. [Crystal](#12-crystal)
-13. [Csharp Dotnet](#13-csharp-dotnet)
-14. [Cuda Opencl](#14-cuda-opencl)
-15. [D Lang](#15-d-lang)
-16. [Dart Flutter](#16-dart-flutter)
-17. [Elixir](#17-elixir)
-18. [Elm](#18-elm)
-19. [Erlang](#19-erlang)
-20. [Forth](#20-forth)
-21. [Fortran](#21-fortran)
-22. [Fsharp](#22-fsharp)
-23. [Gleam](#23-gleam)
-24. [Go](#24-go)
-25. [Groovy Gradle](#25-groovy-gradle)
-26. [Haskell](#26-haskell)
-27. [Haxe](#27-haxe)
-28. [Html Css](#28-html-css)
-29. [Java](#29-java)
-30. [Javascript Typescript](#30-javascript-typescript)
-31. [Julia](#31-julia)
-32. [Kotlin](#32-kotlin)
-33. [Lisp Scheme Racket](#33-lisp-scheme-racket)
-34. [Lua](#34-lua)
-35. [Matlab Octave](#35-matlab-octave)
-36. [Mojo](#36-mojo)
-37. [Nim](#37-nim)
-38. [Objective C](#38-objective-c)
-39. [Ocaml](#39-ocaml)
-40. [Odin](#40-odin)
-41. [Pascal Delphi](#41-pascal-delphi)
-42. [Perl](#42-perl)
-43. [Php](#43-php)
-44. [Powershell](#44-powershell)
-45. [Prolog](#45-prolog)
-46. [Python](#46-python)
-47. [R](#47-r)
-48. [Ruby](#48-ruby)
-49. [Rust](#49-rust)
-50. [Sas](#50-sas)
-51. [Scala](#51-scala)
-52. [Smalltalk](#52-smalltalk)
-53. [Solidity](#53-solidity)
-54. [Sql](#54-sql)
-55. [Swift](#55-swift)
-56. [Tcl Awk Sed](#56-tcl-awk-sed)
-57. [Vala](#57-vala)
-58. [Vbnet](#58-vbnet)
-59. [Verilog Vhdl](#59-verilog-vhdl)
-60. [Zig](#60-zig)
+4. [Apl J](#4-apl-j)
+5. [Assembly X86 64](#5-assembly-x86-64)
+6. [Ballerina](#6-ballerina)
+7. [Bash Shell](#7-bash-shell)
+8. [C](#8-c)
+9. [Clojure](#9-clojure)
+10. [Cobol](#10-cobol)
+11. [Coffeescript](#11-coffeescript)
+12. [Cpp](#12-cpp)
+13. [Crystal](#13-crystal)
+14. [Csharp Dotnet](#14-csharp-dotnet)
+15. [Cuda Opencl](#15-cuda-opencl)
+16. [D Lang](#16-d-lang)
+17. [Dart Flutter](#17-dart-flutter)
+18. [Elixir](#18-elixir)
+19. [Elm](#19-elm)
+20. [Erlang](#20-erlang)
+21. [Forth](#21-forth)
+22. [Fortran](#22-fortran)
+23. [Fsharp](#23-fsharp)
+24. [Gdscript](#24-gdscript)
+25. [Gleam](#25-gleam)
+26. [Go](#26-go)
+27. [Groovy Gradle](#27-groovy-gradle)
+28. [Haskell](#28-haskell)
+29. [Haxe](#29-haxe)
+30. [Hcl Terraform](#30-hcl-terraform)
+31. [Html Css](#31-html-css)
+32. [Java](#32-java)
+33. [Javascript Typescript](#33-javascript-typescript)
+34. [Julia](#34-julia)
+35. [Kotlin](#35-kotlin)
+36. [Lisp Scheme Racket](#36-lisp-scheme-racket)
+37. [Lua](#37-lua)
+38. [Matlab Octave](#38-matlab-octave)
+39. [Mojo](#39-mojo)
+40. [Nim](#40-nim)
+41. [Nix](#41-nix)
+42. [Objective C](#42-objective-c)
+43. [Ocaml](#43-ocaml)
+44. [Odin](#44-odin)
+45. [Pascal Delphi](#45-pascal-delphi)
+46. [Perl](#46-perl)
+47. [Php](#47-php)
+48. [Powershell](#48-powershell)
+49. [Prolog](#49-prolog)
+50. [Python](#50-python)
+51. [R](#51-r)
+52. [Ruby](#52-ruby)
+53. [Rust](#53-rust)
+54. [Sas](#54-sas)
+55. [Scala](#55-scala)
+56. [Smalltalk](#56-smalltalk)
+57. [Solidity](#57-solidity)
+58. [Sql](#58-sql)
+59. [Swift](#59-swift)
+60. [Tcl Awk Sed](#60-tcl-awk-sed)
+61. [V Lang](#61-v-lang)
+62. [Vala](#62-vala)
+63. [Vbnet](#63-vbnet)
+64. [Verilog Vhdl](#64-verilog-vhdl)
+65. [Webassembly Wat](#65-webassembly-wat)
+66. [Zig](#66-zig)
 
 ---
 <a id="1-abap"></a>
@@ -731,7 +738,202 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="4-assembly-x86-64"></a>
+<a id="4-apl-j"></a>
+
+## APL and J
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Array-oriented, functional, tacit-capable; every value is a multidimensional array (rank, shape, elements); one numeric type family (`bool`, `int`, `float`, `complex`, `char`, boxed) promoted automatically; no scalar loop primitives |
+| Runtime or VM | Dyalog APL (commercial, free for non-commercial), GNU APL, April (Common Lisp), BQN and Q as descendants; J is a separate free implementation (Jsoftware) with ASCII-only syntax |
+| Package and build tool | Tatin (Dyalog package manager), `]load`/`)load` of workspaces, `.dyalog`/`.apl` script files; J: `jconsole`, project folders, `load` of `.ijs` scripts |
+| Test runner | Dyalog's `]test` framework (unit tests in a namespace) or a hand-rolled `assert` verb; J: `test.ijs` scripts with `assert.` |
+| Linter | None standard; `]box on` for readable display and `]rows`/`]cols` to see shape truncation honestly |
+| Formatter | None; APL's right-to-left evaluation and glyph density make formatting a matter of line length and naming, not whitespace |
+| Debugger | `⎕STOP`/`⎕TRAP` (APL), `]trace` and `]dbg` in Dyalog, `)si`/`)sic` for the state indicator; J: `13!:0` error suspension and `dbg` locale |
+| Profiler | Dyalog `⎕PROFILE` / `]profile`, J `6!:2` (time) and `7!:2` (space) around an expression |
+
+### Snapshot
+
+APL and J are array languages: there are no loops in the usual sense, because most primitive functions apply to a whole array at once. `+/⍳100` sums the first hundred integers; `⍋x` grades a vector; `∘.×` is an outer product. The mental shift is not syntactic but structural — you stop asking "how do I iterate" and start asking "what is the shape of the answer", because shape (rank and dimensions) is part of every value and every primitive has rules for aligning shapes, broadcasting, or refusing with a `RANK ERROR`/`LENGTH ERROR`. APL's primitives are single glyphs (`⍳ ⍴ ⌽ ↑ ↓ ⌈ ⌊ ⊂ ⊃ ⍋ ⍒ ⌹ ⍕ ⍎ ? | ∊ ⍷`) and its evaluation is strictly right-to-left with no operator precedence, so `2×3+4` is 14 and parentheses are how you control meaning. J keeps the same model but spells everything in ASCII: `+` plus, `+/` sum, `i.` iota, `$` shape, `|.` reverse, `#` tally, `{~` indexing, `^:` power, `@:` composition, `&.` under. Both languages reward the same discipline: write small named verbs with an explicit rank, test the shape of intermediates, and keep a comment explaining the intent of a dense line, because dense lines are unreadable six months later even to their author. Where they earn their keep: financial and actuarial modelling, time-series analysis, simulation, protocol and binary data, and any problem that is naturally a table transformation. Where they hurt: GUI code, I/O-heavy services, and anything a new team member must maintain without training.
+
+### Project structure
+
+```
+project/
+  src/
+    Main.dyalog          namespace with the public functions; ]load Main
+    Analysis.dyalog      one concern per file, exported names in a namespace
+    Tests.dyalog         ]test cases; run in CI with a headless interpreter
+  data/
+    input.csv            ⎕CSV / ⎕NGET read; never hard-code paths
+  build/
+    build.dyalog         ]build or a shell script that loads, tests, exports
+  README.md              the shape contract: what each verb takes and returns
+```
+
+In J the same layout uses `.ijs` scripts and locales: one file per locale (`coclass`), a `test/` folder run by `test.ijs`, and a `project.ijs` that loads everything in order. In both, the README must state each public verb's argument ranks — an array language's API is its shape contract, and a verb that works on a vector but silently does something odd on a matrix is the equivalent of an untyped function.
+
+### Toolchain
+
+```bash
+## Dyalog APL: script mode, headless, for CI
+dyalog -script tests.dyalog
+dyalog -script build.dyalog
+
+## inside a Dyalog session
+##   ]load src/Main.dyalog
+##   ]box on -style=max        readable nested display
+##   ]rows on                  show all rows, not the first few
+##   ]test                     run the test framework
+##   ]profile Application      timing per function
+##   )si                       state indicator: where the error happened
+
+## GNU APL (free implementation)
+apl --script tests.apl
+apl --noColor --silent -f program.apl
+
+## J
+jconsole project.ijs
+##   6!:2 '+/i.1e6'       time an expression (seconds)
+##   7!:2 '+/i.1e6'       space an expression (bytes)
+##   load 'debug/dissect'  visual dataflow debugging
+```
+
+Pin the interpreter version in CI: Dyalog's `⎕SE` and newer primitives (`⌺` stencil, `⍠` variant, namespace scripting `]` commands) are version-dependent, and GNU APL does not implement all of Dyalog's extensions.
+
+### Idioms that matter
+
+- **Right to left, no precedence.** `⍳2+3` is `⍳5`. Parenthesise whenever the reading order is not obvious; a wrong reading is a silent wrong answer, not an error.
+- **Monadic and dyadic forms are different functions.** `⌽x` reverses; `a⌽x` rotates. `⍴x` is shape; `a⍴x` reshapes. Learn both columns of the primitive table before writing anything long.
+- **Shape is the type.** `⍴` tells you rank and dimensions; `≡` compares with shape; `∊` flattens. When a result looks wrong, print `⍴` of the intermediate first.
+- **`⍤` (rank) is how you control application.** `+⌿⍤2` sums along a chosen axis of a higher-rank array; without rank, a primitive applies at its natural rank and surprises you on matrices.
+- **`∘.` (outer product) builds tables.** `a∘.+b` is the addition table; `∘.=` gives a comparison matrix that is the idiomatic way to test membership across arrays.
+- **`⍣` (power) replaces loops.** `f⍣n` applies `f` n times; `f⍣≡` applies until the result stops changing — the array-language `while`.
+- **`⌺` (stencil) is the sliding window.** Moving averages, neighbour counts and cellular automata are stencils, not index loops.
+- **`⊂`/`⊃` box and unbox.** A ragged collection is a boxed vector; remember that arithmetic does not go inside a box without `¨` (each).
+- **`¨` (each) is not vectorisation.** It is a loop in disguise: correct but slow. If a hot path is mostly `¨`, restructure to an array operation.
+- **J's tacit style is composition, not obfuscation.** `mean =: +/ % #` is a fork; write it when it reads as "sum divided by count", not to compress a paragraph.
+- **`@:` vs `@` in J is a rank decision.** `u@:v` applies `u` to the whole result of `v`; `u@v` applies it at `v`'s rank. Choosing wrong gives a plausible but wrong shape.
+- **`⎕IO` changes everything.** Index origin 0 or 1 flips `⍳` and indexing; set it once at the top of the workspace and never mix.
+- **Keep a comment line above every dense line.** `⍝ weighted mean of the last n columns` above the expression is not optional in a shared codebase.
+- **Name intermediate results.** `avg←(+/x)÷⍴x` then use `avg`; a 60-glyph one-liner is unmaintainable even when it is correct.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| Misreading right-to-left evaluation | A plausible but wrong number; no error at all | Parenthesise; add a comment showing the grouping |
+| `LENGTH ERROR` | Dyadic function on arrays whose shapes do not conform | Print `⍴` of both arguments; use `⍤` rank or scalar extension deliberately |
+| `RANK ERROR` | A verb applied to a higher rank than it handles | Specify rank with `⍤`; check the natural rank of the primitive |
+| Scalar loop built with `¨` | Correct output, very slow on large arrays | Rewrite as a whole-array operation or a stencil `⌺` |
+| Index origin confusion | Off-by-one throughout; results shifted by one row | Fix `⎕IO` at the workspace level and document it |
+| Silent truncation in display | `]rows`/`]cols` hide rows; a bug looks like correct output | `]rows on`, and assert on shape rather than eyeballing |
+| Comparing boxed with unboxed | `0` or `1` where a vector was expected | `⊃`/`∊` before comparison; `≡` for deep comparison |
+| Numeric promotion surprises | `÷` on integers gives floats; `⌈` on floats gives floats | Use `⌊`/`⌈` deliberately; test with `⎕DR` (data representation) |
+| Integer division expectation | `5÷2` is `2.5`, not `2` | Use `⌊5÷2` for floor division |
+| Tacit definition misread in J | Wrong rank or wrong order of composition | Write it as an explicit verb first, then refactor to tacit with a test |
+| Global variables in a workspace | Two functions fight over a name; tests interfere | Namespaced/`coclass` state, explicit arguments |
+| No tests because "it's a one-liner" | A refactor silently changes behaviour | `]test` cases per verb, asserting on shape and value |
+| `⎕TRAP` left enabled | Errors swallowed; the program continues with bad data | Clear traps after debugging; assert instead of trapping |
+| Untested on empty arrays | `⍴x` is `0`; reductions on empty give identity values, sometimes wrong ones | Explicitly test the empty case; `+/⍳0` is `0`, `⌈/⍳0` is not what beginners expect |
+
+### Debugging
+
+Errors in an array language name the primitive and the line, not the value — so the useful habit is to reproduce with small arrays and print shapes at every step. `)si` shows the suspended stack; `⎕STOP` breaks inside a function; `]trace` shows the values a function received and returned. In J, `dissect` is the strongest tool: it renders the parse tree and the value of every sub-expression, which is the only practical way to read a dense line.
+
+```apl
+      )si                       ⍝ where did it stop
+      ⍴x                        ⍝ shape of the argument
+      ⎕STOP 'MyFunc'            ⍝ break on entry
+      ]trace 'MyFunc'           ⍝ trace arguments and results
+      ]box on -style=max        ⍝ see nested structure honestly
+      5 5⍴⍳25                   ⍝ small reproducible case
+```
+
+```j
+   load 'debug/dissect'
+   dissect '+/ % # 1 2 3'      NB. every sub-expression, with values
+   6!:2 'verb big'             NB. time it before optimising
+   7!:2 'verb big'             NB. space it
+```
+
+Three tells:
+
+1. **A wrong number with no error** — almost always a rank or parenthesisation mistake. Print the shape of every intermediate.
+2. **`LENGTH ERROR` on data that worked yesterday** — an input changed rank (a one-row table became a vector). Normalise with `⍴`/`,` at the boundary.
+3. **Unexplained slowness** — count the `¨`. Each is an interpreted loop; replace with rank or a stencil.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `SYNTAX ERROR` | Malformed expression — unbalanced parenthesis, an operator with no operand | Check the caret position; APL operators take operands on both sides |
+| `VALUE ERROR` | A name is undefined, or a function is used as a value | Define it, or check the namespace it was loaded into |
+| `DOMAIN ERROR` | Argument outside the primitive's domain (`⍟0`, `÷0`, `⍳¯1`) | Guard the input; check for a zero or negative length |
+| `INDEX ERROR` | Index out of range — usually `⎕IO` or an off-by-one | Check `⎕IO` and `⍴` of the indexed array |
+| `LENGTH ERROR` | Shapes do not conform for a dyadic function | `⍴` both sides; align, or use `⍤` rank |
+| `RANK ERROR` | Wrong rank for the function's frame | Specify rank explicitly; reshape at the boundary |
+| `WS FULL` | Workspace memory exhausted | Process in chunks, use `⎕WC`/`⎕EX` to free, or increase the workspace limit |
+| `NONCE ERROR` | A construct the interpreter does not allow (e.g. assignment to a derived function) | Restructure the expression; check the version's rules |
+| `LIMIT ERROR` | A system limit (nesting depth, array size) exceeded | Reduce recursion depth; chunk the work |
+| `INTERRUPT` | Manual break or a `⎕TRAP` firing | Clear the trap; `)reset` if the stack is corrupted |
+| `Unable to load package` (Tatin) | Dependency not resolved or a version conflict | `]tatin.ListPackages`, pin versions, check the registry |
+| `Uncaught System Error` in J | An error inside a script that the loader could not attribute | Run the script line by line in `jconsole`; check `13!:11` for the last error |
+
+### Performance
+
+Array languages are fast when the work stays inside primitives and slow when it drops back into interpreted per-element application.
+
+1. **Replace `¨` with rank or array operations.** This is the single biggest win, often two orders of magnitude.
+2. **Do not build arrays by appending.** `x,←y` in a loop is quadratic; collect into a list and `↑`/`⍪` once, or preallocate with `⎕NEW`/`n⍴0`.
+3. **Use `⍣≡` and `⌺` for iteration and windows** instead of hand-rolled index arithmetic.
+4. **Keep data in the interpreter's own representation.** Reading a CSV with `⎕CSV` and converting to numeric once beats converting per operation; `⎕DR` tells you what you actually have.
+5. **Sort and group with `⍋`/`⍒`/`⊂` rather than repeated comparisons** — grade-then-index is the idiomatic fast path.
+6. **Measure with `⎕PROFILE` or `6!:2`/`7!:2`** before and after each change; dense code makes "obvious" optimisations unreliable.
+7. **Memory matters more than in scalar languages**: an outer product of two 100 000-element vectors is a 10¹⁰-element array. Compute reductions, not the full table.
+
+### Security
+
+Array-language code is usually internal analysis, which is exactly where secrets and unvalidated input slip in.
+
+- **Validate shapes and ranges at the boundary.** A file or API response that arrives with the wrong rank produces either an error or a silently wrong answer; check `⍴` and element domains explicitly.
+- **Treat `⍎` (execute) as code injection.** Building an expression from a string and executing it is arbitrary code execution; never do it with user input, and prefer a data-driven dispatch table.
+- **Careful with `⎕FIO`, `⎕SH`, `⎕CMD` and J's `2!:` family.** These call out to the shell; a path built from input is a command injection.
+- **Do not commit connection strings in workspace variables.** `.dyalog` files are plain text; use environment variables read at start-up.
+- **Licence and distribution**: Dyalog is commercial — check that the runtime you ship is licensed for the deployment, and that GNU APL or J (both free) meets the feature need.
+- **Log without dumping data.** Array display can print an entire dataset into a log file; truncate with `]rows`/`]cols` deliberately.
+
+### Review checklist
+
+- `⎕IO`/`⎕ML` fixed at the top of the workspace and documented.
+- Every public verb's expected ranks and result shape are stated in the README or a comment.
+- Dense lines carry a one-line intent comment; intermediates are named.
+- No `¨` in hot paths without a measurement showing it is fine.
+- Tests cover empty arrays, single-element arrays, matrices, and the shape of results — not only values.
+- No `⍎`/`⎕SH`/`2!:` on user-supplied data.
+- Numeric types checked at boundaries (`⎕DR`), with deliberate floor/ceiling where integers are required.
+- Index origin, data representation and locale state are explicit, not inherited from a workspace someone saved years ago.
+- Interpreter version pinned in CI; GNU APL/J/Dyalog differences noted if more than one is supported.
+- Secrets read from the environment, never stored in the workspace.
+
+### Primary sources and version checks
+
+- [Dyalog APL documentation](https://help.dyalog.com/latest/)
+- [Dyalog APL primitive glossary](https://help.dyalog.com/latest/#Language/Primitive%20Functions/Primitive%20Functions.htm)
+- [GNU APL](https://www.gnu.org/software/apl/)
+- [Jsoftware documentation](https://code.jsoftware.com/wiki/Main_Page)
+- [J vocabulary](https://code.jsoftware.com/wiki/Vocabulary/Nouns)
+- [BQN, a modern descendant](https://mlochbaum.github.io/BQN/)
+- [Dyalog releases](https://www.dyalog.com/download-zone.htm)
+
+Version-sensitive: primitives added recently (`⌺` stencil, `⍠` variant, `⊆` partition) are Dyalog-specific and absent from GNU APL; `⎕CSV`, `⎕JSON`, `⎕XML` and `⎕R` are system functions whose behaviour has changed across Dyalog releases. Confirm the interpreter version (`⎕VER`/`]version`) before relying on a primitive or a system function, and test J's `@`/`@:` rank behaviour against the installed J version.
+
+---
+
+<a id="5-assembly-x86-64"></a>
 
 ## Assembly (x86-64)
 
@@ -942,7 +1144,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="5-ballerina"></a>
+<a id="6-ballerina"></a>
 
 ## Ballerina
 
@@ -1169,7 +1371,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="6-bash-shell"></a>
+<a id="7-bash-shell"></a>
 
 ## Bash / Shell
 
@@ -1383,7 +1585,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="7-c"></a>
+<a id="8-c"></a>
 
 ## C
 
@@ -1607,7 +1809,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="8-clojure"></a>
+<a id="9-clojure"></a>
 
 ## Clojure
 
@@ -1835,7 +2037,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="9-cobol"></a>
+<a id="10-cobol"></a>
 
 ## COBOL
 
@@ -2054,7 +2256,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="10-coffeescript"></a>
+<a id="11-coffeescript"></a>
 
 ## CoffeeScript
 
@@ -2284,7 +2486,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="11-cpp"></a>
+<a id="12-cpp"></a>
 
 ## C++
 
@@ -2509,7 +2711,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="12-crystal"></a>
+<a id="13-crystal"></a>
 
 ## Crystal
 
@@ -2749,7 +2951,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="13-csharp-dotnet"></a>
+<a id="14-csharp-dotnet"></a>
 
 ## C# / .NET
 
@@ -2979,7 +3181,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="14-cuda-opencl"></a>
+<a id="15-cuda-opencl"></a>
 
 ## CUDA / OpenCL
 
@@ -3206,7 +3408,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="15-d-lang"></a>
+<a id="16-d-lang"></a>
 
 ## D
 
@@ -3448,7 +3650,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="16-dart-flutter"></a>
+<a id="17-dart-flutter"></a>
 
 ## Dart / Flutter
 
@@ -3685,7 +3887,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="17-elixir"></a>
+<a id="18-elixir"></a>
 
 ## Elixir
 
@@ -3907,7 +4109,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="18-elm"></a>
+<a id="19-elm"></a>
 
 ## Elm
 
@@ -4150,7 +4352,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="19-erlang"></a>
+<a id="20-erlang"></a>
 
 ## Erlang
 
@@ -4369,7 +4571,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="20-forth"></a>
+<a id="21-forth"></a>
 
 ## Forth
 
@@ -4585,7 +4787,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="21-fortran"></a>
+<a id="22-fortran"></a>
 
 ## Fortran
 
@@ -4797,7 +4999,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="22-fsharp"></a>
+<a id="23-fsharp"></a>
 
 ## F#
 
@@ -5023,7 +5225,219 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="23-gleam"></a>
+<a id="24-gdscript"></a>
+
+## GDScript (Godot)
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Imperative and object-oriented, Python-flavoured syntax; dynamic by default with optional static typing (`var hp: int`, `-> void`, `Array[int]`); single inheritance from `Node`, `RefCounted`, `Resource` or `Object` |
+| Runtime or VM | Godot's own script VM inside the engine (not CPython, not a JIT); scripts are attached to engine objects and run on the main thread unless moved to a `Thread` |
+| Package and build tool | No package manager — `project.godot`, scenes (`.tscn`) and resources (`.tres`) are the project; export with `godot --headless --export-release "Preset" out/` using `export_presets.cfg` and the export templates |
+| Test runner | GUT or GdUnit4 as add-ons; plain `assert()` plus a headless scene run for smoke tests; `--headless --script res://tests/run.gd` for CI |
+| Linter | The editor's own parser warnings (`untyped_declaration`, `unsafe_*`, `shadowed_variable`), promoted to errors per project in Project Settings → Debug → GDScript |
+| Formatter | No official formatter; the style guide plus `gdformat` (GDScript Toolkit) if the team wants one |
+| Debugger | In-editor debugger with breakpoints, stack, watch and remote scene tree; `breakpoint` keyword; `print`/`print_verbose`/`push_error`; remote debug over the network |
+| Profiler | Debugger → Profiler (per-frame script time), Monitors tab, `Performance.get_monitor()` and `Time.get_ticks_usec()` |
+
+### Snapshot
+
+GDScript is the built-in scripting language of the Godot engine: an engine-coupled language, not a general-purpose one. Everything you write lives on an engine object — a `Node` in the scene tree, a `Resource` on disk, or a `RefCounted` value — and the engine decides when it runs. `Node` instances are reference-counted only through the tree: a node added to the tree is owned by its parent and is destroyed by `queue_free()` or by freeing the parent, while `RefCounted`/`Resource` objects die when the last reference drops. That single distinction produces the most common GDScript crash: a script holding a node reference after the node was freed, then calling a method on it. Static typing is optional and erased at run time, but it is not cosmetic — typed code is measurably faster because the VM can skip variant dispatch, and typed declarations let the editor catch whole classes of mistakes before the game starts. Signals (`signal hit(damage)`) are the engine's observer mechanism and `await` turns them into straight-line code, which makes GDScript's concurrency story "one main thread plus awaits" — real parallelism requires `Thread` and manual locking, and the scene tree itself is not thread-safe. Today it is the default language for Godot 4 games on desktop, mobile, web and consoles, and the language most Godot users never leave.
+
+### Project structure
+
+```
+project/
+  project.godot            engine config: autoloads, input map, display, physics layers
+  export_presets.cfg       every export target; templates must be installed to match the engine version
+  .godot/                  import cache and generated metadata — gitignored, never edited by hand
+  addons/                  GUT/GdUnit4, plugins, each with its own plugin.cfg
+  assets/                  source art and audio; .import files sit next to them and ARE committed
+  scenes/
+    main.tscn              one scene per screen or reusable piece
+    player/player.tscn
+  scripts/
+    player/player.gd       script paths mirror the scene paths
+    autoload/game_state.gd registered in project.godot as a singleton
+  resources/
+    enemies/goblin.tres    data as Resource files, not constants in code
+  tests/                   GUT suites, run headless in CI
+```
+
+Three layout rules that prevent most of the pain: keep one script per scene file and name them alike (`player.tscn` + `player.gd`), put shared state in an autoload rather than in `get_node("/root/...")` string paths, and move tuning numbers into `Resource` files so designers can change them without touching code. The classic mistake is a script reaching across the tree with absolute paths (`get_node("../../UI/HUD")`), which breaks the moment the scene is reused — use signals up and `@export`/`%UniqueName` down.
+
+### Toolchain
+
+```bash
+## open the project (editor) or run it
+godot --path . --editor
+godot --path . 
+
+## headless run: CI smoke test, no window, no audio
+godot --headless --path . --quit-after 300        # 300 frames then exit
+
+## run a single script as a program, for tests and tools
+godot --headless --path . --script res://tests/run.gd
+
+## export: templates must match the engine version exactly
+godot --headless --path . --export-release "Linux/X11" build/game.x86_64
+godot --headless --path . --export-debug "Web" build/web/index.html
+
+## import assets and refresh the .godot cache without opening the editor
+godot --headless --path . --import
+
+## treat every script warning as an error (per project setting, checked in CI)
+##   project.godot: [debug] gdscript/warnings/untyped_declaration=2
+
+## GDScript Toolkit, if the team formats
+gdformat scripts/ && gdlint scripts/
+```
+
+Pin the engine version in CI and in `project.godot`'s `config/features`; a project opened by a newer minor version rewrites resource formats and cannot go back. Export templates are versioned separately from the editor and a mismatch fails the export with "No export template found".
+
+### Idioms that matter
+
+- **Type every variable and every signature.** `var hp: int = 10`, `func take_damage(amount: int) -> void:` — typed code runs faster and the editor catches `null` misuse. Use `@warning_ignore("untyped_declaration")` only where a variant is genuinely required.
+- **`@onready` resolves node paths once, before `_ready` runs.** `@onready var sprite: Sprite2D = $Sprite2D` is the idiomatic way to cache a child; `$Path` inside `_process` re-resolves the path every frame.
+- **`%UniqueName` survives scene restructuring.** Mark the node "Access as Unique Name" in the editor and use `%HUD` instead of `$UI/HUD`; it is the supported way to reach a node from a scene that will be re-parented.
+- **Signals up, exports down.** A child emits `signal died`; the parent connects and decides what happens. A parent passes dependencies to the child through `@export`, never through a hard-coded tree path.
+- **`queue_free()` is deferred, `free()` is immediate.** After `queue_free()` the object is still alive this frame; anything that touches it in the same frame still works, which hides the bug until the frame after.
+- **Connect signals in the editor or in code, not both.** `button.pressed.connect(_on_pressed)` in `_ready` plus an editor connection runs the handler twice.
+- **`await` on a signal needs a live emitter.** `await get_tree().create_timer(1.0).timeout` is the standard delay; awaiting a signal on a node that gets freed leaves the coroutine suspended forever and leaks its state.
+- **Use `Callable` for callbacks, not strings.** `timer.timeout.connect(_tick.bind(index))` replaces the old `connect("timeout", self, "_tick")` string form and is type-checked.
+- **Physics in `_physics_process`, visuals in `_process`.** Movement of `CharacterBody2D`/`RigidBody` goes in `_physics_process(delta)`; frame-rate-dependent input polling in `_process` makes physics jitter at high refresh rates.
+- **Layers and masks are bitmasks, not names.** `collision_layer = 1 << 2` is layer 3; document the bit meaning once in a constants file, or two systems will silently pass through each other.
+- **Prefer `Resource` data over constants.** `@export var stats: EnemyStats` lets a designer add a new enemy with no code change; a `const` table forces a merge conflict.
+- **`class_name` makes a global type, and it is a public API.** Renaming one breaks every scene that references it by name; keep them few and stable.
+- **`preload` at parse time, `load` at run time.** `preload("res://x.tscn")` is resolved by the parser and cannot take a variable path; `load()` hits disk and belongs behind a loading screen or `ResourceLoader.load_threaded_request`.
+- **Autoloads are global mutable state.** One `GameState` singleton is a design decision; five of them are a testing problem, because none of them can be swapped in a test.
+- **`assert()` is stripped in release builds.** Never validate input with it; use an explicit branch plus `push_error` for conditions that must hold in production.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| Using a freed node | `Invalid access to property or key 'x' on a base object of type 'Previously freed instance'` | Check `is_instance_valid(ref)` before use, or `weakref()`; clear cached refs in `_exit_tree` |
+| Node path resolved before the node exists | `Invalid get index ... (on base: 'null instance')` at `_ready` | Use `@onready`, `%UniqueName`, or move the lookup after `add_child()` |
+| Signal connected twice | Handler fires twice; damage applied double, sounds overlap | Connect once (editor **or** code); guard with `is_connected()`; use `CONNECT_ONE_SHOT` for one-shots |
+| `queue_free()` then use in the same frame | Works in the editor, crashes or double-counts in a build | Null the reference and stop; do cleanup in `_exit_tree` |
+| Physics moved in `_process` | Jitter, tunnelling through walls, frame-rate-dependent speed | Move to `_physics_process`; scale by `delta`; use `move_and_slide()` |
+| `delta` ignored | Speed changes with frame rate; fast machines run the game faster | Multiply every rate by `delta`; never by `Engine.get_frames_per_second()` |
+| Awaiting a signal that never fires | Coroutine never resumes; the state it holds leaks; loading screen never hides | Await with a timeout (`create_timer`), or use a state machine with an explicit failure path |
+| Heavy work in `_process` | Frame time spikes, GC hitches, mobile thermal throttling | Cache results, throttle to a timer, move to a thread, or use `VisibleOnScreenNotifier` to skip off-screen work |
+| `load()` inside a loop or per spawn | Multi-frame stalls and disk churn during gameplay | `preload` constants, cache in a dictionary, or `ResourceLoader.load_threaded_request` |
+| Absolute tree paths between scenes | Scene works alone, breaks when instanced elsewhere | Signals up, `@export` down, groups for broadcast |
+| Instancing without adding to tree, then awaiting `_ready` | `await` hangs; the node's children are not ready | `add_child()` first, then `await node.ready` |
+| Integer division for game maths | `5 / 2 == 2`; damage and lerp values silently floor | Use floats (`5.0 / 2.0`), `lerp`, `remap`; keep integers only for counts and ids |
+| Untyped arrays holding mixed values | Runtime "invalid call" deep in a loop | `Array[Enemy]`, `Dictionary[String, int]`; type the loop variable |
+| Autoload order assumed | `null` on a singleton that has not been instantiated yet | Order matters in project settings; initialise lazily or in `_ready` of the consumer |
+| `class_name` collides with an engine class | "Class 'X' hides a global script class" | Rename; do not shadow `Node`, `Timer`, `Resource` |
+| Editor-only code shipped | `@tool` script runs in the exported game and errors | Guard with `if Engine.is_editor_hint(): return` at the top |
+| Input handled in `_input` and `_unhandled_input` | Actions fire twice, or UI eats keys silently | Use `_unhandled_input` for gameplay, `_input` for global hotkeys, and `set_input_as_handled()` |
+| Freeing a node inside its own signal | "Object was freed while emitting signal" | `queue_free()`, or `call_deferred("queue_free")` |
+
+### Debugging
+
+The editor debugger is the fastest path: run the scene with the Debugger panel open, and the stack, the locals, the remote scene tree and the profiler are one click apart. When the game only breaks on a device, start the same project with remote debug enabled and the editor connects over the network. For anything headless, `print` plus `push_error`/`push_warning` is not a poor substitute — it is how CI reports failures, because those go to stderr with the script and line attached.
+
+```bash
+## run headless and stop after N frames — the standard CI smoke test
+godot --headless --path . --quit-after 600
+
+## run one script, print and exit non-zero on failure
+godot --headless --path . --script res://tests/smoke.gd
+
+## verbose engine logging (also settable in project settings)
+godot --path . --verbose
+
+## frame timing without the editor
+##   print(Performance.get_monitor(Performance.TIME_PROCESS))
+##   print(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+##   print(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+```
+
+Three tells:
+
+1. **`Previously freed instance`** — a cached reference outlived the node. Find the cache, not the call: `is_instance_valid()` at the boundary, and clear it in `_exit_tree`.
+2. **`on base: 'null instance'`** — a path or `load()` returned `null`. Print the path and check the scene's node name in the editor; renamed nodes are the usual cause.
+3. **Orphan node count climbing in Monitors** — nodes created and never added to the tree (or removed without freeing). Each `Node.new()` needs an `add_child()` or an explicit `free()`.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `Invalid get index 'x' (on base: 'null instance')` | The object is `null`: bad `$Path`, `%Name`, or a `load()` that failed | Verify the node name in the scene; use `@onready`; print the path once |
+| `Invalid access to property or key 'x' on a base object of type 'Previously freed instance'` | The node was freed and the reference was kept | `is_instance_valid()`, clear refs in `_exit_tree`, prefer `weakref()` for long-lived caches |
+| `Node not found: "UI/HUD"` | The path is relative to the script's node and does not match the tree | Use an absolute path from `/root` only for autoloads; otherwise `%UniqueName` or an export |
+| `Parser Error: Expected end of statement` | Usually a missing `:` after `if`/`for`/`func`, or mismatched indentation | Check the reported line and the one above; GDScript is indentation-sensitive |
+| `Identifier "x" not declared in current scope` | Typo, wrong scope, or a `class_name` that has not been imported | Declare it, or check the global class name in the editor |
+| `Cannot infer the type of "x" variable because the value doesn't have a set type` | `:=` on an expression whose type is `Variant` (a `Dictionary` lookup, `get()`) | Annotate explicitly (`var x: int = d["x"]`) or cast |
+| `Invalid call. Nonexistent function 'x' in base 'y'` | Wrong object, wrong engine version, or a method renamed in 4.x | Check the class in the docs for the engine version in use |
+| `Too many arguments for "x" call` | Signature drift — often 3.x tutorials pasted into a 4.x project | Read the signature in the editor tooltip; 4.x renamed `instance()` → `instantiate()` |
+| `Class "X" hides a global script class` | A `class_name` duplicates an engine or project class | Rename the script class |
+| `Cannot change this state while flushing queries` | `add_child`/`free` from inside a physics query or signal flush | `call_deferred("add_child", node)` |
+| `Signal "x" is already connected` / handler runs twice | Editor connection plus code connection | Connect in one place only |
+| `Failed to load resource "res://..."` | Path moved, or the file was deleted but the `.import` file remains | Re-import (`godot --headless --import`) and fix the path |
+| `No export template found at ...` | Export templates missing or a version mismatch with the editor | Install matching templates; check `godot --version` in CI |
+| `Can't open file from a non-existent path` on export | `export_presets.cfg` points at a missing build directory | Create the output directory in CI before exporting |
+| `@export` property not showing in the inspector | Type not exportable, or the script failed to parse | Use an exportable type (`int`, `float`, `String`, `Resource`, `NodePath`, `Array[Resource]`); fix parse errors first |
+
+### Performance
+
+GDScript is interpreted, so the wins are in *how much code runs per frame*, not in micro-optimising a line. Measure with the Profiler (per-frame script time, sorted by function) and with Monitors (object count, orphan nodes, draw calls, physics pairs). On mobile, thermal throttling makes a 60 fps desktop build look fine while the phone drops frames after two minutes — profile on the device.
+
+Wins, in order:
+
+1. Type your variables and signatures. Untyped code goes through variant dispatch on every operation; typed code is the cheapest large win available without rewriting logic.
+2. Cut work per frame: throttle AI and pathfinding to a timer, skip off-screen nodes with `VisibleOnScreenNotifier2D`, and disable `_process` on nodes that do not need it (`set_process(false)`).
+3. Cache node lookups and `load()` results; resolve once in `_ready`, never in a loop.
+4. Batch: one `MultiMeshInstance` instead of a thousand nodes, `Tween` instead of per-frame lerp code, `AnimationPlayer` instead of hand-rolled state timing.
+5. Object churn is the real cost — spawning and freeing bullets every shot produces hitches. Pool them.
+6. Only then consider a `Thread` for heavy pure computation (procedural generation, pathfinding graphs), with `call_deferred` back to the main thread for anything that touches the scene tree.
+
+### Security
+
+A Godot game ships its scripts to the player, readable and modifiable; there is no secrecy on the client. Treat everything in the exported package as public: no API keys, no admin credentials, no "hidden" logic that awards items.
+
+- **Never embed secrets.** An API key in `project.godot` or a `.gd` file is in the PCK. Route privileged calls through your own server with a player token.
+- **Validate on the server.** Scores, purchases, unlocks and inventory changes must be confirmed server-side; a client-side check is a suggestion.
+- **Sanitise anything you render or execute.** `Expression.parse()` and `str_to_var`/`bytes_to_var` on untrusted save data allow arbitrary behaviour — never parse a save file you did not write, and validate with a schema when you must.
+- **Treat save files as hostile input.** A save loaded from a shared folder can be crafted; validate ranges, clamp numbers, and cap sizes before allocating.
+- **`load()` on a user-supplied path** is arbitrary resource loading; whitelist paths instead.
+- **Lock down the export.** Strip debug symbols and disable remote debug in release presets; an open remote debug port on a shipped build is a remote code path.
+- **Check dependency licences** for add-ons and asset packs before shipping commercially, and keep the attribution the licence requires.
+
+### Review checklist
+
+- Every script opens with typed declarations; no unexplained `Variant`.
+- No `get_node("../../...")` between scenes — signals up, exports down, `%UniqueName` where needed.
+- Every cached node reference has a validity check or a clear lifetime that outlives the node.
+- Signals connected in exactly one place; one-shot signals use `CONNECT_ONE_SHOT`.
+- Movement in `_physics_process`, visuals in `_process`, everything rate-scaled by `delta`.
+- No `load()` or `get_node()` inside `_process` or a per-frame loop.
+- Autoloads: each one justified, initialisation order explicit, no autoload used as a scratchpad.
+- Collision layers and masks documented in one place and used consistently.
+- `@tool` scripts guarded by `Engine.is_editor_hint()`.
+- Save/load validates and clamps before use; no `bytes_to_var` on foreign data.
+- No secrets in the project; privileged actions go through the server.
+- Export presets tested on the target platform, not only on desktop; CI exports at least one target per release.
+
+### Primary sources and version checks
+
+- [GDScript reference](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)
+- [GDScript style guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html)
+- [Signals](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html)
+- [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/index.html)
+- [Overview of debugging tools](https://docs.godotengine.org/en/stable/tutorials/debug/overview_of_debugging_tools.html)
+- [Godot releases and changelogs](https://github.com/godotengine/godot/releases)
+
+Version-sensitive: the 3.x → 4.x break (`instance()` → `instantiate()`, `yield` → `await`, `Spatial` → `Node3D`, typed arrays added in 4.0) means most tutorials online do not apply unchanged. Confirm the engine version from `project.godot`'s `config/features` before trusting any snippet, and re-check export-template availability for the exact version in CI.
+
+---
+
+<a id="25-gleam"></a>
 
 ## Gleam
 
@@ -5265,7 +5679,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="24-go"></a>
+<a id="26-go"></a>
 
 ## Go
 
@@ -5484,7 +5898,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="25-groovy-gradle"></a>
+<a id="27-groovy-gradle"></a>
 
 ## Groovy / Gradle
 
@@ -5711,7 +6125,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="26-haskell"></a>
+<a id="28-haskell"></a>
 
 ## Haskell
 
@@ -5932,7 +6346,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="27-haxe"></a>
+<a id="29-haxe"></a>
 
 ## Haxe
 
@@ -6170,7 +6584,210 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="28-html-css"></a>
+<a id="30-hcl-terraform"></a>
+
+## HCL and Terraform
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Declarative configuration language (HCL2): blocks, attributes and expressions; types are `string`, `number`, `bool`, `list`, `set`, `map`, `object`, `tuple`, `any`; the graph is built from references, not calls |
+| Runtime or VM | The `terraform` (or `opentofu`) binary: parse → graph → plan → apply; providers are separate Go plugins fetched per module |
+| Package and build tool | Modules from a registry or git; `terraform init` installs providers and modules, `terraform validate`, `terraform plan -out=tf.plan`, `terraform apply tf.plan` |
+| Test runner | `terraform test` (1.6+) with `.tftest.hcl` files; Terratest (Go) for real infrastructure; `terraform plan` against a scratch workspace as a smoke test |
+| Linter | `terraform fmt -check -recursive`, `terraform validate`, `tflint` (provider-aware), `checkov`/`trivy config`/`tfsec` for policy |
+| Formatter | `terraform fmt` — canonical and non-negotiable in review |
+| Debugger | `TF_LOG=DEBUG terraform plan`, `terraform graph`, `terraform state list/show`, `terraform console`, `terraform plan -json` |
+| Profiler | `TF_LOG` timings per provider call; plan size and refresh time are the real metrics (`-refresh=false` to isolate) |
+
+### Snapshot
+
+Terraform is a declarative graph builder. You describe the desired end state — resources, their attributes and the references between them — and Terraform computes a diff against three things: the configuration, the state file, and the real APIs. The state file is the crux. It is the mapping from your configuration addresses to real resource IDs, it is the only memory Terraform has, and it is the single most common source of disaster: a lost or stale state file means Terraform no longer knows what it created, and a state file committed to git means every secret in your infrastructure is committed with it, because provider responses (including generated passwords and keys) are stored in state in plaintext. HCL itself is small: blocks, expressions, `for` expressions, conditionals, functions, and a strict rule that everything is an expression evaluated at plan time — so a value you cannot know until apply (an ID, an IP) is marked unknown and anything derived from it becomes unknown too, which is why `count` and `for_each` cannot depend on computed values. The language also has no loops in the imperative sense; you express repetition with `for_each`, `count`, `dynamic` blocks and modules, and the addresses those produce become part of your state, which is why changing a `for_each` key destroys and recreates resources. Since 2023 there are two implementations of the same language: Terraform (BUSL licence since 1.6) and OpenTofu (MPL-2.0, Linux Foundation), which track the same HCL and provider protocol closely but not identically — pin the binary and check which one CI runs.
+
+### Project structure
+
+```
+infra/
+  versions.tf              required_version + required_providers with exact pins
+  backend.tf               remote state: bucket, key, region, lock table (or OpenTofu equivalent)
+  providers.tf             provider blocks; credentials from env/OIDC, never literals
+  main.tf                  the root module's resources
+  variables.tf             every input, typed, with description and validation
+  locals.tf                computed names, common tags
+  outputs.tf               what callers may consume; mark sensitive outputs sensitive
+  terraform.tfvars         non-secret values per environment (secrets come from the environment)
+  .terraform.lock.hcl      committed: provider versions and checksums
+  modules/
+    network/               one module per concern, with its own variables/outputs
+    service/
+  envs/
+    staging/               thin root modules: backend + module calls + tfvars
+    prod/
+  tests/
+    plan.tftest.hcl
+```
+
+Two rules carry most of the safety: one root module per environment with its own state (never `workspace` as a substitute for environment isolation when the blast radius differs), and small modules with narrow inputs and outputs — a module that takes twenty variables and returns nothing is a script with extra steps. Never commit `.terraform/`, `terraform.tfstate*`, `*.tfplan` or `crash.log`; do commit `.terraform.lock.hcl`.
+
+### Toolchain
+
+```bash
+terraform fmt -recursive                    # format; -check in CI
+terraform init -backend-config=envs/prod/backend.hcl
+terraform validate                          # syntax + type check, no API calls
+tflint --recursive
+terraform plan -out=tfplan -var-file=envs/prod/terraform.tfvars
+terraform show -json tfplan | jq '.resource_changes[] | select(.change.actions != ["no-op"])'
+terraform apply tfplan                      # apply the reviewed plan, do not re-plan
+terraform plan -replace=aws_instance.web    # targeted replacement (replaces `taint`)
+
+terraform state list                        # addresses in state
+terraform state show aws_instance.web
+terraform state mv module.old module.new    # refactor without destroy
+terraform import aws_s3_bucket.b my-bucket  # adopt existing infrastructure
+terraform console                           # evaluate expressions interactively
+terraform test                              # .tftest.hcl assertions
+
+## OpenTofu: identical commands, different binary
+tofu init && tofu plan -out=tfplan && tofu apply tfplan
+```
+
+The discipline that makes this safe: plan in CI, store the plan artifact, review it, apply that exact artifact. `apply -auto-approve` with no saved plan re-plans against whatever the APIs say at that second and is how unreviewed changes reach production.
+
+### Idioms that matter
+
+- **`for_each` over a map, not `count`.** `count` is positional: remove an item and every later index shifts, so unrelated resources are destroyed and recreated. `for_each = toset(var.names)` keys by value and only touches what changed.
+- **Every variable typed, described and validated.** `variable "instance_type" { type = string; description = "..."; validation { condition = can(regex("^t3\\.", var.instance_type)) ... } }` — an untyped variable accepts a list where you wanted a string and fails three modules deep.
+- **Pin providers exactly and commit the lock file.** `required_providers { aws = { source = "hashicorp/aws", version = "= 5.31.0" } }`; a floating `>=` means two engineers plan against different provider behaviour.
+- **Reference, never hard-code.** `aws_subnet.this.id` builds the dependency graph; a literal subnet id builds a resource that breaks when the subnet is replaced.
+- **`lifecycle` is your seatbelt.** `prevent_destroy` on databases and buckets, `create_before_destroy` for zero-downtime replacements, `ignore_changes` for fields another system owns (autoscaling desired count).
+- **`moved` blocks, not `state mv`, for permanent refactors.** A `moved { from = ... to = ... }` block lives in the code and works for every environment; a manual `state mv` works once, on one state.
+- **`import` blocks (1.5+) make adoption reviewable.** `import { to = aws_s3_bucket.b, id = "my-bucket" }` puts adoption in the plan instead of an imperative command.
+- **`sensitive = true` hides values in output, not in state.** It is a display flag; the value is still plaintext in the state file, so the state backend must be encrypted and access-controlled.
+- **`depends_on` only for hidden dependencies.** Use it when there is no attribute reference (a policy that must exist before an IAM role); do not sprinkle it to fix ordering you have not understood.
+- **`locals` for naming and tags.** One `local.tags` merged into every resource keeps tags consistent; repeated literal tag maps drift.
+- **`dynamic` blocks for optional nested blocks.** A `dynamic "ingress"` over a variable replaces three near-identical blocks; overuse turns configuration into unreadable meta-programming.
+- **`try()` and `can()` for optional attributes.** `try(var.x.y, null)` handles a missing nested value without failing the plan; do not wrap whole resources in `try`.
+- **Outputs are an API.** Mark secrets `sensitive`, keep names stable, and do not expose provider objects that leak internal ids.
+- **One state, one blast radius.** Separate states for network, data and application layers mean a bad plan cannot take everything down at once.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| State file in git | Secrets, passwords and keys readable in history | Remote encrypted backend with locking; rotate everything that was committed; purge history |
+| Local state only | Two engineers apply simultaneously; one overwrites the other; resources orphaned | Remote backend with state locking (S3 + lock table, GCS, Azure, Terraform Cloud) |
+| `apply -auto-approve` without a saved plan | Unreviewed changes; "it applied something different from the PR" | `plan -out`, review the artifact, `apply` that file |
+| `count` with a changing list | Unrelated resources destroyed and recreated on every insert | `for_each` over a map or set of stable keys |
+| Unpinned provider versions | Plan output changes with no code change; new argument required after upgrade | Exact pins plus committed `.terraform.lock.hcl`; upgrade deliberately |
+| No `prevent_destroy` on data stores | A rename or refactor deletes a database | `lifecycle { prevent_destroy = true }` plus deletion protection at the provider |
+| `sensitive = true` treated as encryption | Secrets in plaintext state, readable by anyone with bucket access | Encrypt the backend, restrict access, use a secrets manager and reference it |
+| Drift never detected | Console changes accumulate; the next apply silently reverts or fights them | Scheduled `plan` in CI with drift alerts; `ignore_changes` only for fields another owner controls |
+| `terraform taint` / manual `state rm` | Undocumented imperative edits; next engineer destroys something | Use `-replace=` in the plan; record any state surgery in the repo |
+| Monolithic root module | One plan touches 400 resources, takes 40 minutes, and fails halfway | Split by lifecycle and blast radius; small modules, separate states |
+| Secrets passed as `-var` on the command line | Secrets in shell history, CI logs and process lists | Environment variables (`TF_VAR_*` from a secret store), OIDC, or a secrets manager data source |
+| Provider auth in code | Access keys committed to the repository | OIDC/instance roles and env vars; block literal credentials in review |
+| `for_each` on a computed value | `Invalid for_each argument ... depends on resource attributes that cannot be determined until apply` | Move the input to a variable or use `-target` deliberately, then re-plan |
+| `timestamp()` or `uuid()` in resource attributes | Perpetual diff, resource replaced every plan | Use provider-side generation or a fixed value from a variable |
+| No `depends_on` where no reference exists | IAM policy applied after the role that needs it; first apply fails | Explicit `depends_on` for hidden ordering, documented with a comment |
+| Modules pinned to `main` | Unreviewed upstream change breaks production overnight | Pin modules to tags or commit SHAs; upgrade via PR |
+| Destroy-time provisioners and `null_resource` | Local-exec scripts run on the wrong machine or not at all | Prefer provider-native resources; provisioners as last resort, with `on_failure = continue` documented |
+
+### Debugging
+
+The plan is the artefact to read, not the apply output. `terraform plan` tells you what will change; `terraform show -json tfplan` turns it into data you can query; `terraform graph` shows the dependency edges when ordering is wrong. For provider-level failures, `TF_LOG=DEBUG` (or `TF_LOG_PROVIDER=TRACE`) prints the HTTP calls, which is usually the only way to see what the API actually rejected.
+
+```bash
+TF_LOG=DEBUG terraform plan 2> tf.log; rg -n "HTTP Response|Error" tf.log | head -40
+terraform plan -json | jq -r 'select(.type=="planned_change") | "\(.change.resource.addr) \(.change.action)"'
+terraform show -json tfplan | jq '.resource_changes[] | select(.change.actions|index("delete")) | .address'
+terraform state list | rg 'aws_instance'
+terraform state show 'module.app.aws_instance.web[0]'
+terraform console <<< 'local.tags'
+terraform providers                            # what is installed and from where
+```
+
+Three tells:
+
+1. **"Provider produced inconsistent result after apply"** — the API returned something different from what was planned. Usually a provider bug or a server-side default; upgrade the provider, or set the attribute explicitly.
+2. **Plan shows a destroy/create for a resource nobody edited** — an attribute changed to a computed value, or the `for_each` key set changed. Read `terraform show -json` and diff the `before`/`after` fields.
+3. **"Error acquiring the state lock"** — a previous run died holding the lock. Confirm no apply is running, then `force-unlock <id>`; never delete the lock table entry blind.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `Error: Reference to undeclared resource` | Wrong address, or the resource is in another module | `module.x.aws_instance.y` for module outputs; check the address in `state list` |
+| `Unsupported argument` | Provider version does not have that field, or it was renamed | Check the provider changelog; pin and upgrade deliberately |
+| `Error acquiring the state lock` | Another run holds the lock, or a crash left it | Wait, then `terraform force-unlock <lock-id>` after confirming nothing is running |
+| `Provider produced inconsistent result after apply` | Planned value ≠ applied value | Upgrade the provider; set the attribute explicitly; report the bug with `TF_LOG` |
+| `Error: Cycle: A, B` | Resources reference each other | Break the cycle with a separate resource, a `depends_on`-free design, or split the modules |
+| `Invalid for_each argument` | The collection depends on values unknown until apply | Use a variable; apply the producer first, then re-plan |
+| `Error: Failed to install provider ... checksum` | Lock file mismatch or a corrupted cache | `terraform init -upgrade` deliberately, or clear `.terraform/` and re-init |
+| `Error loading state: unsupported state format version` | The state was written by a newer binary | Use the matching version; never downgrade against a newer state |
+| `No valid credential sources found` | Provider auth missing | Set `AWS_PROFILE`/OIDC/env vars; verify with `aws sts get-caller-identity` |
+| `Error: creating ... AccessDenied` / `403` | The identity lacks that IAM permission | Grant the specific action; read the provider debug log for the exact API call |
+| `count cannot be computed` / `depends on resource attributes` | A computed value used where plan-time knowledge is required | Restructure to variables; two-stage apply |
+| `Error: Module not installed` | `.terraform/modules` missing after a clone | `terraform init` |
+| `Error: Provider configuration not present` | A resource left in state whose provider block was removed | Restore the provider block, or remove the resource from state after destroying |
+| `Error: Error parsing ... expected "="` | HCL syntax error — often a missing `=` or an unquoted string with a colon | `terraform fmt` and `terraform validate` show the line |
+| `Error: Invalid legacy provider address` | Pre-0.13 provider address in state | `terraform state replace-provider` with the old and new addresses |
+
+### Performance
+
+Plan and apply time is dominated by API round trips and provider refresh, not by HCL evaluation.
+
+1. **Split state.** A 400-resource plan serialises hundreds of API calls; separate states by layer and plan in parallel.
+2. **`-refresh=false` for CI syntax checks**, and a nightly full refresh for drift detection. Refreshing everything on every PR is the usual cause of five-minute plans.
+3. **`-target` only for emergencies.** It produces partial plans that can leave state inconsistent; use it, then run a full plan.
+4. **Fewer resources, not faster ones.** Data sources that list 10 000 objects are slower than one API parameter; `for_each` over a list of 500 creates 500 API calls.
+5. **Cache providers** in CI (`TF_PLUGIN_CACHE_DIR`) so every job does not re-download 300 MB of provider binaries.
+6. **Parallelism** is 10 by default (`-parallelism`); raise it only when you know the provider and the API quota can take it, lower it when you hit rate limits.
+
+### Security
+
+Infrastructure code is the highest-privilege code in the organisation. Treat every plan as a potential production change and every state file as a secret store.
+
+- **State contains secrets.** Passwords, keys, connection strings and provider tokens are in state in plaintext. Encrypt at rest, restrict read access, never commit it, and rotate anything that leaked into a public repo.
+- **No credentials in HCL.** Use OIDC federation in CI, instance roles on cloud VMs, and environment variables locally; block literal `access_key`/`secret_key` in review and with a scanner.
+- **Least privilege for the runner.** The CI identity should be able to create the resources the module declares and nothing else; a runner with `*:*` turns a typo into an outage.
+- **Policy as code.** `checkov`, `trivy config`, `tfsec` or OPA/Conftest on the plan JSON catches public buckets, unencrypted volumes, open security groups and missing logging before apply.
+- **Review the plan, not the code.** A two-line diff can replace a database. Require plan output in the PR, and a human approval for destructive actions (`delete`, `replace`).
+- **Protect the state backend.** Versioning and object-lock on the bucket, access logging, and a separate account or project for the state store.
+- **Lock the module sources.** A registry module or git ref you do not pin is remote code execution in your infrastructure.
+
+### Review checklist
+
+- Remote backend configured, encrypted, with locking; state never in the repository.
+- `required_version` and every provider pinned; `.terraform.lock.hcl` committed.
+- Plan artifact produced in CI, reviewed, and the same artifact applied.
+- Destructive changes (`delete`, `replace`) called out explicitly in the PR.
+- `prevent_destroy` and provider-level deletion protection on data stores.
+- `for_each` over stable keys; no positional `count` on changing lists.
+- Secrets from a secret manager or OIDC; nothing sensitive in `tfvars`, outputs or code.
+- `sensitive = true` on secret outputs, with the caveat that state still holds them.
+- Policy scan (`checkov`/`trivy`) and `tflint` clean, or exceptions documented.
+- Tags/labels applied from one `local`, including cost and owner.
+- `moved`/`import` blocks used for refactors and adoption instead of manual state surgery.
+- Module versions pinned to tags or SHAs.
+- Drift detection scheduled, and someone owns the alerts.
+
+### Primary sources and version checks
+
+- [Terraform language documentation](https://developer.hashicorp.com/terraform/language)
+- [Terraform CLI commands](https://developer.hashicorp.com/terraform/cli/commands)
+- [Terraform provider registry](https://registry.terraform.io/browse/providers)
+- [HCL native syntax specification](https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md)
+- [OpenTofu documentation](https://opentofu.org/docs/)
+- [OpenTofu releases](https://github.com/opentofu/opentofu/releases)
+- [tflint rules](https://github.com/terraform-linters/tflint)
+
+Version-sensitive: Terraform changed licence at 1.6 (BUSL) and OpenTofu forked from 1.6 with MPL-2.0 — confirm which binary CI runs, since state format and provider protocol have diverged at the edges. `terraform test` requires 1.6+, `import` blocks 1.5+, `moved` blocks 1.1+, and `-replace` superseded `taint` in 0.15.4. Read `terraform version` output in the failing job before trusting any guide.
+
+---
+
+<a id="31-html-css"></a>
 
 ## HTML / CSS
 
@@ -6387,7 +7004,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="29-java"></a>
+<a id="32-java"></a>
 
 ## Java
 
@@ -6624,7 +7241,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="30-javascript-typescript"></a>
+<a id="33-javascript-typescript"></a>
 
 ## JavaScript / TypeScript
 
@@ -6856,7 +7473,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="31-julia"></a>
+<a id="34-julia"></a>
 
 ## Julia
 
@@ -7074,7 +7691,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="32-kotlin"></a>
+<a id="35-kotlin"></a>
 
 ## Kotlin
 
@@ -7316,7 +7933,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="33-lisp-scheme-racket"></a>
+<a id="36-lisp-scheme-racket"></a>
 
 ## Lisp / Scheme / Racket
 
@@ -7545,7 +8162,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="34-lua"></a>
+<a id="37-lua"></a>
 
 ## Lua
 
@@ -7766,7 +8383,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="35-matlab-octave"></a>
+<a id="38-matlab-octave"></a>
 
 ## MATLAB / Octave
 
@@ -7981,7 +8598,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="36-mojo"></a>
+<a id="39-mojo"></a>
 
 ## Mojo
 
@@ -8208,7 +8825,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="37-nim"></a>
+<a id="40-nim"></a>
 
 ## Nim
 
@@ -8421,7 +9038,217 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="38-objective-c"></a>
+<a id="41-nix"></a>
+
+## Nix
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Purely functional, lazy, expression language; dynamic types with attrsets, lists, strings, paths, functions; evaluation is deterministic and side-effect free |
+| Runtime or VM | The Nix evaluator (a term-rewriting interpreter) plus the store at `/nix/store`; builds run in a sandbox, on Linux with namespaces, on macOS with a sandbox profile |
+| Package and build tool | `nix build`, `nix develop`, `nix shell`, `nix flake check`; flakes (`flake.nix` + `flake.lock`) are the current interface; `nixpkgs` is the package set |
+| Test runner | `nix flake check` (evaluates all outputs), `checks.<system>` attributes, `nix build .#checks.x86_64-linux.unit`; `pytest`/`cargo test` inside `nix develop` |
+| Linter | `nix flake check`, `nix-instantiate --parse`, `statix`, `deadnix`, `nixpkgs-hammering` for packaging |
+| Formatter | `nixfmt` (RFC 166 style, now the official default), `alejandra`, `nixpkgs-fmt` (legacy) |
+| Debugger | `nix repl` with `:lf .`, `builtins.trace`, `--show-trace`, `nix log <drv>`, `nix derivation show` |
+| Profiler | `--profile`/`--trace-function-calls` on evaluation, build timings from `nix build --json`, `nix-top`/`nix-tree` for closure size |
+
+### Snapshot
+
+Nix is two things that are easy to confuse: a lazy functional language, and a build system whose only rule is that a derivation's output path is a hash of everything that produced it. The language has no statements, no loops and no side effects — an expression either evaluates to a value or fails. Laziness means an attribute you never touch is never evaluated, which is what lets `nixpkgs` hold tens of thousands of packages that each mention everything without building anything. The build system takes a derivation — inputs, a builder script, a system — and produces `/nix/store/<hash>-<name>`, where `<hash>` covers the source, the dependencies and the builder. That single property gives reproducible builds, atomic upgrades and rollbacks for free: an upgrade does not modify the old closure, it adds a new one, and switching back is a symlink flip. The costs are equally structural. The language is unfamiliar (no mutation, no `for` loops, `rec` and `with` can surprise you), the error messages are notoriously poor, evaluation can be slow and memory-hungry, and the store grows without bound until you garbage-collect. Today Nix is used three ways: as a package manager alongside another OS, as a build tool for reproducible development environments (`nix develop` replaces "install these twelve things"), and as the whole operating system (NixOS, where the system configuration is a Nix expression and every generation is bootable). The mental model to hold: **you are writing a function from inputs to a store path, and the store path is the contract**.
+
+### Project structure
+
+```
+project/
+  flake.nix                inputs (nixpkgs, flake-utils) + outputs: packages, devShells, checks, formatter
+  flake.lock               pinned input revisions — always committed
+  default.nix              optional non-flake entry: import ./flake.nix
+  shell.nix                legacy `nix-shell` entry; keep only if something still needs it
+  nix/
+    package.nix            the derivation: stdenv.mkDerivation or buildGoModule/buildRustPackage
+    module.nix             NixOS or home-manager module, if the repo ships one
+    overlays.nix           additive changes to nixpkgs
+  src/                     application source, unchanged by Nix
+  checks/                  test derivations wired into `checks.<system>`
+  .envrc                   `use flake` for direnv; never commit secrets it loads
+```
+
+Rules that keep a flake sane: `flake.lock` is committed and updated only by `nix flake update`; the derivation lives in `nix/package.nix` and is `callPackage`d, so it takes dependencies as arguments instead of referencing `pkgs` globally; `devShells` and `packages` share the same dependency list so "works in my shell" and "works in CI" are the same closure; and `nix/` never contains a channel reference or an `import <nixpkgs>` — that is the impurity flakes exist to remove.
+
+### Toolchain
+
+```bash
+## flakes: the current interface
+nix flake init -t templates#rust
+nix flake show
+nix flake check                       # evaluate every output, run checks
+nix flake update                      # bump flake.lock
+nix flake metadata
+
+nix build .#app                       # result symlink in ./result
+nix build .#app --print-build-logs --no-link
+nix run .#app -- --version
+nix develop .#dev                     # interactive shell with the dev deps
+nix shell nixpkgs#jq nixpkgs#ripgrep  # one-off tools, no install
+
+## inspect and debug
+nix repl                              # then: :lf .   and :b packages.x86_64-linux.app
+nix log .#app                         # build log of the last attempt
+nix derivation show .#app | jq '.[] | .env | keys'
+nix why-depends .#app nixpkgs#openssl  # what drags a dependency in
+nix path-info -rSh .#app              # closure size, human-readable
+nix-tree .#app
+
+## store hygiene
+nix store gc --dry-run
+nix-collect-garbage -d                # drop old generations
+nix profile list
+
+## NixOS
+sudo nixos-rebuild switch --flake .#host
+sudo nixos-rebuild switch --rollback
+```
+
+Pin the Nix version in CI (`DeterminateSystems/nix-installer-action` or the official installer with a fixed version) and always commit `flake.lock`: an unpinned flake is a different build every day.
+
+### Idioms that matter
+
+- **A derivation is a pure function.** `stdenv.mkDerivation { pname; version; src; buildInputs; }` — everything it needs must be an input, including the compiler and the CA certificates.
+- **`callPackage` supplies dependencies.** Write `{ lib, stdenv, openssl }: stdenv.mkDerivation { ... }` and let `pkgs.callPackage ./package.nix { }` fill the arguments; hard-coding `pkgs.openssl` inside the file defeats overriding.
+- **`rec` only when a value refers to a sibling.** `rec { version = "1.2"; src = fetchurl { url = "...${version}.tar.gz"; }; }` — `rec` makes every attribute visible to every other, which also makes a typo an infinite recursion.
+- **`with pkgs;` is convenience, not clarity.** It hides where a name comes from; in a package definition prefer explicit `pkgs.foo`, in a `nix repl` session `with` is fine.
+- **Overlays extend, they do not edit.** `final: prev: { mytool = prev.mytool.overrideAttrs (o: { patches = [ ./fix.patch ]; }); }` — changing `nixpkgs` in place is not possible, and that is the point.
+- **`overrideAttrs` for a package, `override` for arguments.** `pkg.override { openssl = openssl_3; }` changes inputs; `.overrideAttrs` changes the derivation. Using the wrong one silently does nothing.
+- **`fetchurl`/`fetchFromGitHub` need a real hash.** `nix-prefetch-url` or `nix flake prefetch`; the placeholder `lib.fakeHash` must never be committed.
+- **`buildInputs` vs `nativeBuildInputs`.** Build-time tools (cmake, pkg-config, a compiler wrapper) go in `nativeBuildInputs`; libraries linked into the output go in `buildInputs`. Cross-compilation exposes the mistake immediately.
+- **Fixed-output derivations are the escape hatch for the network.** A `fetchurl` with a hash may reach the network; ordinary builds may not, and a build that curls the internet will fail in the sandbox.
+- **`symlinkJoin` to combine, `runCommand` to script.** Both are cheap and declarative; a `postInstall` shell snippet is fine, a `curl` in `postInstall` is not.
+- **`devShells` should mirror `buildInputs`.** A shell that has tools CI lacks produces "works on my machine"; derive both from one list.
+- **`checks` are the test suite.** `checks.x86_64-linux.default = ...` runs under `nix flake check` and in CI; a flake without checks has no tests.
+- **`lib.mkIf`/`mkMerge` for modules.** NixOS modules are functions of `config`; conditional configuration is `mkIf`, not an `if` around an attribute set.
+- **`builtins.trace` for debugging, then remove it.** Evaluation is lazy, so a trace fires only when the value is forced — placement matters.
+- **`--show-trace` is not optional when reading an error.** Without it you get "an error occurred"; with it you get the expression chain.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| Unpinned `nixpkgs` (channel or `master`) | The same commit builds differently tomorrow | Flake with a committed `flake.lock`; update via a reviewed PR |
+| Committed `lib.fakeHash` / placeholder | `hash mismatch` in CI, or an unfetchable build | Compute the real hash with `nix-prefetch-url`/`nix flake prefetch` |
+| Build reaches the network | `error: cannot fetch ... in sandboxed build` on a machine, works locally | Vendor the source, use `fetchurl` with a hash, or `--impure` never |
+| `rec` typo | `infinite recursion encountered` | Use `let ... in` for locals; reserve `rec` for genuine sibling references |
+| `override` used where `overrideAttrs` was meant | The change silently does not apply | `override` changes function arguments, `overrideAttrs` changes the derivation |
+| Missing `nativeBuildInputs` for `pkg-config`/`cmake` | `command not found` inside the builder only | Move build tools to `nativeBuildInputs`; libraries stay in `buildInputs` |
+| `devShell` diverges from the build | Tests pass locally, fail in CI | Derive both from one dependency list |
+| Store never garbage-collected | Disk fills to 100 %, `/nix` at 200 GB | `nix-collect-garbage -d`, a `nix.gc` timer on NixOS, `auto-optimise-store` |
+| `nix-env -i` imperative installs | State invisible to the flake, unreproducible | Declare in a flake or a NixOS/home-manager module |
+| Hard-coded `/nix/store/...` path | Breaks on the next rebuild | Reference the derivation, or `${pkg}/bin/tool` |
+| Unpatched glibc/openssl in a vendored binary | A CVE that never gets fixed | Package from source or use `autoPatchelfHook` plus a real dependency |
+| `with pkgs;` shadowing a local | "undefined variable" or the wrong package | Explicit `pkgs.` prefixes in package files |
+| String interpolation of a path | `a string that refers to a store path cannot be appended` | Use `${./relative}` or `toString`, and avoid concatenating store paths |
+| `--impure` used to make it work | Reproducibility gone; CI and laptop differ | Replace `builtins.getEnv`/`currentSystem` with flake inputs |
+| NixOS module ordering assumption | `The option X is used but not defined` or a value overridden unexpectedly | Use `mkDefault`/`mkForce` deliberately and read the option's type |
+| Build depends on `/usr/bin/env` or host tools | Fails in the sandbox, passes on the developer's machine | Add the tool as an input; patch shebangs with `patchShebangs` |
+
+### Debugging
+
+Nix errors are terse by design and useful only with traces. The working loop: reproduce with `--show-trace`, drop into `nix repl` and evaluate the failing attribute by hand, then inspect the derivation's environment and the build log.
+
+```bash
+nix build .#app --show-trace 2>&1 | tail -40
+nix repl
+##   :lf .
+##   packages.x86_64-linux.app.drvPath
+##   :b packages.x86_64-linux.app      (build and print the log)
+nix log .#app | tail -60
+nix derivation show .#app | jq '.[] | {env: (.env|keys), inputs: (.inputDrvs|keys)}'
+nix why-depends .#app nixpkgs#glibc
+nix path-info -rSh .#app
+nix develop .#dev --command bash -c 'which cmake; echo $PATH'
+```
+
+Three tells:
+
+1. **`error: infinite recursion encountered`** — a `rec` attribute referencing itself, or an overlay depending on its own result. Cut `rec`, use `let`.
+2. **`hash mismatch in fixed-output derivation`** — the source changed or the hash belongs to a different fetch mode (`fetchzip` vs `fetchurl`). Recompute with the same fetcher.
+3. **A build that only fails in CI** — an impurity: a missing input, a host tool, a network call, or `--impure` locally. `nix build --pure-eval` and a clean `nix develop` reproduce it.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `error: infinite recursion encountered` | A definition depends on itself (`rec`, overlay, module cycle) | Replace `rec` with `let`; break the overlay cycle |
+| `hash mismatch in fixed-output derivation` | Source differs from the pinned hash | Recompute with the same fetcher; verify you pinned the right revision |
+| `error: cannot fetch 'https://...' in sandboxed build` | A build step needs the network | Fetch with a hashed FOD in the derivation; never `curl` in `buildPhase` |
+| `error: attribute 'x' missing` | Wrong attribute path, or an output not exported | `nix flake show`, check the `outputs` shape |
+| `error: undefined variable 'pkgs'` | Missing function argument or `with` scope | Add the argument (`{ pkgs, ... }`) or the `let` binding |
+| `command not found: pkg-config` in build | Missing `nativeBuildInputs` | Add the tool to `nativeBuildInputs` |
+| `error: collision between '/nix/store/...' and ...` | Two packages install the same file | `symlinkJoin`/`buildEnv` with `ignoreCollisions`, or fix the packaging |
+| `error: path '/nix/store/...' does not exist` | A referenced output was garbage-collected | Rebuild the dependency; pin with `nix build .#app^out` or keep a root |
+| `error: experimental Nix feature 'flakes' is disabled` | Flakes not enabled in `nix.conf` | `experimental-features = nix-command flakes` |
+| `error: opening lock file ... Permission denied` | Multi-user store permissions | Use the daemon, or `sudo chown -R` the store as documented |
+| `The option 'x' does not exist` | NixOS module option renamed or from an unimported module | Check the option in the matching `nixpkgs` release; add the module |
+| `error: value is a string while a set was expected` | A path or string where an attrset belongs (often `import ./x` vs `import ./x.nix`) | Use the right import form and `{}` to call the function |
+| `error: a string that refers to a store path cannot be appended` | Concatenating a store path with a string | Use `"${path}/sub"` carefully, or `lib.removePrefix`, or `toString` |
+| `evaluation aborted with the following error message` | A `throw`/`assert` in nixpkgs, usually an unsupported platform | Read the message; set `meta.platforms` or the right `system` |
+
+### Performance
+
+Two different costs: **evaluation** (the interpreter) and **build/closure size**.
+
+1. **Evaluation**: keep `nixpkgs` overlays small, avoid `import <nixpkgs> {}` in hot paths, prefer one `pkgs` instance, and use `nix eval --raw` to time an attribute. A 30-second `nix flake check` is usually hundreds of packages being evaluated, not built.
+2. **Closure size**: `nix path-info -rSh` and `nix why-depends` find what drags a compiler or Python into a runtime closure; `strip`, `removeReferencesTo`, and splitting outputs (`outputs = [ "out" "dev" "man" ]`) cut it.
+3. **Caching**: push to a binary cache (`nix copy --to s3://...`) so CI and colleagues do not rebuild; `nix.settings.substituters` and `trusted-public-keys` make it useful.
+4. **Rebuild scope**: changing one line in `src` rebuilds only that derivation; changing the `nixpkgs` input rebuilds everything downstream. Keep the two in separate commits.
+5. **Disk**: `auto-optimise-store` deduplicates; `nix.gc.automatic` on a timer; `nix-store --optimise` occasionally.
+6. **Sandbox vs. speed**: `sandbox = relaxed` speeds up odd builds and costs reproducibility — a local trade, never a CI one.
+
+### Security
+
+Nix is a strong supply-chain tool and a weak secret store.
+
+- **Reproducibility is the security property.** A hash-pinned input cannot change under you; that is why `flake.lock` is committed and reviewed like a lockfile.
+- **Review lock updates.** `nix flake update` can pull arbitrary upstream commits; diff `flake.lock` in the PR.
+- **Never put secrets in the store.** Anything in a derivation is world-readable at `/nix/store` and ends up in the closure. Inject secrets at run time (environment, systemd `LoadCredential`, sops-nix, agenix).
+- **Sandbox on for builds.** `sandbox = true` means a compromised build script cannot touch `$HOME` or the network.
+- **Trust boundaries in multi-user Nix**: only `trusted-users` may pass `--option` flags that relax the sandbox; keep that list short.
+- **Binary caches are code delivery.** Every substituter you trust can supply any store path; use signed caches with pinned keys, and prefer your own for production artefacts.
+- **Pin `nixpkgs` per project, not per machine.** A floating channel means two machines run different OpenSSL versions from the same commit.
+- **Vendored binaries need patching**: `autoPatchelfHook` plus explicit libraries, or you ship an unpatched libc.
+
+### Review checklist
+
+- `flake.nix` and `flake.lock` committed; inputs pinned to a revision or tag.
+- `nix flake check` green in CI on the platforms you claim.
+- Derivation is `callPackage`d with explicit arguments; no hard-coded `pkgs.` inside `nix/package.nix`.
+- No placeholder hashes; every fetch has a real `hash`/`sha256`.
+- Build is sandbox-clean: no network, no host tools, no `--impure`.
+- `devShells` and `packages` share one dependency list.
+- `checks` cover at least build plus a smoke test.
+- Closure size checked, with a budget for container images.
+- Binary cache configured for CI artefacts.
+- Secrets injected at run time, never in the store or the closure.
+- `nix.gc`/garbage-collection policy documented for developer machines and servers.
+- NixOS modules use `mkDefault`/`mkIf` deliberately and the option names match the pinned release.
+
+### Primary sources and version checks
+
+- [Nix reference manual](https://nixos.org/manual/nix/stable/)
+- [Nix language basics](https://nixos.org/manual/nix/stable/language/)
+- [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
+- [NixOS manual](https://nixos.org/manual/nixos/stable/)
+- [Nix flake specification (RFC 49)](https://github.com/NixOS/rfcs/pull/49)
+- [nixfmt, the official formatter](https://github.com/NixOS/nixfmt)
+- [Nix releases](https://github.com/NixOS/nix/releases)
+
+Version-sensitive: flakes are still marked experimental and require `experimental-features = nix-command flakes`; `nixfmt` replaced `nixpkgs-fmt` as the official formatter; and `nix profile` changed between 2.18 and later releases. NixOS option names change between releases, so check the manual for the exact `nixpkgs` revision in `flake.lock` rather than the latest docs.
+
+---
+
+<a id="42-objective-c"></a>
 
 ## Objective-C
 
@@ -8652,7 +9479,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="39-ocaml"></a>
+<a id="43-ocaml"></a>
 
 ## OCaml
 
@@ -8871,7 +9698,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="40-odin"></a>
+<a id="44-odin"></a>
 
 ## Odin
 
@@ -9095,7 +9922,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="41-pascal-delphi"></a>
+<a id="45-pascal-delphi"></a>
 
 ## Pascal / Delphi
 
@@ -9324,7 +10151,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="42-perl"></a>
+<a id="46-perl"></a>
 
 ## Perl
 
@@ -9567,7 +10394,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="43-php"></a>
+<a id="47-php"></a>
 
 ## PHP
 
@@ -9819,7 +10646,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="44-powershell"></a>
+<a id="48-powershell"></a>
 
 ## PowerShell
 
@@ -10037,7 +10864,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="45-prolog"></a>
+<a id="49-prolog"></a>
 
 ## Prolog
 
@@ -10271,7 +11098,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="46-python"></a>
+<a id="50-python"></a>
 
 ## Python
 
@@ -10489,7 +11316,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="47-r"></a>
+<a id="51-r"></a>
 
 ## R
 
@@ -10707,7 +11534,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="48-ruby"></a>
+<a id="52-ruby"></a>
 
 ## Ruby
 
@@ -10980,7 +11807,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="49-rust"></a>
+<a id="53-rust"></a>
 
 ## Rust
 
@@ -11211,7 +12038,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="50-sas"></a>
+<a id="54-sas"></a>
 
 ## SAS
 
@@ -11448,7 +12275,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="51-scala"></a>
+<a id="55-scala"></a>
 
 ## Scala
 
@@ -11704,7 +12531,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="52-smalltalk"></a>
+<a id="56-smalltalk"></a>
 
 ## Smalltalk
 
@@ -11917,7 +12744,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="53-solidity"></a>
+<a id="57-solidity"></a>
 
 ## Solidity
 
@@ -12141,7 +12968,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="54-sql"></a>
+<a id="58-sql"></a>
 
 ## SQL
 
@@ -12357,7 +13184,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="55-swift"></a>
+<a id="59-swift"></a>
 
 ## Swift
 
@@ -12587,7 +13414,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="56-tcl-awk-sed"></a>
+<a id="60-tcl-awk-sed"></a>
 
 ## Tcl / AWK / sed
 
@@ -12802,7 +13629,193 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="57-vala"></a>
+<a id="61-v-lang"></a>
+
+## V (Vlang)
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Imperative, structured, multi-paradigm with generics and sum types; static and strong; variables immutable by default (`mut` to opt in); no `null`, no exceptions, no global variables |
+| Runtime or VM | Compiles to C and then to a native binary — no VM, no interpreter in the shipped artefact; `-gc none` (default), `-gc boehm`, or `-autofree` |
+| Package and build tool | `v` itself: `v new`, `v build`, `v run`, `v -prod`; modules from VPM or git via `v.mod`; no external build system needed |
+| Test runner | Built in — `v test .` runs `*_test.v` files; assertions with `assert`; `v -stats test .` for timing |
+| Linter | `v vet` (built in) and the compiler's own strictness; `v fmt -verify` for formatting |
+| Formatter | `v fmt -w .` — the canonical formatter ships with the toolchain and is not configurable |
+| Debugger | `v -g` then `gdb`/`lldb` on the generated C or the binary; `-show-c-output`; `eprintln`/`dump()` for quick inspection |
+| Profiler | `v -profile profile.txt run app.v` (built-in sampling profiler), `-prof` on the C compiler, `perf` on the binary |
+
+### Snapshot
+
+V is a small, opinionated language that compiles through C: `v build app.v` produces C, invokes a C compiler (`cc` by default, or `gcc`/`clang`/`tcc`/`msvc`), and links a single native binary with no runtime dependencies — a few hundred kilobytes for a CLI. The design choices are deliberate constraints, and each one removes a class of defect: variables are immutable unless declared `mut`, so accidental reassignment is a compile error; there is no `null`, so optional absence is an `?T` and must be handled; there are no exceptions, so failure is a `!T` result that propagates with `!` or is handled with `or { ... }`; and there are no global variables, so state is passed explicitly. Memory management defaults to `-gc none` for code that allocates predictably, with `-autofree` (the compiler inserts frees) and `-gc boehm` for programs that need a collector. Interop with C is direct and unceremonious — `#include <stdio.h>`, `C.printf(...)`, and `unsafe { ... }` where the type system cannot help — which makes V practical for wrapping existing libraries. The honest caveats matter more here than for a mature language: V is pre-1.0, the compiler is young, some advertised features are partial, the standard library and documentation have gaps, and a few claims in its marketing (memory safety without a GC, stability of `-autofree`) should be verified on your own code rather than trusted. Use it for small, self-contained binaries and CLIs where the C backend is an asset; do not bet a large team on it without a spike first.
+
+### Project structure
+
+```
+project/
+  v.mod                  module metadata: name, version, dependencies
+  src/
+    main.v               fn main() — one per executable, at the root of the module
+    cli.v                argument parsing
+    app/
+      service.v          package app; exported names start uppercase
+      service_test.v     tests live beside the code they test
+  cmd/
+    tool/main.v          a second binary in the same module
+  tests/                 integration tests that build and run the binary
+  .vscode/               editor settings for v-analyzer
+```
+
+Rules the toolchain enforces or expects: one `fn main()` per executable and it must be in the module root or a `cmd/<name>` directory; a file belongs to the package named after its directory, and every `.v` file in a directory is compiled together, so two `main.v` files in one directory is an error; tests are `*_test.v` in the same package and can call unexported functions; `v.mod` is what makes a directory a module and what `v install` reads.
+
+### Toolchain
+
+```bash
+v new myapp                      # scaffold v.mod + main.v
+v run .                          # compile in memory and run (fast loop)
+v build -o bin/myapp .           # debug-ish build, keeps bounds checks
+v -prod build -o bin/myapp .     # optimised: -O2/-O3 at the C level, no debug info
+v -prod -cflags "-static" build  # static binary for a scratch container
+v -cc clang build .              # choose the C backend
+
+v test .                         # run *_test.v
+v -stats test .                  # with timings
+v vet .                          # built-in vet checks
+v fmt -w .                       # format in place; -verify in CI
+v -check-syntax .
+v -g build . && gdb bin/myapp    # debug through the generated C
+v -profile profile.txt run .     # built-in profiler
+
+v up                             # update the toolchain (self-updating)
+v install <module>               # from VPM
+v search <term>
+```
+
+In CI, pin the V version explicitly (the toolchain is pre-1.0 and syntax has changed between releases) and run `v fmt -verify`, `v vet`, `v test`, then `v -prod build`.
+
+### Idioms that matter
+
+- **`mut` is the opt-in for change.** `mut count := 0` then `count++`; a struct method that mutates takes `mut s Service` and is called on a `mut` variable. Most "cannot assign to immutable" errors are a missing `mut`, not a logic bug.
+- **Errors are values, and `!` is the propagation operator.** `fn read(p string) !string` returns `!string`; `data := read(path)!` propagates, `data := read(path) or { return err }` handles. There is no `try`, no exception, and an unhandled `!` is a compile error.
+- **`?T` is the option type.** `fn find(id int) ?User` returns `none` on absence; `if u := find(1) { ... }` handles it. Never reach for a sentinel value — there is no `null` to abuse.
+- **Sum types replace inheritance.** `type Shape = Circle | Square` with a `match shape { Circle { ... } Square { ... } }` that the compiler checks for exhaustiveness.
+- **Generics are explicit and shallow.** `fn max[T](a T, b T) T` works for the types you instantiate; there is no trait/typeclass machinery to design around.
+- **`$if` is compile-time branching.** `$if windows { ... } $else { ... }`, `$if debug { ... }` — used for platform code instead of build tags scattered in files.
+- **Struct attributes carry behaviour.** `@[heap]`, `@[inline]`, `@[direct_array_access]`, `@[json: 'name']`, `@[flag]` on enums. Pre-0.4 releases wrote these as `[inline]`; check the toolchain's accepted form.
+- **`unsafe { }` is the honest boundary.** Pointer arithmetic, `C` calls that need it, and `@[direct_array_access]` all require it, and every block is a review item.
+- **C interop is a first-class feature.** `#include <math.h>` at file scope, `C.sqrt(2.0)` at call site; wrap C in a V package so `unsafe` stays in one place.
+- **Strings are immutable and UTF-8.** Build with a `strings.Builder` in a loop, not `s += x`; indexing gives bytes, so iterate runes with `for r in s.runes()` for text.
+- **`defer` for cleanup, in reverse order.** `defer { f.close() }` immediately after opening; it runs at function exit, including on the `err` path.
+- **No global state means explicit wiring.** Pass a `Config`/`App` struct through constructors; that is also what makes the tests trivial.
+- **Keep `-gc none` only where allocation is bounded.** Long-running services that allocate per request need `-autofree` or `-gc boehm`; test memory over hours before you choose.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| Assuming V is stable like Go | A toolchain update changes syntax or breaks a build | Pin the V version in CI and the Dockerfile; upgrade deliberately with a test run |
+| `-gc none` on an allocating service | Resident memory climbs until the OOM killer | Use `-autofree` or `-gc boehm`; measure with `/usr/bin/time -v` over a soak test |
+| `unsafe` used to silence the compiler | Segfaults the type system was preventing | Confine `unsafe` to a thin wrapper; document why per block |
+| `?T`/`!T` ignored with `or { 0 }` | A failure becomes a plausible-looking zero | Handle the error, or `or { return err }`; log before defaulting |
+| Immutable-by-default confusion | "cannot assign to `x`: `x` is immutable" | Declare `mut x := ...`; for structs, `mut s` on the receiver |
+| String concatenation in a loop | Quadratic time and allocation churn | `strings.Builder` |
+| Byte indexing on UTF-8 text | Broken characters, wrong `len` for non-ASCII | `s.runes()`, `utf8` module, count runes not bytes |
+| Two `main.v` in one directory | `multiple main functions` at compile | One entry point per directory; put extra binaries in `cmd/<name>/` |
+| Unpinned VPM dependency | A dependency update breaks the build silently | Pin in `v.mod`/lock and vendor for CI |
+| Relying on a feature the docs describe but the release lacks | Compiles on one machine, not another | Spike the feature against the pinned toolchain; keep a fallback |
+| `-prod` only in release | Bounds checks and debug asserts behave differently between builds | Run the test suite against both `v build` and `v -prod` |
+| Cross-compiling without the C toolchain | Link errors for the target platform | Install the target `cc`/sysroot; use the documented cross flags |
+| Ignoring `v fmt` in review | Diff noise and merge conflicts on every PR | `v fmt -w .` locally, `v fmt -verify` in CI |
+| Assuming the C backend output is portable C | Generated C trips warnings or fails on another `cc` | Test with `-cc gcc` and `-cc clang`; report codegen bugs with the C file (`-o out.c`) |
+
+### Debugging
+
+V compiles to C, and that is the debugging advantage: `v -o app.c app.v` keeps the generated C, so you can read exactly what your code became, run `gcc -fsanitize=address` on it, or step through it in `gdb` with `-g`. For most work, `v run` plus `eprintln` and `dump()` is faster; for anything involving memory, the sanitisers are decisive.
+
+```bash
+v -g -o app.c app.v            # keep generated C for inspection
+gcc -g -fsanitize=address app.c -o app_asan && ./app_asan
+v -g run .                     # then: gdb --args ./app
+v -show-c-output build .       # see C compiler warnings
+v -profile profile.txt run .   # sampling profile, plain text
+v -d debug run .               # enable $if debug blocks
+```
+
+Three tells:
+
+1. **A crash with no V-level line** — build with `-g`, keep the C, and get a backtrace from `gdb`; the C line names the V function.
+2. **Memory growth in a long run** — check the GC flag first, then `valgrind --leak-check=full` or `-fsanitize=address` on the generated C.
+3. **A compile error that makes no sense** — simplify to a ten-line file and test it against the pinned toolchain; pre-1.0 compiler bugs and stale caches (`~/.vmodules/cache`) are real, and `v -no-cache` distinguishes them.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `error: cannot assign to 'x': 'x' is immutable` | Variable or field not declared `mut` | `mut x := ...`; `mut s` receiver for mutating methods |
+| `error: undefined: x` | Name not in scope, or the package was not imported | Import the module; check the package name of the directory |
+| `error: function 'x' doesn't return ...` | A `!`/`?` function path does not return a value | Return the error or the value on every branch |
+| `error: `x` cannot be used as `y`` | Type mismatch, often `int` vs `i64` or a sum type | Convert explicitly (`i64(n)`), or `match` the sum type |
+| `error: multiple main functions` | Two `main.v` in one directory | One entry point per directory |
+| `error: cannot use `?` with ...` / unhandled `!` | An option or result value used without handling | `or { ... }`, `if x := f()`, or `f()!` inside a function that returns `!` |
+| `error: unsafe operation outside unsafe block` | Pointer or C call outside `unsafe` | Wrap the minimal expression in `unsafe { }` |
+| `undefined reference to ...` at link | Missing C library or a symbol from `#include` not linked | `-cflags "-lfoo"` or `#flag -lfoo` |
+| `fatal error: foo.h: No such file` | Header not installed for the chosen `cc` | Install the dev package; check `-cc` |
+| `segmentation fault` at run | `unsafe` pointer misuse or a C call with wrong types | `-g`, `-fsanitize=address`, then read the generated C |
+| `error: module 'x' not found` | VPM module not installed or wrong path | `v install x`; check `~/.vmodules` |
+| `V panic: ...` at run | Explicit `panic()` or an internal invariant | Read the panic message; a compiler panic means simplify and report upstream |
+| `C compiler error` with generated code | Codegen or `cc` version issue | `v -show-c-output`, `-keepc`, try `-cc clang` |
+
+### Performance
+
+V's performance story is "C with less ceremony": `-prod` hands optimisation to the C compiler, and the wins come from the same places they do in C.
+
+1. **Build with `-prod`** for anything measured; the debug build keeps checks that change timings.
+2. **Choose the memory mode deliberately** — `-gc none` is fastest and only safe for bounded allocation; `-autofree` adds compile-time frees with some cost; Boehm GC costs throughput but is predictable.
+3. **`strings.Builder` for concatenation**, preallocated arrays (`[]int{cap: n}`) for known sizes.
+4. **Keep `unsafe` out of hot paths unless measured** — `@[direct_array_access]` removes bounds checks and removes your safety net; benchmark first.
+5. **Prefer slices over copies**: V slices share the backing array; `arr[1..]` does not copy, but mutating through a slice changes the original.
+6. **C interop is not free** — every `C.` call is a foreign call; batch work inside the C function rather than calling per element.
+7. **Profile with `-profile`, then look at the C** — the profile names V functions, the C shows what the compiler emitted.
+
+### Security
+
+V's pitch is safety without a garbage collector, and the parts of that which hold are structural: no `null`, no uninitialised variables, bounds-checked arrays (in non-`-prod` builds), immutable by default, no exceptions to swallow. The parts to verify rather than assume: `unsafe` blocks, `-prod` builds that drop bounds checks, C libraries you link, and the youth of the compiler.
+
+- **Audit every `unsafe` block.** It is the only place memory safety is your responsibility; keep them few, wrapped, and commented.
+- **Do not ship `-prod` with untrusted input unless you know bounds checks are off.** If the parser handles hostile data, keep checked builds for that path or validate lengths yourself.
+- **Validate at the boundary.** Types are checked at compile time, not at runtime — JSON, CLI args and network input still need explicit validation.
+- **Pin the toolchain and dependencies.** A pre-1.0 compiler plus unpinned VPM modules is a supply-chain risk; vendor or lock, and review what `v install` fetches.
+- **Treat C interop as a trust boundary.** A bug in the C library is a bug in your binary; check the library's own security record and keep it patched.
+- **No secrets in the binary.** Strings are in the binary in plaintext and `strings` finds them.
+- **Static linking helps deployment, not safety** — it fixes the glibc version but also freezes known CVEs in dependencies; rebuild regularly.
+
+### Review checklist
+
+- V version pinned in CI, Dockerfile and README.
+- `v fmt -verify`, `v vet`, `v test` and `v -prod build` all green.
+- Memory mode chosen deliberately (`-gc none` / `-autofree` / `-gc boehm`) with a soak test behind the choice.
+- Every `unsafe` block justified and isolated; C interop behind a wrapper package.
+- All `!` and `?` results handled; no silent `or { 0 }` on a real failure.
+- `mut` used only where mutation is intended; struct receivers `mut` only for mutating methods.
+- String building uses `strings.Builder`; rune-aware handling for non-ASCII text.
+- Bounds checks retained on paths that parse untrusted input.
+- Dependencies pinned; toolchain update is a reviewed PR with the test suite run.
+- Both debug and `-prod` builds tested — behaviour differences documented.
+
+### Primary sources and version checks
+
+- [The V programming language](https://vlang.io/)
+- [V documentation](https://github.com/vlang/v/blob/master/doc/docs.md)
+- [V source and release notes](https://github.com/vlang/v/releases)
+- [VPM package index](https://vpm.vlang.io/)
+- [v-analyzer language server](https://github.com/vlang/v-analyzer)
+
+Version-sensitive: V is pre-1.0 and both syntax and standard library change between releases — attributes moved from `[attr]` to `@[attr]`, error handling and generics have been reworked, and `-autofree` is still evolving. Confirm behaviour against the exact toolchain version (`v version`) and prefer testing a feature over trusting a tutorial or the website's claims.
+
+---
+
+<a id="62-vala"></a>
 
 ## Vala
 
@@ -13022,7 +14035,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="58-vbnet"></a>
+<a id="63-vbnet"></a>
 
 ## VB.NET
 
@@ -13243,7 +14256,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="59-verilog-vhdl"></a>
+<a id="64-verilog-vhdl"></a>
 
 ## Verilog / VHDL
 
@@ -13464,7 +14477,215 @@ These are primary documentation entry points, not a claim that every statement a
 
 ---
 
-<a id="60-zig"></a>
+<a id="65-webassembly-wat"></a>
+
+## WebAssembly and WAT
+
+### Poster
+
+| Fact | Value |
+|---|---|
+| Paradigm / type system | Stack machine bytecode with a typed s-expression text form (WAT); validation is static and total — a module either validates or does not load; types are `i32 i64 f32 f64 v128` plus `funcref`/`externref` |
+| Runtime or VM | A validating JIT inside the host: browsers (V8, SpiderMonkey, JavaScriptCore), Node (`WebAssembly`), or standalone WASI runtimes (Wasmtime, Wasmer, WasmEdge, wazero) |
+| Package and build tool | `wat2wasm`/`wasm-tools parse` for hand-written WAT; Rust `wasm32-unknown-unknown` + `wasm-bindgen`, Emscripten, TinyGo, AssemblyScript, Zig; `wasm-opt` (Binaryen) for size and speed |
+| Test runner | The host's runner — `node --test`, Vitest/Jest in the browser build, or a WASI harness; `wasm-tools validate` as the first gate in CI |
+| Linter | `wasm-tools validate` (spec validation) and `wasm-opt --lint` for structural problems; no style linter exists for WAT |
+| Formatter | `wasm-tools print` normalises a binary to WAT; `wasm-tools fmt` reflows hand-written WAT |
+| Debugger | Chrome/Firefox DevTools with source maps and DWARF (`-g`), `wasm-tools objdump`, `wasm-tools print --debug`, `wasmtime run --debug`/gdb |
+| Profiler | DevTools performance panel for the JS host, `wasm-opt` + `--prof` builds, Wasmtime's `--profile`/`perf` integration |
+
+### Snapshot
+
+WebAssembly is a portable compilation target, not a language you write applications in. A `.wasm` file is a validated module: types, functions, tables, a linear memory, globals, imports and exports, arranged in named sections. Validation happens once, at load time, and guarantees memory safety inside the module — every load, store and call is type-checked and bounds-checked by the engine, so a malformed access traps instead of corrupting the host. That is the whole security model, and it is why the same bytes run in a browser tab, a Cloudflare Worker, a Node process and a Wasmtime CLI without recompiling. The text format, WAT, is one-to-one with the binary: every instruction you can emit, you can read. That makes WAT the right tool for understanding a compiler's output, for writing a 200-byte module by hand, and for auditing what a dependency actually does — and the wrong tool for a thousand-line program, where you should write Rust, C, Go or Zig and compile. The proposals that matter in practice: bulk memory, reference types, SIMD (`v128`), threads with shared memory, multi-value, tail calls, exception handling, GC, memory64, and the component model with WASI preview 2. Support is per-engine and per-version, so "WebAssembly supports X" always means "check the engine you ship on".
+
+### Project structure
+
+```
+wasm-module/
+  src/
+    lib.rs                 the real code (or .c, .go, .zig)
+    exports.rs             #[no_mangle] pub extern "C" — the ABI surface, small and stable
+  wit/
+    world.wit              WASI preview 2 interface, if you are building a component
+  build/
+    module.wasm            the artifact under test; never edited by hand
+    module.wat             wasm-tools print build/module.wasm > build/module.wat, for review
+  host/
+    index.mjs              instantiate + glue; the only place that knows import names
+    worker.mjs             off-main-thread execution for CPU work
+  tests/
+    abi.test.mjs           exercises exports through the JS boundary, not Rust unit tests only
+    validate.sh            wasm-tools validate + wasm-opt --lint
+  Makefile                 build → validate → opt → test, one command
+```
+
+Keep the ABI surface in one file and keep it primitive: numbers in, numbers out, and pointers plus lengths for buffers. Every string or struct crossing the boundary needs an agreed encoding (usually UTF-8 in linear memory with an allocator export) and that contract is where most integration bugs live. Do not commit `target/`, `build/` intermediates or `node_modules/wasm-*`; do commit the built `.wasm` if you ship it to a CDN, and record its hash.
+
+### Toolchain
+
+```bash
+## WAT → WASM and back (wabt, or wasm-tools)
+wat2wasm module.wat -o module.wasm
+wasm-tools parse module.wat -o module.wasm
+wasm-tools print module.wasm -o module.wat        # canonical, readable
+wasm-tools validate module.wasm                    # spec validation; fails the build if invalid
+wasm-tools objdump module.wasm                     # sections, imports, exports, sizes
+wasm-tools strip module.wasm -o stripped.wasm      # drop names and debug info for release
+
+## optimise: size for the web, speed for compute
+wasm-opt -Oz module.wasm -o module.opt.wasm
+wasm-opt -O3 --enable-simd module.wasm -o module.opt.wasm
+
+## compile from source
+rustup target add wasm32-unknown-unknown
+cargo build --release --target wasm32-unknown-unknown
+emcc main.c -O3 -sSTANDALONE_WASM -o main.wasm
+tinygo build -o main.wasm -target=wasi ./cmd/app
+zig build-lib src/lib.zig -target wasm32-freestanding -dynamic -O ReleaseSmall
+
+## run outside the browser
+wasmtime run --dir . module.wasm
+node --experimental-wasi-unstable-preview1 host/index.mjs
+```
+
+Two rules: validate before you optimise (an invalid module never gets faster), and keep the compiler's target triple pinned in CI — the same Rust version and target flags, or the byte size and ABI of your exports drift silently.
+
+### Idioms that matter
+
+- **Exports are the API; imports are the environment.** Keep exports `extern "C"` with primitive signatures and treat the import list as a dependency manifest you review.
+- **`(memory (export "memory") 1)` — one memory, exported, grown by pages of 64 KiB.** A module with no exported memory cannot hand buffers to the host.
+- **Pointers are `i32` offsets into linear memory.** Every allocation the host sees must come from the module's allocator; `malloc`/`free` (or `__wbindgen_malloc`) must be exported for that.
+- **`unreachable` is the trap instruction.** `unreachable` compiles from `panic!`, `abort()` and failed `assert`; a trap is the correct way to stop, and the host must handle it as a rejection, not a crash.
+- **Bounds checks are the language, not a cost you can remove.** `wasm-opt --enable-bulk-memory` fuses copies; do not hand-roll unchecked access, because the engine's check is the safety guarantee.
+- **`local.get`/`local.set` with typed locals beat stack juggling.** In hand-written WAT, declare `(local $i i32)` — readable names survive `wasm-tools print` and cost nothing.
+- **`block`/`loop`/`br_if` is the whole control flow.** There is no `for`; loops are `(loop $l ... (br_if $l (i32.lt_s ...)))`, and `br` depth counting is the classic hand-written-WAT bug.
+- **`i64` crossing into JS needs `BigInt`.** `module.exports.f(1)` throws `TypeError: Cannot convert 1 to a BigInt`; call `f(1n)` and return `BigInt`.
+- **Strings cross as (ptr, len).** Pass UTF-8 bytes, decode with `TextDecoder` over a `Uint8Array` view of memory; never assume a NUL terminator unless the ABI says so.
+- **Reuse the instance.** `WebAssembly.instantiateStreaming()` once, then call exports; instantiating per request throws away compiled code.
+- **Views are cheap, memory growth invalidates them.** Cache `new Uint8Array(memory.buffer)` only until `memory.grow()` runs — then rebuild the view, or you write into a detached buffer.
+- **`--import-memory` / `--export-memory` are ABI decisions.** Sharing one memory between modules lets them pass pointers; separate memories force copies.
+- **WASI is the syscall layer, and it is sandboxed.** A module can only touch the filesystem paths and environment the host grants (`--dir`, `--env`).
+- **`-Oz` for the browser, `-O3` for compute.** Size and speed pull in opposite directions; decide by the budget you actually have (bytes over the wire vs. time in a loop).
+- **Debug info is a build flag, not an afterthought.** `-g`/DWARF plus source maps make DevTools show your Rust lines; a stripped release build shows raw offsets.
+
+### Top defects
+
+| Defect | How it shows up | Fix |
+|---|---|---|
+| Instantiating on every call | p99 latency far above the compute time; memory climbs | Instantiate once, cache the instance (or a pool) at module scope |
+| Stale typed-array view after `memory.grow()` | Silent wrong writes or `TypeError: Cannot perform Construct on a detached ArrayBuffer` | Rebuild views after growth; use `memory.buffer` freshly each call |
+| Leaking allocations | Linear memory grows to the cap, then traps or is OOM-killed | Free every buffer you allocate for the host; expose and call `free`/`dealloc` |
+| `i64` passed as a JS `Number` | `TypeError: Cannot convert ... to a BigInt` | Pass `BigInt`; or change the ABI to `f64`/two `i32`s |
+| Stack overflow from deep recursion | `RuntimeError: stack overflow` — a trap, not a graceful error | Convert to iteration or raise the stack size at build/link time |
+| Alignment assumption | Traps or slow paths on `i64.load` at unaligned addresses in some engines | Align struct fields; use `i64.load align=1` only when you must |
+| No trap handling in the host | One bad input kills the worker or the page | Wrap calls in `try/catch` for `RuntimeError`, re-instantiate the module to reset state |
+| Big initial memory | `RangeError: could not allocate memory` on low-end mobile | Start small and grow; measure peak, do not reserve 1 GiB |
+| Unoptimised release build | A 4 MB module where 400 KB was possible | `wasm-opt -Oz`, `-C link-arg=-s`, `strip`, no debug names |
+| Hand-written WAT `br` depth | Validation error `type mismatch` at a branch, or wrong loop exit | Name blocks (`block $done`) and branch by label, not depth |
+| Missing `(export "memory")` | Host cannot read results; `WebAssembly.Memory` import mismatch | Export memory, or import it from the host deliberately |
+| Mixed import namespaces | `LinkError: import object field 'env.foo' is not a Function` | Match the import module/field names exactly; list them with `wasm-tools objdump -x` |
+| Threads without shared memory | `--enable-threads` module fails to instantiate | Build with atomics, share one `WebAssembly.Memory({shared:true})`, respect COOP/COEP headers on the web |
+| `f32` where `f64` is expected | Precision loss in JS interop, subtly wrong physics | Choose the type at the ABI, document it, and test the boundary |
+| Traps used for control flow | Exception-heavy profiles; `unreachable` on ordinary input | Return a status code plus out-params; reserve traps for programmer error |
+| Shipping an unvalidated dependency `.wasm` | Unknown capabilities, unexpected imports, network or FS access | `wasm-tools objdump`, review imports, run under a runtime that grants nothing |
+
+### Debugging
+
+Start from the binary, not the source: `wasm-tools objdump module.wasm` prints every section, import, export and the size of each function, which immediately answers "what does this module actually ask for". Then `wasm-tools print` gives canonical WAT you can read and diff against a previous build. When a call fails at run time, the trap message plus the function index is the whole stack trace unless DWARF is present — so build a debug variant with `-g` and load it in DevTools, where source maps restore your Rust or C lines.
+
+```bash
+wasm-tools validate build/module.wasm && echo valid
+wasm-tools objdump build/module.wasm | head -40
+wasm-tools print build/module.wasm | sed -n '1,80p'
+wasm-tools strip build/module.wasm -o build/release.wasm
+wasm-opt -Oz build/release.wasm -o build/release.min.wasm && ls -l build/*.wasm
+
+## in the host: the trap is a rejected promise, print its stack
+node -e 'WebAssembly.instantiate(require("fs").readFileSync("build/module.wasm"))
+  .then(({instance}) => console.log(Object.keys(instance.exports)))
+  .catch(e => { console.error(e.name, e.message); process.exit(1); })'
+```
+
+Three tells:
+
+1. **`RuntimeError: memory access out of bounds`** — an offset plus length exceeded the current memory. Check the pointer the host passed and whether the module grew memory after computing the view.
+2. **`LinkError`** — the import object does not match the module's declared imports. Print the import list; do not guess field names.
+3. **`CompileError` with a byte offset** — the file is not a wasm module at all (usually an HTML 404 page saved as `.wasm`). Check the fetch's content type and status before instantiating.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `CompileError: WebAssembly.instantiate(): BufferSource argument is empty` | The fetch returned nothing — wrong path, 404, or a cached empty file | Check the URL, status and `Content-Type: application/wasm` |
+| `CompileError: expected magic word 00 61 73 6d` | The bytes are not a wasm module (often HTML) | Fetch the binary as `arrayBuffer`, not text |
+| `LinkError: import object field 'env.abort' is not a Function` | An import is missing or the wrong kind | Provide every import; list them with `wasm-tools objdump -x` |
+| `LinkError: Import #0 module="wasi_snapshot_preview1" ... has not been defined` | A WASI module is running in a host without WASI imports | Run it on Wasmtime/Node with WASI enabled, or build without WASI |
+| `RuntimeError: memory access out of bounds` | A load/store went outside linear memory | Check pointer arithmetic and lengths; rebuild views after `grow()` |
+| `RuntimeError: unreachable` | A trap: `panic!`, `abort()`, `assert` failure, or an explicit `unreachable` | Catch it in the host; fix the panicking input; build with panic messages enabled |
+| `RuntimeError: integer divide by zero` | `i32.div_s`/`i64.div_u` with a zero divisor — traps by design | Guard the divisor; wasm has no exception, so the trap is the only signal |
+| `RuntimeError: float unrepresentable in integer range` | `i32.trunc_f64_s` on NaN or out-of-range value | Clamp before converting; use saturating conversions (`i32.trunc_sat_f64_s`) |
+| `TypeError: Cannot convert 1 to a BigInt` | An `i64` parameter or return reached JS as a `Number` | Use `1n`/`BigInt`; or change the ABI to `f64` |
+| `RuntimeError: stack overflow` | Deep or unbounded recursion in the module | Rewrite iteratively or raise the stack size at link time |
+| `RangeError: WebAssembly.Memory(): could not allocate memory` | Initial or maximum memory exceeds the host limit (32-bit: 4 GiB) | Lower initial pages; grow on demand; check the mobile budget |
+| `Validation error: type mismatch` / `unexpected end of section` | Hand-written WAT is malformed or a branch target is wrong | `wasm-tools validate`, then read the reported offset in `wasm-tools print` output |
+| `TypeError: WebAssembly.instantiate(): SharedArrayBuffer is not defined` | Threads build without cross-origin isolation | Send COOP `same-origin` and COEP `require-corp` headers |
+| `Uncaught (in promise) TypeError: WebAssembly.instantiateStreaming failed` | Wrong MIME type or a server that rewrites the body | Serve `application/wasm`; fall back to `instantiate(arrayBuffer)` |
+| `TypeError: Cannot perform Construct on a detached ArrayBuffer` | The memory grew and the cached view died | Recreate the typed-array view after every `grow()` |
+
+### Performance
+
+The cost model is three numbers: bytes over the wire, compile/instantiate time, and work per call. All three are measurable — `ls -l` for size, `performance.now()` around `instantiate`, and DevTools or `perf` for the loop.
+
+1. **Size**: `wasm-opt -Oz`, strip names and DWARF in release, avoid `std` formatting machinery in Rust (a single `format!` can add 100 KB), and compress at the CDN (Brotli beats gzip on wasm).
+2. **Instantiation**: cache the compiled `WebAssembly.Module`; compile in a Worker so the main thread stays responsive; use `instantiateStreaming` to compile while downloading.
+3. **Crossings**: each JS↔wasm call has overhead. Pass a batch of work, not one item per call; keep hot loops entirely inside the module.
+4. **Memory**: avoid `grow()` in hot paths (it can invalidate views and re-map); reserve a working buffer and reuse it. Copy-once at the boundary, not per element.
+5. **SIMD**: `v128` gives 4×f32 or 2×f64 lanes for numeric kernels — a real win in image, audio and ML preprocessing, and only after `wasm-opt --enable-simd`.
+6. **Threads**: shared memory plus `pthread`-style workers help for large parallel kernels; they cost cross-origin isolation on the web and are not worth it for small payloads.
+7. **Do less**: the biggest win is usually algorithmic. A module that avoids a copy and a round trip beats a micro-optimised one that does both.
+
+### Security
+
+The sandbox is the product. A wasm module cannot read memory outside its linear memory, cannot call a function it did not import, and cannot escape the host's syscall layer — as long as you keep it that way.
+
+- **Review imports as capabilities.** An import of `wasi_snapshot_preview1.path_open` plus a granted directory is filesystem access. Run third-party modules with no imports at all until proven otherwise.
+- **Do not expose a memory to untrusted code and a secret in the same instance.** Shared memory is shared: any code with the `Memory` object can read the secret. Isolate by instance.
+- **Validate every module you load**, including ones you built: `wasm-tools validate` in CI, and check the hash of a downloaded `.wasm` against the expected value.
+- **Trap handling is a security boundary.** A panic must not fall through to a JS path that continues with half-written state; discard the instance and re-instantiate.
+- **Untrusted input still needs validation.** Bounds checks protect memory, not logic — a length field of 4 GB is a valid `i32` and a denial of service if you allocate it.
+- **Keep the toolchain patched.** Compilers and runtimes have had miscompilation and sandbox-escape bugs; pin versions and update on advisories.
+- **Serve with the right headers.** `application/wasm`, COOP/COEP for threads, CSP that does not need `unsafe-eval` (wasm needs `wasm-unsafe-eval` in some CSP versions), and SRI hashes for third-party binaries.
+
+### Review checklist
+
+- The ABI is small, documented and primitive: numbers in, (ptr, len) out, one allocator.
+- Every allocation crossing to the host is freed; a stress test shows stable memory.
+- Imports reviewed and minimal; nothing granted that the module does not use.
+- `wasm-tools validate` and `wasm-opt --lint` pass in CI; the release artifact is the optimised one.
+- The instance is created once and reused; compile happens off the main thread where it matters.
+- Typed-array views are rebuilt after growth; no cached view survives a `grow()`.
+- `i64` boundary uses `BigInt` or is avoided by design.
+- Traps are caught and the instance reset; no half-applied state continues.
+- Debug build with DWARF and source maps exists for triage; release build is stripped.
+- Size budget checked in CI (bytes), with a failure when it grows past the budget.
+- Served as `application/wasm`; threads builds also send COOP/COEP.
+- Third-party `.wasm` files hash-pinned and licence-checked.
+
+### Primary sources and version checks
+
+- [WebAssembly specification](https://webassembly.github.io/spec/core/)
+- [WebAssembly text format](https://webassembly.github.io/spec/core/text/index.html)
+- [MDN: WebAssembly JavaScript API](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface)
+- [wasm-tools](https://github.com/bytecodealliance/wasm-tools)
+- [Binaryen and wasm-opt](https://github.com/WebAssembly/binaryen)
+- [WASI preview 2 and the component model](https://github.com/WebAssembly/component-model)
+- [Wasmtime](https://docs.wasmtime.dev/)
+
+Version-sensitive: proposal support differs per engine and per release — SIMD, threads, exception handling, GC, memory64 and tail calls all ship on their own schedule. Check the target engine's support table and your compiler's target flags rather than assuming "WebAssembly" means a single feature set, and pin the toolchain in CI.
+
+---
+
+<a id="66-zig"></a>
 
 ## Zig
 
