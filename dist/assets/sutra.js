@@ -200,7 +200,8 @@
   }
 
   function test(node, env) {
-    var subject = env[node.subject] == null ? '' : String(env[node.subject]);
+    var rawSubject = env[node.subject];
+    var subject = rawSubject === null || rawSubject === undefined ? '' : String(rawSubject);
     var result;
     if (node.op === 'matches') { result = node.operand.value.test(subject); }
     else if (node.op === 'contains') { result = subject.indexOf(node.operand.value) > -1; }

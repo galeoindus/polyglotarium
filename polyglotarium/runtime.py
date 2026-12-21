@@ -11,6 +11,7 @@ story — not a summary of it.
 
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass, field
 
@@ -54,6 +55,13 @@ class Agent:
         self.policy = policy or Policy(mode="guard")
         self.hooks = hooks or Hooks()
         self.session = session or Session()
+        if not isinstance(max_steps, int) or isinstance(max_steps, bool) or not 1 <= max_steps <= 500:
+            raise ValueError("max_steps must be an integer between 1 and 500")
+        names = [t.name for t in self.tools]
+        if any(not isinstance(n, str) or not n for n in names):
+            raise ValueError("every tool must have a non-empty string name")
+        if len(names) != len(set(names)):
+            raise ValueError("tool names must be unique")
         self.max_steps = max_steps
         self.system_prompt = system_prompt
         self.name = name
@@ -125,6 +133,11 @@ class Agent:
                     yield {"kind": "tool", "name": call.name, "output": output, "ok": False}
                     continue
 
+                if not isinstance(call.arguments, dict):
+                    output = "refused: tool arguments must be a JSON object"
+                    self._record(call, output, "tool_error")
+                    yield {"kind": "tool", "name": call.name, "output": output, "ok": False}
+                    continue
                 decision: Decision = self.policy.check(
                     tool.name, tool.risk, call.arguments, str(call.arguments.get(tool.primary, "")))
                 if not decision.allowed:
@@ -138,15 +151,44 @@ class Agent:
                            "result": Result(output, steps, "denied", usage, self.session)}
                     return
 
-                payload = self.hooks.run("before_tool", {
-                    "tool": tool.name, "risk": tool.risk, "args": call.arguments, "decision": decision.reason})
+                try:
+                    payload = self.hooks.run("before_tool", {
+                        "tool": tool.name, "risk": tool.risk, "args": copy.deepcopy(call.arguments), "decision": decision.reason})
+                except Exception as exc:
+                    output = f"tool hook failed closed: {type(exc).__name__}: {exc}"
+                    self._record(call, output, "hook_error")
+                    yield {"kind": "denied", "name": call.name, "reason": output}
+                    self.hooks.run("session_end", {"text": output, "steps": steps})
+                    yield {"kind": "_result", "result": Result(output, steps, "denied", usage, self.session)}
+                    return
                 if payload.get("veto"):
                     output = f"refused by a hook: {payload.get('reason') or 'no reason given'}"
                     self._record(call, output, "vetoed")
                     yield {"kind": "denied", "name": call.name, "reason": output}
-                    continue
-                if isinstance(payload.get("args"), dict):
-                    call.arguments = payload["args"]
+                    self.hooks.run("session_end", {"text": output, "steps": steps})
+                    yield {"kind": "_result", "result": Result(output, steps, "denied", usage, self.session)}
+                    return
+                updated_args = payload.get("args")
+                if updated_args is not None:
+                    if not isinstance(updated_args, dict):
+                        output = "refused: a before_tool hook returned non-object arguments"
+                        self._record(call, output, "hook_error")
+                        yield {"kind": "denied", "name": call.name, "reason": output}
+                        self.hooks.run("session_end", {"text": output, "steps": steps})
+                        yield {"kind": "_result", "result": Result(output, steps, "denied", usage, self.session)}
+                        return
+                    if updated_args != call.arguments:
+                        rewritten_decision = self.policy.check(
+                            tool.name, tool.risk, updated_args,
+                            str(updated_args.get(tool.primary, "")))
+                        if not rewritten_decision.allowed:
+                            output = f"refused after hook argument rewrite: {rewritten_decision.reason}"
+                            self._record(call, output, "denied_after_hook")
+                            yield {"kind": "denied", "name": call.name, "reason": output}
+                            self.hooks.run("session_end", {"text": output, "steps": steps})
+                            yield {"kind": "_result", "result": Result(output, steps, "denied", usage, self.session)}
+                            return
+                    call.arguments = updated_args
 
                 try:
                     output = tool.run(call.arguments)

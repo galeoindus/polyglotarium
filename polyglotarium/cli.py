@@ -33,8 +33,8 @@ def _session_path(workspace: Path) -> Path:
 
 
 def cmd_run(args) -> int:
-    workspace = Workspace(args.workspace)
-    tools = build_tools(workspace, allow_exec=args.mode != "plan")
+    workspace = Workspace(args.workspace, allow_sensitive=args.allow_sensitive_files)
+    tools = build_tools(workspace, allow_exec=True)
 
     rules = []
     for raw in args.rule or []:
@@ -84,7 +84,7 @@ def cmd_run(args) -> int:
 
 
 def cmd_tools(args) -> int:
-    workspace = Workspace(args.workspace)
+    workspace = Workspace(args.workspace, allow_sensitive=args.allow_sensitive_files)
     for tool in build_tools(workspace, allow_exec=True):
         print(f"{tool.name:16} {tool.risk:6} {tool.description}")
     return 0
@@ -141,11 +141,15 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--rule", action="append", help="`allow|deny <tool> [pattern]`, repeatable")
     run.add_argument("--max-steps", type=int, default=24)
     run.add_argument("--session", default=None)
+    run.add_argument("--allow-sensitive-files", action="store_true",
+                     help="allow access to credential files such as .env and private keys")
     run.add_argument("--model", default="http", choices=["http", "scripted"])
     run.set_defaults(func=cmd_run)
 
     tools = sub.add_parser("tools", help="list the built-in tools")
     tools.add_argument("--workspace", default=".")
+    tools.add_argument("--allow-sensitive-files", action="store_true",
+                       help="include credential files in tool access and listings")
     tools.set_defaults(func=cmd_tools)
 
     mcp = sub.add_parser("mcp", help="list the tools of an MCP server")

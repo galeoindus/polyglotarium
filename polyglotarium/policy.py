@@ -1,11 +1,8 @@
 """Who may do what.
 
-A mode is a blunt default; a rule is a specific exception. The check runs before
-every tool call, and the answer is one of three: allowed, denied, or needs a
-human. Nothing is inferred from the tool's name — only from its risk level, the
-arguments, and the rules you wrote.
+Modes are defaults. Explicit deny rules always win; an explicit allow rule is
+an intentional exception to the mode, and human approval is the final fallback.
 """
-
 from __future__ import annotations
 
 import re
@@ -13,10 +10,8 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 MODES = ("plan", "guard", "edit", "open")
-
-# Which risk levels each mode allows on its own.
 MODE_ALLOWS = {
-    "plan": set(),                 # read only, nothing that changes anything
+    "plan": {"read"},
     "guard": {"read"},
     "edit": {"read", "write"},
     "open": {"read", "write", "exec"},
@@ -25,9 +20,9 @@ MODE_ALLOWS = {
 
 @dataclass
 class Rule:
-    tool: str                      # tool name, or "*"
-    effect: str                    # "allow" or "deny"
-    match: str = ""                # regular expression against the primary argument
+    tool: str
+    effect: str
+    match: str = ""
 
     def applies(self, tool: str, primary: str) -> bool:
         if self.tool not in ("*", tool):
@@ -53,20 +48,24 @@ class Policy:
     def __post_init__(self):
         if self.mode not in MODES:
             raise ValueError(f"unknown mode {self.mode!r}; choose one of {MODES}")
+        for rule in self.rules:
+            if rule.effect not in ("allow", "deny"):
+                raise ValueError(f"invalid rule effect {rule.effect!r}")
+            if rule.match:
+                try:
+                    re.compile(rule.match)
+                except re.error as exc:
+                    raise ValueError(f"invalid policy rule pattern {rule.match!r}: {exc}") from None
 
     def check(self, tool: str, risk: str, args: dict, primary: str = "") -> Decision:
         for rule in self.rules:
-            if rule.applies(tool, primary):
-                if rule.effect == "deny":
-                    return Decision(False, f"denied by a rule: {tool} {rule.match or '*'}")
-
+            if rule.effect == "deny" and rule.applies(tool, primary):
+                return Decision(False, f"denied by a rule: {tool} {rule.match or '*'}")
+        for rule in self.rules:
+            if rule.effect == "allow" and rule.applies(tool, primary):
+                return Decision(True, f"explicitly allowed by a rule in {self.mode} mode")
         if risk in MODE_ALLOWS[self.mode]:
-            for rule in self.rules:
-                if rule.effect == "allow" and rule.applies(tool, primary):
-                    return Decision(True, f"allowed by a rule in {self.mode} mode")
             return Decision(True, f"{risk} is allowed in {self.mode} mode")
-
-        # The mode does not allow it. A human can still say yes.
         if self.approver is not None:
             if self.approver(tool, args, risk):
                 return Decision(True, "approved by the caller")
@@ -76,8 +75,16 @@ class Policy:
 
 
 def parse_rule(text: str) -> Rule:
-    """`deny run_command rm -rf` / `allow write tests/` / `deny *`"""
+    """Parse ``deny run_command rm -rf``, ``allow write_file docs/``, or ``deny *``."""
     parts = text.strip().split(None, 2)
-    if len(parts) < 2 or parts[0] not in ("allow", "deny"):
+    if len(parts) < 2 or parts[0] not in ("allow", "deny") or not parts[1]:
         raise ValueError(f"a rule reads `allow|deny <tool> [pattern]`, got {text!r}")
-    return Rule(tool=parts[1], effect=parts[0], match=parts[2] if len(parts) > 2 else "")
+    match = parts[2] if len(parts) > 2 else ""
+    if len(match) > 512:
+        raise ValueError("policy patterns may not exceed 512 characters")
+    if match:
+        try:
+            re.compile(match)
+        except re.error as exc:
+            raise ValueError(f"invalid policy pattern: {exc}") from None
+    return Rule(tool=parts[1], effect=parts[0], match=match)

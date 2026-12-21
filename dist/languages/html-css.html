@@ -23,8 +23,8 @@
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -132,10 +132,11 @@ npx playwright test --trace on          # then: npx playwright show-trace trace.
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

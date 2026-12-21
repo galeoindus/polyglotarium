@@ -2,6 +2,7 @@
 
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -12,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from polyglotarium import (Agent, Hooks, MCPClient, Policy, ScriptedModel, Session,
-                           ToolError, Workspace, build_tools)
+                           ToolError, Workspace, build_tools, parse_rule)
+from polyglotarium.delegate import spawn
 from polyglotarium.models import Reply, ToolCall
 
 
@@ -101,6 +103,19 @@ class PolicyTest(LoopTest):
         self.assertEqual(result.stopped, "denied")
         self.assertFalse((Path(self.tmp.name) / "q.txt").exists())
 
+    def test_plan_mode_allows_read_only_tools(self):
+        Path(self.tmp.name, "visible.txt").write_text("visible")
+        result = self.agent([Reply(tool_calls=[call("read_file", path="visible.txt")]),
+                             Reply(text="read it")], mode="plan").run("inspect")
+        self.assertEqual(result.stopped, "done")
+        self.assertTrue(any(e.get("status") == "tool" for e in result.session.events if e["kind"] == "tool"))
+
+    def test_explicit_allow_rule_overrides_mode_but_deny_wins(self):
+        allowed = Policy(mode="guard", rules=[parse_rule("allow write_file")])
+        self.assertTrue(allowed.check("write_file", "write", {"path": "x"}, "x").allowed)
+        denied = Policy(mode="open", rules=[parse_rule("allow write_file"), parse_rule("deny write_file private")])
+        self.assertFalse(denied.check("write_file", "write", {"path": "private/a"}, "private/a").allowed)
+
 
 class GuardTest(LoopTest):
     def test_a_path_outside_the_workspace_is_refused(self):
@@ -115,6 +130,34 @@ class GuardTest(LoopTest):
         with self.assertRaises(ToolError):
             [t for t in build_tools(self.ws) if t.name == "replace_in_file"][0].run(
                 {"path": "dup.txt", "old": "x", "new": "y"})
+
+    def test_sensitive_files_and_git_are_blocked_by_default(self):
+        Path(self.tmp.name, ".env").write_text("SECRET=not-for-the-model")
+        Path(self.tmp.name, ".env.example").write_text("SECRET=replace-me")
+        with self.assertRaisesRegex(ToolError, "sensitive path"):
+            Workspace(self.tmp.name).resolve(".env")
+        with self.assertRaisesRegex(ToolError, "sensitive path"):
+            Workspace(self.tmp.name).resolve(".git/config")
+        self.assertTrue(Workspace(self.tmp.name, allow_sensitive=True).resolve(".env").is_file())
+        output = [t for t in build_tools(Workspace(self.tmp.name)) if t.name == "list_files"][0].run({"path": "."})
+        self.assertNotIn("\n.env\n", "\n" + output + "\n")
+        self.assertIn(".env.example", output)
+
+    def test_tool_schema_rejects_missing_or_wrong_typed_arguments(self):
+        reader = [t for t in build_tools(self.ws) if t.name == "read_file"][0]
+        with self.assertRaisesRegex(ToolError, "missing required"):
+            reader.run({})
+        with self.assertRaisesRegex(ToolError, "must be string"):
+            reader.run({"path": 42})
+        with self.assertRaisesRegex(ToolError, "between 1 and 2000"):
+            reader.run({"path": "x", "limit": 5000})
+
+    def test_agent_rejects_duplicate_tools_and_invalid_step_budget(self):
+        tools = build_tools(self.ws)
+        with self.assertRaisesRegex(ValueError, "unique"):
+            Agent(ScriptedModel([]), tools + [tools[0]])
+        with self.assertRaisesRegex(ValueError, "max_steps"):
+            Agent(ScriptedModel([]), tools, max_steps=0)
 
 
 class HookTest(LoopTest):
@@ -136,6 +179,25 @@ class HookTest(LoopTest):
         outputs = [e["output"] for e in result.session.events if e["kind"] == "tool"]
         self.assertEqual(outputs[0], "rewritten")
 
+    def test_hook_rewrite_is_rechecked_against_deny_rules(self):
+        hooks = Hooks()
+        hooks.on("before_tool", lambda payload: {"args": {**payload["args"], "path": "blocked/secret.txt"}})
+        script = [Reply(tool_calls=[call("write_file", path="safe.txt", content="no")]),
+                  Reply(text="should not continue")]
+        agent = Agent(model=ScriptedModel(script), tools=build_tools(self.ws),
+                      policy=Policy(mode="open", rules=[parse_rule("deny write_file blocked")]),
+                      hooks=hooks, session=Session(None), max_steps=4)
+        result = agent.run("write")
+        self.assertEqual(result.stopped, "denied")
+        self.assertFalse(Path(self.tmp.name, "blocked/secret.txt").exists())
+
+    def test_hook_veto_stops_the_run(self):
+        hooks = Hooks()
+        hooks.on("before_tool", lambda payload: {"veto": True, "reason": "safety review"})
+        result = self.agent([Reply(tool_calls=[call("list_files", path=".")]), Reply(text="not reached")],
+                            mode="open", hooks=hooks).run("inspect")
+        self.assertEqual(result.stopped, "denied")
+
 
 class SessionTest(unittest.TestCase):
     def test_a_session_survives_a_round_trip(self):
@@ -152,6 +214,20 @@ class SessionTest(unittest.TestCase):
             self.assertEqual(messages[1]["tool_calls"][0]["function"]["name"], "read_file")
             self.assertEqual(messages[2]["role"], "tool")
 
+    def test_session_redacts_secrets_before_disk_and_model_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "private.jsonl"
+            session = Session(path)
+            session.append({"kind": "user", "text": "Authorization: Bearer abcdefghijklmnop"})
+            session.append({"kind": "assistant", "text": "API_KEY=supersecretvalue"})
+            raw = path.read_text()
+            self.assertNotIn("abcdefghijklmnop", raw)
+            self.assertNotIn("supersecretvalue", raw)
+            replay = json.dumps(session.messages())
+            self.assertNotIn("supersecretvalue", replay)
+            if os.name == "posix":
+                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
 
 class MCPTest(unittest.TestCase):
     def test_the_pack_mcp_server_lists_and_answers(self):
@@ -165,6 +241,59 @@ class MCPTest(unittest.TestCase):
             self.assertIn("Debugging", text)
         finally:
             client.close()
+
+    def test_mcp_response_timeout_is_enforced(self):
+        client = MCPClient([sys.executable, "-c", "import time; time.sleep(1)"], timeout=0.05)
+        try:
+            with self.assertRaisesRegex(Exception, "did not reply within"):
+                client._send("initialize")
+        finally:
+            client.close()
+
+
+class DelegationTest(unittest.TestCase):
+    def test_an_explicit_empty_tool_list_does_not_expand_permissions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Agent(ScriptedModel([]), build_tools(Workspace(tmp)),
+                           policy=Policy(mode="open"), session=Session(None))
+            with self.assertRaisesRegex(ToolError, "no tools left"):
+                spawn(parent, "do not do anything", tool_names=[])
+
+    def test_none_means_default_child_tools(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Agent(ScriptedModel([Reply(text="done")]), build_tools(Workspace(tmp)),
+                           policy=Policy(mode="open"), session=Session(None))
+            result = spawn(parent, "say done", tool_names=None)
+            self.assertEqual(result.stopped, "done")
+
+    def test_nested_delegate_cannot_recover_tools_excluded_from_child(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = ScriptedModel([
+                Reply(tool_calls=[call("delegate", task="try a write", tools=["write_file"])]),
+                Reply(text="nested request refused"),
+            ])
+            parent = Agent(model, build_tools(Workspace(tmp)), policy=Policy(mode="open"),
+                           session=Session(None))
+            result = spawn(parent, "inspect only", tool_names=["read_file"])
+            self.assertEqual(result.stopped, "done")
+            self.assertFalse(Path(tmp, "should-not-exist.txt").exists())
+
+
+class CommandTest(unittest.TestCase):
+    def test_command_output_is_bounded_in_memory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tool = [t for t in build_tools(Workspace(tmp)) if t.name == "run_command"][0]
+            command = shlex.join([sys.executable, "-c", "print('x' * 60000)"])
+            output = tool.run({"command": command})
+            self.assertIn("stdout truncated", output)
+            self.assertLess(len(output), 42_000)
+
+    def test_command_timeout_kills_the_process(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tool = [t for t in build_tools(Workspace(tmp)) if t.name == "run_command"][0]
+            command = shlex.join([sys.executable, "-c", "import time; time.sleep(5)"])
+            with self.assertRaisesRegex(ToolError, "timed out"):
+                tool.run({"command": command, "timeout": 1})
 
 
 class CLITest(unittest.TestCase):

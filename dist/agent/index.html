@@ -23,8 +23,8 @@
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/" class="on">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -37,33 +37,35 @@
 <pre><code>python3 -m polyglotarium.cli run &quot;add a retry to the uploader&quot; --workspace . --mode edit</code></pre>
 <h2 id="the-loop">The loop</h2>
 <p>One task in, a transcript out.</p>
-<ol><li>The model is asked what to do.</li><li>If it asks for a tool, the <strong>policy</strong> decides whether that is allowed.</li><li>The <strong>hooks</strong> get a say — they can veto the call or rewrite its arguments.</li><li>The tool runs inside the workspace and cannot leave it.</li><li>The observation goes back to the model, and the loop repeats.</li></ol>
+<ol><li>The model is asked what to do.</li><li>If it asks for a tool, the <strong>policy</strong> decides whether that is allowed.</li><li>The <strong>hooks</strong> get a say — they can veto the call or rewrite its arguments.</li><li>File tools stay inside the resolved workspace. Process commands run as the current OS user and are not sandboxed.</li><li>The observation goes back to the model, and the loop repeats.</li></ol>
 <p>It stops when the model stops asking, the step budget runs out, or a tool is refused. A refusal ends the run: the model is never invited to route around a policy.</p>
 <h2 id="tools">Tools</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Tool</th><th>Risk</th><th>What it does</th></tr></thead><tbody><tr><td><code>read_file</code></td><td>read</td><td>Read a text file with line numbers</td></tr><tr><td><code>list_files</code></td><td>read</td><td>List files, optionally by glob</td></tr><tr><td><code>search</code></td><td>read</td><td>Regular-expression search across the tree</td></tr><tr><td><code>write_file</code></td><td>write</td><td>Create or overwrite a file</td></tr><tr><td><code>replace_in_file</code></td><td>write</td><td>Replace an exact anchor; fails if it is missing or ambiguous</td></tr><tr><td><code>run_command</code></td><td>exec</td><td>Run one command in the workspace</td></tr><tr><td><code>delegate</code></td><td>exec</td><td>Hand a self-contained job to a child agent</td></tr></tbody></table></div>
 <p>Every path is resolved and checked against the workspace root before anything is touched. <code>../../escape</code> is refused, not normalised.</p>
 <h2 id="modes">Modes</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Mode</th><th>Reads</th><th>Writes</th><th>Commands</th></tr></thead><tbody><tr><td><code>plan</code></td><td>yes</td><td>no</td><td>no</td></tr><tr><td><code>guard</code></td><td>yes</td><td>only with an approver</td><td>only with an approver</td></tr><tr><td><code>edit</code></td><td>yes</td><td>yes</td><td>only with an approver</td></tr><tr><td><code>open</code></td><td>yes</td><td>yes</td><td>yes</td></tr></tbody></table></div>
-<p>A rule is a specific exception on top of the mode:</p>
+<p>A matching <code>deny</code> rule always wins. A matching <code>allow</code> rule is an explicit exception and can override a mode default. Otherwise the mode decides, followed by an optional human approver:</p>
 <pre><code>poly run &quot;tidy the docs&quot; --mode edit --rule &quot;deny run_command&quot; --rule &quot;allow write docs/&quot;</code></pre>
 <h2 id="hooks">Hooks</h2>
 <p>Five events, in order: <code>session_start</code>, <code>before_tool</code>, <code>after_tool</code>, <code>before_stop</code>, <code>session_end</code>. A hook returns <code>None</code> to leave things alone, or a dict to change them — <code>{&quot;veto&quot;: True}</code>, <code>{&quot;args&quot;: {...}}</code>, <code>{&quot;output&quot;: &quot;...&quot;}</code>, <code>{&quot;nudge&quot;: &quot;you have not run the tests yet&quot;}</code>.</p>
 <h2 id="sessions">Sessions</h2>
-<p>Every event is appended to a JSONL file as it happens, so a crash loses at most the event in flight, and the transcript on disk is the whole story rather than a summary of it.</p>
+<p>Every event is appended to a JSONL file as it happens. Common credentials and token patterns are redacted before persistence and before transcript replay to the model. On POSIX, session files are created with owner-only permissions. Redaction is heuristic, not a guarantee.</p>
 <pre><code>poly replay .poly/sessions/2026-12-21T10-00-00.jsonl</code></pre>
 <h2 id="delegation">Delegation</h2>
 <p><code>delegate</code> runs a child agent with its own transcript, a subset of the tools and a smaller step budget, and returns its answer as an observation. Two levels deep, no further.</p>
+<h2 id="workspace-and-sensitive-files">Workspace and sensitive files</h2>
+<p>The workspace path guard canonicalises paths (including symlinks) and rejects targets outside the workspace. <code>.git</code> internals and common credential files/directories are excluded by default. To deliberately include them, pass <code>--allow-sensitive-files</code> to <code>poly run</code> or <code>poly tools</code>; the programmatic equivalent is <code>Workspace(path, allow_sensitive=True)</code>. Keep this opt-in off for everyday work.</p>
 <h2 id="mcp">MCP</h2>
-<p>The agent speaks the Model Context Protocol over stdio, so it can use any server — including the one in this repository:</p>
+<p>The agent speaks the Model Context Protocol over stdio, so it can use any server — including the one in this repository. Each response has a deadline and size limit. The server still runs as a normal child process with the current user&#x27;s permissions:</p>
 <pre><code>poly mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py</code></pre>
 <p>Remote tools appear to the model exactly like local ones, named <code>mcp__&lt;tool&gt;</code>.</p>
 <h2 id="models">Models</h2>
 <p><code>HTTPModel</code> talks to any endpoint with the OpenAI chat-completions shape. It reads <code>POLY_BASE_URL</code>, <code>POLY_API_KEY</code> and <code>POLY_MODEL</code> from the environment — no key is ever written to a file.</p>
 <p><code>ScriptedModel</code> replays a fixed list of replies. Every test in this repository uses it, so the loop, the policy, the hooks and the session are all verified without a network call.</p>
 <h2 id="what-it-is-not">What it is not</h2>
-<p>It is not a hosted service, and it does not send your code anywhere except to the model endpoint you configured. It is not a sandbox: <code>run_command</code> runs real commands, which is why <code>guard</code> is the default mode and why a refusal ends the run.</p>
+<p>It is not a hosted service. The files and tool results included in a conversation are sent to the model endpoint you configured. It is not a sandbox: <code>run_command</code> and MCP servers run as real processes with the current user&#x27;s permissions. A workspace path guard does not restrict what those processes can access. See <a href="../docs/trust-model.html">the runtime trust model</a> for limits and assumptions.</p>
 <h2 id="provenance">Provenance</h2>
-<p>The runtime was written for this repository after studying how public coding agents are put together. The architecture — a loop, a tool registry, a permission gate, hooks, a transcript, subagents, an MCP client — is not novel and is not owned by anyone. The code here is original, written from a blank file, and covered by this repository&#x27;s MIT licence. No file from another project was copied, adapted or translated.</p></section>
+<p>The runtime is an independent implementation. Public projects were reviewed for general architecture and safety principles; no Anthropic source file, test, documentation passage or asset was copied, adapted or translated into this repository. See <a href="../docs/independent-design-notes.html">independent design notes</a> for the high-level study record and <a href="../docs/trust-model.html">the trust model</a> for this runtime&#x27;s actual guarantees and limits.</p></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
@@ -72,10 +74,11 @@
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent design notes · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Independent design notes · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Independent design notes</span></nav>
+  <h1>Independent design notes</h1>
+</section>
+<section class="wrap block doc-body"><h1>Independent design notes</h1>
+<p>This note records architectural lessons considered while developing Polyglotarium Agent. It does not contain imported source code, copied documentation, bundled assets or translated text from the projects below. Polyglotarium&#x27;s implementation and tests are maintained in this repository.</p>
+<h2 id="public-projects-reviewed">Public projects reviewed</h2>
+<ul><li><a href="https://github.com/anthropics/claude-agent-sdk-python">Anthropic Claude Agent SDK for Python</a>: a typed agent interface, lifecycle-managed client, permission callbacks, hooks, cancellation and session behaviour.</li><li><a href="https://github.com/anthropics/claude-code-action">Anthropic Claude Code Action</a>: workflow input validation, least-privilege controls, path-boundary checks, untrusted-input handling and careful process cleanup. Its security documentation also makes clear that agent permission controls are not an operating-system sandbox.</li><li><a href="https://github.com/anthropics/rattle">Anthropic Rattle</a>: a research compiler project built around explicit function contracts, proof obligations and a documented trusted base. Its own project notes say it is a research preview and has not been security-audited.</li></ul>
+<h2 id="principles-used-in-this-repository">Principles used in this repository</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Principle</th><th>Polyglotarium&#x27;s independent implementation</th></tr></thead><tbody><tr><td>Make permission decisions explicit</td><td>A documented deny-first policy with mode defaults, deliberate allow exceptions and an approval fallback</td></tr><tr><td>Give operations clear preconditions and postconditions</td><td>Tool schemas validate inputs before execution; hook-rewritten arguments are authorised again before a handler runs</td></tr><tr><td>Make trust assumptions inspectable</td><td>The trust model names ambient process permissions, external model endpoints, MCP children and the limits of heuristic redaction</td></tr><tr><td>Bound resource use</td><td>File traversal, payloads, response bodies, subprocess output and execution deadlines have explicit ceilings</td></tr><tr><td>Treat callbacks as contract boundaries</td><td>Hook-rewritten arguments are re-authorised; hook vetoes and hook failures stop the run</td></tr><tr><td>Validate at boundaries</td><td>Tool input schemas, HTTP response shapes, MCP message sizes and process timeouts are checked before use</td></tr><tr><td>Minimise accidental disclosure</td><td>Sensitive workspace paths are excluded by default, and common secrets are redacted from saved transcripts</td></tr><tr><td>Make trust assumptions visible</td><td><code>docs/trust-model.md</code> names what the runtime protects and what it does not protect</td></tr><tr><td>Test behaviour, not only happy paths</td><td>Regression tests cover denied paths, policy overrides, bad tool inputs, hooks, delegation and transcript handling</td></tr><tr><td>State the limits of verification</td><td>Tests are described as bounded checks; this project makes no formal-verification claim</td></tr></tbody></table></div>
+<p>Rattle&#x27;s <code>requires</code>/<code>ensures</code> contracts and MIR-level proof obligations informed the emphasis on explicit operation contracts and re-checking invariants at boundaries. Its own threat model also illustrates why a trusted base, foreign-code assumptions, resource aborts and unproved builds must be stated plainly. Polyglotarium does not implement a proof assistant, verified compiler or formal proof system, and it makes no formal-verification claim.</p>
+<p>These are general engineering principles, not code ports. No Anthropic implementation file, test fixture, documentation passage, visual asset or repository-specific identifier is included in Polyglotarium.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

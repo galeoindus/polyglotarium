@@ -1,5 +1,33 @@
 # Changelog
 
+## 7.6.0 — 2026-12-21
+
+A safety, reliability and usability hardening release. The runtime remains an independent implementation; public projects informed architectural principles only.
+
+### Security and reliability
+
+- Plan mode now permits read-only tools. Explicit allow rules can override mode defaults, while matching deny rules always take precedence.
+- Re-authorise tool arguments after a `before_tool` hook rewrites them; hook vetoes and hook failures fail closed.
+- Validate tool arguments against the declared JSON-Schema subset and reject duplicate tool names or invalid step budgets.
+- Block `.git` internals and common credential paths by default, with an explicit `--allow-sensitive-files` opt-in.
+- Bound file reads, edits, search patterns, traversal, command timeouts and command output.
+- Enforce MCP response deadlines and line-size limits, and reliably terminate/reap child processes.
+- Redact common secrets from session persistence and model-replayed history; create POSIX session files with owner-only permissions.
+- Bound HTTP response size and validate response structure before parsing tool calls.
+- Correct delegation so an explicitly empty tool allow-list grants no tools instead of accidentally granting the parent's toolset.
+
+### Interface and documentation
+
+- Refresh responsive spacing, card depth, typography and touch targets; strengthen visible focus styles and reduced-motion behaviour.
+- Make the command palette modal and keyboard-friendly, restore focus to its opener, and expose state to assistive technology.
+- Handle unavailable local search/playground data explicitly and keep theme selection functional when browser storage is disabled.
+- Add the runtime trust model and independent design-study notes. No Anthropic source code, tests, documentation text or assets were copied into Polyglotarium.
+
+### Tests
+
+- Add regression coverage for policy precedence, hook rewrites, sensitive files, schema validation, transcript redaction, delegation and MCP timeouts.
+
+
 ## 7.5.1 — 2026-12-21
 
 ### Fixed

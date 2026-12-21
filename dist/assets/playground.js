@@ -18,18 +18,28 @@
   var examples = [];   // [{title, lang, bad, rule}]
   var timer = null;
 
+  function fetchJson(path, label) {
+    return fetch(path).catch(function (error) { throw new Error(label + ': ' + error.message); })
+      .then(function (response) {
+        if (!response.ok) { throw new Error(label + ': HTTP ' + response.status); }
+        return response.json();
+      });
+  }
+
   function load() {
     Promise.all([
-      fetch('../data/rules.json').then(function (r) { return r.json(); }),
-      fetch('../data/diffs.json').then(function (r) { return r.json(); })
+      fetchJson('../data/rules.json', 'Rules'),
+      fetchJson('../data/diffs.json', 'Examples')
     ]).then(function (out) {
       rules = out[0] || [];
       examples = out[1] || [];
       fillRules();
       fillExamples();
       if (examples.length) { applyExample(0); } else { run(); }
-    }).catch(function () {
-      findingsEl.textContent = 'Could not load the rule data.';
+    }).catch(function (error) {
+      findingsEl.textContent = 'The playground could not load its local rule data. Reload the page, or browse the rule reference directly. ' + (error && error.message ? error.message : '');
+      countEl.textContent = 'data unavailable';
+      countEl.className = 'chip chip-mid';
     });
   }
 

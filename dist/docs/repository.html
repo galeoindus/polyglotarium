@@ -23,8 +23,8 @@
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -36,7 +36,7 @@
 <section class="wrap block doc-body"><h1>Polyglotarium</h1>
 <p><strong>A coding knowledge library.</strong> Sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and the tooling to run them — published as a static site and as an agent skill called <strong>Coding Master</strong>.</p>
 <p><a href="https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5">![site</a>](<a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a>) <a href="https://img.shields.io/badge/skill-coding--master%202.0.0-0d9488">![skill</a>](skills/coding-master/SKILL.md) <a href="https://img.shields.io/badge/license-MIT-f97316">![license</a>](LICENSE)</p>
-<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Release:</strong> v7.1.0 · <strong>Skill version:</strong> 2.0.0</li></ul>
+<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Release:</strong> v7.6.0 · <strong>Skill version:</strong> 2.0.0</li></ul>
 <hr>
 <h2 id="what-is-inside">What is inside</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Part</th><th>Count</th><th>What it is</th></tr></thead><tbody><tr><td><code>skills/coding-master/references/languages/</code></td><td>60 + one combined file</td><td>Per-language reference, every file with the same eleven sections</td></tr><tr><td><code>skills/coding-master/references/core/</code></td><td>14</td><td>Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, security, review, archives, cloning, porting, build systems, error decoding, APK analysis</td></tr><tr><td><code>skills/coding-master/language/sutra/</code></td><td>91 rules</td><td>Sutra, a small declarative language for defects — condition, severity, message, fix</td></tr><tr><td><code>skills/coding-master/scripts/py/</code></td><td>8</td><td><code>cm_apk</code>, <code>sutra</code>, <code>cm_scan</code>, <code>cm_triage</code>, <code>cm_unpack</code>, <code>cm_bundle</code>, the <code>cm</code> wrapper and the MCP server — standard library only</td></tr><tr><td><code>skills/coding-master/tools/rust/</code></td><td>4 binaries</td><td><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code> — no external crates</td></tr><tr><td><code>skills/coding-master/evals/</code></td><td>8</td><td>Test prompts, each stating what a good answer must contain</td></tr><tr><td><code>tools/build_site.py</code></td><td>1</td><td>Renders the pack into <code>dist/</code></td></tr></tbody></table></div>
@@ -44,13 +44,13 @@
 <p><strong>Poster</strong> · <strong>Snapshot</strong> · <strong>Project structure</strong> · <strong>Toolchain</strong> · <strong>Idioms that matter</strong> · <strong>Top defects</strong> · <strong>Debugging</strong> · <strong>Error decoder</strong> · <strong>Performance</strong> · <strong>Security</strong> · <strong>Review checklist</strong></p>
 <p>The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of <em>what it looks like</em> and <em>the fix</em>. The error decoder turns the message you actually got into what it means and what to do.</p>
 <h2 id="the-agent-runtime">The agent runtime</h2>
-<p><code>polyglotarium/</code> is a coding-agent runtime: one workspace, six tools, four permission modes, five hooks, an appendable session transcript, subagents and an MCP client. Standard library only.</p>
+<p><code>polyglotarium/</code> is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the <a href="docs/trust-model.md">runtime trust model</a> before enabling command execution.</p>
 <pre><code>python3 -m polyglotarium.cli run &quot;add a retry to the uploader&quot; --workspace . --mode edit
 python3 -m polyglotarium.cli tools
 python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py</code></pre>
-<p><code>POLY_BASE_URL</code>, <code>POLY_API_KEY</code> and <code>POLY_MODEL</code> point it at any OpenAI-shaped endpoint; nothing is written to a file. Read <code>docs/agent.md</code> for the design.</p>
+<p><code>POLY_BASE_URL</code>, <code>POLY_API_KEY</code> and <code>POLY_MODEL</code> point it at any OpenAI-shaped endpoint; nothing is written to a file. Read <code>docs/agent.md</code> for the design, the <a href="docs/trust-model.md">trust model</a> for security boundaries, and the <a href="docs/independent-design-notes.md">independent design notes</a> for the architectural research record.</p>
 <h2 id="what-the-site-does">What the site does</h2>
-<ul><li><strong>Command palette</strong> — <code>⌘K</code> / <code>Ctrl+K</code> / <code>/</code> anywhere. Scoped prefixes: <code>lang:rust</code>, <code>pb:security</code>, <code>rule:credential</code>, <code>tool:scan</code>, <code>doc:install</code>.</li><li><strong>Problem router</strong> — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.</li><li><strong>Copy buttons</strong> on every command block.</li><li><strong>Agent rules exporter</strong> — pick a stack at <code>/agent-rules.html</code> and download an <code>AGENTS.md</code>.</li><li><strong>Installable and offline</strong> — manifest, service worker and a print stylesheet.</li><li><strong>Before and after</strong> — twelve defects with the code that causes them and the code that removes them, at <code>/sutra/diffs.html</code>.</li><li><strong>Playground</strong> — run any rule on your own code in the browser, at <code>/playground/</code>. No server, no upload.</li><li><strong>MCP server</strong> — <code>cm_mcp.py</code> exposes the references, the scanner and the rule engine to a coding agent over stdio.</li></ul>
+<ul><li><strong>Command palette</strong> — <code>⌘K</code> / <code>Ctrl+K</code> / <code>/</code> anywhere. Scoped prefixes: <code>lang:rust</code>, <code>pb:security</code>, <code>rule:credential</code>, <code>tool:scan</code>, <code>doc:install</code>; keyboard focus is contained while open and returned to the opener when closed.</li><li><strong>Problem router</strong> — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.</li><li><strong>Copy buttons</strong> on every command block.</li><li><strong>Agent rules exporter</strong> — pick a stack at <code>/agent-rules.html</code> and download an <code>AGENTS.md</code>.</li><li><strong>Installable and offline</strong> — manifest, service worker and a print stylesheet. The interface includes visible keyboard focus, touch-sized controls, reduced-motion support and responsive layouts.</li><li><strong>Before and after</strong> — twelve defects with the code that causes them and the code that removes them, at <code>/sutra/diffs.html</code>.</li><li><strong>Playground</strong> — run any rule on your own code in the browser, at <code>/playground/</code>. No server, no upload.</li><li><strong>MCP server</strong> — <code>cm_mcp.py</code> exposes the references, the scanner and the rule engine to a coding agent over stdio.</li></ul>
 <h2 id="use-it">Use it</h2>
 <pre><code>git clone https://github.com/galeoindus/polyglotarium.git
 cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
@@ -92,7 +92,7 @@ python3 tools/check.py                  # tests + build + rule grammar + defect 
 <p>MIT — see <a href="LICENSE">LICENSE</a>. It covers the code, the site and the written references in this repository.</p>
 <p>Language names and tool names belong to their owners and are used descriptively. Every reference is original prose written for this pack; no documentation text is copied. Commands are given as they are documented by the tools themselves, and a reference is not a substitute for the tool&#x27;s own <code>--help</code> at the version you run.</p>
 <h2 id="history">History</h2>
-<p>Releases 1.0 to 6.0 of this repository carried a multilingual language-pack library, and 5.x/6.x carried a bounded English–Hindi translation engine. Both are gone: the packs, the engine, the transfer rules and their documentation were removed in 6.0.0 and 7.0.0. The earlier tree is still in the git history, and this repository starts its release line again at v7.1.0 with the coding pack.</p></section>
+<p>Releases 1.0 to 6.0 of this repository carried a multilingual language-pack library, and 5.x/6.x carried a bounded English–Hindi translation engine. Both are gone: the packs, the engine, the transfer rules and their documentation were removed in 6.0.0 and 7.0.0. The earlier tree is still in the git history; the coding pack and runtime are now developed on the 7.x release line.</p></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
@@ -101,10 +101,11 @@ python3 tools/check.py                  # tests + build + rule grammar + defect 
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

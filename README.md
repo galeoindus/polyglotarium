@@ -8,7 +8,7 @@
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Release:** v7.1.0 · **Skill version:** 2.0.0
+- **Release:** v7.6.0 · **Skill version:** 2.0.0
 
 ---
 
@@ -32,7 +32,7 @@ The poster is eight facts you can scan before reading a line of prose: paradigm,
 
 ## The agent runtime
 
-`polyglotarium/` is a coding-agent runtime: one workspace, six tools, four permission modes, five hooks, an appendable session transcript, subagents and an MCP client. Standard library only.
+`polyglotarium/` is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the [runtime trust model](docs/trust-model.md) before enabling command execution.
 
 ```bash
 python3 -m polyglotarium.cli run "add a retry to the uploader" --workspace . --mode edit
@@ -40,15 +40,15 @@ python3 -m polyglotarium.cli tools
 python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py
 ```
 
-`POLY_BASE_URL`, `POLY_API_KEY` and `POLY_MODEL` point it at any OpenAI-shaped endpoint; nothing is written to a file. Read `docs/agent.md` for the design.
+`POLY_BASE_URL`, `POLY_API_KEY` and `POLY_MODEL` point it at any OpenAI-shaped endpoint; nothing is written to a file. Read `docs/agent.md` for the design, the [trust model](docs/trust-model.md) for security boundaries, and the [independent design notes](docs/independent-design-notes.md) for the architectural research record.
 
 ## What the site does
 
-- **Command palette** — `⌘K` / `Ctrl+K` / `/` anywhere. Scoped prefixes: `lang:rust`, `pb:security`, `rule:credential`, `tool:scan`, `doc:install`.
+- **Command palette** — `⌘K` / `Ctrl+K` / `/` anywhere. Scoped prefixes: `lang:rust`, `pb:security`, `rule:credential`, `tool:scan`, `doc:install`; keyboard focus is contained while open and returned to the opener when closed.
 - **Problem router** — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.
 - **Copy buttons** on every command block.
 - **Agent rules exporter** — pick a stack at `/agent-rules.html` and download an `AGENTS.md`.
-- **Installable and offline** — manifest, service worker and a print stylesheet.
+- **Installable and offline** — manifest, service worker and a print stylesheet. The interface includes visible keyboard focus, touch-sized controls, reduced-motion support and responsive layouts.
 - **Before and after** — twelve defects with the code that causes them and the code that removes them, at `/sutra/diffs.html`.
 - **Playground** — run any rule on your own code in the browser, at `/playground/`. No server, no upload.
 - **MCP server** — `cm_mcp.py` exposes the references, the scanner and the rule engine to a coding agent over stdio.
@@ -123,4 +123,4 @@ Language names and tool names belong to their owners and are used descriptively.
 
 ## History
 
-Releases 1.0 to 6.0 of this repository carried a multilingual language-pack library, and 5.x/6.x carried a bounded English–Hindi translation engine. Both are gone: the packs, the engine, the transfer rules and their documentation were removed in 6.0.0 and 7.0.0. The earlier tree is still in the git history, and this repository starts its release line again at v7.1.0 with the coding pack.
+Releases 1.0 to 6.0 of this repository carried a multilingual language-pack library, and 5.x/6.x carried a bounded English–Hindi translation engine. Both are gone: the packs, the engine, the transfer rules and their documentation were removed in 6.0.0 and 7.0.0. The earlier tree is still in the git history; the coding pack and runtime are now developed on the 7.x release line.

@@ -74,6 +74,8 @@ class HTTPModel(Model):
         self.base_url = (base_url or os.environ.get("POLY_BASE_URL", "")).rstrip("/")
         self.api_key = api_key or os.environ.get("POLY_API_KEY", "")
         self.model = model or os.environ.get("POLY_MODEL", "")
+        if not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or not 1 <= timeout <= 600:
+            raise ModelError("HTTP timeout must be between 1 and 600 seconds")
         self.timeout = timeout
         self.temperature = temperature
         self.name = self.model or "http"
@@ -99,25 +101,51 @@ class HTTPModel(Model):
         )
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+                raw = response.read(8_000_001)
+                if len(raw) > 8_000_000:
+                    raise ModelError("the endpoint response exceeded the 8 MB limit")
+                payload = json.loads(raw.decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="replace")[:400]
+            detail = exc.read(401).decode("utf-8", errors="replace")[:400]
             raise ModelError(f"the endpoint returned {exc.code}: {detail}") from None
         except (urllib.error.URLError, TimeoutError) as exc:
             raise ModelError(f"could not reach the endpoint: {exc}") from None
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise ModelError(f"the endpoint returned invalid JSON: {exc}") from None
 
-        choice = (payload.get("choices") or [{}])[0]
+        if not isinstance(payload, dict):
+            raise ModelError("the endpoint response must be a JSON object")
+        choices = payload.get("choices")
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            raise ModelError("the endpoint response has no valid choices[0]")
+        choice = choices[0]
         message = choice.get("message") or {}
+        if not isinstance(message, dict):
+            raise ModelError("the endpoint response message must be an object")
+        content = message.get("content") or ""
+        if not isinstance(content, str):
+            raise ModelError("the endpoint response message content must be text")
+        raw_calls = message.get("tool_calls") or []
+        if not isinstance(raw_calls, list):
+            raise ModelError("the endpoint response tool_calls must be a list")
         calls = []
-        for call in message.get("tool_calls") or []:
+        for call in raw_calls:
+            if not isinstance(call, dict):
+                raise ModelError("each endpoint tool call must be an object")
             fn = call.get("function") or {}
+            if not isinstance(fn, dict):
+                raise ModelError("each endpoint tool call function must be an object")
             try:
                 args = json.loads(fn.get("arguments") or "{}")
-            except json.JSONDecodeError:
-                args = {"__raw": fn.get("arguments")}
+            except (json.JSONDecodeError, TypeError):
+                args = {"__raw": str(fn.get("arguments"))[:4000]}
+            if not isinstance(args, dict):
+                args = {"__raw": json.dumps(args, ensure_ascii=False)[:4000]}
             calls.append(ToolCall(id=call.get("id") or f"call_{len(calls)}",
                                   name=fn.get("name") or "", arguments=args))
-        return Reply(text=message.get("content") or "",
-                     tool_calls=calls,
-                     usage=payload.get("usage") or {},
+        usage = payload.get("usage") or {}
+        if not isinstance(usage, dict):
+            usage = {}
+        return Reply(text=content,
+                     tool_calls=calls, usage=usage,
                      stop_reason=choice.get("finish_reason") or "stop")

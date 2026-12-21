@@ -25,8 +25,11 @@ def make_delegate_tool(parent: Agent, depth: int = 0) -> Tool | None:
         if not isinstance(task, str) or not task.strip():
             raise ToolError("a task is required")
         wanted = args.get("tools")
-        child = spawn(parent, task, wanted, depth + 1,
-                      max_steps=int(args.get("max_steps") or 10))
+        try:
+            child_steps = int(args.get("max_steps", 10))
+        except (TypeError, ValueError):
+            raise ToolError("max_steps must be an integer between 1 and 50") from None
+        child = spawn(parent, task, wanted, depth + 1, max_steps=child_steps)
         return f"{child.stopped} after {child.steps} step(s)\n\n{child.text}"
 
     return Tool(
@@ -52,14 +55,17 @@ def make_delegate_tool(parent: Agent, depth: int = 0) -> Tool | None:
 def spawn(parent: Agent, task: str, tool_names=None, depth: int = 1,
           max_steps: int = 10) -> Result:
     """Run one child task with a subset of the parent's tools."""
-    allowed = set(tool_names) if tool_names else None
+    if not 1 <= max_steps <= 50:
+        raise ToolError("child max_steps must be between 1 and 50")
+    if tool_names is not None:
+        if not isinstance(tool_names, list) or any(not isinstance(name, str) for name in tool_names):
+            raise ToolError("tools must be a list of tool names")
+        allowed = set(tool_names)
+    else:
+        allowed = None
     tools = [t for t in parent.tools if t.name != "delegate" and (allowed is None or t.name in allowed)]
     if not tools:
         raise ToolError("no tools left for the child after filtering")
-
-    child_tool = make_delegate_tool(parent, depth)
-    if child_tool is not None:
-        tools.append(child_tool)
 
     child = Agent(
         model=parent.model,
@@ -70,4 +76,10 @@ def spawn(parent: Agent, task: str, tool_names=None, depth: int = 1,
         max_steps=max_steps,
         name=f"{parent.name}/sub{depth}",
     )
+    # A nested delegate must inherit this child's narrowed toolset, never the
+    # original parent's broader registry.
+    child_tool = make_delegate_tool(child, depth)
+    if child_tool is not None:
+        child.tools.append(child_tool)
+        child._by_name[child_tool.name] = child_tool
     return child.run(task)

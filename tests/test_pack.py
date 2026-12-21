@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "coding-master")
@@ -20,7 +21,7 @@ class PackTest(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(SKILL, name)), name)
 
     def test_every_language_in_the_manifest_has_a_reference(self):
-        manifest = json.load(open(os.path.join(SKILL, "manifest.json"), encoding="utf-8"))
+        manifest = json.loads(Path(SKILL, "manifest.json").read_text(encoding="utf-8"))
         for lang in manifest["languages"]:
             path = os.path.join(SKILL, "references", "languages", f"{lang}.md")
             self.assertTrue(os.path.exists(path), f"missing reference for {lang}")
@@ -49,14 +50,14 @@ class PackTest(unittest.TestCase):
         for name in sorted(os.listdir(base)):
             if not name.endswith(".sutra"):
                 continue
-            text = open(os.path.join(base, name), encoding="utf-8").read()
+            text = Path(base, name).read_text(encoding="utf-8")
             for block in re.finditer(r"rule\s+([A-Za-z0-9_]+)\s*\{(.*?)\n\}", text, re.S):
                 total += 1
                 self.assertIn("fix ", block.group(2), f"{name}:{block.group(1)} has no fix")
         self.assertEqual(total, 91)
 
     def test_every_rule_has_an_example(self):
-        cases = json.load(open(os.path.join(SKILL, "language", "sutra", "tests", "cases.json"), encoding="utf-8"))
+        cases = json.loads(Path(SKILL, "language", "sutra", "tests", "cases.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(cases), 20)
         rules = sorted(str(p) for p in (SKILL / "language" / "sutra" / "rules").glob("*.sutra")) \
             if False else sorted(os.path.join(SKILL, "language", "sutra", "rules", n)
@@ -93,11 +94,19 @@ class BuildTest(unittest.TestCase):
                              capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(out.returncode, 0, out.stderr)
         dist = os.path.join(ROOT, "dist")
-        manifest = json.load(open(os.path.join(SKILL, "manifest.json"), encoding="utf-8"))
+        manifest = json.loads(Path(SKILL, "manifest.json").read_text(encoding="utf-8"))
         for lang in manifest["languages"]:
             self.assertTrue(os.path.exists(os.path.join(dist, "languages", f"{lang}.html")), lang)
         for page in ["index.html", "sutra/index.html", "tools/index.html", "evals/index.html",
-                     "docs/skill.html", "docs/roadmap.html", "agent-rules.html",
+                     "docs/skill.html", "docs/roadmap.html", "docs/trust-model.html",
+                     "docs/independent-design-notes.html", "agent-rules.html",
                      "manifest.webmanifest", "sw.js", "assets/icon-192.png",
                      "playbooks/debugging-playbook.html"]:
             self.assertTrue(os.path.exists(os.path.join(dist, page)), page)
+        palette = Path(dist, "index.html").read_text(encoding="utf-8")
+        css = Path(dist, "assets", "style.css").read_text(encoding="utf-8")
+        agent_page = Path(dist, "agent", "index.html").read_text(encoding="utf-8")
+        self.assertIn('aria-modal="true"', palette)
+        self.assertIn("focus-visible", css)
+        self.assertIn("prefers-reduced-motion", css)
+        self.assertIn("trust-model.html", agent_page)

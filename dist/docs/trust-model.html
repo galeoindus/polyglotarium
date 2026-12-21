@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime trust model · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Runtime trust model · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Runtime trust model</span></nav>
+  <h1>Runtime trust model</h1>
+</section>
+<section class="wrap block doc-body"><h1>Runtime trust model</h1>
+<p>Polyglotarium Agent is a local coding assistant with explicit tool permissions. Its guards reduce accidental access and disclosure; they do not turn a normal operating-system process into a sandbox.</p>
+<h2 id="permission-decisions">Permission decisions</h2>
+<p>The decision order is deliberate:</p>
+<ol><li>A matching <code>deny</code> rule refuses the call, regardless of mode or approver.</li><li>A matching <code>allow</code> rule is an explicit exception and can grant a risk level that the mode does not grant by default.</li><li>Otherwise, the mode&#x27;s default applies.</li><li>If the mode does not allow the operation, an attached approver may decide; without one, the call is refused.</li></ol>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Mode</th><th>Read tools</th><th>Write tools</th><th>Process execution</th></tr></thead><tbody><tr><td><code>plan</code></td><td>allowed</td><td>refused</td><td>refused</td></tr><tr><td><code>guard</code></td><td>allowed</td><td>approval required</td><td>approval required</td></tr><tr><td><code>edit</code></td><td>allowed</td><td>allowed</td><td>approval required</td></tr><tr><td><code>open</code></td><td>allowed</td><td>allowed</td><td>allowed</td></tr></tbody></table></div>
+<p>A hook may veto a tool or change its arguments. A veto stops the run. If arguments change, the policy is checked again against the changed values before the handler is called. Tool arguments are checked against the declared JSON-Schema subset before execution.</p>
+<h2 id="workspace-boundary">Workspace boundary</h2>
+<p>File tools resolve the target (including existing symlinks) and verify that it remains under the configured workspace. <code>.git</code> internals and common credential locations are blocked by default. This includes <code>.env</code> files (but not <code>.env.example</code>, <code>.env.sample</code>, <code>.env.template</code>, <code>.env.dist</code> or <code>.env.defaults</code>), common private-key files and directories such as <code>.ssh</code>, <code>.aws</code>, <code>.azure</code>, <code>.gnupg</code>, <code>.kube</code> and <code>.docker</code>.</p>
+<p>For a deliberate task that requires those files, the caller must explicitly opt in with <code>--allow-sensitive-files</code> or <code>Workspace(..., allow_sensitive=True)</code>. This opt-in also makes those paths eligible for listings and searches. Do not enable it for routine coding tasks.</p>
+<p>File reads, writes, replacements, search patterns, search traversal, command timeouts, subprocess output, HTTP responses and MCP response lines have explicit limits. Those limits are guardrails, not a proof that every input is harmless.</p>
+<h2 id="process-execution-is-not-a-sandbox">Process execution is not a sandbox</h2>
+<p><code>run_command</code> runs a real process as the current OS user, from the workspace directory. It does not isolate filesystem access, network access, environment variables, child processes or system calls. A command can still read or modify anything that the current user can access. Use <code>guard</code> or <code>edit</code> for ordinary work; use <code>open</code> only when broad execution is intended. Review commands before granting execution permission.</p>
+<h2 id="transcript-and-secrets">Transcript and secrets</h2>
+<p>Session transcripts are append-only JSONL files and are created with owner-only permissions on POSIX systems. Common token formats, bearer values, private-key blocks and secret-named fields are redacted before transcript persistence and before transcript replay to the model. This is heuristic redaction: it can miss unfamiliar secret formats and can also redact benign strings. It is not a substitute for avoiding secrets in prompts and tool output.</p>
+<p>The configured model endpoint receives the messages and tool results sent to it. Review the endpoint and its data-handling terms before sending private source code. Polyglotarium does not make that endpoint local or private.</p>
+<h2 id="mcp-and-hooks">MCP and hooks</h2>
+<p>An MCP server runs as a child process with the same OS identity and ambient permissions as Polyglotarium. Requests have a response deadline and line-size limit, but the child process is not sandboxed. Hooks execute Python callbacks in-process; treat hook implementations as trusted code. A failing <code>before_tool</code> hook fails closed.</p>
+<h2 id="what-is-checked-and-what-is-not">What is checked, and what is not</h2>
+<p>The automated suite checks permission precedence, path boundaries, sensitive-file defaults, argument contracts, hook rewrites, transcript redaction, process deadlines and repository integrity. The checks do not formally prove correctness. They do not eliminate time-of-check/time-of-use races, every secret format, all denial-of-service inputs, unsafe command effects, malicious model output or vulnerabilities in dependencies and the configured model endpoint.</p>
+<p>This runtime does not claim formal verification. A green test suite means only that the checked cases passed under the tested environment. Human review remains necessary for permission changes, execution, external endpoints and sensitive workspaces.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -188,8 +188,8 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     </a>
     <nav class="site-nav">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -201,10 +201,11 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>
 <script src="{root}/assets/app.js" defer></script>
@@ -824,6 +825,8 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
+<a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
+<a class="doc-card" href="independent-design-notes.html"><strong>Independent design notes</strong><span>Architecture research</span><p>High-level engineering principles considered from public projects, implemented independently here.</p></a>
 <a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
     body = f"""
@@ -1160,7 +1163,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .palette-results{list-style:none;margin:0;padding:6px;max-height:58vh;overflow:auto}
 .palette-results li{padding:0}
 .palette-results a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink)}
-.palette-results a:hover,.palette-results li[aria-selected="true"] a{background:color-mix(in srgb,var(--indigo) 10%,transparent);text-decoration:none}
+.palette-results a:hover,.palette-results li.is-active a{background:color-mix(in srgb,var(--indigo) 10%,transparent);text-decoration:none}
 .palette-results .p-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:66px}
 .palette-results .p-title{font-weight:600;font-size:14.5px}
 .palette-results .p-sub{color:var(--muted);font-size:12px;margin-left:auto}
@@ -1288,6 +1291,53 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   .stat strong{font-size:22px}
 }
 @media (max-width:860px){.two-col{grid-template-columns:1fr}.toc{display:none}.hero{padding:60px 0 40px}}
+
+/* ---- quiet polish, accessibility and touch ergonomics ---- */
+:root{color-scheme:light dark;scroll-padding-top:88px}
+html{scrollbar-gutter:stable}
+body{background-image:radial-gradient(900px 520px at 50% -260px,color-mix(in srgb,var(--indigo) 6%,transparent),transparent 72%)}
+.wrap{max-width:1220px}
+.hero{padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(44px,6vw,72px)}
+.hero h1{max-width:19ch;text-wrap:balance}
+.lede{line-height:1.72;text-wrap:pretty}
+.block{padding-top:clamp(38px,5vw,60px);padding-bottom:clamp(38px,5vw,60px)}
+.lang-card,.doc-card,.card,.module,.stat,.router,.play-pane,.diff-side{border-radius:18px}
+.lang-card,.doc-card,.card,.module,.stat{box-shadow:0 1px 1px color-mix(in srgb,var(--ink) 3%,transparent),0 10px 26px -22px color-mix(in srgb,var(--ink) 35%,transparent)}
+.lang-card:hover,.doc-card:hover,.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--indigo) 34%,var(--line));box-shadow:0 14px 30px -22px color-mix(in srgb,var(--indigo) 40%,transparent)}
+button,.btn,.pill,.site-nav a,.palette-results a{min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--indigo) 72%,white);outline-offset:3px}
+.skip:focus{left:16px;top:12px;border-radius:8px;box-shadow:var(--shadow)}
+.site-nav a{padding:8px 11px}
+.btn{padding:12px 18px}
+.btn.primary{box-shadow:0 8px 20px -14px var(--indigo)}
+.router{padding:clamp(18px,3vw,28px)}
+.router textarea,.play-pane textarea,.palette-box input{border-radius:0}
+.router textarea:focus{outline:3px solid color-mix(in srgb,var(--indigo) 35%,transparent);outline-offset:1px}
+.palette{display:grid;place-items:start center;padding:clamp(16px,9vh,92px) 16px 16px}
+.palette-box{width:min(100%,720px);border-radius:20px}
+.palette-box input{padding:19px 20px;font-size:16px}
+.palette-results a{min-height:44px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.site-foot{line-height:1.8}
+@media (max-width:640px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .head-inner{gap:6px}
+  .brand{font-size:15px}
+  .head-tools{gap:6px}
+  .head-tools button{min-height:38px;padding:6px 9px}
+  .hero{padding-top:52px}
+  h1{font-size:clamp(30px,10vw,44px)}
+  .lede{font-size:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-tight{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .block-head{display:block}
+  .block-head .more{display:inline-block;margin-bottom:12px}
+  .palette{padding-top:12px}
+  .palette-results .p-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 """
 
 JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
@@ -1402,8 +1452,13 @@ def main() -> None:
     write("docs/repository.html", page_doc("The repository", read_text(os.path.join(ROOT, "README.md"))))
     write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
     write("docs/roadmap.html", page_doc("Roadmap", read_text(os.path.join(ROOT, "docs", "roadmap.md"))))
+    write("docs/trust-model.html", page_doc("Runtime trust model", read_text(os.path.join(ROOT, "docs", "trust-model.md"))))
+    write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
     write("agent-rules.html", page_agent_rules(langs))
-    write("agent/index.html", page_doc("Polyglotarium Agent", read_text(os.path.join(ROOT, "docs", "agent.md")),
+    agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
+    agent_doc = agent_doc.replace("../docs/trust-model.md", "../docs/trust-model.html")
+    agent_doc = agent_doc.replace("../docs/independent-design-notes.md", "../docs/independent-design-notes.html")
+    write("agent/index.html", page_doc("Polyglotarium Agent", agent_doc,
                                        root="..", section="/agent/", crumb="", strip_h1=True))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())
@@ -1460,6 +1515,8 @@ def main() -> None:
         {"t": "The repository", "d": "Document", "href": "/docs/repository.html", "k": "doc"},
         {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html", "k": "doc"},
         {"t": "Roadmap", "d": "Document", "href": "/docs/roadmap.html", "k": "doc"},
+        {"t": "Runtime trust model", "d": "Security boundaries", "href": "/docs/trust-model.html", "k": "doc"},
+        {"t": "Independent design notes", "d": "Architecture research", "href": "/docs/independent-design-notes.html", "k": "doc"},
         {"t": "Export agent rules", "d": "Tool", "href": "/agent-rules.html", "k": "tool"},
     ]
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
@@ -1469,7 +1526,8 @@ def main() -> None:
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
-             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html"]
+             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html",
+             "/docs/trust-model.html", "/docs/independent-design-notes.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")
