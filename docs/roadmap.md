@@ -39,6 +39,19 @@ What is built, what is next, and what is deliberately not here yet. This page tr
 
 WebAssembly was the original plan for this. There is no Rust toolchain here, and a build that cannot be produced is not a feature, so the rule language was ported directly — smaller, faster to load, and proved against the Python engine case by case.
 
+## Shipped in 7.5.0 — the agent runtime
+
+| Feature | What it does | Where |
+| --- | --- | --- |
+| Agent loop | Model call, policy check, hooks, tool, observation, repeat — with a step budget and a transcript | `polyglotarium/runtime.py` |
+| Tools | read, list, search, write, replace, run, delegate — every path pinned to the workspace | `polyglotarium/tools.py` |
+| Modes and rules | `plan`, `guard`, `edit`, `open`, plus `allow`/`deny` rules per tool | `polyglotarium/policy.py` |
+| Hooks | five events that may veto, rewrite arguments or rewrite observations | `polyglotarium/hooks.py` |
+| Sessions | append-only JSONL, replayable | `polyglotarium/session.py` |
+| Delegation | a child agent with its own transcript and a narrower toolset | `polyglotarium/delegate.py` |
+| MCP client | any stdio server, including this pack's own | `polyglotarium/mcp.py` |
+| CLI | `poly run · tools · mcp · replay` | `polyglotarium/cli.py` |
+
 ## Next
 
 - **A WebAssembly build of the scanner** (not just the rules), for the repository census and triage in the browser. This needs a Rust toolchain with the `wasm32` target.

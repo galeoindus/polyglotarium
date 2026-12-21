@@ -24,7 +24,7 @@ SKILL = os.path.join(ROOT, "skills", "coding-master")
 RULES = os.path.join(SKILL, "language", "sutra", "rules")
 PY = sys.executable or "python3"
 
-SCAN_TARGETS = ["tools", ".github", "skills/coding-master/scripts"]
+SCAN_TARGETS = ["tools", "polyglotarium", ".github", "skills/coding-master/scripts"]
 
 
 def run(args, capture=True):

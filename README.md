@@ -30,6 +30,18 @@
 
 The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of *what it looks like* and *the fix*. The error decoder turns the message you actually got into what it means and what to do.
 
+## The agent runtime
+
+`polyglotarium/` is a coding-agent runtime: one workspace, six tools, four permission modes, five hooks, an appendable session transcript, subagents and an MCP client. Standard library only.
+
+```bash
+python3 -m polyglotarium.cli run "add a retry to the uploader" --workspace . --mode edit
+python3 -m polyglotarium.cli tools
+python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py
+```
+
+`POLY_BASE_URL`, `POLY_API_KEY` and `POLY_MODEL` point it at any OpenAI-shaped endpoint; nothing is written to a file. Read `docs/agent.md` for the design.
+
 ## What the site does
 
 - **Command palette** — `⌘K` / `Ctrl+K` / `/` anywhere. Scoped prefixes: `lang:rust`, `pb:security`, `rule:credential`, `tool:scan`, `doc:install`.
@@ -96,6 +108,7 @@ Every push to `main` rebuilds and republishes. If a build fails, the previous de
 ├── skills/coding-master/     the pack: SKILL.md, references, sutra, scripts, tools, evals
 ├── tools/build_site.py       renders the pack into dist/
 ├── tools/mdrender.py         the markdown renderer the site uses
+├── polyglotarium/            the agent runtime: loop, tools, policy, hooks, session, MCP
 ├── tools/check.py            one command: tests, build, rules, defect scan
 ├── tests/                    pack and build checks
 ├── dist/                     generated site

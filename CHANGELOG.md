@@ -1,5 +1,25 @@
 # Changelog
 
+## 7.5.0 — 2026-12-21
+
+The repository gets its own agent runtime.
+
+### Added
+
+- **`polyglotarium/`** — a coding-agent runtime, standard library only: a loop, a tool registry, a permission gate, hooks, an append-only session transcript, subagent delegation and an MCP client.
+- **Tools** with a risk level each — `read_file`, `list_files`, `search` (read), `write_file`, `replace_in_file` (write), `run_command` (exec), `delegate`. Every path is resolved against the workspace and refused if it leaves it.
+- **Four modes** — `plan`, `guard` (the default), `edit`, `open` — plus per-tool rules: `--rule "deny run_command"`, `--rule "allow write docs/"`. A refusal ends the run; the model is not invited to route around a policy.
+- **Five hooks** — `session_start`, `before_tool`, `after_tool`, `before_stop`, `session_end` — which may veto a call, rewrite its arguments or rewrite the observation.
+- **Sessions** as JSONL, written as the run happens, replayable with `poly replay`.
+- **Delegation** to a child agent with its own transcript and a narrower toolset, two levels deep.
+- **MCP client** over stdio, so the pack's own server (`cm_mcp.py`) becomes tools the agent can call.
+- **Two models** — `HTTPModel` for any OpenAI-shaped endpoint (configured from the environment, never from a file) and `ScriptedModel` for tests.
+- **27 tests** covering the loop, the policy, the path guard, the hooks, session round-trips, MCP and the CLI. The repository's own scanner now also scans `polyglotarium/`.
+
+### Note on provenance
+
+The runtime was designed after reading three public coding-agent projects. What was taken is the shape of the problem — a loop, tools, a permission gate, hooks, a transcript, subagents, an MCP client — which is common knowledge. Every line here was written for this repository; nothing was copied, adapted or translated from another project, and none of their code or text is present.
+
 ## 7.4.0 — 2026-12-21
 
 The browser playground, without WebAssembly.

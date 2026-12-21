@@ -150,6 +150,7 @@ NAV = [
     ("/playbooks/", "Playbooks"),
     ("/sutra/", "Sutra"),
     ("/playground/", "Playground"),
+    ("/agent/", "Agent"),
     ("/tools/", "Tools"),
     ("/evals/", "Evals"),
     ("/docs/", "Docs"),
@@ -821,6 +822,7 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
+<a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
 <a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
@@ -835,13 +837,15 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
     return layout("Docs", body, root="..", section="/docs/")
 
 
-def page_doc(title, text, root="..", section="/docs/") -> str:
+def page_doc(title, text, root="..", section="/docs/", crumb=None, strip_h1=False) -> str:
+    trail = crumb if crumb is not None else f'<a href="index.html">Docs</a> / '
+    body_text = strip_lead_heading(text) if strip_h1 else strip_front_matter(text)
     body = f"""
 <section class="wrap page-head">
-  <nav class="crumbs"><a href="index.html">Docs</a> / <span>{esc(title)}</span></nav>
+  <nav class="crumbs">{trail}<span>{esc(title)}</span></nav>
   <h1>{esc(title)}</h1>
 </section>
-<section class="wrap block doc-body">{markdown(strip_front_matter(text))}</section>
+<section class="wrap block doc-body">{markdown(body_text)}</section>
 """
     return layout(title, body, root=root, section=section)
 
@@ -1399,6 +1403,8 @@ def main() -> None:
     write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
     write("docs/roadmap.html", page_doc("Roadmap", read_text(os.path.join(ROOT, "docs", "roadmap.md"))))
     write("agent-rules.html", page_agent_rules(langs))
+    write("agent/index.html", page_doc("Polyglotarium Agent", read_text(os.path.join(ROOT, "docs", "agent.md")),
+                                       root="..", section="/agent/", crumb="", strip_h1=True))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())
 
@@ -1438,7 +1444,9 @@ def main() -> None:
         for r in g["rules"]:
             items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html", "k": "rule"})
     items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
+    items.append({"t": "Polyglotarium Agent", "d": "The agent runtime", "href": "/agent/", "k": "doc"})
     items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
+    items.append({"t": "Polyglotarium Agent", "d": "The agent runtime", "href": "/agent/", "k": "doc"})
     for d in diffs:
         items.append({"t": d.get("title"), "d": f"Before and after · {d.get('rule')}", "href": "/sutra/diffs.html", "k": "rule"})
     items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html", "k": "tool"} for t in tools["py"]]
@@ -1460,7 +1468,7 @@ def main() -> None:
     urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
-    urls += ["/sutra/diffs.html", "/playground/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
+    urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
