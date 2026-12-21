@@ -1,5 +1,63 @@
 # Changelog
 
+## 7.10.0 — 2026-12-21
+
+An evidence, security-triage and accessibility release.
+
+### Language references
+
+- Individually reviewed and corrected the high-impact language and runtime
+  claims in the seven principal reference pages (Python, JavaScript and
+  TypeScript, Java, C, C++, C# and .NET, Rust) against current primary sources
+  checked on 2026-12-21, and added version- and date-specific official
+  references.
+- Added a claim-by-claim verification ledger for those seven references:
+  verified claims, corrected claims, contextual toolchain advice, and claims
+  that need a check against the reader's own target version.
+- Corrected overbroad statements where the audit found them; the ledger records
+  claim IDs, source links and the boundary of what was checked.
+
+### Scanner and gate
+
+- The repository defect scan now runs over all four intended source roots
+  (`tools/`, `polyglotarium/`, `.github/`, `skills/coding-master/scripts/`)
+  instead of only `tools/`; aggregate high-severity findings fail the check
+  across every root.
+- Triaged the current heuristic findings individually with a stable finding ID,
+  path and line, severity, disposition and rationale: 300 records, 285 low,
+  13 medium and 2 high. The two high hits are PEM-signature detector patterns,
+  not key material. No finding was confirmed exploitable; that is not a claim
+  that none exist.
+
+### Accessibility and navigation
+
+- Fixed mobile navigation being hidden at narrow widths and labelled the
+  primary navigation landmark.
+- Expanded static accessibility QA: landmarks, accessible names, image
+  alternatives, heading order, skip links, focus styles, reduced-motion support,
+  mobile navigation and light-theme contrast tokens. 102 pages inspected.
+- Added a manual device and assistive-technology test matrix, with every
+  device/browser row explicitly marked NOT RUN where no real browser, device or
+  screen reader was available.
+
+### Kept from earlier releases
+
+- The 7.8.1 fix: `[hidden]{display:none!important}` keeps the search dialog from
+  covering the page on load. Service-worker cache is now `polyglotarium-v6`.
+- The security review record (`docs/security-audit.md`), the rewritten
+  `SECURITY.md` (now covering 7.10.x and 7.9.x) and independent release and
+  skill version display.
+- The fixed release workflow: the release is created once with its binaries
+  attached, instead of being updated after publication.
+
+### Verification
+
+- `tools/check.py` passes: 56+ unit tests, language-reference structural audit,
+  bundle freshness, site build and QA, 91 Sutra rules, 26 rule cases, key-shaped
+  literal scan, and the four-root scanner baseline.
+- Site build renders 117 files, including the 60 language pages, 14 playbooks,
+  91 Sutra rules and 10 evaluation prompts.
+
 ## 7.9.0 — 2026-12-21
 
 An evidence-and-verification release: the pack now distinguishes what has been

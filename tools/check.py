@@ -7,7 +7,7 @@ Runs, in order:
   1. the test suite (pack integrity + site build)
   2. the site build
   3. the Sutra rule grammar
-  4. a defect scan of this repository's own code, failing on a high-severity finding
+  4. a defect scan and finding-by-finding triage check across every source root
 
 Exit code 0 means every gate passed. The scan report is written to the GitHub job
 summary when GITHUB_STEP_SUMMARY is set, and printed either way.
@@ -24,7 +24,6 @@ SKILL = os.path.join(ROOT, "skills", "coding-master")
 RULES = os.path.join(SKILL, "language", "sutra", "rules")
 PY = sys.executable or "python3"
 
-SCAN_TARGETS = ["tools", "polyglotarium", ".github", "skills/coding-master/scripts"]
 
 
 def run(args, capture=True):
@@ -104,24 +103,7 @@ def main() -> int:
     if _shutil.which("node"):
         ok &= step("browser engine", ["node", os.path.join("tools", "test-sutra.js")])
 
-    print("\n== defect scan ==")
-    scan_args = [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
-                 "--root", SCAN_TARGETS[0], "--fail-on", "high"]
-    scan = run(scan_args)
-    report = scan.stdout or ""
-    print(report.rstrip()[:6000])
-    if scan.stderr.strip():
-        print(scan.stderr.strip()[:1000])
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        try:
-            with open(summary, "a", encoding="utf-8") as fh:
-                fh.write("## Defect scan\n\n" + (report or "_no findings_") + "\n")
-        except OSError:
-            pass
-    high = "high=" in report and "high=0" not in report
-    print(f"-- defect scan: {'FAILED (high severity findings)' if scan.returncode else 'ok'}")
-    ok &= scan.returncode == 0
+    ok &= step("scanner triage across all source roots", [PY, os.path.join("tools", "audit_scanner.py")])
 
     print("\n" + ("all checks passed" if ok else "CHECKS FAILED"))
     return 0 if ok else 1

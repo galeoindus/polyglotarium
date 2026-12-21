@@ -45,7 +45,7 @@ def read_text(path) -> str:
     try:
         with open(path, encoding="utf-8") as fh:
             return fh.read()
-    except Exception:
+    except (OSError, UnicodeError):
         return ""
 
 
@@ -53,7 +53,7 @@ def read_json(path, default=None):
     try:
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)
-    except Exception:
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return default
 
 
@@ -205,7 +205,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
       <img src="{root}/assets/mark.svg" alt="" width="30" height="30">
       <span>{SITE}<em>{TAGLINE}</em></span>
     </a>
-    <nav class="site-nav">{nav}</nav>
+    <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
@@ -441,7 +441,7 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
   <p class="block-lede">Describe the error or task. The router suggests a relevant guide and language reference. Your text stays in this browser; it is not sent to a server.</p>
   <div class="router">
     <label class="skip" for="routerInput">Describe the problem</label>
-    <textarea id="routerInput" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
+    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
     <div class="router-row">
       <button class="btn primary" id="routerGo" type="button">Find the route</button>
       <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
@@ -534,7 +534,7 @@ def page_languages(langs) -> str:
   <p class="eyebrow">Reference library</p>
   <h1>Languages</h1>
   <p class="lede">{len(langs)} programming languages, each with the toolchain commands, the idioms that matter, the top defects for that language and its own error decoder. Read one before you touch the code — it costs less than a wrong fix.</p>
-  <input class="filter" id="langFilter" type="search" placeholder="Filter by language or section…" autocomplete="off">
+  <input class="filter" id="langFilter" type="search" aria-label="Filter language references" placeholder="Filter by language or section…" autocomplete="off">
 </section>
 <section class="wrap block">
   <div class="lang-grid" id="langGrid">{cards}</div>
@@ -676,7 +676,7 @@ def page_sutra(sutra, diffs) -> str:
 <section class="wrap block">
   <h2>The rules</h2>
   <p class="block-lede">Filter by rule name, message or language.</p>
-  <input class="filter" id="ruleFilter" type="search" placeholder="Filter the 89 rules…" autocomplete="off">
+  <input class="filter" id="ruleFilter" type="search" aria-label="Filter Sutra rules" placeholder="Filter the 89 rules…" autocomplete="off">
   <p class="empty" id="ruleEmpty" hidden>No rule matches that filter.</p>
   <div class="modules">{''.join(groups_html)}</div>
 </section>
@@ -696,7 +696,7 @@ def page_diffs(diffs) -> str:
         cards.append(f"""
 <article class="diff-card">
   <header class="module-head">
-    <h3>{esc(d.get('title'))}</h3>
+    <h2>{esc(d.get('title'))}</h2>
     <span class="module-cat">{esc(d.get('lang'))}</span>
     <span class="chip chip-low">{esc(d.get('rule'))}</span>
   </header>
@@ -735,7 +735,7 @@ def page_playground(langs) -> str:
         <label for="playCode">Code</label>
         <select id="playExample" aria-label="Load an example"></select>
       </div>
-      <textarea id="playCode" spellcheck="false" placeholder="paste code here"></textarea>
+      <textarea id="playCode" aria-label="Sutra source code" spellcheck="false" placeholder="paste code here"></textarea>
       <div class="pane-foot">
         <label class="muted" for="playLang" style="font-size:12px">Language</label>
         <select id="playLang" aria-label="Language"><option value="">any</option>{lang_opts}</select>
@@ -746,7 +746,7 @@ def page_playground(langs) -> str:
         <label for="playRuleText">Rule</label>
         <select id="playRule" aria-label="Pick a rule"></select>
       </div>
-      <textarea id="playRuleText" spellcheck="false" placeholder="rule name {{ … }}"></textarea>
+      <textarea id="playRuleText" aria-label="Sutra rule definition" spellcheck="false" placeholder="rule name {{ … }}"></textarea>
       <p class="pane-foot muted" id="playRuleMeta" style="font-size:12.5px"></p>
     </div>
     <div class="play-pane">
@@ -815,7 +815,7 @@ def page_evals(evals, notes) -> str:
         cards.append(f"""
 <article class="module">
   <header class="module-head">
-    <h3>{esc(e.get('name') or e.get('id'))}</h3>
+    <h2>{esc(e.get('name') or e.get('id'))}</h2>
     <span class="chip chip-low">#{esc(e.get('id'))}</span>
   </header>
   <p class="module-purpose">{esc(e.get('prompt'))}</p>
@@ -844,7 +844,9 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
-<a class="doc-card" href="security-scan-triage-7.9.0.html"><strong>Security scan triage</strong><span>7.9.0 findings</span><p>Contextual review of medium scanner matches and remaining limitations.</p></a>
+<a class="doc-card" href="scanner-triage-7.10.0.html"><strong>Scanner finding review</strong><span>7.10.0 · 300 records</span><p>Individual IDs, severity, source locations and contextual dispositions across all source roots.</p></a>
+<a class="doc-card" href="seven-language-claim-audit-7.10.0.html"><strong>Seven-language claim audit</strong><span>Official sources · 2026-12-21</span><p>Claim-level evidence for the seven principal language references, with scope boundaries.</p></a>
+<a class="doc-card" href="manual-accessibility-visual-qa-7.10.0.html"><strong>Manual accessibility and visual QA</strong><span>Static pass · manual NOT RUN</span><p>Static checks passed; device/browser and assistive-technology test matrix is recorded as outstanding.</p></a>
 <a class="doc-card" href="language-reference-policy.html"><strong>Language reference policy</strong><span>Evidence and version checks</span><p>How language claims, official sources, examples and editorial review are verified.</p></a>
 <a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
 <a class="doc-card" href="security-audit.html"><strong>Security review record</strong><span>What was checked</span><p>Scope, method, measured scan results, triaged findings and the checks that were not run.</p></a>
@@ -1029,7 +1031,7 @@ def page_404() -> str:
 CSS = """
 :root{
   --bg:#fbfbfd;--panel:#ffffff;--ink:#12141f;--muted:#5b6178;--line:#e5e7f0;
-  --indigo:#4f46e5;--teal:#0d9488;--coral:#f97316;
+  --indigo:#4f46e5;--teal:#0f766e;--coral:#c2410c;
   --good:#0f766e;--mid:#b45309;--low:#5b6178;--hi:#b91c1c;
   --radius:16px;--shadow:0 1px 2px rgba(16,18,32,.04),0 8px 24px -12px rgba(16,18,32,.18);
 }
@@ -1039,7 +1041,7 @@ CSS = """
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.8);
 }}
 :root[data-theme="dark"]{--bg:#0b0d16;--panel:#131727;--ink:#eceef8;--muted:#98a0bb;--line:#242942;--indigo:#8f8bff;--teal:#2dd4bf;--coral:#fb923c;--good:#2dd4bf;--mid:#fbbf24;--low:#98a0bb;--hi:#f87171}
-:root[data-theme="light"]{--bg:#fbfbfd;--panel:#fff;--ink:#12141f;--muted:#5b6178;--line:#e5e7f0;--indigo:#4f46e5;--teal:#0d9488;--coral:#f97316;--good:#0f766e;--mid:#b45309;--low:#5b6178;--hi:#b91c1c}
+:root[data-theme="light"]{--bg:#fbfbfd;--panel:#fff;--ink:#12141f;--muted:#5b6178;--line:#e5e7f0;--indigo:#4f46e5;--teal:#0f766e;--coral:#c2410c;--good:#0f766e;--mid:#b45309;--low:#5b6178;--hi:#b91c1c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.68 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
@@ -1399,7 +1401,7 @@ table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);bor
 .palette{background:rgba(9,14,22,.64);backdrop-filter:blur(8px)}.palette-box{border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 90px rgba(0,0,0,.25);background:var(--panel)}.palette input{font-size:15px;padding:15px}.palette-results li a{border-radius:8px}.palette-results li.is-active a{background:color-mix(in srgb,var(--indigo) 10%,var(--panel))}
 .site-foot{margin-top:70px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 75%,var(--bg));color:var(--muted)}.site-foot strong{color:var(--ink)}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--indigo) 75%,white);outline-offset:3px}
-@media(max-width:850px){.site-nav{display:none}.head-inner{min-height:64px}.stats{margin-top:34px}}
+@media(max-width:850px){.site-nav{display:flex;order:3;width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.site-nav::-webkit-scrollbar{display:none}.head-inner{min-height:64px;flex-wrap:wrap}.stats{margin-top:34px}}
 @media(max-width:600px){.hero{padding-top:54px}.hero:before{right:-300px}.hero-actions{align-items:stretch}.hero-actions .btn{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}.stat{padding:15px 16px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat strong{font-size:25px}.block{padding-top:42px}.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lang-card{padding:13px;min-height:84px}.doc-grid{grid-template-columns:1fr}.page-head{padding-top:38px}}
 """
 
@@ -1407,7 +1409,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v5';
+const CACHE = 'polyglotarium-v6';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
@@ -1512,7 +1514,10 @@ def main() -> None:
     write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
     write("docs/language-reference-policy.html", page_doc("Language reference policy", read_text(os.path.join(ROOT, "docs", "language-reference-policy.md"))))
     write("docs/review-7.9.0.html", page_doc("Polyglotarium 7.9.0 review", read_text(os.path.join(ROOT, "docs", "review-7.9.0.md"))))
-    write("docs/security-scan-triage-7.9.0.html", page_doc("Security scan triage", read_text(os.path.join(ROOT, "docs", "security-scan-triage-7.9.0.md"))))
+    write("docs/security-scan-triage-7.9.0.html", page_doc("Security scan triage 7.9.0", read_text(os.path.join(ROOT, "docs", "security-scan-triage-7.9.0.md"))))
+    write("docs/scanner-triage-7.10.0.html", page_doc("Scanner finding review 7.10.0", read_text(os.path.join(ROOT, "docs", "scanner-triage-7.10.0.md"))))
+    write("docs/seven-language-claim-audit-7.10.0.html", page_doc("Seven-language claim audit 7.10.0", read_text(os.path.join(ROOT, "docs", "seven-language-claim-audit-7.10.0.md"))))
+    write("docs/manual-accessibility-visual-qa-7.10.0.html", page_doc("Manual accessibility and visual QA 7.10.0", read_text(os.path.join(ROOT, "docs", "manual-accessibility-visual-qa-7.10.0.md"))))
     write("agent-rules.html", page_agent_rules(langs))
     agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
     agent_doc = agent_doc.replace("../docs/trust-model.md", "../docs/trust-model.html")
@@ -1587,7 +1592,9 @@ def main() -> None:
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html",
-             "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html"]
+             "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html",
+             "/docs/scanner-triage-7.10.0.html", "/docs/seven-language-claim-audit-7.10.0.html",
+             "/docs/manual-accessibility-visual-qa-7.10.0.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")

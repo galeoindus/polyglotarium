@@ -1,57 +1,176 @@
 #!/usr/bin/env python3
-"""Static smoke QA for generated HTML, local links, assets and responsive hooks."""
+"""Static structural, link and accessibility smoke QA for the generated site.
+
+This is not a substitute for browser rendering, manual keyboard tests or
+screen-reader/device testing; those require an interactive browser and real AT.
+"""
 from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+import re
 import sys
-ROOT=Path(__file__).resolve().parents[1]
-DIST=ROOT/'dist'
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+class Node:
+    __slots__ = ("tag", "attrs", "children", "text", "parent")
+    def __init__(self, tag: str, attrs: dict[str, str | None], parent=None):
+        self.tag, self.attrs, self.children, self.text, self.parent = tag, attrs, [], [], parent
+
 class Page(HTMLParser):
-    def __init__(self): super().__init__(); self.links=[]; self.ids=set(); self.viewport=False; self.lang=False; self.title=False; self._title=False; self.errors=[]
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("#document", {})
+        self.stack = [self.root]
+        self.links: list[tuple[str, str]] = []
+        self.ids: dict[str, Node] = {}
+        self.errors: list[str] = []
+        self.viewport = self.lang = self.title = False
+        self.nav_nodes: list[Node] = []
+        self.controls: list[Node] = []
+        self.images: list[Node] = []
+        self.anchors: list[Node] = []
+        self.headings: list[tuple[int, Node]] = []
+        self.mains: list[Node] = []
+        self.skip_links: list[Node] = []
     def handle_starttag(self, tag, attrs):
-        a=dict(attrs)
-        if tag=='meta' and a.get('name','').lower()=='viewport': self.viewport=True
-        if tag=='html' and a.get('lang'): self.lang=True
-        if tag=='title': self._title=True
-        if a.get('id'): self.ids.add(a['id'])
-        for key in ('href','src'):
-            if a.get(key): self.links.append((key,a[key]))
-    def handle_endtag(self,tag):
-        if tag=='title': self._title=False; self.title=True
-html_files=sorted(DIST.rglob('*.html'))
-errors=[]; pages={}
+        a = dict(attrs); node = Node(tag, a, self.stack[-1])
+        self.stack[-1].children.append(node)
+        if tag == "meta" and (a.get("name") or "").lower() == "viewport": self.viewport = True
+        if tag == "html" and a.get("lang"): self.lang = True
+        if tag == "title": self.title = True
+        if a.get("id"):
+            if a["id"] in self.ids: self.errors.append(f"duplicate id #{a['id']}")
+            self.ids[a["id"]] = node
+        for k in ("href", "src"):
+            if a.get(k): self.links.append((k, str(a[k])))
+        if tag == "nav": self.nav_nodes.append(node)
+        if tag in {"button", "input", "select", "textarea"}: self.controls.append(node)
+        if tag == "img": self.images.append(node)
+        if tag == "a":
+            self.anchors.append(node)
+            if "skip" in (a.get("class") or "").split(): self.skip_links.append(node)
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}: self.headings.append((int(tag[1]), node))
+        if tag == "main": self.mains.append(node)
+        if tag not in VOID: self.stack.append(node)
+    def handle_startendtag(self, tag, attrs): self.handle_starttag(tag, attrs); self.handle_endtag(tag)
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                return
+    def handle_data(self, data): self.stack[-1].text.append(data)
+
+def text_content(node: Node) -> str:
+    return " ".join([*node.text, *(text_content(c) for c in node.children)]).strip()
+
+def walk(node: Node):
+    yield node
+    for child in node.children: yield from walk(child)
+
+def has_accessible_name(node: Node, parser: Page) -> bool:
+    a = node.attrs
+    if (a.get("aria-label") or "").strip() or (a.get("title") or "").strip(): return True
+    refs = (a.get("aria-labelledby") or "").split()
+    if refs and all(ref in parser.ids and text_content(parser.ids[ref]) for ref in refs): return True
+    if text_content(node): return True
+    return any((c.attrs.get("alt") or "").strip() for c in node.children if c.tag == "img")
+
+def parse_css_colors(css: str, selector: str) -> dict[str, str]:
+    m = re.search(re.escape(selector) + r"\s*\{([^}]+)\}", css)
+    if not m: return {}
+    return {k.lower(): v.lower() for k, v in re.findall(r"--([\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})", m.group(1))}
+
+def luminance(hex_color: str) -> float:
+    value = hex_color.lstrip("#")
+    if len(value) == 3: value = "".join(ch*2 for ch in value)
+    rgb = [int(value[i:i+2], 16)/255 for i in (0, 2, 4)]
+    channels = [v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4 for v in rgb]
+    return .2126*channels[0] + .7152*channels[1] + .0722*channels[2]
+
+def contrast(fg: str, bg: str) -> float:
+    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (hi + .05) / (lo + .05)
+
+html_files = sorted(DIST.rglob("*.html"))
+errors: list[str] = []
+pages: dict[Path, Page] = {}
 for file in html_files:
-    parser=Page()
-    try: parser.feed(file.read_text(encoding='utf-8'))
-    except Exception as exc: errors.append(f'{file.relative_to(DIST)}: invalid HTML input: {exc}'); continue
-    pages[file]=parser
-    if not parser.viewport: errors.append(f'{file.relative_to(DIST)}: missing viewport meta')
-    if not parser.lang: errors.append(f'{file.relative_to(DIST)}: missing html lang')
-    if not parser.title: errors.append(f'{file.relative_to(DIST)}: missing title')
+    parser = Page()
+    try: parser.feed(file.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        errors.append(f"{file.relative_to(DIST)}: invalid HTML input: {exc}"); continue
+    pages[file] = parser
+    if not parser.viewport: errors.append(f"{file.relative_to(DIST)}: missing viewport meta")
+    if not parser.lang: errors.append(f"{file.relative_to(DIST)}: missing html lang")
+    if not parser.title: errors.append(f"{file.relative_to(DIST)}: missing title")
+    if not parser.mains: errors.append(f"{file.relative_to(DIST)}: missing main landmark")
+    for nav in parser.nav_nodes:
+        if not has_accessible_name(nav, parser): errors.append(f"{file.relative_to(DIST)}: nav landmark has no accessible name")
+    if not parser.skip_links: errors.append(f"{file.relative_to(DIST)}: missing skip-to-content link")
+    for link in parser.skip_links:
+        dest = (link.attrs.get("href") or "").lstrip("#")
+        if not dest or dest not in parser.ids: errors.append(f"{file.relative_to(DIST)}: skip link target is missing")
+    for img in parser.images:
+        if "alt" not in img.attrs: errors.append(f"{file.relative_to(DIST)}: img missing alt attribute")
+    for anchor in parser.anchors:
+        if not has_accessible_name(anchor, parser): errors.append(f"{file.relative_to(DIST)}: link has no detectable accessible name")
+    for node in parser.controls:
+        a = node.attrs
+        if node.tag == "input" and (a.get("type") or "").lower() in {"hidden", "submit", "button", "image"}: continue
+        explicit = bool((a.get("aria-label") or "").strip() or (a.get("title") or "").strip())
+        labelled = bool(a.get("aria-labelledby") and all(r in parser.ids for r in a["aria-labelledby"].split()))
+        associated = any((n.tag == "label" and n.attrs.get("for") == a.get("id") and text_content(n)) for n in walk(parser.root))
+        ancestor = node.parent
+        wrapped = False
+        while ancestor:
+            if ancestor.tag == "label" and text_content(ancestor): wrapped = True; break
+            ancestor = ancestor.parent
+        if not (explicit or labelled or associated or wrapped or (node.tag == "button" and has_accessible_name(node, parser))):
+            errors.append(f"{file.relative_to(DIST)}: {node.tag} control has no detectable accessible name")
+    prev = 0
+    for level, node in parser.headings:
+        if prev and level > prev + 1: errors.append(f"{file.relative_to(DIST)}: heading jumps h{prev} to h{level}")
+        prev = level
+
 for file, parser in pages.items():
     for kind, raw in parser.links:
-        url=urlsplit(raw)
-        if url.scheme or url.netloc or raw.startswith(('data:','mailto:','tel:','javascript:')): continue
-        target=unquote(url.path)
-        if target.startswith('/'):
-            dest=DIST/target.lstrip('/')
-        elif target:
-            dest=(file.parent/target).resolve()
-        else: dest=file
-        if dest.is_dir(): dest=dest/'index.html'
-        if target and not dest.is_file(): errors.append(f'{file.relative_to(DIST)}: broken {kind} {raw}')
-        if url.fragment and dest.is_file() and dest.suffix=='.html':
-            target_parser=pages.get(dest)
+        url = urlsplit(raw)
+        if url.scheme or url.netloc or raw.startswith(("data:", "mailto:", "tel:", "javascript:")): continue
+        target = unquote(url.path)
+        dest = (DIST / target.lstrip("/")) if target.startswith("/") else ((file.parent / target).resolve() if target else file)
+        if dest.is_dir(): dest = dest / "index.html"
+        if target and not dest.is_file(): errors.append(f"{file.relative_to(DIST)}: broken {kind} {raw}")
+        if url.fragment and dest.is_file() and dest.suffix == ".html":
+            target_parser = pages.get(dest)
             if target_parser is None:
-                target_parser=Page()
-                try: target_parser.feed(dest.read_text(encoding='utf-8'))
-                except OSError: continue
-            if url.fragment not in target_parser.ids: errors.append(f'{file.relative_to(DIST)}: missing anchor {raw}')
-print(f'HTML pages inspected: {len(html_files)}')
-print('Checks: title, language, viewport, local href/src targets and fragment anchors')
+                target_parser = Page()
+                try: target_parser.feed(dest.read_text(encoding="utf-8"))
+                except (OSError, UnicodeError, ValueError): continue
+            if url.fragment not in target_parser.ids: errors.append(f"{file.relative_to(DIST)}: missing anchor {raw}")
+
+css_path = DIST / "assets" / "style.css"
+css = css_path.read_text(encoding="utf-8") if css_path.is_file() else ""
+if not re.search(r":focus-visible\s*\{[^}]*outline", css): errors.append("CSS has no visible :focus-visible outline")
+if "prefers-reduced-motion:reduce" not in css and "prefers-reduced-motion: reduce" not in css: errors.append("CSS has no reduced-motion override")
+mobile_nav = re.search(r"@media\s*\(max-width\s*:\s*850px\)\s*\{([^}]*site-nav[^}]*)\}", css)
+if not mobile_nav or "display:none" in mobile_nav.group(1).replace(" ", ""): errors.append("mobile primary navigation is missing or hidden at <=850px")
+for theme, selector in (("light", ":root[data-theme=\"light\"]"), ("dark", ":root[data-theme=\"dark\"]")):
+    colors = parse_css_colors(css, selector)
+    for fg in ("ink", "muted", "indigo", "teal", "coral", "good", "mid", "low", "hi"):
+        if fg not in colors: continue
+        for bg in ("bg", "panel"):
+            if bg in colors and contrast(colors[fg], colors[bg]) < 4.5:
+                errors.append(f"{theme} theme contrast {fg} on {bg} is {contrast(colors[fg], colors[bg]):.2f}:1 (<4.5:1)")
+
+print(f"HTML pages inspected: {len(html_files)}")
+print("Checks: document metadata, main/nav landmarks, accessible names, image alt, heading sequence, skip links, local links/assets/fragments")
+print("CSS checks: visible focus, reduced motion, mobile nav availability, theme text contrast (4.5:1)")
 if errors:
-    for error in errors[:100]: print('FAIL:',error)
-    if len(errors)>100: print(f'... and {len(errors)-100} more')
+    for error in errors[:120]: print("FAIL:", error)
+    if len(errors) > 120: print(f"... and {len(errors)-120} more")
     sys.exit(1)
-print('PASS: generated-site static smoke QA')
+print("PASS: generated-site static structure and accessibility smoke QA")

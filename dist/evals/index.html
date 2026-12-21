@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evals · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <meta property="og:title" content="Evals · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -21,7 +21,7 @@
       <img src="../assets/mark.svg" alt="" width="30" height="30">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/" class="on">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/" class="on">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
@@ -38,7 +38,7 @@
 <section class="wrap block"><div class="modules">
 <article class="module">
   <header class="module-head">
-    <h3>debug-a-real-traceback</h3>
+    <h2>debug-a-real-traceback</h2>
     <span class="chip chip-low">#1</span>
   </header>
   <p class="module-purpose">mujhe ye error aa raha hai: AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;items&#x27; in config loader. fix kar do. file: src/config/loader.py line 88</p>
@@ -47,7 +47,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>review-generated-code</h3>
+    <h2>review-generated-code</h2>
     <span class="chip chip-low">#2</span>
   </header>
   <p class="module-purpose">review this PR, it was written by an AI assistant. It adds a retry wrapper around our payment API call and a test for it.</p>
@@ -56,7 +56,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>open-an-unfamiliar-archive</h3>
+    <h2>open-an-unfamiliar-archive</h2>
     <span class="chip chip-low">#3</span>
   </header>
   <p class="module-purpose">ye zip khol ke batao ye project kya hai, kaise chalega, aur code me kya kya gadbad hai. (attached: service.zip)</p>
@@ -65,7 +65,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>port-python-to-rust</h3>
+    <h2>port-python-to-rust</h2>
     <span class="chip chip-low">#4</span>
   </header>
   <p class="module-purpose">is python script ko rust me convert karo, behaviour same rehna chahiye. price parsing with Indian number format and rounding.</p>
@@ -74,7 +74,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>build-error-that-is-not-a-code-error</h3>
+    <h2>build-error-that-is-not-a-code-error</h2>
     <span class="chip chip-low">#5</span>
   </header>
   <p class="module-purpose">npm run build fails in CI but works on my laptop. error: error TS2307: Cannot find module &#x27;@/lib/api&#x27; or its corresponding type declarations.</p>
@@ -83,7 +83,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>deep-apk-analysis</h3>
+    <h2>deep-apk-analysis</h2>
     <span class="chip chip-low">#6</span>
   </header>
   <p class="module-purpose">ye app ka apk hai, iske andar kya kya hai nikal ke batao — kaunse permissions, kya exposed hai, koi secret leak ho raha hai kya? (attached: app.apk)</p>
@@ -92,7 +92,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>actionable-defect-report</h3>
+    <h2>actionable-defect-report</h2>
     <span class="chip chip-low">#7</span>
   </header>
   <p class="module-purpose">mere project pe ye skill chalao aur batao kahan kahan galti hai, main khud theek karunga</p>
@@ -101,7 +101,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>write-a-new-defect-rule</h3>
+    <h2>write-a-new-defect-rule</h2>
     <span class="chip chip-low">#8</span>
   </header>
   <p class="module-purpose">ek naya rule likho jo pakde: jab bhi koi file me 5 se zyada bare except ho, aur ye sirf python pe chale</p>
@@ -110,7 +110,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>define-and-check-correctness-contracts</h3>
+    <h2>define-and-check-correctness-contracts</h2>
     <span class="chip chip-low">#9</span>
   </header>
   <p class="module-purpose">Review this parser and its generated output. The tests pass, but the parser accepts malformed input and the generated output is consumed by a privileged process. Strengthen correctness without claiming formal verification.</p>
@@ -119,7 +119,7 @@
 </article>
 <article class="module">
   <header class="module-head">
-    <h3>responsive-accessibility-qa</h3>
+    <h2>responsive-accessibility-qa</h2>
     <span class="chip chip-low">#10</span>
   </header>
   <p class="module-purpose">The build passes. Is the new navigation accessible on mobile?</p>
@@ -129,7 +129,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

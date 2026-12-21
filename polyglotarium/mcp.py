@@ -41,7 +41,8 @@ class MCPClient:
 
     def _read_stdout(self) -> None:
         try:
-            assert self.process.stdout is not None
+            if self.process.stdout is None:
+                raise MCPError("MCP process stdout pipe is unavailable")
             while True:
                 line = self.process.stdout.readline(MAX_MCP_LINE + 1)
                 if not line:

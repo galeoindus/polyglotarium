@@ -1,0 +1,326 @@
+# Scanner finding-by-finding review — 7.10.0
+
+Review date: 2026-12-21
+
+**Total: 300 findings across four source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
+
+The dispositions are engineering judgments about the flagged source, not a claim that a heuristic scanner proves the absence of vulnerabilities. A changed or newly appearing finding fails the baseline check until individually reviewed.
+
+## `tools` — 172 findings
+
+- `3da2e37da0579d33` — **low / file_grown_too_large** — `build_site.py:1` — `accepted_maintainability_debt` — `#!/usr/bin/env python3`
+- `fd7a19315b28981d` — **med / open_without_encoding** — `build_site.py:1429` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `00bbe73ffa5ca1b3` — **med / open_without_encoding** — `build_site.py:1444` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `45e696d15c1c6f28` — **low / debug_output_left** — `build_site.py:1594` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
+- `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
+- `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`
+- `cc8dbb4d0789ffff` — **low / debug_output_left** — `check.py:77` — `intentional_build_output` — `print("\n== key-shaped literals ==")`
+- `6f8cec49ca5c36c0` — **low / debug_output_left** — `check.py:80` — `intentional_build_output` — `print(f"  {hit}")`
+- `963c929c4bc40200` — **low / debug_output_left** — `check.py:81` — `intentional_build_output` — `print("  split the value into parts so no scanner matches it")`
+- `9be8b75876affcbb` — **low / debug_output_left** — `check.py:82` — `intentional_build_output` — `print("-- key-shaped literals: FAILED")`
+- `54b7f8fb937d5dcc` — **low / debug_output_left** — `check.py:84` — `intentional_build_output` — `print("-- key-shaped literals: ok")`
+- `fbe7a64187f0b466` — **low / debug_output_left** — `check.py:108` — `intentional_build_output` — `print("\n" + ("all checks passed" if ok else "CHECKS FAILED"))`
+- `056d08e2d1c9d3fc` — **low / var_declaration** — `playground.js:6` — `accepted_compatibility_choice` — `var codeEl = document.getElementById('playCode');`
+- `59781ea6c764d9ed` — **low / var_declaration** — `playground.js:9` — `accepted_compatibility_choice` — `var ruleEl = document.getElementById('playRuleText');`
+- `a277c13a9de552b6` — **low / var_declaration** — `playground.js:10` — `accepted_compatibility_choice` — `var findingsEl = document.getElementById('playFindings');`
+- `27c544a6e8bd7eb9` — **low / var_declaration** — `playground.js:11` — `accepted_compatibility_choice` — `var countEl = document.getElementById('playCount');`
+- `1fa85e9608f7b16d` — **low / var_declaration** — `playground.js:12` — `accepted_compatibility_choice` — `var metaEl = document.getElementById('playRuleMeta');`
+- `f9c9367680c4014d` — **low / var_declaration** — `playground.js:13` — `accepted_compatibility_choice` — `var ruleSelect = document.getElementById('playRule');`
+- `ddb02f945c150cf1` — **low / var_declaration** — `playground.js:14` — `accepted_compatibility_choice` — `var exampleSelect = document.getElementById('playExample');`
+- `aee7652d745bec54` — **low / var_declaration** — `playground.js:15` — `accepted_compatibility_choice` — `var langSelect = document.getElementById('playLang');`
+- `5d4730355bf5131d` — **low / var_declaration** — `playground.js:17` — `accepted_compatibility_choice` — `var rules = [];      // [{id, name, severity, language, message, text, file}]`
+- `00812496e78fbfd6` — **low / var_declaration** — `playground.js:18` — `accepted_compatibility_choice` — `var examples = [];   // [{title, lang, bad, rule}]`
+- `ce22877e94a01467` — **low / var_declaration** — `playground.js:19` — `accepted_compatibility_choice` — `var timer = null;`
+- `77a6066a03327df1` — **low / var_declaration** — `playground.js:47` — `accepted_compatibility_choice` — `var byLang = {};`
+- `7e991ac13e4de361` — **low / var_declaration** — `playground.js:49` — `accepted_compatibility_choice` — `var group = r.language === '*' ? 'universal' : r.language;`
+- `cc5efa76f9095c61` — **low / var_declaration** — `playground.js:53` — `accepted_compatibility_choice` — `var og = document.createElement('optgroup');`
+- `57bcf24c30ff9539` — **low / var_declaration** — `playground.js:56` — `accepted_compatibility_choice` — `var o = document.createElement('option');`
+- `675a57c9cf347b4b` — **low / var_declaration** — `playground.js:67` — `accepted_compatibility_choice` — `var o = document.createElement('option');`
+- `b5cc8025c7f52ba2` — **low / var_declaration** — `playground.js:75` — `accepted_compatibility_choice` — `var ex = examples[i];`
+- `8751bdcc2e328c1d` — **low / var_declaration** — `playground.js:79` — `accepted_compatibility_choice` — `var match = rules.filter(function (r) { return r.id === ex.rule; })[0];`
+- `8567e5952d12ffea` — **low / var_declaration** — `playground.js:90` — `accepted_compatibility_choice` — `var ex = examples[Number(exampleSelect.value)];`
+- `904cc15b7e43ff6d` — **low / var_declaration** — `playground.js:95` — `accepted_compatibility_choice` — `var parsed = window.Sutra.parse(ruleEl.value || '', 'editor');`
+- `9d914d6e229e62ef` — **low / var_declaration** — `playground.js:102` — `accepted_compatibility_choice` — `var lang = currentLanguage();`
+- `eb96fdba0f8a16a7` — **low / var_declaration** — `playground.js:103` — `accepted_compatibility_choice` — `var findings = window.Sutra.scan(parsed.rules, codeEl.value || '', {`
+- `5e0afc641117f8fb` — **low / var_declaration** — `playground.js:116` — `accepted_compatibility_choice` — `var p = document.createElement('p');`
+- `29019f97957eaa3b` — **low / var_declaration** — `playground.js:123` — `accepted_compatibility_choice` — `var card = document.createElement('article');`
+- `15a5c08706758c2d` — **low / var_declaration** — `playground.js:125` — `accepted_compatibility_choice` — `var head = document.createElement('div');`
+- `8a157d134c756a61` — **low / var_declaration** — `playground.js:127` — `accepted_compatibility_choice` — `var sev = document.createElement('span');`
+- `231ed298baf41d8a` — **low / var_declaration** — `playground.js:130` — `accepted_compatibility_choice` — `var name = document.createElement('code');`
+- `e2696c9fe7848f14` — **low / var_declaration** — `playground.js:132` — `accepted_compatibility_choice` — `var ln = document.createElement('span');`
+- `24584fc71742e965` — **low / var_declaration** — `playground.js:138` — `accepted_compatibility_choice` — `var msg = document.createElement('p');`
+- `5885ba5a3a094940` — **low / var_declaration** — `playground.js:142` — `accepted_compatibility_choice` — `var fix = document.createElement('p');`
+- `c254b957282edb7e` — **low / var_declaration** — `playground.js:144` — `accepted_compatibility_choice` — `var b = document.createElement('b');`
+- `286aeaf2722db5a4` — **low / var_declaration** — `playground.js:151` — `accepted_compatibility_choice` — `var pre = document.createElement('pre');`
+- `5cc8afad903063ab` — **low / var_declaration** — `playground.js:152` — `accepted_compatibility_choice` — `var code = document.createElement('code');`
+- `f39b1d25167b1df7` — **low / var_declaration** — `playground.js:171` — `accepted_compatibility_choice` — `var picked = rules.filter(function (r) { return r.id === ruleSelect.value; })[0];`
+- `73f4af19c17eebc6` — **low / var_declaration** — `site.js:2` — `accepted_compatibility_choice` — `var root = document.documentElement;`
+- `890410281d4bdb6d` — **low / var_declaration** — `site.js:6` — `accepted_compatibility_choice` — `var saved = null;`
+- `b6beb6d33f9ad010` — **low / var_declaration** — `site.js:13` — `accepted_compatibility_choice` — `var now = root.getAttribute('data-theme');`
+- `ca8e10e3cac6324f` — **low / var_declaration** — `site.js:14` — `accepted_compatibility_choice` — `var next = now === 'dark' ? 'light' : (now === 'light' ? 'dark' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));`
+- `96816ca48be418d4` — **low / var_declaration** — `site.js:23` — `accepted_compatibility_choice` — `var io = new IntersectionObserver(function (entries) {`
+- `dbc50dbcf319e71b` — **low / var_declaration** — `site.js:37` — `accepted_compatibility_choice` — `var filter = document.getElementById('langFilter');`
+- `332c7a3c10aa1346` — **low / var_declaration** — `site.js:39` — `accepted_compatibility_choice` — `var cards = [].slice.call(document.querySelectorAll('#langGrid .lang-card'));`
+- `79ec764886913f62` — **low / var_declaration** — `site.js:40` — `accepted_compatibility_choice` — `var empty = document.getElementById('langEmpty');`
+- `e4a6c1829fbe9973` — **low / var_declaration** — `site.js:42` — `accepted_compatibility_choice` — `var q = filter.value.trim().toLowerCase(), shown = 0;`
+- `f075d857da219208` — **low / var_declaration** — `site.js:44` — `accepted_compatibility_choice` — `var hit = c.textContent.toLowerCase().indexOf(q) > -1;`
+- `8e19271501cac95c` — **low / var_declaration** — `site.js:52` — `accepted_compatibility_choice` — `var ruleFilter = document.getElementById('ruleFilter');`
+- `687f0401e987865b` — **low / var_declaration** — `site.js:54` — `accepted_compatibility_choice` — `var rows = [].slice.call(document.querySelectorAll('table.rules tbody tr'));`
+- `715a2d8ccbca4909` — **low / var_declaration** — `site.js:55` — `accepted_compatibility_choice` — `var ruleEmpty = document.getElementById('ruleEmpty');`
+- `a66afbd025e34577` — **low / var_declaration** — `site.js:57` — `accepted_compatibility_choice` — `var q = ruleFilter.value.trim().toLowerCase(), shown = 0;`
+- `f5d5007119361b25` — **low / var_declaration** — `site.js:59` — `accepted_compatibility_choice` — `var hit = r.textContent.toLowerCase().indexOf(q) > -1;`
+- `eb733ac514727471` — **low / var_declaration** — `site.js:64` — `accepted_compatibility_choice` — `var any = [].slice.call(m.querySelectorAll('tbody tr')).some(function (r) { return r.style.display !== 'none'; });`
+- `c2d56453af481690` — **low / var_declaration** — `site.js:72` — `accepted_compatibility_choice` — `var wrap = document.createElement('div');`
+- `2aecab471d4ed02f` — **low / var_declaration** — `site.js:76` — `accepted_compatibility_choice` — `var btn = document.createElement('button');`
+- `94c230757d47bde9` — **low / var_declaration** — `site.js:81` — `accepted_compatibility_choice` — `var text = pre.innerText;`
+- `b9da0fee0517d8ea` — **low / var_declaration** — `site.js:82` — `accepted_compatibility_choice` — `var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done');`
+- `78513d599da2c7a4` — **low / var_declaration** — `site.js:91` — `accepted_compatibility_choice` — `var ta = document.createElement('textarea');`
+- `9c1cffa478d3e6ef` — **low / var_declaration** — `site.js:99` — `accepted_compatibility_choice` — `var panel = document.getElementById('searchPanel');`
+- `57c61630d8f7b657` — **low / var_declaration** — `site.js:100` — `accepted_compatibility_choice` — `var input = document.getElementById('searchInput');`
+- `bdd3866100625327` — **low / var_declaration** — `site.js:101` — `accepted_compatibility_choice` — `var list = document.getElementById('searchResults');`
+- `365b0145c3592ec8` — **low / var_declaration** — `site.js:102` — `accepted_compatibility_choice` — `var prefix = location.pathname.indexOf('/', 1) === -1 ? '.' : '..';`
+- `e503044f3091cefb` — **low / var_declaration** — `site.js:103` — `accepted_compatibility_choice` — `var index = null, active = -1, visible = [], indexError = false, lastFocus = null;`
+- `3594e3b4d104422e` — **low / var_declaration** — `site.js:104` — `accepted_compatibility_choice` — `var searchButtons = [].slice.call(document.querySelectorAll('.search-open'));`
+- `0a844b49dda73d26` — **low / var_declaration** — `site.js:117` — `accepted_compatibility_choice` — `var TYPES = { lang: 'language', pb: 'playbook', rule: 'rule', tool: 'tool', doc: 'doc', eval: 'eval' };`
+- `f9fdaf2b41717f72` — **low / var_declaration** — `site.js:120` — `accepted_compatibility_choice` — `var m = q.match(/^(lang|pb|playbook|rule|tool|doc|eval):\s*(.*)$/i);`
+- `5c3027e92453f4d2` — **low / var_declaration** — `site.js:122` — `accepted_compatibility_choice` — `var k = m[1].toLowerCase().replace('playbook', 'pb');`
+- `65d76c084b316fa4` — **low / var_declaration** — `site.js:129` — `accepted_compatibility_choice` — `var t = (item.t || '').toLowerCase(), d = (item.d || '').toLowerCase();`
+- `693fe191429861df` — **low / var_declaration** — `site.js:139` — `accepted_compatibility_choice` — `var parsed = parseQuery(q);`
+- `aa82c773aed7b60e` — **low / var_declaration** — `site.js:140` — `accepted_compatibility_choice` — `var items = (index || []).filter(function (it) {`
+- `9aaf0624e4bf5682` — **low / var_declaration** — `site.js:149` — `accepted_compatibility_choice` — `var empty = el('li', 'palette-empty');`
+- `f077dc57b6d3b263` — **low / var_declaration** — `site.js:166` — `accepted_compatibility_choice` — `var li = document.createElement('li');`
+- `a7984a323ddf1974` — **low / var_declaration** — `site.js:168` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `43349d98195cf7fa` — **low / var_declaration** — `site.js:179` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
+- `16a978c7b84c06fb` — **low / var_declaration** — `site.js:195` — `accepted_compatibility_choice` — `var lis = list.querySelectorAll('li');`
+- `83ca1efc34c1f54a` — **low / var_declaration** — `site.js:224` — `accepted_compatibility_choice` — `var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);`
+- `f285195cacb07408` — **low / var_declaration** — `site.js:233` — `accepted_compatibility_choice` — `var focusable = [input].concat([].slice.call(panel.querySelectorAll('a[href],button:not([disabled])')));`
+- `71cf43192a767180` — **low / var_declaration** — `site.js:235` — `accepted_compatibility_choice` — `var first = focusable[0], last = focusable[focusable.length - 1];`
+- `e80680a9b44e7e90` — **low / var_declaration** — `site.js:250` — `accepted_compatibility_choice` — `var routerInput = document.getElementById('routerInput');`
+- `ea1746e04e60685c` — **low / var_declaration** — `site.js:252` — `accepted_compatibility_choice` — `var out = document.getElementById('routerOut');`
+- `6b05964224612a04` — **low / var_declaration** — `site.js:253` — `accepted_compatibility_choice` — `var state = { symptom: null, lang: null };`
+- `41dc703d81527c66` — **low / var_declaration** — `site.js:255` — `accepted_compatibility_choice` — `var SYMPTOMS = [`
+- `3b7b28f22a81af42` — **low / var_declaration** — `site.js:269` — `accepted_compatibility_choice` — `var KEYWORDS = [`
+- `45e5e94c4a324a60` — **low / var_declaration** — `site.js:290` — `accepted_compatibility_choice` — `var low = text.toLowerCase();`
+- `f4fcca9d21f85a7a` — **low / var_declaration** — `site.js:291` — `accepted_compatibility_choice` — `var hits = index.filter(function (it) { return it.k === 'lang' && it.d.indexOf('·') === -1; });`
+- `e9f85ba8f508a5c1` — **low / var_declaration** — `site.js:293` — `accepted_compatibility_choice` — `var name = hits[i].t.split(' — ')[0].toLowerCase();`
+- `024cd82277e578bc` — **low / var_declaration** — `site.js:300` — `accepted_compatibility_choice` — `var symptomId = state.symptom || (text ? guessSymptom(text) : null);`
+- `e29da6cdb1aa94a2` — **low / var_declaration** — `site.js:301` — `accepted_compatibility_choice` — `var symptom = SYMPTOMS.filter(function (s) { return s.id === symptomId; })[0];`
+- `c4222e3f384a0e2b` — **low / var_declaration** — `site.js:302` — `accepted_compatibility_choice` — `var lang = state.lang ? null : (text ? guessLang(text) : null);`
+- `1981894fc88ce62f` — **low / var_declaration** — `site.js:303` — `accepted_compatibility_choice` — `var langHref = state.lang || (lang ? lang.href : null);`
+- `539f90c94050a440` — **low / var_declaration** — `site.js:304` — `accepted_compatibility_choice` — `var langName = state.lang ? state.lang.split('/').pop().replace('.html', '') : (lang ? lang.t.split(' — ')[0] : null);`
+- `7b942f5498520334` — **low / var_declaration** — `site.js:312` — `accepted_compatibility_choice` — `var h3 = el('h3', null, 'Start here: ');`
+- `398e715b0eb71065` — **low / var_declaration** — `site.js:313` — `accepted_compatibility_choice` — `var a1 = el('a', null, symptom.pb);`
+- `86313eddbd5fa771` — **low / var_declaration** — `site.js:318` — `accepted_compatibility_choice` — `var a2 = el('a', null, symptom.also);`
+- `a34a6e60011e57a0` — **low / var_declaration** — `site.js:326` — `accepted_compatibility_choice` — `var p2 = el('p');`
+- `4799983b30ce494b` — **low / var_declaration** — `site.js:328` — `accepted_compatibility_choice` — `var a3 = el('a', null, langName + ' reference');`
+- `d39f829ceab25d77` — **low / var_declaration** — `site.js:334` — `accepted_compatibility_choice` — `var p3 = el('p', 'muted', 'Then run the scanner before you change anything: ');`
+- `0be9728c23fa0303` — **low / var_declaration** — `site.js:341` — `accepted_compatibility_choice` — `var go = document.getElementById('routerGo');`
+- `5590afa2d5833465` — **low / var_declaration** — `site.js:364` — `accepted_compatibility_choice` — `var exportForm = document.getElementById('exportForm');`
+- `aeba7da79d68b0c8` — **low / var_declaration** — `site.js:366` — `accepted_compatibility_choice` — `var outEl = document.getElementById('exportOut');`
+- `1e458186e03e2bcb` — **low / var_declaration** — `site.js:367` — `accepted_compatibility_choice` — `var build = function () {`
+- `767f81a987b46cb0` — **low / var_declaration** — `site.js:368` — `accepted_compatibility_choice` — `var picked = [].slice.call(exportForm.querySelectorAll('input[type=checkbox][data-lang]:checked')).map(function (c) { return c.getAttribute('data-lang'); });`
+- `e2727299bfcd1fa5` — **low / var_declaration** — `site.js:369` — `accepted_compatibility_choice` — `var wantTool = exportForm.querySelector('[data-opt="tool"]').checked;`
+- `177a63d258b87f11` — **low / var_declaration** — `site.js:370` — `accepted_compatibility_choice` — `var wantReview = exportForm.querySelector('[data-opt="review"]').checked;`
+- `83115c9f9b9aebc3` — **low / var_declaration** — `site.js:371` — `accepted_compatibility_choice` — `var wantSecurity = exportForm.querySelector('[data-opt="security"]').checked;`
+- `9bea114a96d9ed08` — **low / var_declaration** — `site.js:372` — `accepted_compatibility_choice` — `var lines = ['# Project coding rules', '', 'Generated from Polyglotarium (https://polyglotarium.pages.dev).', ''];`
+- `dcc972e3b644b111` — **low / var_declaration** — `site.js:406` — `accepted_compatibility_choice` — `var dl = document.getElementById('exportDownload');`
+- `b11505ba4856d2d8` — **low / var_declaration** — `site.js:408` — `accepted_compatibility_choice` — `var blob = new Blob([outEl.textContent], { type: 'text/markdown' });`
+- `fa779bc9a84dadec` — **low / var_declaration** — `site.js:409` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `2261c5c53e1aafbe` — **low / var_declaration** — `site.js:415` — `accepted_compatibility_choice` — `var cp = document.getElementById('exportCopy');`
+- `19da61f23651275c` — **med / loose_equality** — `sutra.js:9` — `false_positive_grammar_text` — `*   when count matches /re/ (<|>|<=|>=|==|!=) N`
+- `407b5a10a1b9e766` — **low / var_declaration** — `sutra.js:14` — `accepted_compatibility_choice` — `var api = factory();`
+- `871991ecab50c2a7` — **low / var_declaration** — `sutra.js:20` — `accepted_compatibility_choice` — `var LINE_COMMENTS = {`
+- `3f3999f597792d1e` — **low / var_declaration** — `sutra.js:31` — `accepted_compatibility_choice` — `var markers = LINE_COMMENTS[lang] || ['//', '#'];`
+- `c2f5fc3500e322af` — **low / var_declaration** — `sutra.js:32` — `accepted_compatibility_choice` — `var out = line.split('');`
+- `dae564f88c779c1d` — **low / var_declaration** — `sutra.js:33` — `accepted_compatibility_choice` — `var quote = null;`
+- `f4aa1e6e9859dcbf` — **low / var_declaration** — `sutra.js:35` — `accepted_compatibility_choice` — `var ch = line[i];`
+- `a1d138f92e7ed21c` — **low / var_declaration** — `sutra.js:43` — `accepted_compatibility_choice` — `var hit = null;`
+- `a571843955b741f7` — **low / var_declaration** — `sutra.js:58` — `accepted_compatibility_choice` — `var inline = source.match(/^\(\?([aiLmsux]+)\)/);`
+- `8edbfdd9ee9f43b6` — **low / var_declaration** — `sutra.js:59` — `accepted_compatibility_choice` — `var extra = '';`
+- `d1787b9de0d1416e` — **low / var_declaration** — `sutra.js:69` — `accepted_compatibility_choice` — `var RE_LITERAL = /^\/(.*)\/([gimsuy]*)$/;`
+- `c3b75f18d87c0b3b` — **low / var_declaration** — `sutra.js:73` — `accepted_compatibility_choice` — `var m = raw.match(RE_LITERAL);`
+- `439a949d627cf2ca` — **low / var_declaration** — `sutra.js:75` — `accepted_compatibility_choice` — `var q = raw.match(/^"(.*)"$/);`
+- `c38209ccc4d69aef` — **low / var_declaration** — `sutra.js:77` — `accepted_compatibility_choice` — `var q2 = raw.match(/^'(.*)'$/);`
+- `672f8907c4e4c852` — **low / var_declaration** — `sutra.js:82` — `accepted_compatibility_choice` — `var TEST_RE = /^(line|code|file|path|text)\s+(not\s+)?(matches|contains|starts|ends)\s+(.+)$/;`
+- `3ed4d1ed5630e30e` — **med / loose_equality** — `sutra.js:83` — `false_positive_grammar_text` — `var COUNT_RE = /^count\s+(not\s+)?matches\s+(\/.*\/[gimsuy]*)\s*(<=|>=|==|!=|<|>)\s*(\d+)$/;`
+- `8222e0e2b21c2fd9` — **low / var_declaration** — `sutra.js:83` — `accepted_compatibility_choice` — `var COUNT_RE = /^count\s+(not\s+)?matches\s+(\/.*\/[gimsuy]*)\s*(<=|>=|==|!=|<|>)\s*(\d+)$/;`
+- `0ede7e642d548156` — **low / var_declaration** — `sutra.js:87` — `accepted_compatibility_choice` — `var cm = text.match(COUNT_RE);`
+- `364445dfc1043dbf` — **low / var_declaration** — `sutra.js:89` — `accepted_compatibility_choice` — `var lit = cm[2].match(RE_LITERAL);`
+- `399e26cd3b469a7c` — **low / var_declaration** — `sutra.js:98` — `accepted_compatibility_choice` — `var tm = text.match(TEST_RE);`
+- `73209c77c0a4b44d` — **low / var_declaration** — `sutra.js:115` — `accepted_compatibility_choice` — `var lines = String(text).replace(/\r\n/g, '\n').split('\n');`
+- `277cd24801bd4b06` — **low / var_declaration** — `sutra.js:116` — `accepted_compatibility_choice` — `var rules = [];`
+- `e7e49eea7772bac6` — **low / var_declaration** — `sutra.js:117` — `accepted_compatibility_choice` — `var current = null;`
+- `3d0091dcf1ab427e` — **low / var_declaration** — `sutra.js:118` — `accepted_compatibility_choice` — `var defaults = { severity: 'med', language: '*' };`
+- `eb9c6424e0e43f0e` — **low / var_declaration** — `sutra.js:119` — `accepted_compatibility_choice` — `var errors = [];`
+- `185634cdc7cfdf95` — **low / var_declaration** — `sutra.js:122` — `accepted_compatibility_choice` — `var raw = lines[i];`
+- `7dfa558625c70e24` — **low / var_declaration** — `sutra.js:123` — `accepted_compatibility_choice` — `var line = raw.trim();`
+- `84de9c7d97e92aad` — **low / var_declaration** — `sutra.js:127` — `accepted_compatibility_choice` — `var top = line.match(/^(\w+)\s+(.*)$/);`
+- `250421c4b2ec3374` — **low / var_declaration** — `sutra.js:129` — `accepted_compatibility_choice` — `var key = top[1];`
+- `212c94b35bd1a4e8` — **low / var_declaration** — `sutra.js:130` — `accepted_compatibility_choice` — `var value = top[2].trim();`
+- `2ca6f53696be8cb6` — **low / var_declaration** — `sutra.js:136` — `accepted_compatibility_choice` — `var nameMatch = value.match(/^([A-Za-z0-9_]+)\s*\{$/);`
+- `563e563afc726927` — **low / var_declaration** — `sutra.js:167` — `accepted_compatibility_choice` — `var head = line.match(/^(\w+)\s+(.*)$/);`
+- `8416bd8be097f691` — **low / var_declaration** — `sutra.js:169` — `accepted_compatibility_choice` — `var k = head[1];`
+- `5bab74edcc64af2a` — **low / var_declaration** — `sutra.js:170` — `accepted_compatibility_choice` — `var v = head[2].trim();`
+- `53305f6c4dac17ff` — **low / var_declaration** — `sutra.js:173` — `accepted_compatibility_choice` — `var expr = parseExpression(v);`
+- `1f30ba00912a242f` — **low / var_declaration** — `sutra.js:179` — `accepted_compatibility_choice` — `var neg = parseExpression(v);`
+- `a044fe82ed964eb7` — **low / var_declaration** — `sutra.js:198` — `accepted_compatibility_choice` — `var m = v.match(/^"(.*)"$/);`
+- `889669d45d7c4ae4` — **low / var_declaration** — `sutra.js:203` — `accepted_compatibility_choice` — `var rawSubject = env[node.subject];`
+- `7d175512a7a2bc88` — **low / var_declaration** — `sutra.js:204` — `accepted_compatibility_choice` — `var subject = rawSubject === null || rawSubject === undefined ? '' : String(rawSubject);`
+- `7b2d6e8fb50a0db4` — **low / var_declaration** — `sutra.js:205` — `accepted_compatibility_choice` — `var result;`
+- `d179d0cdfb7e451b` — **low / var_declaration** — `sutra.js:220` — `accepted_compatibility_choice` — `var text = String(env.text || '');`
+- `f20d314f4aa83947` — **low / var_declaration** — `sutra.js:221` — `accepted_compatibility_choice` — `var count = 0;`
+- `4e519d75aa0bdbae` — **low / var_declaration** — `sutra.js:222` — `accepted_compatibility_choice` — `var m;`
+- `f25a033ae1ce0a07` — **low / var_declaration** — `sutra.js:224` — `accepted_compatibility_choice` — `var global = node.re.global ? node.re : new RegExp(node.re.source, node.re.flags + 'g');`
+- `21519ea2de9b79c7` — **low / var_declaration** — `sutra.js:229` — `accepted_compatibility_choice` — `var r;`
+- `2dc5a06cfac9be2a` — **low / var_declaration** — `sutra.js:245` — `accepted_compatibility_choice` — `var lang = options.language || '';`
+- `bde3dca7de647f15` — **low / var_declaration** — `sutra.js:246` — `accepted_compatibility_choice` — `var fileName = options.file || 'example.' + (options.ext || 'txt');`
+- `1a29beef4a494ec7` — **low / var_declaration** — `sutra.js:247` — `accepted_compatibility_choice` — `var lines = String(source).replace(/\r\n/g, '\n').split('\n');`
+- `77ff3da496f53328` — **low / var_declaration** — `sutra.js:248` — `accepted_compatibility_choice` — `var findings = [];`
+- `74d85e66d5db8eec` — **low / var_declaration** — `sutra.js:250` — `accepted_compatibility_choice` — `var rule = rules[r];`
+- `3aadb3367e848f6f` — **low / var_declaration** — `sutra.js:252` — `accepted_compatibility_choice` — `var fileEnv = { path: fileName, file: fileName, text: source, line: '', code: '' };`
+- `2b3c9990d6ac7985` — **low / var_declaration** — `sutra.js:255` — `accepted_compatibility_choice` — `var env = {`
+
+## `polyglotarium` — 18 findings
+
+- `6d7811f66ee44298` — **low / debug_output_left** — `cli.py:71` — `intentional_user_output` — `print(event["text"])`
+- `bf6ad97602b5a2d5` — **low / debug_output_left** — `cli.py:73` — `intentional_user_output` — `print(f"· calling {', '.join(event['tool_calls'])}")`
+- `fa32d44ed0779bc0` — **low / debug_output_left** — `cli.py:76` — `intentional_user_output` — `print(f"  → {event['name']}: {head[:160]}")`
+- `c596500e5cbcf835` — **low / debug_output_left** — `cli.py:78` — `intentional_user_output` — `print(f"  ✗ {event['name']} refused — {event['reason']}")`
+- `24a2da13fd5ee9b0` — **low / debug_output_left** — `cli.py:81` — `intentional_user_output` — `print(f"\n[{result.stopped} in {result.steps} step(s)]  session: {session.path}")`
+- `67bcbfd658efc302` — **low / debug_output_left** — `cli.py:89` — `intentional_user_output` — `print(f"{tool.name:16} {tool.risk:6} {tool.description}")`
+- `1715a475de4f321f` — **low / debug_output_left** — `cli.py:103` — `intentional_user_output` — `print(f"server: {server.get('name', '?')} {server.get('version', '')}".strip())`
+- `5e536338833d0b6b` — **low / debug_output_left** — `cli.py:105` — `intentional_user_output` — `print(f"  {spec['name']:24} {(spec.get('description') or '')[:80]}")`
+- `ef07153fa717f1e0` — **low / debug_output_left** — `cli.py:121` — `intentional_user_output` — `print(f"USER  {event.get('text', '')[:200]}")`
+- `ae8646730347752b` — **low / debug_output_left** — `cli.py:124` — `intentional_user_output` — `print(f"AGENT {event.get('text', '')[:200]}" + (f"  [calls: {', '.join(names)}]" if names else ""))`
+- `c1a5d22946ab38da` — **low / debug_output_left** — `cli.py:126` — `intentional_user_output` — `print(f"TOOL  {event.get('name')} → {str(event.get('output', ''))[:160]}")`
+- `081c4f7c283ff05c` — **low / debug_output_left** — `cli.py:128` — `intentional_user_output` — `print(f"ERROR {event.get('text')}")`
+- `5eea401f45040cde` — **low / debug_output_left** — `cli.py:129` — `intentional_user_output` — `print(json.dumps(session.summary(), indent=2))`
+- `80d3c6addf51cc39` — **low / broad_except_order** — `runtime.py:157` — `intentional_fail_closed_boundary` — `except Exception as exc:`
+- `0e04aa323e24786b` — **low / broad_except_order** — `runtime.py:198` — `intentional_fail_closed_boundary` — `except Exception as exc:                      # a tool must not kill the loop`
+- `ec584cf37817db99` — **high / private_key_in_tree** — `safety.py:22` — `false_positive_detection_pattern` — `r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----.*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",`
+- `59250c0f749e1cb0` — **med / open_without_encoding** — `session.py:28` — `binary_or_descriptor_io` — `fd = os.open(self.path, flags, 0o600)`
+- `eb8a19c100e2af8d` — **med / open_without_encoding** — `tools.py:189` — `binary_or_descriptor_io` — `with path.open("rb") as fh:`
+
+## `.github` — 0 findings
+
+
+## `skills/coding-master/scripts` — 110 findings
+
+- `8e299592a289e9b3` — **low / debug_output_left** — `py/cm.py:36` — `intentional_cli_output` — `print(__doc__.strip())`
+- `8fdad1308ef89954` — **low / debug_output_left** — `py/cm.py:49` — `intentional_cli_output` — `print("cm map needs the Rust binary. Build it once:\n"`
+- `da642e3acd2caa50` — **high / private_key_in_tree** — `py/cm_apk.py:365` — `false_positive_detection_pattern` — `("Private key block", re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "high",`
+- `86aade46c3554ec1` — **med / cleartext_endpoint** — `py/cm_apk.py:374` — `false_positive_input_signature` — `("Cleartext URL", re.compile(rb"http://[A-Za-z0-9.\-]{4,}"), "med",`
+- `230f9dcb01340a86` — **med / open_without_encoding** — `py/cm_apk.py:455` — `binary_archive_stream` — `with zf.open(info) as fh:`
+- `e55044ba4a2c7e60` — **low / broad_except_order** — `py/cm_apk.py:505` — `intentional_parser_fallback` — `except Exception:`
+- `1ea7e662ad4e6005` — **med / open_without_encoding** — `py/cm_apk.py:622` — `binary_archive_stream` — `with open(path, "rb") as fh:`
+- `da3b9e3b50c75cad` — **low / debug_output_left** — `py/cm_apk.py:989` — `intentional_cli_output` — `print(f"dex files written to {out}")`
+- `299e4ff9183bfb13` — **low / debug_output_left** — `py/cm_apk.py:996` — `intentional_cli_output` — `print(json.dumps(result, indent=2, ensure_ascii=False))`
+- `8967e6a88686af84` — **low / debug_output_left** — `py/cm_apk.py:998` — `intentional_cli_output` — `print(render_md(result, args.limit))`
+- `60866a09509b0e7e` — **low / debug_output_left** — `py/cm_bundle.py:73` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is out of date — regenerate it")`
+- `e4081940a6f9ec5c` — **low / debug_output_left** — `py/cm_bundle.py:75` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is up to date")`
+- `d3d5a58a2f42637b` — **low / debug_output_left** — `py/cm_bundle.py:80` — `intentional_cli_output` — `print(f"wrote {out} — {len(content):,} bytes, {words:,} words")`
+- `1c4f174f2f3cf018` — **low / broad_except_order** — `py/cm_mcp.py:278` — `intentional_server_boundary` — `except Exception as exc:  # a tool must never kill the server`
+- `5e064643b58d3749` — **low / todo_marker** — `py/cm_scan.py:76` — `false_positive_scanner_vocabulary` — `MARKERS = ("TODO", "FIXME", "HACK", "XXX", "BUG")`
+- `8180882b66d00741` — **low / debug_output_left** — `py/cm_scan.py:324` — `intentional_cli_output` — `print(json.dumps(sarif_report(root, rules, findings), indent=2))`
+- `1cec02492cbc547d` — **low / debug_output_left** — `py/cm_scan.py:328` — `intentional_cli_output` — `print(json.dumps({`
+- `daf87d20ee6f702c` — **low / debug_output_left** — `py/cm_scan.py:340` — `intentional_cli_output` — `print(f"# Repository scan: {root}")`
+- `08973e74a36d4571` — **low / debug_output_left** — `py/cm_scan.py:341` — `intentional_cli_output` — `print()`
+- `7caefd0228d9787f` — **low / debug_output_left** — `py/cm_scan.py:342` — `intentional_cli_output` — `print(f"{total_files} files, {total_lines} text lines scanned.")`
+- `b3bc7a71b0b6621d` — **low / debug_output_left** — `py/cm_scan.py:343` — `intentional_cli_output` — `print()`
+- `d70c4c2870976891` — **low / debug_output_left** — `py/cm_scan.py:344` — `intentional_cli_output` — `print("## Languages")`
+- `6dcb378b42b5df95` — **low / debug_output_left** — `py/cm_scan.py:345` — `intentional_cli_output` — `print()`
+- `d4472132a3067f7d` — **low / debug_output_left** — `py/cm_scan.py:346` — `intentional_cli_output` — `print("| Language | Files | Lines |")`
+- `265284f1aa1a3520` — **low / debug_output_left** — `py/cm_scan.py:347` — `intentional_cli_output` — `print("|---|---|---|")`
+- `8e5cf974bca22701` — **low / debug_output_left** — `py/cm_scan.py:349` — `intentional_cli_output` — `print(f"| {row['language']} | {row['files']} | {row['lines']} |")`
+- `59b19cd4bf0f7f67` — **low / debug_output_left** — `py/cm_scan.py:350` — `intentional_cli_output` — `print()`
+- `0c3620761d136380` — **low / debug_output_left** — `py/cm_scan.py:351` — `intentional_cli_output` — `print("## Entry points")`
+- `97a6c63771491de6` — **low / debug_output_left** — `py/cm_scan.py:352` — `intentional_cli_output` — `print()`
+- `8e6a1bbfea517fc8` — **low / debug_output_left** — `py/cm_scan.py:355` — `intentional_cli_output` — `print(f"- {ep}")`
+- `c61814c2273ccacb` — **low / debug_output_left** — `py/cm_scan.py:357` — `intentional_cli_output` — `print("_none matched by filename — look for a router, \`func main\`, or a Dockerfile CMD_")`
+- `bef891253cda469e` — **low / debug_output_left** — `py/cm_scan.py:358` — `intentional_cli_output` — `print()`
+- `4234863203a1fa0b` — **low / debug_output_left** — `py/cm_scan.py:359` — `intentional_cli_output` — `print("## Build manifests")`
+- `358eeeb1f0079186` — **low / debug_output_left** — `py/cm_scan.py:360` — `intentional_cli_output` — `print()`
+- `8f99ef7e0cbc4678` — **low / debug_output_left** — `py/cm_scan.py:363` — `intentional_cli_output` — `print(f"- {m}")`
+- `0ed67e1a09462003` — **low / debug_output_left** — `py/cm_scan.py:365` — `intentional_cli_output` — `print("_none found — read the README and any Dockerfile before guessing how to build_")`
+- `a4efba4580a50873` — **low / debug_output_left** — `py/cm_scan.py:366` — `intentional_cli_output` — `print()`
+- `949b34708158aea0` — **low / debug_output_left** — `py/cm_scan.py:367` — `intentional_cli_output` — `print("## Markers")`
+- `ce84406aa857eff8` — **low / debug_output_left** — `py/cm_scan.py:368` — `intentional_cli_output` — `print()`
+- `36896eb1a8cf39a4` — **low / debug_output_left** — `py/cm_scan.py:371` — `intentional_cli_output` — `print(f"- {k}: {v}")`
+- `c100de05d0680a14` — **low / debug_output_left** — `py/cm_scan.py:373` — `intentional_cli_output` — `print("_no TODO/FIXME markers_")`
+- `2a64b8ee4060bfde` — **low / todo_marker** — `py/cm_scan.py:373` — `false_positive_scanner_vocabulary` — `print("_no TODO/FIXME markers_")`
+- `ae127e8a25507b0d` — **low / debug_output_left** — `py/cm_scan.py:374` — `intentional_cli_output` — `print()`
+- `c0634b13b7291b95` — **low / debug_output_left** — `py/cm_scan.py:375` — `intentional_cli_output` — `print(f"## Smell findings ({len(findings)} total)")`
+- `13dd6f4ae9dd2fc5` — **low / debug_output_left** — `py/cm_scan.py:376` — `intentional_cli_output` — `print()`
+- `c9dc3966afa787d8` — **low / debug_output_left** — `py/cm_scan.py:378` — `intentional_cli_output` — `print("_nothing matched the rule set_")`
+- `16d96a4d518a29e2` — **low / debug_output_left** — `py/cm_scan.py:381` — `intentional_cli_output` — `print("By severity: " + ", ".join(f"{k}={v}" for k, v in by_sev.most_common()))`
+- `58d2e4d1b8f95d05` — **low / debug_output_left** — `py/cm_scan.py:382` — `intentional_cli_output` — `print()`
+- `7e9a0bfc31c5f884` — **low / debug_output_left** — `py/cm_scan.py:383` — `intentional_cli_output` — `print("| Severity | Location | Hint |")`
+- `2aa4213044b7e8a5` — **low / debug_output_left** — `py/cm_scan.py:384` — `intentional_cli_output` — `print("|---|---|---|")`
+- `2a1fa2254cd5d7b7` — **low / debug_output_left** — `py/cm_scan.py:386` — `intentional_cli_output` — `print(f"| {f['severity']} | {f['file']}:{f['line']} | {f['hint']} |")`
+- `dd017f6832c7e6e6` — **low / debug_output_left** — `py/cm_scan.py:388` — `intentional_cli_output` — `print()`
+- `c835414be692f2fc` — **low / debug_output_left** — `py/cm_scan.py:389` — `intentional_cli_output` — `print(f"_{len(findings) - args.top * 3} more not shown; use --format json for all_")`
+- `8c7f25b552d848a5` — **low / debug_output_left** — `py/cm_scan.py:390` — `intentional_cli_output` — `print()`
+- `a8710568b1543b1b` — **low / debug_output_left** — `py/cm_scan.py:391` — `intentional_cli_output` — `print("_Every hit is a question, not a verdict. Read references/core/defect-taxonomy.md._")`
+- `4ff8bb6d091a43ae` — **low / debug_output_left** — `py/cm_triage.py:208` — `intentional_cli_output` — `print(json.dumps({`
+- `ed3db4fdde9474e5` — **low / debug_output_left** — `py/cm_triage.py:217` — `intentional_cli_output` — `print("# Error triage")`
+- `cb6a165bfac4c090` — **low / debug_output_left** — `py/cm_triage.py:218` — `intentional_cli_output` — `print()`
+- `808f03e4fd127085` — **low / debug_output_left** — `py/cm_triage.py:219` — `intentional_cli_output` — `print(f"**First line:** \`{first_line[:300]}\`")`
+- `c2b2a346f8b483dc` — **low / debug_output_left** — `py/cm_triage.py:220` — `intentional_cli_output` — `print()`
+- `f67eed801958dcd4` — **low / debug_output_left** — `py/cm_triage.py:223` — `intentional_cli_output` — `print("**Category:** unrecognised — fall back to the method, not a guess.")`
+- `3da776b6305403b2` — **low / debug_output_left** — `py/cm_triage.py:224` — `intentional_cli_output` — `print()`
+- `53c8f5936f2c98fc` — **low / debug_output_left** — `py/cm_triage.py:225` — `intentional_cli_output` — `print("1. Reproduce the exact case; capture the full error text.")`
+- `0aa2191c10bc02d2` — **low / debug_output_left** — `py/cm_triage.py:226` — `intentional_cli_output` — `print("2. Shrink it to the smallest input that still fails.")`
+- `d1e218b853ecb05b` — **low / debug_output_left** — `py/cm_triage.py:227` — `intentional_cli_output` — `print("3. Print the values you assume are true, at the boundary.")`
+- `730e1179cd80acba` — **low / debug_output_left** — `py/cm_triage.py:228` — `intentional_cli_output` — `print("4. Read references/core/debugging-playbook.md section 3.")`
+- `1a9bdac5cea07f08` — **low / debug_output_left** — `py/cm_triage.py:231` — `intentional_cli_output` — `print(f"**Category:** {cat['name']}")`
+- `f917fb497ef2b75c` — **low / debug_output_left** — `py/cm_triage.py:232` — `intentional_cli_output` — `print()`
+- `cfd2986297ae7a10` — **low / debug_output_left** — `py/cm_triage.py:233` — `intentional_cli_output` — `print(f"_{cat['why']}_")`
+- `3b5d21559aa0e06b` — **low / debug_output_left** — `py/cm_triage.py:234` — `intentional_cli_output` — `print()`
+- `c5afaa1240838f52` — **low / debug_output_left** — `py/cm_triage.py:235` — `intentional_cli_output` — `print("## Next commands")`
+- `6e8e2f9386d48715` — **low / debug_output_left** — `py/cm_triage.py:236` — `intentional_cli_output` — `print()`
+- `41f7743f9f48c545` — **low / debug_output_left** — `py/cm_triage.py:238` — `intentional_cli_output` — `print(f"{i}. {step}")`
+- `8807115a79796304` — **low / debug_output_left** — `py/cm_triage.py:240` — `intentional_cli_output` — `print()`
+- `ed157897a766cf3d` — **low / debug_output_left** — `py/cm_triage.py:241` — `intentional_cli_output` — `print("Also possible:")`
+- `73f44808eeb3cb91` — **low / debug_output_left** — `py/cm_triage.py:243` — `intentional_cli_output` — `print(f"- {other['name']} ({n} signals matched)")`
+- `75c7e2ba8b0e70ab` — **low / debug_output_left** — `py/cm_triage.py:245` — `intentional_cli_output` — `print()`
+- `edd186b7718e29e5` — **low / debug_output_left** — `py/cm_triage.py:246` — `intentional_cli_output` — `print("## File references found")`
+- `353a43871015ed3d` — **low / debug_output_left** — `py/cm_triage.py:247` — `intentional_cli_output` — `print()`
+- `50263d37bc552a3a` — **low / debug_output_left** — `py/cm_triage.py:250` — `intentional_cli_output` — `print(f"- \`{r}\`")`
+- `50019b96200ffe5e` — **low / debug_output_left** — `py/cm_triage.py:251` — `intentional_cli_output` — `print()`
+- `1a38c3ecc13851df` — **low / debug_output_left** — `py/cm_triage.py:252` — `intentional_cli_output` — `print("Start at the first reference in YOUR code, not the framework's.")`
+- `4891094458f9d358` — **low / debug_output_left** — `py/cm_triage.py:254` — `intentional_cli_output` — `print("_none — the message carries no file:line, so reproduce it first_")`
+- `12b27863b202732a` — **low / debug_output_left** — `py/cm_triage.py:257` — `intentional_cli_output` — `print()`
+- `525073d270753a6a` — **low / debug_output_left** — `py/cm_triage.py:258` — `intentional_cli_output` — `print("## Signals")`
+- `0cd8ca0e2e9fc667` — **low / debug_output_left** — `py/cm_triage.py:259` — `intentional_cli_output` — `print()`
+- `ea53261b605c5fd7` — **low / debug_output_left** — `py/cm_triage.py:261` — `intentional_cli_output` — `print(f"- {cat['name']} ({n}): {', '.join(hits[:8])}")`
+- `b1110cdf9b000146` — **low / debug_output_left** — `py/cm_unpack.py:71` — `intentional_cli_output` — `print(f"{len(members)} members, {total:,} bytes uncompressed")`
+- `c95915b7534c8e47` — **low / debug_output_left** — `py/cm_unpack.py:73` — `intentional_cli_output` — `print(f"  {size:>12,}  {name}")`
+- `7fb58f996e84bdfc` — **low / debug_output_left** — `py/cm_unpack.py:75` — `intentional_cli_output` — `print(f"  ... {len(members) - 200} more")`
+- `5de01e3f68913f5d` — **low / debug_output_left** — `py/cm_unpack.py:77` — `intentional_cli_output` — `print(f"WARNING: member count exceeds the limit of {max_members:,}")`
+- `45a4119224d93e9e` — **low / debug_output_left** — `py/cm_unpack.py:79` — `intentional_cli_output` — `print(f"WARNING: total size exceeds the limit of {max_bytes:,} bytes")`
+- `e5561574ddd06691` — **low / debug_output_left** — `py/cm_unpack.py:109` — `intentional_cli_output` — `print(f"skip symlink: {name}")`
+- `28acf39695d8fca8` — **med / open_without_encoding** — `py/cm_unpack.py:118` — `binary_archive_stream` — `with zf.open(info) as src, open(target, "wb") as out:`
+- `d2dc998a22e32abc` — **low / debug_output_left** — `py/cm_unpack.py:142` — `intentional_cli_output` — `print(f"skip non-regular member ({'symlink' if member.issym() else 'special'}): {member.name}")`
+- `ca7cbed1b7fc972d` — **med / open_without_encoding** — `py/cm_unpack.py:156` — `binary_archive_stream` — `with src, open(target, "wb") as out:`
+- `21409bac79d8b5c7` — **low / debug_output_left** — `py/cm_unpack.py:166` — `intentional_cli_output` — `print(f"1 member: {out_name}")`
+- `6588d6ca4f1c7502` — **med / open_without_encoding** — `py/cm_unpack.py:170` — `binary_archive_stream` — `with gzip.open(path, "rb") as src, open(target, "wb") as out:`
+- `e616e6d5e9476396` — **med / open_without_encoding** — `py/cm_unpack.py:213` — `binary_archive_stream` — `with tarfile.open(path) as tf:`
+- `86ad232260f35b88` — **low / debug_output_left** — `py/cm_unpack.py:222` — `intentional_cli_output` — `print(`
+- `6b0c4d79beb29c07` — **low / debug_output_left** — `py/cm_unpack.py:235` — `intentional_cli_output` — `print(f"\nextracted {len(written)} files into {dest.resolve()}")`
+- `c01afe76207223a5` — **low / debug_output_left** — `py/cm_unpack.py:237` — `intentional_cli_output` — `print(f"  {name}")`
+- `d3e3d3d6a9e07dca` — **low / debug_output_left** — `py/cm_unpack.py:239` — `intentional_cli_output` — `print(f"  ... {len(written) - 40} more")`
+- `2a8eedd23f61e46b` — **low / debug_output_left** — `py/cm_unpack.py:240` — `intentional_cli_output` — `print("\nNext: python3 cm_scan.py <dest> --format md")`
+- `e49c550697d1b2cb` — **low / debug_output_left** — `py/sutra.py:722` — `intentional_cli_output` — `print(f"  FAIL  {rule.id}: expected {'match' if want else 'clean'} for {line!r}")`
+- `fb996d02bce39f82` — **low / debug_output_left** — `py/sutra.py:723` — `intentional_cli_output` — `print(f"{ran} cases, {failures} failed")`
+- `b8ef9be0d7f136af` — **low / debug_output_left** — `py/sutra.py:767` — `intentional_cli_output` — `print(f"ok: {len(rules)} rules parsed from {len(rule_paths)} file(s)")`
+- `fe3521d573249046` — **low / debug_output_left** — `py/sutra.py:773` — `intentional_cli_output` — `print(f"{r.severity:4} {r.language:12} {scope:9} {r.id}")`
+- `bd190d77be19be0f` — **low / debug_output_left** — `py/sutra.py:795` — `intentional_cli_output` — `print(json.dumps({"root": str(root), "rules": len(rules),`
+- `16e3db69c04c6e28` — **low / debug_output_left** — `py/sutra.py:798` — `intentional_cli_output` — `print(render_md(findings, rules, root))`
+
+## Interpretation
+
+- **No confirmed exploitable vulnerability was established by these heuristic hits.** The two `high` records are scanner signatures in detection code, not key material. This is a context review, not proof that the repository is vulnerability-free.
+- The `med` records were individually classified as grammar/regex tokens, Cache Storage calls, or binary/descriptor I/O where text encoding is inapplicable.
+- `var` findings are retained for direct-script compatibility and scope semantics; they are low-severity maintainability findings, not security issues.
+- CLI output findings are documented terminal/reporting paths. Catch-all exception findings are limited to tool/parser/hook boundaries with explicit error conversion.

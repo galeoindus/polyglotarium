@@ -5,7 +5,7 @@
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Static, nominally typed, class-based OO with functional features; classes, structs, records, generics, nullable reference types |
-| Runtime or VM | CLR (CoreCLR) on .NET 10 LTS; Mono/WASM for browser, NativeAOT for self-contained native binaries |
+| Runtime or VM | .NET 11 is GA as checked on 2026-12-21; C# 15 is its default language version; CoreCLR is the principal managed runtime, with other runtimes/AOT options for supported targets |
 | Package and build tool | NuGet + MSBuild, driven by the `dotnet` CLI |
 | Test runner | xUnit, NUnit or MSTest through `dotnet test` (VSTest or Microsoft.Testing.Platform) |
 | Linter | Roslyn analyzers — CAxxxx built in, plus StyleCop/IDExxxx; surfaced by `dotnet build` and `dotnet format analyzers` |
@@ -15,7 +15,7 @@
 
 ## Snapshot
 
-C# is statically typed and nominally typed: a type's identity is its declared name, not its shape, and generics are reified by the runtime so `List<int>` and `List<string>` are distinct types with real metadata. Memory is managed by a generational, compacting, tracing GC; `class` instances live on the heap behind references, `struct` and `record struct` values live inline, and the difference between the two is the single largest lever on allocation cost. Concurrency is built on `Task`/`async`-`await` (a compiler-generated state machine over a thread-pool scheduler), plus `IAsyncEnumerable<T>` for streaming and the TPL Dataflow/Channels libraries for pipelines; there is no green-thread runtime, so blocking a thread-pool thread is a real capacity loss. Build and run is `dotnet build` then `dotnet run` over MSBuild and NuGet, with `dotnet publish` producing a framework-dependent, self-contained, single-file or AOT artifact. Today it is the mainstream language for ASP.NET Core web APIs and services, Azure and enterprise backends, Unity and Godot games, MAUI and WPF/WinForms desktop, and cross-platform CLI tooling.
+C# is statically and nominally typed, and CLR generics retain runtime type information; value-type and reference-type generic instantiations have distinct runtime behavior. The runtime uses a generational garbage collector, but storage location is contextual: a value-type field can be stored inline within its containing object or array, a local may be kept in registers or on the stack, and boxing can place a value inside an object on the managed heap. Do not treat “struct lives inline” as a universal storage guarantee. `Task` and `async`/`await` provide asynchronous control flow. Historically the compiler lowered async methods to state machines and continuations were scheduled through awaiters, synchronization contexts or task schedulers. .NET 11 introduces Runtime Async as a preview feature; .NET 11 runtime/base libraries are built with it enabled, while project opt-in/out and target-framework settings can change the generated execution model. Do not infer that every project targeting an earlier framework uses Runtime Async. An async method does not imply that I/O occupies a thread-pool thread for its entire wait. Blocking thread-pool threads can still reduce throughput or cause starvation. `dotnet build`, `dotnet run` and `dotnet publish` are standard SDK workflows; publish output varies by framework-dependent, self-contained, single-file and NativeAOT options. As checked on 2026-12-21, .NET 11 is GA and C# 15 is the default language version for `net11.0`; .NET 10 remains the LTS release while .NET 11 is STS.
 
 ## Project structure
 
@@ -100,13 +100,13 @@ dotnet nuget locals all --clear
 ## Idioms that matter
 
 - Put `<Nullable>enable</Nullable>`, `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, `<AnalysisLevel>latest-recommended</AnalysisLevel>` and `<ImplicitUsings>enable</ImplicitUsings>` in `Directory.Build.props` once. Per-project settings drift; a props file makes the guarantee uniform and reviewable in one diff.
-- `async`/`await` all the way down, and never `.Result`, `.Wait()` or `.GetAwaiter().GetResult()`. Sync-over-async blocks a thread-pool thread that the continuation also needs, which is a deadlock under a synchronization context and starvation under load. Add `ConfigureAwait(false)` on every await in library code (never in UI/app code): a library must not demand the caller's context.
+- `async`/`await` all the way down, and never `.Result`, `.Wait()` or `.GetAwaiter().GetResult()`. Sync-over-async blocks a thread-pool thread that the continuation also needs, which is a deadlock under a synchronization context and starvation under load. In reusable library code, use `ConfigureAwait(false)` on awaits whose continuations do not need the caller's context; UI code that updates UI state generally needs the captured context. Do not apply it mechanically when a custom context or scheduler is part of the contract.
 - `record` and `record struct` for data, `init` setters for immutable construction, `required` members instead of a constructor with eight positional parameters. You get value equality, `with` expressions and a readable `ToString` for free.
 - `decimal` for money, `double` for measurement, `long` for identifiers, `DateTimeOffset` for instants and `DateOnly`/`TimeOnly` for calendar concepts. Each choice removes a defect class rather than a line of code.
 - `ArgumentNullException.ThrowIfNull(x)` and `ArgumentException.ThrowIfNullOrWhiteSpace(s)` at public boundaries, then trust non-null inside. Validation at the edge means the interior does not need defensive checks everywhere.
 - Prefer pattern matching — `switch` expressions, `is not null`, property and list patterns — over casts and chained `if (x is T)`. The compiler checks exhaustiveness on switch expressions over closed hierarchies.
 - LINQ is deferred and re-executed on every enumeration. Call `.ToList()`/`.ToArray()` at the point you cross a boundary (a return, a loop, a second use) and you stop double querying and double materialising.
-- `Span<T>`/`Memory<T>`/`ReadOnlySpan<char>` for parsing and slicing without allocation; `stackalloc` for small, bounded buffers. They are `ref struct`s, so they cannot be stored in fields, boxed, or held across an `await`.
+- `Span<T>`/`Memory<T>`/`ReadOnlySpan<char>` for parsing and slicing without allocation; `stackalloc` for small, bounded buffers. They are `ref struct`s, so they cannot be stored in ordinary class/struct fields or boxed. Since C# 13 they may be used as locals in async methods, but cannot be accessed across an `await` boundary; verify the project language version.
 - `using` declarations for `IDisposable`, `await using` for `IAsyncDisposable`. Disposal must be exception-safe; a manual `try/finally` that you forget once leaks a connection for the process lifetime.
 - Register `HttpClient` through `IHttpClientFactory` and use `IAsyncEnumerable<T>` for streaming responses. A `new HttpClient()` per request exhausts ephemeral ports; a buffered stream blows the memory budget on large payloads.
 - Propagate a `CancellationToken` through every async signature and pass it to `Task.Delay`, EF queries and HTTP calls. Without it a cancelled request keeps burning CPU and database time after the client is gone.
@@ -130,7 +130,7 @@ dotnet nuget locals all --clear
 | Culture-sensitive `Parse`/`ToString` | `1,5` parses as 15 in one locale, 1.5 in another; dates silently swap | `CultureInfo.InvariantCulture` for wire/format, `CurrentCulture` for display only |
 | `catch (Exception) { }` or `throw ex;` | Failure invisible in logs, or a stack trace that starts at the handler | Log with the exception object, then `throw;` — never `throw ex;` |
 | Shared `static` mutable state / one `Random` instance | Test bleed between cases; duplicated or corrupt results under concurrency | Scoped services via DI; `Random.Shared` for non-crypto, `RandomNumberGenerator` for crypto |
-| Struct copied by accident | Mutation has no effect, or a large struct copies on every call | `readonly struct`, pass with `in`, or use a class for anything above ~24 bytes |
+| Struct copied by accident | Mutation has no effect, or a large struct copies on every call | Consider `readonly struct`, `in` parameters or a class based on semantics, size and measurements; no universal byte threshold applies |
 | Locking on `this`, `typeof(T)` or a `string` | Deadlock or contention you cannot explain | `private readonly object _gate = new();` or the `System.Threading.Lock` type |
 | `Task.Run` inside an ASP.NET request | Thread-pool hops, lost `HttpContext`, capacity collapse | Await the I/O directly; `Task.Run` is for CPU-bound work off a UI thread |
 
@@ -181,7 +181,7 @@ Cost usually sits in four places: allocations driving gen-0 GC (LINQ closures, b
 
 Wins in the order they usually pay:
 
-1. Remove sync-over-async and blocking calls. Throughput on a web workload often doubles before a single allocation is touched.
+1. Remove sync-over-async and blocking calls. Removing blocking waits can improve web throughput substantially in some workloads; quantify the effect under representative load rather than expecting a fixed multiplier.
 2. Kill N+1 queries: project with `.Select(...)` into a DTO, add `.AsNoTracking()` to read paths, and confirm with EF logging that you issue one query.
 3. Materialise once — `.ToList()` at the boundary instead of re-enumerating a deferred query, and `Any()` instead of `Count() > 0`.
 4. Reduce allocations in hot loops: `StringBuilder` or `string.Create` over `+=`, `Span<char>` for parsing, `ArrayPool<T>`/`ObjectPool<T>` for large transient buffers, `CollectionsMarshal`/`FrozenDictionary` for read-mostly lookups.
@@ -197,11 +197,11 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 - **Insecure deserialisation.** `BinaryFormatter` (removed/blocked on modern .NET) and Newtonsoft's `TypeNameHandling.All`/`Auto` let an attacker name the type to instantiate, which is remote code execution. Fix: `System.Text.Json` with concrete DTOs; if you must accept polymorphic payloads, use an explicit allow-list discriminator, never `TypeNameHandling`.
 - **SQL injection through string building.** `FromSqlRaw($"... {userInput}")` and `new SqlCommand("... '" + name + "'")` are injectable. Fix: parameterise (`FromSql` with an interpolated `FormattableString`, `SqlParameter`, or LINQ), and treat raw SQL as code that needs review.
 - **Path traversal.** `Path.Combine(root, userInput)` returns the user input unchanged when it is rooted, so `../../etc/passwd` and `/etc/passwd` both escape. Fix: `Path.GetFullPath` then verify the result starts with the canonical root plus a separator, and reject anything else.
-- **Missing or misordered authorization middleware.** `UseAuthorization()` after `MapControllers()`, or a controller with no `[Authorize]`, is an open endpoint. Fix: a global fallback policy requiring authenticated users, `[AllowAnonymous]` as the explicit exception, and `UseAuthentication()` strictly before `UseAuthorization()`.
+- **Missing or misordered authorization middleware.** In an explicitly ordered middleware pipeline, authorization must run before endpoint execution; authentication should precede authorization. Merely mapping controllers is not itself the authorization step, and endpoint protection also depends on endpoint metadata/policies. Fix: configure a fallback policy requiring authenticated users, use `[Authorize]` where appropriate, and make `[AllowAnonymous]` an explicit exception.
 - **Over-posting / mass assignment.** Binding a request body straight to an EF entity lets a caller set `IsAdmin` or `OwnerId`. Fix: separate request DTOs, and map only the fields you intend to accept.
 - **Weak randomness for tokens, reset links and nonces.** `new Random()` and `Guid.NewGuid()` are not cryptographic. Fix: `RandomNumberGenerator.GetBytes(32)`, `RandomNumberGenerator.GetHexString`, and `CryptographicOperations.FixedTimeEquals` for comparisons.
 - **Secrets in `appsettings.json` or source.** Connection strings and API keys committed to git survive in history forever. Fix: `dotnet user-secrets` locally, environment variables or a managed identity/vault in deployment, and `dotnet list package --vulnerable` plus secret scanning in CI.
-- **XXE in XML parsing.** `XmlDocument.Load` and `XDocument.Load(stream)` with default `XmlReaderSettings` can resolve external entities and read local files or SSRF. Fix: `DtdProcessing = DtdProcessing.Prohibit`, `XmlResolver = null`.
+- **Unsafe XML parser configuration.** Current .NET XML reader defaults prohibit DTD processing, and modern framework defaults avoid resolving external resources; do not describe ordinary default `XmlReaderSettings` as XXE-vulnerable. Risk returns if code opts into DTD parsing or supplies an unsafe resolver. For untrusted XML, use an explicitly configured `XmlReader` with `DtdProcessing = Prohibit`, `XmlResolver = null`, and appropriate document-size limits; review any legacy/custom reader separately.
 
 ## Review checklist
 
@@ -220,6 +220,10 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://learn.microsoft.com/en-us/dotnet/csharp/](https://learn.microsoft.com/en-us/dotnet/csharp/)
+- [.NET 11 release overview and GA status](https://learn.microsoft.com/en-us/dotnet/core/whats-new)
+- [What’s new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new)
+- [C# language versioning](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning)
+- [Runtime Async on .NET 11](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/runtime-async)
+- [.NET releases and support policy](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)

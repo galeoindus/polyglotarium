@@ -4,8 +4,8 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm (imperative, OO via prototypes, functional); JS is dynamically and weakly typed; TS adds structural static types that are erased at build time |
-| Runtime or VM | V8 (Node.js, Deno, Chrome), SpiderMonkey (Firefox), JavaScriptCore (Safari, Bun); single-threaded event loop plus `Worker` threads |
+| Paradigm / type system | JavaScript is dynamically typed with implicit coercions; TypeScript adds structural static analysis, with most type-only constructs erased from emitted JavaScript |
+| Runtime or VM | Common engines include V8, SpiderMonkey and JavaScriptCore; host environments define event-loop scheduling, with workers/agents available for parallel execution |
 | Package and build tool | `npm` / `pnpm` / `yarn` with a committed lockfile; `tsc` for types, `esbuild`/`tsup`/`vite`/`rollup` for bundling |
 | Test runner | `vitest` (or `jest`); Node's built-in `node --test` with `node:test` + `node:assert` |
 | Linter | `eslint` with `typescript-eslint` (flat `eslint.config.js`); `oxlint` for speed |
@@ -15,7 +15,7 @@
 
 ## Snapshot
 
-JavaScript is dynamically and weakly typed: `number` is an IEEE-754 float64 (so all integers are safe only up to 2^53-1), objects are mutable dictionaries with a prototype chain, and `undefined`/`null` are distinct values that mean different things. TypeScript adds a structural type system on top and erases it entirely at compile time — types protect you only where a value's shape is actually known statically, so every JSON payload, env var, HTTP header and `localStorage` read needs runtime validation regardless of how the types look. Memory is managed by a generational, incremental mark-and-sweep collector; there is no `delete`-based free and no finaliser you should rely on. Concurrency is one event loop with a microtask queue (promises) drained before the macrotask queue (timers, I/O callbacks), which is why `await` yields and why anything can change across an await; CPU work has to go to `worker_threads` or a child process. Code is built by transpiling/bundling for browsers or running directly on Node/Deno/Bun, and it is used today for essentially all browser UI, most server-side APIs in the Node ecosystem, CLIs, build tooling, edge/serverless functions and desktop apps via Electron/Tauri.
+JavaScript is dynamically typed and performs implicit coercions in operations such as `+` and equality comparisons. For the `Number` type, values use IEEE-754 binary64; integers are exactly represented only through `Number.MAX_SAFE_INTEGER` (2^53−1) and its negative counterpart, while `BigInt` represents integers of arbitrary precision subject to implementation limits. Objects are property collections with prototype-based inheritance, not simply dictionaries; `undefined` and `null` are distinct values. TypeScript provides a structural static type system. Type annotations, interfaces and type aliases are erased from emitted JavaScript, but some TypeScript constructs (for example enums or namespaces, depending on compiler settings) can emit runtime code; no TypeScript type annotation validates untrusted input at runtime. Garbage-collection strategy is engine-specific, so application code must not rely on deterministic finalization. ECMAScript Jobs and Promise jobs are scheduled by the host; browsers and Node.js define broader event-loop/task behavior, so a universal “microtasks always before macrotasks” simplification is unsafe. CPU-heavy work can be moved to browser Web Workers, Node.js `worker_threads`, or child processes as appropriate. JavaScript runs in browsers and server/desktop/tooling environments; choose the runtime and build pipeline for the target host.
 
 ## Project structure
 
@@ -221,7 +221,9 @@ The waste of time: micro-optimising `for` loops versus `forEach`, caching `array
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://developer.mozilla.org/en-US/docs/Web/JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-- [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/)
+- [ECMAScript 2027 current draft specification (2026-12-17 snapshot)](https://tc39.es/ecma262/)
+- [TypeScript handbook — erased types and runtime behavior](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html)
+- [TypeScript 7.1.2 official release](https://github.com/microsoft/TypeScript/releases/tag/v7.1.2)
+- [TypeScript everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)

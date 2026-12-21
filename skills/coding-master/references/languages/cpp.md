@@ -4,8 +4,8 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm: procedural, OO, generic, functional; static, nominally typed, with templates that are checked at instantiation |
-| Runtime or VM | None beyond a small runtime (libstdc++/libc++, `__cxa_*` for exceptions and RTTI); static initialisers run before `main` |
+| Paradigm / type system | Multi-paradigm: procedural, OO, generic and functional; statically typed, with templates checked as they are instantiated (subject to the standard's rules) |
+| Runtime or VM | Native compilation with implementation-provided startup/runtime support and a selected standard library; no mandatory managed VM |
 | Package and build tool | vcpkg or Conan for dependencies; CMake (+ presets) or Meson for the build; no package manager in the language |
 | Test runner | GoogleTest, Catch2 or doctest, driven by `ctest` |
 | Linter | `clang-tidy` (with `cppcoreguidelines-*`, `bugprone-*`), plus `-Wall -Wextra -Wconversion` |
@@ -15,7 +15,7 @@
 
 ## Snapshot
 
-C++ is statically typed and nominally typed, but its real type system is templates: `std::vector<int>` and `std::vector<float>` are distinct types produced by instantiation, and a template's body is only checked when it is instantiated, which is why template errors arrive as a hundred lines of "required from". Memory is manual in principle and deterministic in practice: destructors run at scope exit, so RAII turns every resource — heap block, file, mutex, socket — into a scoped object, and the language's central discipline is expressing ownership in the type (`unique_ptr`, `shared_ptr`, `T&`, `string_view`) so that the compiler enforces it. There is no memory management strategy imposed: stack, static, arena, reference counting and GC-backed interop all coexist, and value semantics (copy/move) are the default rather than references. Concurrency is library-level — `std::thread`, `std::mutex`, `std::atomic`, `std::async`, and since C++20 coroutines and `std::jthread` — with a memory model that is formally specified and informally ignored by most code. It is built by compiling translation units to objects and linking, with templates instantiated per TU and merged by the linker; the ABI is not standardised, which is why a library built with a different compiler or `-D_GLIBCXX_USE_CXX11_ABI` value will not link. Today it is the language of game engines, browsers, HFT, CAD, ML runtimes, embedded-with-abstraction, and every performance-critical layer under Python.
+C++ is statically typed; class, enumeration and template specializations have distinct type identities. Templates are instantiated according to the language rules when required, and their definitions generally need to be visible at the point of implicit instantiation (with explicit-instantiation and module-based patterns as alternatives). RAII uses object lifetime and destructors to manage resources, but it does not make raw-pointer ownership automatic: express ownership clearly with standard-library types such as `unique_ptr`, `shared_ptr` and containers, and treat references/views as non-owning. The standard does not mandate one memory-management strategy; allocators, arenas, reference counting and managed-runtime interop may all be used. The C++ memory model and concurrency library include threads, mutexes and atomics; `std::jthread` and coroutines were added in C++20. As checked on 2026-12-21, C++23 (ISO/IEC 14882:2024) is the current published ISO C++ standard. C++26 remains in standardization: the first DIS ballot was disapproved and WG21’s 2026-12-15 editors’ report says a revised DIS ballot is planned for later December; do not present C++26 as a published standard. The C++ standard does not define a cross-vendor ABI, so compatibility across compilers, standard libraries, runtime versions and ABI flags must be verified for the actual toolchain; differences may break binary compatibility but do not mean every cross-compiler library will inevitably fail to link.
 
 ## Project structure
 
@@ -112,8 +112,8 @@ gdb -q ./build/app        # or: lldb ./build/app
 |---|---|---|
 | Dangling `string_view`/`span`/reference to a temporary | garbage or crash at an unrelated call site | own the data, or return by value; GCC's `-Wdangling-reference` catches some cases |
 | Iterator invalidation | crash after `push_back`/`insert`/`erase` in a loop | `reserve` up front; index; `std::erase_if` or erase-remove |
-| Use after move | empty string or vector, silently | never touch a moved-from object beyond assign/destroy |
-| Missing virtual destructor | derived destructor never runs; leak or UB | `virtual ~Base() = default;` |
+| Invalid assumptions about moved-from state | Code assumes a moved-from container/string is empty or retains particular contents | Treat its state as valid but unspecified; only use operations whose preconditions you can satisfy, or assign a new value before relying on contents |
+| Missing virtual destructor | deleting a derived object through a base pointer with a non-virtual destructor has undefined behavior | `virtual ~Base() = default;` when deleting polymorphically through the base |
 | Object slicing | derived behaviour vanishes on pass-by-value | take by reference or pointer; make the base abstract |
 | Raw `new`/`delete` mismatch (`new[]` with `delete`) | heap corruption, ASan `alloc-dealloc-mismatch` | `make_unique`, `make_shared`, containers |
 | `shared_ptr` cycle | memory never freed; `weak_ptr` fix | `weak_ptr` for back edges, `unique_ptr` for trees |
@@ -124,14 +124,14 @@ gdb -q ./build/app        # or: lldb ./build/app
 | Exception escaping a destructor | `terminate called` — immediate abort | destructors `noexcept`; catch and log inside |
 | ODR violation: a non-`inline` definition in a header | `multiple definition` at link, or two behaviours at runtime | `inline`/`constexpr`, or move the definition to a `.cpp` |
 | `std::endl` in a loop | a flush syscall per line | `'\n'`; flush once at the end |
-| Accidentally copying a large object | O(n) copies, 10x slowdown | `const&`, move, `std::move` at the last use |
+| Accidentally copying a large object | Avoidable O(n) work or memory traffic on a hot path | Pass by `const&` when ownership is not needed; move when transferring ownership, after checking semantics and measurements |
 | `auto` deducing a copy from a proxy (e.g. `vector<bool>`) | dangling reference, or a copy where you expected a ref | `auto&` / `auto&&` when binding to a returned reference |
 | Uncaught template error wall | 200 lines for one wrong argument | read the first `required from` line; add a concept |
 | Static initialisation order fiasco | crash before `main`, or a half-built global | function-local statics (`Meyers singleton`), not globals |
 
 ## Debugging
 
-Build with `-g -O0` for stepping and `-g -O2` when the bug only appears optimised — that means UB or a data race, so switch to ASan/UBSan/TSan rather than reading assembly. In `gdb`, use `bt full` for locals at every frame, `p *ptr`, `watch -l obj.member` for a single field, and `catch throw` to stop at the `throw` site rather than the `catch` — by the time an exception is caught, the stack that caused it is gone.
+Build with `-g -O0` for stepping and `-g -O2` when the bug only appears optimised. Optimisation-sensitive behaviour can expose undefined behaviour, uninitialised data, data races or invalid assumptions; it is a diagnostic clue, not proof of one specific cause. Use ASan/UBSan/TSan where applicable, and inspect generated code when needed. In `gdb`, use `bt full` for locals at every frame, `p *ptr`, `watch -l obj.member` for a single field, and `catch throw` to stop at the `throw` site rather than the `catch` — by the time an exception is caught, the stack that caused it is gone.
 
 A C++ stack trace is read from the caller inward: `std::vector::operator[]` at frame 0 tells you nothing, and the frame that called it (frame 1, printed directly below) is your bug. A trace that ends in `std::terminate` means an exception escaped a `noexcept` context (a destructor, a move constructor, a thread entry point) — the real error message is in `what()` on the exception, and with `catch throw` you see it before unwinding.
 
@@ -182,7 +182,7 @@ Measure with `perf record -g` for the hot function, then `perf stat` to classify
 4. **Cut allocations.** Arena/`std::pmr::monotonic_buffer_resource` for a request-scoped graph; a pool for fixed-size nodes; `small_vector`-style inline storage for the common small case.
 5. **Avoid `shared_ptr` in hot paths.** Its refcount is atomic; copying one is a locked read-modify-write and a cache-line bounce across cores. `unique_ptr` or a raw borrowed pointer is free.
 6. **`-O2` with `-flto`, then PGO.** `-O3` mainly helps vectorisable loops and can hurt I-cache. `-fprofile-use` after a representative run often beats `-O3` on branchy code.
-7. **`std::string` and `std::function` costs.** SSO covers short strings (about 15 chars on libstdc++, 22 on libc++); a `std::function` may allocate and always indirects — a template parameter or a plain function pointer is faster.
+7. **`std::string` and `std::function` costs.** SSO covers short strings (about 15 chars on libstdc++, 22 on libc++); a `std::function` may allocate depending on its target and implementation, and invocation uses type-erased dispatch. A template parameter or function pointer may be faster in a hot path; benchmark the real workload.
 8. **Batch I/O and avoid `std::endl`.** A single flush at the end; `std::ios::sync_with_stdio(false)` if you must use iostreams at all.
 
 The waste of time: rewriting a hot loop with manual `SIMD` intrinsics, or reaching for `-Ofast`/`-ffast-math`, before `perf` shows the loop is compute-bound. On typical C++ business logic the loop is memory-bound, the intrinsics change nothing, and `-ffast-math` silently breaks NaN comparisons and reproducibility. Equally wasted: `reserve()` on a vector that is built once and never grown again.
@@ -215,6 +215,8 @@ The waste of time: rewriting a hot loop with manual `SIMD` intrinsics, or reachi
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://en.cppreference.com/w/cpp](https://en.cppreference.com/w/cpp)
+- [ISO C++ standard status — current published standard](https://isocpp.org/std/the-Standard)
+- [WG21 2026-12-15 editors’ report N5071 — C++26 DIS status](https://www9.open-std.org/JTC1/SC22/WG21/docs/papers/2026/n5071.html)
+- [WG21 papers and working drafts](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/)

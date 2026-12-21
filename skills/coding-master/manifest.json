@@ -95,7 +95,7 @@
     "languages": 60,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 419313
+    "words": 420959
   },
   "tools": {
     "python": [
@@ -280,8 +280,8 @@
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 1279216,
-      "sha256": "69e8e545df549423"
+      "bytes": 1287129,
+      "sha256": "bc9f9557fc994c83"
     },
     {
       "path": "references/languages/abap.md",
@@ -315,8 +315,8 @@
     },
     {
       "path": "references/languages/c.md",
-      "bytes": 21112,
-      "sha256": "3682a2eb97a75979"
+      "bytes": 21980,
+      "sha256": "578697110bbaf80e"
     },
     {
       "path": "references/languages/clojure.md",
@@ -335,8 +335,8 @@
     },
     {
       "path": "references/languages/cpp.md",
-      "bytes": 21478,
-      "sha256": "0f8edebb86090f47"
+      "bytes": 22645,
+      "sha256": "a80801eb1ad48d2e"
     },
     {
       "path": "references/languages/crystal.md",
@@ -345,8 +345,8 @@
     },
     {
       "path": "references/languages/csharp-dotnet.md",
-      "bytes": 23382,
-      "sha256": "681c43a055d55c4c"
+      "bytes": 25369,
+      "sha256": "37fd5ee35fc73af5"
     },
     {
       "path": "references/languages/cuda-opencl.md",
@@ -425,13 +425,13 @@
     },
     {
       "path": "references/languages/java.md",
-      "bytes": 23007,
-      "sha256": "f63b1e0ffd1d5491"
+      "bytes": 23942,
+      "sha256": "40b299f6d9a1a894"
     },
     {
       "path": "references/languages/javascript-typescript.md",
-      "bytes": 23673,
-      "sha256": "5aa6b312eca7f586"
+      "bytes": 24348,
+      "sha256": "31485c0e09576eef"
     },
     {
       "path": "references/languages/julia.md",
@@ -510,8 +510,8 @@
     },
     {
       "path": "references/languages/python.md",
-      "bytes": 21899,
-      "sha256": "3570d7add295e4ea"
+      "bytes": 22986,
+      "sha256": "dd977e3b5edc40a5"
     },
     {
       "path": "references/languages/r.md",
@@ -525,8 +525,8 @@
     },
     {
       "path": "references/languages/rust.md",
-      "bytes": 22875,
-      "sha256": "c593fee4bb6601e5"
+      "bytes": 24068,
+      "sha256": "e10df151a60d5a16"
     },
     {
       "path": "references/languages/sas.md",
@@ -620,8 +620,8 @@
     },
     {
       "path": "scripts/py/sutra.py",
-      "bytes": 29785,
-      "sha256": "72cf28b74d90956d"
+      "bytes": 29862,
+      "sha256": "95628afbd848824b"
     },
     {
       "path": "tests/fixtures/sample-vulnerable.apk",

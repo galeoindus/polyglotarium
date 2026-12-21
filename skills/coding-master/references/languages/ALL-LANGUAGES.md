@@ -1391,10 +1391,10 @@ These are primary documentation entry points, not a claim that every statement a
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Imperative, procedural, structural; static but weakly typed — implicit narrowing conversions are the norm, not the exception |
-| Runtime or VM | None. No runtime beyond libc; freestanding C runs on bare metal with no allocator and no OS |
+| Paradigm / type system | Imperative and procedural; statically typed with compatibility rules and explicit/implicit conversions whose constraints are defined by the C standard |
+| Runtime or VM | No mandatory managed VM; hosted or freestanding startup, library and runtime support depend on the implementation and target |
 | Package and build tool | No package manager in the language; vcpkg, Conan, or distro `-dev` packages; Make, CMake, Meson |
-| Test runner | `ctest` driving Unity, CMocka or Check — no de facto standard, unlike every modern language |
+| Test runner | No language-defined runner; `ctest` orchestrates test binaries, with frameworks such as Unity, CMocka or Check |
 | Linter | `clang-tidy`, `cppcheck`, and the compiler itself under `-Wall -Wextra -Wconversion` |
 | Formatter | `clang-format` with a committed `.clang-format` |
 | Debugger | `gdb` / `lldb`, backed by ASan, UBSan, TSan and Valgrind |
@@ -1402,7 +1402,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-C is a small, statically typed, structurally typed language whose type system converts almost anything to almost anything without complaint — `char` to pointer, `int` to `size_t`, a function pointer to `void *` — so most type errors surface as runtime corruption rather than compiler errors. Memory is entirely manual: `malloc`/`free` with no ownership tracking in the type system, no destructors, no bounds checking on arrays, and pointer arithmetic legal on any object. Undefined behaviour is not a metaphor: signed overflow, out-of-bounds access, strict-aliasing violations and use-after-free are all things the optimiser is entitled to assume never happen, which is why a bug can appear only at `-O2`. There is no concurrency model in the language; you get POSIX threads or C11 `<threads.h>`/`<stdatomic.h>` and you write the synchronisation yourself. It is built by a compiler driver (`cc`) into an object file per translation unit, linked against libc and whatever libraries you name, with no runtime to start you up beyond `_start` → `main`. It remains the language of operating system kernels, embedded firmware, language runtimes, databases, and every FFI boundary that other languages call into.
+C is an imperative, statically typed language; its type compatibility and conversion rules are specific and do not permit arbitrary conversions (for example, an integer is not implicitly interchangeable with an object pointer, and a function pointer is not generally interchangeable with `void *`). Memory is usually managed explicitly through allocation APIs such as `malloc` and `free`; the language does not provide automatic ownership tracking or array bounds checking. Undefined behavior includes signed integer overflow, out-of-bounds access, invalid pointer use and violations of effective-type/aliasing rules; optimizers may assume a strictly conforming program does not perform undefined operations. C11 and later define a memory model with atomics and a threads library (the latter is optional in some implementations); POSIX threads are a platform API, not the C language itself. C23 is the current published ISO C standard checked on 2026-12-21. A hosted implementation provides the standard program startup contract (including `main`); a freestanding implementation has implementation-defined startup requirements, so `_start` is not a language-mandated step before `main`. Object files, libraries and startup code are implementation/toolchain details.
 
 ### Project structure
 
@@ -1437,6 +1437,7 @@ pkg-config --cflags --libs libcurl  # what to pass to cc when there is no CMake
 
 ```bash
 ## build — direct, for a single binary
+## C17 is a conservative compatibility baseline; use -std=c23 when supported by your target compiler.
 cc -std=c17 -O2 -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion \
    -Wstrict-prototypes -Wmissing-prototypes -Iinclude src/*.c -o app
 
@@ -1485,11 +1486,11 @@ gdb -q ./app
 - **`realloc` into a temporary.** `p = realloc(p, n)` leaks the original block when it fails. `tmp = realloc(p, n); if (!tmp) { /* p still valid */ } p = tmp;`.
 - **`const` on every pointer that is only read, including the pointer itself.** `const char *const *argv` documents the contract and lets the optimiser assume no writes through it. It is the cheapest documentation in the language.
 - **Fixed-width types at every boundary.** `int` is 32-bit on all mainstream ABIs but `long` is 64 on LP64 and 32 on Windows LLP64; `char` is signed on x86 and unsigned on ARM. `<stdint.h>` at anything serialised, on disk, or on a wire.
-- **`snprintf` with the size, always.** It returns the length that *would* have been written, so `if (n < 0 || (size_t)n >= sizeof buf)` is the truncation check. `strcpy`, `strcat`, `sprintf` and `gets` have no safe call site; `gets` was removed in C11.
+- **`snprintf` with the size, always.** It returns the length that *would* have been written, so `if (n < 0 || (size_t)n >= sizeof buf)` is the truncation check. avoid `strcpy`, `strcat` and `sprintf` in new code because they do not accept a destination capacity; use them only where the required capacity is proven. `gets` was removed in C11.
 - **`memcpy` for disjoint, `memmove` when they may overlap.** Overlapping `memcpy` is UB, not "usually works" — the optimiser turns it into vector moves.
 - **`struct S s = {0};` is free insurance.** A designated or zero initialiser costs nothing at `-O2` and eliminates the entire class of uninitialised-read bugs that MSan exists to find.
-- **`static` for everything file-local, and no `extern` in a `.c`.** A symbol you do not export cannot collide with another translation unit; the linker's `multiple definition` error is always a missing `static` or a definition in a header.
-- **Check `errno` immediately, and retry on `EINTR`.** Any library call may clobber `errno`; read it into a local before the next call. `read`/`write`/`accept` on a signal-interrupted process return `-1`/`EINTR`, which is not an error.
+- **Use internal linkage deliberately.** Give file-private functions and objects `static` where appropriate. `extern` declarations are valid in `.c` files; duplicate external definitions can also arise from definitions in multiple translation units, not only from headers.
+- **Check the return value before reading `errno`.** `errno` is meaningful when the API documents it for the reported failure; save it before calling code that might change it. POSIX `read`/`write`/`accept` can fail with `EINTR` when interrupted, and successful calls can also transfer fewer bytes than requested; retry/loop according to the API contract.
 - **Atomics or a mutex, never `volatile`, for cross-thread flags.** `volatile` gives you no ordering and no atomicity; the compiler may still reorder around it. `<stdatomic.h>` with `memory_order_acquire`/`release` is the only correct answer.
 
 ### Top defects
@@ -1601,9 +1602,11 @@ The waste of time: adding `-O3 -march=native` and hand-inlining small functions 
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://en.cppreference.com/w/c](https://en.cppreference.com/w/c)
+- [ISO C working group (WG14)](https://www.open-std.org/JTC1/SC22/WG14/)
+- [WG14 C23 DIS draft N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf)
+- [C standard project information](https://www.iso.org/standard/82075.html)
 
 ---
 
@@ -2292,8 +2295,8 @@ These are primary documentation entry points, not a claim that every statement a
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm: procedural, OO, generic, functional; static, nominally typed, with templates that are checked at instantiation |
-| Runtime or VM | None beyond a small runtime (libstdc++/libc++, `__cxa_*` for exceptions and RTTI); static initialisers run before `main` |
+| Paradigm / type system | Multi-paradigm: procedural, OO, generic and functional; statically typed, with templates checked as they are instantiated (subject to the standard's rules) |
+| Runtime or VM | Native compilation with implementation-provided startup/runtime support and a selected standard library; no mandatory managed VM |
 | Package and build tool | vcpkg or Conan for dependencies; CMake (+ presets) or Meson for the build; no package manager in the language |
 | Test runner | GoogleTest, Catch2 or doctest, driven by `ctest` |
 | Linter | `clang-tidy` (with `cppcoreguidelines-*`, `bugprone-*`), plus `-Wall -Wextra -Wconversion` |
@@ -2303,7 +2306,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-C++ is statically typed and nominally typed, but its real type system is templates: `std::vector<int>` and `std::vector<float>` are distinct types produced by instantiation, and a template's body is only checked when it is instantiated, which is why template errors arrive as a hundred lines of "required from". Memory is manual in principle and deterministic in practice: destructors run at scope exit, so RAII turns every resource — heap block, file, mutex, socket — into a scoped object, and the language's central discipline is expressing ownership in the type (`unique_ptr`, `shared_ptr`, `T&`, `string_view`) so that the compiler enforces it. There is no memory management strategy imposed: stack, static, arena, reference counting and GC-backed interop all coexist, and value semantics (copy/move) are the default rather than references. Concurrency is library-level — `std::thread`, `std::mutex`, `std::atomic`, `std::async`, and since C++20 coroutines and `std::jthread` — with a memory model that is formally specified and informally ignored by most code. It is built by compiling translation units to objects and linking, with templates instantiated per TU and merged by the linker; the ABI is not standardised, which is why a library built with a different compiler or `-D_GLIBCXX_USE_CXX11_ABI` value will not link. Today it is the language of game engines, browsers, HFT, CAD, ML runtimes, embedded-with-abstraction, and every performance-critical layer under Python.
+C++ is statically typed; class, enumeration and template specializations have distinct type identities. Templates are instantiated according to the language rules when required, and their definitions generally need to be visible at the point of implicit instantiation (with explicit-instantiation and module-based patterns as alternatives). RAII uses object lifetime and destructors to manage resources, but it does not make raw-pointer ownership automatic: express ownership clearly with standard-library types such as `unique_ptr`, `shared_ptr` and containers, and treat references/views as non-owning. The standard does not mandate one memory-management strategy; allocators, arenas, reference counting and managed-runtime interop may all be used. The C++ memory model and concurrency library include threads, mutexes and atomics; `std::jthread` and coroutines were added in C++20. As checked on 2026-12-21, C++23 (ISO/IEC 14882:2024) is the current published ISO C++ standard. C++26 remains in standardization: the first DIS ballot was disapproved and WG21’s 2026-12-15 editors’ report says a revised DIS ballot is planned for later December; do not present C++26 as a published standard. The C++ standard does not define a cross-vendor ABI, so compatibility across compilers, standard libraries, runtime versions and ABI flags must be verified for the actual toolchain; differences may break binary compatibility but do not mean every cross-compiler library will inevitably fail to link.
 
 ### Project structure
 
@@ -2400,8 +2403,8 @@ gdb -q ./build/app        # or: lldb ./build/app
 |---|---|---|
 | Dangling `string_view`/`span`/reference to a temporary | garbage or crash at an unrelated call site | own the data, or return by value; GCC's `-Wdangling-reference` catches some cases |
 | Iterator invalidation | crash after `push_back`/`insert`/`erase` in a loop | `reserve` up front; index; `std::erase_if` or erase-remove |
-| Use after move | empty string or vector, silently | never touch a moved-from object beyond assign/destroy |
-| Missing virtual destructor | derived destructor never runs; leak or UB | `virtual ~Base() = default;` |
+| Invalid assumptions about moved-from state | Code assumes a moved-from container/string is empty or retains particular contents | Treat its state as valid but unspecified; only use operations whose preconditions you can satisfy, or assign a new value before relying on contents |
+| Missing virtual destructor | deleting a derived object through a base pointer with a non-virtual destructor has undefined behavior | `virtual ~Base() = default;` when deleting polymorphically through the base |
 | Object slicing | derived behaviour vanishes on pass-by-value | take by reference or pointer; make the base abstract |
 | Raw `new`/`delete` mismatch (`new[]` with `delete`) | heap corruption, ASan `alloc-dealloc-mismatch` | `make_unique`, `make_shared`, containers |
 | `shared_ptr` cycle | memory never freed; `weak_ptr` fix | `weak_ptr` for back edges, `unique_ptr` for trees |
@@ -2412,14 +2415,14 @@ gdb -q ./build/app        # or: lldb ./build/app
 | Exception escaping a destructor | `terminate called` — immediate abort | destructors `noexcept`; catch and log inside |
 | ODR violation: a non-`inline` definition in a header | `multiple definition` at link, or two behaviours at runtime | `inline`/`constexpr`, or move the definition to a `.cpp` |
 | `std::endl` in a loop | a flush syscall per line | `'\n'`; flush once at the end |
-| Accidentally copying a large object | O(n) copies, 10x slowdown | `const&`, move, `std::move` at the last use |
+| Accidentally copying a large object | Avoidable O(n) work or memory traffic on a hot path | Pass by `const&` when ownership is not needed; move when transferring ownership, after checking semantics and measurements |
 | `auto` deducing a copy from a proxy (e.g. `vector<bool>`) | dangling reference, or a copy where you expected a ref | `auto&` / `auto&&` when binding to a returned reference |
 | Uncaught template error wall | 200 lines for one wrong argument | read the first `required from` line; add a concept |
 | Static initialisation order fiasco | crash before `main`, or a half-built global | function-local statics (`Meyers singleton`), not globals |
 
 ### Debugging
 
-Build with `-g -O0` for stepping and `-g -O2` when the bug only appears optimised — that means UB or a data race, so switch to ASan/UBSan/TSan rather than reading assembly. In `gdb`, use `bt full` for locals at every frame, `p *ptr`, `watch -l obj.member` for a single field, and `catch throw` to stop at the `throw` site rather than the `catch` — by the time an exception is caught, the stack that caused it is gone.
+Build with `-g -O0` for stepping and `-g -O2` when the bug only appears optimised. Optimisation-sensitive behaviour can expose undefined behaviour, uninitialised data, data races or invalid assumptions; it is a diagnostic clue, not proof of one specific cause. Use ASan/UBSan/TSan where applicable, and inspect generated code when needed. In `gdb`, use `bt full` for locals at every frame, `p *ptr`, `watch -l obj.member` for a single field, and `catch throw` to stop at the `throw` site rather than the `catch` — by the time an exception is caught, the stack that caused it is gone.
 
 A C++ stack trace is read from the caller inward: `std::vector::operator[]` at frame 0 tells you nothing, and the frame that called it (frame 1, printed directly below) is your bug. A trace that ends in `std::terminate` means an exception escaped a `noexcept` context (a destructor, a move constructor, a thread entry point) — the real error message is in `what()` on the exception, and with `catch throw` you see it before unwinding.
 
@@ -2470,7 +2473,7 @@ Measure with `perf record -g` for the hot function, then `perf stat` to classify
 4. **Cut allocations.** Arena/`std::pmr::monotonic_buffer_resource` for a request-scoped graph; a pool for fixed-size nodes; `small_vector`-style inline storage for the common small case.
 5. **Avoid `shared_ptr` in hot paths.** Its refcount is atomic; copying one is a locked read-modify-write and a cache-line bounce across cores. `unique_ptr` or a raw borrowed pointer is free.
 6. **`-O2` with `-flto`, then PGO.** `-O3` mainly helps vectorisable loops and can hurt I-cache. `-fprofile-use` after a representative run often beats `-O3` on branchy code.
-7. **`std::string` and `std::function` costs.** SSO covers short strings (about 15 chars on libstdc++, 22 on libc++); a `std::function` may allocate and always indirects — a template parameter or a plain function pointer is faster.
+7. **`std::string` and `std::function` costs.** SSO covers short strings (about 15 chars on libstdc++, 22 on libc++); a `std::function` may allocate depending on its target and implementation, and invocation uses type-erased dispatch. A template parameter or function pointer may be faster in a hot path; benchmark the real workload.
 8. **Batch I/O and avoid `std::endl`.** A single flush at the end; `std::ios::sync_with_stdio(false)` if you must use iostreams at all.
 
 The waste of time: rewriting a hot loop with manual `SIMD` intrinsics, or reaching for `-Ofast`/`-ffast-math`, before `perf` shows the loop is compute-bound. On typical C++ business logic the loop is memory-bound, the intrinsics change nothing, and `-ffast-math` silently breaks NaN comparisons and reproducibility. Equally wasted: `reserve()` on a vector that is built once and never grown again.
@@ -2503,9 +2506,11 @@ The waste of time: rewriting a hot loop with manual `SIMD` intrinsics, or reachi
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://en.cppreference.com/w/cpp](https://en.cppreference.com/w/cpp)
+- [ISO C++ standard status — current published standard](https://isocpp.org/std/the-Standard)
+- [WG21 2026-12-15 editors’ report N5071 — C++26 DIS status](https://www9.open-std.org/JTC1/SC22/WG21/docs/papers/2026/n5071.html)
+- [WG21 papers and working drafts](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/)
 
 ---
 
@@ -2758,7 +2763,7 @@ These are primary documentation entry points, not a claim that every statement a
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Static, nominally typed, class-based OO with functional features; classes, structs, records, generics, nullable reference types |
-| Runtime or VM | CLR (CoreCLR) on .NET 10 LTS; Mono/WASM for browser, NativeAOT for self-contained native binaries |
+| Runtime or VM | .NET 11 is GA as checked on 2026-12-21; C# 15 is its default language version; CoreCLR is the principal managed runtime, with other runtimes/AOT options for supported targets |
 | Package and build tool | NuGet + MSBuild, driven by the `dotnet` CLI |
 | Test runner | xUnit, NUnit or MSTest through `dotnet test` (VSTest or Microsoft.Testing.Platform) |
 | Linter | Roslyn analyzers — CAxxxx built in, plus StyleCop/IDExxxx; surfaced by `dotnet build` and `dotnet format analyzers` |
@@ -2768,7 +2773,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-C# is statically typed and nominally typed: a type's identity is its declared name, not its shape, and generics are reified by the runtime so `List<int>` and `List<string>` are distinct types with real metadata. Memory is managed by a generational, compacting, tracing GC; `class` instances live on the heap behind references, `struct` and `record struct` values live inline, and the difference between the two is the single largest lever on allocation cost. Concurrency is built on `Task`/`async`-`await` (a compiler-generated state machine over a thread-pool scheduler), plus `IAsyncEnumerable<T>` for streaming and the TPL Dataflow/Channels libraries for pipelines; there is no green-thread runtime, so blocking a thread-pool thread is a real capacity loss. Build and run is `dotnet build` then `dotnet run` over MSBuild and NuGet, with `dotnet publish` producing a framework-dependent, self-contained, single-file or AOT artifact. Today it is the mainstream language for ASP.NET Core web APIs and services, Azure and enterprise backends, Unity and Godot games, MAUI and WPF/WinForms desktop, and cross-platform CLI tooling.
+C# is statically and nominally typed, and CLR generics retain runtime type information; value-type and reference-type generic instantiations have distinct runtime behavior. The runtime uses a generational garbage collector, but storage location is contextual: a value-type field can be stored inline within its containing object or array, a local may be kept in registers or on the stack, and boxing can place a value inside an object on the managed heap. Do not treat “struct lives inline” as a universal storage guarantee. `Task` and `async`/`await` provide asynchronous control flow. Historically the compiler lowered async methods to state machines and continuations were scheduled through awaiters, synchronization contexts or task schedulers. .NET 11 introduces Runtime Async as a preview feature; .NET 11 runtime/base libraries are built with it enabled, while project opt-in/out and target-framework settings can change the generated execution model. Do not infer that every project targeting an earlier framework uses Runtime Async. An async method does not imply that I/O occupies a thread-pool thread for its entire wait. Blocking thread-pool threads can still reduce throughput or cause starvation. `dotnet build`, `dotnet run` and `dotnet publish` are standard SDK workflows; publish output varies by framework-dependent, self-contained, single-file and NativeAOT options. As checked on 2026-12-21, .NET 11 is GA and C# 15 is the default language version for `net11.0`; .NET 10 remains the LTS release while .NET 11 is STS.
 
 ### Project structure
 
@@ -2853,13 +2858,13 @@ dotnet nuget locals all --clear
 ### Idioms that matter
 
 - Put `<Nullable>enable</Nullable>`, `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, `<AnalysisLevel>latest-recommended</AnalysisLevel>` and `<ImplicitUsings>enable</ImplicitUsings>` in `Directory.Build.props` once. Per-project settings drift; a props file makes the guarantee uniform and reviewable in one diff.
-- `async`/`await` all the way down, and never `.Result`, `.Wait()` or `.GetAwaiter().GetResult()`. Sync-over-async blocks a thread-pool thread that the continuation also needs, which is a deadlock under a synchronization context and starvation under load. Add `ConfigureAwait(false)` on every await in library code (never in UI/app code): a library must not demand the caller's context.
+- `async`/`await` all the way down, and never `.Result`, `.Wait()` or `.GetAwaiter().GetResult()`. Sync-over-async blocks a thread-pool thread that the continuation also needs, which is a deadlock under a synchronization context and starvation under load. In reusable library code, use `ConfigureAwait(false)` on awaits whose continuations do not need the caller's context; UI code that updates UI state generally needs the captured context. Do not apply it mechanically when a custom context or scheduler is part of the contract.
 - `record` and `record struct` for data, `init` setters for immutable construction, `required` members instead of a constructor with eight positional parameters. You get value equality, `with` expressions and a readable `ToString` for free.
 - `decimal` for money, `double` for measurement, `long` for identifiers, `DateTimeOffset` for instants and `DateOnly`/`TimeOnly` for calendar concepts. Each choice removes a defect class rather than a line of code.
 - `ArgumentNullException.ThrowIfNull(x)` and `ArgumentException.ThrowIfNullOrWhiteSpace(s)` at public boundaries, then trust non-null inside. Validation at the edge means the interior does not need defensive checks everywhere.
 - Prefer pattern matching — `switch` expressions, `is not null`, property and list patterns — over casts and chained `if (x is T)`. The compiler checks exhaustiveness on switch expressions over closed hierarchies.
 - LINQ is deferred and re-executed on every enumeration. Call `.ToList()`/`.ToArray()` at the point you cross a boundary (a return, a loop, a second use) and you stop double querying and double materialising.
-- `Span<T>`/`Memory<T>`/`ReadOnlySpan<char>` for parsing and slicing without allocation; `stackalloc` for small, bounded buffers. They are `ref struct`s, so they cannot be stored in fields, boxed, or held across an `await`.
+- `Span<T>`/`Memory<T>`/`ReadOnlySpan<char>` for parsing and slicing without allocation; `stackalloc` for small, bounded buffers. They are `ref struct`s, so they cannot be stored in ordinary class/struct fields or boxed. Since C# 13 they may be used as locals in async methods, but cannot be accessed across an `await` boundary; verify the project language version.
 - `using` declarations for `IDisposable`, `await using` for `IAsyncDisposable`. Disposal must be exception-safe; a manual `try/finally` that you forget once leaks a connection for the process lifetime.
 - Register `HttpClient` through `IHttpClientFactory` and use `IAsyncEnumerable<T>` for streaming responses. A `new HttpClient()` per request exhausts ephemeral ports; a buffered stream blows the memory budget on large payloads.
 - Propagate a `CancellationToken` through every async signature and pass it to `Task.Delay`, EF queries and HTTP calls. Without it a cancelled request keeps burning CPU and database time after the client is gone.
@@ -2883,7 +2888,7 @@ dotnet nuget locals all --clear
 | Culture-sensitive `Parse`/`ToString` | `1,5` parses as 15 in one locale, 1.5 in another; dates silently swap | `CultureInfo.InvariantCulture` for wire/format, `CurrentCulture` for display only |
 | `catch (Exception) { }` or `throw ex;` | Failure invisible in logs, or a stack trace that starts at the handler | Log with the exception object, then `throw;` — never `throw ex;` |
 | Shared `static` mutable state / one `Random` instance | Test bleed between cases; duplicated or corrupt results under concurrency | Scoped services via DI; `Random.Shared` for non-crypto, `RandomNumberGenerator` for crypto |
-| Struct copied by accident | Mutation has no effect, or a large struct copies on every call | `readonly struct`, pass with `in`, or use a class for anything above ~24 bytes |
+| Struct copied by accident | Mutation has no effect, or a large struct copies on every call | Consider `readonly struct`, `in` parameters or a class based on semantics, size and measurements; no universal byte threshold applies |
 | Locking on `this`, `typeof(T)` or a `string` | Deadlock or contention you cannot explain | `private readonly object _gate = new();` or the `System.Threading.Lock` type |
 | `Task.Run` inside an ASP.NET request | Thread-pool hops, lost `HttpContext`, capacity collapse | Await the I/O directly; `Task.Run` is for CPU-bound work off a UI thread |
 
@@ -2934,7 +2939,7 @@ Cost usually sits in four places: allocations driving gen-0 GC (LINQ closures, b
 
 Wins in the order they usually pay:
 
-1. Remove sync-over-async and blocking calls. Throughput on a web workload often doubles before a single allocation is touched.
+1. Remove sync-over-async and blocking calls. Removing blocking waits can improve web throughput substantially in some workloads; quantify the effect under representative load rather than expecting a fixed multiplier.
 2. Kill N+1 queries: project with `.Select(...)` into a DTO, add `.AsNoTracking()` to read paths, and confirm with EF logging that you issue one query.
 3. Materialise once — `.ToList()` at the boundary instead of re-enumerating a deferred query, and `Any()` instead of `Count() > 0`.
 4. Reduce allocations in hot loops: `StringBuilder` or `string.Create` over `+=`, `Span<char>` for parsing, `ArrayPool<T>`/`ObjectPool<T>` for large transient buffers, `CollectionsMarshal`/`FrozenDictionary` for read-mostly lookups.
@@ -2950,11 +2955,11 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 - **Insecure deserialisation.** `BinaryFormatter` (removed/blocked on modern .NET) and Newtonsoft's `TypeNameHandling.All`/`Auto` let an attacker name the type to instantiate, which is remote code execution. Fix: `System.Text.Json` with concrete DTOs; if you must accept polymorphic payloads, use an explicit allow-list discriminator, never `TypeNameHandling`.
 - **SQL injection through string building.** `FromSqlRaw($"... {userInput}")` and `new SqlCommand("... '" + name + "'")` are injectable. Fix: parameterise (`FromSql` with an interpolated `FormattableString`, `SqlParameter`, or LINQ), and treat raw SQL as code that needs review.
 - **Path traversal.** `Path.Combine(root, userInput)` returns the user input unchanged when it is rooted, so `../../etc/passwd` and `/etc/passwd` both escape. Fix: `Path.GetFullPath` then verify the result starts with the canonical root plus a separator, and reject anything else.
-- **Missing or misordered authorization middleware.** `UseAuthorization()` after `MapControllers()`, or a controller with no `[Authorize]`, is an open endpoint. Fix: a global fallback policy requiring authenticated users, `[AllowAnonymous]` as the explicit exception, and `UseAuthentication()` strictly before `UseAuthorization()`.
+- **Missing or misordered authorization middleware.** In an explicitly ordered middleware pipeline, authorization must run before endpoint execution; authentication should precede authorization. Merely mapping controllers is not itself the authorization step, and endpoint protection also depends on endpoint metadata/policies. Fix: configure a fallback policy requiring authenticated users, use `[Authorize]` where appropriate, and make `[AllowAnonymous]` an explicit exception.
 - **Over-posting / mass assignment.** Binding a request body straight to an EF entity lets a caller set `IsAdmin` or `OwnerId`. Fix: separate request DTOs, and map only the fields you intend to accept.
 - **Weak randomness for tokens, reset links and nonces.** `new Random()` and `Guid.NewGuid()` are not cryptographic. Fix: `RandomNumberGenerator.GetBytes(32)`, `RandomNumberGenerator.GetHexString`, and `CryptographicOperations.FixedTimeEquals` for comparisons.
 - **Secrets in `appsettings.json` or source.** Connection strings and API keys committed to git survive in history forever. Fix: `dotnet user-secrets` locally, environment variables or a managed identity/vault in deployment, and `dotnet list package --vulnerable` plus secret scanning in CI.
-- **XXE in XML parsing.** `XmlDocument.Load` and `XDocument.Load(stream)` with default `XmlReaderSettings` can resolve external entities and read local files or SSRF. Fix: `DtdProcessing = DtdProcessing.Prohibit`, `XmlResolver = null`.
+- **Unsafe XML parser configuration.** Current .NET XML reader defaults prohibit DTD processing, and modern framework defaults avoid resolving external resources; do not describe ordinary default `XmlReaderSettings` as XXE-vulnerable. Risk returns if code opts into DTD parsing or supplies an unsafe resolver. For untrusted XML, use an explicitly configured `XmlReader` with `DtdProcessing = Prohibit`, `XmlResolver = null`, and appropriate document-size limits; review any legacy/custom reader separately.
 
 ### Review checklist
 
@@ -2973,9 +2978,13 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://learn.microsoft.com/en-us/dotnet/csharp/](https://learn.microsoft.com/en-us/dotnet/csharp/)
+- [.NET 11 release overview and GA status](https://learn.microsoft.com/en-us/dotnet/core/whats-new)
+- [What’s new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new)
+- [C# language versioning](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning)
+- [Runtime Async on .NET 11](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/runtime-async)
+- [.NET releases and support policy](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)
 
 ---
 
@@ -6396,7 +6405,7 @@ These are primary documentation entry points, not a claim that every statement a
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Nominal, statically typed OO with single inheritance; generics are erased; lambdas and streams give a functional subset |
-| Runtime or VM | JVM (HotSpot) with tiered JIT and generational GC; GraalVM `native-image` for AOT binaries |
+| Runtime or VM | JDK 27 is the latest Java SE release checked on 2026-12-21; JDK 25 is the latest LTS release; JVM implementations include HotSpot |
 | Package and build tool | Maven (`pom.xml`) or Gradle (`build.gradle.kts`), always invoked through the committed `./mvnw` or `./gradlew` |
 | Test runner | JUnit 5 (Jupiter), executed by Maven Surefire/Failsafe or the Gradle `test` task |
 | Linter | Error Prone (compiler plugin), SpotBugs (bytecode), Checkstyle (style rules) |
@@ -6406,7 +6415,9 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-Java is a nominally typed, statically checked language: a type's identity is its fully qualified name, generics exist only at compile time and are erased to `Object` plus casts, and the split between primitives (`int`, `long`, `double`) and boxed references (`Integer`, `Long`, `Double`) is visible in the semantics, not just the syntax. Objects live on a garbage-collected heap; there is no manual free, no destructor you can rely on, and `finalize` is deprecated, so anything holding an OS handle must be `AutoCloseable` and closed explicitly. Concurrency is threads plus `java.util.concurrent` — executors, concurrent collections, `CompletableFuture` — with virtual threads (JDK 21+) making blocking-per-request code affordable; structured concurrency is still a preview API and should not be assumed. Code is compiled by `javac` to class files and packaged into jars, then run on any JVM at or above the bytecode's target version; native compilation via GraalVM trades startup time for build complexity. Today it is the default for large long-lived backends (Spring Boot, Quarkus, Micronaut), Android tooling and build systems, and most of the data-infrastructure ecosystem — Kafka, Hadoop, Elasticsearch, Cassandra all run on it.
+As checked on 2026-12-21, JDK 27 is the current feature release and JDK 25 is the current LTS release. Structured Concurrency remains a seventh-preview API in JDK 27; preview APIs require explicit enablement and may change.
+
+Java is nominally typed and statically checked. Generic type information is partly erased at compile time: a type variable is replaced by its erasure (often its leftmost bound, or `Object` when unbounded), with compiler-inserted casts and bridge methods where needed; it is not accurate to say every generic is simply replaced by `Object`. The distinction between primitives and boxed reference types is part of the language semantics. Objects are garbage-collected; code should release external resources explicitly with `AutoCloseable`/try-with-resources rather than relying on finalization. Concurrency includes platform threads and `java.util.concurrent`; virtual threads are standard since JDK 21 and are aimed at high-throughput workloads with many blocking tasks, not faster CPU execution. In JDK 27, structured concurrency remains a preview API (seventh preview), so production use needs an explicit preview-feature decision and matching runtime/compiler flags. As checked on 2026-12-21, JDK 27 is the latest Java SE release and JDK 25 is the latest LTS release. `javac` compiles to class files whose bytecode target affects the minimum compatible JVM; native-image tooling is an alternative deployment route with its own constraints.
 
 ### Project structure
 
@@ -6617,10 +6628,13 @@ The classic waste of time: microbenchmarking with `System.nanoTime` in a loop, a
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://docs.oracle.com/en/java/](https://docs.oracle.com/en/java/)
-- [https://dev.java/learn/](https://dev.java/learn/)
+- [Oracle Java SE downloads and release status](https://www.oracle.com/java/technologies/downloads/)
+- [JDK 27 migration guide and feature status](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html)
+- [Java 27 virtual threads](https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html)
+- [Java 27 structured concurrency — preview](https://docs.oracle.com/en/java/javase/27/core/structured-concurrency.html)
+- [Java Language Specification, Java SE 27](https://docs.oracle.com/javase/specs/jls/se27/html/index.html)
 
 ---
 
@@ -6632,8 +6646,8 @@ These are primary documentation entry points, not a claim that every statement a
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm (imperative, OO via prototypes, functional); JS is dynamically and weakly typed; TS adds structural static types that are erased at build time |
-| Runtime or VM | V8 (Node.js, Deno, Chrome), SpiderMonkey (Firefox), JavaScriptCore (Safari, Bun); single-threaded event loop plus `Worker` threads |
+| Paradigm / type system | JavaScript is dynamically typed with implicit coercions; TypeScript adds structural static analysis, with most type-only constructs erased from emitted JavaScript |
+| Runtime or VM | Common engines include V8, SpiderMonkey and JavaScriptCore; host environments define event-loop scheduling, with workers/agents available for parallel execution |
 | Package and build tool | `npm` / `pnpm` / `yarn` with a committed lockfile; `tsc` for types, `esbuild`/`tsup`/`vite`/`rollup` for bundling |
 | Test runner | `vitest` (or `jest`); Node's built-in `node --test` with `node:test` + `node:assert` |
 | Linter | `eslint` with `typescript-eslint` (flat `eslint.config.js`); `oxlint` for speed |
@@ -6643,7 +6657,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-JavaScript is dynamically and weakly typed: `number` is an IEEE-754 float64 (so all integers are safe only up to 2^53-1), objects are mutable dictionaries with a prototype chain, and `undefined`/`null` are distinct values that mean different things. TypeScript adds a structural type system on top and erases it entirely at compile time — types protect you only where a value's shape is actually known statically, so every JSON payload, env var, HTTP header and `localStorage` read needs runtime validation regardless of how the types look. Memory is managed by a generational, incremental mark-and-sweep collector; there is no `delete`-based free and no finaliser you should rely on. Concurrency is one event loop with a microtask queue (promises) drained before the macrotask queue (timers, I/O callbacks), which is why `await` yields and why anything can change across an await; CPU work has to go to `worker_threads` or a child process. Code is built by transpiling/bundling for browsers or running directly on Node/Deno/Bun, and it is used today for essentially all browser UI, most server-side APIs in the Node ecosystem, CLIs, build tooling, edge/serverless functions and desktop apps via Electron/Tauri.
+JavaScript is dynamically typed and performs implicit coercions in operations such as `+` and equality comparisons. For the `Number` type, values use IEEE-754 binary64; integers are exactly represented only through `Number.MAX_SAFE_INTEGER` (2^53−1) and its negative counterpart, while `BigInt` represents integers of arbitrary precision subject to implementation limits. Objects are property collections with prototype-based inheritance, not simply dictionaries; `undefined` and `null` are distinct values. TypeScript provides a structural static type system. Type annotations, interfaces and type aliases are erased from emitted JavaScript, but some TypeScript constructs (for example enums or namespaces, depending on compiler settings) can emit runtime code; no TypeScript type annotation validates untrusted input at runtime. Garbage-collection strategy is engine-specific, so application code must not rely on deterministic finalization. ECMAScript Jobs and Promise jobs are scheduled by the host; browsers and Node.js define broader event-loop/task behavior, so a universal “microtasks always before macrotasks” simplification is unsafe. CPU-heavy work can be moved to browser Web Workers, Node.js `worker_threads`, or child processes as appropriate. JavaScript runs in browsers and server/desktop/tooling environments; choose the runtime and build pipeline for the target host.
 
 ### Project structure
 
@@ -6849,10 +6863,12 @@ The waste of time: micro-optimising `for` loops versus `forEach`, caching `array
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://developer.mozilla.org/en-US/docs/Web/JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-- [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/)
+- [ECMAScript 2027 current draft specification (2026-12-17 snapshot)](https://tc39.es/ecma262/)
+- [TypeScript handbook — erased types and runtime behavior](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html)
+- [TypeScript 7.1.2 official release](https://github.com/microsoft/TypeScript/releases/tag/v7.1.2)
+- [TypeScript everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
 
 ---
 
@@ -10280,7 +10296,7 @@ These are primary documentation entry points, not a claim that every statement a
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Multi-paradigm (imperative, OO, functional); dynamic and strongly typed; gradual static typing via PEP 484 annotations checked by mypy/pyright |
-| Runtime or VM | CPython — compiles to bytecode, runs on a stack VM; PyPy (JIT), GraalPy, MicroPython are alternatives |
+| Runtime or VM | CPython 3.15.3 is the latest stable release checked on 2026-12-21; CPython compiles to bytecode, with PyPy, GraalPy and MicroPython as alternative implementations |
 | Package and build tool | `pip` + `venv`; `uv` or `poetry` for lockfiles; `python -m build` with hatchling/setuptools backend; `twine` to upload |
 | Test runner | `pytest` (stdlib `unittest` still works); `pytest-cov` for coverage, `hypothesis` for property tests |
 | Linter | `ruff check` (replaces flake8, pyflakes, isort, pyupgrade, bugbear); `pylint` for the stricter house style |
@@ -10290,7 +10306,7 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-Python is a dynamically and strongly typed, garbage-collected language: objects live on the heap, names are bindings to references, and `str`, `bytes`, `tuple` and `frozenset` are immutable while `list`, `dict` and `set` are not. Types are erased at runtime — an annotation is metadata for `mypy`/`pyright` and for `dataclasses`/`pydantic`, never an enforcement mechanism, so anything crossing a process boundary still needs runtime validation. CPython's reference-counting GC frees immediately on the last drop and a generational cycle collector sweeps the rest, which is why destructors are mostly prompt but not guaranteed. Concurrency is three separate tools: `threading` (real parallelism only for I/O and C extensions that release the GIL), `multiprocessing`/`concurrent.futures.ProcessPoolExecutor` (real CPU parallelism, at the cost of pickling), and `asyncio` (single-threaded cooperative concurrency for many sockets). Python 3.13 ships an optional free-threaded build (PEP 703) and an experimental JIT, but the default build still has the GIL, so "just use threads for CPU work" remains wrong. It is built by packaging into a wheel or sdist and installed into a virtual environment; it is run today as the default language for data/ML pipelines, backend APIs (FastAPI, Django, Flask), automation and glue, and increasingly as the orchestration layer in front of native code.
+Python is a dynamically and strongly typed, garbage-collected language: names are bindings to objects, and `str`, `bytes`, `tuple` and `frozenset` are immutable while `list`, `dict` and `set` are mutable. Type annotations remain introspectable at runtime; they are not automatic runtime validation, although static checkers such as mypy and pyright can analyse them and libraries may interpret them. From Python 3.14, annotation scopes are lazily evaluated, so introspection can itself trigger evaluation. In the traditional GIL-enabled CPython build, reference counting usually deallocates an object when its count reaches zero, while cyclic garbage collection handles unreachable reference cycles; this is an implementation detail, not a language-wide destruction guarantee. Concurrency choices include `threading`, process-based parallelism such as `ProcessPoolExecutor`, and cooperative asynchronous I/O with `asyncio`. CPython has provided optional free-threaded builds since 3.13; extension modules that are not marked compatible can re-enable the GIL, so verify the whole dependency stack before assuming parallel CPU speed-up. As checked on 2026-12-21, Python 3.15.3 is the latest stable maintenance release. Packaging commonly produces wheels or source distributions installed into virtual environments; the best deployment layout depends on the application and its dependencies.
 
 ### Project structure
 
@@ -10312,12 +10328,12 @@ repo/
         db.py              the only place that knows SQL
         http.py            the only place that knows a vendor SDK
   tests/
-    conftest.py            fixtures; the one file pytest always loads first
+    conftest.py            pytest fixtures/hooks discovered for the relevant test tree
     test_models.py         mirrors src/ layout one-to-one
     integration/           marked slow, excluded from the default run
   scripts/
     dev.sh                 local entry points, not importable code
-  .venv/                   virtualenv — never committed, never activated in CI
+  .venv/                   virtualenv — never committed; created/used explicitly in local and CI workflows
   Dockerfile
 ```
 
@@ -10375,8 +10391,8 @@ py-spy record -o profile.svg --pid 1234 --duration 30
 - Never write `def f(items=[])`. Default arguments are evaluated once at function definition, so the list is shared across every call. Use `def f(items=None): items = [] if items is None else items`.
 - Bind loop variables in closures: `[lambda i=i: i for i in range(3)]`. Lambdas close over the variable, not its value, so an unbound comprehension returns the last element three times.
 - `with` for every resource — files, sockets, locks, DB sessions, temp dirs. `contextlib.ExitStack` when the number of resources is dynamic.
-- EAFP for the expected-miss path (`try: d[k] except KeyError:`), LBYL when the check is cheap and the exception is expensive. Never raise and catch inside the same loop body as control flow — that is a 10–50× slowdown and hides real errors.
-- `dataclass(frozen=True, slots=True)` for value objects: free `__eq__`/`__repr__`, hashable, immutable, and no per-instance `__dict__`. `NamedTuple` when you need tuple unpacking; plain `dict` only for genuinely ad-hoc records.
+- EAFP for the expected-miss path (`try: d[k] except KeyError:`), LBYL when the check is cheap and the exception is expensive. Avoid using exceptions as routine loop control when a direct condition is clearer. Raising/catching can be materially more expensive on a hot path, but the cost depends on the runtime, exception path and workload; measure rather than relying on a fixed multiplier.
+- `dataclass(frozen=True, slots=True)` for value objects: generated `__eq__`/`__repr__`, frozen attribute assignment and no per-instance `__dict__`; a generated hash is available when the dataclass rules allow it and its fields are hashable. `NamedTuple` when you need tuple unpacking; plain `dict` only for genuinely ad-hoc records.
 - `pathlib.Path` everywhere: `Path(root) / "sub" / "f.txt"`, `.read_text(encoding="utf-8")`, `.with_suffix(".json")`. `os.path` string concatenation is where Windows separators and double slashes come from.
 - `collections` before hand-rolled code: `defaultdict(list)`, `Counter`, `deque` for both-end queues, `OrderedDict.move_to_end` for LRU, `ChainMap` for layered config.
 - `"".join(parts)`, never `s += x` in a loop. CPython's in-place `+=` optimisation is an implementation detail, not a guarantee, and it does not apply across function boundaries.
@@ -10447,18 +10463,18 @@ The three tells: (1) a hang with no output and no CPU is a lock, a socket withou
 
 ### Performance
 
-Where the cost usually is: (1) I/O — network round trips and per-row database queries dominate almost every Python service; (2) interpreter overhead in tight loops, roughly 50–100 ns per bytecode-level operation, so a million-iteration Python loop over numbers costs seconds where numpy costs milliseconds; (3) allocation and GC churn from building large intermediate lists; (4) import time at cold start, which matters for serverless and CLI latency.
+Where the cost often is: (1) I/O — network round trips and per-row database queries can dominate service latency; (2) interpreter overhead in tight loops, which can make vectorised NumPy operations much faster for suitable numeric workloads; (3) allocation and GC churn from building large intermediate lists; (4) import time at cold start, which matters for serverless and CLI latency. The proportions vary by workload; profile before drawing conclusions.
 
 Measure first: `py-spy top --pid` on a live process (no code change, no restart, production-safe), or `cProfile -s cumtime` for a repeatable run — read *cumtime* for where wall time goes and *tottime* for where the interpreter actually is. For memory, `tracemalloc` snapshots or `memray run` + `memray flamegraph`. Never optimise from reading the code.
 
-Wins, in order: (1) eliminate the N+1 query — this is usually 80% of the latency and needs no micro-optimisation; (2) add a cache in front of a pure, expensive function (`functools.lru_cache`/`cache`, or a real cache for cross-process); (3) batch I/O — one `executemany` instead of N inserts, one HTTP call instead of N; (4) swap a linear scan for a `set`/`dict` membership test, turning O(n²) into O(n); (5) move number crunching to numpy/pandas or a native library instead of a Python loop; (6) for genuine CPU-bound Python, use `ProcessPoolExecutor` — threads will not help under the GIL; (7) only then look at `__slots__`, local-variable hoisting, or `functools.partial` binding.
+Wins to investigate first: (1) identify and eliminate N+1 queries when present; (2) add a cache in front of a pure, expensive function (`functools.lru_cache`/`cache`, or a real cache for cross-process); (3) batch I/O — one `executemany` instead of N inserts, one HTTP call instead of N; (4) swap a linear scan for a `set`/`dict` membership test, turning O(n²) into O(n); (5) move number crunching to numpy/pandas or a native library instead of a Python loop; (6) for genuine CPU-bound Python, use `ProcessPoolExecutor` — threads will not help under the GIL; (7) only then look at `__slots__`, local-variable hoisting, or `functools.partial` binding.
 
-The waste of time: micro-optimising a function that runs once, and rewriting comprehensions as `map`/`filter` with lambdas. Comprehensions are already faster than an equivalent `for` loop with `.append`, and `map` with a Python-level lambda is slower than the comprehension. Equally wasteful is `__slots__` on objects you create a few thousand times — it costs readability and pays nothing until the profiler says allocation is the hotspot.
+The waste of time: micro-optimising a function that runs once, and rewriting comprehensions as `map`/`filter` with lambdas. Comprehensions are often faster than an equivalent `for` loop with `.append`, and `map` with a Python-level lambda often loses that advantage; confirm with a benchmark for the target interpreter and data shape. Equally wasteful is `__slots__` on objects you create a few thousand times — it costs readability and pays nothing until the profiler says allocation is the hotspot.
 
 ### Security
 
 - **Deserialisation of untrusted data.** `pickle.loads`, `yaml.load` without `Loader=SafeLoader`, and `torch.load` on an attacker-supplied file are remote code execution, not parsing. Fix: `json` for data interchange, `yaml.safe_load`, `torch.load(weights_only=True)`, and a signature check on any model artefact.
-- **SQL built by string formatting.** `f"SELECT * FROM t WHERE id = {user_id}"` is injectable; `cursor.execute("... %s", (x,))` is not, because the driver escapes it. Fix: always parameterise; for identifiers (table/column names) use an allow-list, since they cannot be bound.
+- **SQL built by string formatting.** `f"SELECT * FROM t WHERE id = {user_id}"` is injectable; `cursor.execute("... WHERE id = %s", (x,))` is safe when `%s` is the driver's documented parameter marker and values are passed separately; the driver binds them according to its API rather than treating them as SQL text. Fix: use the correct parameter style for the chosen driver; allow-list identifiers (table/column names), since values cannot be used as identifiers.
 - **`eval`, `exec`, `compile` on input.** Also `os.system` and `subprocess.run(..., shell=True)` with a user-controlled string, which is shell injection. Fix: `subprocess.run([...], shell=False)` with an argument list; a `ast.literal_eval` for the narrow "parse a literal" case; never `eval`.
 - **`random` used for anything security-relevant.** `random` is a Mersenne Twister with a predictable state — tokens, password resets, session IDs generated with it are forgeable. Fix: `secrets.token_urlsafe(32)`, `secrets.compare_digest` for constant-time comparison.
 - **Weak password hashing.** `hashlib.md5`/`sha256` on passwords, even salted, is brute-forceable on a GPU. Fix: `argon2-cffi`, `bcrypt`, or `hashlib.scrypt` with tuned parameters, and rehash on login when parameters change.
@@ -10483,9 +10499,12 @@ The waste of time: micro-optimising a function that runs once, and rewriting com
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://docs.python.org/3/](https://docs.python.org/3/)
+- [Python 3.15.3 release](https://www.python.org/downloads/release/python-3153/)
+- [Python 3.15 language and library documentation](https://docs.python.org/3.15/)
+- [Free-threaded CPython](https://docs.python.org/3.15/howto/free-threading-python.html)
+- [Execution model and lazy annotations](https://docs.python.org/3.15/reference/executionmodel.html)
 
 ---
 
@@ -10988,8 +11007,8 @@ These are primary documentation entry points, not a claim that every statement a
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm, systems; statically typed with full inference, affine type system (ownership), traits and generics instead of inheritance, no null and no exceptions |
-| Runtime or VM | None — compiles to a native binary via LLVM; no GC, deterministic `Drop`; `tokio`/`async-std` are libraries, not a runtime you must adopt |
+| Paradigm / type system | Multi-paradigm, systems; statically typed with full inference, ownership and borrowing, traits and generics rather than class inheritance; `Option` models absence and `Result` models recoverable errors |
+| Runtime or VM | Native compilation; no mandatory tracing GC or built-in async executor. Standard-library, panic, allocator and target support still affect execution |
 | Package and build tool | `cargo` + crates.io; `Cargo.toml` for intent, `Cargo.lock` for the resolved graph; `rustup` manages toolchains and targets |
 | Test runner | Built-in `cargo test` (libtest) — unit, integration and doc tests; `cargo nextest` for parallelism and better output; `criterion` for benchmarks |
 | Linter | `cargo clippy -- -D warnings` (rust-clippy ships with the toolchain); `cargo udeps` for unused deps |
@@ -10999,7 +11018,9 @@ These are primary documentation entry points, not a claim that every statement a
 
 ### Snapshot
 
-Rust is statically typed with whole-function type inference, and its defining feature is an affine type system: every value has exactly one owner, moves are destructive, and borrows are checked for aliasing (`&T` shared XOR `&mut T` exclusive) at compile time. Memory is reclaimed deterministically when the owner goes out of scope via `Drop` — there is no garbage collector and no runtime, which is why Rust binaries start fast and have predictable latency. Errors are values: `Option<T>` for absence and `Result<T, E>` for failure, both `#[must_use]`, with `?` for propagation; panics are for bugs, not for expected failures. Concurrency is enforced by the same type system — `Send`/`Sync` are auto traits that make a data race a compile error, so `Arc<Mutex<T>>` and channels are the two default shapes, and `async` is a zero-cost state machine driven by an executor you choose. `unsafe` is a scoped, auditable escape hatch with a documented contract, not a mode you switch on. It is built with `cargo build --release` into a single static-ish binary and run directly, and it is used today for infrastructure and databases, embedded and kernel work, CLI tools, WebAssembly, and the performance-critical cores of Python/Node/Ruby services via FFI.
+As checked on 2026-12-21, the latest stable Rust release is 1.100.1 (2026-11-27). The language and compiler are updated independently of the crate ecosystem; pin toolchains in `rust-toolchain.toml` when reproducibility matters.
+
+Rust is statically typed with inference and an ownership-and-borrowing system checked by the compiler. A value normally has one owner, but shared ownership is available through types such as `Rc<T>` and `Arc<T>`; moves transfer ownership, while borrowing permits references under lifetime and aliasing rules (in safe code, multiple shared references or one mutable reference to the same data at a time). Values with destructors are dropped when their owning scope ends, but Rust does not require a tracing garbage collector or a particular async executor; `Rc`/`Arc`, standard-library facilities, panic support and target-specific runtime support still affect program behavior and size. `Option<T>` represents absence and `Result<T, E>` represents recoverable success or failure; `?` propagates compatible errors, while panics are generally for violated invariants or unrecoverable conditions. `Send` and `Sync` express whether values may be transferred between threads or shared across threads; safe Rust uses these traits to prevent data races, but `unsafe` code can still violate memory-safety contracts if it is unsound. An `async fn` creates a future that must be polled by an executor; it is not automatically run on a thread. `unsafe` marks operations whose safety obligations the programmer must uphold. `cargo build --release` builds the selected target, but the output is not necessarily a single statically linked binary: linkage and required runtime components depend on target and build configuration.
 
 ### Project structure
 
@@ -11096,7 +11117,7 @@ cargo +nightly miri test              # UB detection; needs `rustup +nightly com
 - Take `&str` and `&[T]` in parameters, own `String` and `Vec<T>` in structs. `&str` accepts `&String` via deref coercion, so the reverse signature forces every caller to allocate.
 - Reach for `.clone()` only when the ownership model genuinely needs a copy. A clone that exists to silence the borrow checker usually means a struct owns data it should borrow, or a function borrows for longer than it uses.
 - `match` must be exhaustive, and that is the point: adding an enum variant should break compilation everywhere it matters. Use `if let` / `let ... else` for the single-arm case, and `#[non_exhaustive]` on public enums you intend to extend.
-- Prefer iterators to index loops: `.iter().map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`, `.enumerate`. They compile to the same or better code as a hand-written loop and eliminate the bounds check.
+- Prefer iterators to index loops: `.iter().map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`, `.enumerate`. They are often optimised effectively, but neither equal performance nor bounds-check elimination is guaranteed. Prefer the clearest expression, then benchmark and inspect generated code for proven hot paths.
 - Derive the boring traits: `#[derive(Debug, Clone, PartialEq, Eq, Hash)]`. `Debug` is not optional — it is what makes `unwrap`, `assert_eq!` and test failures readable.
 - Newtype your IDs: `struct UserId(u64)` and `struct OrderId(u64)` make a swapped argument a compile error, which is the cheapest bug class to eliminate. Same for units: `struct Millis(u64)`.
 - `Vec::with_capacity(n)` when the size is known; reuse a buffer across iterations (`buf.clear()`) instead of allocating per iteration.
@@ -11204,10 +11225,12 @@ The waste of time: turning on LTO, `codegen-units = 1` and `panic = "abort"` bef
 
 ### Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://doc.rust-lang.org/book/](https://doc.rust-lang.org/book/)
-- [https://doc.rust-lang.org/reference/](https://doc.rust-lang.org/reference/)
+- [The Rust Programming Language — ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+- [The Rust Reference — stable](https://doc.rust-lang.org/stable/reference/)
+- [Rust Reference — special types and traits (`Send` / `Sync`)](https://doc.rust-lang.org/stable/reference/special-types-and-traits.html)
+- [Rust Reference — undefined behavior and `unsafe`](https://doc.rust-lang.org/stable/reference/behavior-considered-undefined.html)
 
 ---
 

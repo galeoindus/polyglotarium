@@ -21,7 +21,7 @@
       <img src="../assets/mark.svg" alt="" width="30" height="30">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/" class="on">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/" class="on">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
@@ -41,7 +41,7 @@
         <label for="playCode">Code</label>
         <select id="playExample" aria-label="Load an example"></select>
       </div>
-      <textarea id="playCode" spellcheck="false" placeholder="paste code here"></textarea>
+      <textarea id="playCode" aria-label="Sutra source code" spellcheck="false" placeholder="paste code here"></textarea>
       <div class="pane-foot">
         <label class="muted" for="playLang" style="font-size:12px">Language</label>
         <select id="playLang" aria-label="Language"><option value="">any</option><option value="abap">ABAP</option><option value="actionscript">ActionScript</option><option value="ada">Ada</option><option value="assembly-x86-64">Assembly (x86-64)</option><option value="ballerina">Ballerina</option><option value="bash-shell">Bash / Shell</option><option value="c">C</option><option value="csharp-dotnet">C# / .NET</option><option value="cpp">C++</option><option value="clojure">Clojure</option><option value="cobol">COBOL</option><option value="coffeescript">CoffeeScript</option><option value="crystal">Crystal</option><option value="cuda-opencl">CUDA / OpenCL</option><option value="d-lang">D</option><option value="dart-flutter">Dart / Flutter</option><option value="elixir">Elixir</option><option value="elm">Elm</option><option value="erlang">Erlang</option><option value="fsharp">F#</option><option value="forth">Forth</option><option value="fortran">Fortran</option><option value="gleam">Gleam</option><option value="go">Go</option><option value="groovy-gradle">Groovy / Gradle</option><option value="haskell">Haskell</option><option value="haxe">Haxe</option><option value="html-css">HTML / CSS</option><option value="java">Java</option><option value="javascript-typescript">JavaScript / TypeScript</option><option value="julia">Julia</option><option value="kotlin">Kotlin</option><option value="lisp-scheme-racket">Lisp / Scheme / Racket</option><option value="lua">Lua</option><option value="matlab-octave">MATLAB / Octave</option><option value="mojo">Mojo</option><option value="nim">Nim</option><option value="objective-c">Objective-C</option><option value="ocaml">OCaml</option><option value="odin">Odin</option><option value="pascal-delphi">Pascal / Delphi</option><option value="perl">Perl</option><option value="php">PHP</option><option value="powershell">PowerShell</option><option value="prolog">Prolog</option><option value="python">Python</option><option value="r">R</option><option value="ruby">Ruby</option><option value="rust">Rust</option><option value="sas">SAS</option><option value="scala">Scala</option><option value="smalltalk">Smalltalk</option><option value="solidity">Solidity</option><option value="sql">SQL</option><option value="swift">Swift</option><option value="tcl-awk-sed">Tcl / AWK / sed</option><option value="vala">Vala</option><option value="vbnet">VB.NET</option><option value="verilog-vhdl">Verilog / VHDL</option><option value="zig">Zig</option></select>
@@ -52,7 +52,7 @@
         <label for="playRuleText">Rule</label>
         <select id="playRule" aria-label="Pick a rule"></select>
       </div>
-      <textarea id="playRuleText" spellcheck="false" placeholder="rule name { … }"></textarea>
+      <textarea id="playRuleText" aria-label="Sutra rule definition" spellcheck="false" placeholder="rule name { … }"></textarea>
       <p class="pane-foot muted" id="playRuleMeta" style="font-size:12.5px"></p>
     </div>
     <div class="play-pane">
@@ -74,7 +74,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

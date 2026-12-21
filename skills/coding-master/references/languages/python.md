@@ -5,7 +5,7 @@
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Multi-paradigm (imperative, OO, functional); dynamic and strongly typed; gradual static typing via PEP 484 annotations checked by mypy/pyright |
-| Runtime or VM | CPython — compiles to bytecode, runs on a stack VM; PyPy (JIT), GraalPy, MicroPython are alternatives |
+| Runtime or VM | CPython 3.15.3 is the latest stable release checked on 2026-12-21; CPython compiles to bytecode, with PyPy, GraalPy and MicroPython as alternative implementations |
 | Package and build tool | `pip` + `venv`; `uv` or `poetry` for lockfiles; `python -m build` with hatchling/setuptools backend; `twine` to upload |
 | Test runner | `pytest` (stdlib `unittest` still works); `pytest-cov` for coverage, `hypothesis` for property tests |
 | Linter | `ruff check` (replaces flake8, pyflakes, isort, pyupgrade, bugbear); `pylint` for the stricter house style |
@@ -15,7 +15,7 @@
 
 ## Snapshot
 
-Python is a dynamically and strongly typed, garbage-collected language: objects live on the heap, names are bindings to references, and `str`, `bytes`, `tuple` and `frozenset` are immutable while `list`, `dict` and `set` are not. Types are erased at runtime — an annotation is metadata for `mypy`/`pyright` and for `dataclasses`/`pydantic`, never an enforcement mechanism, so anything crossing a process boundary still needs runtime validation. CPython's reference-counting GC frees immediately on the last drop and a generational cycle collector sweeps the rest, which is why destructors are mostly prompt but not guaranteed. Concurrency is three separate tools: `threading` (real parallelism only for I/O and C extensions that release the GIL), `multiprocessing`/`concurrent.futures.ProcessPoolExecutor` (real CPU parallelism, at the cost of pickling), and `asyncio` (single-threaded cooperative concurrency for many sockets). Python 3.13 ships an optional free-threaded build (PEP 703) and an experimental JIT, but the default build still has the GIL, so "just use threads for CPU work" remains wrong. It is built by packaging into a wheel or sdist and installed into a virtual environment; it is run today as the default language for data/ML pipelines, backend APIs (FastAPI, Django, Flask), automation and glue, and increasingly as the orchestration layer in front of native code.
+Python is a dynamically and strongly typed, garbage-collected language: names are bindings to objects, and `str`, `bytes`, `tuple` and `frozenset` are immutable while `list`, `dict` and `set` are mutable. Type annotations remain introspectable at runtime; they are not automatic runtime validation, although static checkers such as mypy and pyright can analyse them and libraries may interpret them. From Python 3.14, annotation scopes are lazily evaluated, so introspection can itself trigger evaluation. In the traditional GIL-enabled CPython build, reference counting usually deallocates an object when its count reaches zero, while cyclic garbage collection handles unreachable reference cycles; this is an implementation detail, not a language-wide destruction guarantee. Concurrency choices include `threading`, process-based parallelism such as `ProcessPoolExecutor`, and cooperative asynchronous I/O with `asyncio`. CPython has provided optional free-threaded builds since 3.13; extension modules that are not marked compatible can re-enable the GIL, so verify the whole dependency stack before assuming parallel CPU speed-up. As checked on 2026-12-21, Python 3.15.3 is the latest stable maintenance release. Packaging commonly produces wheels or source distributions installed into virtual environments; the best deployment layout depends on the application and its dependencies.
 
 ## Project structure
 
@@ -37,12 +37,12 @@ repo/
         db.py              the only place that knows SQL
         http.py            the only place that knows a vendor SDK
   tests/
-    conftest.py            fixtures; the one file pytest always loads first
+    conftest.py            pytest fixtures/hooks discovered for the relevant test tree
     test_models.py         mirrors src/ layout one-to-one
     integration/           marked slow, excluded from the default run
   scripts/
     dev.sh                 local entry points, not importable code
-  .venv/                   virtualenv — never committed, never activated in CI
+  .venv/                   virtualenv — never committed; created/used explicitly in local and CI workflows
   Dockerfile
 ```
 
@@ -100,8 +100,8 @@ py-spy record -o profile.svg --pid 1234 --duration 30
 - Never write `def f(items=[])`. Default arguments are evaluated once at function definition, so the list is shared across every call. Use `def f(items=None): items = [] if items is None else items`.
 - Bind loop variables in closures: `[lambda i=i: i for i in range(3)]`. Lambdas close over the variable, not its value, so an unbound comprehension returns the last element three times.
 - `with` for every resource — files, sockets, locks, DB sessions, temp dirs. `contextlib.ExitStack` when the number of resources is dynamic.
-- EAFP for the expected-miss path (`try: d[k] except KeyError:`), LBYL when the check is cheap and the exception is expensive. Never raise and catch inside the same loop body as control flow — that is a 10–50× slowdown and hides real errors.
-- `dataclass(frozen=True, slots=True)` for value objects: free `__eq__`/`__repr__`, hashable, immutable, and no per-instance `__dict__`. `NamedTuple` when you need tuple unpacking; plain `dict` only for genuinely ad-hoc records.
+- EAFP for the expected-miss path (`try: d[k] except KeyError:`), LBYL when the check is cheap and the exception is expensive. Avoid using exceptions as routine loop control when a direct condition is clearer. Raising/catching can be materially more expensive on a hot path, but the cost depends on the runtime, exception path and workload; measure rather than relying on a fixed multiplier.
+- `dataclass(frozen=True, slots=True)` for value objects: generated `__eq__`/`__repr__`, frozen attribute assignment and no per-instance `__dict__`; a generated hash is available when the dataclass rules allow it and its fields are hashable. `NamedTuple` when you need tuple unpacking; plain `dict` only for genuinely ad-hoc records.
 - `pathlib.Path` everywhere: `Path(root) / "sub" / "f.txt"`, `.read_text(encoding="utf-8")`, `.with_suffix(".json")`. `os.path` string concatenation is where Windows separators and double slashes come from.
 - `collections` before hand-rolled code: `defaultdict(list)`, `Counter`, `deque` for both-end queues, `OrderedDict.move_to_end` for LRU, `ChainMap` for layered config.
 - `"".join(parts)`, never `s += x` in a loop. CPython's in-place `+=` optimisation is an implementation detail, not a guarantee, and it does not apply across function boundaries.
@@ -172,18 +172,18 @@ The three tells: (1) a hang with no output and no CPU is a lock, a socket withou
 
 ## Performance
 
-Where the cost usually is: (1) I/O — network round trips and per-row database queries dominate almost every Python service; (2) interpreter overhead in tight loops, roughly 50–100 ns per bytecode-level operation, so a million-iteration Python loop over numbers costs seconds where numpy costs milliseconds; (3) allocation and GC churn from building large intermediate lists; (4) import time at cold start, which matters for serverless and CLI latency.
+Where the cost often is: (1) I/O — network round trips and per-row database queries can dominate service latency; (2) interpreter overhead in tight loops, which can make vectorised NumPy operations much faster for suitable numeric workloads; (3) allocation and GC churn from building large intermediate lists; (4) import time at cold start, which matters for serverless and CLI latency. The proportions vary by workload; profile before drawing conclusions.
 
 Measure first: `py-spy top --pid` on a live process (no code change, no restart, production-safe), or `cProfile -s cumtime` for a repeatable run — read *cumtime* for where wall time goes and *tottime* for where the interpreter actually is. For memory, `tracemalloc` snapshots or `memray run` + `memray flamegraph`. Never optimise from reading the code.
 
-Wins, in order: (1) eliminate the N+1 query — this is usually 80% of the latency and needs no micro-optimisation; (2) add a cache in front of a pure, expensive function (`functools.lru_cache`/`cache`, or a real cache for cross-process); (3) batch I/O — one `executemany` instead of N inserts, one HTTP call instead of N; (4) swap a linear scan for a `set`/`dict` membership test, turning O(n²) into O(n); (5) move number crunching to numpy/pandas or a native library instead of a Python loop; (6) for genuine CPU-bound Python, use `ProcessPoolExecutor` — threads will not help under the GIL; (7) only then look at `__slots__`, local-variable hoisting, or `functools.partial` binding.
+Wins to investigate first: (1) identify and eliminate N+1 queries when present; (2) add a cache in front of a pure, expensive function (`functools.lru_cache`/`cache`, or a real cache for cross-process); (3) batch I/O — one `executemany` instead of N inserts, one HTTP call instead of N; (4) swap a linear scan for a `set`/`dict` membership test, turning O(n²) into O(n); (5) move number crunching to numpy/pandas or a native library instead of a Python loop; (6) for genuine CPU-bound Python, use `ProcessPoolExecutor` — threads will not help under the GIL; (7) only then look at `__slots__`, local-variable hoisting, or `functools.partial` binding.
 
-The waste of time: micro-optimising a function that runs once, and rewriting comprehensions as `map`/`filter` with lambdas. Comprehensions are already faster than an equivalent `for` loop with `.append`, and `map` with a Python-level lambda is slower than the comprehension. Equally wasteful is `__slots__` on objects you create a few thousand times — it costs readability and pays nothing until the profiler says allocation is the hotspot.
+The waste of time: micro-optimising a function that runs once, and rewriting comprehensions as `map`/`filter` with lambdas. Comprehensions are often faster than an equivalent `for` loop with `.append`, and `map` with a Python-level lambda often loses that advantage; confirm with a benchmark for the target interpreter and data shape. Equally wasteful is `__slots__` on objects you create a few thousand times — it costs readability and pays nothing until the profiler says allocation is the hotspot.
 
 ## Security
 
 - **Deserialisation of untrusted data.** `pickle.loads`, `yaml.load` without `Loader=SafeLoader`, and `torch.load` on an attacker-supplied file are remote code execution, not parsing. Fix: `json` for data interchange, `yaml.safe_load`, `torch.load(weights_only=True)`, and a signature check on any model artefact.
-- **SQL built by string formatting.** `f"SELECT * FROM t WHERE id = {user_id}"` is injectable; `cursor.execute("... %s", (x,))` is not, because the driver escapes it. Fix: always parameterise; for identifiers (table/column names) use an allow-list, since they cannot be bound.
+- **SQL built by string formatting.** `f"SELECT * FROM t WHERE id = {user_id}"` is injectable; `cursor.execute("... WHERE id = %s", (x,))` is safe when `%s` is the driver's documented parameter marker and values are passed separately; the driver binds them according to its API rather than treating them as SQL text. Fix: use the correct parameter style for the chosen driver; allow-list identifiers (table/column names), since values cannot be used as identifiers.
 - **`eval`, `exec`, `compile` on input.** Also `os.system` and `subprocess.run(..., shell=True)` with a user-controlled string, which is shell injection. Fix: `subprocess.run([...], shell=False)` with an argument list; a `ast.literal_eval` for the narrow "parse a literal" case; never `eval`.
 - **`random` used for anything security-relevant.** `random` is a Mersenne Twister with a predictable state — tokens, password resets, session IDs generated with it are forgeable. Fix: `secrets.token_urlsafe(32)`, `secrets.compare_digest` for constant-time comparison.
 - **Weak password hashing.** `hashlib.md5`/`sha256` on passwords, even salted, is brute-forceable on a GPU. Fix: `argon2-cffi`, `bcrypt`, or `hashlib.scrypt` with tuned parameters, and rehash on login when parameters change.
@@ -208,6 +208,9 @@ The waste of time: micro-optimising a function that runs once, and rewriting com
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://docs.python.org/3/](https://docs.python.org/3/)
+- [Python 3.15.3 release](https://www.python.org/downloads/release/python-3153/)
+- [Python 3.15 language and library documentation](https://docs.python.org/3.15/)
+- [Free-threaded CPython](https://docs.python.org/3.15/howto/free-threading-python.html)
+- [Execution model and lazy annotations](https://docs.python.org/3.15/reference/executionmodel.html)

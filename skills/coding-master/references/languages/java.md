@@ -5,7 +5,7 @@
 | Fact | Value |
 |---|---|
 | Paradigm / type system | Nominal, statically typed OO with single inheritance; generics are erased; lambdas and streams give a functional subset |
-| Runtime or VM | JVM (HotSpot) with tiered JIT and generational GC; GraalVM `native-image` for AOT binaries |
+| Runtime or VM | JDK 27 is the latest Java SE release checked on 2026-12-21; JDK 25 is the latest LTS release; JVM implementations include HotSpot |
 | Package and build tool | Maven (`pom.xml`) or Gradle (`build.gradle.kts`), always invoked through the committed `./mvnw` or `./gradlew` |
 | Test runner | JUnit 5 (Jupiter), executed by Maven Surefire/Failsafe or the Gradle `test` task |
 | Linter | Error Prone (compiler plugin), SpotBugs (bytecode), Checkstyle (style rules) |
@@ -15,7 +15,9 @@
 
 ## Snapshot
 
-Java is a nominally typed, statically checked language: a type's identity is its fully qualified name, generics exist only at compile time and are erased to `Object` plus casts, and the split between primitives (`int`, `long`, `double`) and boxed references (`Integer`, `Long`, `Double`) is visible in the semantics, not just the syntax. Objects live on a garbage-collected heap; there is no manual free, no destructor you can rely on, and `finalize` is deprecated, so anything holding an OS handle must be `AutoCloseable` and closed explicitly. Concurrency is threads plus `java.util.concurrent` — executors, concurrent collections, `CompletableFuture` — with virtual threads (JDK 21+) making blocking-per-request code affordable; structured concurrency is still a preview API and should not be assumed. Code is compiled by `javac` to class files and packaged into jars, then run on any JVM at or above the bytecode's target version; native compilation via GraalVM trades startup time for build complexity. Today it is the default for large long-lived backends (Spring Boot, Quarkus, Micronaut), Android tooling and build systems, and most of the data-infrastructure ecosystem — Kafka, Hadoop, Elasticsearch, Cassandra all run on it.
+As checked on 2026-12-21, JDK 27 is the current feature release and JDK 25 is the current LTS release. Structured Concurrency remains a seventh-preview API in JDK 27; preview APIs require explicit enablement and may change.
+
+Java is nominally typed and statically checked. Generic type information is partly erased at compile time: a type variable is replaced by its erasure (often its leftmost bound, or `Object` when unbounded), with compiler-inserted casts and bridge methods where needed; it is not accurate to say every generic is simply replaced by `Object`. The distinction between primitives and boxed reference types is part of the language semantics. Objects are garbage-collected; code should release external resources explicitly with `AutoCloseable`/try-with-resources rather than relying on finalization. Concurrency includes platform threads and `java.util.concurrent`; virtual threads are standard since JDK 21 and are aimed at high-throughput workloads with many blocking tasks, not faster CPU execution. In JDK 27, structured concurrency remains a preview API (seventh preview), so production use needs an explicit preview-feature decision and matching runtime/compiler flags. As checked on 2026-12-21, JDK 27 is the latest Java SE release and JDK 25 is the latest LTS release. `javac` compiles to class files whose bytecode target affects the minimum compatible JVM; native-image tooling is an alternative deployment route with its own constraints.
 
 ## Project structure
 
@@ -226,7 +228,10 @@ The classic waste of time: microbenchmarking with `System.nanoTime` in a loop, a
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://docs.oracle.com/en/java/](https://docs.oracle.com/en/java/)
-- [https://dev.java/learn/](https://dev.java/learn/)
+- [Oracle Java SE downloads and release status](https://www.oracle.com/java/technologies/downloads/)
+- [JDK 27 migration guide and feature status](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html)
+- [Java 27 virtual threads](https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html)
+- [Java 27 structured concurrency — preview](https://docs.oracle.com/en/java/javase/27/core/structured-concurrency.html)
+- [Java Language Specification, Java SE 27](https://docs.oracle.com/javase/specs/jls/se27/html/index.html)

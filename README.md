@@ -32,7 +32,7 @@ The poster is eight facts you can scan before reading a line of prose: paradigm,
 
 ## The agent runtime
 
-`polyglotarium/` is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the [runtime trust model](/docs/trust-model.html) before enabling command execution. The [language reference policy](/docs/language-reference-policy.html) explains how primary sources and version-sensitive claims are checked.
+`polyglotarium/` is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the [runtime trust model](/docs/trust-model.html) before enabling command execution. The [language reference policy](/docs/language-reference-policy.html) explains how primary sources and version-sensitive claims are checked. Release 7.10.0 adds a dated claim audit for the seven principal language references, an individual scanner finding ledger, and a static accessibility pass; the manual device/browser matrix is explicitly outstanding.
 
 ```bash
 python3 -m polyglotarium.cli run "add a retry to the uploader" --workspace . --mode edit
@@ -89,7 +89,7 @@ python3 -m http.server 8000 --directory dist
 python3 tools/check.py                  # tests + build + rule grammar + defect scan
 ```
 
-`tools/check.py` runs the tests, builds the site, parses the rule grammar and scans this repository's own code with the rules it ships, failing on any high-severity finding. CI runs the same command on every push and pull request, so the pack is held to the standard it teaches.
+`tools/check.py` runs the tests, builds the site, parses the rule grammar, and scans all four first-party code roots. Every current heuristic finding must have an individual fingerprinted triage record; new or stale records fail the gate. CI runs the same command on every push and pull request.
 
 ## Deploy
 

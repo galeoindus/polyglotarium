@@ -12,7 +12,7 @@ The 60 language pages are practical engineering guides. They combine stable lang
 4. Official package/tool documentation for third-party build, test, lint and profiling tools.
 5. Secondary material only for context, never to override primary evidence.
 
-Each language guide now has a **Primary sources and version checks** section with authoritative starting points. A link is a route to evidence, not evidence that every paragraph has already been checked.
+Each language guide now has a **Primary sources and version checks** section with authoritative starting points. Release 7.10.0 also includes [`seven-language-claim-audit-7.10.0.md`](seven-language-claim-audit-7.10.0.html), which maps the version-sensitive poster/snapshot claims in the first seven principal references to official evidence. A link alone is not evidence that every tool command or third-party package recommendation has been executed.
 
 ## Required review record
 

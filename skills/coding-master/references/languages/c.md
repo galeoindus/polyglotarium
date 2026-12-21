@@ -4,10 +4,10 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Imperative, procedural, structural; static but weakly typed — implicit narrowing conversions are the norm, not the exception |
-| Runtime or VM | None. No runtime beyond libc; freestanding C runs on bare metal with no allocator and no OS |
+| Paradigm / type system | Imperative and procedural; statically typed with compatibility rules and explicit/implicit conversions whose constraints are defined by the C standard |
+| Runtime or VM | No mandatory managed VM; hosted or freestanding startup, library and runtime support depend on the implementation and target |
 | Package and build tool | No package manager in the language; vcpkg, Conan, or distro `-dev` packages; Make, CMake, Meson |
-| Test runner | `ctest` driving Unity, CMocka or Check — no de facto standard, unlike every modern language |
+| Test runner | No language-defined runner; `ctest` orchestrates test binaries, with frameworks such as Unity, CMocka or Check |
 | Linter | `clang-tidy`, `cppcheck`, and the compiler itself under `-Wall -Wextra -Wconversion` |
 | Formatter | `clang-format` with a committed `.clang-format` |
 | Debugger | `gdb` / `lldb`, backed by ASan, UBSan, TSan and Valgrind |
@@ -15,7 +15,7 @@
 
 ## Snapshot
 
-C is a small, statically typed, structurally typed language whose type system converts almost anything to almost anything without complaint — `char` to pointer, `int` to `size_t`, a function pointer to `void *` — so most type errors surface as runtime corruption rather than compiler errors. Memory is entirely manual: `malloc`/`free` with no ownership tracking in the type system, no destructors, no bounds checking on arrays, and pointer arithmetic legal on any object. Undefined behaviour is not a metaphor: signed overflow, out-of-bounds access, strict-aliasing violations and use-after-free are all things the optimiser is entitled to assume never happen, which is why a bug can appear only at `-O2`. There is no concurrency model in the language; you get POSIX threads or C11 `<threads.h>`/`<stdatomic.h>` and you write the synchronisation yourself. It is built by a compiler driver (`cc`) into an object file per translation unit, linked against libc and whatever libraries you name, with no runtime to start you up beyond `_start` → `main`. It remains the language of operating system kernels, embedded firmware, language runtimes, databases, and every FFI boundary that other languages call into.
+C is an imperative, statically typed language; its type compatibility and conversion rules are specific and do not permit arbitrary conversions (for example, an integer is not implicitly interchangeable with an object pointer, and a function pointer is not generally interchangeable with `void *`). Memory is usually managed explicitly through allocation APIs such as `malloc` and `free`; the language does not provide automatic ownership tracking or array bounds checking. Undefined behavior includes signed integer overflow, out-of-bounds access, invalid pointer use and violations of effective-type/aliasing rules; optimizers may assume a strictly conforming program does not perform undefined operations. C11 and later define a memory model with atomics and a threads library (the latter is optional in some implementations); POSIX threads are a platform API, not the C language itself. C23 is the current published ISO C standard checked on 2026-12-21. A hosted implementation provides the standard program startup contract (including `main`); a freestanding implementation has implementation-defined startup requirements, so `_start` is not a language-mandated step before `main`. Object files, libraries and startup code are implementation/toolchain details.
 
 ## Project structure
 
@@ -50,6 +50,7 @@ pkg-config --cflags --libs libcurl  # what to pass to cc when there is no CMake
 
 ```bash
 # build — direct, for a single binary
+# C17 is a conservative compatibility baseline; use -std=c23 when supported by your target compiler.
 cc -std=c17 -O2 -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion \
    -Wstrict-prototypes -Wmissing-prototypes -Iinclude src/*.c -o app
 
@@ -98,11 +99,11 @@ gdb -q ./app
 - **`realloc` into a temporary.** `p = realloc(p, n)` leaks the original block when it fails. `tmp = realloc(p, n); if (!tmp) { /* p still valid */ } p = tmp;`.
 - **`const` on every pointer that is only read, including the pointer itself.** `const char *const *argv` documents the contract and lets the optimiser assume no writes through it. It is the cheapest documentation in the language.
 - **Fixed-width types at every boundary.** `int` is 32-bit on all mainstream ABIs but `long` is 64 on LP64 and 32 on Windows LLP64; `char` is signed on x86 and unsigned on ARM. `<stdint.h>` at anything serialised, on disk, or on a wire.
-- **`snprintf` with the size, always.** It returns the length that *would* have been written, so `if (n < 0 || (size_t)n >= sizeof buf)` is the truncation check. `strcpy`, `strcat`, `sprintf` and `gets` have no safe call site; `gets` was removed in C11.
+- **`snprintf` with the size, always.** It returns the length that *would* have been written, so `if (n < 0 || (size_t)n >= sizeof buf)` is the truncation check. avoid `strcpy`, `strcat` and `sprintf` in new code because they do not accept a destination capacity; use them only where the required capacity is proven. `gets` was removed in C11.
 - **`memcpy` for disjoint, `memmove` when they may overlap.** Overlapping `memcpy` is UB, not "usually works" — the optimiser turns it into vector moves.
 - **`struct S s = {0};` is free insurance.** A designated or zero initialiser costs nothing at `-O2` and eliminates the entire class of uninitialised-read bugs that MSan exists to find.
-- **`static` for everything file-local, and no `extern` in a `.c`.** A symbol you do not export cannot collide with another translation unit; the linker's `multiple definition` error is always a missing `static` or a definition in a header.
-- **Check `errno` immediately, and retry on `EINTR`.** Any library call may clobber `errno`; read it into a local before the next call. `read`/`write`/`accept` on a signal-interrupted process return `-1`/`EINTR`, which is not an error.
+- **Use internal linkage deliberately.** Give file-private functions and objects `static` where appropriate. `extern` declarations are valid in `.c` files; duplicate external definitions can also arise from definitions in multiple translation units, not only from headers.
+- **Check the return value before reading `errno`.** `errno` is meaningful when the API documents it for the reported failure; save it before calling code that might change it. POSIX `read`/`write`/`accept` can fail with `EINTR` when interrupted, and successful calls can also transfer fewer bytes than requested; retry/loop according to the API contract.
 - **Atomics or a mutex, never `volatile`, for cross-thread flags.** `volatile` gives you no ordering and no atomicity; the compiler may still reorder around it. `<stdatomic.h>` with `memory_order_acquire`/`release` is the only correct answer.
 
 ## Top defects
@@ -214,6 +215,8 @@ The waste of time: adding `-O3 -march=native` and hand-inlining small functions 
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://en.cppreference.com/w/c](https://en.cppreference.com/w/c)
+- [ISO C working group (WG14)](https://www.open-std.org/JTC1/SC22/WG14/)
+- [WG14 C23 DIS draft N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf)
+- [C standard project information](https://www.iso.org/standard/82075.html)

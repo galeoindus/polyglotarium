@@ -286,7 +286,8 @@ class Parser:
 
     def parse_rule(self) -> Rule:
         start = self.expect("IDENT")
-        assert start.value == "rule"
+        if start.value != "rule":
+            raise SutraError(f"expected rule declaration, got {start.value!r}")
         name_tok = self.expect("IDENT", "a rule name")
         rule = Rule(name_tok.value, name_tok.line, self.filename)
         rule.language = self.default_language

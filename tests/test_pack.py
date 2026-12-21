@@ -58,6 +58,28 @@ class PackTest(unittest.TestCase):
                              capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_scanner_findings_are_individually_triaged_across_all_roots(self):
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "audit_scanner.py")],
+                             capture_output=True, text=True, cwd=ROOT, timeout=180)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        ledger = json.loads(Path(ROOT, "docs", "scanner-triage-7.10.0.json").read_text(encoding="utf-8"))
+        self.assertEqual(ledger["summary"]["total"], len(ledger["findings"]))
+        # A floor, not an exact count: the ledger grows whenever a reviewed
+        # finding is added, and the fingerprint gate above is what stops an
+        # unreviewed one from slipping in. Shrinking the ledger fails here.
+        self.assertGreaterEqual(ledger["summary"]["total"], 300)
+        self.assertEqual(set(ledger["scope"]), {"tools", "polyglotarium", ".github", "skills/coding-master/scripts"})
+        self.assertTrue(all(row["id"] and row["rationale"] and row["disposition"] != "needs_manual_triage"
+                            for row in ledger["findings"]))
+
+    def test_seven_language_claim_and_manual_qa_records_are_present(self):
+        claim = Path(ROOT, "docs", "seven-language-claim-audit-7.10.0.md").read_text(encoding="utf-8")
+        manual = Path(ROOT, "docs", "manual-accessibility-visual-qa-7.10.0.md").read_text(encoding="utf-8")
+        for marker in ["PY-01", "RS-01", "JT-01", "JA-01", "C-01", "CP-01", "DN-01"]:
+            self.assertIn(marker, claim)
+        self.assertIn("NOT RUN", manual)
+        self.assertIn("WCAG 2.2", manual)
+
     def test_language_reference_audit_passes(self):
         out = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "audit_language_refs.py")],
                              capture_output=True, text=True, cwd=ROOT)
@@ -148,7 +170,9 @@ class BuildTest(unittest.TestCase):
         for page in ["index.html", "sutra/index.html", "tools/index.html", "evals/index.html",
                      "docs/skill.html", "docs/roadmap.html", "docs/trust-model.html",
                      "docs/independent-design-notes.html", "docs/language-reference-policy.html",
-                     "docs/review-7.9.0.html", "docs/security-scan-triage-7.9.0.html", "agent-rules.html",
+                     "docs/review-7.9.0.html", "docs/security-scan-triage-7.9.0.html",
+                     "docs/scanner-triage-7.10.0.html", "docs/seven-language-claim-audit-7.10.0.html",
+                     "docs/manual-accessibility-visual-qa-7.10.0.html", "agent-rules.html",
                      "manifest.webmanifest", "sw.js", "assets/icon-192.png",
                      "playbooks/debugging-playbook.html"]:
             self.assertTrue(os.path.exists(os.path.join(dist, page)), page)

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The repository · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <meta property="og:title" content="The repository · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -21,7 +21,7 @@
       <img src="../assets/mark.svg" alt="" width="30" height="30">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
@@ -44,7 +44,7 @@
 <p><strong>Poster</strong> · <strong>Snapshot</strong> · <strong>Project structure</strong> · <strong>Toolchain</strong> · <strong>Idioms that matter</strong> · <strong>Top defects</strong> · <strong>Debugging</strong> · <strong>Error decoder</strong> · <strong>Performance</strong> · <strong>Security</strong> · <strong>Review checklist</strong> · <strong>Primary sources and version checks</strong></p>
 <p>The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of <em>what it looks like</em> and <em>the fix</em>. The error decoder turns the message you actually got into what it means and what to do.</p>
 <h2 id="the-agent-runtime">The agent runtime</h2>
-<p><code>polyglotarium/</code> is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the <a href="/docs/trust-model.html">runtime trust model</a> before enabling command execution. The <a href="/docs/language-reference-policy.html">language reference policy</a> explains how primary sources and version-sensitive claims are checked.</p>
+<p><code>polyglotarium/</code> is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the <a href="/docs/trust-model.html">runtime trust model</a> before enabling command execution. The <a href="/docs/language-reference-policy.html">language reference policy</a> explains how primary sources and version-sensitive claims are checked. Release 7.10.0 adds a dated claim audit for the seven principal language references, an individual scanner finding ledger, and a static accessibility pass; the manual device/browser matrix is explicitly outstanding.</p>
 <pre><code>python3 -m polyglotarium.cli run &quot;add a retry to the uploader&quot; --workspace . --mode edit
 python3 -m polyglotarium.cli tools
 python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py</code></pre>
@@ -73,7 +73,7 @@ cd skills/coding-master/tools/rust &amp;&amp; cargo build --release</code></pre>
 <pre><code>python3 tools/build_site.py             # writes dist/
 python3 -m http.server 8000 --directory dist
 python3 tools/check.py                  # tests + build + rule grammar + defect scan</code></pre>
-<p><code>tools/check.py</code> runs the tests, builds the site, parses the rule grammar and scans this repository&#x27;s own code with the rules it ships, failing on any high-severity finding. CI runs the same command on every push and pull request, so the pack is held to the standard it teaches.</p>
+<p><code>tools/check.py</code> runs the tests, builds the site, parses the rule grammar, and scans all four first-party code roots. Every current heuristic finding must have an individual fingerprinted triage record; new or stale records fail the gate. CI runs the same command on every push and pull request.</p>
 <h2 id="deploy">Deploy</h2>
 <p>Cloudflare Pages project <strong>polyglotarium</strong> → <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></p>
 <ul><li>Build command: <code>python3 tools/build_site.py</code></li><li>Output directory: <code>dist</code></li><li>No environment variables, no bindings, no secrets.</li></ul>
@@ -96,7 +96,7 @@ python3 tools/check.py                  # tests + build + rule grammar + defect 
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

@@ -21,7 +21,7 @@
       <img src="../assets/mark.svg" alt="" width="30" height="30">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/" class="on">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/" class="on">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
@@ -38,7 +38,7 @@
 <section class="wrap block"><div class="modules">
 <article class="diff-card">
   <header class="module-head">
-    <h3>A key in the source</h3>
+    <h2>A key in the source</h2>
     <span class="module-cat">python</span>
     <span class="chip chip-low">hardcoded_credential</span>
   </header>
@@ -54,7 +54,7 @@ client = Client(API_KEY)</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>An except that catches everything</h3>
+    <h2>An except that catches everything</h2>
     <span class="module-cat">python</span>
     <span class="chip chip-low">bare_except</span>
   </header>
@@ -73,7 +73,7 @@ except ValueError as exc:
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>A file opened with the platform default</h3>
+    <h2>A file opened with the platform default</h2>
     <span class="module-cat">python</span>
     <span class="chip chip-low">open_without_encoding</span>
   </header>
@@ -87,7 +87,7 @@ except ValueError as exc:
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>A default list shared by every call</h3>
+    <h2>A default list shared by every call</h2>
     <span class="module-cat">python</span>
     <span class="chip chip-low">mutable_default_argument</span>
   </header>
@@ -104,7 +104,7 @@ except ValueError as exc:
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>User input assigned as HTML</h3>
+    <h2>User input assigned as HTML</h2>
     <span class="module-cat">javascript</span>
     <span class="chip chip-low">inner_html_assignment</span>
   </header>
@@ -118,7 +118,7 @@ el.appendChild(p);</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>eval on data that came from outside</h3>
+    <h2>eval on data that came from outside</h2>
     <span class="module-cat">javascript</span>
     <span class="chip chip-low">eval_usage</span>
   </header>
@@ -130,7 +130,7 @@ el.appendChild(p);</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>unwrap on a value that can be absent</h3>
+    <h2>unwrap on a value that can be absent</h2>
     <span class="module-cat">rust</span>
     <span class="chip chip-low">unwrap_on_fallible</span>
   </header>
@@ -144,7 +144,7 @@ el.appendChild(p);</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>unsafe with no explanation</h3>
+    <h2>unsafe with no explanation</h2>
     <span class="module-cat">rust</span>
     <span class="chip chip-low">unsafe_without_safety_comment</span>
   </header>
@@ -157,7 +157,7 @@ unsafe { std::ptr::copy(src, dst, n) };</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>An error dropped on the floor</h3>
+    <h2>An error dropped on the floor</h2>
     <span class="module-cat">go</span>
     <span class="chip chip-low">error_ignored</span>
   </header>
@@ -177,7 +177,7 @@ if _, err := f.Write(data); err != nil {
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>A query built by interpolation</h3>
+    <h2>A query built by interpolation</h2>
     <span class="module-cat">php</span>
     <span class="chip chip-low">php_sql_interpolation</span>
   </header>
@@ -191,7 +191,7 @@ $res = $stmt-&gt;fetchAll();</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>A component exported to every app on the device</h3>
+    <h2>A component exported to every app on the device</h2>
     <span class="module-cat">xml</span>
     <span class="chip chip-low">android_exported_true</span>
   </header>
@@ -205,7 +205,7 @@ $res = $stmt-&gt;fetchAll();</code></pre></div>
 </article>
 <article class="diff-card">
   <header class="module-head">
-    <h3>A debug macro left in a hot path</h3>
+    <h2>A debug macro left in a hot path</h2>
     <span class="module-cat">rust</span>
     <span class="chip chip-low">dbg_macro_left</span>
   </header>
@@ -224,7 +224,7 @@ $res = $stmt-&gt;fetchAll();</code></pre></div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

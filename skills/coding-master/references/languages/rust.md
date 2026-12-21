@@ -4,8 +4,8 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm, systems; statically typed with full inference, affine type system (ownership), traits and generics instead of inheritance, no null and no exceptions |
-| Runtime or VM | None — compiles to a native binary via LLVM; no GC, deterministic `Drop`; `tokio`/`async-std` are libraries, not a runtime you must adopt |
+| Paradigm / type system | Multi-paradigm, systems; statically typed with full inference, ownership and borrowing, traits and generics rather than class inheritance; `Option` models absence and `Result` models recoverable errors |
+| Runtime or VM | Native compilation; no mandatory tracing GC or built-in async executor. Standard-library, panic, allocator and target support still affect execution |
 | Package and build tool | `cargo` + crates.io; `Cargo.toml` for intent, `Cargo.lock` for the resolved graph; `rustup` manages toolchains and targets |
 | Test runner | Built-in `cargo test` (libtest) — unit, integration and doc tests; `cargo nextest` for parallelism and better output; `criterion` for benchmarks |
 | Linter | `cargo clippy -- -D warnings` (rust-clippy ships with the toolchain); `cargo udeps` for unused deps |
@@ -15,7 +15,9 @@
 
 ## Snapshot
 
-Rust is statically typed with whole-function type inference, and its defining feature is an affine type system: every value has exactly one owner, moves are destructive, and borrows are checked for aliasing (`&T` shared XOR `&mut T` exclusive) at compile time. Memory is reclaimed deterministically when the owner goes out of scope via `Drop` — there is no garbage collector and no runtime, which is why Rust binaries start fast and have predictable latency. Errors are values: `Option<T>` for absence and `Result<T, E>` for failure, both `#[must_use]`, with `?` for propagation; panics are for bugs, not for expected failures. Concurrency is enforced by the same type system — `Send`/`Sync` are auto traits that make a data race a compile error, so `Arc<Mutex<T>>` and channels are the two default shapes, and `async` is a zero-cost state machine driven by an executor you choose. `unsafe` is a scoped, auditable escape hatch with a documented contract, not a mode you switch on. It is built with `cargo build --release` into a single static-ish binary and run directly, and it is used today for infrastructure and databases, embedded and kernel work, CLI tools, WebAssembly, and the performance-critical cores of Python/Node/Ruby services via FFI.
+As checked on 2026-12-21, the latest stable Rust release is 1.100.1 (2026-11-27). The language and compiler are updated independently of the crate ecosystem; pin toolchains in `rust-toolchain.toml` when reproducibility matters.
+
+Rust is statically typed with inference and an ownership-and-borrowing system checked by the compiler. A value normally has one owner, but shared ownership is available through types such as `Rc<T>` and `Arc<T>`; moves transfer ownership, while borrowing permits references under lifetime and aliasing rules (in safe code, multiple shared references or one mutable reference to the same data at a time). Values with destructors are dropped when their owning scope ends, but Rust does not require a tracing garbage collector or a particular async executor; `Rc`/`Arc`, standard-library facilities, panic support and target-specific runtime support still affect program behavior and size. `Option<T>` represents absence and `Result<T, E>` represents recoverable success or failure; `?` propagates compatible errors, while panics are generally for violated invariants or unrecoverable conditions. `Send` and `Sync` express whether values may be transferred between threads or shared across threads; safe Rust uses these traits to prevent data races, but `unsafe` code can still violate memory-safety contracts if it is unsound. An `async fn` creates a future that must be polled by an executor; it is not automatically run on a thread. `unsafe` marks operations whose safety obligations the programmer must uphold. `cargo build --release` builds the selected target, but the output is not necessarily a single statically linked binary: linkage and required runtime components depend on target and build configuration.
 
 ## Project structure
 
@@ -112,7 +114,7 @@ cargo +nightly miri test              # UB detection; needs `rustup +nightly com
 - Take `&str` and `&[T]` in parameters, own `String` and `Vec<T>` in structs. `&str` accepts `&String` via deref coercion, so the reverse signature forces every caller to allocate.
 - Reach for `.clone()` only when the ownership model genuinely needs a copy. A clone that exists to silence the borrow checker usually means a struct owns data it should borrow, or a function borrows for longer than it uses.
 - `match` must be exhaustive, and that is the point: adding an enum variant should break compilation everywhere it matters. Use `if let` / `let ... else` for the single-arm case, and `#[non_exhaustive]` on public enums you intend to extend.
-- Prefer iterators to index loops: `.iter().map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`, `.enumerate`. They compile to the same or better code as a hand-written loop and eliminate the bounds check.
+- Prefer iterators to index loops: `.iter().map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`, `.enumerate`. They are often optimised effectively, but neither equal performance nor bounds-check elimination is guaranteed. Prefer the clearest expression, then benchmark and inspect generated code for proven hot paths.
 - Derive the boring traits: `#[derive(Debug, Clone, PartialEq, Eq, Hash)]`. `Debug` is not optional — it is what makes `unwrap`, `assert_eq!` and test failures readable.
 - Newtype your IDs: `struct UserId(u64)` and `struct OrderId(u64)` make a swapped argument a compile error, which is the cheapest bug class to eliminate. Same for units: `struct Millis(u64)`.
 - `Vec::with_capacity(n)` when the size is known; reuse a buffer across iterations (`buf.clear()`) instead of allocating per iteration.
@@ -220,7 +222,9 @@ The waste of time: turning on LTO, `codegen-units = 1` and `panic = "abort"` bef
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
 
-- [https://doc.rust-lang.org/book/](https://doc.rust-lang.org/book/)
-- [https://doc.rust-lang.org/reference/](https://doc.rust-lang.org/reference/)
+- [The Rust Programming Language — ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+- [The Rust Reference — stable](https://doc.rust-lang.org/stable/reference/)
+- [Rust Reference — special types and traits (`Send` / `Sync`)](https://doc.rust-lang.org/stable/reference/special-types-and-traits.html)
+- [Rust Reference — undefined behavior and `unsafe`](https://doc.rust-lang.org/stable/reference/behavior-considered-undefined.html)
