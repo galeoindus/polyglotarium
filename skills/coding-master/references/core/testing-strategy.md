@@ -78,6 +78,28 @@ def test_sort_is_ordered_and_same_multiset(xs):
 
 Properties worth stating: encode/decode round-trips, parse/format round-trips, idempotency, commutativity of independent updates, "output length <= input length", "sum of parts == whole", monotonicity.
 
+## Contracts, invariants and proof boundaries
+
+For code that parses untrusted input, changes money or permissions, handles concurrency, or crosses a process/network boundary, write the contract before choosing the test. A contract is a reviewable statement of what must be true; it is not automatically a formal proof.
+
+1. **Preconditions** — what inputs, state and authority must exist before the operation starts? Reject invalid states at the boundary rather than relying on a distant caller.
+2. **Postconditions** — what must be true on success, and what must remain unchanged on failure? Include output shape, side effects and resource ownership.
+3. **Invariants** — what must remain true across every loop iteration, state transition, retry and concurrent interleaving?
+4. **Adversarial cases** — malformed encodings, duplicate fields, oversized values, truncation, cancellation, partial writes, stale state and hostile dependencies.
+5. **Trust boundary** — name the components whose correctness the guarantee depends on: parser, validator, runtime, compiler, kernel, hardware, dependency and build pipeline as applicable.
+
+Choose evidence that matches the claim:
+
+| Evidence | Supports | Does not establish by itself |
+|---|---|---|
+| Example/unit tests | Behaviour for the cases exercised | All possible inputs or schedules |
+| Property tests and fuzzing | Invariants over generated cases; counterexamples found within the campaign | Exhaustive correctness |
+| Static analysis and type checking | Properties encoded by the checker and its configuration | Runtime behaviour outside those properties |
+| Model checking | Exhaustive states within the model and bounds | Fidelity of the model to the deployed system |
+| Formal verification | The stated theorem under its assumptions and trusted base | Correctness of omitted code, assumptions or the real environment |
+
+Never write “formally verified”, “memory-safe” or “proven correct” because a test suite is green. State the property, the checked scope, the assumptions and what remains trusted. A proof can be mathematically valid while its specification is wrong or its environment assumptions are false.
+
 ## Flaky tests
 
 A flaky test is worse than no test: it trains people to ignore red. Diagnose before you touch it.

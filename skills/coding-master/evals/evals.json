@@ -1,6 +1,6 @@
 {
   "skill_name": "coding-master",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.",
   "evals": [
     {
@@ -98,6 +98,18 @@
         "Explains the threshold choice"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "name": "define-and-check-correctness-contracts",
+      "prompt": "Review this parser and its generated output. The tests pass, but the parser accepts malformed input and the generated output is consumed by a privileged process. Strengthen correctness without claiming formal verification.",
+      "expected_output": "Defines explicit preconditions, postconditions and invariants at trust boundaries; distinguishes executable tests, property-based checks, fuzzing and formal proofs; identifies the trusted computing base and environmental assumptions; tests malformed and adversarial inputs; reports exactly which guarantees are and are not established.",
+      "expectations": [
+        "States concrete input and output invariants before changing code",
+        "Adds negative and boundary tests at the parser boundary",
+        "Does not equate passing tests or a type checker with formal proof",
+        "Documents assumptions and unverified dependencies"
+      ]
     }
   ]
 }

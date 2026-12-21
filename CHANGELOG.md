@@ -1,5 +1,44 @@
 # Changelog
 
+## 7.8.0 — 2026-12-21
+
+A correctness-and-consistency release. The agent runtime is unchanged from
+7.6.0; this release reconciles the pack's own documentation with what the pack
+actually contains.
+
+### Coding Master 2.2.0
+
+- Reconciled stale inventory metadata: 14 playbooks and 91 Sutra rules are now
+  reported consistently across the skill, the manifest and package metadata.
+- Expanded the testing playbook with a correctness contract — preconditions,
+  postconditions, invariants, trusted-base analysis and adversarial boundary
+  cases — and with the distinction between example tests, property testing and
+  fuzzing, static analysis and type checking, model checking, and formal
+  verification. Proof claims are tied to what was actually run.
+- Added an evaluation prompt for explicit correctness contracts, adversarial
+  input and honest proof claims (9 evaluation prompts total).
+
+### Repository
+
+- Release 7.8.0; Coding Master skill 2.2.0.
+- Kept the 7.7.0 site: the visual system, brand mark, regenerated PWA icons and
+  the `polyglotarium-v3` service-worker cache are unchanged.
+- Kept the security review record (`docs/security-audit.md`) and the rewritten
+  `SECURITY.md`, and carried their scan counts forward to this release.
+- Kept release and skill versions independent: the header and footer show the
+  skill version, page metadata and the sitemap show the release.
+- Fixed the changelog's own heading order, so the newest release sits under the
+  `# Changelog` title.
+- Rebuilt the generated static site from source.
+
+### Verification
+
+- 50 unit tests pass; `compileall` and `node --check` pass for every entry point.
+- `tools/check.py` passes: 91 Sutra rules parsed, 26 rule cases pass.
+- Site build renders 111 files, including the security review page.
+- Preserved: 60 language references, 14 playbooks, 91 Sutra rules, 8 Python
+  scripts, 4 Rust binaries, 9 evaluation prompts.
+
 ## 7.7.0 — 2026-12-21
 
 A design and quality release. No runtime behaviour changed; the agent runtime

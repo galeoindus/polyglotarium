@@ -2,7 +2,7 @@
 
 One skill for every coding turn: write it, read it, break it, fix it, review it, port it, open a stranger's archive — or a stranger's **APK** — and tell the author exactly what is wrong and what to change.
 
-**60 language references · 13 cross-cutting playbooks · one combined 208 KB languages file · 89 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.**
+**60 language references · 14 cross-cutting playbooks · one combined 208 KB languages file · 91 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.**
 
 ## What changed in 2.0
 
@@ -84,7 +84,7 @@ rule http_without_timeout {
 Subjects `line`, `file`, `path`, `text`; tests `contains`, `matches`, `starts with`, `ends with`, `not`;
 combine with `and`/`or`/`not`/parentheses; `count matches /re/ > N` for structural rules; `unless` for
 exclusions. No loops, no variables, no code execution — a rule file from an untrusted repository is safe
-to load. Full grammar in `language/sutra/SPEC.md`; 89 working rules in `language/sutra/rules/`.
+to load. Full grammar in `language/sutra/SPEC.md`; 91 working rules in `language/sutra/rules/`.
 
 ## Verification status of this build
 
@@ -96,7 +96,7 @@ What was actually run while assembling this package:
   `exported` flags, the intent filter, the dex class/method tables (including the native method),
   the two ABIs, the packer library, the v1-only signing, and four distinct secret patterns.
   Writing an encoder was the only way to test a parser for a format with no sample available here.
-- **`sutra.py`** — 89 rules parse; run against a fixture project it found the mutable default
+- **`sutra.py`** — 91 rules parse; run against a fixture project it found the mutable default
   argument, the `eval`, the swallowed exception, the unencoded `open()` and the Rust `unwrap()`;
   `--fail-on high` returns exit 1; a clean tree returns 0; JSON output verified.
 - **`cm_scan.py`, `cm_triage.py`, `cm_unpack.py`** — as in 1.0: census and smell scan, traceback

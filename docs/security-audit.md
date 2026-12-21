@@ -27,7 +27,7 @@ claims that the code is free of vulnerabilities.
 
 ## Scan results
 
-Measured on the 7.7.0 tree with the bundled scanner
+Measured on the 7.8.0 tree with the bundled scanner
 (`skills/coding-master/scripts/py/cm_scan.py <dir> --format json`). The scanner
 matches heuristic patterns; a finding is a prompt to look, not a defect.
 

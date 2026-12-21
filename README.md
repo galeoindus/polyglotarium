@@ -3,12 +3,12 @@
 **A coding knowledge library.** Sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and the tooling to run them — published as a static site and as an agent skill called **Coding Master**.
 
 [![site](https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5)](https://polyglotarium.pages.dev)
-[![skill](https://img.shields.io/badge/skill-coding--master%202.1.0-0d9488)](skills/coding-master/SKILL.md)
+[![skill](https://img.shields.io/badge/skill-coding--master%202.2.0-0d9488)](skills/coding-master/SKILL.md)
 [![license](https://img.shields.io/badge/license-MIT-f97316)](LICENSE)
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Release:** v7.7.0 · **Skill version:** 2.1.0
+- **Release:** v7.8.0 · **Skill version:** 2.2.0
 
 ---
 
@@ -21,7 +21,7 @@
 | `skills/coding-master/language/sutra/` | 91 rules | Sutra, a small declarative language for defects — condition, severity, message, fix |
 | `skills/coding-master/scripts/py/` | 8 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle`, the `cm` wrapper and the MCP server — standard library only |
 | `skills/coding-master/tools/rust/` | 4 binaries | `cm-scan`, `cm-triage`, `cm-map`, `sutra-check` — no external crates |
-| `skills/coding-master/evals/` | 8 | Test prompts, each stating what a good answer must contain |
+| `skills/coding-master/evals/` | 9 | Test prompts, each stating what a good answer must contain |
 | `tools/build_site.py` | 1 | Renders the pack into `dist/` |
 
 ### The eleven sections in every language reference

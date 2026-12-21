@@ -4,9 +4,9 @@ description: Coding workflow and reference library for implementing, debugging, 
 allowed-tools: bash read_file write_file patch search_files
 license: Internal use. No warranty.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   kind: master-coding-skill
-  languages: "60 language references (plus one combined file) + 13 cross-cutting playbooks"
+  languages: "60 language references (plus one combined file) + 14 cross-cutting playbooks"
   tools: "APK deep analysis, repo census, defect rules in the Sutra language, safe unpacking"
 ---
 
@@ -144,7 +144,7 @@ Deterministic helpers, so the same job is done the same way every time.
 | `scripts/py/cm_bundle.py` | regenerates the single combined `ALL-LANGUAGES.md` from the per-language files |
 | `tools/rust/` | `cm-scan`, `cm-triage`, `cm-map` and `sutra-check` as std-only Rust binaries — `cargo build --release` |
 
-The rule language is documented in `language/sutra/SPEC.md`, with 89 ready-made rules in
+The rule language is documented in `language/sutra/SPEC.md`, with 91 ready-made rules in
 `language/sutra/rules/`. Use it when the user wants a defect report they can act on:
 `python3 scripts/py/sutra.py language/sutra/rules/*.sutra --root <path>`.
 
