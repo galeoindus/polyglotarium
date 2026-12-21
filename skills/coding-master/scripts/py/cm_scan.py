@@ -171,6 +171,54 @@ def sarif_report(root, rules, findings) -> dict:
     }
 
 
+
+def changed_lines(ref: str) -> dict[str, set[int]] | None:
+    """Lines added or changed since `ref`, from `git diff --unified=0`.
+
+    Returns None when git cannot answer (not a repo, unknown ref, no git), so the
+    caller can fall back to scanning everything instead of silently reporting zero.
+    """
+    import subprocess
+
+    def parse(spec: str) -> dict[str, set[int]] | None:
+        try:
+            proc = subprocess.run(
+                ["git", "diff", "--unified=0", "--no-color", spec],
+                capture_output=True, text=True, timeout=60,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if proc.returncode != 0:
+            return None
+        return _parse_diff(proc.stdout)
+
+    for spec in (f"{ref}...HEAD", ref):
+        found = parse(spec)
+        if found:
+            return found
+    return parse(f"{ref}...HEAD")
+
+
+def _parse_diff(text: str) -> dict[str, set[int]]:
+    changed: dict[str, set[int]] = {}
+    current = None
+    for line in text.splitlines():
+        if line.startswith("+++ "):
+            path = line[4:].strip()
+            current = None if path == "/dev/null" else path[2:] if path.startswith("b/") else path
+            if current:
+                changed.setdefault(current, set())
+        elif line.startswith("@@") and current:
+            m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", line)
+            if not m:
+                continue
+            start = int(m.group(1))
+            count = int(m.group(2) or 1)
+            for n in range(start, start + max(count, 1)):
+                changed[current].add(n)
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Repository census and defect-smell scan.")
     ap.add_argument("path")
@@ -180,6 +228,8 @@ def main() -> int:
     ap.add_argument("--severity", choices=["high", "med", "low"], default=None,
                     help="only report findings at this severity")
     ap.add_argument("--max-findings", type=int, default=2000)
+    ap.add_argument("--diff", metavar="REF", default=None,
+                    help="only report findings on lines changed since REF (e.g. origin/main)")
     args = ap.parse_args()
 
     root = Path(args.path)
@@ -243,6 +293,26 @@ def main() -> int:
                             "text": line.strip()[:140],
                         })
         lang_lines[lang] += len(text.splitlines())
+
+    if args.diff:
+        changed = changed_lines(args.diff)
+        if changed is None:
+            print(f"cm_scan: could not diff against {args.diff!r}; scanning everything", file=sys.stderr)
+        else:
+            before = len(findings)
+
+            def on_changed_line(f: dict) -> bool:
+                rel = f["file"]
+                if rel in changed:
+                    return f["line"] in changed[rel]
+                for key, lines in changed.items():
+                    if key.endswith("/" + rel) or rel.endswith("/" + key):
+                        if f["line"] in lines:
+                            return True
+                return False
+
+            findings = [f for f in findings if on_changed_line(f)]
+            print(f"cm_scan: {len(findings)} of {before} findings are on lines changed since {args.diff}", file=sys.stderr)
 
     langs = sorted(
         ({"language": k, "files": lang_files[k], "lines": v} for k, v in lang_lines.items()),

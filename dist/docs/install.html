@@ -42,6 +42,18 @@ cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
   <h2>As a person reading it</h2>
   <p>Start at the language reference for whatever you are working in — <a href="../languages/">60 of them</a> — then open the playbook that matches the failure. Each language file has the same six sections, so you can jump straight to "Top defects" or "Debugging".</p>
 
+  <h2>Give it to an agent (MCP)</h2>
+  <p>The pack ships a Model Context Protocol server, so a coding agent can read the references and run the scanner itself. Standard library only, and nothing leaves the machine.</p>
+  <pre><code>{
+  "mcpServers": {
+    "polyglotarium": {
+      "command": "python3",
+      "args": ["/absolute/path/to/skills/coding-master/scripts/py/cm_mcp.py"]
+    }
+  }
+}</code></pre>
+  <p>Seven tools: <code>list_languages</code>, <code>get_reference</code>, <code>list_playbooks</code>, <code>get_playbook</code>, <code>scan</code>, <code>sutra</code>, <code>repo_map</code>.</p>
+
   <h2>Run the tooling</h2>
   <pre><code># standard library only
 python3 skills/coding-master/scripts/py/cm_scan.py .

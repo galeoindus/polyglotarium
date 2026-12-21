@@ -330,6 +330,10 @@ def load_evals():
     return data.get("evals") or [], data.get("notes") or ""
 
 
+def load_diffs():
+    return read_json(os.path.join(SKILL, "language", "sutra", "diffs.json"), []) or []
+
+
 def load_manifest():
     return read_json(os.path.join(SKILL, "manifest.json"), {}) or {}
 
@@ -572,7 +576,7 @@ def page_playbook(pb, playbooks) -> str:
     return layout(pb["title"], body, root="..", section="/playbooks/")
 
 
-def page_sutra(sutra) -> str:
+def page_sutra(sutra, diffs) -> str:
     groups_html = []
     for g in sutra["groups"]:
         rows = "".join(
@@ -615,6 +619,11 @@ def page_sutra(sutra) -> str:
   <p>Every rule states three things: the shape of the defect, how bad it is, and the change that removes it. A finding nobody can act on is noise, so a rule without a fix is not a rule.</p>
 </section>
 <section class="wrap block">
+  <div class="block-head"><h2>Before and after</h2><a class="more" href="diffs.html">All {len(diffs)} cards →</a></div>
+  <p class="block-lede">A rule tells you what is wrong. These show the line that causes it and the line that removes it.</p>
+</section>
+
+<section class="wrap block">
   <h2>The rules</h2>
   <p class="block-lede">Filter by rule name, message or language.</p>
   <input class="filter" id="ruleFilter" type="search" placeholder="Filter the 89 rules…" autocomplete="off">
@@ -628,6 +637,36 @@ def page_sutra(sutra) -> str:
 """
     return layout("Sutra", body, root="..", section="/sutra/",
                   description=f"Sutra: {sutra['total']} defect rules with severity, message and fix.")
+
+
+
+def page_diffs(diffs) -> str:
+    cards = []
+    for d in diffs:
+        cards.append(f"""
+<article class="diff-card">
+  <header class="module-head">
+    <h3>{esc(d.get('title'))}</h3>
+    <span class="module-cat">{esc(d.get('lang'))}</span>
+    <span class="chip chip-low">{esc(d.get('rule'))}</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">{esc(d.get('why'))}</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>{esc(d.get('bad'))}</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>{esc(d.get('good'))}</code></pre></div>
+  </div>
+</article>""")
+    body = f"""
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../sutra/">Sutra</a> / <span>Before and after</span></nav>
+  <p class="eyebrow">Diff cards</p>
+  <h1>Before and after</h1>
+  <p class="lede">{len(diffs)} defects from the rule set, each with the code that causes it and the code that removes it. Every card names the rule that catches it, so you can run the scanner and see the same finding.</p>
+</section>
+<section class="wrap block"><div class="modules">{''.join(cards)}</div></section>
+"""
+    return layout("Before and after", body, root="..", section="/sutra/",
+                  description="Defect and fix, side by side, for the most common Sutra findings.")
 
 
 def page_tools(tools, sutra) -> str:
@@ -769,6 +808,18 @@ cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
 
   <h2>As a person reading it</h2>
   <p>Start at the language reference for whatever you are working in — <a href="../languages/">60 of them</a> — then open the playbook that matches the failure. Each language file has the same six sections, so you can jump straight to "Top defects" or "Debugging".</p>
+
+  <h2>Give it to an agent (MCP)</h2>
+  <p>The pack ships a Model Context Protocol server, so a coding agent can read the references and run the scanner itself. Standard library only, and nothing leaves the machine.</p>
+  <pre><code>{
+  "mcpServers": {
+    "polyglotarium": {
+      "command": "python3",
+      "args": ["/absolute/path/to/skills/coding-master/scripts/py/cm_mcp.py"]
+    }
+  }
+}</code></pre>
+  <p>Seven tools: <code>list_languages</code>, <code>get_reference</code>, <code>list_playbooks</code>, <code>get_playbook</code>, <code>scan</code>, <code>sutra</code>, <code>repo_map</code>.</p>
 
   <h2>Run the tooling</h2>
   <pre><code># standard library only
@@ -1050,6 +1101,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill:hover{border-color:color-mix(in srgb,var(--indigo) 50%,var(--line))}
 .pill[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
 
+/* before and after */
+.diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diff-side{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.diff-label{margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line)}
+.diff-side.bad .diff-label{color:#b91c1c;background:color-mix(in srgb,#b91c1c 8%,transparent)}
+.diff-side.good .diff-label{color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.diff-side pre{margin:0;border:0;border-radius:0;background:#0e1220;color:#e7eaf6;padding:14px;font-size:12.5px;line-height:1.55;overflow:auto}
+.diff-side.bad pre{box-shadow:inset 3px 0 0 #b91c1c}
+.diff-side.good pre{box-shadow:inset 3px 0 0 #0f766e}
+@media (max-width:760px){.diff-cols{grid-template-columns:1fr}}
+
 /* agent exporter */
 .lang-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin:0 0 20px;max-height:340px;overflow:auto;padding:4px 2px}
 .lang-check{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
@@ -1219,7 +1281,9 @@ def main() -> None:
     write("playbooks/index.html", page_playbooks(playbooks))
     for pb in playbooks:
         write(f"playbooks/{pb['key']}.html", page_playbook(pb, playbooks))
-    write("sutra/index.html", page_sutra(sutra))
+    diffs = load_diffs()
+    write("sutra/index.html", page_sutra(sutra, diffs))
+    write("sutra/diffs.html", page_diffs(diffs))
     write("tools/index.html", page_tools(tools, sutra))
     write("evals/index.html", page_evals(evals, eval_notes))
     write("docs/index.html", page_docs_index(read_text(os.path.join(SKILL, "SKILL.md")),
@@ -1270,6 +1334,8 @@ def main() -> None:
     for g in sutra["groups"]:
         for r in g["rules"]:
             items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html", "k": "rule"})
+    for d in diffs:
+        items.append({"t": d.get("title"), "d": f"Before and after · {d.get('rule')}", "href": "/sutra/diffs.html", "k": "rule"})
     items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html", "k": "tool"} for t in tools["py"]]
     items += [{"t": t["name"], "d": "Rust binary", "href": "/tools/index.html", "k": "tool"} for t in tools["rust"]]
     items += [{"t": e.get("name") or f"eval {e.get('id')}", "d": "Evaluation prompt", "href": "/evals/index.html", "k": "eval"} for e in evals]
@@ -1289,7 +1355,7 @@ def main() -> None:
     urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
-    urls += ["/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
+    urls += ["/sutra/diffs.html", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")

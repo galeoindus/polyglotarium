@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,7 +53,34 @@ class PackTest(unittest.TestCase):
             for block in re.finditer(r"rule\s+([A-Za-z0-9_]+)\s*\{(.*?)\n\}", text, re.S):
                 total += 1
                 self.assertIn("fix ", block.group(2), f"{name}:{block.group(1)} has no fix")
-        self.assertEqual(total, 89)
+        self.assertEqual(total, 91)
+
+    def test_every_rule_has_an_example(self):
+        cases = json.load(open(os.path.join(SKILL, "language", "sutra", "tests", "cases.json"), encoding="utf-8"))
+        self.assertGreaterEqual(len(cases), 20)
+        rules = sorted(str(p) for p in (SKILL / "language" / "sutra" / "rules").glob("*.sutra")) \
+            if False else sorted(os.path.join(SKILL, "language", "sutra", "rules", n)
+                                 for n in os.listdir(os.path.join(SKILL, "language", "sutra", "rules")) if n.endswith(".sutra"))
+        out = subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
+                              "--test", os.path.join(SKILL, "language", "sutra", "tests", "cases.json")],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    def test_mcp_server_answers(self):
+        script = os.path.join(SKILL, "scripts", "py", "cm_mcp.py")
+        messages = "\n".join([
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}),
+            json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}),
+            json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                        "params": {"name": "get_reference", "arguments": {"language": "rust", "section": "debugging"}}}),
+        ]) + "\n"
+        out = subprocess.run([sys.executable, script], input=messages, capture_output=True, text=True, timeout=120)
+        replies = [json.loads(l) for l in out.stdout.splitlines() if l.strip()]
+        self.assertEqual(len(replies), 3, out.stdout + out.stderr)
+        self.assertIn("protocolVersion", replies[0]["result"])
+        names = [t["name"] for t in replies[1]["result"]["tools"]]
+        self.assertIn("get_reference", names)
+        self.assertIn("Debugging", replies[2]["result"]["content"][0]["text"])
 
     def test_no_natural_language_packs_remain(self):
         for name in ["packs", "data", "polyglot", "migrations"]:

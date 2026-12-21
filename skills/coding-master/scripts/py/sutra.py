@@ -57,9 +57,9 @@ EXT_LANG = {
     "xml": "xml", "md": "markdown", "tf": "terraform", "proto": "protobuf",
 }
 
-PROPERTIES = {"language", "severity", "message", "fix", "id"}
+PROPERTIES = {"language", "severity", "message", "fix", "id", "cwe", "playbook", "category"}
 SEVERITIES = ("high", "med", "low")
-SUBJECTS = {"line", "file", "path", "text"}
+SUBJECTS = {"line", "code", "file", "path", "text"}
 
 
 class SutraError(Exception):
@@ -215,6 +215,9 @@ class Rule:
         self.message = ""
         self.fix = ""
         self.id = name
+        self.cwe = ""
+        self.playbook = ""
+        self.category = ""
         self.predicate: Node | None = None
         self.line_scoped = False
         self.compiled: list = []
@@ -322,6 +325,12 @@ class Parser:
                     rule.fix = str(value)
                 elif t.value == "id":
                     rule.id = str(value)
+                elif t.value == "cwe":
+                    rule.cwe = str(value)
+                elif t.value == "playbook":
+                    rule.playbook = str(value)
+                elif t.value == "category":
+                    rule.category = str(value)
             else:
                 self.error(f"unknown property `{t.value}`")
 
@@ -448,6 +457,56 @@ def _compile_regexes(node: Node, filename: str, line: int) -> list:
 # Evaluation
 # ---------------------------------------------------------------------------
 
+
+LINE_COMMENTS = {
+    "python": ("#",), "ruby": ("#",), "shell": ("#",), "r": ("#",), "perl": ("#",),
+    "powershell": ("#",), "elixir": ("#",), "yaml": ("#",), "toml": ("#",), "nim": ("#",),
+    "c": ("//",), "cpp": ("//",), "csharp": ("//",), "java": ("//",), "javascript": ("//",),
+    "typescript": ("//",), "go": ("//",), "rust": ("//",), "swift": ("//",), "kotlin": ("//",),
+    "scala": ("//",), "dart": ("//",), "php": ("//", "#"), "objectivec": ("//",),
+    "zig": ("//",), "crystal": ("#",), "groovy": ("//",), "solidity": ("//",), "vala": ("//",),
+    "sql": ("--",), "lua": ("--",), "haskell": ("--",), "ada": ("--",), "vhdl": ("--",),
+}
+DEFAULT_COMMENTS = ("//", "#")
+
+
+def mask_code(line: str, lang: str = "") -> str:
+    """The line with string contents and trailing comments blanked out.
+
+    `when code matches /…/` then only fires on real code: a password literal in a
+    string is still visible as `password = ""`, while the same words in a comment
+    or inside a longer string do not match.
+    """
+    markers = LINE_COMMENTS.get(lang, DEFAULT_COMMENTS)
+    out = list(line)
+    i, n, quote = 0, len(line), None
+    while i < n:
+        ch = line[i]
+        if quote:
+            if ch == "\\" and i + 1 < n:
+                out[i] = out[i + 1] = " "
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+                i += 1
+                continue
+            out[i] = " "
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+            i += 1
+            continue
+        hit = next((m for m in markers if line.startswith(m, i)), None)
+        if hit:
+            for j in range(i, n):
+                out[j] = " "
+            break
+        i += 1
+    return "".join(out)
+
+
 def evaluate(node: Node, env: dict) -> bool:
     if isinstance(node, Test):
         subject = env.get(node.subject, "")
@@ -532,6 +591,7 @@ def scan(rules: list[Rule], root: Path, max_file_bytes: int = 8 * 1024 * 1024,
                 for lineno, line_text in enumerate(lines, 1):
                     env = dict(env_file)
                     env["line"] = line_text
+                    env["code"] = mask_code(line_text, lang)
                     if evaluate(rule.predicate, env):
                         findings.append(_finding(rule, rel, lineno, line_text))
                         counts[rule.id] += 1
@@ -555,6 +615,9 @@ def _finding(rule: Rule, rel: str, line: int, snippet: str) -> dict:
         "message": rule.message,
         "fix": rule.fix,
         "snippet": snippet.strip()[:160],
+        "cwe": rule.cwe,
+        "playbook": rule.playbook,
+        "category": rule.category,
         "source": f"{rule.source}:{rule.line}",
     }
 
@@ -602,11 +665,70 @@ def render_md(findings: list[dict], rules: list[Rule], root: Path) -> str:
         add(f"- **What:** {f['message']}")
         if f["fix"]:
             add(f"- **Fix:** {f['fix']}")
+        meta = []
+        if f.get("category"):
+            meta.append(f"category {f['category']}")
+        if f.get("cwe"):
+            meta.append(f["cwe"])
+        if f.get("playbook"):
+            meta.append(f"playbook {f['playbook']}")
+        if meta:
+            add("- **Meta:** " + " · ".join(meta))
         add(f"- **Rule:** `{f['source']}`")
         add("")
     add("---")
     add("_Every finding is a question. Read the code before changing it; a rule cannot see intent._")
     return "\n".join(out)
+
+
+
+def run_cases(rules: list[Rule], cases_path: Path) -> int:
+    """Every rule gets examples: a line it must catch, and one it must not.
+
+    The cases file is JSON: [{rule, lang, line, expect: "match"|"clean"}, …].
+    """
+    try:
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"sutra: cannot read cases from {cases_path}: {exc}", file=sys.stderr)
+        return 2
+    by_name = {}
+    for r in rules:
+        by_name[r.name] = r
+        by_name[r.id] = r
+
+    failures = 0
+    ran = 0
+    for case in cases:
+        rule = by_name.get(case.get("rule", ""))
+        if rule is None:
+            print(f"  MISSING RULE  {case.get('rule')}", file=sys.stderr)
+            failures += 1
+            continue
+        line = case.get("line", "")
+        env = {
+            "path": "example." + str(case.get("ext", "txt")),
+            "file": "example",
+            "text": line,
+            "line": line,
+            "code": mask_code(line, case.get("lang", "")),
+        }
+        fired = evaluate(rule.predicate, env)
+        want = case.get("expect", "match") == "match"
+        ran += 1
+        if fired != want:
+            failures += 1
+            print(f"  FAIL  {rule.id}: expected {'match' if want else 'clean'} for {line!r}")
+    print(f"{ran} cases, {failures} failed")
+    return 0 if failures == 0 else 1
+
+
+def project_rules(root: Path) -> list[Path]:
+    """A repository can keep its own rules in .polyglotarium/rules/."""
+    folder = root / ".polyglotarium" / "rules"
+    if not folder.is_dir():
+        return []
+    return sorted(folder.glob("*.sutra"))
 
 
 def main() -> int:
@@ -619,6 +741,10 @@ def main() -> int:
     ap.add_argument("--fail-on", choices=SEVERITIES, default=None,
                     help="exit 1 when a finding at this severity or above exists")
     ap.add_argument("--max-file-bytes", type=int, default=8 * 1024 * 1024)
+    ap.add_argument("--test", metavar="CASES.json", default=None,
+                    help="run the rule's example cases instead of scanning")
+    ap.add_argument("--no-project-rules", action="store_true",
+                    help="ignore .polyglotarium/rules/ in the scanned tree")
     args = ap.parse_args()
 
     rule_paths = [Path(p) for p in args.rules]
@@ -632,6 +758,9 @@ def main() -> int:
     except SutraError as exc:
         print(f"sutra: {exc}", file=sys.stderr)
         return 2
+
+    if args.test:
+        return run_cases(rules, Path(args.test))
 
     if args.check:
         print(f"ok: {len(rules)} rules parsed from {len(rule_paths)} file(s)")
@@ -647,6 +776,17 @@ def main() -> int:
     if not root.is_dir():
         print(f"sutra: not a directory: {root}", file=sys.stderr)
         return 2
+
+    if not args.no_project_rules:
+        extra = project_rules(root)
+        if extra:
+            try:
+                merged = load_rules(extra)
+            except SutraError as exc:
+                print(f"sutra: {exc}", file=sys.stderr)
+                return 2
+            print(f"loaded {len(merged)} project rule(s) from .polyglotarium/rules/", file=sys.stderr)
+            rules = rules + merged
 
     findings = scan(rules, root, args.max_file_bytes)
 

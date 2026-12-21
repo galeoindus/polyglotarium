@@ -1,6 +1,6 @@
 # Polyglotarium
 
-**A coding knowledge library.** Sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and the tooling to run them — published as a static site and as an agent skill called **Coding Master**.
+**A coding knowledge library.** Sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and the tooling to run them — published as a static site and as an agent skill called **Coding Master**.
 
 [![site](https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5)](https://polyglotarium.pages.dev)
 [![skill](https://img.shields.io/badge/skill-coding--master%202.0.0-0d9488)](skills/coding-master/SKILL.md)
@@ -18,8 +18,8 @@
 | --- | --- | --- |
 | `skills/coding-master/references/languages/` | 60 + one combined file | Per-language reference, every file with the same eleven sections |
 | `skills/coding-master/references/core/` | 14 | Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, security, review, archives, cloning, porting, build systems, error decoding, APK analysis |
-| `skills/coding-master/language/sutra/` | 89 rules | Sutra, a small declarative language for defects — condition, severity, message, fix |
-| `skills/coding-master/scripts/py/` | 7 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle` and the `cm` wrapper — standard library only |
+| `skills/coding-master/language/sutra/` | 91 rules | Sutra, a small declarative language for defects — condition, severity, message, fix |
+| `skills/coding-master/scripts/py/` | 8 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle`, the `cm` wrapper and the MCP server — standard library only |
 | `skills/coding-master/tools/rust/` | 4 binaries | `cm-scan`, `cm-triage`, `cm-map`, `sutra-check` — no external crates |
 | `skills/coding-master/evals/` | 8 | Test prompts, each stating what a good answer must contain |
 | `tools/build_site.py` | 1 | Renders the pack into `dist/` |
@@ -37,6 +37,8 @@ The poster is eight facts you can scan before reading a line of prose: paradigm,
 - **Copy buttons** on every command block.
 - **Agent rules exporter** — pick a stack at `/agent-rules.html` and download an `AGENTS.md`.
 - **Installable and offline** — manifest, service worker and a print stylesheet.
+- **Before and after** — twelve defects with the code that causes them and the code that removes them, at `/sutra/diffs.html`.
+- **MCP server** — `cm_mcp.py` exposes the references, the scanner and the rule engine to a coding agent over stdio.
 
 ## Use it
 

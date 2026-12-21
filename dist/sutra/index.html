@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sutra · Polyglotarium</title>
-<meta name="description" content="Sutra: 89 defect rules with severity, message and fix.">
+<meta name="description" content="Sutra: 91 defect rules with severity, message and fix.">
 <meta property="og:title" content="Sutra · Polyglotarium">
-<meta property="og:description" content="Sutra: 89 defect rules with severity, message and fix.">
+<meta property="og:description" content="Sutra: 91 defect rules with severity, message and fix.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -32,9 +32,9 @@
 <section class="wrap page-head">
   <p class="eyebrow">Rule language</p>
   <h1>Sutra</h1>
-  <p class="lede">A small declarative language for defects: conditions, negation, thresholds and a fix for every finding. 89 rules across 8 files, checked by a grammar so a broken rule fails loudly instead of silently matching nothing.</p>
+  <p class="lede">A small declarative language for defects: conditions, negation, thresholds and a fix for every finding. 91 rules across 8 files, checked by a grammar so a broken rule fails loudly instead of silently matching nothing.</p>
   <div class="stats stats-tight">
-    <div class="stat"><strong>89</strong><span>rules</span></div>
+    <div class="stat"><strong>91</strong><span>rules</span></div>
     <div class="stat"><strong>8</strong><span>rule files</span></div>
     <div class="stat"><strong>36</strong><span>high severity</span></div>
   </div>
@@ -51,6 +51,11 @@
   <p>Every rule states three things: the shape of the defect, how bad it is, and the change that removes it. A finding nobody can act on is noise, so a rule without a fix is not a rule.</p>
 </section>
 <section class="wrap block">
+  <div class="block-head"><h2>Before and after</h2><a class="more" href="diffs.html">All 12 cards →</a></div>
+  <p class="block-lede">A rule tells you what is wrong. These show the line that causes it and the line that removes it.</p>
+</section>
+
+<section class="wrap block">
   <h2>The rules</h2>
   <p class="block-lede">Filter by rule name, message or language.</p>
   <input class="filter" id="ruleFilter" type="search" placeholder="Filter the 89 rules…" autocomplete="off">
@@ -60,11 +65,11 @@
   <header class="module-head">
     <h3>00-universal.sutra</h3>
     <span class="module-cat">*</span>
-    <span class="chip chip-low">7 rules</span>
+    <span class="chip chip-low">9 rules</span>
   </header>
   <div class="table-wrap"><table class="grid rules">
     <thead><tr><th>Rule</th><th>Severity</th><th>What it catches</th><th>The fix</th></tr></thead>
-    <tbody><tr><td><code>todo_marker</code></td><td><span class="chip chip-low">LOW</span></td><td>Unfinished work marked in the source.</td><td>Finish it, or open a ticket and delete the marker — a permanent TODO is a lie.</td></tr><tr><td><code>private_key_in_tree</code></td><td><span class="chip chip-high">HIGH</span></td><td>A private key is in the repository.</td><td>Rotate the key first (deleting the file does not revoke it), then load it from a secret store.</td></tr><tr><td><code>hardcoded_credential</code></td><td><span class="chip chip-high">HIGH</span></td><td>A credential appears to be hardcoded.</td><td>Move it to an environment variable or a secret manager, and rotate whatever was committed.</td></tr><tr><td><code>absolute_dev_path</code></td><td><span class="chip chip-mid">MED</span></td><td>An absolute path from a developer machine is baked in.</td><td>Build the path from the project root or a config value.</td></tr><tr><td><code>cleartext_endpoint</code></td><td><span class="chip chip-mid">MED</span></td><td>A cleartext http:// endpoint is hardcoded.</td><td>Use https://. If this is a local dev server, keep it behind a config flag.</td></tr><tr><td><code>debug_output_left</code></td><td><span class="chip chip-low">LOW</span></td><td>Debug output left in the code.</td><td>Remove it, or use the project&#x27;s logger at debug level so it can be switched off.</td></tr><tr><td><code>file_grown_too_large</code></td><td><span class="chip chip-low">LOW</span></td><td>This file is over 1,500 lines.</td><td>Split it by responsibility. A file this size cannot be reviewed, so its defects survive.</td></tr></tbody>
+    <tbody><tr><td><code>todo_marker</code></td><td><span class="chip chip-low">LOW</span></td><td>Unfinished work marked in the source.</td><td>Finish it, or open a ticket and delete the marker — a permanent TODO is a lie.</td></tr><tr><td><code>private_key_in_tree</code></td><td><span class="chip chip-high">HIGH</span></td><td>A private key is in the repository.</td><td>Rotate the key first (deleting the file does not revoke it), then load it from a secret store.</td></tr><tr><td><code>hardcoded_credential</code></td><td><span class="chip chip-high">HIGH</span></td><td>A credential appears to be hardcoded.</td><td>Move it to an environment variable or a secret manager, and rotate whatever was committed.</td></tr><tr><td><code>absolute_dev_path</code></td><td><span class="chip chip-mid">MED</span></td><td>An absolute path from a developer machine is baked in.</td><td>Build the path from the project root or a config value.</td></tr><tr><td><code>cleartext_endpoint</code></td><td><span class="chip chip-mid">MED</span></td><td>A cleartext http:// endpoint is hardcoded.</td><td>Use https://. If this is a local dev server, keep it behind a config flag.</td></tr><tr><td><code>debug_output_left</code></td><td><span class="chip chip-low">LOW</span></td><td>Debug output left in the code.</td><td>Remove it, or use the project&#x27;s logger at debug level so it can be switched off.</td></tr><tr><td><code>file_grown_too_large</code></td><td><span class="chip chip-low">LOW</span></td><td>This file is over 1,500 lines.</td><td>Split it by responsibility. A file this size cannot be reviewed, so its defects survive.</td></tr><tr><td><code>commented_out_code</code></td><td><span class="chip chip-low">LOW</span></td><td>A line of logic is commented out and left in the file.</td><td>Delete it. Version control already remembers it; a commented-out branch only invites someone to uncomment the wrong half.</td></tr><tr><td><code>commented_out_assertion</code></td><td><span class="chip chip-low">LOW</span></td><td>An assertion is commented out, so the check it guarded no longer runs.</td><td>Restore it, or delete both the assertion and the code it guarded. A disabled test that still looks present is the most expensive kind.</td></tr></tbody>
   </table></div>
 </article>
 <article class="module">

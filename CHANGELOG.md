@@ -1,5 +1,24 @@
 # Changelog
 
+## 7.3.0 — 2026-12-21
+
+Phase 2 and part of Phase 3 of the blueprint. Everything here runs on the machine it is installed on: no service, no upload.
+
+### Added
+
+- **MCP server** (`scripts/py/cm_mcp.py`): seven tools over stdio — `list_languages`, `get_reference`, `list_playbooks`, `get_playbook`, `scan`, `sutra`, `repo_map`. A coding agent can now read the references and run the scanner itself.
+- **Rule test harness**: `sutra.py --test cases.json` runs a line it must catch and a line it must not, per rule. 26 cases ship, and CI fails if one regresses.
+- **`code` subject in the rule language**: `when code matches /…/` matches the line with string contents and trailing comments blanked, so a rule can target real code instead of a comment. Two new rules use it (`commented_out_code`, `commented_out_assertion`), taking the set to 91.
+- **Rule metadata**: `category`, `cwe` and `playbook` are parsed and printed with each finding.
+- **Project rule packs**: `.polyglotarium/rules/*.sutra` in the scanned tree are merged with the built-in rules automatically (`--no-project-rules` turns it off).
+- **Differential scanning**: `cm_scan.py --diff origin/main` reports only findings on lines a pull request changed.
+- **Before and after**: twelve defects with the failing code and the fixed code, at `/sutra/diffs.html`.
+- **Release workflow**: tagged pushes build the four Rust binaries on Linux, macOS and Windows and attach them to the release.
+
+### Changed
+
+- The rule count is 91; the site, the README and the pack metadata all read it from the rules themselves.
+
 ## 7.2.1 — 2026-12-21
 
 ### Changed

@@ -16,20 +16,30 @@ What is built, what is next, and what is deliberately not here yet. This page tr
 | Agent rules export | Pick a stack, download an `AGENTS.md` / `CLAUDE.md` built in the browser. | `/agent-rules.html` |
 | Installable, offline | Web app manifest, service worker, app icons, and a print stylesheet for a two-page desk reference. | every page |
 
-## Next — Phase 2
+## Shipped in 7.3.0 — the engine and agent pass
+
+| Feature | What it does | Where |
+| --- | --- | --- |
+| MCP server | Seven tools over stdio: references, playbooks, scanner, Sutra, repo map. An agent can check its own work. | `scripts/py/cm_mcp.py` |
+| Rule test harness | A line each rule must catch and must not catch; 26 cases, run by `sutra.py --test`. | `language/sutra/tests/cases.json` |
+| `code` subject | `when code matches /…/` ignores comments and string contents, so a rule can target real code. | the rule language |
+| Rule metadata | `category`, `cwe`, `playbook` travel with every finding. | the rule language |
+| Project rule packs | `.polyglotarium/rules/*.sutra` merges with the built-in set. | `sutra.py` |
+| Differential scan | `--diff origin/main` reports only changed lines. | `cm_scan.py` |
+| Before and after | Twelve defects, the code that causes each and the code that fixes it. | `/sutra/diffs.html` |
+| Release workflow | Tagged pushes build the Rust binaries for Linux, macOS and Windows. | `.github/workflows/release.yml` |
+
+## Next — the browser playground
 
 - **Browser playground for Sutra.** Compile `cm-scan` and `sutra-check` to WebAssembly and run them in a Web Worker, three panes: source, rule, findings. The Rust crates have no external dependencies, which is what makes this realistic; the work is the `wasm-bindgen` bridge and the editor.
-- **Bad-versus-fixed diff cards.** The rules already carry a fix. Rendering a red/green pair per rule needs a sample for each of the 89 rules, which is writing, not code.
-- **Differential scanning.** `--diff origin/main` on `cm_scan` and `cm_triage`, so a pull request is judged on changed lines only.
+- **More diff cards.** Twelve ship; the other 79 rules still need a written example each.
+- **`--diff` on `cm_triage`** as well, so the triage report can be scoped to a pull request.
 
 ## Later — Phase 3
 
-- **Sutra v2 grammar.** `in_code` / `in_string` filters, block and scope operators, machine-applied `fix:` templates with capture groups, `cwe` and `playbook` metadata per rule. This changes the rule language, so it needs a migration path for the 89 existing rules.
-- **Rule test harness.** Inline `@pass` / `@fail` cases per rule file, run by a `sutra-test` subcommand.
-- **Project rule packs.** `.polyglotarium/rules/` merged automatically with the built-in set.
-- **MCP server.** Expose `cm-map`, `cm-scan`, `cm-triage` and the 60 references to coding agents over the Model Context Protocol.
+- **The rest of the Sutra v2 grammar.** The `code` subject, `cwe` and `playbook` metadata are in. Still missing: block and scope operators, machine-applied `fix:` templates with capture groups.
 - **Editor integration.** An LSP wrapper around the scanner, so findings appear as you type.
-- **Packaged releases.** Prebuilt binaries for Linux, macOS and Windows, plus `cargo install`, `uvx` and Homebrew.
+- **Package-manager distribution.** The release workflow attaches binaries to a tag; `cargo install`, `uvx` and a Homebrew tap still need publishing.
 
 ## Deliberately not planned
 

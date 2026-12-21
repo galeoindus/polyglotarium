@@ -47,6 +47,8 @@ def main() -> int:
     ok &= step("tests", [PY, "-m", "unittest", "discover", "-s", "tests"])
     ok &= step("site build", [PY, os.path.join("tools", "build_site.py")])
     ok &= step("rule grammar", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules, "--check"])
+    ok &= step("rule cases", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
+                              "--test", os.path.join(SKILL, "language", "sutra", "tests", "cases.json")])
 
     print("\n== defect scan ==")
     scan_args = [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,

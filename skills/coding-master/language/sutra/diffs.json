@@ -1,0 +1,98 @@
+[
+  {
+    "rule": "hardcoded_credential",
+    "lang": "python",
+    "title": "A key in the source",
+    "why": "The moment it is committed it is public — forks, CI logs and clones keep a copy. Deleting the line later does not revoke it.",
+    "bad": "API_KEY = \"sk_live_9f8a7b6c5d4e3f21\"\nclient = Client(API_KEY)",
+    "good": "import os\n\nAPI_KEY = os.environ[\"API_KEY\"]   # fail loudly if unset\nclient = Client(API_KEY)"
+  },
+  {
+    "rule": "bare_except",
+    "lang": "python",
+    "title": "An except that catches everything",
+    "why": "A bare except swallows Ctrl-C, SystemExit and real bugs. The code then continues with a value nobody expected.",
+    "bad": "try:\n    total = parse(record)\nexcept:\n    total = 0",
+    "good": "try:\n    total = parse(record)\nexcept ValueError as exc:\n    log.warning(\"unparseable record %s: %s\", record.id, exc)\n    total = 0"
+  },
+  {
+    "rule": "open_without_encoding",
+    "lang": "python",
+    "title": "A file opened with the platform default",
+    "why": "The default encoding differs between machines. It works locally and produces mojibake on a server.",
+    "bad": "with open(path) as fh:\n    rows = fh.read().splitlines()",
+    "good": "with open(path, encoding=\"utf-8\") as fh:\n    rows = fh.read().splitlines()"
+  },
+  {
+    "rule": "mutable_default_argument",
+    "lang": "python",
+    "title": "A default list shared by every call",
+    "why": "The default is created once, at definition. Every call that omits the argument appends to the same list.",
+    "bad": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket",
+    "good": "def add_item(item, bucket=None):\n    bucket = [] if bucket is None else bucket\n    bucket.append(item)\n    return bucket"
+  },
+  {
+    "rule": "inner_html_assignment",
+    "lang": "javascript",
+    "title": "User input assigned as HTML",
+    "why": "innerHTML parses the string. A name field becomes a script tag, and the page runs it.",
+    "bad": "el.innerHTML = `<p>${user.name}</p>`;",
+    "good": "const p = document.createElement('p');\np.textContent = user.name;\nel.appendChild(p);"
+  },
+  {
+    "rule": "eval_usage",
+    "lang": "javascript",
+    "title": "eval on data that came from outside",
+    "why": "eval runs whatever it is given with the page's privileges. There is no safe way to sanitise it.",
+    "bad": "const config = eval('(' + raw + ')');",
+    "good": "const config = JSON.parse(raw);   // data stays data"
+  },
+  {
+    "rule": "unwrap_on_fallible",
+    "lang": "rust",
+    "title": "unwrap on a value that can be absent",
+    "why": "unwrap turns a recoverable absence into a panic — and a panic in a library takes the caller down with it.",
+    "bad": "let token = headers.get(AUTHORIZATION).unwrap();",
+    "good": "let token = headers\n    .get(AUTHORIZATION)\n    .ok_or(Error::MissingAuth)?;"
+  },
+  {
+    "rule": "unsafe_without_safety_comment",
+    "lang": "rust",
+    "title": "unsafe with no explanation",
+    "why": "Every unsafe block is a promise the compiler cannot check. Without a written reason, the next reader cannot tell whether the promise still holds.",
+    "bad": "unsafe { std::ptr::copy(src, dst, n) };",
+    "good": "// SAFETY: dst has capacity for n bytes, and src and dst do not overlap.\nunsafe { std::ptr::copy(src, dst, n) };"
+  },
+  {
+    "rule": "error_ignored",
+    "lang": "go",
+    "title": "An error dropped on the floor",
+    "why": "If the write failed, the caller proceeds as if it succeeded and the failure surfaces far away, as corrupt data.",
+    "bad": "f, _ := os.Create(path)\nf.Write(data)",
+    "good": "f, err := os.Create(path)\nif err != nil {\n    return fmt.Errorf(\"create %s: %w\", path, err)\n}\ndefer f.Close()\nif _, err := f.Write(data); err != nil {\n    return fmt.Errorf(\"write %s: %w\", path, err)\n}"
+  },
+  {
+    "rule": "php_sql_interpolation",
+    "lang": "php",
+    "title": "A query built by interpolation",
+    "why": "The value becomes part of the SQL text, so a quote in the input ends the string and starts a statement.",
+    "bad": "$res = $pdo->query(\"SELECT * FROM users WHERE id = $id\");",
+    "good": "$stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');\n$stmt->execute([$id]);\n$res = $stmt->fetchAll();"
+  },
+  {
+    "rule": "android_exported_true",
+    "lang": "xml",
+    "title": "A component exported to every app on the device",
+    "why": "An exported component with no permission can be started by any app, with any intent it likes.",
+    "bad": "<activity android:name=\".AdminActivity\"\n    android:exported=\"true\" />",
+    "good": "<activity android:name=\".AdminActivity\"\n    android:exported=\"false\" />"
+  },
+  {
+    "rule": "dbg_macro_left",
+    "lang": "rust",
+    "title": "A debug macro left in a hot path",
+    "why": "dbg! writes to stderr and evaluates its argument; inside a loop it floods the log and slows the program.",
+    "bad": "for row in rows {\n    dbg!(&row);\n    process(row)?;\n}",
+    "good": "for row in rows {\n    tracing::debug!(?row, \"processing\");\n    process(row)?;\n}"
+  }
+]

@@ -1,6 +1,6 @@
 # About Polyglotarium
 
-Polyglotarium is a coding knowledge library. It publishes **Coding Master**, a skill pack for coding work: one entry point, sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and a set of small tools that check rather than assert.
+Polyglotarium is a coding knowledge library. It publishes **Coding Master**, a skill pack for coding work: one entry point, sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and a set of small tools that check rather than assert.
 
 ## The idea
 

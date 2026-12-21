@@ -61,3 +61,21 @@ rule file_grown_too_large {
   fix "Split it by responsibility. A file this size cannot be reviewed, so its defects survive."
   when count matches /\n/ > 1500
 }
+
+rule commented_out_code {
+  severity low
+  category correctness
+  message "A line of logic is commented out and left in the file."
+  fix "Delete it. Version control already remembers it; a commented-out branch only invites someone to uncomment the wrong half."
+  when  line matches /^\s*(#|\/\/|--)\s*(if|else|for|while|return|def|function|class|const|let|var|import|from)\b/
+  and   code not matches /\S/
+}
+
+rule commented_out_assertion {
+  severity low
+  category correctness
+  message "An assertion is commented out, so the check it guarded no longer runs."
+  fix "Restore it, or delete both the assertion and the code it guarded. A disabled test that still looks present is the most expensive kind."
+  when  line matches /^\s*(#|\/\/|--)\s*(assert|expect|should|test\(|it\()/
+  and   code not matches /\S/
+}

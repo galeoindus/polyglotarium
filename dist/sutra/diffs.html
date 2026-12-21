@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after · Polyglotarium</title>
+<meta name="description" content="Defect and fix, side by side, for the most common Sutra findings.">
+<meta property="og:title" content="Before and after · Polyglotarium">
+<meta property="og:description" content="Defect and fix, side by side, for the most common Sutra findings.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/" class="on">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../sutra/">Sutra</a> / <span>Before and after</span></nav>
+  <p class="eyebrow">Diff cards</p>
+  <h1>Before and after</h1>
+  <p class="lede">12 defects from the rule set, each with the code that causes it and the code that removes it. Every card names the rule that catches it, so you can run the scanner and see the same finding.</p>
+</section>
+<section class="wrap block"><div class="modules">
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A key in the source</h3>
+    <span class="module-cat">python</span>
+    <span class="chip chip-low">hardcoded_credential</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">The moment it is committed it is public — forks, CI logs and clones keep a copy. Deleting the line later does not revoke it.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>API_KEY = &quot;sk_live_9f8a7b6c5d4e3f21&quot;
+client = Client(API_KEY)</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>import os
+
+API_KEY = os.environ[&quot;API_KEY&quot;]   # fail loudly if unset
+client = Client(API_KEY)</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>An except that catches everything</h3>
+    <span class="module-cat">python</span>
+    <span class="chip chip-low">bare_except</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">A bare except swallows Ctrl-C, SystemExit and real bugs. The code then continues with a value nobody expected.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>try:
+    total = parse(record)
+except:
+    total = 0</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>try:
+    total = parse(record)
+except ValueError as exc:
+    log.warning(&quot;unparseable record %s: %s&quot;, record.id, exc)
+    total = 0</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A file opened with the platform default</h3>
+    <span class="module-cat">python</span>
+    <span class="chip chip-low">open_without_encoding</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">The default encoding differs between machines. It works locally and produces mojibake on a server.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>with open(path) as fh:
+    rows = fh.read().splitlines()</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>with open(path, encoding=&quot;utf-8&quot;) as fh:
+    rows = fh.read().splitlines()</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A default list shared by every call</h3>
+    <span class="module-cat">python</span>
+    <span class="chip chip-low">mutable_default_argument</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">The default is created once, at definition. Every call that omits the argument appends to the same list.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>def add_item(item, bucket=[]):
+    bucket.append(item)
+    return bucket</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>def add_item(item, bucket=None):
+    bucket = [] if bucket is None else bucket
+    bucket.append(item)
+    return bucket</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>User input assigned as HTML</h3>
+    <span class="module-cat">javascript</span>
+    <span class="chip chip-low">inner_html_assignment</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">innerHTML parses the string. A name field becomes a script tag, and the page runs it.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>el.innerHTML = `&lt;p&gt;${user.name}&lt;/p&gt;`;</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>const p = document.createElement(&#x27;p&#x27;);
+p.textContent = user.name;
+el.appendChild(p);</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>eval on data that came from outside</h3>
+    <span class="module-cat">javascript</span>
+    <span class="chip chip-low">eval_usage</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">eval runs whatever it is given with the page&#x27;s privileges. There is no safe way to sanitise it.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>const config = eval(&#x27;(&#x27; + raw + &#x27;)&#x27;);</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>const config = JSON.parse(raw);   // data stays data</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>unwrap on a value that can be absent</h3>
+    <span class="module-cat">rust</span>
+    <span class="chip chip-low">unwrap_on_fallible</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">unwrap turns a recoverable absence into a panic — and a panic in a library takes the caller down with it.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>let token = headers.get(AUTHORIZATION).unwrap();</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>let token = headers
+    .get(AUTHORIZATION)
+    .ok_or(Error::MissingAuth)?;</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>unsafe with no explanation</h3>
+    <span class="module-cat">rust</span>
+    <span class="chip chip-low">unsafe_without_safety_comment</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">Every unsafe block is a promise the compiler cannot check. Without a written reason, the next reader cannot tell whether the promise still holds.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>unsafe { std::ptr::copy(src, dst, n) };</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>// SAFETY: dst has capacity for n bytes, and src and dst do not overlap.
+unsafe { std::ptr::copy(src, dst, n) };</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>An error dropped on the floor</h3>
+    <span class="module-cat">go</span>
+    <span class="chip chip-low">error_ignored</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">If the write failed, the caller proceeds as if it succeeded and the failure surfaces far away, as corrupt data.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>f, _ := os.Create(path)
+f.Write(data)</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>f, err := os.Create(path)
+if err != nil {
+    return fmt.Errorf(&quot;create %s: %w&quot;, path, err)
+}
+defer f.Close()
+if _, err := f.Write(data); err != nil {
+    return fmt.Errorf(&quot;write %s: %w&quot;, path, err)
+}</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A query built by interpolation</h3>
+    <span class="module-cat">php</span>
+    <span class="chip chip-low">php_sql_interpolation</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">The value becomes part of the SQL text, so a quote in the input ends the string and starts a statement.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>$res = $pdo-&gt;query(&quot;SELECT * FROM users WHERE id = $id&quot;);</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM users WHERE id = ?&#x27;);
+$stmt-&gt;execute([$id]);
+$res = $stmt-&gt;fetchAll();</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A component exported to every app on the device</h3>
+    <span class="module-cat">xml</span>
+    <span class="chip chip-low">android_exported_true</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">An exported component with no permission can be started by any app, with any intent it likes.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>&lt;activity android:name=&quot;.AdminActivity&quot;
+    android:exported=&quot;true&quot; /&gt;</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>&lt;activity android:name=&quot;.AdminActivity&quot;
+    android:exported=&quot;false&quot; /&gt;</code></pre></div>
+  </div>
+</article>
+<article class="diff-card">
+  <header class="module-head">
+    <h3>A debug macro left in a hot path</h3>
+    <span class="module-cat">rust</span>
+    <span class="chip chip-low">dbg_macro_left</span>
+  </header>
+  <p class="module-purpose" style="font-family:inherit">dbg! writes to stderr and evaluates its argument; inside a loop it floods the log and slows the program.</p>
+  <div class="diff-cols">
+    <div class="diff-side bad"><p class="diff-label">Before</p><pre><code>for row in rows {
+    dbg!(&amp;row);
+    process(row)?;
+}</code></pre></div>
+    <div class="diff-side good"><p class="diff-label">After</p><pre><code>for row in rows {
+    tracing::debug!(?row, &quot;processing&quot;);
+    process(row)?;
+}</code></pre></div>
+  </div>
+</article></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

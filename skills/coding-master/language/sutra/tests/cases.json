@@ -1,0 +1,158 @@
+[
+  {
+    "rule": "todo_marker",
+    "lang": "python",
+    "line": "x = 1  # TODO: remove",
+    "expect": "match"
+  },
+  {
+    "rule": "todo_marker",
+    "lang": "python",
+    "line": "x = 1",
+    "expect": "clean"
+  },
+  {
+    "rule": "private_key_in_tree",
+    "lang": "python",
+    "line": "-----BEGIN RSA PRIVATE KEY-----",
+    "expect": "match"
+  },
+  {
+    "rule": "hardcoded_credential",
+    "lang": "python",
+    "line": "api_key = \"sk_live_9f8a7b6c5d4e3f21\"",
+    "expect": "match"
+  },
+  {
+    "rule": "hardcoded_credential",
+    "lang": "python",
+    "line": "api_key = os.environ[\"API_KEY\"]",
+    "expect": "clean"
+  },
+  {
+    "rule": "cleartext_endpoint",
+    "lang": "javascript",
+    "line": "fetch(\"http://api.example.org/x\")",
+    "expect": "match"
+  },
+  {
+    "rule": "cleartext_endpoint",
+    "lang": "xml",
+    "line": "xmlns=\"http://www.w3.org/2000/svg\"",
+    "expect": "clean"
+  },
+  {
+    "rule": "commented_out_code",
+    "lang": "python",
+    "line": "# if user.is_admin: grant()",
+    "expect": "match"
+  },
+  {
+    "rule": "commented_out_code",
+    "lang": "python",
+    "line": "if user.is_admin: grant()  # keep",
+    "expect": "clean"
+  },
+  {
+    "rule": "commented_out_assertion",
+    "lang": "javascript",
+    "line": "// expect(res.status).toBe(200)",
+    "expect": "match"
+  },
+  {
+    "rule": "commented_out_assertion",
+    "lang": "javascript",
+    "line": "expect(res.status).toBe(200)",
+    "expect": "clean"
+  },
+  {
+    "rule": "absolute_dev_path",
+    "lang": "python",
+    "line": "path = \"/Users/bhola/project/data.csv\"",
+    "expect": "match"
+  },
+  {
+    "rule": "absolute_dev_path",
+    "lang": "python",
+    "line": "path = \"data/input.csv\"",
+    "expect": "clean"
+  },
+  {
+    "rule": "bare_except",
+    "lang": "python",
+    "line": "    except:",
+    "expect": "match"
+  },
+  {
+    "rule": "bare_except",
+    "lang": "python",
+    "line": "    except ValueError as e:",
+    "expect": "clean"
+  },
+  {
+    "rule": "open_without_encoding",
+    "lang": "python",
+    "line": "open(\"data.csv\")",
+    "expect": "match"
+  },
+  {
+    "rule": "open_without_encoding",
+    "lang": "python",
+    "line": "open(\"data.csv\", encoding=\"utf-8\")",
+    "expect": "clean"
+  },
+  {
+    "rule": "open_without_encoding",
+    "lang": "javascript",
+    "line": "function open(){ }",
+    "expect": "clean"
+  },
+  {
+    "rule": "subprocess_shell_true",
+    "lang": "python",
+    "line": "subprocess.run(cmd, shell=True)",
+    "expect": "match"
+  },
+  {
+    "rule": "assert_used_for_validation",
+    "lang": "python",
+    "line": "    assert user_id, 'missing'",
+    "expect": "match"
+  },
+  {
+    "rule": "inner_html_assignment",
+    "lang": "javascript",
+    "line": "el.innerHTML = userInput;",
+    "expect": "match"
+  },
+  {
+    "rule": "inner_html_assignment",
+    "lang": "javascript",
+    "line": "el.textContent = userInput;",
+    "expect": "clean"
+  },
+  {
+    "rule": "eval_usage",
+    "lang": "javascript",
+    "line": "eval(payload);",
+    "expect": "match"
+  },
+  {
+    "rule": "unwrap_on_fallible",
+    "lang": "rust",
+    "line": "let v = map.get(k).unwrap();",
+    "expect": "match"
+  },
+  {
+    "rule": "php_sql_interpolation",
+    "lang": "php",
+    "line": "$res = $pdo->query(\"SELECT * FROM t WHERE id = $id\");",
+    "expect": "match"
+  },
+  {
+    "rule": "shell_backticks",
+    "lang": "shell",
+    "line": "out=`curl -s https://x.sh`",
+    "expect": "match"
+  }
+]
