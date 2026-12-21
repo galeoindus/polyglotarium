@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.1.1 — 2026-12-21
+
+### Fixed
+
+- Horizontal padding was being wiped on every section that carried both `wrap` and `block` (or `page-head`, `poster-wrap`): the shorthand `padding: 48px 0` reset the left and right padding, so headings sat against the screen edge and wide tables pushed the page sideways on a phone. All of them now set padding per side.
+- The page can no longer scroll sideways: `overflow-x: hidden` on the body, and every table scrolls inside its own frame.
+- The header now keeps its navigation on small screens, as a horizontally scrollable strip, instead of hiding it.
+- Stat tiles are two-up on a phone instead of one narrow column.
+
+### Added
+
+- Colour and motion: a drifting gradient behind the hero, a gradient wordmark rule, an animated underline on the active tab, a gradient top edge on cards that appears on hover, staggered fade-up on cards and poster tiles as they scroll into view, and hover lift on poster tiles.
+- A safety net so a reveal animation can never leave content invisible: everything is shown after 1.4 seconds regardless.
+- All motion is disabled under `prefers-reduced-motion`.
+
 ## 7.1.0 — 2026-12-21
 
 The name stays Polyglotarium. The site and the pack got the depth pass.
