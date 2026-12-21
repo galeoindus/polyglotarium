@@ -1,7 +1,7 @@
 {
   "name": "Polyglotarium",
   "short_name": "Polyglotarium",
-  "description": "A coding knowledge library: 60 language references, 14 playbooks, 89 defect rules.",
+  "description": "A practical coding reference: 60 language guides, 14 engineering playbooks and 91 defect rules.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

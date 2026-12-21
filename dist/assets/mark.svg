@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
-  <defs>
-    <linearGradient id="s5bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0d16"/><stop offset="1" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="s5ink" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#5eead4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="17" fill="url(#s5bg)"/>
-  <path d="M19 15 H11.5 V49 H19" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M45 15 H52.5 V49 H45" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 23 C40 18 26 18 26 26 C26 32 39 29 39 36 C39 44 25 44 25 39"
-        fill="none" stroke="url(#s5ink)" stroke-width="5.6" stroke-linecap="round"/>
-  <circle cx="43.5" cy="42" r="2.9" fill="#fb923c"/>
+  <rect width="64" height="64" rx="16" fill="#17243b"/>
+  <path d="M17 17v30M17 17h17a11 11 0 0 1 0 22H17" fill="none" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 19l7 13-7 13" fill="none" stroke="#65d8c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="13" r="3" fill="#91aaff"/>
 </svg>

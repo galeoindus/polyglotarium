@@ -1,5 +1,54 @@
 # Changelog
 
+## 7.7.0 — 2026-12-21
+
+A design and quality release. No runtime behaviour changed; the agent runtime
+carries over the 7.6.0 hardening unchanged.
+
+### Site
+
+- Reworked the visual system: neutral surfaces, one restrained accent pair
+  (indigo and teal), a clearer type hierarchy, consistent borders and radii,
+  quieter cards, and more legible tables and code blocks.
+- Replaced the brand mark and regenerated both PWA icon sizes from the same
+  vector artwork, so the mark and the installed icon no longer disagree.
+- Kept the navigation visible on narrow screens as a horizontally scrollable
+  row instead of hiding it.
+- Bumped the service-worker cache name to `polyglotarium-v3`, so deployed
+  clients stop serving the previous CSS and icons.
+- Rewrote the home page in direct, task-focused language and removed several
+  slogan-like headings and overlong descriptions.
+
+### Versions
+
+- Release is now 7.7.0; the Coding Master skill is 2.1.0, tracked separately.
+- Fixed release metadata: the repository version and the skill version are read
+  from separate sources and displayed independently — the site header and
+  footer show the skill version, page metadata and the sitemap show the release.
+
+### Coding Master
+
+- Added guidance on primary evidence, source provenance, honest scan coverage,
+  avoiding unsupported claims, and concise reporting.
+
+### Security documentation
+
+- Added a security review record (`docs/security-audit.md`): scope, method,
+  measured scan counts per directory, triage of every high-severity finding,
+  what the automated checks cover, and what was not done.
+- Rewrote `SECURITY.md`: current supported-version table, explicit in-scope and
+  out-of-scope lists, response timelines, a coordinated-disclosure window, and
+  safe-use guidance for both the tools and the runtime.
+
+### Verification
+
+- 50 unit tests pass; `compileall` and `node --check` pass for every entry point.
+- `tools/check.py` passes: 91 Sutra rules parsed, 26 rule cases pass.
+- Site build renders 111 pages (one more than 7.6.0, the new security page).
+- Preserved: 60 language references, 14 playbooks, 91 Sutra rules, 8 Python
+  scripts, 4 Rust binaries, 8 evaluation prompts.
+
+
 ## 7.6.0 — 2026-12-21
 
 A safety, reliability and usability hardening release. The runtime remains an independent implementation; public projects informed architectural principles only.

@@ -1,7 +1,7 @@
 {
   "name": "coding-master",
-  "version": "2.0.0",
-  "description": "All-in-one coding skill: 60 language references plus a combined file, 14 cross-cutting playbooks, a defect-rule language (Sutra) with 89 rules, deep APK analysis, and Rust tooling.",
+  "version": "2.1.0",
+  "description": "A practical coding skill with 60 language references, 14 engineering playbooks, 91 Sutra defect rules, analysis tools and evaluation cases.",
   "languages": [
     "abap",
     "actionscript",

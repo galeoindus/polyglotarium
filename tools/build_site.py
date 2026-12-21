@@ -30,7 +30,8 @@ OUT = os.path.join(ROOT, "dist")
 SITE = "Polyglotarium"
 TAGLINE = "The coding knowledge library"
 REPO = "https://github.com/galeoindus/polyglotarium"
-VERSION = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(ROOT, "VERSION")) else "2.0.0"
+VERSION = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(ROOT, "VERSION")) else "0.0.0"
+SKILL_VERSION = VERSION
 
 
 # --------------------------------------------------------------------------- io
@@ -196,7 +197,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <main id="main">{body}</main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>{SITE}</strong> · {esc(TAGLINE)}. Coding Master v{VERSION} — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="{REPO}">the repository</a>.</p>
+    <p><strong>{SITE}</strong> v{VERSION} · {esc(TAGLINE)}. Coding Master skill v{SKILL_VERSION} — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="{REPO}">the repository</a>.</p>
     <p class="foot-links"><a href="{root}/docs/">Docs</a> · <a href="{root}/about.html">About</a> · <a href="{root}/languages/">All languages</a></p>
   </div>
 </footer>
@@ -400,9 +401,9 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Coding Master · v{VERSION}</p>
-    <h1>Write it, read it, break it,<br>fix it, review it, port it.</h1>
-    <p class="lede">{SITE} is a coding knowledge library built around <strong>Coding Master</strong>, one skill for every coding turn: new features, bug reports, build and runtime errors, stack traces, failing tests, code review, refactors, performance, security, an unfamiliar repository — or a stranger's APK. It routes to a deep reference for the language actually in play, then to the playbook the failure belongs to.</p>
+    <p class="eyebrow">Coding Master · skill v{SKILL_VERSION}</p>
+    <h1>A practical reference for<br>building and fixing software.</h1>
+    <p class="lede"><strong>Coding Master</strong> brings language references, debugging guides, review checklists and code-analysis tools into one place. Find the details for your stack, understand the failure, then verify the fix with the project's own tests and commands.</p>
     <div class="hero-actions">
       <a class="btn primary" href="languages/">Browse {len(langs)} languages</a>
       <a class="btn" href="docs/skill.html">Read the skill</a>
@@ -418,8 +419,8 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Route the turn before you type</h2></div>
-  <p class="block-lede">Paste the error, the task or the file name. It names the playbook to open and the language reference to read — no server, no account, nothing leaves the page.</p>
+  <div class="block-head"><h2>Find the next useful step</h2></div>
+  <p class="block-lede">Describe the error or task. The router suggests a relevant guide and language reference. Your text stays in this browser; it is not sent to a server.</p>
   <div class="router">
     <label class="skip" for="routerInput">Describe the problem</label>
     <textarea id="routerInput" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
@@ -445,8 +446,8 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>The full map</h2></div>
-  <p class="block-lede">Every turn type, and where the skill sends it.</p>
+  <div class="block-head"><h2>Start with the problem</h2></div>
+  <p class="block-lede">Choose the closest match to what you are working on.</p>
   <div class="table-wrap"><table class="grid route">
     <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
     <tbody>
@@ -495,8 +496,8 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Tested, not asserted</h2><a class="more" href="evals/">See the evals →</a></div>
-  <p class="block-lede">{len(evals)} evaluation prompts ship with the skill. Each one names what a good answer must contain, so a regression is visible instead of felt.</p>
+  <div class="block-head"><h2>Evaluation cases</h2><a class="more" href="evals/">View test cases →</a></div>
+  <p class="block-lede">{len(evals)} evaluation prompts ship with the skill. Each case lists the evidence and checks expected from a useful result.</p>
 </section>
 """
     return layout("Home", body, root=".", section="/")
@@ -826,6 +827,7 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
 <a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
+<a class="doc-card" href="security-audit.html"><strong>Security review record</strong><span>What was checked</span><p>Scope, method, measured scan results, triaged findings and the checks that were not run.</p></a>
 <a class="doc-card" href="independent-design-notes.html"><strong>Independent design notes</strong><span>Architecture research</span><p>High-level engineering principles considered from public projects, implemented independently here.</p></a>
 <a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
@@ -1338,13 +1340,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* 7.7 — editorial interface refresh: quiet surfaces, stronger hierarchy, less chrome. */
+:root{
+  color-scheme:light;
+  --bg:#f5f6f8;--panel:#fff;--ink:#171a22;--muted:#667080;--line:#e2e6eb;
+  --indigo:#3159d9;--teal:#087f78;--coral:#c65b35;--good:#087f78;--mid:#a65a12;--low:#667080;--hi:#b42318;
+  --radius:12px;--shadow:0 1px 2px rgba(18,27,43,.04),0 10px 28px -20px rgba(18,27,43,.24);
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101419;--panel:#171e25;--ink:#edf1f5;--muted:#a1acb8;--line:#2a3540;--indigo:#91aaff;--teal:#5dd5c6;--coral:#ff9c78;--good:#5dd5c6;--mid:#f3bd70;--low:#a1acb8;--hi:#ff9389;--shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -22px rgba(0,0,0,.7)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#171a22;--muted:#667080;--line:#e2e6eb;--indigo:#3159d9;--teal:#087f78;--coral:#c65b35;--good:#087f78;--mid:#a65a12;--low:#667080;--hi:#b42318}
+html{scroll-padding-top:88px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.65;letter-spacing:-.008em}
+.wrap{max-width:1240px;padding-inline:clamp(18px,4vw,48px)}
+.site-head{background:color-mix(in srgb,var(--panel) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.head-inner{min-height:72px;gap:24px}.brand{font-size:17px;letter-spacing:-.035em}.brand img{width:34px;height:34px}.brand em{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.site-nav{gap:4px}.site-nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}.site-nav a:hover,.site-nav a.on{background:color-mix(in srgb,var(--indigo) 9%,var(--panel));color:var(--ink);text-decoration:none}
+.head-tools button{border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:600;color:var(--ink)}
+.hero{position:relative;overflow:hidden;padding:clamp(66px,9vw,112px) 0 clamp(52px,7vw,82px);background:linear-gradient(180deg,color-mix(in srgb,var(--indigo) 5%,var(--bg)),var(--bg) 82%);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;width:440px;height:440px;right:-180px;top:-230px;border:1px solid color-mix(in srgb,var(--indigo) 22%,transparent);border-radius:50%;box-shadow:0 0 0 42px color-mix(in srgb,var(--indigo) 3%,transparent),0 0 0 84px color-mix(in srgb,var(--indigo) 2%,transparent);pointer-events:none}
+.hero .wrap{position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:2px;background:currentColor;border-radius:3px}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.13}h1{font-size:clamp(40px,6.2vw,76px);max-width:900px;font-weight:760;line-height:1.03;margin:18px 0 22px}h2{font-size:clamp(24px,3vw,34px);font-weight:720}h3{font-size:19px;font-weight:700}
+.hero .lede{max-width:760px;font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--muted)}.hero .lede strong{color:var(--ink)}
+.hero-actions{margin-top:30px;gap:10px}.btn{border-radius:9px;min-height:44px;padding:10px 16px;font-weight:650;box-shadow:none}.btn.primary{background:var(--indigo);border-color:var(--indigo);color:white}.btn:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 6px 18px -12px var(--indigo)}
+.stats{max-width:900px;margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}.stat{padding:19px 22px;border-right:1px solid var(--line);background:transparent}.stat:last-child{border:0}.stat strong{font-size:30px;line-height:1.1;letter-spacing:-.05em}.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.block{padding-top:clamp(42px,6vw,72px);padding-bottom:clamp(8px,2vw,18px)}.block-head{align-items:end;margin-bottom:12px}.block-head h2{margin:0}.block-lede{max-width:760px;color:var(--muted);font-size:15px;margin:8px 0 24px}.more{font-size:13px;font-weight:700}
+.router,.card,.lang-card,.doc-card,.module,.poster-cell{border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}.router{padding:clamp(16px,3vw,26px)}.router textarea,.filter,.palette input{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);outline:none}.router textarea:focus,.filter:focus,.palette input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px color-mix(in srgb,var(--indigo) 16%,transparent)}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-weight:600;color:var(--muted)}.pill[aria-pressed="true"],.pill:hover{background:color-mix(in srgb,var(--indigo) 9%,var(--panel));border-color:color-mix(in srgb,var(--indigo) 40%,var(--line));color:var(--ink)}
+.lang-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.lang-card{padding:16px 17px;min-height:94px;display:flex;flex-direction:column;gap:5px;transition:border-color .16s,transform .16s,box-shadow .16s}.lang-card strong,.doc-card strong{font-size:15px;letter-spacing:-.02em}.lang-card:hover,.doc-card:hover{border-color:color-mix(in srgb,var(--indigo) 45%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px -18px var(--indigo);text-decoration:none}.lang-meta{font-size:11px;color:var(--muted);line-height:1.45}.doc-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.doc-card{padding:18px 19px;transition:border-color .16s,transform .16s,box-shadow .16s}.doc-card p{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0 0}.cols{gap:12px}.card{padding:20px}.card p{color:var(--muted);font-size:14px}
+.page-head{padding-top:58px;padding-bottom:28px}.page-head h1{font-size:clamp(36px,5vw,56px);margin:12px 0}.page-head .lede{max-width:780px;color:var(--muted);font-size:16px}.filter{width:min(100%,560px);padding:12px 14px}
+.doc-body{max-width:850px;font-size:15px;line-height:1.78}.doc-body h2{margin-top:2.1em;padding-bottom:9px;border-bottom:1px solid var(--line)}.doc-body h3{margin-top:1.7em}.doc-body p,.doc-body li{color:var(--ink)}.doc-body blockquote{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 6%,var(--panel));border-radius:0 9px 9px 0;padding:12px 16px;color:var(--muted)}
+pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}pre{font-size:12.5px;line-height:1.65;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 72%,var(--panel));padding:18px;max-width:100%;overflow:auto}.code-block{position:relative}.copy{border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:700;padding:5px 9px}.copy:hover,.copy.done{color:var(--teal);border-color:var(--teal)}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}th{background:color-mix(in srgb,var(--bg) 80%,var(--panel));font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}td,th{padding:11px 13px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td{font-size:13px}tbody tr:hover{background:color-mix(in srgb,var(--indigo) 3%,var(--panel))}
+.palette{background:rgba(9,14,22,.64);backdrop-filter:blur(8px)}.palette-box{border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 90px rgba(0,0,0,.25);background:var(--panel)}.palette input{font-size:15px;padding:15px}.palette-results li a{border-radius:8px}.palette-results li.is-active a{background:color-mix(in srgb,var(--indigo) 10%,var(--panel))}
+.site-foot{margin-top:70px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 75%,var(--bg));color:var(--muted)}.site-foot strong{color:var(--ink)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--indigo) 75%,white);outline-offset:3px}
+@media(max-width:850px){.site-nav{display:none}.head-inner{min-height:64px}.stats{margin-top:34px}}
+@media(max-width:600px){.hero{padding-top:54px}.hero:before{right:-300px}.hero-actions{align-items:stretch}.hero-actions .btn{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}.stat{padding:15px 16px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat strong{font-size:25px}.block{padding-top:42px}.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lang-card{padding:13px;min-height:84px}.doc-grid{grid-template-columns:1fr}.page-head{padding-top:38px}}
 """
 
 JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v2';
+const CACHE = 'polyglotarium-v3';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
@@ -1391,25 +1431,15 @@ self.addEventListener('fetch', function (event) {
 """
 
 MARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
-  <defs>
-    <linearGradient id="s5bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0d16"/><stop offset="1" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="s5ink" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#5eead4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="17" fill="url(#s5bg)"/>
-  <path d="M19 15 H11.5 V49 H19" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M45 15 H52.5 V49 H45" fill="none" stroke="#6366f1" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 23 C40 18 26 18 26 26 C26 32 39 29 39 36 C39 44 25 44 25 39"
-        fill="none" stroke="url(#s5ink)" stroke-width="5.6" stroke-linecap="round"/>
-  <circle cx="43.5" cy="42" r="2.9" fill="#fb923c"/>
+  <rect width="64" height="64" rx="16" fill="#17243b"/>
+  <path d="M17 17v30M17 17h17a11 11 0 0 1 0 22H17" fill="none" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 19l7 13-7 13" fill="none" stroke="#65d8c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="13" r="3" fill="#91aaff"/>
 </svg>"""
 
 
 def main() -> None:
-    global VERSION
+    global VERSION, SKILL_VERSION
     langs = load_languages()
     playbooks = load_playbooks()
     sutra = load_sutra()
@@ -1417,7 +1447,9 @@ def main() -> None:
     evals, eval_notes = load_evals()
     manifest = load_manifest()
     inv = inventory()
-    VERSION = str(manifest.get("version") or VERSION)
+    # VERSION is the repository release; SKILL_VERSION comes from the pack manifest,
+    # so the two can move independently without one silently overwriting the other.
+    SKILL_VERSION = str(manifest.get("version") or VERSION)
 
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -1453,6 +1485,7 @@ def main() -> None:
     write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
     write("docs/roadmap.html", page_doc("Roadmap", read_text(os.path.join(ROOT, "docs", "roadmap.md"))))
     write("docs/trust-model.html", page_doc("Runtime trust model", read_text(os.path.join(ROOT, "docs", "trust-model.md"))))
+    write("docs/security-audit.html", page_doc("Security review record", read_text(os.path.join(ROOT, "docs", "security-audit.md"))))
     write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
     write("agent-rules.html", page_agent_rules(langs))
     agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
@@ -1474,7 +1507,7 @@ def main() -> None:
     write("manifest.webmanifest", json.dumps({
         "name": "Polyglotarium",
         "short_name": "Polyglotarium",
-        "description": "A coding knowledge library: 60 language references, 14 playbooks, 89 defect rules.",
+        "description": "A practical coding reference: 60 language guides, 14 engineering playbooks and 91 defect rules.",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
@@ -1516,6 +1549,7 @@ def main() -> None:
         {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html", "k": "doc"},
         {"t": "Roadmap", "d": "Document", "href": "/docs/roadmap.html", "k": "doc"},
         {"t": "Runtime trust model", "d": "Security boundaries", "href": "/docs/trust-model.html", "k": "doc"},
+        {"t": "Security review record", "d": "What was checked", "href": "/docs/security-audit.html", "k": "doc"},
         {"t": "Independent design notes", "d": "Architecture research", "href": "/docs/independent-design-notes.html", "k": "doc"},
         {"t": "Export agent rules", "d": "Tool", "href": "/agent-rules.html", "k": "tool"},
     ]
@@ -1527,7 +1561,7 @@ def main() -> None:
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html",
-             "/docs/trust-model.html", "/docs/independent-design-notes.html"]
+             "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")

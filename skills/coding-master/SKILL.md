@@ -1,10 +1,10 @@
 ---
 name: coding-master
-description: All-in-one coding skill — write, read, debug, review, port and repair code in any language. Use it on every coding turn: new features, bug reports, build/compiler/runtime errors, stack traces, failing tests, code review, refactors, performance or memory problems, security review, or an unfamiliar repository or ZIP the user hands you to open, study and clone. It routes to deep per-language references (Python, Rust, C, C++, Java, C#, Go, JavaScript/TypeScript, SQL, Kotlin, Swift, Ruby, PHP, Scala, Shell, R, Dart and 30+ more) covering each language's toolchain, idioms, top defect patterns and debugging recipes, plus cross-language playbooks for defect hunting, static analysis, testing, profiling, concurrency, security and reviewing AI-generated code. Load it before touching code, even when the fix looks obvious.
+description: Coding workflow and reference library for implementing, debugging, testing, reviewing, securing and porting software. Use for feature work, defects, build errors, failing tests, refactors, performance, security reviews and unfamiliar repositories. Includes 60 language references, engineering playbooks, Sutra defect rules, analysis tools and evaluation cases. Verify APIs and versions against the project before changing code.
 allowed-tools: bash read_file write_file patch search_files
 license: Internal use. No warranty.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   kind: master-coding-skill
   languages: "60 language references (plus one combined file) + 13 cross-cutting playbooks"
   tools: "APK deep analysis, repo census, defect rules in the Sutra language, safe unpacking"
@@ -12,13 +12,13 @@ metadata:
 
 # Coding Master
 
-One skill for all code work: writing it, reading it, breaking it, fixing it, reviewing it, moving it between languages, and opening a stranger's archive to understand it before you touch a line.
+A practical workflow for working in an unfamiliar codebase without guessing. Use the references selectively: identify the language and task, read the relevant guide, inspect the project's own conventions, then make the smallest change that can be verified.
 
-Most failed coding turns fail the same three ways: the code was written against an imagined API instead of the real one, the fix was verified by something that cannot see the user's problem, and the reply claimed more certainty than the work earned. Everything below exists to prevent those three.
+The central standard is evidence. Confirm APIs and versions from the installed project; reproduce defects where possible; write tests that distinguish the old behaviour from the fix; and report checks that were not run. Do not describe an unverified change as complete.
 
-## 0. Route before you type
+## 0. Choose a route
 
-Never start with the keyboard. Spend one minute on the map.
+Before editing, identify the task and the smallest useful set of references.
 
 1. **What kind of turn is this?** New code · bug fix · build/run error · failing test · review · refactor · performance · security · unknown repo or archive · port to another language.
 2. **Is this an APK?** If the file ends in `.apk`, that is its own route: `scripts/py/cm_apk.py`
@@ -28,16 +28,16 @@ Never start with the keyboard. Spend one minute on the map.
 4. **Which cross-cutting playbook applies?** See the map at the end. A race condition needs `concurrency-and-memory.md`; a mystery failure needs `debugging-playbook.md`; a ZIP needs `zip-and-repo-forensics.md`.
 5. **Do you know the project's own commands?** Look for the build/test/lint entry points (`Makefile`, `package.json` scripts, `Cargo.toml`, `pom.xml`, `build.gradle`, `go.mod`, `pyproject.toml`, `CMakeLists.txt`, `.csproj`, `mix.exs`, `composer.json`). Use the project's command, never your favourite global one.
 
-Write the route down in one line before you continue, e.g. `route: bugfix · rust + sql · debugging-playbook + defect-taxonomy`. An unrecorded route is how a quick question gets an invented answer.
+Record the route when it helps explain the work, for example: `bug fix · Rust + SQL · debugging + defect taxonomy`. Do not add process notes that do not help the reader.
 
-## 1. The loop (applies to every turn)
+## 1. A repeatable workflow
 
 **Reproduce → Localise → Hypothesise → Discriminate → Fix → Prove → Report.**
 
 - **Reproduce.** Get the exact failing case: the input, the environment, the command, the full error. Run it. If you cannot reproduce, say so and ask for the one thing that would let you (the verbatim error, the file, the version) — do not write a speculative fix and call it done.
-- **Localise.** Find the smallest unit that still fails. Cut the search space in half repeatedly (comment out, bisect commits, bisect inputs, `git bisect`, delta-debug the input). The person who can shrink the failure to ten lines has already solved it.
-- **Hypothesise.** Write the mechanism in one sentence: "X is null because the cache returns `None` on a miss and the caller indexes it." If you cannot state a mechanism, you do not have a hypothesis yet — go back to localise.
-- **Discriminate.** Design the cheapest test that separates your hypothesis from the alternatives, and predict its outcome *before* you run it. A test whose result you did not predict teaches nothing.
+- **Localise.** Find the smallest unit that still fails. Cut the search space in half repeatedly (comment out, bisect commits, bisect inputs, `git bisect`, delta-debug the input). A smaller reproducer makes competing explanations easier to test.
+- **Hypothesise.** Write the mechanism in one sentence: "X is null because the cache returns `None` on a miss and the caller indexes it." If the mechanism is unclear, gather more evidence before editing.
+- **Discriminate.** Design the cheapest test that separates your hypothesis from the alternatives, and predict its outcome *before* you run it. Write down the expected result before running the test; this makes the result easier to interpret.
 - **Fix.** Fix the cause, not the symptom, and fix every place with the same cause — search for the cause (the function, the pattern, the copy), not the error string. Never special-case the user's input, never swallow the error, never delete or skip the failing test.
 - **Prove.** Run the real code path with the user's exact case. A check counts only if it would fail while the bug is still present. Build it, run the test suite, run the binary, load the page. Then re-run after your final edit — any change after the last check counts as unchecked.
 - **Report.** Found / Changed / Checked / Not checked. Four lines, no essay. `path:line` instead of pasted files.
@@ -59,7 +59,7 @@ Run this on any code you are about to call finished, and on any code you are ask
 11. **State and idempotency** — does running it twice break it? Retries, replays, duplicate submissions, partially applied updates.
 12. **Assumptions about the environment** — absolute paths, case-sensitive filesystems, locale-dependent sorting, network at startup, environment variables that are absent in production.
 
-If any answer is "I assume", it is not finished.
+Treat an unverified assumption as an open item, not as a passed check.
 
 ## 3. Writing new code
 
@@ -158,3 +158,14 @@ Python versions need nothing installed. Rust versions are the fast path on a mac
 - Adding a dependency to avoid understanding the problem.
 - Reporting "done" for anything the sandbox could not run — say **Not checked** and how the user can check it.
 - Guessing at a version, flag or API from memory when the installed one can be read.
+
+
+## 10. Accuracy, source use and communication
+
+- **Prefer primary evidence.** For a library or framework, check the installed version, source, type definitions or versioned official documentation. Use secondary articles to add context, not to override the project's actual behaviour.
+- **Separate observation from inference.** Label a reproduced failure, a static-analysis warning, a likely cause and an unverified concern differently. Do not turn a scanner match into a confirmed vulnerability without validating the code path.
+- **Respect provenance.** When studying another project, learn its behaviour and design constraints. Write an independent implementation; do not copy its source, tests, prose, branding or assets unless the user has explicitly requested reuse and the applicable licence permits it.
+- **Do not invent coverage.** State which directories, languages, files and test suites were examined. If the review was sampled, say so. A passing build is not a full security audit.
+- **Keep the explanation concrete.** Prefer direct descriptions, exact paths, versions and commands. Avoid promotional claims, generic praise, repeated summaries and claims such as "fully secure", "perfect" or "production-ready" unless the evidence supports them.
+- **Report in four parts:** `Found`, `Changed`, `Checked`, `Not checked`. Include relevant commands and results. Mention remaining warnings and their confidence.
+- **Preserve user data.** Do not overwrite unrelated work, remove user content, publish changes or push to a remote without clear authorisation.

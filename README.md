@@ -3,12 +3,12 @@
 **A coding knowledge library.** Sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and the tooling to run them — published as a static site and as an agent skill called **Coding Master**.
 
 [![site](https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5)](https://polyglotarium.pages.dev)
-[![skill](https://img.shields.io/badge/skill-coding--master%202.0.0-0d9488)](skills/coding-master/SKILL.md)
+[![skill](https://img.shields.io/badge/skill-coding--master%202.1.0-0d9488)](skills/coding-master/SKILL.md)
 [![license](https://img.shields.io/badge/license-MIT-f97316)](LICENSE)
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Release:** v7.6.0 · **Skill version:** 2.0.0
+- **Release:** v7.7.0 · **Skill version:** 2.1.0
 
 ---
 

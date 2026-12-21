@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security review record · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v7.7.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Security review record · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v7.7.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Security review record</span></nav>
+  <h1>Security review record</h1>
+</section>
+<section class="wrap block doc-body"><h1>Security review record</h1>
+<p>This page records what has actually been checked in this repository, how, and what remains unchecked. It is a working record, not a certificate. Nothing here claims that the code is free of vulnerabilities.</p>
+<h2 id="scope">Scope</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Area</th><th>Reviewed</th></tr></thead><tbody><tr><td>Agent runtime (<code>polyglotarium/</code>)</td><td>Yes — every module read line by line</td></tr><tr><td>Bundled scripts (<code>skills/coding-master/scripts/py/</code>)</td><td>Yes — for input handling, path use and process spawning</td></tr><tr><td>Rust binaries (<code>skills/coding-master/tools/rust/</code>)</td><td>Read for panic and I/O handling; not fuzzed</td></tr><tr><td>Site builder and front-end (<code>tools/</code>, <code>dist/assets/</code>)</td><td>Yes — for generated-content escaping and DOM handling</td></tr><tr><td>Language references and playbooks</td><td>Sampled, not read line by line (60 files)</td></tr><tr><td>Dependency supply chain</td><td>Not audited — the project uses the Python and Node standard libraries only</td></tr><tr><td>Deployed hosting configuration</td><td>Not audited from this repository</td></tr></tbody></table></div>
+<h2 id="method">Method</h2>
+<ol><li>Read the runtime modules and note every place untrusted input crosses a boundary: tool arguments, file contents, command output, MCP responses, hook rewrites, session replay.</li><li>Run the project&#x27;s own scanner over the source tree and triage what it reports.</li><li>Run the unit tests and the build with warnings promoted to errors.</li><li>Record the limits of each of the above in <a href="trust-model.md">the trust model</a>.</li></ol>
+<h2 id="scan-results">Scan results</h2>
+<p>Measured on the 7.7.0 tree with the bundled scanner (<code>skills/coding-master/scripts/py/cm_scan.py &lt;dir&gt; --format json</code>). The scanner matches heuristic patterns; a finding is a prompt to look, not a defect.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Directory</th><th>Findings</th><th>high</th><th>medium</th><th>low</th></tr></thead><tbody><tr><td><code>polyglotarium/</code></td><td>28</td><td>1</td><td>8</td><td>19</td></tr><tr><td><code>tools/</code></td><td>194</td><td>5</td><td>174</td><td>15</td></tr><tr><td><code>tests/</code></td><td>4</td><td>0</td><td>3</td><td>1</td></tr><tr><td><code>skills/</code></td><td>278</td><td>24</td><td>77</td><td>177</td></tr></tbody></table></div>
+<p>A whole-tree scan that includes the generated <code>dist/</code> output reports more, because minified and inlined JavaScript in built pages matches the same patterns. Generated files are not hand-maintained and are excluded from triage.</p>
+<h3 id="triaged-high-severity-findings">Triaged high-severity findings</h3>
+<p>Every <code>high</code> finding in the table above was opened and read. All of them are pattern collisions rather than defects. Representative examples:</p>
+<ul><li><code>models.py:75</code> — <code>self.api_key = api_key or os.environ.get(&quot;POLY_API_KEY&quot;, &quot;&quot;)</code> matches a &quot;hardcoded credential&quot; pattern. It reads the value from the environment; no key is stored in the file.</li><li><code>site.js</code> and <code>sutra.js</code> — comparisons such as <code>current === null</code> match a loose-equality rule. They are strict comparisons.</li><li><code>sutra.py:12</code> and <code>sutra.py:477</code> — the matched text is inside a rule&#x27;s message string and a comment explaining the rule. The rule documents a defect; it does not contain one.</li><li><code>sutra_check.rs</code> — <code>self.expect(Kind::Ident, &quot;a rule name&quot;)</code> matches a <code>.expect(</code> panic pattern. Here <code>expect</code> is the parser&#x27;s own method that consumes an expected token; it is not <code>Result::expect</code>.</li><li><code>SKILL.md</code>, <code>defect-taxonomy.md</code>, <code>elm.md</code> — the word <code>TODO</code> inside prose that tells the reader to look for TODOs.</li></ul>
+<p>Medium and low findings were spot-checked rather than all opened. Most come from the same causes: documentation quoting a defect, embedded JavaScript inside Markdown, and deliberately broad patterns.</p>
+<h2 id="what-the-automated-checks-cover">What the automated checks cover</h2>
+<ul><li>Unit tests: 50, covering permission precedence, hook rewrites, sensitive path handling, argument schema validation, transcript redaction, delegation allow-lists, MCP deadlines and bounded I/O.</li><li><code>tools/check.py</code>: inventory, build, Sutra grammar, rule cases and a defect scan of the tree.</li><li><code>compileall</code> and <code>node --check</code> for every script and binary entry point.</li><li>The site build, which renders every page from the pack; a malformed file renders an empty state rather than failing.</li></ul>
+<h2 id="not-done">Not done</h2>
+<ul><li>No fuzzing of the archive, APK or MCP parsers.</li><li>No third-party dependency audit (there are no third-party runtime dependencies, but the build and CI actions are not audited here).</li><li>No external penetration test or bug-bounty programme.</li><li>No formal verification, and no claim that the test suite proves correctness.</li><li>No line-by-line editorial security review of all 60 language references.</li><li>No review of the deployed Cloudflare configuration from this repository.</li></ul>
+<h2 id="known-limitations">Known limitations</h2>
+<p>These are properties of the design, not bugs waiting to be found:</p>
+<ul><li><code>run_command</code> and MCP servers run as child processes with the current user&#x27;s permissions. They are not an OS sandbox.</li><li>Secret redaction is heuristic. It can miss an unfamiliar token format and it can redact a harmless string.</li><li>Path checks and later file operations are separate steps; a concurrent change on disk can still win a race (TOCTOU).</li><li>The site is static, but the playground and rule engine run in the browser and execute the patterns they are given.</li></ul>
+<h2 id="re-running-the-checks">Re-running the checks</h2>
+<pre><code>python3 -W error::ResourceWarning -m unittest discover -s tests -v
+python3 -m compileall -q polyglotarium tests tools
+node --check tools/site.js &amp;&amp; node --check tools/playground.js &amp;&amp; node --check tools/sutra.js
+python3 tools/check.py
+python3 skills/coding-master/scripts/py/cm_scan.py polyglotarium --format json</code></pre>
+<p>A finding you think is real belongs in a private report — see <a href="../SECURITY.md">SECURITY.md</a> — not in a public issue.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> v7.7.0 · The coding knowledge library. Coding Master skill v2.1.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
