@@ -38,6 +38,7 @@ The poster is eight facts you can scan before reading a line of prose: paradigm,
 - **Agent rules exporter** — pick a stack at `/agent-rules.html` and download an `AGENTS.md`.
 - **Installable and offline** — manifest, service worker and a print stylesheet.
 - **Before and after** — twelve defects with the code that causes them and the code that removes them, at `/sutra/diffs.html`.
+- **Playground** — run any rule on your own code in the browser, at `/playground/`. No server, no upload.
 - **MCP server** — `cm_mcp.py` exposes the references, the scanner and the rule engine to a coding agent over stdio.
 
 ## Use it

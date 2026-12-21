@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.4.0 — 2026-12-21
+
+The browser playground, without WebAssembly.
+
+### Added
+
+- **Sutra playground** at `/playground/`: code on the left, the rule in the middle, the findings on the right. Pick an example, pick a rule, edit the rule, and the findings update as you type. Nothing is uploaded; there is no server.
+- **`sutra.js`** — a port of the rule engine for the browser: the same line-oriented grammar, the same subjects (`line`, `code`, `file`, `path`, `text`), the same `and` / `or` / `unless` and the same `count` tests. Python's leading `(?i)` inline flag is translated to a JavaScript flag.
+- **Cross-check against the Python engine**: `node tools/test-sutra.js` parses all 91 rules and runs the same 26 cases. CI runs it whenever Node is present, so the two engines cannot drift apart.
+
+### Why not WebAssembly
+
+The blueprint proposed compiling the Rust binaries to WASM. There is no Rust toolchain in the environment this was built in, and a WASM build that cannot be produced is not a feature. The rule language is small and line-oriented, so a direct port gives the same result with no build step, no 400 KB download and no toolchain — and the case suite proves the two implementations agree.
+
 ## 7.3.0 — 2026-12-21
 
 Phase 2 and part of Phase 3 of the blueprint. Everything here runs on the machine it is installed on: no service, no upload.

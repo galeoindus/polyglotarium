@@ -149,6 +149,7 @@ NAV = [
     ("/languages/", "Languages"),
     ("/playbooks/", "Playbooks"),
     ("/sutra/", "Sutra"),
+    ("/playground/", "Playground"),
     ("/tools/", "Tools"),
     ("/evals/", "Evals"),
     ("/docs/", "Docs"),
@@ -328,6 +329,34 @@ def load_tools():
 def load_evals():
     data = read_json(os.path.join(SKILL, "evals", "evals.json"), {}) or {}
     return data.get("evals") or [], data.get("notes") or ""
+
+
+def load_rule_blocks():
+    """Each rule as its own editable text block, for the playground."""
+    base = os.path.join(SKILL, "language", "sutra", "rules")
+    out = []
+    if not os.path.isdir(base):
+        return out
+    for name in sorted(n for n in os.listdir(base) if n.endswith(".sutra")):
+        text = read_text(os.path.join(base, name))
+        parts = re.split(r"(?m)^(?=rule\s+\w+\s*\{)", text)
+        for part in parts:
+            m = re.match(r"rule\s+(\w+)\s*\{", part.strip())
+            if not m:
+                continue
+            block = part.strip()
+            sev = re.search(r"^\s*severity\s+(\w+)", block, re.M)
+            lang = re.search(r"^\s*language\s+(\S+)", block, re.M)
+            msg = re.search(r'^\s*message\s+"([^"]*)"', block, re.M)
+            out.append({
+                "id": m.group(1),
+                "severity": (sev.group(1) if sev else "med"),
+                "language": (lang.group(1).strip('"') if lang else "*"),
+                "message": (msg.group(1) if msg else ""),
+                "file": name,
+                "text": block,
+            })
+    return out
 
 
 def load_diffs():
@@ -667,6 +696,57 @@ def page_diffs(diffs) -> str:
 """
     return layout("Before and after", body, root="..", section="/sutra/",
                   description="Defect and fix, side by side, for the most common Sutra findings.")
+
+
+
+def page_playground(langs) -> str:
+    lang_opts = "".join(f'<option value="{esc(l["key"])}">{esc(l["title"])}</option>' for l in langs)
+    body = f"""
+<section class="wrap page-head">
+  <p class="eyebrow">Playground</p>
+  <h1>Try a rule on your own code</h1>
+  <p class="lede">Paste code, pick a rule, edit the rule, watch the findings change. The engine runs in this page — no server, no upload, nothing leaves your machine.</p>
+</section>
+<section class="wrap block">
+  <div class="play-grid">
+    <div class="play-pane">
+      <div class="pane-head">
+        <label for="playCode">Code</label>
+        <select id="playExample" aria-label="Load an example"></select>
+      </div>
+      <textarea id="playCode" spellcheck="false" placeholder="paste code here"></textarea>
+      <div class="pane-foot">
+        <label class="muted" for="playLang" style="font-size:12px">Language</label>
+        <select id="playLang" aria-label="Language"><option value="">any</option>{lang_opts}</select>
+      </div>
+    </div>
+    <div class="play-pane">
+      <div class="pane-head">
+        <label for="playRuleText">Rule</label>
+        <select id="playRule" aria-label="Pick a rule"></select>
+      </div>
+      <textarea id="playRuleText" spellcheck="false" placeholder="rule name {{ … }}"></textarea>
+      <p class="pane-foot muted" id="playRuleMeta" style="font-size:12.5px"></p>
+    </div>
+    <div class="play-pane">
+      <div class="pane-head">
+        <label>Findings</label>
+        <span class="chip" id="playCount">—</span>
+      </div>
+      <div id="playFindings" class="play-findings"></div>
+    </div>
+  </div>
+</section>
+<section class="wrap block doc-body">
+  <h2>What this proves</h2>
+  <p>The same rule files the command line reads are parsed and evaluated here by <code>sutra.js</code>, a small port of the engine. It is checked against the Python engine on every case in <code>language/sutra/tests/cases.json</code>, so a rule cannot behave one way in the browser and another way in CI.</p>
+  <p>Every rule carries a severity, a message and the fix. A rule that only says "this is bad" is not a rule — it is noise.</p>
+</section>
+<script src="../assets/sutra.js"></script>
+<script src="../assets/playground.js" defer></script>
+"""
+    return layout("Playground", body, root="..", section="/playground/",
+                  description="Run the Sutra defect rules on your own code, in the browser.")
 
 
 def page_tools(tools, sutra) -> str:
@@ -1101,6 +1181,21 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill:hover{border-color:color-mix(in srgb,var(--indigo) 50%,var(--line))}
 .pill[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
 
+/* playground */
+.play-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;align-items:start}
+.play-pane{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;min-height:460px;overflow:hidden}
+.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.pane-head select{text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px;max-width:60%}
+.pane-foot{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);margin:0}
+.play-pane textarea{flex:1;border:0;outline:none;resize:none;background:transparent;color:var(--ink);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 14px;min-height:220px}
+.play-findings{padding:10px;overflow:auto;max-height:560px}
+.play-finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.play-finding-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.play-finding p{margin:6px 0 0;font-size:13px}
+.play-fix{color:var(--muted)}
+.play-finding pre{margin:8px 0 0;background:#0e1220;color:#e7eaf6;border-radius:8px;padding:8px 10px;font-size:12px;overflow:auto}
+@media (max-width:1040px){.play-grid{grid-template-columns:1fr}}
+
 /* before and after */
 .diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .diff-side{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -1284,6 +1379,14 @@ def main() -> None:
     diffs = load_diffs()
     write("sutra/index.html", page_sutra(sutra, diffs))
     write("sutra/diffs.html", page_diffs(diffs))
+    write("playground/index.html", page_playground(langs))
+    write("data/rules.json", json.dumps(load_rule_blocks(), ensure_ascii=False))
+    write("data/diffs.json", json.dumps(diffs, ensure_ascii=False))
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    for asset in ("sutra.js", "playground.js"):
+        src = os.path.join(ROOT, "tools", asset)
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(OUT, "assets", asset))
     write("tools/index.html", page_tools(tools, sutra))
     write("evals/index.html", page_evals(evals, eval_notes))
     write("docs/index.html", page_docs_index(read_text(os.path.join(SKILL, "SKILL.md")),
@@ -1334,6 +1437,8 @@ def main() -> None:
     for g in sutra["groups"]:
         for r in g["rules"]:
             items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html", "k": "rule"})
+    items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
+    items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
     for d in diffs:
         items.append({"t": d.get("title"), "d": f"Before and after · {d.get('rule')}", "href": "/sutra/diffs.html", "k": "rule"})
     items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html", "k": "tool"} for t in tools["py"]]
@@ -1355,7 +1460,7 @@ def main() -> None:
     urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
-    urls += ["/sutra/diffs.html", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
+    urls += ["/sutra/diffs.html", "/playground/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")

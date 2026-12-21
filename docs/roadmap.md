@@ -29,10 +29,20 @@ What is built, what is next, and what is deliberately not here yet. This page tr
 | Before and after | Twelve defects, the code that causes each and the code that fixes it. | `/sutra/diffs.html` |
 | Release workflow | Tagged pushes build the Rust binaries for Linux, macOS and Windows. | `.github/workflows/release.yml` |
 
-## Next — the browser playground
+## Shipped in 7.4.0 — the playground
 
-- **Browser playground for Sutra.** Compile `cm-scan` and `sutra-check` to WebAssembly and run them in a Web Worker, three panes: source, rule, findings. The Rust crates have no external dependencies, which is what makes this realistic; the work is the `wasm-bindgen` bridge and the editor.
-- **More diff cards.** Twelve ship; the other 79 rules still need a written example each.
+| Feature | What it does | Where |
+| --- | --- | --- |
+| Sutra playground | Three panes: code, rule, findings. Pick an example or a rule, edit the rule, watch the findings change. Runs in the page. | `/playground/` |
+| `sutra.js` | A port of the rule engine for the browser — same grammar, same subjects, same results. | `tools/sutra.js` |
+| Engine cross-check | `node tools/test-sutra.js` parses all 91 rules and runs the 26 cases against the port. CI runs it when Node is present. | `tools/test-sutra.js` |
+
+WebAssembly was the original plan for this. There is no Rust toolchain here, and a build that cannot be produced is not a feature, so the rule language was ported directly — smaller, faster to load, and proved against the Python engine case by case.
+
+## Next
+
+- **A WebAssembly build of the scanner** (not just the rules), for the repository census and triage in the browser. This needs a Rust toolchain with the `wasm32` target.
+- **More diff cards.** Twelve ship; the other 79 rules still need a written example each. The playground can load any of them once written.
 - **`--diff` on `cm_triage`** as well, so the triage report can be scoped to a pull request.
 
 ## Later — Phase 3

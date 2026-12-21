@@ -50,6 +50,10 @@ def main() -> int:
     ok &= step("rule cases", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
                               "--test", os.path.join(SKILL, "language", "sutra", "tests", "cases.json")])
 
+    import shutil as _shutil
+    if _shutil.which("node"):
+        ok &= step("browser engine", ["node", os.path.join("tools", "test-sutra.js")])
+
     print("\n== defect scan ==")
     scan_args = [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
                  "--root", SCAN_TARGETS[0], "--fail-on", "high"]

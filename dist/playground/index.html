@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · Polyglotarium</title>
+<meta name="description" content="Run the Sutra defect rules on your own code, in the browser.">
+<meta property="og:title" content="Playground · Polyglotarium">
+<meta property="og:description" content="Run the Sutra defect rules on your own code, in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/" class="on">Playground</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="eyebrow">Playground</p>
+  <h1>Try a rule on your own code</h1>
+  <p class="lede">Paste code, pick a rule, edit the rule, watch the findings change. The engine runs in this page — no server, no upload, nothing leaves your machine.</p>
+</section>
+<section class="wrap block">
+  <div class="play-grid">
+    <div class="play-pane">
+      <div class="pane-head">
+        <label for="playCode">Code</label>
+        <select id="playExample" aria-label="Load an example"></select>
+      </div>
+      <textarea id="playCode" spellcheck="false" placeholder="paste code here"></textarea>
+      <div class="pane-foot">
+        <label class="muted" for="playLang" style="font-size:12px">Language</label>
+        <select id="playLang" aria-label="Language"><option value="">any</option><option value="abap">ABAP</option><option value="actionscript">ActionScript</option><option value="ada">Ada</option><option value="assembly-x86-64">Assembly (x86-64)</option><option value="ballerina">Ballerina</option><option value="bash-shell">Bash / Shell</option><option value="c">C</option><option value="csharp-dotnet">C# / .NET</option><option value="cpp">C++</option><option value="clojure">Clojure</option><option value="cobol">COBOL</option><option value="coffeescript">CoffeeScript</option><option value="crystal">Crystal</option><option value="cuda-opencl">CUDA / OpenCL</option><option value="d-lang">D</option><option value="dart-flutter">Dart / Flutter</option><option value="elixir">Elixir</option><option value="elm">Elm</option><option value="erlang">Erlang</option><option value="fsharp">F#</option><option value="forth">Forth</option><option value="fortran">Fortran</option><option value="gleam">Gleam</option><option value="go">Go</option><option value="groovy-gradle">Groovy / Gradle</option><option value="haskell">Haskell</option><option value="haxe">Haxe</option><option value="html-css">HTML / CSS</option><option value="java">Java</option><option value="javascript-typescript">JavaScript / TypeScript</option><option value="julia">Julia</option><option value="kotlin">Kotlin</option><option value="lisp-scheme-racket">Lisp / Scheme / Racket</option><option value="lua">Lua</option><option value="matlab-octave">MATLAB / Octave</option><option value="mojo">Mojo</option><option value="nim">Nim</option><option value="objective-c">Objective-C</option><option value="ocaml">OCaml</option><option value="odin">Odin</option><option value="pascal-delphi">Pascal / Delphi</option><option value="perl">Perl</option><option value="php">PHP</option><option value="powershell">PowerShell</option><option value="prolog">Prolog</option><option value="python">Python</option><option value="r">R</option><option value="ruby">Ruby</option><option value="rust">Rust</option><option value="sas">SAS</option><option value="scala">Scala</option><option value="smalltalk">Smalltalk</option><option value="solidity">Solidity</option><option value="sql">SQL</option><option value="swift">Swift</option><option value="tcl-awk-sed">Tcl / AWK / sed</option><option value="vala">Vala</option><option value="vbnet">VB.NET</option><option value="verilog-vhdl">Verilog / VHDL</option><option value="zig">Zig</option></select>
+      </div>
+    </div>
+    <div class="play-pane">
+      <div class="pane-head">
+        <label for="playRuleText">Rule</label>
+        <select id="playRule" aria-label="Pick a rule"></select>
+      </div>
+      <textarea id="playRuleText" spellcheck="false" placeholder="rule name { … }"></textarea>
+      <p class="pane-foot muted" id="playRuleMeta" style="font-size:12.5px"></p>
+    </div>
+    <div class="play-pane">
+      <div class="pane-head">
+        <label>Findings</label>
+        <span class="chip" id="playCount">—</span>
+      </div>
+      <div id="playFindings" class="play-findings"></div>
+    </div>
+  </div>
+</section>
+<section class="wrap block doc-body">
+  <h2>What this proves</h2>
+  <p>The same rule files the command line reads are parsed and evaluated here by <code>sutra.js</code>, a small port of the engine. It is checked against the Python engine on every case in <code>language/sutra/tests/cases.json</code>, so a rule cannot behave one way in the browser and another way in CI.</p>
+  <p>Every rule carries a severity, a message and the fix. A rule that only says "this is bad" is not a rule — it is noise.</p>
+</section>
+<script src="../assets/sutra.js"></script>
+<script src="../assets/playground.js" defer></script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
