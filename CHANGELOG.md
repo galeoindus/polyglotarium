@@ -1,5 +1,25 @@
 # Changelog
 
+## 7.8.1 — 2026-12-21
+
+### Fixed
+
+- **The search dialog covered the whole site on load.** The palette overlay sets
+  `display:grid` in its own CSS, which overrides the browser's rule for the
+  `hidden` attribute — so the panel was painted over every page, dimming the
+  content behind it, and stayed there until a visitor closed it. A single rule,
+  `[hidden]{display:none!important}`, restores the intended behaviour: the
+  dialog is hidden until the Search button or ⌘K / Ctrl-K opens it.
+- Service-worker cache bumped to `polyglotarium-v4`, so visitors who already
+  loaded the broken build receive the corrected stylesheet instead of the
+  cached one.
+
+### Verification
+
+- Headless Chromium at 360×800: `#searchPanel` computes to `display:none` on
+  load, `display:grid` after the Search button, and `display:none` again after
+  Escape; no page errors. Screenshot confirms the home page renders unobstructed.
+
 ## 7.8.0 — 2026-12-21
 
 A correctness-and-consistency release. The agent runtime is unchanged from

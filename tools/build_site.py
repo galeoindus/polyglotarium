@@ -1316,6 +1316,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .router textarea,.play-pane textarea,.palette-box input{border-radius:0}
 .router textarea:focus{outline:3px solid color-mix(in srgb,var(--indigo) 35%,transparent);outline-offset:1px}
 .palette{display:grid;place-items:start center;padding:clamp(16px,9vh,92px) 16px 16px}
+/* The palette and other overlays set display in author CSS, which beats the UA
+   rule for [hidden]; without this the dialog is visible on load. */
+[hidden]{display:none!important}
 .palette-box{width:min(100%,720px);border-radius:20px}
 .palette-box input{padding:19px 20px;font-size:16px}
 .palette-results a{min-height:44px}
@@ -1384,7 +1387,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v3';
+const CACHE = 'polyglotarium-v4';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 

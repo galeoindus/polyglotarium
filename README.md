@@ -8,7 +8,7 @@
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Release:** v7.8.0 · **Skill version:** 2.2.0
+- **Release:** v7.8.1 · **Skill version:** 2.2.0
 
 ---
 
