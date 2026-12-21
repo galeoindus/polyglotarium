@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The repository · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="The repository · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>The repository</span></nav>
+  <h1>The repository</h1>
+</section>
+<section class="wrap block doc-body"><h1>Polyglotarium</h1>
+<p><strong>A coding knowledge library.</strong> Sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and the tooling to run them — published as a static site and as an agent skill called <strong>Coding Master</strong>.</p>
+<p><a href="https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5">![site</a>](<a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a>) <a href="https://img.shields.io/badge/skill-coding--master%202.0.0-0d9488">![skill</a>](skills/coding-master/SKILL.md) <a href="https://img.shields.io/badge/license-MIT-f97316">![license</a>](LICENSE)</p>
+<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Release:</strong> v7.1.0 · <strong>Skill version:</strong> 2.0.0</li></ul>
+<hr>
+<h2 id="what-is-inside">What is inside</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Part</th><th>Count</th><th>What it is</th></tr></thead><tbody><tr><td><code>skills/coding-master/references/languages/</code></td><td>60 + one combined file</td><td>Per-language reference, every file with the same eleven sections</td></tr><tr><td><code>skills/coding-master/references/core/</code></td><td>14</td><td>Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, security, review, archives, cloning, porting, build systems, error decoding, APK analysis</td></tr><tr><td><code>skills/coding-master/language/sutra/</code></td><td>89 rules</td><td>Sutra, a small declarative language for defects — condition, severity, message, fix</td></tr><tr><td><code>skills/coding-master/scripts/py/</code></td><td>6</td><td><code>cm_apk</code>, <code>sutra</code>, <code>cm_scan</code>, <code>cm_triage</code>, <code>cm_unpack</code>, <code>cm_bundle</code> — standard library only</td></tr><tr><td><code>skills/coding-master/tools/rust/</code></td><td>4 binaries</td><td><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code> — no external crates</td></tr><tr><td><code>skills/coding-master/evals/</code></td><td>8</td><td>Test prompts, each stating what a good answer must contain</td></tr><tr><td><code>tools/build_site.py</code></td><td>1</td><td>Renders the pack into <code>dist/</code></td></tr></tbody></table></div>
+<h3 id="the-eleven-sections-in-every-language-reference">The eleven sections in every language reference</h3>
+<p><strong>Poster</strong> · <strong>Snapshot</strong> · <strong>Project structure</strong> · <strong>Toolchain</strong> · <strong>Idioms that matter</strong> · <strong>Top defects</strong> · <strong>Debugging</strong> · <strong>Error decoder</strong> · <strong>Performance</strong> · <strong>Security</strong> · <strong>Review checklist</strong></p>
+<p>The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of <em>what it looks like</em> and <em>the fix</em>. The error decoder turns the message you actually got into what it means and what to do.</p>
+<h2 id="use-it">Use it</h2>
+<pre><code>git clone https://github.com/galeoindus/polyglotarium.git
+cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
+<p>An agent loads <code>SKILL.md</code> and opens a reference only when the turn needs it. As a person, start at the language you are working in, then the playbook that matches the failure.</p>
+<h2 id="run-the-tooling">Run the tooling</h2>
+<pre><code># standard library only
+python3 skills/coding-master/scripts/py/cm_scan.py .
+python3 skills/coding-master/scripts/py/cm_triage.py .
+python3 skills/coding-master/scripts/py/cm_apk.py app.apk
+python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/sutra/rules/*.sutra --root . --fail-on high
+
+# Rust, no external crates
+cd skills/coding-master/tools/rust &amp;&amp; cargo build --release</code></pre>
+<h2 id="build-and-check">Build and check</h2>
+<p>Requires Python 3.10+. No third-party packages.</p>
+<pre><code>python3 tools/build_site.py             # writes dist/
+python3 -m http.server 8000 --directory dist
+python3 tools/check.py                  # tests + build + rule grammar + defect scan</code></pre>
+<p><code>tools/check.py</code> runs the tests, builds the site, parses the rule grammar and scans this repository&#x27;s own code with the rules it ships, failing on any high-severity finding. CI runs the same command on every push and pull request, so the pack is held to the standard it teaches.</p>
+<h2 id="deploy">Deploy</h2>
+<p>Cloudflare Pages project <strong>polyglotarium</strong> → <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></p>
+<ul><li>Build command: <code>python3 tools/build_site.py</code></li><li>Output directory: <code>dist</code></li><li>No environment variables, no bindings, no secrets.</li></ul>
+<p>Every push to <code>main</code> rebuilds and republishes. If a build fails, the previous deployment stays live.</p>
+<h2 id="layout">Layout</h2>
+<pre><code>.
+├── skills/coding-master/     the pack: SKILL.md, references, sutra, scripts, tools, evals
+├── tools/build_site.py       renders the pack into dist/
+├── tools/mdrender.py         the markdown renderer the site uses
+├── tools/check.py            one command: tests, build, rules, defect scan
+├── tests/                    pack and build checks
+├── dist/                     generated site
+└── README.md · ABOUT.md · CHANGELOG.md · SECURITY.md · LICENSE · VERSION</code></pre>
+<h2 id="licence">Licence</h2>
+<p>MIT — see <a href="LICENSE">LICENSE</a>. It covers the code, the site and the written references in this repository.</p>
+<p>Language names and tool names belong to their owners and are used descriptively. Every reference is original prose written for this pack; no documentation text is copied. Commands are given as they are documented by the tools themselves, and a reference is not a substitute for the tool&#x27;s own <code>--help</code> at the version you run.</p>
+<h2 id="history">History</h2>
+<p>Releases 1.0 to 6.0 of this repository carried a multilingual language-pack library, and 5.x/6.x carried a bounded English–Hindi translation engine. Both are gone: the packs, the engine, the transfer rules and their documentation were removed in 6.0.0 and 7.0.0. The earlier tree is still in the git history, and this repository starts its release line again at v7.1.0 with the coding pack.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

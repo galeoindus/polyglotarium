@@ -665,6 +665,8 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="readme.html"><strong>README.md</strong><span>What changed in 2.0</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
 <a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
+<a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
+<a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
     body = f"""
 <section class="wrap page-head">
@@ -1072,6 +1074,8 @@ def main() -> None:
     write("docs/readme.html", page_doc("README.md", read_text(os.path.join(SKILL, "README.md"))))
     write("docs/manifest.html", page_manifest(manifest, inv))
     write("docs/install.html", page_install())
+    write("docs/repository.html", page_doc("The repository", read_text(os.path.join(ROOT, "README.md"))))
+    write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())
 
@@ -1093,6 +1097,8 @@ def main() -> None:
         {"t": "README.md", "d": "Document", "href": "/docs/readme.html"},
         {"t": "Inventory", "d": "Document", "href": "/docs/manifest.html"},
         {"t": "Install and use", "d": "Document", "href": "/docs/install.html"},
+        {"t": "The repository", "d": "Document", "href": "/docs/repository.html"},
+        {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html"},
     ]
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     write("data/library.json", json.dumps({"items": items}, ensure_ascii=False))
@@ -1100,7 +1106,8 @@ def main() -> None:
     urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
-    urls += ["/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html"]
+    urls += ["/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
+             "/docs/repository.html", "/docs/contributing.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")

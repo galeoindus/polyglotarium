@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Contributing · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Contributing</span></nav>
+  <h1>Contributing</h1>
+</section>
+<section class="wrap block doc-body"><h1>Contributing</h1>
+<p>The pack is data, not code: a change is almost always a markdown file. Three rules matter more than any style preference — be accurate, say where a fact came from, and never invent a flag or a command.</p>
+<h2 id="before-you-open-a-pull-request">Before you open a pull request</h2>
+<pre><code>python3 tools/check.py</code></pre>
+<p>That runs the tests, builds the site, parses the rule grammar and scans this repository&#x27;s own code with the rules it ships. A high-severity finding fails the build.</p>
+<h2 id="editing-a-language-reference">Editing a language reference</h2>
+<p>Every file in <code>skills/coding-master/references/languages/</code> follows the same eleven sections, in this order:</p>
+<ol><li><code>## Poster</code> — a <code>| Fact | Value |</code> table with eight rows: paradigm and type system, runtime or VM, package and build tool, test runner, linter, formatter, debugger, profiler. Values are concrete, never prose.</li><li><code>## Snapshot</code> — three to six sentences: type system, memory model, concurrency, how it is built and run, what it is used for today.</li><li><code>## Project structure</code> — the canonical layout, plus where beginners put things in the wrong place.</li><li><code>## Toolchain</code> — create, install, build, run, test, lint, format, type-check, package, debug. Only commands that work.</li><li><code>## Idioms that matter</code> — eight to twelve rules, each with its reason.</li><li><code>## Top defects</code> — <code>| Defect | How it shows up | Fix |</code>, twelve to eighteen rows, ordered by how often they bite.</li><li><code>## Debugging</code> — how to attach a debugger, what the trace means, and the three tells that identify the usual culprit.</li><li><code>## Error decoder</code> — <code>| Message | What it means | What to do |</code>, eight to fourteen messages people actually hit.</li><li><code>## Performance</code> — where the cost is, what to measure, the wins in order, and one optimisation that is a waste of time.</li><li><code>## Security</code> — the defects in that language that cause real breaches.</li><li><code>## Review checklist</code> — eight to twelve checks a reviewer can run on a diff in two minutes.</li></ol>
+<p>Keep the file self-contained: no links to other files in the pack, no HTML, no emoji, no marketing voice. A file that is shorter than two hundred lines is usually missing a section.</p>
+<p>After editing, regenerate the combined file:</p>
+<pre><code>python3 skills/coding-master/scripts/py/cm_bundle.py</code></pre>
+<h2 id="adding-a-language">Adding a language</h2>
+<p>Create <code>references/languages/&lt;slug&gt;.md</code> with the sections above, add the slug to the <code>languages</code> array in <code>skills/coding-master/manifest.json</code>, and rebuild. The site picks it up with no other change.</p>
+<h2 id="adding-a-defect-rule">Adding a defect rule</h2>
+<p>Rules live in <code>skills/coding-master/language/sutra/rules/</code>. A rule needs a severity, a message, a condition, and a <strong>fix</strong> — a rule without a fix is noise and will be rejected.</p>
+<pre><code>rule hardcoded_credential {
+  severity high
+  message &quot;A credential appears to be hardcoded.&quot;
+  fix &quot;Move it to an environment variable or a secret manager, and rotate whatever was committed.&quot;
+  when line matches /(?i)(api[_-]?key|secret|password)\s*[:=]\s*[&quot;&#x27;][^&quot;&#x27;]{8,}[&quot;&#x27;]/
+  unless line matches /(getenv|process\.env|os\.environ)/
+}</code></pre>
+<p>Check the grammar and try it before opening the pull request:</p>
+<pre><code>python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/sutra/rules/*.sutra --check
+python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/sutra/rules/*.sutra --root &lt;a directory you know the answer for&gt;</code></pre>
+<p>A rule that fires on harmless code is worse than a missing rule: it teaches people to ignore the scanner.</p>
+<h2 id="sourcing">Sourcing</h2>
+<p>Paraphrase; do not copy documentation text. Cite the tool&#x27;s own documentation when a fact is subtle. If you cannot confirm a command, leave it out and say so in the pull request rather than guessing — a wrong command costs a reader more than a missing one.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
