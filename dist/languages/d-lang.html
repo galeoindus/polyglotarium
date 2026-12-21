@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Coding Master</title>
+<meta name="description" content="D reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="D · Coding Master">
+<meta property="og:description" content="D reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>D</span></nav>
+  <h1>D</h1>
+  <p class="muted">Reference · 5 sections · 2 KB · <code>references/languages/d-lang.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, compiled, C-like syntax with garbage collection (or manual/<code>@nogc</code>), templates, ranges, compile-time function evaluation (CTFE), <code>scope</code> guards for RAII, <code>@safe</code>/<code>@trusted</code>/<code>@system</code> for memory-safety checking. Interoperates with C directly.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">dub init myapp &amp;&amp; dub build &amp;&amp; dub test
+dmd -O -release -boundscheck=on app.d
+ldc2 -O3 -release app.d
+gdc -O2 app.d
+dub run --build=release</code></pre>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Array slice aliasing</td><td>changing a slice changes the original</td><td><code>.dup</code> for an independent copy</td></tr><tr><td>Bounds error</td><td><code>RangeError</code> (only in safe builds)</td><td><code>-boundscheck=on</code> in tests, <code>@safe</code> where possible</td></tr><tr><td><code>@system</code> code untested</td><td>memory corruption</td><td>mark <code>@safe</code> by default; isolate <code>@system</code> with a comment</td></tr><tr><td>GC pause in a realtime path</td><td>latency spike</td><td><code>@nogc</code>, <code>-betterC</code>, or manual allocators</td></tr><tr><td>Template bloat</td><td>huge binaries</td><td><code>-release</code>, watch with <code>-vtemplates</code></td></tr><tr><td>Integer overflow</td><td>wraps in release</td><td><code>-checkaction=context</code> in debug, explicit <code>checked</code> logic</td></tr><tr><td><code>null</code> deref on a class reference</td><td>segfault</td><td>check, or use a struct + <code>Nullable</code></td></tr><tr><td>Range invalidation</td><td>wrong data after mutation</td><td>don&#x27;t mutate a container while iterating it</td></tr><tr><td>Dangling pointer from a slice of a local</td><td>garbage</td><td><code>dup</code>, or return an owned array</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Build with <code>-g -debug</code> and use <code>gdb</code>/<code>ddd</code>; <code>-checkaction=context</code> turns contract failures into readable messages. <code>@safe</code> catches most memory errors at compile time. <code>dub test</code> with bounds checks on. <code>pragma(msg, ...)</code> and <code>static assert</code> for compile-time inspection; <code>writeln</code> for runtime. <code>-profile=gc</code> shows allocation hot spots.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>@safe</code> by default; every <code>@system</code> block justified in a comment.</li><li>Bounds checks on in tests, and <code>@nogc</code> where latency matters.</li><li>Slices duplicated before mutation crosses a boundary.</li><li><code>scope(exit)</code>/<code>scope(failure)</code> used instead of manual cleanup.</li><li>Contracts (<code>in</code>/<code>out</code>/<code>invariant</code>) on public functions.</li><li><code>dub test</code> green; no compiler deprecations.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="cuda-opencl.html">← CUDA / OpenCL</a><a class="next" href="dart-flutter.html">Dart / Flutter →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

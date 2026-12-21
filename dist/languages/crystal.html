@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal · Coding Master</title>
+<meta name="description" content="Crystal reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Crystal · Coding Master">
+<meta property="og:description" content="Crystal reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Crystal</span></nav>
+  <h1>Crystal</h1>
+  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/crystal.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Ruby-like syntax, statically typed with full type inference, compiled to native, GC&#x27;d (Boehm), no nil surprises (union types, <code>Nil</code> explicit), macros for compile-time code. Fast to read, fast to run, small ecosystem.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">crystal run src/main.cr
+crystal build --release src/main.cr
+crystal spec
+crystal tool format
+crystal docs
+crystal build --release --no-debug src/main.cr
+ameba                      # lint</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Calling a method on a <code>Nil</code> union</td><td>compile error (<code>undefined method for Nil</code>)</td><td><code>if x</code>, <code>x.try</code>, `x</td><td></td><td>default`</td></tr><tr><td><code>not_nil!</code> on a possibly-nil</td><td>runtime <code>NilAssertionError</code></td><td>handle the nil case properly</td></tr><tr><td>Type inference with an empty literal</td><td><code>Array(NoReturn)</code></td><td>annotate: <code>[] of Int32</code></td></tr><tr><td><code>rescue</code> swallowing</td><td>silent failure</td><td>log and re-raise</td></tr><tr><td>String mutation assumption</td><td>strings are mutable here, but sharing surprises</td><td><code>dup</code> before mutating shared data</td></tr><tr><td>Block capturing a mutated variable</td><td>unexpected value</td><td>capture a local copy</td></tr><tr><td>Float money</td><td>rounding</td><td>integer minor units / <code>BigDecimal</code></td></tr><tr><td>Unbounded <code>spawn</code></td><td>fiber explosion</td><td><code>Channel</code> with a bounded worker pool</td></tr><tr><td><code>select</code> on a closed channel</td><td><code>Channel::ClosedError</code></td><td>check <code>closed?</code></td></tr><tr><td>Macro overuse</td><td>unreadable errors</td><td>prefer generics/methods</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>crystal run</code> with <code>pp x</code>/<code>p x</code> (compile-time-ish pretty print) and <code>puts</code>. <code>crystal build --debug</code> then <code>gdb</code>/<code>lldb</code>. Stack traces from a <code>raise</code> include the file and line. <code>crystal tool hierarchy</code> for type structure. Because types are inferred, the error message often names a union — read the whole union before guessing.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>undefined method &#x27;x&#x27; for Nil</code> → a nil union. <code>NilAssertionError</code> → a <code>not_nil!</code>. <code>can&#x27;t infer the type of instance variable</code> → annotate it. <code>Error: undefined constant</code> → a missing require. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>--release</code> before measuring. Wins: avoid allocations in hot loops, <code>String::Builder</code> for concatenation, <code>Slice</code>/<code>StaticArray</code> for numeric work, bounded channels, <code>@[AlwaysInline]</code> only when measured, and prefer value types (<code>struct</code>) for small hot data.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every <code>not_nil!</code> justified; unions handled.</li><li>Empty collections annotated with an element type.</li><li><code>rescue</code> logs and re-raises or handles.</li><li>Fibers bounded by a pool.</li><li>Money as integers; time in UTC with explicit zones.</li><li><code>crystal tool format</code> and <code>ameba</code> clean.</li><li><code>crystal spec</code> covers the nil and empty paths.</li><li>Release build tested, not just the dev build.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="coffeescript.html">← CoffeeScript</a><a class="next" href="cuda-opencl.html">CUDA / OpenCL →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

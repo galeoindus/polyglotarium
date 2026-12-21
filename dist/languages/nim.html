@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nim · Coding Master</title>
+<meta name="description" content="Nim reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Nim · Coding Master">
+<meta property="og:description" content="Nim reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Nim</span></nav>
+  <h1>Nim</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/nim.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, compiled to C/C++/JS, Python-like syntax, GC by default with <code>--mm:arc</code>/<code>orc</code> alternatives, macros and templates for metaprogramming, <code>Result</code>-style error handling via exceptions by default. Small binaries, good C interop.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">nim c -r main.nim
+nim c -d:release --opt:speed main.nim
+nimble install / nimble test
+nim check main.nim          # type check only
+nimpretty main.nim
+nim c --mm:arc -d:useMalloc main.nim</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Nil deref on a <code>ref object</code></td><td>crash or <code>NilAccessDefect</code></td><td>check for nil, or use a value <code>object</code></td></tr><tr><td>Exception escaping a <code>{.raises: [].}</code> proc</td><td>compile error</td><td>declare the raises set honestly</td></tr><tr><td><code>result</code> shadowing in a proc</td><td>wrong return value</td><td><code>result</code> is implicit; assign deliberately</td></tr><tr><td>String vs cstring at the C boundary</td><td>garbage</td><td><code>cstring(s)</code>, keep the lifetime</td></tr><tr><td><code>seq</code> index out of range</td><td><code>IndexDefect</code></td><td><code>len</code> checks, <code>for</code> iteration</td></tr><tr><td>Integer overflow</td><td>wraps silently in release</td><td><code>--overflowChecks:on</code> in debug, or <code>+%</code> deliberately</td></tr><tr><td>Case/underscore insensitivity surprise</td><td>two names collide</td><td>Nim is style-insensitive: <code>fooBar</code> == <code>foo_bar</code></td></tr><tr><td>Effect system surprises (<code>{.raises.}</code>)</td><td>compile errors in generic code</td><td>propagate the raises set, or use <code>catch</code></td></tr><tr><td>Uninitialised <code>var</code></td><td>default zero value mistaken for real data</td><td>explicit init, <code>Option[T]</code></td></tr><tr><td>GC pause in a realtime path</td><td>latency spikes</td><td><code>--mm:arc</code>, arenas, avoid allocations</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>nim c --debugger:native -r</code> then <code>gdb ./main</code>. <code>echo</code>/<code>debugEcho</code> for instrumentation (removed in release builds with <code>-d:release</code> — use <code>echo</code> if you need it there). <code>nim check</code> for type errors without building. Defects (<code>IndexDefect</code>, <code>OverflowDefect</code>, <code>NilAccessDefect</code>) print the file and line — enable them (<code>--debugger:native</code>, default in debug builds).</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>type mismatch: got &lt;X&gt; but expected &#x27;Y&#x27;</code> → a real type error; the note usually names the proc candidates. <code>Error: expression &#x27;x&#x27; has no type</code> → an uninitialised or misspelled symbol. <code>SIGSEGV</code> → usually a nil <code>ref</code> or a bad C interop pointer. <code>cannot prove that &#x27;x&#x27; is not nil</code> → an explicit nil check is needed. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>-d:release --opt:speed</code> first (never benchmark a debug build). Wins: <code>seq</code> over linked structures, avoid <code>string</code> concatenation in loops, <code>--mm:arc</code> to cut GC pauses, <code>openArray</code> parameters to avoid copies, <code>static</code>/comptime work moved out of runtime, and check <code>sizeof</code> for hot object layouts.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every <code>ref object</code> deref guarded; <code>Option</code>/nil checks at boundaries.</li><li><code>raises</code> sets honest; no swallowed exceptions.</li><li>Overflow checks on in tests; wrapping only where intended.</li><li>No reliance on style-insensitive names colliding.</li><li><code>string</code> at the boundary converted to <code>cstring</code> with a valid lifetime.</li><li><code>nim check</code> clean; <code>nimpretty</code> applied.</li><li>Tests via <code>nimble test</code>, including the failure branches.</li><li>Release build exercised, not just the debug build.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="mojo.html">← Mojo</a><a class="next" href="objective-c.html">Objective-C →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

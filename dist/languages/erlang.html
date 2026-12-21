@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erlang · Coding Master</title>
+<meta name="description" content="Erlang reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Erlang · Coding Master">
+<meta property="og:description" content="Erlang reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Erlang</span></nav>
+  <h1>Erlang</h1>
+  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/erlang.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Functional, immutable, dynamically typed, on the BEAM: millions of lightweight processes, message passing, supervision, hot code reloading. Syntax ends statements with <code>.</code>, functions with <code>;</code> between clauses. Designed for fault tolerance, not for beginners.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">rebar3 compile
+rebar3 eunit
+rebar3 ct                 # common_test
+rebar3 dialyzer
+rebar3 shell
+erl -sname node1 -setcookie secret
+observer:start().</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Clause not matching</td><td><code>function_clause</code> error</td><td>read the offending argument in the error</td></tr><tr><td><code>badarg</code> on a binary/list op</td><td>wrong type</td><td>pattern match on <code>&lt;&lt;_/binary&gt;&gt;</code> vs `[_</td><td>_]`</td></tr><tr><td>Unbounded mailbox</td><td>memory grows, latency climbs</td><td>bound producers, use <code>gen_server:call</code> with timeouts</td></tr><tr><td><code>catch</code> swallowing exits</td><td>hidden crash</td><td>let it crash, or <code>try ... of ... catch Class:Reason:Stack</code></td></tr><tr><td>Atom from external data</td><td>atom table exhaustion</td><td><code>binary_to_existing_atom</code>, or keep it a binary</td></tr><tr><td>No supervision</td><td>a crash takes down the node</td><td>put processes under a supervisor with the right strategy</td></tr><tr><td>Blocking a <code>gen_server</code></td><td>serialised bottleneck</td><td>do slow work in a spawned process</td></tr><tr><td><code>timer:sleep</code> polling</td><td>latency and waste</td><td>messages and monitors</td></tr><tr><td>Improper lists</td><td><code>badarg</code> deep in a call</td><td>never build `[a</td><td>b]` unless you mean it</td></tr><tr><td>Process leaks</td><td>node memory grows</td><td>link/monitor and clean up on <code>&#x27;DOWN&#x27;</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>observer:start()</code> for the process tree, <code>process_info(Pid, [message_queue_len, current_function, stacktrace])</code> for a live look. <code>dbg:tracer()</code>/<code>dbg:p/2</code> for tracing calls without recompiling. <code>sys:get_state/1</code> for a <code>gen_server</code>. <code>erl_crash.dump</code> is written on a VM crash — read the slogan and the stack of the crashing process first. <code>error_logger</code>/<code>logger</code> output names the process and the reason.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>{badmatch, Value}</code> → a pattern did not match. <code>{badarg, ...}</code> → wrong argument type. <code>function_clause</code> → no clause matched. <code>noproc</code> → the process is dead or not started. <code>timeout</code> from a <code>gen_server:call</code> → the server is busy or deadlocked. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>:fprof</code>/<code>eprof</code> for hotspots; <code>recon</code> in production (<code>recon:proc_window/3</code> for the busiest processes). Wins: avoid copying big binaries (use refc binaries / sub-binaries carefully), <code>ets</code> for shared reads, <code>binary</code> pattern matching over list traversal, bound process counts, tune <code>+K</code>/scheduler flags only with evidence, and check mailbox length before optimising anything.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every <code>gen_server</code> callback handles the unexpected message (or explicitly logs and drops it).</li><li>Processes are supervised; no unsupervised <code>spawn</code> in production paths.</li><li>Timeouts on every <code>call</code>.</li><li>No <code>atom</code> creation from external input.</li><li>Binaries, not charlists, for text.</li><li><code>dialyzer</code> clean; <code>xref</code> clean.</li><li>Tests cover the crash-and-restart path.</li><li>Logs include the process id and the reason.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="elm.html">← Elm</a><a class="next" href="fsharp.html">F# →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

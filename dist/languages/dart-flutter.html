@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dart / Flutter · Coding Master</title>
+<meta name="description" content="Dart / Flutter reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Dart / Flutter · Coding Master">
+<meta property="og:description" content="Dart / Flutter reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Dart / Flutter</span></nav>
+  <h1>Dart / Flutter</h1>
+  <p class="muted">Reference · 6 sections · 3 KB · <code>references/languages/dart-flutter.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, sound null safety (<code>String?</code>), single-threaded event loop with isolates for parallelism, compiled (AOT/JIT). Flutter is a widget tree with immutable widgets and a rebuild model — most bugs are state or rebuild bugs, not language bugs.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">dart pub get
+dart run bin/main.dart
+dart test
+dart analyze            # treat as a gate
+dart format .
+flutter pub get &amp;&amp; flutter run
+flutter test
+flutter test --coverage
+flutter build apk --release
+flutter doctor -v
+flutter run --profile   # then DevTools for performance</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>!</code> on a nullable</td><td><code>Null check operator used on a null value</code></td><td><code>?.</code>, <code>??</code>, <code>if (x != null)</code></td></tr><tr><td><code>late</code> variable not initialised</td><td><code>LateInitializationError</code></td><td>initialise in <code>initState</code>, or make it nullable</td></tr><tr><td><code>setState</code> after dispose</td><td>&quot;setState() called after dispose()&quot;</td><td><code>if (!mounted) return;</code></td></tr><tr><td>Mutable list shared between widgets</td><td>unexpected rebuilds / no rebuild</td><td>new list instances, immutable models</td></tr><tr><td><code>Future</code> not awaited</td><td>race, unhandled error</td><td><code>await</code>, or <code>unawaited()</code> with a handler</td></tr><tr><td>Heavy work in <code>build</code></td><td>jank</td><td>move to <code>initState</code>, a service, or an isolate</td></tr><tr><td>Missing <code>key</code> in a list</td><td>wrong widget reuse, state attached to the wrong row</td><td><code>ValueKey(item.id)</code></td></tr><tr><td>Blocking the UI isolate</td><td>frozen UI</td><td><code>compute()</code>/<code>Isolate.run</code> for CPU work</td></tr><tr><td><code>BuildContext</code> used across an async gap</td><td>&quot;don&#x27;t use BuildContext across async gaps&quot;</td><td>check <code>mounted</code>, capture what you need before the await</td></tr><tr><td>JSON cast without checks</td><td><code>type &#x27;Null&#x27; is not a subtype of type &#x27;String&#x27;</code></td><td><code>as String?</code> + explicit defaults, or a codegen model</td></tr><tr><td><code>double</code> for money</td><td>rounding</td><td>integer minor units</td></tr><tr><td><code>DateTime.now()</code> in tests</td><td>flaky</td><td>inject a clock</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>flutter run</code> with DevTools: widget inspector for layout, performance overlay (<code>--profile</code>), memory tab for leaks, network tab for requests. <code>debugPrint</code> in Flutter (not <code>print</code> — it is throttled). Breakpoints in VS Code/Android Studio work normally. <code>flutter analyze</code> catches most null-safety mistakes before running. For layout overflow (&quot;A RenderFlex overflowed by N pixels&quot;), read the exact pixel amount and fix the constraint, not the text size.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>RenderFlex overflowed</code> → an unbounded child in a Row/Column; wrap in <code>Expanded</code>/<code>Flexible</code>. <code>setState() called after dispose</code> → guard with <code>mounted</code>. <code>Null check operator used on a null value</code> → the <code>!</code>. <code>No Directionality widget found</code> → wrap in <code>MaterialApp</code>/<code>Directionality</code>. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No <code>!</code> without a proof of non-nullness.</li><li><code>mounted</code> checked after every <code>await</code> that touches <code>BuildContext</code>/<code>setState</code>.</li><li>Keys on list items that can reorder.</li><li>No heavy work in <code>build</code>.</li><li>Isolates for CPU-bound work.</li><li><code>dart analyze</code> clean; <code>dart format</code> applied.</li><li>Models immutable; JSON parsing validated.</li><li>Tests cover state transitions, not just widget rendering.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="d-lang.html">← D</a><a class="next" href="elixir.html">Elixir →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

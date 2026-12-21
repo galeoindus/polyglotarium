@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Polyglotarium</title>
-<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<title>About · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="About · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 </head>
@@ -14,9 +16,9 @@
   <div class="wrap head-inner">
     <a class="brand" href="./">
       <img src="./assets/mark.svg" alt="" width="28" height="28">
-      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+      <span>Coding Master<em>One skill for every coding turn</em></span>
     </a>
-    <nav class="site-nav"><a href="./">Home</a><a href="./languages/">Languages</a><a href="./modules/">Modules</a><a href="./skills/">Skills</a><a href="./docs/">Docs</a><a href="./about.html" class="on">About</a></nav>
+    <nav class="site-nav"><a href="./">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./evals/">Evals</a><a href="./docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
@@ -26,35 +28,35 @@
 <main id="main">
 <section class="wrap page-head">
   <p class="eyebrow">About</p>
-  <h1>What Polyglotarium is</h1>
-  <p class="lede">An independent multilingual knowledge library. Every language is a self-contained pack of sourced research, kept in plain JSON in a public repository.</p>
+  <h1>What this is</h1>
+  <p class="lede">Coding Master is a skill pack for coding work, and this site is the same pack in a readable form.</p>
 </section>
 <section class="wrap block doc-body">
-  <h2>What is in a pack</h2>
-  <p>Each of the 29 packs carries the same 27 modules: identity and locale, script, phonology and prosody, pronunciation, orthography, lexicon, senses, multiword units, idioms, noun and verb morphology, derivation, parts of speech, pronouns, function words, word order, clauses, concepts, registers, named entities, numerals and dates, dialect varieties, sentence generation, irregular forms, sources and a completeness ledger.</p>
-  <h2>How to read a status</h2>
-  <div class="table-wrap"><table class="kv"><tbody>
-    <tr><th>Curated</th><td>The module has been reviewed against a grammar reference and, where possible, a native speaker.</td></tr>
-    <tr><th>Partially curated</th><td>Some records are reviewed, others are still source-derived placeholders.</td></tr>
-    <tr><th>Research seeded</th><td>Records are paraphrased from cited public sources. They are a starting point, not a complete description.</td></tr>
-    <tr><th>Profile seeded</th><td>Only identity metadata is present.</td></tr>
-    <tr><th>Not curated</th><td>Nothing recorded yet.</td></tr>
-  </tbody></table></div>
-  <h2>What this is not</h2>
-  <p>It is not a translation service and it is not a finished grammar. There is no machine-translation engine in this project: the site is a library you read, and the data is what other tools can build on. Wikipedia is used as a discovery source with paraphrased notes and links; every operational rule still needs a grammar reference and review.</p>
-  <h2>Using the data</h2>
-  <p>The packs are plain JSON under <code>packs/&lt;language-code&gt;/</code> and the machine-readable index is <code>data/language-registry.json</code>. Anything you build can read them directly, and the site is regenerated with <code>python3 tools/build_library_site.py</code>.</p>
+  <h2>The idea</h2>
+  <p>Most failed coding turns fail the same three ways: the code was written against an imagined API instead of the real one, the fix was verified by something that cannot see the problem, and the reply claimed more certainty than the work earned. Every part of this pack exists to prevent those three.</p>
+  <h2>What is inside</h2>
+  <ul>
+    <li><strong>60 language references</strong> — toolchain, idioms, top defects, debugging recipes and a review checklist for each.</li>
+    <li><strong>14 playbooks</strong> — the cross-cutting failures: debugging, testing, profiling, concurrency, security, review, archives, porting, builds and APKs.</li>
+    <li><strong>89 defect rules</strong> in Sutra, each with severity, message and the exact fix.</li>
+    <li><strong>Tooling</strong> — Python scripts and Rust binaries that check rather than assert.</li>
+    <li><strong>Evals</strong> — prompts that say what a good answer must contain.</li>
+  </ul>
+  <h2>What it is not</h2>
+  <p>It is not a framework, a linter you install, or a promise that every finding is right. It is judgement written down: what to look at first, what the failure usually means, and what the fix costs.</p>
+  <h2>The repository</h2>
+  <p>Source, history and issues live at <a href="https://github.com/galeoindus/polyglotarium">github.com/galeoindus/polyglotarium</a>. The site is generated from the pack by <code>tools/build_site.py</code> — edit a reference, push, and the page follows.</p>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
-    <p class="foot-links"><a href="./docs/">Documentation</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="./docs/">Docs</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
   </div>
 </footer>
 <div class="search-panel" id="searchPanel" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div>
   <ul id="searchResults" class="search-results"></ul>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vala · Coding Master</title>
+<meta name="description" content="Vala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Vala · Coding Master">
+<meta property="og:description" content="Vala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Vala</span></nav>
+  <h1>Vala</h1>
+  <p class="muted">Reference · 5 sections · 1 KB · <code>references/languages/vala.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>C#-like syntax compiled to C, with GObject/GLib as the runtime: signals, properties, reference counting, <code>async</code> with a main loop. Used for GNOME applications. The generated C is what actually runs, which is where the surprises live.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">valac --pkg gtk4 main.vala -o app
+meson setup build &amp;&amp; ninja -C build &amp;&amp; meson test -C build
+valac -C main.vala            # inspect the generated C — the fastest way to understand a bug
+gdb ./app</code></pre>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Reference cycle on a signal handler</td><td>object never freed</td><td>disconnect in <code>dispose</code>, or use a weak reference</td></tr><tr><td><code>async</code> without a main loop</td><td>the callback never runs</td><td>run <code>MainLoop</code> (or <code>Gtk.Application</code>)</td></tr><tr><td>Blocking call in an <code>async</code> method</td><td>UI freeze</td><td>do the work in a thread, then return</td></tr><tr><td>Ownership mismatch (<code>owned</code>/<code>unowned</code>)</td><td>double free or leak</td><td>declare ownership explicitly; <code>unowned</code> for borrowed refs</td></tr><tr><td>Missing <code>try/catch</code> around a throwing call</td><td>process abort</td><td>handle the <code>Error</code></td></tr><tr><td>Signal connected twice</td><td>handler runs twice</td><td>connect once, in <code>construct</code></td></tr><tr><td>C-side pointer misuse</td><td>segfault in generated code</td><td>read the generated C and check the ref count</td></tr><tr><td>GTK object used after destroy</td><td>crash</td><td>null-check and use <code>GLib.Object</code> lifetime hooks</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>valac -C</code> then read the C: most Vala bugs are visible as a missing <code>g_object_unref</code> or a wrong ownership annotation. <code>G_DEBUG=fatal-warnings</code> turns GLib warnings into aborts at the first sign of trouble. <code>gdb</code> works on the binary; <code>G_DEBUG=gc-friendly G_SLICE=always-malloc valgrind ./app</code> finds the leaks. <code>GLib.Log</code> with a domain for structured output.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Signal handlers disconnected; no cycles through closures.</li><li>Every <code>async</code> method reachable from a running main loop.</li><li><code>owned</code>/<code>unowned</code> annotations deliberate.</li><li>Every throwing call handled.</li><li>No blocking work on the main loop.</li><li>Build with <code>G_DEBUG=fatal-warnings</code> clean.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="tcl-awk-sed.html">← Tcl / AWK / sed</a><a class="next" href="vbnet.html">VB.NET →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

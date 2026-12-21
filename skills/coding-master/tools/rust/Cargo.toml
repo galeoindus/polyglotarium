@@ -21,6 +21,10 @@ path = "src/bin/cm_triage.rs"
 name = "cm-map"
 path = "src/bin/cm_map.rs"
 
+[[bin]]
+name = "sutra-check"
+path = "src/bin/sutra_check.rs"
+
 [profile.release]
 opt-level = 3
 lto = "thin"

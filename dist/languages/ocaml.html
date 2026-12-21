@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCaml · Coding Master</title>
+<meta name="description" content="OCaml reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="OCaml · Coding Master">
+<meta property="og:description" content="OCaml reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>OCaml</span></nav>
+  <h1>OCaml</h1>
+  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/ocaml.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed with strong inference, functional-first with modules and functors, immutable by default, GC&#x27;d (two: minor/major), exceptions plus <code>result</code> for errors, no null (<code>option</code>). Fast native compilation; used for compilers, formal tools, finance.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">dune build
+dune test
+dune utop                # REPL with libs loaded
+dune fmt                 # ocamlformat
+opam install &lt;pkg&gt;
+ocamlfind / utop
+ocamlc -w +a-4-9-40-41-42-44-45-70 file.ml    # aggressive warnings</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Non-exhaustive match</td><td><code>Match_failure</code> at runtime</td><td>the compiler warns (warning 8) — treat warnings as errors</td></tr><tr><td><code>Option.get</code>/<code>List.hd</code> on empty</td><td>exception</td><td>pattern match, <code>Option.value ~default</code></td></tr><tr><td><code>=</code> (structural) vs <code>==</code> (physical)</td><td>wrong comparison on mutable data</td><td><code>=</code> for values, <code>==</code> only for identity</td></tr><tr><td>Mutable record/ref shared</td><td>surprising state</td><td>keep values immutable; confine <code>ref</code></td></tr><tr><td><code>List.length</code> in a loop condition</td><td>O(n²)</td><td>compute once</td></tr><tr><td><code>String</code> concatenation in a loop</td><td>O(n²)</td><td><code>Buffer</code></td></tr><tr><td>Stack overflow on long lists</td><td>recursion depth</td><td>tail recursion with an accumulator</td></tr><tr><td>Polymorphic compare on functions/cycles</td><td>exception or wrong</td><td>explicit comparison functions</td></tr><tr><td><code>float</code> vs <code>int</code> operator mixing</td><td>type error</td><td><code>float_of_int</code>, <code>+.</code> etc.</td></tr><tr><td>Unused-variable warning ignored</td><td>a real typo</td><td><code>-w +a</code> and fix</td></tr><tr><td>Module signature hiding needed functions</td><td><code>.mli</code> out of sync</td><td>update the interface</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>utop</code> for interactive evaluation against real types. <code>OCAMLRUNPARAM=b</code> gives backtraces on exceptions; compile with <code>-g</code>. <code>dune utop</code> to explore a library. <code>Match_failure</code> names the file and line — that is usually enough. <code>ppx_deriving</code>/<code>pp</code> for printing values. For performance, <code>perf</code> and <code>-O3</code>-equivalent flags (<code>-O3 -unbox-closures</code>).</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>This expression has type X but an expression was expected of type Y</code> → read both; the error is often at the enclosing call. <code>Unbound value</code> → a missing <code>open</code> or a typo. <code>Match_failure</code> → non-exhaustive match. <code>Stack_overflow</code> → non-tail recursion. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Native (<code>dune build --profile release</code>) before measuring. Wins: tail recursion, <code>Buffer</code> for strings, <code>Array</code>/<code>Bytes</code> for numeric work, avoid boxing (specialised types), <code>Hashtbl</code> with a good initial size, <code>-O3 -unbox-closures</code>, and check the GC (<code>OCAMLRUNPARAM=v=0x400</code>) for a major-heap problem.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>All matches exhaustive; warnings as errors.</li><li>No partial functions (<code>List.hd</code>, <code>Option.get</code>) on untrusted data.</li><li>Tail recursion for anything that can be long.</li><li><code>.mli</code> interfaces updated with the implementation.</li><li><code>Buffer</code> for string building; no O(n²) concatenation.</li><li><code>=</code> for structural comparison; <code>==</code> never used on values.</li><li><code>dune fmt</code> applied; <code>dune build @all</code> clean.</li><li>Tests (<code>alcotest</code>/<code>ounit</code>) cover the error and empty cases.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="objective-c.html">← Objective-C</a><a class="next" href="odin.html">Odin →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

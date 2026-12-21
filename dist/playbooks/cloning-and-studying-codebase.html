@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studying and Cloning a Codebase · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Studying and Cloning a Codebase · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Studying and Cloning a Codebase</span></nav>
+  <h1>Studying and Cloning a Codebase</h1>
+  <p class="lede">Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same way — reading files at random — so both use a map first.</p>
+  <p class="muted"><code>references/core/cloning-and-studying-codebase.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Two jobs that look alike and are not: <strong>understanding</strong> someone&#x27;s project, and <strong>cloning</strong> its behaviour in new code. Both fail the same way — reading files at random — so both use a map first.</p>
+<h2 id="part-1-understand-in-the-right-order">Part 1 — Understand, in the right order</h2>
+<h3 id="the-90-minute-map">The 90-minute map</h3>
+<p>Work outside-in. Each step is cheaper than the next and eliminates work.</p>
+<p><strong>0–10 min · Shape.</strong> Inventory (<code>zip-and-repo-forensics.md</code>, Part 2): languages, kind, entry point, build/run, tests, dependencies. <code>cm_scan.py</code> prints this.</p>
+<p><strong>10–25 min · Boundaries.</strong> Find the edges of the system: HTTP routes / CLI commands / message consumers / exported public API. This is what the program <em>promises</em>. Grep for the framework&#x27;s registration idiom.</p>
+<pre><code class="lang-bash">rg -n &#x27;@(app|router|bp)\.(get|post|put|delete)|app\.(get|post)\(|#\[(get|post)|func .*Handler|public function &#x27; .
+rg -n &#x27;route|endpoint|handler|controller&#x27; --type-add &#x27;src:*.{py,js,ts,go,rs,java,kt,rb,php}&#x27; -tsrc -l | head -30</code></pre>
+<p><strong>25–40 min · Data.</strong> The schema or the domain types are the spine of the program. Read the models, migrations, or <code>struct</code>/<code>class</code>/<code>interface</code> definitions. Then find where they are read and written.</p>
+<p><strong>40–60 min · The main path.</strong> Follow one real request or command end to end, writing the call chain on paper: route → handler → service → repository → DB → response. One complete path teaches more than twenty files read in isolation.</p>
+<p><strong>60–75 min · Tests as specification.</strong> Tests name the behaviour and the edge cases. Read the test names first (<code>rg -n &#x27;def test_|it\(|describe\(|func Test&#x27; .</code>), then the assertions of the ones that touch your path. This is the fastest way to learn the intended semantics, including the ones the docs forgot.</p>
+<p><strong>75–90 min · History and hot spots.</strong> <code>git log --oneline -20</code>, then <code>git log --format=%s | sort | uniq -c | sort -rn | head</code> (what gets changed most = where the risk lives), and <code>git log --all --oneline -- &lt;file&gt;</code> for the file you will touch.</p>
+<p>Write the map down as you go. A map you keep in your head is a map you lose.</p>
+<h3 id="reading-techniques-that-pay">Reading techniques that pay</h3>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Technique</th><th>Use it for</th></tr></thead><tbody><tr><td>Call chain from the entry point</td><td>understanding flow</td></tr><tr><td>Callers of a function (<code>rg -n &#x27;func_name\(&#x27;</code>)</td><td>understanding <em>why</em> it exists</td></tr><tr><td>Tests of a module</td><td>understanding the contract</td></tr><tr><td>Git blame on a suspicious line</td><td>understanding intent and constraints</td></tr><tr><td>The type definitions / schema</td><td>understanding what the data really is</td></tr><tr><td>Configuration and env defaults</td><td>understanding real behaviour in production</td></tr><tr><td>Error strings (`rg -n &#x27;throw\</td><td>raise\</td><td>Error\(&#x27;`)</td><td>understanding what can go wrong</td></tr><tr><td>Log statements</td><td>understanding what the author was debugging</td></tr></tbody></table></div>
+<h3 id="questions-to-answer-before-you-change-anything">Questions to answer before you change anything</h3>
+<ol><li>What breaks if this function is wrong — who calls it?</li><li>What is the contract: inputs, outputs, errors, side effects, idempotency?</li><li>Where is the state, and who owns it?</li><li>What is tested, and what is not?</li><li>What conventions does this file follow (naming, error style, logging, DI)?</li><li>What would the author have done — is there a sibling implementation to copy?</li></ol>
+<h2 id="part-2-cloning-behaviour-not-syntax">Part 2 — Cloning: behaviour, not syntax</h2>
+<p>&quot;Clone this project&quot; almost always means one of three things. Ask which, because they are different jobs.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Reading</th><th>What you produce</th><th>How you prove it</th></tr></thead><tbody><tr><td><strong>Fork</strong> — take over the code</td><td>the same repo, changed</td><td>the existing tests still pass</td></tr><tr><td><strong>Reimplement</strong> — same behaviour, new code</td><td>a new project that behaves identically</td><td>a differential test suite: same inputs, same outputs</td></tr><tr><td><strong>Rebuild</strong> — same idea, modern stack</td><td>a new project with the same purpose</td><td>the user&#x27;s acceptance list</td></tr></tbody></table></div>
+<p>Only the second and third are &quot;cloning&quot; in the sense of rewriting. Both need a behavioural specification first.</p>
+<h3 id="the-behavioural-specification">The behavioural specification</h3>
+<p>Before writing new code, extract the old behaviour into a list you can test:</p>
+<pre><code class="lang-markdown">## Behaviour inventory — &lt;project&gt;
+| # | Operation | Input | Expected output | Edge cases observed | Source |
+|---|-----------|-------|-----------------|---------------------|--------|
+| 1 | parse_price(&quot;₹1,23,456.78&quot;) | Indian grouping | 123456.78 | empty → 0? tested: raises | price.py:44 |
+| 2 | login(bad pw) | wrong password | 401 + generic message | 3 tries → 429 | auth.py:88 |</code></pre>
+<p>Sources for this table, in order of trust:</p>
+<ol><li><strong>Tests</strong> — they are executable truth. Run them; they define the contract.</li><li><strong>The running program</strong> — feed it inputs, record outputs. This is the gold standard, and it is how you catch behaviour nobody documented.</li><li><strong>The schema and types</strong> — what shapes are possible.</li><li><strong>The code</strong> — the implementation, read last, because it also contains bugs you may not want to clone.</li><li><strong>The docs</strong> — often stale; treat as hints.</li></ol>
+<h3 id="differential-testing-the-proof-that-a-clone-is-a-clone">Differential testing — the proof that a clone is a clone</h3>
+<p>Run old and new side by side on the same corpus and diff the outputs. Automate it.</p>
+<pre><code class="lang-python">import json, subprocess
+cases = json.load(open(&quot;corpus.json&quot;))
+diffs = []
+for c in cases:
+    old = subprocess.run([&quot;./old&quot;, c[&quot;input&quot;]], capture_output=True, text=True)
+    new = subprocess.run([&quot;./new&quot;, c[&quot;input&quot;]], capture_output=True, text=True)
+    if (old.stdout, old.returncode) != (new.stdout, new.returncode):
+        diffs.append((c, old.stdout, new.stdout))
+print(f&quot;{len(diffs)}/{len(cases)} differ&quot;)</code></pre>
+<p>Rules: generate the corpus from real usage plus the boundary cases; compare exit codes and stderr too, not just stdout; decide explicitly which differences are <em>intended</em> (and record them); keep the harness in the repo so future changes are checked against the original.</p>
+<h3 id="porting-order">Porting order</h3>
+<ol><li>Data model and schema first — everything else follows the shape of the data.</li><li>The pure core (parsers, calculations, validators) — easiest to test in isolation, highest defect density.</li><li>The I/O boundary (HTTP, DB, files) — the part that must adapt to the new ecosystem&#x27;s idioms.</li><li>The orchestration and configuration last.</li><li>Never port dead code. If nothing calls it, it does not exist.</li></ol>
+<p>Details of semantic differences between languages: <code>porting-between-languages.md</code>.</p>
+<h2 id="part-3-reimplementing-well">Part 3 — Reimplementing well</h2>
+<ul><li><strong>Keep the old version runnable</strong> until the new one passes the differential suite. A rewrite that deletes the reference cannot prove anything.</li><li><strong>Port the tests too</strong>, adapted to the new framework. Tests are the part of the old project that is most valuable and least fun to write.</li><li><strong>Do not fix bugs silently.</strong> If the old code has a defect, either clone it deliberately (and record why) or fix it deliberately (and record the behaviour change). Silent improvements break compatibility for whoever depended on the quirk.</li><li><strong>Match observable behaviour exactly</strong>: output format, ordering, error codes, exit codes, rounding, timezone, whitespace, log format if anything parses it.</li><li><strong>Say what you could not verify.</strong> &quot;Behaviour verified for the 340 cases in the corpus; concurrency, timezone handling and the SMS gateway path were not exercised&quot; is an honest, useful sentence.</li></ul>
+<h2 id="part-4-anti-patterns">Part 4 — Anti-patterns</h2>
+<ul><li>Reading the whole codebase before running anything. Run it first; the behaviour teaches faster than the source.</li><li>Rewriting from the README. The README is a wish; the tests are the contract.</li><li>&quot;Cleaning up&quot; while cloning. Two changes at once and you cannot tell which broke compatibility.</li><li>Assuming the old behaviour was correct because it shipped.</li><li>Cloning the architecture along with the behaviour. Keep the behaviour, choose the architecture.</li></ul></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#part-1-understand-in-the-right-order">Part 1 — Understand, in the right order</a><a href="#part-2-cloning-behaviour-not-syntax">Part 2 — Cloning: behaviour, not syntax</a><a href="#behaviour-inventory-project">Behaviour inventory — &lt;project&gt;</a><a href="#part-3-reimplementing-well">Part 3 — Reimplementing well</a><a href="#part-4-anti-patterns">Part 4 — Anti-patterns</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="build-systems-and-toolchains.html">← Build Systems and Toolchains</a><a class="next" href="concurrency-and-memory.html">Concurrency and Memory →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

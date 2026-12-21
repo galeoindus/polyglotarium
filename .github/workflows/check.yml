@@ -14,14 +14,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check the data and build the site
+      - name: Check the pack and build the site
         run: python3 -m unittest discover -s tests -v
 
       - name: Build
-        run: python3 tools/build_library_site.py
+        run: python3 tools/build_site.py
 
-      - name: No translation artefacts may return
+      - name: The pack is the only content
         run: |
+          ! test -d packs
+          ! test -d data
           ! test -d polyglot
-          ! test -d packs/hi/translation
-          ! grep -rIl '"translation_enabled"' packs data
+          test -f skills/coding-master/SKILL.md

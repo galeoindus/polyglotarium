@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Strategy · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Testing Strategy · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Testing Strategy</span></nav>
+  <h1>Testing Strategy</h1>
+  <p class="lede">Tests are the only mechanical proof that a change did what it claimed. This file is how to choose them, how to write them so they can fail, and how to fix the ones that lie.</p>
+  <p class="muted"><code>references/core/testing-strategy.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Tests are the only mechanical proof that a change did what it claimed. This file is how to choose them, how to write them so they can fail, and how to fix the ones that lie.</p>
+<h2 id="what-to-test-in-order-of-return">What to test, in order of return</h2>
+<ol><li><strong>Every bug you fix.</strong> A regression test that fails on the old code and passes on the new one. Write it <em>before</em> the fix; if it passes before the fix, it does not test the bug.</li><li><strong>Boundaries of every validation and loop</strong> — 0, 1, n-1, n, empty, negative, maximum, wrong type.</li><li><strong>Error paths</strong> — timeout, 500, malformed response, empty result, permission denied, disk full.</li><li><strong>The contract at each boundary</strong> — what a module promises its caller, independent of how it is implemented.</li><li><strong>The money path</strong> — pricing, rounding, currency, tax, idempotency of a payment.</li><li><strong>The concurrency path</strong> — two simultaneous writers, retry after timeout, duplicate delivery.</li></ol>
+<p>Do not chase coverage as a number. 60% coverage with real assertions on the risky paths beats 95% coverage of getters. Use coverage to find <em>unexecuted</em> risky code, not as a target.</p>
+<h2 id="shape-the-pyramid-is-about-failure-cost-not-fashion">Shape: the pyramid is about failure cost, not fashion</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Layer</th><th>How many</th><th>Speed</th><th>What it proves</th></tr></thead><tbody><tr><td>Unit</td><td>many</td><td>ms</td><td>one function&#x27;s contract</td></tr><tr><td>Integration</td><td>fewer</td><td>seconds</td><td>modules + real DB/queue together</td></tr><tr><td>End-to-end</td><td>a handful</td><td>minutes</td><td>the user&#x27;s actual journey</td></tr></tbody></table></div>
+<p>Prefer the lowest layer that can still fail for the reason you care about. Mocking the thing under test proves nothing; mocking the network is usually right.</p>
+<h2 id="writing-a-test-that-can-fail">Writing a test that can fail</h2>
+<pre><code class="lang-python"># bad: cannot fail — asserts nothing observable
+def test_discount():
+    apply_discount(100, 10)
+
+# good: one behaviour, one assertion, boundary included
+def test_discount_applies_percentage():
+    assert apply_discount(100, 10) == 90
+
+def test_discount_rejects_negative_percentage():
+    with pytest.raises(ValueError):
+        apply_discount(100, -10)
+
+def test_discount_rounds_half_up_to_paise():
+    assert apply_discount(99, 33.3) == 66.03   # money, so exact</code></pre>
+<p>Rules that make tests trustworthy:</p>
+<ul><li><strong>Name the behaviour, not the method</strong>: <code>test_returns_empty_list_when_no_rows_match</code>, not <code>test_query2</code>.</li><li><strong>Arrange–act–assert</strong>, one act per test. Two acts in one test means two failures hide each other.</li><li><strong>No logic in tests.</strong> A test with an <code>if</code> is a test that can pass for the wrong reason.</li><li><strong>Deterministic</strong>: no <code>sleep</code>, no real clock, no network, no dependence on execution order, no shared mutable fixtures.</li><li><strong>Assert the specific value</strong>, not <code>is not None</code> — unless absence is genuinely the only contract.</li><li><strong>Mutation check</strong>: break the implementation on purpose (invert a condition, delete a line) and confirm the test fails. A test you have not seen fail is a guess.</li></ul>
+<h2 id="test-doubles-and-when-they-lie">Test doubles, and when they lie</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Double</th><th>Use for</th><th>Danger</th></tr></thead><tbody><tr><td>Stub</td><td>fixed return values</td><td>drifts from the real API silently</td></tr><tr><td>Mock</td><td>verifying an interaction happened</td><td>asserts your implementation, not behaviour</td></tr><tr><td>Fake</td><td>an in-memory DB/queue</td><td>its semantics differ from the real one (transactions, constraints)</td></tr><tr><td>Spy</td><td>wrapping the real thing to observe</td><td>can hide the failure you wanted</td></tr></tbody></table></div>
+<p>Prefer a real dependency when it is fast and local (SQLite for SQL shape, an embedded queue, <code>testcontainers</code> for the real Postgres/Redis). A mock that returns what the code expects proves only that the code was written to match the mock.</p>
+<h2 id="property-based-testing-where-bugs-actually-live">Property-based testing — where bugs actually live</h2>
+<p>Instead of examples, state invariants and let the tool search for a counter-example. This finds the boundary cases humans forget.</p>
+<pre><code class="lang-python">from hypothesis import given, strategies as st
+
+@given(st.lists(st.integers()))
+def test_sort_is_ordered_and_same_multiset(xs):
+    out = my_sort(xs)
+    assert out == sorted(out)
+    assert sorted(out) == sorted(xs)          # nothing lost or invented</code></pre>
+<p>Properties worth stating: encode/decode round-trips, parse/format round-trips, idempotency, commutativity of independent updates, &quot;output length &lt;= input length&quot;, &quot;sum of parts == whole&quot;, monotonicity.</p>
+<h2 id="flaky-tests">Flaky tests</h2>
+<p>A flaky test is worse than no test: it trains people to ignore red. Diagnose before you touch it.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Cause</th><th>Tell</th><th>Fix</th></tr></thead><tbody><tr><td>Time</td><td>fails near midnight / month end / DST</td><td>inject a clock, freeze time (<code>freezegun</code>, <code>Clock</code>), use monotonic where ordering matters</td></tr><tr><td>Order dependence</td><td>passes alone, fails in suite</td><td>isolate state, no module-level mutation, reset fixtures</td></tr><tr><td>Async timing</td><td>fails under load, passes locally</td><td>await the actual condition, not a sleep; expose a &quot;done&quot; signal</td></tr><tr><td>Randomness</td><td>different failure each run</td><td>seed the RNG, print the seed</td></tr><tr><td>Network/port</td><td>&quot;address already in use&quot;, timeouts</td><td>ephemeral ports, local fake, retry at the harness level only</td></tr><tr><td>Shared resource</td><td>two suites interfere</td><td>unique DB/schema/bucket per run</td></tr><tr><td>Real clock in IDs</td><td>duplicate keys</td><td>inject an ID generator</td></tr><tr><td>Floating point</td><td>comparison near tolerance</td><td>exact types for money, tolerance for measurement</td></tr></tbody></table></div>
+<p>Never &quot;fix&quot; flakiness with <code>retry</code> or a longer <code>sleep</code> unless the retry is the behaviour under test. Quarantine it, fix the cause, and delete the quarantine.</p>
+<h2 id="test-data">Test data</h2>
+<ul><li>Build data in the test, with only the fields the test cares about (a factory/builder), so a schema change breaks one place.</li><li>Use real-shaped data: long names, Indic and RTL text, emoji, leading zeros in IDs, <code>null</code> fields, huge numbers, negative values, and dates across DST and month ends.</li><li>Never rely on production data. If you must copy it, strip personal data first.</li><li>One canonical fixture file per format, versioned, so parsing tests do not drift.</li></ul>
+<h2 id="snapshot-and-golden-tests">Snapshot and golden tests</h2>
+<p>Useful for output you cannot reasonably assert field by field (rendered HTML, formatted reports, compiler output). Dangerous when regenerated without reading the diff. Rule: a snapshot update is a code review — read every changed line, and never auto-approve.</p>
+<h2 id="coverage-properly">Coverage, properly</h2>
+<pre><code class="lang-bash">pytest --cov=src --cov-report=term-missing      # find untested branches
+go test -coverprofile=c.out &amp;&amp; go tool cover -func=c.out
+cargo llvm-cov --html
+npx jest --coverage</code></pre>
+<p>Read the <em>missing</em> lines, not the percentage. A branch that handles the failure of a payment API and has never executed is the finding.</p>
+<h2 id="ci-discipline">CI discipline</h2>
+<ul><li>The suite runs on every push, in the same container image as production, with the same env vars.</li><li>Warnings and type errors are failures, not decoration (<code>static-analysis-and-linting.md</code>).</li><li>A test that is skipped needs a reason and an owner in the skip marker.</li><li>Total runtime under ten minutes for the commit gate; long suites (E2E, fuzz, load) run on a schedule and before release.</li><li>Never merge on a red or skipped suite. A red suite that stays red is a suite nobody reads.</li></ul>
+<h2 id="when-the-user-asks-for-tests">When the user asks for tests</h2>
+<p>Deliver tests that would catch the bug they reported, run them, and say what they cover and what they do not. &quot;Tests added&quot; without the run output is a claim, not evidence.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#what-to-test-in-order-of-return">What to test, in order of return</a><a href="#shape-the-pyramid-is-about-failure-cost-not-fashion">Shape: the pyramid is about failure cost, not fashion</a><a href="#writing-a-test-that-can-fail">Writing a test that can fail</a><a href="#test-doubles-and-when-they-lie">Test doubles, and when they lie</a><a href="#property-based-testing-where-bugs-actually-live">Property-based testing — where bugs actually live</a><a href="#flaky-tests">Flaky tests</a><a href="#test-data">Test data</a><a href="#snapshot-and-golden-tests">Snapshot and golden tests</a><a href="#coverage-properly">Coverage, properly</a><a href="#ci-discipline">CI discipline</a><a href="#when-the-user-asks-for-tests">When the user asks for tests</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="static-analysis-and-linting.html">← Static Analysis, Linting and Mechanical Defect Detection</a><a class="next" href="zip-and-repo-forensics.html">ZIP and Repository Forensics →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

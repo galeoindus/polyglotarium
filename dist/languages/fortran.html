@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortran · Coding Master</title>
+<meta name="description" content="Fortran reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Fortran · Coding Master">
+<meta property="og:description" content="Fortran reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Fortran</span></nav>
+  <h1>Fortran</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/fortran.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Compiled, statically typed, column-major arrays, 1-based indexing, designed for numerical work. Modern Fortran (2008/2018) has modules, <code>allocatable</code>, <code>pure</code>/<code>elemental</code> procedures, coarrays and interfaces — very different from FORTRAN 77. Legacy code is everywhere in HPC and scientific computing.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">gfortran -std=f2018 -Wall -Wextra -fcheck=all -g -O2 prog.f90 -o prog
+gfortran -O3 -march=native -ffast-math prog.f90     # only after verifying numerics
+gfortran -fcheck=bounds,do,mem,pointer -g prog.f90  # runtime checks
+gfortran -fsanitize=address,undefined prog.f90
+gdb ./prog</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Column-major loop order</td><td>10× slower than needed</td><td>innermost loop over the <strong>first</strong> index</td></tr><tr><td>Array bounds (1-based)</td><td>out of bounds silently or with <code>-fcheck</code></td><td>always <code>-fcheck=bounds</code> in development</td></tr><tr><td>Implicit typing (<code>implicit none</code> missing)</td><td>a typo becomes a new variable</td><td><code>implicit none</code> in every program unit</td></tr><tr><td>Assumed-shape vs explicit-size mismatch</td><td>wrong strides, garbage</td><td>use modules with explicit interfaces</td></tr><tr><td><code>real</code> vs <code>real(8)</code>/<code>kind</code> confusion</td><td>precision loss</td><td><code>use iso_fortran_env, only: real64</code></td></tr><tr><td>Uninitialised variable</td><td>garbage, nondeterminism</td><td>initialise, <code>-finit-real=snan</code></td></tr><tr><td><code>allocatable</code> not deallocated</td><td>memory growth</td><td><code>deallocate</code> on all paths, or rely on scope</td></tr><tr><td>Integer division</td><td><code>1/2 == 0</code></td><td>convert to real first</td></tr><tr><td><code>save</code> semantics on a local array</td><td>unexpected persistence</td><td>explicit <code>save</code> or <code>parameter</code></td></tr><tr><td>Old <code>common</code>/<code>equivalence</code> blocks</td><td>action at a distance</td><td>replace with modules</td></tr><tr><td><code>goto</code> spaghetti in F77 code</td><td>unmaintainable</td><td>refactor incrementally with tests</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>-g -fcheck=all -ffpe-trap=invalid,zero,overflow</code> catches most numeric and array errors with a line number. <code>-fbacktrace</code> prints a stack on a crash. <code>gdb</code> works; <code>print arr(1:5)</code> inspects slices. <code>-Wall -Wextra</code> catches undeclared and unused entities. Compare against a reference implementation (numpy/MATLAB) for numerical disagreements — the bug is usually an index order or a precision assumption.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Fortran runtime error: Index &#x27;N&#x27; of array &#x27;a&#x27; outside of expected range</code> → a bound. <code>Error: Symbol &#x27;x&#x27; at (1) has no IMPLICIT type</code> → <code>implicit none</code> plus a missing declaration. <code>Unclassifiable statement</code> → a syntax error, often a missing <code>&amp;</code> continuation. <code>undefined reference to &#x27;foo_&#x27;</code> → a name-mangling/link issue (usually a missing <code>bind(C)</code> or the wrong library order). Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Compiler flags plus memory layout decide almost everything. Wins: correct loop order (column-major), contiguous <code>allocatable</code> arrays, avoid array temporaries (check with <code>-Warray-temporaries</code>), <code>-O3 -march=native</code>, OpenMP (<code>!$omp parallel do</code>) for independent iterations, BLAS/LAPACK for linear algebra instead of hand loops, and profile before adding <code>-ffast-math</code> (it changes numerics).</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>implicit none</code> in every program unit.</li><li><code>use iso_fortran_env</code> kinds, not magic numbers.</li><li>Loop order matches column-major layout.</li><li>Development builds use <code>-fcheck=all -ffpe-trap=...</code> and pass.</li><li>All <code>allocatable</code> arrays deallocated or scoped.</li><li>Modules with explicit interfaces instead of <code>common</code>/<code>external</code>.</li><li>Numerical results checked against a reference for a known case.</li><li>OpenMP loops have no cross-iteration dependencies (verified, not assumed).</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="forth.html">← Forth</a><a class="next" href="gleam.html">Gleam →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

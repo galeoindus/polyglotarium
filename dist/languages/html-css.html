@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML / CSS · Coding Master</title>
+<meta name="description" content="HTML / CSS reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="HTML / CSS · Coding Master">
+<meta property="og:description" content="HTML / CSS reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>HTML / CSS</span></nav>
+  <h1>HTML / CSS</h1>
+  <p class="muted">Reference · 7 sections · 4 KB · <code>references/languages/html-css.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Declarative markup and a cascade. No compiler, no types, no errors — a mistake renders wrong instead of failing. Layout is boxes (normal flow, flex, grid), sizing is content/box-dependent, and the cascade plus specificity decides which rule wins.</p>
+<h2 id="commands-workflow">Commands / workflow</h2>
+<pre><code class="lang-bash">npx serve .                       # local static server
+chromium --headless --screenshot=shot.png --window-size=360,800 file.html
+npx stylelint &quot;**/*.css&quot;
+npx html-validate &quot;**/*.html&quot;
+# DevTools: Elements (computed styles), Layout (grid/flex overlay), Lighthouse (a11y)</code></pre>
+<h2 id="the-layout-decision-tree">The layout decision tree</h2>
+<ol><li>One-dimensional arrangement (a row or a column) → <strong>flexbox</strong>.</li><li>Two-dimensional (rows <em>and</em> columns) → <strong>grid</strong>.</li><li>Overlapping or layered → <code>position: relative</code> on a parent with absolutely positioned children, or grid stacking.</li><li>Content that flows like text → normal flow; do not force flex on prose.</li><li>Centering one thing → <code>display: grid; place-items: center</code> on the parent.</li></ol>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Missing <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></td><td>page tiny/zoomed on mobile</td><td>add it</td></tr><tr><td>Fixed widths and heights</td><td>overflow, clipped text on small screens</td><td><code>max-width</code>, <code>min-height</code>, <code>clamp()</code></td></tr><tr><td><code>height: 100%</code> without a parent height</td><td>collapses</td><td><code>min-height: 100dvh</code> on the container</td></tr><tr><td>Overflow from a flex child</td><td>content spills out</td><td><code>min-width: 0</code> on the flex child (the classic flexbox bug)</td></tr><tr><td>Specificity war</td><td>rules not applying, <code>!important</code> everywhere</td><td>flat specificity, BEM or a layer, <code>@layer</code></td></tr><tr><td>Margin collapse</td><td>unexpected gaps</td><td>padding, or <code>display: flow-root</code></td></tr><tr><td><code>z-index</code> not working</td><td>element stays behind</td><td>a positioned ancestor with a stacking context</td></tr><tr><td>Absolute positioning on content</td><td>overlap at other widths</td><td>flex/grid, or <code>inset</code> with care</td></tr><tr><td>Text not wrapping (long URL/word)</td><td>horizontal scroll</td><td><code>overflow-wrap: anywhere</code>, <code>word-break</code></td></tr><tr><td>Images with no dimensions</td><td>layout shift (CLS)</td><td>width/height attributes or <code>aspect-ratio</code></td></tr><tr><td>Missing <code>alt</code></td><td>accessibility failure</td><td>descriptive <code>alt</code>, or <code>alt=&quot;&quot;</code> for decorative</td></tr><tr><td>Unlabelled inputs</td><td>screen readers fail, clicks miss</td><td><code>&lt;label for&gt;</code>, or <code>aria-label</code></td></tr><tr><td>Colour-only meaning</td><td>inaccessible</td><td>add text/icon, check contrast (4.5:1 body text)</td></tr><tr><td><code>outline: none</code> on focus</td><td>keyboard users lost</td><td>visible <code>:focus-visible</code> style</td></tr><tr><td>Missing <code>box-sizing: border-box</code></td><td>padding changes widths</td><td>set globally</td></tr><tr><td>Fonts loading late</td><td>layout shift, flash</td><td><code>font-display: swap</code>, preload</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<ul><li><strong>Inspect the computed style</strong>, not your stylesheet: the DevTools Elements panel shows what actually won, and the &quot;Inherited from&quot; chain shows the cascade.</li><li><strong>Grid/flex overlay</strong> in DevTools reveals the tracks and the gaps immediately.</li><li><strong>Toggle rules off one at a time</strong> — faster than reading 400 lines of CSS.</li><li><strong>Test at 360 px width first</strong>, then 768, then 1280. Most layout bugs are the smallest width.</li><li>A rule that &quot;does not apply&quot; is 90% of the time: a typo, a specificity loss, a later duplicate, or a media query that does not match.</li><li>Horizontal scroll: <code>* { outline: 1px solid red }</code> finds the overflowing element in seconds.</li></ul>
+<h2 id="performance">Performance</h2>
+<p>Critical CSS inline, defer the rest; <code>loading=&quot;lazy&quot;</code> on below-the-fold images; explicit dimensions to avoid CLS; avoid deep selectors and <code>!important</code> chains; use <code>content-visibility: auto</code> for long lists; compress and serve modern formats (WebP/AVIF); minimise layout thrash in JS (batch reads then writes).</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Viewport meta present; layout works at 360 px without horizontal scroll.</li><li>Semantic elements (<code>header</code>, <code>nav</code>, <code>main</code>, <code>button</code>) rather than <code>div</code> with click handlers.</li><li>Every image has <code>alt</code> and dimensions; every input has a label.</li><li>Focus visible; keyboard reachable; contrast checked.</li><li><code>box-sizing: border-box</code> global; no fixed heights on text containers.</li><li>Specificity flat; no <code>!important</code> without a comment explaining it.</li><li><code>prefers-reduced-motion</code> respected for animations.</li><li>Validated markup; no duplicate IDs.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands-workflow">Commands / workflow</a><a href="#the-layout-decision-tree">The layout decision tree</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="haxe.html">← Haxe</a><a class="next" href="java.html">Java →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

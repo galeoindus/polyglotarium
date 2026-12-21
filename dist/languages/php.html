@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP · Coding Master</title>
+<meta name="description" content="PHP reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="PHP · Coding Master">
+<meta property="og:description" content="PHP reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>PHP</span></nav>
+  <h1>PHP</h1>
+  <p class="muted">Reference · 8 sections · 4 KB · <code>references/languages/php.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Dynamic, request-scoped, GC&#x27;d, arrays are ordered hash maps (the universal data structure), mutable strings, weak typing by default with a modern type system available. PHP 8+ has strict types, named arguments, enums, readonly properties, union types and a real JIT. Frameworks: Laravel, Symfony.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>composer.json / composer.lock
+public/index.php            front controller
+src/ app/                   code (PSR-4 autoload)
+tests/                      PHPUnit / Pest
+vendor/                     deps (never commit)</code></pre>
+<pre><code class="lang-bash">composer install --no-dev --optimize-autoloader
+composer dump-autoload
+./vendor/bin/phpunit --testdox
+./vendor/bin/phpstan analyse --level=8 src
+./vendor/bin/psalm
+./vendor/bin/phpcs --standard=PSR12 src
+./vendor/bin/php-cs-fixer fix
+composer audit
+php -d error_reporting=E_ALL -d display_errors=1 script.php
+php -l file.php                 # syntax check
+php -d xdebug.mode=debug script.php</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>declare(strict_types=1);</code> at the top of every file. Without it, <code>&quot;5&quot;</code> silently becomes <code>5</code> and <code>null</code> becomes <code>0</code>.</li><li>Type everything: parameters, returns, properties (PHP 8+ union/intersection types, <code>readonly</code>).</li><li><code>??</code> and <code>?-&gt;</code>; <code>isset</code> for existence, <code>array_key_exists</code> when <code>null</code> is a legal value.</li><li>Arrays are both lists and maps — be explicit: <code>list&lt;T&gt;</code> vs <code>array&lt;string,T&gt;</code> in docblocks/phpstan.</li><li><code>match</code> instead of <code>switch</code> (strict comparison, exhaustive-ish, expression).</li><li>Enums instead of class constants for a closed set.</li><li>PDO with prepared statements, always; never <code>mysql_*</code> or string-built SQL.</li><li><code>filter_var</code>/a validator at the boundary; never trust <code>$_GET</code>/<code>$_POST</code>.</li><li>Dependency injection via the container, not <code>new</code> inside a class.</li><li><code>declare(strict_types=1)</code> plus phpstan level 8 is the cheapest defect filter available.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Loose comparison</td><td><code>&quot;abc&quot; == 0</code> is true (PHP 7)</td><td><code>===</code>, strict types</td></tr><tr><td><code>null</code> from a missing array key</td><td>notice, or silent wrong value</td><td><code>??</code>, <code>isset</code>, explicit check</td></tr><tr><td>SQL injection</td><td>string-built query</td><td>PDO prepared statements</td></tr><tr><td>XSS</td><td>unescaped output</td><td><code>htmlspecialchars</code>/Blade <code>{{ }}</code>, never <code>{!! !!}</code> on user data</td></tr><tr><td>Mass assignment</td><td>unexpected fields set</td><td><code>$fillable</code>/<code>$guarded</code>, validated DTOs</td></tr><tr><td>Missing CSRF token</td><td>419 in Laravel</td><td>include the token; never disable the middleware</td></tr><tr><td><code>include</code> with a user path</td><td>LFI</td><td>allow-list, never user input in a path</td></tr><tr><td>Unserialize of user data</td><td>RCE</td><td><code>json_decode</code> + validation</td></tr><tr><td>Float money</td><td>rounding</td><td>integer paise or a money library</td></tr><tr><td>N+1 Eloquent queries</td><td>slow pages</td><td><code>with()</code>, <code>withCount()</code></td></tr><tr><td><code>@</code> error suppression</td><td>hidden failure</td><td>handle the error</td></tr><tr><td><code>count()</code> on non-countable (8.0+)</td><td>TypeError</td><td><code>is_countable</code>, cast</td></tr><tr><td>Timezone in <code>php.ini</code></td><td>wrong times</td><td><code>date_default_timezone_set(&#x27;UTC&#x27;)</code>, store UTC</td></tr><tr><td>Session fixation</td><td>security</td><td><code>session_regenerate_id(true)</code> on login</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Xdebug + a real debugger (VS Code/Rider/PhpStorm) with <code>xdebug.mode=debug,develop</code>; <code>xdebug.start_with_request=yes</code> for CLI. <code>var_dump</code>/<code>dd()</code> for quick looks; <code>error_log</code> for production. <code>php -i | grep xdebug</code> to confirm it is loaded. In Laravel: <code>storage/logs/laravel.log</code>, <code>php artisan tinker</code>, <code>php artisan route:list</code>. Read the <em>first</em> &quot;in /path/file.php on line N&quot; — the trace above is framework internals.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Allowed memory size exhausted</code> → a loop or a huge query; raise the limit only after finding the cause. <code>Class &quot;X&quot; not found</code> → <code>composer dump-autoload</code> or a namespace mismatch. <code>Call to a member function on null</code> → null receiver. <code>419 Page Expired</code> → CSRF. <code>Maximum execution time exceeded</code> → a slow query or an external call with no timeout. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>OPcache on in production (<code>opcache.enable=1</code>, <code>validate_timestamps=0</code> with a deploy hook). Wins: kill N+1s, add indexes, cache with a real key and TTL (Redis), queue slow work, <code>chunk()</code> large queries, avoid loading whole tables into arrays, use <code>select</code> with named columns, compress and cache HTTP responses. <code>php-fpm</code> pool sizing matters more than micro-optimisations.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>declare(strict_types=1)</code> everywhere; full type declarations.</li><li>All SQL through prepared statements; all output escaped.</li><li>All input validated at the boundary, never trusted from <code>$_GET</code>/<code>$_POST</code>/headers.</li><li>No <code>@</code> suppression; no <code>eval</code>; no <code>unserialize</code> on untrusted data.</li><li>Money as integer minor units; timezone set explicitly and UTC in the DB.</li><li><code>phpstan</code> level 8 (or psalm) clean; PSR-12 formatted.</li><li><code>composer audit</code> clean; lockfile committed.</li><li>Tests cover authorisation and the failure branch, not just the happy path.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="perl.html">← Perl</a><a class="next" href="powershell.html">PowerShell →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

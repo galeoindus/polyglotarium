@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and use · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Install and use · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Install and use</span></nav>
+  <h1>Install and use</h1>
+</section>
+<section class="wrap block doc-body">
+  <h2>As an agent skill</h2>
+  <p>Copy <code>skills/coding-master/</code> into the skills folder your agent reads. The entry point is <code>SKILL.md</code>; everything else is a reference it opens on demand, so loading the skill costs one file, not the whole pack.</p>
+  <pre><code>git clone https://github.com/galeoindus/polyglotarium.git
+cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
+
+  <h2>As a person reading it</h2>
+  <p>Start at the language reference for whatever you are working in — <a href="../languages/">60 of them</a> — then open the playbook that matches the failure. Each language file has the same six sections, so you can jump straight to "Top defects" or "Debugging".</p>
+
+  <h2>Run the tooling</h2>
+  <pre><code># standard library only
+python3 skills/coding-master/scripts/py/cm_scan.py .
+python3 skills/coding-master/scripts/py/cm_triage.py .
+python3 skills/coding-master/scripts/py/cm_apk.py app.apk
+python3 skills/coding-master/scripts/py/sutra.py --check
+
+# Rust, no external crates
+cd skills/coding-master/tools/rust &amp;&amp; cargo build --release</code></pre>
+
+  <h2>Rebuild this site</h2>
+  <pre><code>python3 tools/build_site.py          # writes dist/
+python3 -m http.server 8000 --directory dist</code></pre>
+  <p>Every push to <code>main</code> rebuilds and republishes the site automatically. If a build fails, the previous deployment stays live.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

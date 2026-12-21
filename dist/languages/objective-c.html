@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objective-C · Coding Master</title>
+<meta name="description" content="Objective-C reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Objective-C · Coding Master">
+<meta property="og:description" content="Objective-C reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Objective-C</span></nav>
+  <h1>Objective-C</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/objective-c.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>C with Smalltalk-style message passing, manual or ARC reference counting, dynamic dispatch (<code>objc_msgSend</code>), header/implementation split. Sending a message to <code>nil</code> returns <code>nil</code>/zero rather than crashing — which hides bugs instead of preventing them. Mostly legacy iOS/macOS, and interop glue for Swift.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">clang -fobjc-arc -Wall -Wextra -Werror file.m -framework Foundation
+xcodebuild -scheme App -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27; test
+xcrun clang-format -i file.m
+instruments -t &quot;Allocations&quot; App</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Message to <code>nil</code></td><td>silently no-ops, wrong defaults</td><td>check before sending when the result matters</td></tr><tr><td>Retain cycle with a block</td><td>memory never freed</td><td><code>__weak typeof(self) weakSelf = self;</code></td></tr><tr><td>Strong delegate</td><td>cycle</td><td><code>weak</code>/<code>assign</code> delegate properties</td></tr><tr><td>Missing <code>[super dealloc]</code>/wrong ARC mix</td><td>over-release or leak</td><td>ARC everywhere; do not call <code>dealloc</code>/<code>release</code> under ARC</td></tr><tr><td><code>nil</code> in an <code>NSArray</code>/<code>NSDictionary</code></td><td>exception</td><td><code>NSNull</code>, or check</td></tr><tr><td>Mutating a collection while enumerating</td><td>exception</td><td>enumerate a copy</td></tr><tr><td>Block capturing a mutable loop variable</td><td>wrong value</td><td>capture an immutable copy</td></tr><tr><td>Format string mismatch (<code>%@</code> vs <code>%d</code>)</td><td>garbage or crash</td><td>match the specifier to the type</td></tr><tr><td><code>strong</code> vs <code>copy</code> for <code>NSString</code></td><td>a mutable string changes under you</td><td><code>copy</code> for value-like properties</td></tr><tr><td>Category method collision</td><td>one implementation silently wins</td><td>prefix category methods</td></tr><tr><td>KVO without removing the observer</td><td>crash on dealloc</td><td>remove in <code>dealloc</code></td></tr><tr><td><code>dispatch_sync</code> on the main queue</td><td>deadlock</td><td><code>dispatch_async</code>, or check the queue</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Xcode LLDB: <code>po object</code>, <code>p (int)expr</code>, <code>bt</code>, exception breakpoints (catch the throw site). Zombies (<code>NSZombieEnabled</code>) for over-released objects, Address Sanitizer for memory errors, the memory graph for retain cycles. <code>NSLog(@&quot;%@ %d&quot;, obj, n)</code> is the fastest instrumentation; guard the format string. Read the first frame in your own code — the frames above are usually UIKit.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>unrecognized selector sent to instance</code> → a message to the wrong type (often a <code>nil</code> that became something else, or a wrong cast). <code>EXC_BAD_ACCESS</code> → a deallocated object or a bad pointer. <code>NSInvalidArgumentException: *** -[__NSArrayM insertObject:atIndex:]: object cannot be nil</code> → a nil element. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Instruments Time Profiler first. Wins: avoid repeated <code>NSDateFormatter</code>/<code>NSRegularExpression</code> creation (cache them), reuse cells properly, downsample images off the main thread, avoid <code>NSString</code> concatenation in loops (<code>NSMutableString</code>), reduce <code>objc_msgSend</code> traffic in hot loops where measured, and use <code>dispatch_async</code> for I/O.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No message sent to a possibly-<code>nil</code> object where the result matters.</li><li>Blocks capturing <code>self</code> use a weak reference.</li><li>Delegates are <code>weak</code>; observers removed in <code>dealloc</code>.</li><li>ARC everywhere; no manual <code>retain</code>/<code>release</code>.</li><li><code>copy</code> on value-like properties (<code>NSString</code>, <code>NSArray</code>, blocks).</li><li>No collection mutation during enumeration.</li><li>Format strings match their arguments.</li><li>Builds clean with <code>-Wall -Wextra -Werror</code>; tests cover the nil paths.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="nim.html">← Nim</a><a class="next" href="ocaml.html">OCaml →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

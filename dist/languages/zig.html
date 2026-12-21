@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zig · Coding Master</title>
+<meta name="description" content="Zig reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Zig · Coding Master">
+<meta property="og:description" content="Zig reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Zig</span></nav>
+  <h1>Zig</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/zig.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Systems language: manual memory with explicit allocators, no hidden control flow, no exceptions (error unions), comptime instead of macros/templates, C ABI interop as a first-class feature. <code>zig build</code> replaces make/CMake. Deliberately small: what you read is what runs.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">zig build
+zig build test
+zig build run -- args
+zig build-exe main.zig -O ReleaseSafe
+zig fmt .
+zig test src/main.zig
+zig build -Doptimize=Debug
+zig cc file.c -o out          # a drop-in C compiler</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Forgetting <code>defer</code> for a resource</td><td>leak</td><td><code>defer allocator.free(x);</code> immediately after acquiring</td></tr><tr><td>Ignoring an error union</td><td>compile error (<code>error is ignored</code>)</td><td><code>try</code>, <code>catch</code>, or `if (x)</td><td>v</td><td>... else</td><td>e</td><td>...`</td></tr><tr><td>Use after free</td><td>UB, often silent in ReleaseFast</td><td>Debug/ReleaseSafe builds in tests</td></tr><tr><td>Slicing past the end</td><td>panic in safe modes, UB in fast</td><td><code>std.math</code> bounds helpers, tests in safe mode</td></tr><tr><td>Allocator mismatch (free with another allocator)</td><td>corruption</td><td>pass the same allocator through</td></tr><tr><td>Integer overflow</td><td>panic in safe modes, wrap in fast</td><td><code>+%</code> for explicit wrapping, or widen the type</td></tr><tr><td>Unreachable hit</td><td>panic</td><td><code>unreachable</code> is a promise; only use when proven</td></tr><tr><td>Comptime recursion blowup</td><td>compile error/hang</td><td>bound the comptime work</td></tr><tr><td>C string vs Zig slice confusion</td><td>garbage or overrun</td><td><code>std.mem.span</code>, <code>[:0]const u8</code> explicitly</td></tr><tr><td><code>@ptrCast</code> without alignment</td><td>UB</td><td><code>@alignCast</code> and check the type</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>zig build test</code> in <code>Debug</code>/<code>ReleaseSafe</code> — safe modes catch most memory and overflow errors with a stack trace and a panic message naming the file and line. <code>gdb</code>/<code>lldb</code> work on the binary; build with <code>-Doptimize=Debug</code> for symbols. <code>std.debug.print</code> for instrumentation (goes to stderr). A crash with a clear panic message is the normal debugging experience; a silent wrong value means you are in <code>ReleaseFast</code> and should reproduce in <code>ReleaseSafe</code>.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>error: expected type &#x27;X&#x27;, found &#x27;Y&#x27;</code> → a type mismatch; the note names the coercion that failed. <code>error is ignored</code> → an error union was discarded. <code>panic: integer overflow</code> → overflow in a safe build. <code>panic: attempt to use null value</code> → an optional unwrapped unsafely. <code>unable to resolve comptime value</code> → a comptime expression depends on runtime data. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>ReleaseFast/ReleaseSmall for the benchmark, ReleaseSafe for correctness. Wins: arena allocators for batch work, avoid per-item allocation, <code>std.MultiArrayList</code>/<code>ArrayListUnmanaged</code> for tight control, <code>@Vector</code> for SIMD, <code>inline</code> deliberately, and check <code>@sizeOf</code> on hot structs for cache layout.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every allocation has a matching <code>defer free</code> with the same allocator.</li><li>Every error union handled (<code>try</code>/<code>catch</code>), never discarded.</li><li>Tests run in <code>ReleaseSafe</code> as well as <code>Debug</code>.</li><li>No <code>unreachable</code> without a proof in a comment.</li><li>Slices bounds-checked at the boundary; no unchecked indexing of external data.</li><li>Explicit wrapping operators where overflow is intended.</li><li><code>zig fmt</code> clean; build.zig has a <code>test</code> step.</li><li>C interop strings converted explicitly (<code>std.mem.span</code>).</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="verilog-vhdl.html">← Verilog / VHDL</a><span></span></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

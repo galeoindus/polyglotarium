@@ -1,0 +1,116 @@
+# Go, Ruby, PHP rules.
+
+language go
+severity med
+
+rule error_ignored {
+  severity high
+  message "The error is discarded, so the failure is invisible."
+  fix "Check it: if err != nil { return fmt.Errorf(\"doing x: %w\", err) }."
+  when line matches /_\s*=\s*\w+(\.\w+)?\(.*\)\s*$/
+  and  line not matches /(_,\s*err|err\s*=|:=)/ 
+}
+
+rule goroutine_without_owner {
+  severity med
+  message "A bare `go func()` has no owner: nothing waits for it, nothing can stop it, its panic kills the process."
+  fix "Use errgroup or a WaitGroup, pass a context, and handle the error."
+  when line matches /^\s*go\s+func/
+}
+
+rule nil_map_write {
+  severity high
+  message "Writing to a nil map panics at runtime."
+  fix "Initialise it: m := make(map[K]V)."
+  when line matches /\w+\[[^\]]+\]\s*=/
+  and  line not matches /(make\(|:=)/ 
+}
+
+rule context_not_passed {
+  severity med
+  message "An I/O call with no context cannot be cancelled or bounded."
+  fix "Pass ctx as the first parameter and set a deadline at the boundary."
+  when line matches /http\.(Get|Post|Do)\(|\.Query\(|\.Exec\(/
+  and  line not matches /(ctx|context\.|WithTimeout)/
+}
+
+rule defer_in_loop {
+  severity med
+  message "defer inside a loop holds every resource until the function returns."
+  fix "Extract the loop body into a function, or close explicitly."
+  when line matches /^\s*defer\s+/
+  and  line not matches /func/
+}
+
+rule time_sleep_in_handler {
+  severity low
+  message "Sleeping in a handler holds a goroutine and a connection."
+  fix "Use a timer with the request context."
+  when line matches /time\.Sleep\(/
+}
+
+# ---------------------------------------------------------------- Ruby
+rule ruby_rescue_exception {
+  language ruby
+  severity high
+  message "rescue Exception catches signals and exits as well as errors."
+  fix "rescue StandardError (the default), and be specific."
+  when line matches /rescue\s+Exception/
+}
+
+rule ruby_eval {
+  language ruby
+  severity high
+  message "eval executes arbitrary code."
+  fix "Use a parser, or a strict allow-list of operations."
+  when line matches /\beval\s*[("]/
+}
+
+rule ruby_mass_assignment {
+  language ruby
+  severity med
+  message "params reaching a model directly allows mass assignment."
+  fix "Use strong parameters: params.require(:user).permit(:name, :email)."
+  when line matches /params\[[^\]]+\]\s*$|\.new\(\s*params\b/
+}
+
+rule ruby_html_safe {
+  language ruby
+  severity med
+  message "html_safe disables escaping — an XSS site if the content is user-controlled."
+  fix "Let the view escape it, or sanitise explicitly."
+  when line matches /\.html_safe/
+}
+
+# ---------------------------------------------------------------- PHP
+rule php_eval_or_unserialize {
+  language php
+  severity high
+  message "eval and unserialize on untrusted data mean remote code execution."
+  fix "Use json_decode plus validation."
+  when line matches /\b(eval|unserialize)\s*\(/
+}
+
+rule php_sql_interpolation {
+  language php
+  severity high
+  message "A query built by interpolation is an injection site."
+  fix "Use PDO prepared statements with bound parameters."
+  when line matches /(query|exec|prepare)\s*\(\s*"[^"]*\$/
+}
+
+rule php_error_suppression {
+  language php
+  severity med
+  message "The @ operator hides the error instead of handling it."
+  fix "Handle the failure and check the return value."
+  when line matches /@\$\w+/
+}
+
+rule php_superglobal_used_directly {
+  language php
+  severity med
+  message "A superglobal used directly reaches the rest of the program unvalidated."
+  fix "Validate at the boundary and pass a typed value inward."
+  when line matches /\$_(GET|POST|REQUEST|COOKIE)\b/
+}

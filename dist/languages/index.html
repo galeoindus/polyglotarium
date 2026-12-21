@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Languages · Polyglotarium</title>
-<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<title>Languages · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Languages · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -14,9 +16,9 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+      <span>Coding Master<em>One skill for every coding turn</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../modules/">Modules</a><a href="../skills/">Skills</a><a href="../docs/">Docs</a><a href="../about.html">About</a></nav>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
@@ -25,199 +27,25 @@
 </header>
 <main id="main">
 <section class="wrap page-head">
-  <p class="eyebrow">Index</p>
+  <p class="eyebrow">Reference library</p>
   <h1>Languages</h1>
-  <p class="lede">29 registered packs. Each one is a folder of JSON in the repository, not a row in a database.</p>
-  <input class="filter" id="langFilter" type="search" placeholder="Filter by name, script, family or code…" autocomplete="off">
+  <p class="lede">60 programming languages, each with the toolchain commands, the idioms that matter, the top defects for that language and its own error decoder. Read one before you touch the code — it costs less than a wrong fix.</p>
+  <input class="filter" id="langFilter" type="search" placeholder="Filter by language or section…" autocomplete="off">
 </section>
 <section class="wrap block">
-  <div class="lang-grid" id="langGrid"><a class="lang-card" href="languages/ar.html">
-  <span class="lang-code">ar</span>
-  <strong>Arabic</strong>
-  <span class="lang-native" lang="ar">العربية</span>
-  <span class="lang-meta">Arabic · Afroasiatic / Semitic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/bn.html">
-  <span class="lang-code">bn</span>
-  <strong>Bengali</strong>
-  <span class="lang-native" lang="bn">বাংলা</span>
-  <span class="lang-meta">Bengali · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/bho.html">
-  <span class="lang-code">bho</span>
-  <strong>Bhojpuri</strong>
-  <span class="lang-native" lang="bho">भोजपुरी</span>
-  <span class="lang-meta">Devanagari; Kaithi (historical) · Indo-European / Eastern Indo-Aryan / Bihari</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/en.html">
-  <span class="lang-code">en</span>
-  <strong>English</strong>
-  <span class="lang-native" lang="en">English</span>
-  <span class="lang-meta">Latin · Indo-European / Germanic</span>
-  <span class="chip chip-mid">Partially curated</span>
-</a><a class="lang-card" href="languages/fr.html">
-  <span class="lang-code">fr</span>
-  <strong>French</strong>
-  <span class="lang-native" lang="fr">Français</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/de.html">
-  <span class="lang-code">de</span>
-  <strong>German</strong>
-  <span class="lang-native" lang="de">Deutsch</span>
-  <span class="lang-meta">Latin · Indo-European / Germanic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/gu.html">
-  <span class="lang-code">gu</span>
-  <strong>Gujarati</strong>
-  <span class="lang-native" lang="gu">ગુજરાતી</span>
-  <span class="lang-meta">Gujarati · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ha.html">
-  <span class="lang-code">ha</span>
-  <strong>Hausa</strong>
-  <span class="lang-native" lang="ha">Harshen Hausa</span>
-  <span class="lang-meta">Latin (Boko); Ajami (Arabic-derived) · Afroasiatic / Chadic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/hi.html">
-  <span class="lang-code">hi</span>
-  <strong>Hindi</strong>
-  <span class="lang-native" lang="hi">हिन्दी</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-mid">Partially curated</span>
-</a><a class="lang-card" href="languages/id.html">
-  <span class="lang-code">id</span>
-  <strong>Indonesian</strong>
-  <span class="lang-native" lang="id">Bahasa Indonesia</span>
-  <span class="lang-meta">Latin · Austronesian</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ja.html">
-  <span class="lang-code">ja</span>
-  <strong>Japanese</strong>
-  <span class="lang-native" lang="ja">日本語</span>
-  <span class="lang-meta">Japanese (Hiragana/Katakana/Kanji) · Japonic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/kn.html">
-  <span class="lang-code">kn</span>
-  <strong>Kannada</strong>
-  <span class="lang-native" lang="kn">ಕನ್ನಡ</span>
-  <span class="lang-meta">Kannada · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ko.html">
-  <span class="lang-code">ko</span>
-  <strong>Korean</strong>
-  <span class="lang-native" lang="ko">한국어</span>
-  <span class="lang-meta">Hangul · Koreanic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ml.html">
-  <span class="lang-code">ml</span>
-  <strong>Malayalam</strong>
-  <span class="lang-native" lang="ml">മലയാളം</span>
-  <span class="lang-meta">Malayalam · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/zh.html">
-  <span class="lang-code">zh</span>
-  <strong>Mandarin Chinese</strong>
-  <span class="lang-native" lang="zh">中文</span>
-  <span class="lang-meta">Han (Simplified/Traditional) · Sino-Tibetan / Sinitic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/mr.html">
-  <span class="lang-code">mr</span>
-  <strong>Marathi</strong>
-  <span class="lang-native" lang="mr">मराठी</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Scaffold With Legacy Data</span>
-</a><a class="lang-card" href="languages/ne.html">
-  <span class="lang-code">ne</span>
-  <strong>Nepali</strong>
-  <span class="lang-native" lang="ne">नेपाली</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/fa.html">
-  <span class="lang-code">fa</span>
-  <strong>Persian</strong>
-  <span class="lang-native" lang="fa">فارسی</span>
-  <span class="lang-meta">Perso-Arabic · Indo-European / Iranian</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/pt.html">
-  <span class="lang-code">pt</span>
-  <strong>Portuguese</strong>
-  <span class="lang-native" lang="pt">Português</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/pa.html">
-  <span class="lang-code">pa</span>
-  <strong>Punjabi</strong>
-  <span class="lang-native" lang="pa">ਪੰਜਾਬੀ</span>
-  <span class="lang-meta">Gurmukhi; Shahmukhi · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ru.html">
-  <span class="lang-code">ru</span>
-  <strong>Russian</strong>
-  <span class="lang-native" lang="ru">Русский</span>
-  <span class="lang-meta">Cyrillic · Indo-European / Balto-Slavic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/sa.html">
-  <span class="lang-code">sa</span>
-  <strong>Sanskrit</strong>
-  <span class="lang-native" lang="sa">संस्कृतम्</span>
-  <span class="lang-meta">Devanagari (modern common); multiple historical scripts · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/es.html">
-  <span class="lang-code">es</span>
-  <strong>Spanish</strong>
-  <span class="lang-native" lang="es">Español</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/sw.html">
-  <span class="lang-code">sw</span>
-  <strong>Swahili</strong>
-  <span class="lang-native" lang="sw">Kiswahili</span>
-  <span class="lang-meta">Latin · Niger-Congo / Bantu</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ta.html">
-  <span class="lang-code">ta</span>
-  <strong>Tamil</strong>
-  <span class="lang-native" lang="ta">தமிழ்</span>
-  <span class="lang-meta">Tamil · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/te.html">
-  <span class="lang-code">te</span>
-  <strong>Telugu</strong>
-  <span class="lang-native" lang="te">తెలుగు</span>
-  <span class="lang-meta">Telugu · Dravidian / South-Central</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/tr.html">
-  <span class="lang-code">tr</span>
-  <strong>Turkish</strong>
-  <span class="lang-native" lang="tr">Türkçe</span>
-  <span class="lang-meta">Latin · Turkic / Oghuz</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ur.html">
-  <span class="lang-code">ur</span>
-  <strong>Urdu</strong>
-  <span class="lang-native" lang="ur">اردو</span>
-  <span class="lang-meta">Arabic (Nastaliq) · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/vi.html">
-  <span class="lang-code">vi</span>
-  <strong>Vietnamese</strong>
-  <span class="lang-native" lang="vi">Tiếng Việt</span>
-  <span class="lang-meta">Latin (quốc ngữ) · Austroasiatic / Vietic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a></div>
+  <div class="lang-grid" id="langGrid"><a class="lang-card" href="abap.html"><strong>ABAP</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="actionscript.html"><strong>ActionScript (2/3)</strong><span class="lang-meta">4 sections</span><span class="lang-meta">Snapshot, Top defects, Debugging</span></a><a class="lang-card" href="ada.html"><strong>Ada</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="assembly-x86-64.html"><strong>Assembly (x86-64)</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Reading it: the essentials</span></a><a class="lang-card" href="ballerina.html"><strong>Ballerina</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="bash-shell.html"><strong>Bash / Shell</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="c.html"><strong>C</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="csharp-dotnet.html"><strong>C# / .NET</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="cpp.html"><strong>C++</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="clojure.html"><strong>Clojure</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="cobol.html"><strong>COBOL</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Layout rules that break builds</span></a><a class="lang-card" href="coffeescript.html"><strong>CoffeeScript</strong><span class="lang-meta">4 sections</span><span class="lang-meta">Snapshot, Top defects, Debugging</span></a><a class="lang-card" href="crystal.html"><strong>Crystal</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="cuda-opencl.html"><strong>CUDA / OpenCL</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, The defects that matter</span></a><a class="lang-card" href="d-lang.html"><strong>D</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="dart-flutter.html"><strong>Dart / Flutter</strong><span class="lang-meta">6 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="elixir.html"><strong>Elixir</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="elm.html"><strong>Elm</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="erlang.html"><strong>Erlang</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="fsharp.html"><strong>F#</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="forth.html"><strong>Forth</strong><span class="lang-meta">4 sections</span><span class="lang-meta">Snapshot, Top defects, Debugging</span></a><a class="lang-card" href="fortran.html"><strong>Fortran</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="gleam.html"><strong>Gleam</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="go.html"><strong>Go</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="groovy-gradle.html"><strong>Groovy / Gradle</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Commands, Gradle specifics worth knowing</span></a><a class="lang-card" href="haskell.html"><strong>Haskell</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="haxe.html"><strong>Haxe</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="html-css.html"><strong>HTML / CSS</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands / workflow, The layout decision tree</span></a><a class="lang-card" href="java.html"><strong>Java</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="javascript-typescript.html"><strong>JavaScript / TypeScript</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="julia.html"><strong>Julia</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="kotlin.html"><strong>Kotlin</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="lisp-scheme-racket.html"><strong>Lisp / Scheme / Racket</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="lua.html"><strong>Lua</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="matlab-octave.html"><strong>MATLAB / Octave</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="mojo.html"><strong>Mojo</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="nim.html"><strong>Nim</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="objective-c.html"><strong>Objective-C</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="ocaml.html"><strong>OCaml</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="odin.html"><strong>Odin</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="pascal-delphi.html"><strong>Pascal / Delphi / Free Pascal</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="perl.html"><strong>Perl</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a><a class="lang-card" href="php.html"><strong>PHP</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="powershell.html"><strong>PowerShell</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="prolog.html"><strong>Prolog</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="python.html"><strong>Python</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="r.html"><strong>R</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="ruby.html"><strong>Ruby</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="rust.html"><strong>Rust</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="sas.html"><strong>SAS</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="scala.html"><strong>Scala</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="smalltalk.html"><strong>Smalltalk</strong><span class="lang-meta">4 sections</span><span class="lang-meta">Snapshot, Top defects, Debugging</span></a><a class="lang-card" href="solidity.html"><strong>Solidity</strong><span class="lang-meta">6 sections</span><span class="lang-meta">Snapshot, Commands, The defects that lose money</span></a><a class="lang-card" href="sql.html"><strong>SQL</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Reading a query, in order, The defects that make reports wrong</span></a><a class="lang-card" href="swift.html"><strong>Swift</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Layout and commands, Idioms that matter</span></a><a class="lang-card" href="tcl-awk-sed.html"><strong>Tcl / AWK / sed</strong><span class="lang-meta">4 sections</span><span class="lang-meta">Tcl, AWK, sed</span></a><a class="lang-card" href="vala.html"><strong>Vala</strong><span class="lang-meta">5 sections</span><span class="lang-meta">Snapshot, Commands, Top defects</span></a><a class="lang-card" href="vbnet.html"><strong>VB.NET</strong><span class="lang-meta">8 sections</span><span class="lang-meta">Snapshot, Commands, The three project settings that prevent most bugs</span></a><a class="lang-card" href="verilog-vhdl.html"><strong>Verilog / VHDL</strong><span class="lang-meta">6 sections</span><span class="lang-meta">Snapshot, Commands, The defects that matter</span></a><a class="lang-card" href="zig.html"><strong>Zig</strong><span class="lang-meta">7 sections</span><span class="lang-meta">Snapshot, Commands, Idioms and top defects</span></a></div>
   <p class="empty" id="langEmpty" hidden>No language matches that filter.</p>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
-    <p class="foot-links"><a href="../docs/">Documentation</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>
 <div class="search-panel" id="searchPanel" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div>
   <ul id="searchResults" class="search-results"></ul>

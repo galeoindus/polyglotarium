@@ -10,6 +10,14 @@ Deterministic helpers for the coding-master skill. They exist so that the same j
 | error triage | `src/bin/cm_triage.rs` | `../../scripts/py/cm_triage.py` |
 | safe archive extraction | — (see note) | `../../scripts/py/cm_unpack.py` |
 | dependency graph (DOT) | `src/bin/cm_map.rs` | — |
+| Sutra rule-file grammar check | `src/bin/sutra_check.rs` | `sutra.py --check` (full engine) |
+| APK deep analysis | — | `scripts/py/cm_apk.py` |
+
+**Note on APK analysis.** An APK is a ZIP, so reading it needs inflate, which needs a crate
+(`flate2`/`zip`). Rather than add the first dependency to a deliberately dependency-free toolset,
+APK analysis lives in Python, where `zipfile` and `struct` are in the standard library. The parsers
+themselves — binary AndroidManifest.xml and DEX — are hand-written in both cases, and the Python
+ones are tested against a synthetic APK built by `tests/make_fixtures.py`.
 
 **Note on unpacking in Rust.** Zip and gzip decompression need crates (`flate2`, `zip`), and this toolset deliberately has zero dependencies so it builds offline on a machine that has nothing but a Rust toolchain. Archive extraction therefore lives in the Python version, which uses only the standard library (`zipfile`, `tarfile`, `gzip`) and enforces the safety limits itself. That is a considered trade-off, not an omission.
 

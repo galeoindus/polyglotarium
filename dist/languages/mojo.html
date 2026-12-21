@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mojo · Coding Master</title>
+<meta name="description" content="Mojo reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Mojo · Coding Master">
+<meta property="og:description" content="Mojo reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Mojo</span></nav>
+  <h1>Mojo</h1>
+  <p class="muted">Reference · 5 sections · 1 KB · <code>references/languages/mojo.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Python-superset syntax with a systems backend: static types where you want them, <code>fn</code> for strict functions, value semantics and ownership (borrow/<code>inout</code>/<code>owned</code>), SIMD and GPU offload. Aimed at numerical and AI workloads where Python is too slow but C++ is too painful.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">mojo run main.mojo
+mojo build main.mojo -o app
+mojo test
+mojo format
+mojo package mypkg</code></pre>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>def</code> where <code>fn</code> was meant</td><td>loses static checking</td><td>use <code>fn</code> for new performance code</td></tr><tr><td>Ownership confusion</td><td>borrow error at compile time</td><td>annotate <code>borrowed</code>/<code>inout</code>/<code>owned</code> deliberately</td></tr><tr><td>Python-object in a hot loop</td><td>dynamic dispatch, slow</td><td>use typed values and SIMD</td></tr><tr><td>Uninitialised variable</td><td>compile error (good)</td><td>initialise at declaration</td></tr><tr><td>Index out of bounds</td><td>runtime error or UB</td><td>bounds-check, or use iterators</td></tr><tr><td>GPU kernel launched with the wrong size</td><td>partial results</td><td>compute the grid from the problem size and check</td></tr><tr><td>Assuming Python library compatibility</td><td>import fails</td><td>check what the Mojo ecosystem actually provides</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Compile errors are unusually informative — read the ownership note first. <code>mojo run</code> with <code>print</code> for values; there is no mature debugger yet, so structure the code so each step is observable. For performance, compare against a Python reference on the same input; a mismatch is a logic bug, not a speed issue.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>fn</code> (not <code>def</code>) for anything performance-critical.</li><li>Ownership annotations deliberate, not guessed.</li><li>No Python-object in a hot loop.</li><li>GPU launch sizes derived, not hardcoded.</li><li>Results checked against a reference implementation.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="matlab-octave.html">← MATLAB / Octave</a><a class="next" href="nim.html">Nim →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

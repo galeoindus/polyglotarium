@@ -4,9 +4,10 @@ description: All-in-one coding skill — write, read, debug, review, port and re
 allowed-tools: bash read_file write_file patch search_files
 license: Internal use. No warranty.
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   kind: master-coding-skill
-  languages: "44 language references + 13 cross-cutting playbooks"
+  languages: "60 language references (plus one combined file) + 13 cross-cutting playbooks"
+  tools: "APK deep analysis, repo census, defect rules in the Sutra language, safe unpacking"
 ---
 
 # Coding Master
@@ -20,9 +21,12 @@ Most failed coding turns fail the same three ways: the code was written against 
 Never start with the keyboard. Spend one minute on the map.
 
 1. **What kind of turn is this?** New code · bug fix · build/run error · failing test · review · refactor · performance · security · unknown repo or archive · port to another language.
-2. **Which languages are actually in play?** Usually one or two. Open their reference files — `references/languages/<lang>.md`. They carry the toolchain commands, the idioms that matter, the top defects for that language and its error decoder. Reading one costs far less than a wrong fix.
-3. **Which cross-cutting playbook applies?** See the map at the end. A race condition needs `concurrency-and-memory.md`; a mystery failure needs `debugging-playbook.md`; a ZIP needs `zip-and-repo-forensics.md`.
-4. **Do you know the project's own commands?** Look for the build/test/lint entry points (`Makefile`, `package.json` scripts, `Cargo.toml`, `pom.xml`, `build.gradle`, `go.mod`, `pyproject.toml`, `CMakeLists.txt`, `.csproj`, `mix.exs`, `composer.json`). Use the project's command, never your favourite global one.
+2. **Is this an APK?** If the file ends in `.apk`, that is its own route: `scripts/py/cm_apk.py`
+   reads the manifest, permissions, components, dex class/method tables, resources, signing
+   material and secrets. Read `references/core/apk-analysis.md` for how to interpret it.
+3. **Which languages are actually in play?** Usually one or two. Open their reference files — `references/languages/<lang>.md`. They carry the toolchain commands, the idioms that matter, the top defects for that language and its error decoder. Reading one costs far less than a wrong fix.
+4. **Which cross-cutting playbook applies?** See the map at the end. A race condition needs `concurrency-and-memory.md`; a mystery failure needs `debugging-playbook.md`; a ZIP needs `zip-and-repo-forensics.md`.
+5. **Do you know the project's own commands?** Look for the build/test/lint entry points (`Makefile`, `package.json` scripts, `Cargo.toml`, `pom.xml`, `build.gradle`, `go.mod`, `pyproject.toml`, `CMakeLists.txt`, `.csproj`, `mix.exs`, `composer.json`). Use the project's command, never your favourite global one.
 
 Write the route down in one line before you continue, e.g. `route: bugfix · rust + sql · debugging-playbook + defect-taxonomy`. An unrecorded route is how a quick question gets an invented answer.
 
@@ -116,8 +120,13 @@ Read `references/core/zip-and-repo-forensics.md` first — it has the safety rul
 | `porting-between-languages.md` | moving code from one language to another |
 | `build-systems-and-toolchains.md` | build failures, dependency hell, "works on my machine" |
 | `error-message-decoder.md` | you have an error message and need the cause fast |
+| `apk-analysis.md` | an Android package arrives, or "why is this app leaking data" |
 
-**Per language (`references/languages/`)** — `00-language-index.md` is the directory and the routing table. Files: python, rust, javascript-typescript, java, c, cpp, csharp-dotnet, go, sql, kotlin, swift, ruby, php, scala, bash-shell, powershell, r, matlab-octave, dart-flutter, elixir, erlang, haskell, lua, perl, objective-c, assembly-x86-64, julia, zig, nim, crystal, fsharp, clojure, groovy-gradle, solidity, html-css, vbnet, fortran, cobol, ocaml, lisp-scheme-racket, elm, tcl-awk-sed, verilog-vhdl, cuda-opencl.
+**Per language (`references/languages/`)** — `00-language-index.md` is the directory and the routing table, and covers **60 languages**: python, rust, javascript-typescript, java, c, cpp, csharp-dotnet, go, sql, kotlin, swift, ruby, php, scala, bash-shell, powershell, r, matlab-octave, dart-flutter, elixir, erlang, haskell, lua, perl, objective-c, assembly-x86-64, julia, zig, nim, crystal, fsharp, clojure, groovy-gradle, solidity, html-css, vbnet, fortran, cobol, ocaml, lisp-scheme-racket, elm, tcl-awk-sed, verilog-vhdl, cuda-opencl, ada, pascal-delphi, prolog, abap, sas, d-lang, vala, gleam, mojo, odin, smalltalk, forth, haxe, coffeescript, actionscript, ballerina.
+
+`ALL-LANGUAGES.md` in the same directory is all of them in one file (about 208 KB), generated
+by `cm_bundle.py`. Use it when you are searching for a symptom and do not know which language
+it belongs to; open the individual file when you do.
 
 Each language file has the same shape, so you can jump straight to the section you need: **snapshot · project layout · commands · idioms · top defects · debugging · error decoder · performance · review checklist.**
 
@@ -127,10 +136,17 @@ Deterministic helpers, so the same job is done the same way every time.
 
 | Tool | What it does |
 |---|---|
+| `scripts/py/cm_apk.py` | **deep APK analysis** — binary manifest, permissions, exported components, dex classes/methods/native methods, native ABIs, signing material, secrets, and a findings list with fixes |
+| `scripts/py/sutra.py` | runs **Sutra** rule files: finds defects, and prints what is wrong, where, and the exact fix |
+| `scripts/py/cm_scan.py` | language census, entry points, TODO/FIXME and smell scan against the defect rules |
 | `scripts/py/cm_unpack.py` | safe archive extraction (zip/tar/gz/bz2/xz), refuses traversal, absolute paths, bombs |
-| `scripts/py/cm_scan.py` | language census, entry points, TODO/FIXME and defect-smell scan against `tools/rust/rules/defects.tsv` |
-| `scripts/py/cm_triage.py` | classifies a pasted error/log into a category and prints the next diagnostic commands |
-| `tools/rust/` | the same scan, triage and a dependency-graph mapper (`cm-map`) as std-only Rust binaries — build with `cargo build --release` |
+| `scripts/py/cm_triage.py` | classifies a pasted error/log and prints the next diagnostic commands |
+| `scripts/py/cm_bundle.py` | regenerates the single combined `ALL-LANGUAGES.md` from the per-language files |
+| `tools/rust/` | `cm-scan`, `cm-triage`, `cm-map` and `sutra-check` as std-only Rust binaries — `cargo build --release` |
+
+The rule language is documented in `language/sutra/SPEC.md`, with 89 ready-made rules in
+`language/sutra/rules/`. Use it when the user wants a defect report they can act on:
+`python3 scripts/py/sutra.py language/sutra/rules/*.sutra --root <path>`.
 
 Python versions need nothing installed. Rust versions are the fast path on a machine with a toolchain; see `tools/rust/README.md`.
 

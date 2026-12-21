@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust · Coding Master</title>
+<meta name="description" content="Rust reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Rust · Coding Master">
+<meta property="og:description" content="Rust reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Rust</span></nav>
+  <h1>Rust</h1>
+  <p class="muted">Reference · 8 sections · 5 KB · <code>references/languages/rust.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, no GC (deterministic drop), ownership + borrows instead of manual memory, <code>Result</code>/<code>Option</code> instead of exceptions, traits instead of inheritance, zero-cost abstractions. <code>unsafe</code> is a scoped escape hatch, not a mode. Edition and toolchain pinned by <code>rust-toolchain.toml</code> and <code>Cargo.toml</code>.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>Cargo.toml / Cargo.lock
+src/main.rs                binary crate entry
+src/lib.rs                 library crate root
+src/bin/&lt;name&gt;.rs          extra binaries
+tests/&lt;name&gt;.rs            integration tests
+benches/                   criterion benchmarks</code></pre>
+<pre><code class="lang-bash">cargo new --bin app &amp;&amp; cd app
+cargo build                       # debug
+cargo build --release
+cargo run -- args
+cargo test                        # unit + integration + doc tests
+cargo test -- --nocapture         # show println! output
+cargo clippy --all-targets -- -D warnings
+cargo fmt
+cargo doc --open
+cargo tree -d                     # duplicate dependency versions
+cargo audit                       # known vulnerabilities (cargo-audit)
+cargo +nightly miri test          # UB detection in unsafe code
+RUSTFLAGS=&quot;-C overflow-checks=on&quot; cargo test
+rust-gdb ./target/debug/app       # or rust-lldb
+cargo flamegraph --bin app        # needs perf + cargo-flamegraph</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>?</code> to propagate, <code>.context(&quot;...&quot;)</code> (anyhow) or a typed error (thiserror) at boundaries. Never <code>unwrap()</code> on anything that can legitimately fail.</li><li>Borrow, do not clone. Clone when the borrow checker is telling you the ownership model is wrong — then reconsider the design.</li><li><code>&amp;str</code>/<code>&amp;[T]</code> in parameters, <code>String</code>/<code>Vec&lt;T&gt;</code> in structs. <code>impl Trait</code> or generics for flexibility, <code>dyn Trait</code> for runtime polymorphism.</li><li><code>match</code> with exhaustive arms; <code>if let</code> / <code>let else</code> for one-arm cases.</li><li>Iterators over index loops: <code>.iter().map().filter().collect()</code>, <code>.windows(2)</code>, <code>.chunks(n)</code>.</li><li><code>#[derive(Debug, Clone, PartialEq)]</code> on data types; <code>Debug</code> is not optional.</li><li><code>Vec::with_capacity</code> in hot loops; <code>&amp;mut</code> instead of returning a new allocation.</li><li>Threads: <code>std::thread</code> + <code>Arc&lt;Mutex&lt;_&gt;&gt;</code> for shared mutable, channels (<code>mpsc</code>, <code>crossbeam</code>) for message passing. Async: <code>tokio</code> with <code>tokio::spawn</code>, never block inside it (<code>spawn_blocking</code> for CPU/IO blocking).</li><li><code>#[must_use]</code>, newtypes over primitives (<code>struct UserId(u64)</code>) so a wrong argument fails to compile.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>unwrap()</code> on <code>Option</code>/<code>Result</code></td><td>panic in production</td><td><code>?</code>, <code>unwrap_or</code>, <code>ok_or</code>, explicit match</td></tr><tr><td>Index panic</td><td><code>index out of bounds</code></td><td><code>.get(i)</code>, <code>.first()</code>, iterate</td></tr><tr><td>Slice on a non-char boundary</td><td><code>byte index is not a char boundary</code></td><td>use <code>char_indices</code>, <code>split_whitespace</code>, <code>chars()</code></td></tr><tr><td>Integer overflow in release</td><td>silent wrap</td><td><code>checked_*</code>, <code>saturating_*</code>, or <code>-C overflow-checks=on</code></td></tr><tr><td>Holding a <code>MutexGuard</code> across <code>.await</code></td><td><code>future is not Send</code></td><td>scope the guard before the await</td></tr><tr><td>Deadlock with two <code>Mutex</code></td><td>hang</td><td>one lock order, or restructure to channels</td></tr><tr><td><code>Rc</code> reference cycle</td><td>leak</td><td><code>Weak</code> for the back edge</td></tr><tr><td>Blocking in async</td><td>whole runtime stalls</td><td><code>spawn_blocking</code>, <code>tokio::fs</code>, <code>reqwest</code> async</td></tr><tr><td>Lifetime workaround via clone</td><td>silent cost</td><td>fix the ownership boundary</td></tr><tr><td>Ignoring <code>#[must_use]</code> results</td><td>missing error handling</td><td><code>let _ =</code> only with a comment saying why</td></tr><tr><td>Unbounded channel</td><td>memory growth</td><td>bounded channel + backpressure</td></tr><tr><td><code>unsafe</code> without a safety comment</td><td>UB risk</td><td><code>// SAFETY:</code> on every block, and <code>miri</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<pre><code class="lang-bash">RUST_BACKTRACE=1 cargo run            # full backtrace on panic
+RUST_BACKTRACE=full RUST_LOG=debug cargo run
+cargo expand                          # macro-expanded source (cargo-expand)
+dbg!(x);                              # prints file:line and the value
+rust-gdb -ex run -ex bt ./target/debug/app
+cargo test -- --test-threads=1        # serialise to find shared-state bugs</code></pre>
+<p>Compile errors: read the <em>first</em> error and the &quot;help:&quot; note — rustc&#x27;s suggestions are usually right. <code>E0502</code> (borrow conflict) means two live borrows: shrink a scope. <code>E0382</code> (use after move) means you gave ownership away: borrow or clone deliberately. <code>E0277</code> (trait bound) — read the note naming the missing impl. Borrow-checker fights that need three workarounds usually mean the data model is wrong.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>cannot borrow as mutable more than once</code> → two live <code>&amp;mut</code>. <code>does not live long enough</code> → own the data. <code>the trait bound ... is not satisfied</code> → missing <code>derive</code> or impl. <code>linker &#x27;cc&#x27; not found</code> → install a C toolchain. <code>failed to select a version</code> → <code>cargo tree -d</code>, then pin. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>--release</code> before measuring anything (debug is 10–50× slower). Profile with <code>perf</code>/<code>cargo flamegraph</code>. Wins in order: better algorithm, avoid allocation in hot loops (<code>with_capacity</code>, reuse buffers, <code>&amp;str</code>), avoid <code>clone</code>, <code>#[inline]</code> rarely, <code>rayon</code> for data parallelism, <code>SmallVec</code>/<code>arrayvec</code> for small collections. <code>Box&lt;dyn Trait&gt;</code> in a hot loop is a virtual call per item. LTO (<code>[profile.release] lto = &quot;thin&quot;</code>) at the end, not the start.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No <code>unwrap</code>/<code>expect</code> on user-influenced data; <code>expect</code> only with a message that proves it cannot fail.</li><li>Every <code>unsafe</code> block has a <code>// SAFETY:</code> justification and is covered by tests (ideally miri).</li><li>No lock held across <code>.await</code>; no blocking call inside an async task.</li><li>Errors are typed at the library boundary, contextual at the binary boundary.</li><li>No <code>clone()</code> used to silence the borrow checker without a comment.</li><li><code>clippy -D warnings</code> clean; <code>cargo fmt</code> applied.</li><li>Integer arithmetic in the hot or financial path is checked or saturating.</li><li>Tests cover the <code>Err</code> arms, not only the happy path.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="ruby.html">← Ruby</a><a class="next" href="sas.html">SAS →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

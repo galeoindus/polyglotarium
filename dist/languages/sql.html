@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL · Coding Master</title>
+<meta name="description" content="SQL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="SQL · Coding Master">
+<meta property="og:description" content="SQL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>SQL</span></nav>
+  <h1>SQL</h1>
+  <p class="muted">Reference · 7 sections · 5 KB · <code>references/languages/sql.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Declarative, set-based, dialect-dependent. The big three dialects (PostgreSQL, MySQL/MariaDB, SQL Server, plus SQLite and BigQuery/Snowflake) differ in dates, string functions, <code>NULL</code> handling, window functions and <code>RETURNING</code>/<code>OUTPUT</code>. Always know which engine you are writing for — a query that works in Postgres may not run in MySQL.</p>
+<h2 id="reading-a-query-in-order">Reading a query, in order</h2>
+<ol><li><code>FROM</code> / <code>JOIN</code> — what rows exist before anything else?</li><li><code>WHERE</code> — filtered per row, before grouping.</li><li><code>GROUP BY</code> / aggregates — one row per group.</li><li><code>HAVING</code> — filtered after grouping.</li><li>Window functions — computed over the grouped result.</li><li><code>SELECT</code> — projections and aliases.</li><li><code>ORDER BY</code> / <code>LIMIT</code> — final ordering and cut.</li><li><code>DISTINCT</code> — applied to the whole select list, last.</li></ol>
+<p>Logical order is not the written order, and that is the source of most &quot;why is my alias not visible in WHERE&quot; confusion.</p>
+<h2 id="the-defects-that-make-reports-wrong">The defects that make reports wrong</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Mechanism</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td><strong>Join fan-out</strong></td><td>one-to-many join multiplies rows before <code>SUM</code></td><td>totals too high, counts inflated</td><td>aggregate in a subquery first, or <code>COUNT(DISTINCT)</code></td></tr><tr><td><code>NULL</code> in <code>NOT IN</code></td><td><code>x NOT IN (1, NULL)</code> is never true</td><td>missing rows</td><td><code>NOT EXISTS</code>, or filter nulls</td></tr><tr><td><code>NULL</code> comparison</td><td><code>col = NULL</code> is unknown</td><td>empty result</td><td><code>IS NULL</code> / <code>IS NOT NULL</code></td></tr><tr><td><code>COUNT(*)</code> vs <code>COUNT(col)</code></td><td>the latter skips nulls</td><td>two different numbers</td><td>pick deliberately</td></tr><tr><td><code>AVG</code> of averages</td><td>averaging pre-averaged groups</td><td>wrong mean</td><td>sum/sum over raw rows</td></tr><tr><td>Integer division</td><td><code>5/2 = 2</code> (Postgres int/int)</td><td>truncated rates</td><td><code>::numeric</code>, <code>* 1.0</code></td></tr><tr><td>Implicit string→date cast</td><td>dialect-specific, index-unfriendly</td><td>wrong rows, slow</td><td>explicit <code>CAST</code>/<code>TO_DATE</code></td></tr><tr><td>Timezone-less timestamps</td><td>stored naive, compared to <code>now()</code></td><td>off by hours</td><td><code>timestamptz</code> + explicit zone</td></tr><tr><td><code>BETWEEN</code> on timestamps</td><td>excludes the last day&#x27;s events</td><td>under-count</td><td><code>&gt;= start AND &lt; end</code></td></tr><tr><td><code>LIMIT</code> without <code>ORDER BY</code></td><td>arbitrary rows</td><td>different result each run</td><td>always order</td></tr><tr><td>Duplicate from <code>LEFT JOIN</code> + filter in <code>WHERE</code></td><td>turns the outer join into an inner one</td><td>rows disappear</td><td>filter in the <code>ON</code> clause</td></tr><tr><td><code>GROUP BY</code> missing a selected column</td><td>dialect-dependent (MySQL allows it)</td><td>arbitrary value chosen</td><td>group by everything non-aggregated</td></tr><tr><td>Float money</td><td>rounding</td><td>cents off</td><td><code>numeric</code>/<code>decimal</code></td></tr><tr><td><code>SELECT *</code> in production</td><td>breaks on schema change, drags columns</td><td>slow, brittle</td><td>name the columns</td></tr><tr><td><code>DELETE</code>/<code>UPDATE</code> without <code>WHERE</code></td><td>catastrophic</td><td>data loss</td><td><code>BEGIN</code> + <code>SELECT</code> first, always</td></tr><tr><td>Locking reads in a loop</td><td>deadlock</td><td>transaction aborts</td><td>consistent order, short transactions</td></tr></tbody></table></div>
+<h2 id="query-patterns-worth-knowing">Query patterns worth knowing</h2>
+<ul><li><strong>Filter before aggregate</strong>: <code>WITH filtered AS (SELECT ... WHERE ...) SELECT ...</code> — and remember CTEs are not always materialised.</li><li><strong>Window instead of self-join</strong>: <code>ROW_NUMBER() OVER (PARTITION BY k ORDER BY ts DESC)</code> for &quot;latest per group&quot;; <code>SUM() OVER (ORDER BY ts)</code> for running totals.</li><li><strong><code>EXISTS</code> over <code>IN</code></strong> for a correlated check on a large subquery.</li><li><strong><code>LEFT JOIN ... ON</code></strong> with the filter in <code>ON</code>, never in <code>WHERE</code>, when you want to keep unmatched rows.</li><li><strong>Upsert</strong>: <code>INSERT ... ON CONFLICT (k) DO UPDATE SET ...</code> (Postgres/SQLite), <code>ON DUPLICATE KEY UPDATE</code> (MySQL), <code>MERGE</code> (SQL Server).</li><li><strong>Pagination</strong>: keyset (<code>WHERE (ts, id) &lt; (:last_ts, :last_id) ORDER BY ts DESC, id DESC LIMIT n</code>) beats <code>OFFSET</code> at scale.</li></ul>
+<h2 id="debugging-a-slow-or-wrong-query">Debugging a slow or wrong query</h2>
+<pre><code class="lang-sql">EXPLAIN (ANALYZE, BUFFERS) SELECT ...;      -- Postgres: actual rows vs estimated
+EXPLAIN SELECT ...;                          -- MySQL; EXPLAIN ANALYZE on 8.0.18+
+SHOW PLAN;                                   -- SQL Server equivalent via SSMS</code></pre>
+<ul><li>Estimated rows wildly different from actual → stale statistics (<code>ANALYZE</code>) or a bad predicate.</li><li><code>Seq Scan</code> on a large table with a selective filter → missing index.</li><li>Nested loop with a huge row count → join order or a missing index on the join key.</li><li>Sort spilling to disk → index the <code>ORDER BY</code>, or reduce the row count first.</li><li>A query that is right in isolation but wrong in the app → parameter types, or an implicit cast that changes comparison semantics.</li></ul>
+<p>Check the data, not just the query: run the intermediate steps (<code>SELECT count(*)</code> per join) and compare against the expected cardinality. The first step whose count is wrong is the bug.</p>
+<h2 id="schema-and-migration-discipline">Schema and migration discipline</h2>
+<ul><li>Every table has a primary key. Every foreign key has an index.</li><li><code>NOT NULL</code> with a deliberate default, or a nullable column that means something specific.</li><li>Constraints in the database (unique, check, FK), not only in application code — they are the last line of defence against races.</li><li>Migrations are forward-only, reviewed, and reversible (or explicitly marked irreversible with a backup plan).</li><li>Adding a column with a default on a huge table can rewrite the table (older MySQL) or take a lock — check the dialect.</li><li>Money as <code>numeric(12,2)</code> or integer minor units; never <code>float</code>/<code>double</code>.</li><li>Timestamps as <code>timestamptz</code> (or UTC <code>timestamp</code> with a documented convention).</li><li>Text as <code>varchar(n)</code> with a real limit, or <code>text</code> with an application limit — decide and be consistent.</li></ul>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Does every join have a defined cardinality? Would a one-to-many multiply the aggregate?</li><li>Are <code>NULL</code>s handled explicitly (<code>IS NULL</code>, <code>COALESCE</code>, <code>NOT EXISTS</code>)?</li><li>Are date ranges half-open (<code>&gt;=</code> / <code>&lt;</code>) and timezone-explicit?</li><li>Is money <code>numeric</code>/integer, never float?</li><li>Is there an <code>ORDER BY</code> wherever <code>LIMIT</code> appears?</li><li>Does the <code>WHERE</code> clause match an index? Check with <code>EXPLAIN</code>.</li><li>Are writes inside a transaction, with the <code>WHERE</code> verified by a preceding <code>SELECT</code>?</li><li>Are identifiers parameterised in the application (no string-built SQL)?</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#reading-a-query-in-order">Reading a query, in order</a><a href="#the-defects-that-make-reports-wrong">The defects that make reports wrong</a><a href="#query-patterns-worth-knowing">Query patterns worth knowing</a><a href="#debugging-a-slow-or-wrong-query">Debugging a slow or wrong query</a><a href="#schema-and-migration-discipline">Schema and migration discipline</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="solidity.html">← Solidity</a><a class="next" href="swift.html">Swift →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

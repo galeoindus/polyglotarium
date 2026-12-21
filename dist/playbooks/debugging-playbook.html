@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging Playbook · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Debugging Playbook · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Debugging Playbook</span></nav>
+  <h1>Debugging Playbook</h1>
+  <p class="lede">The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that stack trace) live in ../languages/&lt;lang&gt;.md.</p>
+  <p class="muted"><code>references/core/debugging-playbook.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read <em>that</em> stack trace) live in <code>../languages/&lt;lang&gt;.md</code>.</p>
+<h2 id="contents">Contents</h2>
+<ol><li>The method</li><li>Shrink the failure</li><li>Get the observation you are missing</li><li>Instruments, by category</li><li>Bug families and their tells</li><li>Environment and &quot;works on my machine&quot;</li><li>Heisenbugs, timing and nondeterminism</li><li>When to stop</li></ol>
+<hr>
+<h2 id="1-the-method">1. The method</h2>
+<pre><code>1  Reproduce      exact case, exact command, exact environment
+2  Characterise   when it happens / when it does not
+3  Localise       smallest failing unit (file, function, line, input)
+4  Hypothesise    one sentence naming the mechanism
+5  Predict        what the discriminating test will show
+6  Test           cheapest test that separates hypothesis from rivals
+7  Fix            the cause, and every sibling of that cause
+8  Prove          the original case now passes; nothing else broke
+9  Record         one line on what the cause was, for the next person</code></pre>
+<p>The step people skip is 2. &quot;It crashes&quot; is not a characterisation. &quot;It crashes when the CSV has a quoted comma, on Windows only, from 1,000 rows up&quot; is. Characterisation is where the answer usually becomes visible.</p>
+<h2 id="2-shrink-the-failure">2. Shrink the failure</h2>
+<p>Every technique here is the same idea: halve the search space.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Space</th><th>Technique</th></tr></thead><tbody><tr><td>Input</td><td>Delta debugging — delete half the input, keep the half that still fails; repeat. Or start from the smallest input that reproduces.</td></tr><tr><td>Commits</td><td><code>git bisect start; git bisect bad; git bisect good &lt;sha&gt;</code> then <code>git bisect run ./repro.sh</code> for a fully automatic hunt.</td></tr><tr><td>Code</td><td>Comment out / early-return half the function. Or bisect the call path: put a print at the midpoint.</td></tr><tr><td>Dependencies</td><td>Pin, then halve the version range. <code>npm ls</code>, <code>cargo tree</code>, <code>pipdeptree</code>, <code>mvn dependency:tree</code>.</td></tr><tr><td>Config</td><td>Copy the failing environment&#x27;s config into a working one, one key at a time.</td></tr><tr><td>Layers</td><td>Is it the app, the library, the DB, the network, the OS, the clock? Test the layer below directly.</td></tr><tr><td>Data rows</td><td>Find the one record that triggers it; that record is the specification of the bug.</td></tr></tbody></table></div>
+<p>If you cannot shrink it, you do not yet understand it, and any fix is a guess.</p>
+<h2 id="3-get-the-observation-you-are-missing">3. Get the observation you are missing</h2>
+<p>You are stuck because something you believe is false. Choose the cheapest way to find out which belief.</p>
+<ul><li><strong>Print the values you assume.</strong> Not the variable names — the values, at the boundary, with types: <code>print(f&quot;{x!r} {type(x)}&quot;)</code>.</li><li><strong>Assert the invariant.</strong> If you believe the list is sorted, <code>assert xs == sorted(xs)</code>. A failing assert is a faster answer than an hour of reading.</li><li><strong>Log at the entry point</strong>, not deep inside. Most &quot;impossible&quot; bugs are an input you did not know could arrive.</li><li><strong>Read the actual error.</strong> The last line of a traceback is the symptom; the <em>first</em> <code>Caused by</code> is usually the cause. Read the whole chain before the first guess.</li><li><strong>Check the version that is actually running</strong>, not the one in the manifest: <code>pip show</code>, <code>npm ls &lt;pkg&gt;</code>, <code>cargo tree -i &lt;crate&gt;</code>, <code>python -c &quot;import x; print(x.__file__, x.__version__)&quot;</code>, <code>which -a python</code>.</li><li><strong>Check the clock, the locale, the user, the cwd, the env.</strong> <code>env | sort</code>, <code>date</code>, <code>locale</code>, <code>id</code>, <code>pwd</code>.</li><li><strong>Ask the machine, not the code.</strong> <code>strace -f -e trace=file ./bin</code>, <code>lsof -p &lt;pid&gt;</code>, <code>ss -tpn</code>, <code>df -h</code>, <code>dmesg | tail</code> (OOM kills look exactly like random crashes).</li></ul>
+<h2 id="4-instruments-by-category">4. Instruments, by category</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Instrument</th><th>Use for</th><th>Examples</th></tr></thead><tbody><tr><td>Print / log</td><td>fastest, works everywhere, no setup</td><td><code>eprintln!</code>, <code>console.log</code>, <code>logging</code>, <code>log/slog</code></td></tr><tr><td>Debugger</td><td>stepping, inspecting state, watchpoints</td><td><code>gdb</code>, <code>lldb</code>, <code>pdb</code>/<code>debugpy</code>, <code>node --inspect</code>, <code>jdb</code>, <code>dotnet-dump</code></td></tr><tr><td>Breakpoint on exception</td><td>catching the throw site instead of the catch site</td><td><code>catch throw</code> (gdb), <code>pdb -c &quot;b raise&quot;</code>, IDE &quot;break on exception&quot;</td></tr><tr><td>Watchpoint</td><td>&quot;who writes this memory&quot;</td><td><code>watch -l var</code> (lldb), <code>watch var</code> (gdb)</td></tr><tr><td>Sanitizers</td><td>memory and UB defects that do not crash yet</td><td><code>-fsanitize=address,undefined</code>, <code>-fsanitize=thread</code>, <code>-fsanitize=leak</code></td></tr><tr><td>Valgrind</td><td>leaks, uninitialised reads (no rebuild needed)</td><td><code>valgrind --leak-check=full ./bin</code></td></tr><tr><td>Stack dump of a live process</td><td>deadlocks, hangs</td><td><code>jstack</code>, <code>py-spy dump</code>, <code>dotnet-stack</code>, <code>gdb -p</code>, <code>rust-gdb</code></td></tr><tr><td>Syscall tracer</td><td>file/permission/network mysteries</td><td><code>strace -f</code>, <code>dtruss</code>, <code>ltrace</code></td></tr><tr><td>Network</td><td>TLS, DNS, proxies, timeouts</td><td><code>curl -v</code>, <code>openssl s_client</code>, <code>dig</code>, <code>tcpdump</code>, <code>mitmproxy</code></td></tr><tr><td>Profiler</td><td>slow, not broken</td><td><code>perf</code>, <code>py-spy</code>, <code>pprof</code>, <code>async-profiler</code>, <code>0x</code></td></tr><tr><td>Time-travel</td><td>truly nondeterministic bugs</td><td><code>rr record</code>/<code>rr replay</code>, <code>gdb</code> reverse execution</td></tr><tr><td>Differential</td><td>&quot;it worked before&quot;</td><td>run old and new side by side, diff the outputs</td></tr></tbody></table></div>
+<h2 id="5-bug-families-and-their-tells">5. Bug families and their tells</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Family</th><th>Tell</th><th>First move</th></tr></thead><tbody><tr><td>Off-by-one</td><td>works for n, breaks at 0 / 1 / last / empty</td><td>test the four boundary inputs</td></tr><tr><td>Null / undefined</td><td>&quot;cannot read property&quot;, &quot;NoneType&quot;, NPE at a call site</td><td>find who was supposed to provide the value</td></tr><tr><td>Aliasing / mutation</td><td>one object changes when another is modified</td><td>print <code>id()</code>/addresses, look for shared references</td></tr><tr><td>Race</td><td>fails 1 in 50, disappears under the debugger, depends on load</td><td>stress it (loop 1000×), enable thread sanitizer, add logging with timestamps</td></tr><tr><td>Deadlock</td><td>hangs forever, no CPU use</td><td>take a stack dump of every thread, look for the lock cycle</td></tr><tr><td>Resource leak</td><td>slow degradation, &quot;too many open files&quot;</td><td><code>lsof</code>, <code>pprof</code>, heap snapshots over time</td></tr><tr><td>Encoding</td><td>mojibake, truncation mid-character, &quot;invalid byte sequence&quot;</td><td>print bytes, not strings</td></tr><tr><td>Timezone / DST</td><td>wrong by exactly 30/60/330 minutes, or only near midnight</td><td>print the raw timestamp and the offset</td></tr><tr><td>Float</td><td>comparison fails, money off by 0.01</td><td>compare with tolerance, use decimal for money</td></tr><tr><td>Overflow</td><td>wrong sign, wraps to a huge number</td><td>check types and sizes; enable UB sanitizer</td></tr><tr><td>Cache / stale state</td><td>first request OK, second wrong</td><td>clear it; check TTLs and key construction</td></tr><tr><td>Config / env</td><td>works locally, fails in CI/prod</td><td>diff the environments</td></tr><tr><td>Dependency drift</td><td>worked last month, nothing changed in the repo</td><td>check lockfile and resolved versions</td></tr><tr><td>Contract mismatch</td><td>400/422 from an API you think you call correctly</td><td>log the exact request body and headers</td></tr></tbody></table></div>
+<h2 id="6-environment-and-works-on-my-machine">6. Environment and &quot;works on my machine&quot;</h2>
+<p>Diff these, in this order. Most cross-environment bugs are in the first four.</p>
+<ol><li><strong>Language/runtime version</strong> (<code>python --version</code>, <code>node -v</code>, <code>java -version</code>, <code>rustc --version</code>).</li><li><strong>Resolved dependency versions</strong> — not the declared range, the resolved one.</li><li><strong>Environment variables</strong> — <code>env | sort</code> on both sides, especially <code>PATH</code>, <code>LANG</code>, <code>TZ</code>, proxy vars, and anything with a key in the name.</li><li><strong>Filesystem</strong> — case sensitivity, path separators, permissions, mounted volumes, line endings (<code>file</code>, <code>git config core.autocrlf</code>).</li><li><strong>Locale and timezone</strong> — sorting order, decimal separator, date format, <code>LANG=C</code> in CI is a classic.</li><li><strong>Network and DNS</strong> — egress blocked in CI, IPv6-only, proxy required.</li><li><strong>Resource limits</strong> — memory cap, ulimit, container CPU quota (this is why &quot;it&#x27;s slow in Docker&quot;).</li><li><strong>Concurrency</strong> — number of cores changes thread pool size, which changes race probability.</li></ol>
+<p>Reproduce in the <em>target</em> environment, not yours. A fix verified only on your machine is a hypothesis.</p>
+<h2 id="7-heisenbugs-timing-and-nondeterminism">7. Heisenbugs, timing and nondeterminism</h2>
+<p>A bug that vanishes under observation is telling you it is about timing, order, or shared state.</p>
+<ul><li><strong>Loop it.</strong> <code>for i in $(seq 1000); do ./bin || break; done</code>. Failure rate is information.</li><li><strong>Add load.</strong> <code>stress-ng</code>, parallel runs, <code>--workers 32</code>. Races need contention.</li><li><strong>Make it slower on purpose.</strong> Add a sleep in one thread. If it now fails reliably, you have found an ordering dependency.</li><li><strong>Freeze time and randomness.</strong> Inject a clock, seed the RNG, pin the hash seed (<code>PYTHONHASHSEED=0</code>), disable map iteration randomness.</li><li><strong>Record and replay.</strong> <code>rr</code> for native code, a recorded HTTP fixture for network, a captured DB snapshot for state.</li><li><strong>Check the tooling assumption.</strong> Optimised builds reorder and inline; a bug that only appears with <code>-O2</code> is undefined behaviour, not a compiler bug.</li><li><strong>Read the timestamps.</strong> Interleaved logs with monotonic timestamps usually show the order directly.</li></ul>
+<h2 id="8-when-to-stop">8. When to stop</h2>
+<p>Stop and hand back when any of these is true:</p>
+<ul><li>Two fixes have failed for the same symptom.</li><li>You cannot reproduce, and the missing observation is only available from the user&#x27;s environment.</li><li>The cause is outside the code (a service quota, a certificate, a missing credential, a network block). Say so, show the exact error, and name what to change — do not change code to work around an infrastructure fact.</li><li>The fix would require redesigning something the user did not ask to redesign. Propose it, do not do it silently.</li></ul>
+<p>In the hand-back, state: what you eliminated (with the evidence), your best remaining hypothesis, and the single observation that would confirm or kill it. That is a good outcome, not a failure.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#contents">Contents</a><a href="#1-the-method">1. The method</a><a href="#2-shrink-the-failure">2. Shrink the failure</a><a href="#3-get-the-observation-you-are-missing">3. Get the observation you are missing</a><a href="#4-instruments-by-category">4. Instruments, by category</a><a href="#5-bug-families-and-their-tells">5. Bug families and their tells</a><a href="#6-environment-and-works-on-my-machine">6. Environment and &quot;works on my machine&quot;</a><a href="#7-heisenbugs-timing-and-nondeterminism">7. Heisenbugs, timing and nondeterminism</a><a href="#8-when-to-stop">8. When to stop</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="concurrency-and-memory.html">← Concurrency and Memory</a><a class="next" href="defect-taxonomy.html">Defect Taxonomy →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

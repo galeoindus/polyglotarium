@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haskell · Coding Master</title>
+<meta name="description" content="Haskell reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Haskell · Coding Master">
+<meta property="og:description" content="Haskell reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Haskell</span></nav>
+  <h1>Haskell</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/haskell.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Purely functional, lazy by default, statically typed with type classes, no mutable state without an explicit monad (<code>IO</code>, <code>ST</code>, <code>State</code>). GHC&#x27;s type checker is the main defect filter. Laziness is a feature and a leak source.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">cabal build / cabal test / cabal repl
+stack build / stack test / stack ghci
+ghc -Wall -Wcompat -Werror Main.hs
+hlint .
+ormolu --mode inplace $(find . -name &#x27;*.hs&#x27;)
+cabal check</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Space leak from lazy accumulation</td><td>memory climbs, then OOM</td><td>strict fields (<code>!</code>), <code>foldl&#x27;</code>, <code>BangPatterns</code></td></tr><tr><td><code>head</code>/<code>fromJust</code>/<code>!!</code> on empty</td><td>runtime exception</td><td>pattern match, <code>Maybe</code>, <code>safe</code> variants</td></tr><tr><td><code>String</code> in a hot path</td><td>very slow (linked list of Char)</td><td><code>Text</code> (<code>Data.Text</code>)</td></tr><tr><td><code>length</code> on a huge list</td><td>O(n) traversal you did not expect</td><td>avoid, or use a strict structure</td></tr><tr><td><code>read</code> on user input</td><td>exception</td><td><code>readMaybe</code></td></tr><tr><td><code>error</code>/<code>undefined</code> in a library</td><td>crash</td><td>return <code>Either</code>/<code>Maybe</code></td></tr><tr><td><code>unsafePerformIO</code></td><td>broken referential transparency</td><td>redesign</td></tr><tr><td>Missing <code>INLINE</code>/fusion for a hot loop</td><td>slow</td><td>check with <code>-ddump-simpl</code>; use <code>foldr</code>/list fusion</td></tr><tr><td>Partial pattern match</td><td><code>Non-exhaustive patterns</code> at runtime</td><td><code>-Wincomplete-patterns</code> (on with <code>-Wall</code>)</td></tr><tr><td>Deriving without <code>Eq</code>/<code>Ord</code> where needed</td><td>compile error</td><td>add deriving clauses</td></tr><tr><td><code>Int</code> overflow</td><td>silent wrap</td><td><code>Integer</code> for big numbers, or check bounds</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>ghci</code> with <code>:break</code>, <code>:step</code>, <code>:trace</code> for a real debugger; <code>Debug.Trace.trace</code> for quick instrumentation (and remove it after). <code>-Wall</code> catches most mistakes at compile time. For space leaks, <code>+RTS -s</code> shows allocation and residency; <code>hp2ps</code>/eventlog for a heap profile. <code>-fno-code</code> for a fast type check without building.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Non-exhaustive patterns in function f</code> → add the missing case. <code>Couldn&#x27;t match type</code> → read the &quot;Expected/Actual&quot; pair; the error is usually at the boundary of a function you wrote. <code>No instance for (Show X)</code> → add <code>deriving Show</code>. <code>Ambiguous type variable</code> → annotate. <code>Prelude.head: empty list</code> → the <code>head</code> you left in. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>-O2</code>, then <code>+RTS -s</code> and a heap profile. Wins: <code>Text</code> over <code>String</code>, strict folds, strict record fields, <code>Data.Map</code>/<code>Data.HashMap</code> with the right strictness, avoid repeated <code>length</code>, <code>ByteString</code> for binary IO, <code>vector</code> for numeric arrays, and check for thunk accumulation before micro-tuning.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No partial functions (<code>head</code>, <code>fromJust</code>, <code>!!</code>, <code>read</code>) on data that can be empty or malformed.</li><li>Strictness where accumulation happens (<code>foldl&#x27;</code>, bang patterns, strict fields).</li><li><code>Text</code>/<code>ByteString</code> at the IO boundary, <code>String</code> only for small literals.</li><li>Exhaustive patterns, <code>-Wall -Werror</code> clean.</li><li>No <code>unsafePerformIO</code>/<code>error</code> in library code.</li><li>Total functions: every input shape returns a value.</li><li><code>hlint</code> clean; <code>ormolu</code> formatted.</li><li>Property tests (QuickCheck/Hedgehog) for the core invariants.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="groovy-gradle.html">← Groovy / Gradle</a><a class="next" href="haxe.html">Haxe →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

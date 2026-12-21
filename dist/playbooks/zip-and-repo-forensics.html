@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIP and Repository Forensics · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="ZIP and Repository Forensics · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>ZIP and Repository Forensics</span></nav>
+  <h1>ZIP and Repository Forensics</h1>
+  <p class="lede">When an archive or an unknown repository arrives, the goal is: unpack it safely, understand it before reading code, and never execute something hostile. Order matters — safety first, then inventory, then study.</p>
+  <p class="muted"><code>references/core/zip-and-repo-forensics.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>When an archive or an unknown repository arrives, the goal is: unpack it safely, understand it before reading code, and never execute something hostile. Order matters — safety first, then inventory, then study.</p>
+<h2 id="part-1-unpack-safely">Part 1 — Unpack safely</h2>
+<p>An archive from an untrusted source is executable content. Treat it that way.</p>
+<h3 id="the-four-hazards">The four hazards</h3>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Hazard</th><th>What it is</th><th>Guard</th></tr></thead><tbody><tr><td><strong>Zip-slip / path traversal</strong></td><td>a member named <code>../../.ssh/authorized_keys</code> or <code>/etc/cron.d/x</code> escapes the target</td><td>resolve each member and verify it stays inside the destination; reject absolute paths and <code>..</code></td></tr><tr><td><strong>Archive bomb</strong></td><td>a small file that expands to petabytes (nested, or a 10⁹:1 deflate ratio)</td><td>cap total uncompressed bytes and member count; cap per-member size</td></tr><tr><td><strong>Symlink escape</strong></td><td>a member that is a symlink to <code>/</code> or to a parent, so later writes follow it</td><td>skip symlinks (or verify their target stays inside)</td></tr><tr><td><strong>Executable payload</strong></td><td>a <code>.sh</code>/<code>.exe</code>/<code>install</code> script, or a build file that runs code on install</td><td>read build files before building; never run a script you have not read</td></tr></tbody></table></div>
+<h3 id="the-safe-procedure">The safe procedure</h3>
+<pre><code class="lang-bash"># 1. Inspect without extracting
+python3 scripts/py/cm_unpack.py archive.zip --list
+
+# 2. Extract into a fresh directory with limits enforced
+python3 scripts/py/cm_unpack.py archive.zip --dest /scratch/work/incoming --max-bytes 200000000
+
+# 3. Inventory
+python3 scripts/py/cm_scan.py /scratch/work/incoming --format md
+
+# 4. Read the build files BEFORE building
+cat incoming/*/package.json incoming/*/Makefile incoming/*/setup.py incoming/*/build.gradle 2&gt;/dev/null</code></pre>
+<p>For nested archives, repeat — and be more suspicious, not less: nesting is a common way to hide a payload from a single-file inspection.</p>
+<h3 id="if-you-must-use-system-tools">If you must use system tools</h3>
+<pre><code class="lang-bash">unzip -l archive.zip                 # list first
+unzip -q archive.zip -d dest/        # note: unzip itself does NOT stop traversal in all builds
+tar -tzf archive.tar.gz              # list
+tar -xzf archive.tar.gz -C dest/ --no-same-owner --no-same-permissions
+7z l archive.7z ; 7z x archive.7z -odest</code></pre>
+<p><code>cm_unpack.py</code> is preferred because it enforces the limits. If you use system tools, list first and read the names.</p>
+<h2 id="part-2-inventory-before-reading-code">Part 2 — Inventory before reading code</h2>
+<p>Answer these eight questions from files, not from guessing. <code>cm_scan.py</code> prints most of them.</p>
+<ol><li><strong>What languages, how much of each?</strong> File count and line count per extension. This decides which language reference to open.</li><li><strong>What kind of project?</strong> Library · CLI · web service · frontend · mobile · data pipeline · monorepo · exercise/assignment. The manifest tells you (<code>package.json</code>, <code>Cargo.toml</code>, <code>pom.xml</code>, <code>go.mod</code>, <code>pyproject.toml</code>, <code>*.csproj</code>, <code>pubspec.yaml</code>, <code>Gemfile</code>, <code>composer.json</code>, <code>mix.exs</code>, <code>CMakeLists.txt</code>, <code>build.zig</code>).</li><li><strong>Where does it start?</strong> Entry points: <code>main.<em></code>, <code>index.</em></code>, <code>app.<em></code>, <code>server.</em></code>, <code>__main__</code>, <code>cmd/<em>/main.go</code>, <code>bin/</em></code>, a Dockerfile <code>CMD</code>, a <code>package.json</code> <code>scripts.start</code>.</li><li><strong>How is it built and run?</strong> The exact commands from the project&#x27;s own files — not your favourite ones. Note the version constraints (<code>rust-toolchain.toml</code>, <code>.nvmrc</code>, <code>.python-version</code>, <code>engines</code>).</li><li><strong>What does it depend on?</strong> Manifest plus lockfile. Look for native deps, private registries, services it expects (DB, queue, S3).</li><li><strong>What tests exist?</strong> Test directories and the framework. Tests are the executable specification — read them before the implementation.</li><li><strong>What is documented?</strong> README, docs/, ADRs, CHANGELOG, comments at the top of modules. <code>CHANGELOG</code> tells you what recently broke.</li><li><strong>What is the state of the repo?</strong> <code>git log --oneline -20</code>, <code>git status</code>, <code>git branch -a</code>, <code>git tag</code>. A single &quot;initial commit&quot; means no history to mine. Recent commits name the current work.</li></ol>
+<pre><code class="lang-bash">git log --oneline -20
+git shortlog -sn --no-merges | head
+git log --stat -5
+git diff HEAD~5 --stat</code></pre>
+<h2 id="part-3-trust-checks-on-the-code-itself">Part 3 — Trust checks on the code itself</h2>
+<p>Before running anything, and especially before <code>npm install</code> / <code>pip install -e .</code> / <code>make</code>:</p>
+<ul><li><strong>Read the install/build hooks.</strong> <code>postinstall</code>, <code>preinstall</code>, <code>setup.py</code> custom commands, <code>build.rs</code>, Gradle <code>plugins</code> blocks, <code>Makefile</code> default target. A build script is arbitrary code execution.</li><li><strong>Look for network calls at import time</strong> — telemetry, licence checks, phone-home.</li><li><strong>Look for obfuscation</strong> — base64 blobs, minified-only sources, hex strings, <code>eval</code>/<code>exec</code> on decoded data. A legitimate project has readable source.</li><li><strong>Check for secrets</strong> already committed (<code>.env</code>, <code>config/*.json</code>, hardcoded keys) — and do not echo them back.</li><li><strong>Check the licence</strong> if the code will be reused. No <code>LICENSE</code> file means all rights reserved, whatever the README says.</li><li><strong>Check size anomalies</strong>: one file with 40,000 lines, or a binary blob in a source repo.</li></ul>
+<p>If the project cannot be run safely here (it needs Windows, a GPU, a database you do not have, or network access that is blocked), say so and work from the source instead — do not fake a run.</p>
+<h2 id="part-4-run-it-carefully">Part 4 — Run it, carefully</h2>
+<pre><code class="lang-bash"># isolated directory, no writes outside it
+cd incoming/project
+cat README* | head -80                       # the author&#x27;s own instructions first
+ls -a                                        # look for .env.example, docker-compose, Makefile
+# install with the project&#x27;s own tool, into a local venv/node_modules
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt
+npm ci                                       # ci, not install: uses the lockfile
+cargo build</code></pre>
+<p>Rules: never <code>sudo</code>, never install globally, never run an unknown script with network access you have not read. If the tests pass, you have a working baseline; if they fail, that is your first finding, and the failure text is the map.</p>
+<h2 id="part-5-report-the-inventory-then-work">Part 5 — Report the inventory, then work</h2>
+<p>Before you change or clone anything, give the user a short map:</p>
+<pre><code>Languages     Python 62%, SQL 8%, shell 3%
+Kind          FastAPI service + Postgres
+Entry point   app/main.py:create_app
+Build/run     pip install -r requirements.txt ; uvicorn app.main:app
+Tests         pytest, 84 tests, 71 pass / 13 fail (2 fixtures need a live DB)
+Deps          41 (2 native: psycopg2, pillow) — 3 outdated, 1 flagged by pip-audit
+Notable       no lockfile; secrets read from env; a 2,400-line models.py
+Not run       nothing executed (deps not installed yet)</code></pre>
+<p>That map is what makes the next hour efficient. Without it, people read files at random for an hour and then rewrite something that already worked.</p>
+<h2 id="part-6-common-archive-situations">Part 6 — Common archive situations</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Situation</th><th>Move</th></tr></thead><tbody><tr><td>Windows-created zip, mangled names</td><td><code>cm_unpack.py</code> decodes with UTF-8 then CP437 fallback; if names are still broken, <code>unzip -O cp437</code></td></tr><tr><td><code>.rar</code> / <code>.7z</code></td><td><code>7z x</code> if available; otherwise report the limitation and ask for a zip</td></tr><tr><td>Password-protected</td><td>ask for the password; never attempt to crack</td></tr><tr><td>Nested archives</td><td>unpack one level at a time into separate directories, listing each</td></tr><tr><td>Huge archive (GBs)</td><td><code>--list</code> first, then extract only the paths you need (<code>--include</code>)</td></tr><tr><td><code>node_modules</code>/<code>.venv</code>/<code>dist</code> inside</td><td>exclude on extract; they are build output, not source</td></tr><tr><td>Git repo with no working tree (bare)</td><td><code>git --git-dir=repo.git log</code>, then <code>git clone repo.git work/</code></td></tr><tr><td>Only a binary, no source</td><td>decompile only if asked and permitted; otherwise treat as a black box and test behaviour</td></tr></tbody></table></div></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#part-1-unpack-safely">Part 1 — Unpack safely</a><a href="#part-2-inventory-before-reading-code">Part 2 — Inventory before reading code</a><a href="#part-3-trust-checks-on-the-code-itself">Part 3 — Trust checks on the code itself</a><a href="#part-4-run-it-carefully">Part 4 — Run it, carefully</a><a href="#part-5-report-the-inventory-then-work">Part 5 — Report the inventory, then work</a><a href="#part-6-common-archive-situations">Part 6 — Common archive situations</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="testing-strategy.html">← Testing Strategy</a><span></span></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

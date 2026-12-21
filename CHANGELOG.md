@@ -1,36 +1,34 @@
 # Changelog
 
-## 6.0.0 — 2026-12-21
+## 7.0.0 — 2026-12-21 · repository release for Coding Master 2.0.0
 
-The library edition. The project stops being a translator and becomes a knowledge library.
+The coding edition. The repository now holds the coding skill and nothing else.
 
 ### Removed
 
-- The bounded English ⇄ Hindi rule-based translation engine (`polyglot/`) and its CLI.
-- The browser translation port and the single-page translator interface (`site/`).
-- The per-pack `translation/transfer-rules` module, in all 29 packs.
-- The per-pack `evaluation/test-cases` module, which existed to score the translator.
-- The bilingual transfer lexicons and phrase tables (`packs/hi/lexicon/en-hi.json`, `hi-en.json`, `phrases.json`) and the transfer rule set (`packs/hi/grammar/rules.json`).
-- The `translation_enabled` / `translation_ready_languages` flags from the registry, the pack index and every manifest.
-- The `translation_edges` table from the D1 migration and its seed builder.
-- The engine test suite, the engine document builders and the engine-comparison CI steps.
+- All 29 natural-language packs (`packs/`), their research notes, coverage ledgers and module records.
+- The language data layer: registry, pack index, module architecture, concept seed and relation graph (`data/`).
+- The D1 schema and its seed builder (`migrations/`), and the pack generation scripts (`scripts/`).
+- The language documentation set (`docs/`): architecture, pack spec, sourcing, Devanagari, adding a language, deployment.
+- The library site builder and its tests.
 
 ### Added
 
-- `tools/build_library_site.py` — a static site builder that renders the packs into a browsable library.
-- A multi-page site: home, language index, one page per language, module index, one page per module, docs, skills, about.
-- `skills/coding-master` — the coding skill pack, published with the data.
-- Per-record rendering with verification status and provenance links on every language page.
-- Client-side search index (`dist/data/library.json`), sitemap and robots.
-- A defensive builder: malformed or missing pack data renders as an empty state instead of breaking the build.
-- `docs/adding-a-language.md` and `docs/deployment.md`.
+- `skills/coding-master` 2.0.0 — 60 language references plus one combined file, 14 cross-cutting playbooks, 89 defect rules in the Sutra rule language, 6 Python scripts, 4 Rust binaries and 8 evaluation prompts.
+- `tools/build_site.py` — renders the pack into a browsable static site: home, language index, one page per language, playbook index and pages, the Sutra rule tables, tools, evals, docs and about.
+- Per-language pages with a section table of contents and previous/next navigation.
+- A searchable index across languages, playbooks, rules, tools and evals.
 
 ### Changed
 
-- 27 modules per pack, down from 29.
-- `data/language-pack-architecture.json`, every `coverage.json` and every `pack.json` rewritten to drop translation fields.
-- The site is regenerated at build time rather than committed as one 492 KB `index.html`.
+- The site is now titled **Coding Master**; the repository keeps its name.
+- `VERSION` tracks the repository release (7.0.0); the site displays the skill version (2.0.0).
+- CI builds the site and fails if a natural-language pack or a translation artefact returns.
+
+## 6.0.0 — 2026-12-21
+
+Library edition of the multilingual pack: the translation engine, its browser port, the transfer rules and every translation flag were removed.
 
 ## 5.2.0
 
-- Language-pack architecture with sourced research notes per language.
+Language-pack architecture with sourced research notes per language.

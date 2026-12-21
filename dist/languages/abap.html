@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABAP · Coding Master</title>
+<meta name="description" content="ABAP reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="ABAP · Coding Master">
+<meta property="og:description" content="ABAP reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>ABAP</span></nav>
+  <h1>ABAP</h1>
+  <p class="muted">Reference · 5 sections · 2 KB · <code>references/languages/abap.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>SAP&#x27;s language for business logic: typed, compiled to bytecode on the application server, <code>DATA</code>/<code>TYPES</code> declarations, internal tables as the core data structure, Open SQL for the database, dynpro/UI5 for screens. Almost always legacy-adjacent, always in a system where a wrong <code>COMMIT</code> costs real money.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-abap">&quot; in transaction SE38 / SE80, or with abaplint + abapGit locally
+DATA: lt_items TYPE STANDARD TABLE OF zitem.
+SELECT * FROM zitem INTO TABLE lt_items WHERE status = @lv_status.</code></pre>
+<pre><code class="lang-bash">abaplint                    # static analysis on abapGit-exported sources
+abapGit                     # version control bridge</code></pre>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>SELECT *</code> in a loop</td><td>catastrophic performance</td><td>select once into an internal table, then loop</td></tr><tr><td>Missing <code>COMMIT WORK</code> / wrong order</td><td>data not saved, or saved half-way</td><td>explicit <code>COMMIT WORK AND WAIT</code> after all updates</td></tr><tr><td><code>SELECT SINGLE</code> inside a loop</td><td>N+1 on the DB</td><td><code>FOR ALL ENTRIES</code> or a join</td></tr><tr><td>Header line (<code>WITH HEADER LINE</code>)</td><td>confusing implicit work areas</td><td>use explicit work areas and field symbols</td></tr><tr><td><code>MOVE-CORRESPONDING</code> misuse</td><td>fields silently not mapped</td><td>explicit assignments, or a mapping check</td></tr><tr><td>Unchecked <code>SY-SUBRC</code></td><td>error ignored</td><td>check <code>sy-subrc</code> after every DB/table op</td></tr><tr><td><code>LOOP ... WHERE</code> on a big table</td><td>full scan</td><td>sort + binary search, or a sorted/hashed table</td></tr><tr><td>Hard-coded client/mandant</td><td>wrong data in production</td><td>use <code>sy-mandt</code> deliberately, never literal</td></tr><tr><td>Division by zero in a report</td><td>dump</td><td>guard the divisor</td></tr><tr><td><code>CALL FUNCTION</code> in a loop</td><td>RFC round trip per row</td><td>batch the call</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>The ABAP debugger (<code>/h</code> in the command field) is the primary tool: breakpoints, watchpoints on a variable, and &quot;single step&quot; through the call stack. <code>ST05</code> (SQL trace) proves whether the DB work is the problem. <code>SAT</code>/<code>SE30</code> (runtime analysis) for hotspots. <code>ST22</code> for dumps — read the &quot;Error analysis&quot; section, it names the exact statement.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No DB access inside a <code>LOOP</code> (select once, then loop).</li><li><code>sy-subrc</code> checked after every statement that sets it.</li><li><code>COMMIT WORK</code> placed after all updates, with error handling around it.</li><li>Internal tables typed correctly (sorted/hashed where the access pattern wants it).</li><li>No hard-coded client, language or date format.</li><li><code>abaplint</code> clean; unit tests (ABAP Unit) for the calculation paths.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><span></span><a class="next" href="actionscript.html">ActionScript (2/3) →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

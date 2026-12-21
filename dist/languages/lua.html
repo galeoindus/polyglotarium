@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua · Coding Master</title>
+<meta name="description" content="Lua reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Lua · Coding Master">
+<meta property="og:description" content="Lua reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Lua</span></nav>
+  <h1>Lua</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/lua.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Small, fast, embeddable, dynamically typed, tables are the only data structure (array + map), 1-based indexing, <code>nil</code> is both &quot;absent&quot; and &quot;no value&quot; (so a <code>nil</code> in a table ends the array part), no exceptions (use <code>error</code>/<code>pcall</code>). Coroutines for cooperative concurrency. Used in games (Roblox Luau, LÖVE), Neovim, Redis, nginx.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">lua script.lua
+luajit script.lua          # much faster, different number semantics
+luarocks install &lt;rock&gt;
+luacheck .                 # lint
+stylua .
+busted                     # tests
+lua -e &quot;print(_VERSION)&quot;</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>nil</code> hole in a sequence</td><td><code>#t</code> gives an unexpected length, <code>ipairs</code> stops early</td><td>no nil holes; use <code>table.remove</code>, or a sentinel</td></tr><tr><td><code>#</code> on a table with holes</td><td>unreliable length</td><td>track the count yourself</td></tr><tr><td>1-based vs 0-based confusion</td><td>off-by-one</td><td>be consistent; comment the index base</td></tr><tr><td>Global variable typo</td><td>a silent <code>nil</code> global</td><td><code>local</code> everywhere; a linter catches it</td></tr><tr><td><code>pcall</code> swallowing errors</td><td>silent failure</td><td>check the returned status and log the message</td></tr><tr><td>String concatenation in a loop</td><td>O(n²)</td><td><code>table.concat</code></td></tr><tr><td>Modifying a table while iterating with <code>ipairs</code></td><td>skipped items</td><td>iterate a copy, or collect then remove</td></tr><tr><td><code>0</code> vs <code>0.0</code> vs <code>&quot;0&quot;</code></td><td>comparisons fail</td><td>be explicit with types</td></tr><tr><td>Integer/float subtype confusion (5.3+)</td><td><code>1/2</code> is <code>0.5</code>, <code>//</code> is floor</td><td>use <code>//</code> for integer division</td></tr><tr><td>Coroutine never resumed / resumed after dead</td><td>silent stall or error</td><td>track status</td></tr><tr><td>Metatable <code>__index</code> recursion</td><td>stack overflow</td><td>guard the base case</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>print</code>/<code>io.stderr:write</code> with <code>debug.traceback()</code> for context. <code>debug.getinfo(2, &quot;Sl&quot;)</code> inside a function gives the caller&#x27;s file and line. <code>xpcall(f, debug.traceback)</code> preserves the stack on error. In Roblox: the output window plus <code>warn()</code>; in Neovim: <code>:lua print(vim.inspect(x))</code>; <code>:messages</code> for errors. <code>luacheck</code> finds uninitialised globals, which is the most common real bug.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>attempt to index a nil value (global &#x27;x&#x27;)</code> → the variable was never set. <code>attempt to call a nil value</code> → a wrong method name or a missing require. <code>bad argument #1 to &#x27;x&#x27;</code> → wrong type or count. <code>stack overflow</code> → infinite recursion or a metatable loop. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>LuaJIT is fast; PUC Lua is not. Wins: <code>local</code> for hot variables (locals are registers, globals are hash lookups), <code>table.concat</code> for strings, avoid creating tables in inner loops, reuse tables, <code>ipairs</code> for arrays, avoid <code>string.format</code> in hot paths, and keep the GC in mind (<code>collectgarbage(&quot;count&quot;)</code>).</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every variable <code>local</code> unless a global is intended.</li><li>No <code>nil</code> holes in sequences; <code>#</code> is only used on dense arrays.</li><li><code>pcall</code>/<code>xpcall</code> results checked and logged.</li><li>Index base consistent and documented.</li><li>No table mutation during iteration.</li><li><code>luacheck</code> clean; <code>stylua</code> formatted.</li><li>Tests (busted) cover the error paths.</li><li>No reliance on <code>#</code> for a table used as a set.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="lisp-scheme-racket.html">← Lisp / Scheme / Racket</a><a class="next" href="matlab-octave.html">MATLAB / Octave →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

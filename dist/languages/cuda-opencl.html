@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA / OpenCL · Coding Master</title>
+<meta name="description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="CUDA / OpenCL · Coding Master">
+<meta property="og:description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>CUDA / OpenCL</span></nav>
+  <h1>CUDA / OpenCL</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/cuda-opencl.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Data-parallel programming for GPUs. Thousands of threads in a specific hierarchy (thread → warp/wavefront → block → grid), a memory hierarchy with very different costs (registers, shared/local memory, L2, global/device memory, host memory), and SIMT execution: threads in a warp execute in lockstep, so divergence costs.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">nvcc -O3 -arch=sm_80 kernel.cu -o app
+nvcc -g -G -lineinfo kernel.cu -o app_debug     # device debug info
+compute-sanitizer --tool memcheck ./app         # out-of-bounds, misaligned
+compute-sanitizer --tool racecheck ./app        # shared-memory races
+compute-sanitizer --tool initcheck ./app        # uninitialised reads
+ncu ./app                                       # Nsight Compute: per-kernel metrics
+nsys profile ./app                              # Nsight Systems: timeline
+clinfo ; oclgrind ./app                         # OpenCL equivalents</code></pre>
+<h2 id="the-defects-that-matter">The defects that matter</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Out-of-bounds access</td><td>wrong results or a crash, often silent</td><td>bounds-check <code>idx &lt; n</code> in every kernel</td></tr><tr><td>Missing <code>cudaDeviceSynchronize</code>/error check</td><td>silent kernel failure</td><td>check every CUDA call&#x27;s return, sync before reading results</td></tr><tr><td>Race in shared memory</td><td>nondeterministic wrong sums</td><td><code>__syncthreads()</code> after writes and before reads; <code>racecheck</code></td></tr><tr><td><code>__syncthreads</code> inside divergent branch</td><td>hang or undefined</td><td>keep barriers at uniform control flow</td></tr><tr><td>Uncoalesced global access</td><td>10× slower</td><td>stride access so consecutive threads hit consecutive addresses</td></tr><tr><td>Bank conflicts in shared memory</td><td>slow</td><td>pad arrays, change the access pattern</td></tr><tr><td>Shared memory over the limit</td><td>launch failure</td><td>size it, or reduce the tile</td></tr><tr><td>Wrong block/grid size maths</td><td>partial results</td><td><code>(n + block - 1) / block</code></td></tr><tr><td>Register spilling</td><td>slow</td><td>reduce per-thread state, <code>__launch_bounds__</code></td></tr><tr><td>Host↔device copy in a loop</td><td>dominated by PCIe</td><td>batch the transfer, use pinned memory</td></tr><tr><td>Atomic overuse</td><td>serialised</td><td>per-block reduction, then one atomic</td></tr><tr><td>Assuming <code>warpSize == 32</code></td><td>breaks on other hardware</td><td>query the device property</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>compute-sanitizer</code> first — it names the exact kernel, thread and address for memory errors, which are otherwise invisible. <code>-lineinfo</code> + <code>cuda-gdb</code> for stepping in device code. <code>printf</code> in a kernel works (it is buffered and slow, but it is available). Compare against a CPU reference implementation on small inputs — the disagreement tells you which index or which thread is wrong. <code>ncu</code> for &quot;why is it slow&quot;, not &quot;why is it wrong&quot;.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>an illegal memory access was encountered</code> → out of bounds or a bad pointer; run <code>compute-sanitizer</code>. <code>too many resources requested for launch</code> → registers/shared memory per block too high. <code>invalid configuration argument</code> → zero or oversized block/grid. <code>unspecified launch failure</code> → a prior asynchronous error; sync after every launch while debugging. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>ncu</code> and the roofline first: are you memory-bound or compute-bound? Wins: coalesced access, more work per thread (grid-stride loops), shared-memory tiling, <code>__restrict__</code> and <code>const</code> for the compiler, fewer branches in warps, <code>float4</code>/vectorised loads, <code>-use_fast_math</code> only when numerics allow, and stream overlap of copy and compute.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every kernel bounds-checks its index.</li><li>Every CUDA/OpenCL API call&#x27;s return code is checked.</li><li><code>__syncthreads</code> placement is uniform and correct.</li><li>Shared memory writes happen before the barrier that protects them.</li><li>Block/grid maths verified for a non-multiple size (e.g. n = 1000, block = 256).</li><li><code>compute-sanitizer</code> clean for memcheck and racecheck.</li><li>Host/device transfers batched; pinned memory where it matters.</li><li>Results validated against a CPU reference on a small input.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#the-defects-that-matter">The defects that matter</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="crystal.html">← Crystal</a><a class="next" href="d-lang.html">D →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

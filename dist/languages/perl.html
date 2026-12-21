@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perl · Coding Master</title>
+<meta name="description" content="Perl reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Perl · Coding Master">
+<meta property="og:description" content="Perl reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Perl</span></nav>
+  <h1>Perl</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/perl.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Dynamic, context-sensitive (<code>scalar</code> vs <code>list</code> context changes everything), sigils per type (<code>$scalar</code>, <code>@array</code>, <code>%hash</code>), regex integrated into the language, mostly legacy code today — but still everywhere in bioinformatics, sysadmin and old web stacks. <code>use strict; use warnings;</code> is mandatory.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">perl -c script.pl               # syntax check
+perl -Mstrict -Mwarnings script.pl
+perl -d script.pl               # debugger: n, s, c, p $x, x $obj
+perlcritic script.pl
+prove -lv t/                    # run the test suite
+cpanm Module::Name
+perl -MData::Dumper -e &#x27;print Dumper(\%h)&#x27;</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Scalar vs list context</td><td>a count where a list was expected</td><td><code>scalar(@a)</code> or <code>@a</code> deliberately</td></tr><tr><td><code>$</code> vs <code>@</code> vs <code>%</code> sigil</td><td>wrong variable</td><td>read the sigil as &quot;one / many / hash&quot;</td></tr><tr><td>Missing <code>use strict</code>/<code>warnings</code></td><td>silent typo&#x27;d globals</td><td>both, always</td></tr><tr><td><code>open</code> without checking the return</td><td>silent failure</td><td><code>open(my $fh, &#x27;&lt;&#x27;, $f) or die &quot;open $f: $!&quot;</code></td></tr><tr><td>Two-arg <code>open</code></td><td>shell injection</td><td>three-arg <code>open</code> with a mode</td></tr><tr><td>Regex on an undefined variable</td><td>warning + no match</td><td>check <code>defined</code></td></tr><tr><td><code>=~</code> modifying <code>$1</code> unexpectedly</td><td>captured values overwritten</td><td>copy captures immediately</td></tr><tr><td>Hash slice vs array</td><td>wrong data</td><td><code>@h{@keys}</code></td></tr><tr><td><code>chomp</code> on the wrong variable</td><td>trailing newline in output</td><td><code>chomp(my $line = $input)</code></td></tr><tr><td><code>sort</code> without a comparator on numbers</td><td>string sort (<code>10</code> &lt; <code>9</code>)</td><td><code>sort { $a &lt;=&gt; $b }</code></td></tr><tr><td>Autovivification</td><td>an unexpected nested structure</td><td><code>no autovivification;</code> or check <code>exists</code></td></tr><tr><td><code>$!</code> read after another call</td><td>wrong errno</td><td>read it immediately</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>perl -d</code> (the built-in debugger) with <code>n</code>, <code>s</code>, <code>c</code>, <code>p EXPR</code>, <code>x EXPR</code>, <code>b line</code>, <code>L</code> (breakpoints). <code>Data::Dumper</code>/<code>Data::Printer</code> to see structures. <code>Carp::confess</code> for a stack trace. <code>Devel::NYTProf</code> for a real profile. The classic Perl bug is a context error — when a value looks like a count, check whether the expression was evaluated in scalar context.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Can&#x27;t locate X.pm in @INC</code> → module not installed, or a wrong <code>use lib</code>. <code>Global symbol &quot;$x&quot; requires explicit package name</code> → <code>use strict</code> and an undeclared variable. <code>Use of uninitialized value</code> → a variable that was never set. <code>Can&#x27;t call method &quot;x&quot; on an undefined value</code> → null receiver. <code>Wide character in print</code> → missing <code>binmode(STDOUT, &#x27;:encoding(UTF-8)&#x27;)</code>. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>Devel::NYTProf</code> first. Wins: read files in chunks or with <code>while (&lt;$fh&gt;)</code> (streams, does not load the file), avoid list-returning functions in scalar context, compile regexes once with <code>qr//</code> and the <code>/o</code> modifier, use <code>index</code> instead of a regex for a literal search, <code>join</code> instead of repeated concatenation, and hashes for lookups rather than <code>grep</code> in a loop.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>use strict; use warnings;</code> (or <code>use v5.36;</code>) at the top.</li><li>Three-arg <code>open</code> with the return checked and <code>$!</code> in the message.</li><li>Context explicit wherever it matters (<code>scalar</code>, <code>wantarray</code>).</li><li>Regex compiled once; captures copied before the next match.</li><li>UTF-8 explicit on every file handle.</li><li>Numeric sort comparators where numbers are sorted.</li><li><code>perlcritic</code> clean at a sensible severity; <code>prove</code> green.</li><li>Tests cover the failure branch and malformed input.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="pascal-delphi.html">← Pascal / Delphi / Free Pascal</a><a class="next" href="php.html">PHP →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

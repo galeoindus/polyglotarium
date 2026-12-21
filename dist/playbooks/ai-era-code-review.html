@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviewing Code in the AI Era · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Reviewing Code in the AI Era · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Reviewing Code in the AI Era</span></nav>
+  <h1>Reviewing Code in the AI Era</h1>
+  <p class="lede">A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The failure modes below are specific and repeatable; a review that walks this list catches the great majority of them.</p>
+  <p class="muted"><code>references/core/ai-era-code-review.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The failure modes below are specific and repeatable; a review that walks this list catches the great majority of them.</p>
+<h2 id="the-seven-failure-modes-of-generated-code">The seven failure modes of generated code</h2>
+<p><strong>1. The API that does not exist.</strong> A method with a name that is <em>almost</em> right (<code>read_text_file</code> for <code>readFileSync</code>), a parameter that moved, a flag from a newer version, a package that is not a dependency, an import from a module that never exported it. This is the single most common defect. It compiles or fails at runtime depending on the language, which is why dynamically typed ecosystems suffer most.</p>
+<p><em>Check:</em> for every external call in the diff, open the installed source or the version-pinned docs and confirm the signature. <code>grep -rn &quot;def read_text_file&quot; $(python -c &quot;import site;print(site.getsitepackages()[0])&quot;)</code>. In JS, check <code>node_modules/&lt;pkg&gt;/dist/*.d.ts</code>. In Rust, <code>cargo doc --open</code> or the local registry source.</p>
+<p><strong>2. Plausible-but-wrong logic.</strong> The code reads well and does the wrong thing: the condition is inverted, the boundary is inclusive, the aggregation uses the mean where the median was asked for, the sort is descending, the retry multiplies instead of backing off. Syntax-level review never catches this; only a worked example does.</p>
+<p><em>Check:</em> take one concrete input and trace it by hand through the new code, writing the value of each variable. Then run it with that input. If the output differs from your trace, one of the two is wrong — find which.</p>
+<p><strong>3. Silent error handling.</strong> <code>try { ... } catch (e) {}</code>, <code>except Exception: pass</code>, <code>.unwrap_or_default()</code> on a parse, <code>if err != nil { return nil }</code>. The code &quot;works&quot; because it never reports failure.</p>
+<p><em>Check:</em> every <code>catch</code>/<code>rescue</code>/<code>except</code> in the diff must either handle the error (change behaviour) or propagate it with context. Logging and continuing is only acceptable when the operation is genuinely optional.</p>
+<p><strong>4. Tests that assert nothing.</strong> The test calls the function and asserts it did not throw. Or asserts on a mock the test itself configured. Or the snapshot is regenerated on every run. A green suite from generated code is close to no information.</p>
+<p><em>Check:</em> for each test, name the behaviour and the assertion that would fail if the behaviour broke. Then break it (comment out the line) and confirm the test goes red.</p>
+<p><strong>5. Over-engineering and speculative generality.</strong> A config class, a factory, an interface with one implementation, a retry policy, a cache and a plugin registry for a function that formats a date. Generated code loves ceremony; it costs review time and hides the actual logic.</p>
+<p><em>Check:</em> delete every abstraction that has exactly one user and one implementation in this diff. If nothing breaks, it should not ship.</p>
+<p><strong>6. Copy-paste drift.</strong> The same helper pasted into four files with slightly different behaviour. The bug then gets fixed in two of them.</p>
+<p><em>Check:</em> grep for the new function&#x27;s distinctive lines across the repo. If they already exist, the diff should reuse or refactor, not duplicate.</p>
+<p><strong>7. Environment and secret leakage.</strong> Absolute paths from the authoring machine, a real-looking key, a hardcoded URL to a staging host, <code>localhost</code> in a default, a <code>--insecure</code> flag, a debug print of a token.</p>
+<p><em>Check:</em> grep the diff for <code>http://</code>, <code>localhost</code>, <code>/Users/</code>, <code>C:\\</code>, <code>BEGIN .*PRIVATE KEY</code>, <code>password</code>, <code>token</code>, <code>secret</code>, <code>api_key</code>, and for debug output left in.</p>
+<h2 id="the-review-order-that-catches-the-most">The review order that catches the most</h2>
+<p>Review in this sequence; stop and fix when a step fails, because later steps are meaningless on broken foundations.</p>
+<ol><li><strong>Does it do the thing?</strong> Read the request, then the diff. Name the behaviour in one sentence. If you cannot, the diff is unclear — ask.</li><li><strong>Does it compile and run?</strong> Build it, run it, run the tests. Not &quot;it looks fine&quot;.</li><li><strong>Do the external calls exist?</strong> (failure mode 1)</li><li><strong>Trace one real input</strong> end to end, including one failure path.</li><li><strong>Boundaries and absence</strong> — 0, empty, null, maximum, duplicate.</li><li><strong>Error paths</strong> — what happens on timeout, on 500, on partial data.</li><li><strong>Resources</strong> — closed on every path; no leak on the exception branch.</li><li><strong>Concurrency</strong> — shared state, check-then-act, blocking calls in async code.</li><li><strong>Tests</strong> — can they fail? do they cover the reported case?</li><li><strong>Diff hygiene</strong> — smallest correct diff, no drive-by rewrites, no new dependency that was not needed, style matches the file.</li><li><strong>Secrets and environment</strong> — nothing baked in.</li><li><strong>Docs</strong> — if the change alters a public behaviour, the docstring/README/CHANGELOG says so.</li></ol>
+<h2 id="writing-code-with-a-model-without-producing-garbage">Writing code with a model without producing garbage</h2>
+<ul><li><strong>Give it the real context.</strong> The actual file, the installed versions, the exact error text, the project&#x27;s conventions. Most hallucination comes from a request with no ground truth attached.</li><li><strong>Ask for the smallest diff</strong>, and say &quot;change only these lines, do not reformat&quot;.</li><li><strong>Make it prove it.</strong> &quot;Run the tests and paste the output&quot; — an unverified claim is worth nothing.</li><li><strong>One concept per change.</strong> A prompt that asks for a feature, a refactor and a rename produces a diff nobody can review.</li><li><strong>Never accept a version number, flag or config key from the model without checking it</strong> against the installed tool. Versions drift faster than training data.</li><li><strong>Treat generated code as a draft by an unfamiliar contributor</strong>: correct shape, unknown reliability, no context on the constraints.</li></ul>
+<h2 id="attribution-and-licensing">Attribution and licensing</h2>
+<p>Generated code can reproduce memorised fragments. In a commercial codebase:</p>
+<ul><li>Check whether the project&#x27;s policy allows model-generated code at all, and whether it must be disclosed.</li><li>Do not paste code from a source you cannot license (a blog post, a Stack Overflow answer without checking its licence, a repository with no licence file).</li><li>When a snippet is lifted from an existing project, keep the attribution its licence requires; when in doubt, rewrite from the specification rather than the source.</li></ul>
+<h2 id="what-a-good-review-comment-looks-like">What a good review comment looks like</h2>
+<pre><code>src/billing/invoice.py:84  [blocking] total is a float; a 3-item invoice at
+  33.33 each returns 99.99000000000001. Use Decimal or integer paise.
+src/billing/invoice.py:97  [blocking] catch swallows the gateway timeout, so
+  the caller records a successful charge. Re-raise with context.
+src/billing/invoice.py:120 [nit] name `d` → `discount`.</code></pre>
+<p>Severity, location, the mechanism, the fix. &quot;This looks wrong&quot; is not a review; it is homework for the author.</p>
+<h2 id="the-one-line-test">The one-line test</h2>
+<p>Before approving anything, ask: <strong>if this code were wrong, which check would have caught it?</strong> If the answer is &quot;none&quot;, the review is not finished — add the check (a test, a build, a manual run with a real input) rather than reading the diff again.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#the-seven-failure-modes-of-generated-code">The seven failure modes of generated code</a><a href="#the-review-order-that-catches-the-most">The review order that catches the most</a><a href="#writing-code-with-a-model-without-producing-garbage">Writing code with a model without producing garbage</a><a href="#attribution-and-licensing">Attribution and licensing</a><a href="#what-a-good-review-comment-looks-like">What a good review comment looks like</a><a href="#the-one-line-test">The one-line test</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><span></span><a class="next" href="apk-analysis.html">APK Analysis →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

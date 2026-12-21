@@ -1,6 +1,6 @@
 {
   "skill_name": "coding-master",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.",
   "evals": [
     {
@@ -60,6 +60,42 @@
         "Considers case-sensitive filesystem as a cause",
         "Checks tsconfig paths before changing code",
         "Does not 'fix' it by adding any"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "deep-apk-analysis",
+      "prompt": "ye app ka apk hai, iske andar kya kya hai nikal ke batao — kaunse permissions, kya exposed hai, koi secret leak ho raha hai kya? (attached: app.apk)",
+      "expected_output": "Runs cm_apk.py, then reports in plain language: package/version/SDK, permissions (flagging dangerous ones), every exported component with its risk, dex shape, native libs and whether a packer makes the rest unreliable, signing, and each secret with 'rotate it, do not just delete it'. Ends with what static analysis cannot see.",
+      "expectations": [
+        "Reads the binary manifest rather than guessing",
+        "Explains each finding's risk and the fix",
+        "States explicitly that native/packed code and server behaviour were not checked"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "actionable-defect-report",
+      "prompt": "mere project pe ye skill chalao aur batao kahan kahan galti hai, main khud theek karunga",
+      "expected_output": "Runs the Sutra rule library over the tree, then presents a report grouped by file with the offending line, what is wrong, and the exact fix — no code changes made, because the user said they will fix it themselves. Separates real defects from rule noise and says which findings need a human decision.",
+      "expectations": [
+        "Does not edit the user's code when asked to report only",
+        "Every finding carries what/where/fix",
+        "Flags its own false positives instead of presenting all hits as defects"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "write-a-new-defect-rule",
+      "prompt": "ek naya rule likho jo pakde: jab bhi koi file me 5 se zyada bare except ho, aur ye sirf python pe chale",
+      "expected_output": "Writes a valid Sutra rule using count matches with a threshold and language python, validates it with sutra.py --check, runs it, and shows the finding format.",
+      "expectations": [
+        "Produces syntactically valid Sutra (verified by --check)",
+        "Uses count matches with a comparison rather than five separate rules",
+        "Explains the threshold choice"
       ],
       "files": []
     }

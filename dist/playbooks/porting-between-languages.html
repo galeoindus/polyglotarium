@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porting Between Languages · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Porting Between Languages · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Porting Between Languages</span></nav>
+  <h1>Porting Between Languages</h1>
+  <p class="lede">Every port carries the same risk: the code compiles in the new language and behaves differently. This file is the semantic map — what looks equivalent and is not — plus the porting process that catches the differences.</p>
+  <p class="muted"><code>references/core/porting-between-languages.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Every port carries the same risk: the code compiles in the new language and behaves differently. This file is the semantic map — what looks equivalent and is not — plus the porting process that catches the differences.</p>
+<h2 id="the-process">The process</h2>
+<pre><code>1  Freeze the reference      the old code runs, and its tests pass
+2  Build the corpus          real inputs + boundaries + hostile inputs
+3  Record the golden output  exact bytes, exit codes, error messages
+4  Port module by module     pure core → data → I/O → orchestration
+5  Diff every step           old vs new on the corpus, automatically
+6  Record intended deltas    each behaviour change, written down and justified</code></pre>
+<p>Do not delete the reference implementation until the differential suite is green. Details in <code>cloning-and-studying-codebase.md</code>.</p>
+<h2 id="the-semantic-traps-this-is-the-part-that-bites">The semantic traps (this is the part that bites)</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Concept</th><th>Looks the same, is not</th><th>What to do</th></tr></thead><tbody><tr><td><strong>Integer division</strong></td><td>Python <code>7//2=3</code>, <code>-7//2=-4</code> (floor); C/Java/Go <code>-7/2=-3</code> (trunc); JS <code>/</code> is float</td><td>port floor vs trunc deliberately</td></tr><tr><td><strong>Modulo with negatives</strong></td><td>Python <code>-7%3=2</code>, C/Java <code>-7%3=-1</code></td><td>use <code>rem_euclid</code>/<code>Math.floorMod</code>/<code>((a%b)+b)%b</code></td></tr><tr><td><strong>Integer width</strong></td><td>C <code>int</code> is 32-bit, Go <code>int</code> is 64 on amd64/32 on 386, Java <code>int</code> is always 32, JS number is a float64 (safe to 2^53)</td><td>choose widths explicitly (<code>int32</code>, <code>int64</code>, <code>i64</code>)</td></tr><tr><td><strong>Overflow</strong></td><td>Python big-int never overflows; C/Rust-debug panic; Java wraps silently</td><td>decide: wrap, saturate, or error</td></tr><tr><td><strong>Signedness</strong></td><td>mixing <code>size_t</code> and <code>int</code> in C converts silently to unsigned</td><td>cast explicitly, compile with <code>-Wsign-compare</code></td></tr><tr><td><strong>Float formatting</strong></td><td><code>str(1.0)</code> is <code>1.0</code> in Python, <code>1</code> in JS, <code>1.000000</code> with <code>%f</code></td><td>format explicitly with a fixed representation</td></tr><tr><td><strong>Float comparison</strong></td><td>identical code, different rounding from different libm</td><td>compare with an epsilon</td></tr><tr><td><strong>String length</strong></td><td>bytes (Go <code>len</code>), UTF-16 units (JS, Java, C#), code points (Python 3, Rust <code>chars</code>), grapheme clusters (Swift)</td><td>use the grapheme-aware API for user-visible text</td></tr><tr><td><strong>String indexing</strong></td><td><code>s[0]</code> is a char in C, a byte in Go, a code unit in JS/Java, a 1-char string in Python/Rust <code>&amp;s[..1]</code> panics on multibyte</td><td>iterate characters, never index bytes for text</td></tr><tr><td><strong>String immutability</strong></td><td>Python/Java/JS/C#/Go/Rust immutable; C mutable buffers; Ruby/PHP mutable</td><td>use a builder for loops</td></tr><tr><td><strong>Truthiness</strong></td><td><code>0</code>, <code>&quot;&quot;</code>, <code>[]</code>, <code>{}</code> are falsy in Python/JS/PHP/Ruby but not in Go/Java/Rust</td><td>make the condition explicit: <code>if x is not None</code>, <code>if len(x) &gt; 0</code></td></tr><tr><td><strong>Equality</strong></td><td><code>==</code> is structural in Python/Rust-derive/C#-string; identity in Java objects; coercing in JS <code>==</code></td><td>use strict/structural comparison deliberately</td></tr><tr><td><strong>Null vs absent vs undefined</strong></td><td>Java <code>null</code>, JS <code>undefined</code> + <code>null</code>, Python <code>None</code>, Rust <code>Option</code>, Go zero value + <code>nil</code></td><td>model absence in the type; never use a zero value as &quot;missing&quot;</td></tr><tr><td><strong>Map iteration order</strong></td><td>insertion (Python 3.7+, JS Map), arbitrary (Go, Java HashMap, Ruby &lt;1.9), sorted (BTreeMap, Java TreeMap)</td><td>sort explicitly if order is observable</td></tr><tr><td><strong>Default arguments</strong></td><td>evaluated once (Python) vs per call (Ruby, JS) vs not allowed (Java, Rust)</td><td>no mutable defaults anywhere</td></tr><tr><td><strong>Closure capture</strong></td><td>by reference (Python late binding, JS <code>var</code>, Go pre-1.22 loop var) vs by value (<code>let</code>, Go 1.22+)</td><td>bind per iteration explicitly</td></tr><tr><td><strong>Evaluation order</strong></td><td>left-to-right in most, unspecified in C for function arguments</td><td>do not depend on it</td></tr><tr><td><strong>Scoping</strong></td><td>block scope (C, Java, JS <code>let</code>), function scope (JS <code>var</code>, Python), hoisting</td><td>declare at first use</td></tr><tr><td><strong>Exceptions vs errors</strong></td><td>exceptions (Python, Java, C#, JS, Ruby), values (Go, Rust), both (C++/C)</td><td>translate the <em>policy</em>: which failures are recoverable</td></tr><tr><td><strong>Checked exceptions</strong></td><td>Java requires declaring; nothing else does</td><td>do not port a Java <code>throws</code> habit into a language without it</td></tr><tr><td><strong>Generics / templates</strong></td><td>monomorphised (C++, Rust), erased (Java, C#), duck-typed (Python, JS)</td><td>re-derive the constraint in the target&#x27;s idiom</td></tr><tr><td><strong>Struct copying</strong></td><td>C/C++/Rust copy by value; Java/Python/C#/Go(reference types) share</td><td>know whether you handed out a copy</td></tr><tr><td><strong>Ownership / GC</strong></td><td>Rust moves, C manual, everything else GC</td><td>re-derive lifetimes; do not transliterate <code>free</code></td></tr><tr><td><strong>Concurrency</strong></td><td>threads (Java/C++/C), goroutines (Go), async tasks (Python/JS/Rust), actors (Erlang/Elixir), GIL (Python)</td><td>redesign, do not transliterate; the target&#x27;s model is different</td></tr><tr><td><strong>Regex dialect</strong></td><td>backreferences, lookbehind, named groups, <code>\d</code> unicode-ness differ</td><td>test every pattern against the new engine</td></tr><tr><td><strong>Date/time</strong></td><td>month is 0-based in JS <code>Date</code>, 1-based in Java <code>Calendar</code>, and the default zone is the host&#x27;s</td><td>use a modern date library and ISO 8601 at boundaries</td></tr><tr><td><strong>Text encoding defaults</strong></td><td>Python <code>open()</code> uses locale, Go strings are UTF-8 bytes, Java <code>FileReader</code> uses the platform charset</td><td>always specify UTF-8</td></tr><tr><td><strong>Sorting stability</strong></td><td>Python/Java(Objects.sort) stable, <code>Array.prototype.sort</code> stable in modern JS, C <code>qsort</code> not stable</td><td>specify stability if it matters</td></tr><tr><td><strong>Number parsing</strong></td><td><code>&quot;1,5&quot;</code>, <code>&quot;1_000&quot;</code>, <code>&quot; 42 &quot;</code>, <code>&quot;0x10&quot;</code> accepted by different parsers</td><td>parse with a strict, explicit format</td></tr><tr><td><strong>Rounding</strong></td><td>banker&#x27;s rounding in Python <code>round()</code> and C# <code>Math.Round</code>, half-up elsewhere</td><td>specify the rule for money</td></tr></tbody></table></div>
+<h2 id="idiom-translation-not-syntax-translation">Idiom translation, not syntax translation</h2>
+<p>A port that keeps the source language&#x27;s shape is a bad port. Translate the <em>intent</em>:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Source idiom</th><th>Port it as</th></tr></thead><tbody><tr><td>Python list comprehension</td><td>the target&#x27;s map/filter/loop — whichever reads best there</td></tr><tr><td>Java getter/setter class</td><td>a record/struct/dataclass, not a class with 20 methods</td></tr><tr><td>Go <code>if err != nil</code> chain</td><td>the target&#x27;s error mechanism (<code>Result</code>, exceptions with context)</td></tr><tr><td>Rust <code>?</code></td><td>the target&#x27;s early-return or exception</td></tr><tr><td>JS callback pyramid</td><td>the target&#x27;s async primitive</td></tr><tr><td>C macro</td><td>a generic function, a const, or nothing</td></tr><tr><td>Python duck typing</td><td>an interface/trait/protocol, explicitly</td></tr><tr><td>Java interface with one implementation</td><td>a concrete type, until a second implementation exists</td></tr></tbody></table></div>
+<p>Rules: no <code>get_</code>/<code>set_</code> prefixes in a language with properties; no exceptions-as-control-flow in Go; no <code>unwrap()</code> everywhere in Rust because the Python version did not handle errors either; no one-file-per-class in Python.</p>
+<h2 id="things-that-must-be-re-verified-never-assumed">Things that must be re-verified, never assumed</h2>
+<ol><li><strong>Sort order</strong> — collation and stability differ.</li><li><strong>Regex behaviour</strong> — engine differences are real.</li><li><strong>Number formatting and parsing</strong> — grouping, decimals, negatives in parentheses.</li><li><strong>Date arithmetic</strong> — month ends, DST, leap years.</li><li><strong>Unicode handling</strong> — length, case folding, normalisation, truncation.</li><li><strong>Float output</strong> — the shortest round-trip representation differs.</li><li><strong>Hash and map order</strong> — do not rely on it.</li><li><strong>Error messages</strong> — if anything parses them, port the exact text.</li><li><strong>Concurrency semantics</strong> — a redesign, not a translation.</li><li><strong>Performance characteristics</strong> — an O(n) port can be 100× slower if the target&#x27;s collection is different.</li></ol>
+<h2 id="report-shape-for-a-port">Report shape for a port</h2>
+<pre><code>Ported      parsing + validation + pricing (3 modules, 1,240 lines)
+Verified    412/412 corpus cases identical (stdout, exit code)
+Deltas      3 intended: float output now 2dp (was repr), map order sorted,
+            error text now includes the field name
+Not verified  concurrency (single-threaded port), timezone paths (no tz db here)
+Open         the old code&#x27;s off-by-one in pagination was cloned deliberately;
+            flagging it rather than silently fixing compatibility</code></pre></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#the-process">The process</a><a href="#the-semantic-traps-this-is-the-part-that-bites">The semantic traps (this is the part that bites)</a><a href="#idiom-translation-not-syntax-translation">Idiom translation, not syntax translation</a><a href="#things-that-must-be-re-verified-never-assumed">Things that must be re-verified, never assumed</a><a href="#report-shape-for-a-port">Report shape for a port</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="performance-profiling.html">← Performance and Profiling</a><a class="next" href="security-and-secrets.html">Security and Secrets →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

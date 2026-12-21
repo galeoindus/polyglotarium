@@ -1,0 +1,84 @@
+# JVM rules: Java, Kotlin, Scala, Groovy.
+
+language java
+severity med
+
+rule empty_catch_block {
+  severity high
+  message "An empty catch block discards the failure; the program continues in an unknown state."
+  fix "Log with context and rethrow, or handle it so behaviour actually changes."
+  when line matches /catch\s*\([^)]*\)\s*\{\s*\}/
+}
+
+rule print_stack_trace {
+  severity med
+  message "printStackTrace writes to stderr with no context, level or correlation id."
+  fix "Use the project's logger: log.error(\"loading config\", e)."
+  when line matches /\.printStackTrace\(\)/
+}
+
+rule system_out_println {
+  severity low
+  message "System.out is not a logging strategy — no levels, no context, no way to switch it off."
+  fix "Use slf4j (or the project's logger)."
+  when line matches /System\.(out|err)\.print/
+}
+
+rule string_equals_with_double_equals {
+  severity high
+  message "== on objects compares references, not values, so equal strings can compare false."
+  fix "Use .equals() (or Objects.equals for null-safety)."
+  when line matches /==\s*"/
+}
+
+rule resource_not_in_try_with_resources {
+  severity med
+  message "A resource opened without try-with-resources leaks on the exception path."
+  fix "Open it in try-with-resources so it closes on every path."
+  when line matches /new\s+(FileInputStream|FileReader|BufferedReader|Connection|Socket)\s*\(/
+  unless line matches /try\s*\(/
+}
+
+rule new_date_deprecated {
+  severity med
+  message "java.util.Date is mutable and timezone-ambiguous."
+  fix "Use java.time (Instant, LocalDate, ZonedDateTime)."
+  when line matches /new\s+Date\s*\(/
+}
+
+rule thread_sleep_in_request {
+  severity med
+  message "Sleeping in a request path holds a worker thread for no reason."
+  fix "Use a scheduler, or an async delay."
+  when line matches /Thread\.sleep\s*\(/
+}
+
+rule kotlin_not_null_assertion {
+  severity high
+  message "`!!` throws NullPointerException when the value is null — the exact failure Kotlin exists to prevent."
+  fix "Use ?.let, ?:, or a requireNotNull with a message."
+  when line matches /!!/
+  and  line not matches /!=/
+}
+
+rule kotlin_global_scope {
+  severity med
+  message "GlobalScope work outlives its screen and its errors are never observed."
+  fix "Use a lifecycle scope (viewModelScope, coroutineScope)."
+  when line matches /GlobalScope\./
+}
+
+rule scala_option_get {
+  severity high
+  message "Option.get throws NoSuchElementException on None."
+  fix "Use getOrElse, fold, or a pattern match."
+  when line matches /\.get\b(?!OrElse)/
+  and  line matches /Option|Some|None/
+}
+
+rule scala_blocking_await {
+  severity med
+  message "Await.result blocks the calling thread and hides which future never completes."
+  fix "Compose with flatMap/map, or await inside a test with a timeout."
+  when line matches /Await\.result/
+}

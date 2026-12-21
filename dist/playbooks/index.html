@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbooks · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Playbooks · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="eyebrow">Cross-cutting</p>
+  <h1>Playbooks</h1>
+  <p class="lede">14 playbooks for the failures that are not about one language: debugging, defect classes, testing, profiling, concurrency, security, review, archives, porting, build systems and APK analysis.</p>
+</section>
+<section class="wrap block"><div class="doc-grid"><a class="doc-card" href="ai-era-code-review.html"><strong>Reviewing Code in the AI Era</strong><span>6 sections</span><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The failure modes below are specific and repeatable;…</p></a><a class="doc-card" href="apk-analysis.html"><strong>APK Analysis</strong><span>7 sections</span><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this file is the judgement around …</p></a><a class="doc-card" href="build-systems-and-toolchains.html"><strong>Build Systems and Toolchains</strong><span>5 sections</span><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed order.</p></a><a class="doc-card" href="cloning-and-studying-codebase.html"><strong>Studying and Cloning a Codebase</strong><span>5 sections</span><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same way — reading files a…</p></a><a class="doc-card" href="concurrency-and-memory.html"><strong>Concurrency and Memory</strong><span>2 sections</span><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn a slow leak into an …</p></a><a class="doc-card" href="debugging-playbook.html"><strong>Debugging Playbook</strong><span>9 sections</span><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that stack trace) live in ../languag…</p></a><a class="doc-card" href="defect-taxonomy.html"><strong>Defect Taxonomy</strong><span>9 sections</span><p>The catalogue of defects that actually ship, language-independent. Each entry gives the mechanism, how it shows up in practice, how to find it mechani…</p></a><a class="doc-card" href="error-message-decoder.html"><strong>Error Message Decoder</strong><span>4 sections</span><p>How to read any error fast, then a lookup table of the messages that account for most debugging time. When the message is not here, the reading method…</p></a><a class="doc-card" href="performance-profiling.html"><strong>Performance and Profiling</strong><span>8 sections</span><p>&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosystem, and the traps that make a b…</p></a><a class="doc-card" href="porting-between-languages.html"><strong>Porting Between Languages</strong><span>5 sections</span><p>Every port carries the same risk: the code compiles in the new language and behaves differently. This file is the semantic map — what looks equivalent…</p></a><a class="doc-card" href="security-and-secrets.html"><strong>Security and Secrets</strong><span>9 sections</span><p>Written for the working developer: the defects that actually cause breaches, how to spot them in code review, and what to do instead. Not a compliance…</p></a><a class="doc-card" href="static-analysis-and-linting.html"><strong>Static Analysis, Linting and Mechanical Defect Detection</strong><span>7 sections</span><p>Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to turn on, and how to use finding…</p></a><a class="doc-card" href="testing-strategy.html"><strong>Testing Strategy</strong><span>11 sections</span><p>Tests are the only mechanical proof that a change did what it claimed. This file is how to choose them, how to write them so they can fail, and how to…</p></a><a class="doc-card" href="zip-and-repo-forensics.html"><strong>ZIP and Repository Forensics</strong><span>6 sections</span><p>When an archive or an unknown repository arrives, the goal is: unpack it safely, understand it before reading code, and never execute something hostil…</p></a></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

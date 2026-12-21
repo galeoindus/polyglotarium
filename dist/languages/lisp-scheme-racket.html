@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisp / Scheme / Racket · Coding Master</title>
+<meta name="description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Lisp / Scheme / Racket · Coding Master">
+<meta property="og:description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Lisp / Scheme / Racket</span></nav>
+  <h1>Lisp / Scheme / Racket</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/lisp-scheme-racket.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>S-expressions, prefix notation, code as data (homoiconic), macros for syntactic abstraction, garbage collected, usually dynamically typed (Racket has gradual typing). <code>Common Lisp</code> is a large standardised language; <code>Scheme</code> is minimal with continuations; <code>Racket</code> is a Scheme with a strong module system and teaching languages. Emacs Lisp is a separate dialect for editor config.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash"># Racket
+racket file.rkt
+raco test .
+raco fmt -i file.rkt
+# Scheme (Guile / Chez / Chicken)
+guile -l file.scm
+# Common Lisp (SBCL)
+sbcl --script file.lisp
+(load &quot;file.lisp&quot;)   ; in the REPL</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Deep non-tail recursion</td><td>stack overflow</td><td>accumulator + tail call, or <code>do</code>/<code>for/fold</code></td></tr><tr><td><code>car</code>/<code>cdr</code> of an empty list</td><td>error</td><td>check <code>null?</code>/<code>empty?</code> first</td></tr><tr><td>Mutation of shared structure</td><td>action at a distance</td><td>functional updates (<code>cons</code>, <code>assoc</code> on a copy)</td></tr><tr><td><code>eq?</code> vs <code>equal?</code></td><td>comparison fails on equal-but-distinct values</td><td><code>equal?</code> for structure, <code>eq?</code> for identity</td></tr><tr><td>Macro hygiene problems</td><td>variable capture</td><td><code>syntax-rules</code>/<code>syntax-parse</code>, gensyms</td></tr><tr><td><code>set!</code> on an unbound variable</td><td>silently global (in some dialects)</td><td><code>define</code> first, keep state in one place</td></tr><tr><td>Improper list</td><td>error deep in a call</td><td>build with <code>list</code>/<code>append</code>, not <code>cons</code> chains</td></tr><tr><td>Shadowing a builtin</td><td>confusing behaviour</td><td>rename</td></tr><tr><td>Reading a file with the wrong encoding</td><td>mojibake</td><td>explicit UTF-8</td></tr><tr><td>Parenthesis mismatch</td><td>confusing error at EOF</td><td>an editor with structural editing (paredit)</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>The REPL is the debugger — evaluate subexpressions in the running image. <code>(trace f)</code> (SBCL/Racket) prints calls and results. Racket: <code>(debug)</code> / DrRacket&#x27;s stepper for beginners, <code>raco test</code> for the suite. SBCL: <code>(sb-debug:print-backtrace)</code> and the restarts list (the <code>0]</code>, <code>1]</code> options) which is genuinely the fastest recovery path in any language. Errors name the form and the value; read the innermost form first.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>application: not a procedure</code> (Racket) → calling a non-function, usually an extra pair of parentheses. <code>car: contract violation, expected: pair?, given: &#x27;()</code> → an empty list. <code>unbound identifier</code> → a typo or a missing <code>require</code>/<code>use-package</code>. <code>undefined variable</code> (CL) → a missing <code>defvar</code>/<code>let</code>. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Racket: <code>raco make</code> for compiled zo files, <code>racket -y</code> for a JIT-friendly run, typed/racket for hot modules, and avoid <code>list-ref</code> in loops (O(n) per access). CL: SBCL compiles by default; declare types (<code>(declare (fixnum x))</code>) for numeric hot loops, use <code>(optimize (speed 3) (safety 1))</code> deliberately. Scheme: tail calls are guaranteed in R7RS; use them.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Tail recursion where depth can grow.</li><li>No <code>car</code>/<code>cdr</code> on possibly-empty lists without a check.</li><li><code>equal?</code> for structural comparison.</li><li>Macros hygienic; no accidental capture.</li><li>State confined (<code>set!</code>/<code>defvar</code> in one module).</li><li>Typed modules where the project uses them.</li><li>Tests run via <code>raco test</code>/the project&#x27;s runner.</li><li>Formatting consistent (paredit or the project&#x27;s formatter).</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="kotlin.html">← Kotlin</a><a class="next" href="lua.html">Lua →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

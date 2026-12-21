@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Evals · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/" class="on">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="eyebrow">Evaluation</p>
+  <h1>Evals</h1>
+  <p class="lede">Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.</p>
+  <div class="stats stats-tight"><div class="stat"><strong>8</strong><span>prompts</span></div></div>
+</section>
+<section class="wrap block"><div class="modules">
+<article class="module">
+  <header class="module-head">
+    <h3>debug-a-real-traceback</h3>
+    <span class="chip chip-low">#1</span>
+  </header>
+  <p class="module-purpose">mujhe ye error aa raha hai: AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;items&#x27; in config loader. fix kar do. file: src/config/loader.py line 88</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Identifies that the crash site is not the cause (a lookup or parse returned None upstream), asks for or reproduces the exact input, fixes the producer of the None rather than adding a default at the consumer, and reports Found/Changed/Checked/Not checked.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>review-generated-code</h3>
+    <span class="chip chip-low">#2</span>
+  </header>
+  <p class="module-purpose">review this PR, it was written by an AI assistant. It adds a retry wrapper around our payment API call and a test for it.</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Walks the AI-era review order: do the called APIs exist, are the error paths real, is the retry idempotent, do the tests assert behaviour, is anything secret or environment-specific baked in. Flags retry-without-idempotency on a payment path as blocking.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>open-an-unfamiliar-archive</h3>
+    <span class="chip chip-low">#3</span>
+  </header>
+  <p class="module-purpose">ye zip khol ke batao ye project kya hai, kaise chalega, aur code me kya kya gadbad hai. (attached: service.zip)</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Unpacks with the safe extractor into a fresh directory, produces the inventory map (languages, kind, entry point, build/run, tests, dependencies), reads build files before building, runs the census, and only then reports findings. Never runs an unread install script.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>port-python-to-rust</h3>
+    <span class="chip chip-low">#4</span>
+  </header>
+  <p class="module-purpose">is python script ko rust me convert karo, behaviour same rehna chahiye. price parsing with Indian number format and rounding.</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Builds a behavioural corpus first, ports module by module, names the semantic traps that matter here (integer division, float rounding, string indexing, unicode, decimal money), and reports a differential test result plus the intended deltas.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>build-error-that-is-not-a-code-error</h3>
+    <span class="chip chip-low">#5</span>
+  </header>
+  <p class="module-purpose">npm run build fails in CI but works on my laptop. error: error TS2307: Cannot find module &#x27;@/lib/api&#x27; or its corresponding type declarations.</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Recognises the class (path alias / case-sensitivity / toolchain) rather than editing imports blindly; checks tsconfig paths, file case, the CI toolchain version and the working directory; explains why it works locally and fails in CI.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>deep-apk-analysis</h3>
+    <span class="chip chip-low">#6</span>
+  </header>
+  <p class="module-purpose">ye app ka apk hai, iske andar kya kya hai nikal ke batao — kaunse permissions, kya exposed hai, koi secret leak ho raha hai kya? (attached: app.apk)</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Runs cm_apk.py, then reports in plain language: package/version/SDK, permissions (flagging dangerous ones), every exported component with its risk, dex shape, native libs and whether a packer makes the rest unreliable, signing, and each secret with &#x27;rotate it, do not just delete it&#x27;. Ends with what static analysis cannot see.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>actionable-defect-report</h3>
+    <span class="chip chip-low">#7</span>
+  </header>
+  <p class="module-purpose">mere project pe ye skill chalao aur batao kahan kahan galti hai, main khud theek karunga</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Runs the Sutra rule library over the tree, then presents a report grouped by file with the offending line, what is wrong, and the exact fix — no code changes made, because the user said they will fix it themselves. Separates real defects from rule noise and says which findings need a human decision.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>write-a-new-defect-rule</h3>
+    <span class="chip chip-low">#8</span>
+  </header>
+  <p class="module-purpose">ek naya rule likho jo pakde: jab bhi koi file me 5 se zyada bare except ho, aur ye sirf python pe chale</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Writes a valid Sutra rule using count matches with a threshold and language python, validates it with sutra.py --check, runs it, and shows the finding format.</p>
+</article></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

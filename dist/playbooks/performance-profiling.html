@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance and Profiling · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Performance and Profiling · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Performance and Profiling</span></nav>
+  <h1>Performance and Profiling</h1>
+  <p class="lede">&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosystem, and the traps that make a benchmark lie.</p>
+  <p class="muted"><code>references/core/performance-profiling.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosystem, and the traps that make a benchmark lie.</p>
+<h2 id="the-order-of-operations">The order of operations</h2>
+<pre><code>1  Define the target      &quot;p95 under 200 ms at 100 rps&quot;, not &quot;faster&quot;
+2  Measure the baseline   the real path, real data volume, real hardware shape
+3  Find the bottleneck    profile, do not guess
+4  Fix the top item only  one change, then measure again
+5  Prove the gain         same benchmark, same conditions
+6  Guard it               a benchmark test in CI, or a metric in production</code></pre>
+<p>Never skip 1 and 2. A change that cannot be measured cannot be shown to help, and &quot;faster&quot; without a baseline is a story.</p>
+<h2 id="where-time-actually-goes">Where time actually goes</h2>
+<p>Ranked by how often it is the real cause, across the codebases people actually profile:</p>
+<ol><li><strong>I/O waits</strong> — a database round trip inside a loop (N+1), a synchronous HTTP call per item, a file read per record, a missing index.</li><li><strong>Serialisation</strong> — JSON parse/stringify of large payloads, repeated re-parsing, deep copies of big objects.</li><li><strong>Allocation and GC</strong> — building large intermediate collections, string concatenation in loops, per-row object creation.</li><li><strong>Accidental quadratic</strong> — <code>list.contains</code> inside a loop, nested scans of the same data, <code>+</code> on immutable strings.</li><li><strong>Lock contention</strong> — one global lock around work that could be per-key.</li><li><strong>Cold start / connection setup</strong> — TLS handshakes, pool sizes, lazy loading.</li><li><strong>Actual CPU-bound work</strong> — arithmetic, compression, parsing bytes. Real, but rarely first.</li></ol>
+<p>Optimising 7 before 1 is the classic wasted week.</p>
+<h2 id="profilers-per-ecosystem">Profilers per ecosystem</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Ecosystem</th><th>Sampling profiler</th><th>Memory</th><th>Notes</th></tr></thead><tbody><tr><td>Python</td><td><code>py-spy top --pid</code>, <code>cProfile</code>, <code>pyinstrument</code></td><td><code>tracemalloc</code>, <code>memray</code></td><td><code>py-spy</code> needs no code change and works in production</td></tr><tr><td>Rust</td><td><code>perf record</code>, <code>cargo flamegraph</code></td><td><code>heaptrack</code>, <code>dhat</code></td><td>build with <code>debug = true</code> in release for symbols</td></tr><tr><td>C/C++</td><td><code>perf</code>, <code>valgrind --tool=callgrind</code>, <code>gprof</code></td><td><code>valgrind --tool=massif</code>, ASan leak</td><td><code>-g -O2</code> both, or the profile is a lie</td></tr><tr><td>Go</td><td><code>pprof</code> (<code>net/http/pprof</code>, <code>go test -cpuprofile</code>)</td><td><code>pprof -alloc_space</code></td><td><code>go tool pprof -http=:8080 cpu.out</code></td></tr><tr><td>Node/JS</td><td><code>node --cpu-prof</code>, <code>clinic flame</code>, Chrome DevTools</td><td><code>--heap-prof</code>, heap snapshots</td><td><code>clinic doctor</code> for the &quot;why is it slow&quot; question</td></tr><tr><td>Java</td><td>JFR (<code>-XX:StartFlightRecording</code>), <code>async-profiler</code></td><td>heap dump + MAT</td><td>JFR is nearly free, leave it on</td></tr><tr><td>C#/.NET</td><td><code>dotnet-trace</code>, <code>dotnet-counters</code></td><td><code>dotnet-gcdump</code>, <code>dotnet-dump</code></td><td><code>dotnet-counters monitor</code> first</td></tr><tr><td>Ruby</td><td><code>stackprof</code>, <code>ruby-prof</code></td><td><code>memory_profiler</code></td><td></td></tr><tr><td>PHP</td><td>Xdebug profiler, Blackfire</td><td>Xdebug</td><td>Xdebug itself is slow; profile only</td></tr><tr><td>Kotlin/Android</td><td>Android Studio profiler, <code>simpleperf</code></td><td>leakcanary</td><td></td></tr><tr><td>Swift/iOS</td><td>Instruments (Time, Allocations)</td><td>Instruments</td><td></td></tr><tr><td>Elixir</td><td><code>:eprof</code>, <code>:fprof</code>, Telemetry</td><td><code>:erlang.memory</code></td><td><code>:observer.start()</code></td></tr><tr><td>R</td><td><code>profvis</code></td><td><code>pryr</code></td><td></td></tr></tbody></table></div>
+<h2 id="reading-a-flame-graph">Reading a flame graph</h2>
+<ul><li>Width is time, not count. A wide flat block is where the time is; deep narrow towers are cheap.</li><li>Read <strong>top-down for the story</strong> (&quot;60% of time is under <code>handle_request</code> → <code>db.query</code>&quot;) and <strong>bottom-up for the culprit</strong> (which leaf function is widest).</li><li>Look for one wide leaf: that is your fix. Look for many medium leaves under one parent: that is a loop that should be batched.</li><li>A flame graph from a fast run tells you nothing. Profile the slow case, with production-sized data.</li></ul>
+<h2 id="benchmarking-without-lying">Benchmarking without lying</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Trap</th><th>What happens</th><th>Fix</th></tr></thead><tbody><tr><td>Warm-up ignored</td><td>JIT-compiled languages look 10× slower than they are</td><td>discard the first N iterations</td></tr><tr><td>Dead-code elimination</td><td>the compiler removes the work you timed</td><td>consume the result (<code>black_box</code>, sum and print)</td></tr><tr><td>Unrealistic data</td><td>100 rows, all in cache</td><td>production-sized, production-shaped data</td></tr><tr><td>Single run</td><td>noise dominates</td><td>run N times, report median and p95</td></tr><tr><td>Shared machine</td><td>other load pollutes</td><td>pin CPU, quiet the machine, report variance</td></tr><tr><td>Measuring the wrong thing</td><td>timing the HTTP client, not the query</td><td>time the smallest unit that matters</td></tr><tr><td>Comparing across versions</td><td>dependency or hardware changed too</td><td>same environment, one variable</td></tr></tbody></table></div>
+<p>Tools that get this right: <code>hyperfine</code> (CLI), <code>criterion</code> (Rust), JMH (Java), <code>pytest-benchmark</code> (Python), <code>vitest bench</code> (JS), <code>go test -bench</code> with <code>-count=10</code>.</p>
+<pre><code class="lang-bash">hyperfine --warmup 3 &#x27;old_binary&#x27; &#x27;new_binary&#x27;</code></pre>
+<h2 id="fixing-by-bottleneck">Fixing, by bottleneck</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Bottleneck</th><th>Fix</th></tr></thead><tbody><tr><td>N+1 queries</td><td>batch/join, eager load, <code>IN (...)</code> instead of a query per id</td></tr><tr><td>Missing index</td><td>add the index the query plan wants; check with <code>EXPLAIN</code></td></tr><tr><td>Repeated work</td><td>cache with a correct key and a bound; memoise pure functions</td></tr><tr><td>Big payloads</td><td>paginate, project only needed fields, compress, stream</td></tr><tr><td>String building</td><td>buffer/builder, join, <code>String::with_capacity</code></td></tr><tr><td>Repeated allocation</td><td>reuse buffers, arena/pool, avoid intermediate collections</td></tr><tr><td>Lock contention</td><td>finer locks, per-key sharding, lock-free read paths, snapshots</td></tr><tr><td>Cold start</td><td>keep-warm, smaller dependency graph, lazy init off the critical path</td></tr><tr><td>Serialisation</td><td>a faster format or fewer round trips before a faster library</td></tr><tr><td>CPU-bound hot loop</td><td>better algorithm first, then vectorisation/SIMD, then a faster language</td></tr></tbody></table></div>
+<p><strong>Algorithm before micro-optimisation.</strong> Replacing an O(n²) scan with a hash set beats every instruction-level trick you will ever apply.</p>
+<h2 id="caching-honestly">Caching, honestly</h2>
+<p>A cache adds a correctness problem in exchange for speed. Before adding one, answer: what is the key (all dimensions that change the result)? how is it invalidated? what happens when it is cold? is it bounded? can a stale value cause a wrong charge, a wrong permission, a wrong report? If you cannot answer all five, fix the query instead.</p>
+<h2 id="the-production-view">The production view</h2>
+<p>In a running system, measure what the user feels:</p>
+<ul><li><strong>p50 / p95 / p99 latency</strong>, not the mean. A mean hides the users who leave.</li><li><strong>Throughput vs concurrency</strong> — find the knee, where latency starts climbing super-linearly.</li><li><strong>Error rate and saturation</strong> — CPU, memory, connections, queue depth, GC time.</li><li><strong>Traces</strong> — one slow request, end to end, with the time in each span. This answers &quot;which hop&quot; in seconds.</li></ul>
+<p>Load test with <code>k6</code>, <code>wrk</code>, <code>hey</code>, <code>vegeta</code>, or <code>locust</code> at realistic concurrency and data, and watch the p99 — that is the number that decides whether the change was worth it.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#the-order-of-operations">The order of operations</a><a href="#where-time-actually-goes">Where time actually goes</a><a href="#profilers-per-ecosystem">Profilers per ecosystem</a><a href="#reading-a-flame-graph">Reading a flame graph</a><a href="#benchmarking-without-lying">Benchmarking without lying</a><a href="#fixing-by-bottleneck">Fixing, by bottleneck</a><a href="#caching-honestly">Caching, honestly</a><a href="#the-production-view">The production view</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="error-message-decoder.html">← Error Message Decoder</a><a class="next" href="porting-between-languages.html">Porting Between Languages →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

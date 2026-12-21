@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elm · Coding Master</title>
+<meta name="description" content="Elm reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Elm · Coding Master">
+<meta property="og:description" content="Elm reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Elm</span></nav>
+  <h1>Elm</h1>
+  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/elm.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed functional language for the browser, compiled to JavaScript. No runtime exceptions by design: no <code>null</code>, no <code>undefined</code>, no unhandled effects — the compiler forces every <code>Maybe</code>, <code>Result</code> and <code>Cmd</code> to be handled. Architecture is <code>Model</code> / <code>Msg</code> / <code>update</code> / <code>view</code>.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">elm make src/Main.elm --output=main.js
+elm make --optimize --output=main.js
+elm repl
+elm-test
+elm-format src --yes
+elm-review</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>Maybe</code>/<code>Result</code> unwrapped with <code>Maybe.withDefault</code> in a place where absence matters</td><td>wrong UI state</td><td>handle the <code>Nothing</code>/<code>Err</code> branch explicitly</td></tr><tr><td>Message not handled in <code>update</code></td><td>a click does nothing</td><td>the compiler warns on a non-exhaustive <code>case</code>; handle it</td></tr><tr><td><code>Cmd</code> ignored</td><td>side effect never runs</td><td>return it from <code>update</code></td></tr><tr><td>Subscriptions not managed</td><td>listeners leak</td><td>manage in <code>subscriptions</code> with the model state</td></tr><tr><td>Decoder too strict</td><td>the whole app fails on one bad field</td><td><code>Decode.andThen</code>, defaults, or a <code>Result</code> in the model</td></tr><tr><td>Decoder too lax</td><td>silently wrong data</td><td>required fields, explicit types</td></tr><tr><td><code>Html.map</code>/<code>Cmd.map</code> confusion in a child component</td><td>messages go to the wrong place</td><td>map consistently; consider a flat architecture</td></tr><tr><td>Huge <code>Model</code> with no sub-modules</td><td>unmaintainable</td><td>split by feature with <code>Msg</code>/<code>update</code> composition</td></tr><tr><td>Recursive type with no base case</td><td>compile error or infinite loop</td><td>add the base case</td></tr><tr><td><code>Debug.log</code> left in</td><td>noisy console, and it is banned in <code>--optimize</code></td><td>remove before release</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>The compiler is the primary tool — read the error top-down: it names the type mismatch and often suggests the fix. <code>Debug.log &quot;label&quot; value</code> for values (dev only; <code>--optimize</code> rejects it). <code>elm repl</code> for expressions. Time-travel debugger in <code>elm reactor</code>/<code>elm-live</code> for state changes over time. A decoder failure is almost always a shape mismatch: log the raw <code>Value</code> before decoding.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>TYPE MISMATCH</code> → the two types are named; the fix is usually in the function above. <code>NAMING ERROR</code> → a typo or a missing import. <code>MISSING PATTERNS</code> → a non-exhaustive <code>case</code>. <code>-- NO ELM.JS FILE --</code> → run <code>elm make</code> first. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>elm make --optimize</code> for release (dead-code elimination + minification). Wins: keep the model small, avoid recomputing derived data in <code>view</code> (compute in <code>update</code>), use <code>Html.Lazy.lazy</code> for expensive subtrees, <code>Keyed</code> nodes for long lists, paginate instead of rendering thousands of rows.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every <code>Maybe</code>/<code>Result</code> handled meaningfully, not defaulted away.</li><li>Every <code>Msg</code> variant handled in <code>update</code>.</li><li>Subscriptions scoped to the model state.</li><li>Decoders explicit; failures surfaced to the user, not swallowed.</li><li><code>Debug.log</code> removed.</li><li><code>elm-format</code> and <code>elm-review</code> clean.</li><li><code>elm-test</code> covers <code>update</code> transitions and decoder edge cases.</li><li>Release build made with <code>--optimize</code>.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="elixir.html">← Elixir</a><a class="next" href="erlang.html">Erlang →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

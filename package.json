@@ -1,10 +1,10 @@
 {
-  "name": "polyglotarium",
+  "name": "coding-master",
   "private": true,
-  "version": "6.0.0",
-  "description": "A multilingual knowledge library: 29 language packs, 27 modules, sourced research notes.",
+  "version": "2.0.0",
+  "description": "Coding Master: 60 language references, 14 playbooks, 89 defect rules and tooling for any coding turn.",
   "scripts": {
-    "build": "python3 tools/build_library_site.py",
+    "build": "python3 tools/build_site.py",
     "test": "python3 -m unittest discover -s tests",
     "preview": "python3 -m http.server 8000 --directory dist"
   },

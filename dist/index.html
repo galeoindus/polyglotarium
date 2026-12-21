@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home · Polyglotarium</title>
-<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<title>Home · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Home · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 </head>
@@ -14,9 +16,9 @@
   <div class="wrap head-inner">
     <a class="brand" href="./">
       <img src="./assets/mark.svg" alt="" width="28" height="28">
-      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+      <span>Coding Master<em>One skill for every coding turn</em></span>
     </a>
-    <nav class="site-nav"><a href="./" class="on">Home</a><a href="./languages/">Languages</a><a href="./modules/">Modules</a><a href="./skills/">Skills</a><a href="./docs/">Docs</a><a href="./about.html">About</a></nav>
+    <nav class="site-nav"><a href="./" class="on">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./evals/">Evals</a><a href="./docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
@@ -26,237 +28,87 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Open language knowledge · v6.0.0</p>
-    <h1>Every language, one pack,<br>sourced and inspectable.</h1>
-    <p class="lede">Polyglotarium is a multilingual knowledge library. Each of the 29 languages is an independent pack: script, phonology, morphology, grammar, syntax, semantics, pragmatics, numerals and sourced research notes. Nothing here is a black box — every module says what it knows, where it came from and how far it can be trusted.</p>
+    <p class="eyebrow">Skill pack · v2.0.0</p>
+    <h1>Write it, read it, break it,<br>fix it, review it, port it.</h1>
+    <p class="lede">Coding Master is one skill for every coding turn: new features, bug reports, build and runtime errors, stack traces, failing tests, code review, refactors, performance, security, an unfamiliar repository — or a stranger's APK. It routes to a deep reference for the language actually in play, then to the playbook the failure belongs to.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="languages/">Browse the languages</a>
-      <a class="btn" href="modules/">See the module model</a>
+      <a class="btn primary" href="languages/">Browse 60 languages</a>
+      <a class="btn" href="docs/skill.html">Read the skill</a>
+      <a class="btn" href="https://github.com/galeoindus/polyglotarium">Get the repository</a>
     </div>
     <div class="stats">
-      <div class="stat"><strong>29</strong><span>languages</span></div>
-      <div class="stat"><strong>27</strong><span>modules per pack</span></div>
-      <div class="stat"><strong>522</strong><span>knowledge records</span></div>
-      <div class="stat"><strong>7</strong><span>documents</span></div>
+      <div class="stat"><strong>60</strong><span>language references</span></div>
+      <div class="stat"><strong>14</strong><span>cross-cutting playbooks</span></div>
+      <div class="stat"><strong>89</strong><span>defect rules</span></div>
+      <div class="stat"><strong>10</strong><span>tools and scripts</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head">
-    <h2>Languages</h2>
-    <a class="more" href="languages/">All 29 →</a>
-  </div>
-  <div class="lang-grid">
-    <a class="lang-card" href="languages/ar.html">
-  <span class="lang-code">ar</span>
-  <strong>Arabic</strong>
-  <span class="lang-native" lang="ar">العربية</span>
-  <span class="lang-meta">Arabic · Afroasiatic / Semitic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/bn.html">
-  <span class="lang-code">bn</span>
-  <strong>Bengali</strong>
-  <span class="lang-native" lang="bn">বাংলা</span>
-  <span class="lang-meta">Bengali · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/bho.html">
-  <span class="lang-code">bho</span>
-  <strong>Bhojpuri</strong>
-  <span class="lang-native" lang="bho">भोजपुरी</span>
-  <span class="lang-meta">Devanagari; Kaithi (historical) · Indo-European / Eastern Indo-Aryan / Bihari</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/en.html">
-  <span class="lang-code">en</span>
-  <strong>English</strong>
-  <span class="lang-native" lang="en">English</span>
-  <span class="lang-meta">Latin · Indo-European / Germanic</span>
-  <span class="chip chip-mid">Partially curated</span>
-</a><a class="lang-card" href="languages/fr.html">
-  <span class="lang-code">fr</span>
-  <strong>French</strong>
-  <span class="lang-native" lang="fr">Français</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/de.html">
-  <span class="lang-code">de</span>
-  <strong>German</strong>
-  <span class="lang-native" lang="de">Deutsch</span>
-  <span class="lang-meta">Latin · Indo-European / Germanic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/gu.html">
-  <span class="lang-code">gu</span>
-  <strong>Gujarati</strong>
-  <span class="lang-native" lang="gu">ગુજરાતી</span>
-  <span class="lang-meta">Gujarati · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ha.html">
-  <span class="lang-code">ha</span>
-  <strong>Hausa</strong>
-  <span class="lang-native" lang="ha">Harshen Hausa</span>
-  <span class="lang-meta">Latin (Boko); Ajami (Arabic-derived) · Afroasiatic / Chadic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/hi.html">
-  <span class="lang-code">hi</span>
-  <strong>Hindi</strong>
-  <span class="lang-native" lang="hi">हिन्दी</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-mid">Partially curated</span>
-</a><a class="lang-card" href="languages/id.html">
-  <span class="lang-code">id</span>
-  <strong>Indonesian</strong>
-  <span class="lang-native" lang="id">Bahasa Indonesia</span>
-  <span class="lang-meta">Latin · Austronesian</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ja.html">
-  <span class="lang-code">ja</span>
-  <strong>Japanese</strong>
-  <span class="lang-native" lang="ja">日本語</span>
-  <span class="lang-meta">Japanese (Hiragana/Katakana/Kanji) · Japonic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/kn.html">
-  <span class="lang-code">kn</span>
-  <strong>Kannada</strong>
-  <span class="lang-native" lang="kn">ಕನ್ನಡ</span>
-  <span class="lang-meta">Kannada · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ko.html">
-  <span class="lang-code">ko</span>
-  <strong>Korean</strong>
-  <span class="lang-native" lang="ko">한국어</span>
-  <span class="lang-meta">Hangul · Koreanic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ml.html">
-  <span class="lang-code">ml</span>
-  <strong>Malayalam</strong>
-  <span class="lang-native" lang="ml">മലയാളം</span>
-  <span class="lang-meta">Malayalam · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/zh.html">
-  <span class="lang-code">zh</span>
-  <strong>Mandarin Chinese</strong>
-  <span class="lang-native" lang="zh">中文</span>
-  <span class="lang-meta">Han (Simplified/Traditional) · Sino-Tibetan / Sinitic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/mr.html">
-  <span class="lang-code">mr</span>
-  <strong>Marathi</strong>
-  <span class="lang-native" lang="mr">मराठी</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Scaffold With Legacy Data</span>
-</a><a class="lang-card" href="languages/ne.html">
-  <span class="lang-code">ne</span>
-  <strong>Nepali</strong>
-  <span class="lang-native" lang="ne">नेपाली</span>
-  <span class="lang-meta">Devanagari · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/fa.html">
-  <span class="lang-code">fa</span>
-  <strong>Persian</strong>
-  <span class="lang-native" lang="fa">فارسی</span>
-  <span class="lang-meta">Perso-Arabic · Indo-European / Iranian</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/pt.html">
-  <span class="lang-code">pt</span>
-  <strong>Portuguese</strong>
-  <span class="lang-native" lang="pt">Português</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/pa.html">
-  <span class="lang-code">pa</span>
-  <strong>Punjabi</strong>
-  <span class="lang-native" lang="pa">ਪੰਜਾਬੀ</span>
-  <span class="lang-meta">Gurmukhi; Shahmukhi · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ru.html">
-  <span class="lang-code">ru</span>
-  <strong>Russian</strong>
-  <span class="lang-native" lang="ru">Русский</span>
-  <span class="lang-meta">Cyrillic · Indo-European / Balto-Slavic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/sa.html">
-  <span class="lang-code">sa</span>
-  <strong>Sanskrit</strong>
-  <span class="lang-native" lang="sa">संस्कृतम्</span>
-  <span class="lang-meta">Devanagari (modern common); multiple historical scripts · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/es.html">
-  <span class="lang-code">es</span>
-  <strong>Spanish</strong>
-  <span class="lang-native" lang="es">Español</span>
-  <span class="lang-meta">Latin · Indo-European / Romance</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/sw.html">
-  <span class="lang-code">sw</span>
-  <strong>Swahili</strong>
-  <span class="lang-native" lang="sw">Kiswahili</span>
-  <span class="lang-meta">Latin · Niger-Congo / Bantu</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ta.html">
-  <span class="lang-code">ta</span>
-  <strong>Tamil</strong>
-  <span class="lang-native" lang="ta">தமிழ்</span>
-  <span class="lang-meta">Tamil · Dravidian / South</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/te.html">
-  <span class="lang-code">te</span>
-  <strong>Telugu</strong>
-  <span class="lang-native" lang="te">తెలుగు</span>
-  <span class="lang-meta">Telugu · Dravidian / South-Central</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/tr.html">
-  <span class="lang-code">tr</span>
-  <strong>Turkish</strong>
-  <span class="lang-native" lang="tr">Türkçe</span>
-  <span class="lang-meta">Latin · Turkic / Oghuz</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/ur.html">
-  <span class="lang-code">ur</span>
-  <strong>Urdu</strong>
-  <span class="lang-native" lang="ur">اردو</span>
-  <span class="lang-meta">Arabic (Nastaliq) · Indo-European / Indo-Aryan</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a><a class="lang-card" href="languages/vi.html">
-  <span class="lang-code">vi</span>
-  <strong>Vietnamese</strong>
-  <span class="lang-native" lang="vi">Tiếng Việt</span>
-  <span class="lang-meta">Latin (quốc ngữ) · Austroasiatic / Vietic</span>
-  <span class="chip chip-low">Research Scaffold</span>
-</a>
-  </div>
+  <div class="block-head"><h2>Route the turn before you type</h2></div>
+  <p class="block-lede">The skill opens with a map, not a keyboard. One minute on the map is cheaper than a wrong fix.</p>
+  <div class="table-wrap"><table class="grid route">
+    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td>New feature, or code to write</td><td><a href="languages/">The language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
+      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a> + <a href="playbooks/error-message-decoder.html">error-message-decoder</a></td></tr>
+      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a></td></tr>
+      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> + <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a></td></tr>
+      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a> · <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a></td></tr>
+      <tr><td>Security question or leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a></td></tr>
+      <tr><td>An unknown repo or ZIP</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a> · <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a></td></tr>
+      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> + <code>scripts/py/cm_apk.py</code></td></tr>
+      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a></td></tr>
+      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a></td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head">
-    <h2>The module model</h2>
-    <a class="more" href="modules/">Open →</a>
-  </div>
-  <p class="block-lede">Every pack is built from the same 27 modules, so two languages can be compared line by line instead of ad hoc.</p>
-  <div class="chips">
-    <a class="chip chip-link" href="modules/identity.html">Language Profile</a><a class="chip chip-link" href="modules/script.html">Alphabet System</a><a class="chip chip-link" href="modules/phonology.html">Phoneme Inventory</a><a class="chip chip-link" href="modules/prosody.html">Prosody</a><a class="chip chip-link" href="modules/pronunciation.html">Pronunciation Rules</a><a class="chip chip-link" href="modules/orthography.html">Orthography &amp; Normalization</a><a class="chip chip-link" href="modules/lexicon.html">Headwords</a><a class="chip chip-link" href="modules/senses.html">Senses</a><a class="chip chip-link" href="modules/multiword.html">Multiword Units</a><a class="chip chip-link" href="modules/idioms.html">Idioms</a><a class="chip chip-link" href="modules/noun-morphology.html">Noun Morphology</a><a class="chip chip-link" href="modules/verb-morphology.html">Verb Morphology</a><a class="chip chip-link" href="modules/derivation.html">Derivation</a><a class="chip chip-link" href="modules/parts-of-speech.html">Parts of Speech</a><a class="chip chip-link" href="modules/pronouns.html">Pronouns</a><a class="chip chip-link" href="modules/function-words.html">Function Words</a><a class="chip chip-link" href="modules/word-order.html">Word Order</a><a class="chip chip-link" href="modules/clauses.html">Clauses</a><a class="chip chip-link" href="modules/concepts.html">Concepts</a><a class="chip chip-link" href="modules/pragmatics.html">Registers &amp; Pragmatics</a><a class="chip chip-link" href="modules/named-entities.html">Named Entities</a><a class="chip chip-link" href="modules/numerals.html">Numerals &amp; Dates</a><a class="chip chip-link" href="modules/dialects.html">Dialect Varieties</a><a class="chip chip-link" href="modules/generation.html">Sentence Generation</a><a class="chip chip-link" href="modules/exceptions.html">Irregular Forms</a><a class="chip chip-link" href="modules/sources.html">Sources &amp; References</a><a class="chip chip-link" href="modules/coverage.html">Completeness Ledger</a>
-  </div>
+  <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All 60 →</a></div>
+  <p class="block-lede">Every reference carries the same six sections: snapshot · layout and commands · idioms that matter · top defects · debugging · review checklist.</p>
+  <div class="lang-grid"><a class="lang-card" href="languages/abap.html"><strong>ABAP</strong><span class="lang-meta">5 sections · 2 KB</span></a><a class="lang-card" href="languages/actionscript.html"><strong>ActionScript (2/3)</strong><span class="lang-meta">4 sections · 1 KB</span></a><a class="lang-card" href="languages/ada.html"><strong>Ada</strong><span class="lang-meta">5 sections · 2 KB</span></a><a class="lang-card" href="languages/assembly-x86-64.html"><strong>Assembly (x86-64)</strong><span class="lang-meta">7 sections · 4 KB</span></a><a class="lang-card" href="languages/ballerina.html"><strong>Ballerina</strong><span class="lang-meta">5 sections · 1 KB</span></a><a class="lang-card" href="languages/bash-shell.html"><strong>Bash / Shell</strong><span class="lang-meta">8 sections · 4 KB</span></a><a class="lang-card" href="languages/c.html"><strong>C</strong><span class="lang-meta">8 sections · 4 KB</span></a><a class="lang-card" href="languages/csharp-dotnet.html"><strong>C# / .NET</strong><span class="lang-meta">8 sections · 4 KB</span></a><a class="lang-card" href="languages/cpp.html"><strong>C++</strong><span class="lang-meta">8 sections · 5 KB</span></a><a class="lang-card" href="languages/clojure.html"><strong>Clojure</strong><span class="lang-meta">7 sections · 2 KB</span></a><a class="lang-card" href="languages/cobol.html"><strong>COBOL</strong><span class="lang-meta">7 sections · 3 KB</span></a><a class="lang-card" href="languages/coffeescript.html"><strong>CoffeeScript</strong><span class="lang-meta">4 sections · 1 KB</span></a></div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head">
-    <h2>How the library is kept safe</h2>
-  </div>
+  <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All 14 →</a></div>
+  <div class="doc-grid"><a class="doc-card" href="playbooks/ai-era-code-review.html"><strong>Reviewing Code in the AI Era</strong><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The failure modes belo…</p></a><a class="doc-card" href="playbooks/apk-analysis.html"><strong>APK Analysis</strong><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this…</p></a><a class="doc-card" href="playbooks/build-systems-and-toolchains.html"><strong>Build Systems and Toolchains</strong><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are…</p></a><a class="doc-card" href="playbooks/cloning-and-studying-codebase.html"><strong>Studying and Cloning a Codebase</strong><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail …</p></a><a class="doc-card" href="playbooks/concurrency-and-memory.html"><strong>Concurrency and Memory</strong><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones …</p></a><a class="doc-card" href="playbooks/debugging-playbook.html"><strong>Debugging Playbook</strong><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that s…</p></a><a class="doc-card" href="playbooks/defect-taxonomy.html"><strong>Defect Taxonomy</strong><p>The catalogue of defects that actually ship, language-independent. Each entry gives the mechanism, how it shows up in pr…</p></a><a class="doc-card" href="playbooks/error-message-decoder.html"><strong>Error Message Decoder</strong><p>How to read any error fast, then a lookup table of the messages that account for most debugging time. When the message i…</p></a><a class="doc-card" href="playbooks/performance-profiling.html"><strong>Performance and Profiling</strong><p>&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosyste…</p></a><a class="doc-card" href="playbooks/porting-between-languages.html"><strong>Porting Between Languages</strong><p>Every port carries the same risk: the code compiles in the new language and behaves differently. This file is the semant…</p></a><a class="doc-card" href="playbooks/security-and-secrets.html"><strong>Security and Secrets</strong><p>Written for the working developer: the defects that actually cause breaches, how to spot them in code review, and what t…</p></a><a class="doc-card" href="playbooks/static-analysis-and-linting.html"><strong>Static Analysis, Linting and Mechanical Defect Detection</strong><p>Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to t…</p></a><a class="doc-card" href="playbooks/testing-strategy.html"><strong>Testing Strategy</strong><p>Tests are the only mechanical proof that a change did what it claimed. This file is how to choose them, how to write the…</p></a><a class="doc-card" href="playbooks/zip-and-repo-forensics.html"><strong>ZIP and Repository Forensics</strong><p>When an archive or an unknown repository arrives, the goal is: unpack it safely, understand it before reading code, and …</p></a></div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Defect rules</h2><a class="more" href="sutra/">Open Sutra →</a></div>
+  <p class="block-lede">89 rules in Sutra, a small declarative language for defects. Each finding carries what is wrong, where, and the exact fix — so the reader can fix it themselves.</p>
   <div class="cols">
-    <article class="card"><h3>Static by design</h3><p>The site is plain HTML built from the pack JSON. There is no runtime engine, no API key and no network call, so a page can never fail because a service is down.</p></article>
-    <article class="card"><h3>One pack, one edit</h3><p>Editing a single language means editing that pack's folder. The builder renders missing or malformed data as an empty state instead of failing the whole site.</p></article>
-    <article class="card"><h3>Sources on the page</h3><p>Each language carries its Wikipedia research notes, retrieval date, source quality and the caveats that limit it. Verification status sits next to every record.</p></article>
+    <article class="card"><h3>Conditions and negation</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regex — a rule states the shape of the defect, not a substring guess.</p></article>
+    <article class="card"><h3>A fix for every finding</h3><p>No rule ships without the change that removes it. A finding nobody can act on is noise.</p></article>
+    <article class="card"><h3>Checked by grammar</h3><p><code>sutra_check</code> parses the rule files, so a broken rule fails loudly instead of silently matching nothing.</p></article>
   </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Tooling</h2><a class="more" href="tools/">Open →</a></div>
+  <div class="cols">
+    <article class="card"><h3>6 Python scripts</h3><p>APK analysis, repo census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
+    <article class="card"><h3>4 Rust binaries</h3><p><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code> and <code>sutra-check</code>, built with no external crates.</p></article>
+    <article class="card"><h3>127 pattern rules</h3><p>A plain TSV of defect patterns for the scanner, so the rules can be read and edited without rebuilding anything.</p></article>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Tested, not asserted</h2><a class="more" href="evals/">See the evals →</a></div>
+  <p class="block-lede">8 evaluation prompts ship with the skill. Each one names what a good answer must contain, so a regression is visible instead of felt.</p>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
-    <p class="foot-links"><a href="./docs/">Documentation</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="./docs/">Docs</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
   </div>
 </footer>
 <div class="search-panel" id="searchPanel" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div>
   <ul id="searchResults" class="search-results"></ul>

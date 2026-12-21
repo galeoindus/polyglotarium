@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F# · Coding Master</title>
+<meta name="description" content="F# reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="F# · Coding Master">
+<meta property="og:description" content="F# reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>F#</span></nav>
+  <h1>F#</h1>
+  <p class="muted">Reference · 7 sections · 2 KB · <code>references/languages/fsharp.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Functional-first on .NET, immutable by default, discriminated unions, pattern matching, type inference, computation expressions for async/query. Interoperates with C# and the whole .NET ecosystem.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">dotnet build
+dotnet test
+dotnet fsi script.fsx            # REPL / script
+dotnet fantomas .                # format
+dotnet fsharp-analyzers
+dotnet run --project src/App</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Partial match</td><td><code>MatchFailureException</code></td><td>exhaustive match; the compiler warns with <code>--warnon:25</code></td></tr><tr><td><code>Option.get</code>/<code>.Value</code> on None</td><td>exception</td><td><code>Option.defaultValue</code>, pattern match</td></tr><tr><td>Mutable <code>let mutable</code> shared</td><td>race, hidden state</td><td>immutable data, <code>ref</code> cells only where needed</td></tr><tr><td>Null from C# interop</td><td><code>NullReferenceException</code></td><td><code>Option.ofObj</code> at the boundary</td></tr><tr><td><code>seq</code> re-enumerated</td><td>repeated work / double DB query</td><td><code>Seq.cache</code>/<code>List.ofSeq</code></td></tr><tr><td>Blocking in <code>async</code>/<code>task</code></td><td>thread starvation</td><td><code>Async.AwaitTask</code>, <code>task { }</code></td></tr><tr><td>Discriminated union with a large payload copied</td><td>performance</td><td><code>[&lt;Struct&gt;]</code> or a reference cell</td></tr><tr><td>Float money</td><td>rounding</td><td><code>decimal</code></td></tr><tr><td>Exception for control flow</td><td>slow, unclear</td><td><code>Result</code>/<code>Choice</code></td></tr><tr><td><code>use!</code> vs <code>use</code> in async</td><td>resource not disposed correctly</td><td><code>use!</code> inside <code>async</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>dotnet fsi</code> for a REPL against the real types; <code>%</code>-directives for timing. Rider/VS debugger with F# support. <code>MatchFailureException</code> names the value that failed — read it first. For async, <code>Async.RunSynchronously</code> with a timeout in a test reveals a stuck workflow. <code>#time</code> in the REPL for a quick measurement.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>MatchFailureException</code> → a non-exhaustive match. <code>The value or constructor &#x27;x&#x27; is not defined</code> → a missing <code>open</code> or a typo. <code>This expression was expected to have type X but here has type Y</code> → the type mismatch is usually one level up from the reported line. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>dotnet-trace</code>/BenchmarkDotNet. Wins: <code>List</code>/<code>Array</code> over <code>seq</code> in hot paths, avoid boxing (generic code), <code>[&lt;Struct&gt;]</code> for small unions, <code>StringBuilder</code>, <code>Span</code> in hot loops, and cached sequences where re-enumeration is expensive.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every <code>match</code> exhaustive or with a deliberate fallback.</li><li>No <code>Option.get</code>/<code>.Value</code> on unchecked options.</li><li>Immutability by default; mutation justified.</li><li>C# interop nullability handled at the boundary.</li><li>Sequences cached before reuse.</li><li><code>decimal</code> for money.</li><li><code>fantomas</code> formatted; build warnings clean.</li><li>Tests cover the error/None branches.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="erlang.html">← Erlang</a><a class="next" href="forth.html">Forth →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

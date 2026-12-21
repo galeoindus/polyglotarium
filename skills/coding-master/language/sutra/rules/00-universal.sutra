@@ -1,0 +1,62 @@
+# Universal rules — they apply to every text file the scanner reads.
+# Anything genuinely language-specific belongs in that language's file.
+
+severity med
+language "*"
+
+rule todo_marker {
+  severity low
+  message "Unfinished work marked in the source."
+  fix "Finish it, or open a ticket and delete the marker — a permanent TODO is a lie."
+  when line matches /(TODO|FIXME|HACK|XXX)/
+  unless line matches /sutra-ignore/
+}
+
+rule private_key_in_tree {
+  severity high
+  message "A private key is in the repository."
+  fix "Rotate the key first (deleting the file does not revoke it), then load it from a secret store."
+  when line contains "-----BEGIN"
+  and  line contains "PRIVATE KEY"
+}
+
+rule hardcoded_credential {
+  severity high
+  message "A credential appears to be hardcoded."
+  fix "Move it to an environment variable or a secret manager, and rotate whatever was committed."
+  when line matches /(?i)(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*["'][^"']{8,}["']/
+  unless line matches /(getenv|process\.env|ENV\[|System\.getenv|os\.environ|example|placeholder|dummy|xxxx)/
+}
+
+rule absolute_dev_path {
+  severity med
+  message "An absolute path from a developer machine is baked in."
+  fix "Build the path from the project root or a config value."
+  when line matches /\/(Users|home)\/[a-z0-9_.-]+\//
+}
+
+rule cleartext_endpoint {
+  severity med
+  message "A cleartext http:// endpoint is hardcoded."
+  fix "Use https://. If this is a local dev server, keep it behind a config flag."
+  when line matches /["']http:\/\/(?!localhost|127\.0\.0\.1)/
+}
+
+rule debug_output_left {
+  severity low
+  message "Debug output left in the code."
+  fix "Remove it, or use the project's logger at debug level so it can be switched off."
+  # Indented print( is a debug statement inside a function. An unindented one is
+  # usually a CLI tool's actual output, which is not a defect. This is the sort of
+  # judgement a rule has to encode — and the sort of thing that needs tuning on
+  # a real codebase before anyone trusts its output.
+  when line matches /^\s{2,}(console\.log\(|System\.out\.println\(|fmt\.Println\(|print\()/
+  unless line matches /(logger|logging|log\.|stderr|# noqa|def |class )/
+}
+
+rule file_grown_too_large {
+  severity low
+  message "This file is over 1,500 lines."
+  fix "Split it by responsibility. A file this size cannot be reviewed, so its defects survive."
+  when count matches /\n/ > 1500
+}

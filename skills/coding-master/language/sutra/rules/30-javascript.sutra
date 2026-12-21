@@ -1,0 +1,85 @@
+# JavaScript and TypeScript rules.
+
+language javascript
+severity med
+
+rule loose_equality {
+  severity med
+  message "`==` coerces its operands, so `\"\" == 0` and `null == undefined` are both true."
+  fix "Use === (or Object.is for NaN/-0 cases)."
+  when line matches /[^=!<>]==[^=]/
+  unless line matches /(===|!==)/
+}
+
+rule inner_html_assignment {
+  severity high
+  message "Assigning to innerHTML parses the string as HTML — an XSS site for any user-controlled value."
+  fix "Use textContent, or sanitise with DOMPurify before assigning."
+  when line matches /\.innerHTML\s*=/
+}
+
+rule eval_usage {
+  severity high
+  message "eval runs arbitrary code in the page's context."
+  fix "Use JSON.parse for data, or a real parser."
+  when line matches /\beval\s*\(/
+}
+
+rule async_in_foreach {
+  severity high
+  message "forEach ignores the promise returned by its callback, so nothing is awaited."
+  fix "Use `for (const x of items) { await f(x) }` or Promise.all(items.map(f))."
+  when line matches /\.forEach\(\s*async/
+}
+
+rule json_parse_without_validation {
+  severity med
+  message "JSON.parse returns any shape at all; the type you expect is a guess."
+  fix "Validate with zod/valibot (or a hand-written guard) before using the value."
+  when line matches /JSON\.parse\(/
+  unless line matches /(safeParse|zod|\.parse\()/
+}
+
+rule var_declaration {
+  severity low
+  message "`var` is function-scoped and hoisted, which hides bugs that let/const prevent."
+  fix "Use const, or let when it is reassigned."
+  when line matches /^\s*var\s+\w+/
+}
+
+rule any_type {
+  severity med
+  message "`any` switches the type checker off for this value."
+  fix "Use unknown and narrow it, or write the real type."
+  when line matches /:\s*any\b/
+  unless line matches /(eslint-disable|@ts-expect-error)/
+}
+
+rule ts_ignore {
+  severity med
+  message "The error is suppressed rather than fixed."
+  fix "Fix the type, or use @ts-expect-error with a comment saying why."
+  when line contains "@ts-ignore"
+}
+
+rule non_null_assertion {
+  severity low
+  message "The `!` assertion removes null checking without proving anything."
+  fix "Check the value, or make the type reflect reality."
+  when line matches /\w!\.(?!\w*\!)/
+}
+
+rule debugger_statement {
+  severity low
+  message "A debugger statement left in ships to production and pauses execution there."
+  fix "Remove it."
+  when line matches /^\s*debugger\s*;?\s*$/
+}
+
+rule fetch_without_catch {
+  severity med
+  message "A fetch with no error handling fails silently on network errors and non-2xx responses."
+  fix "Check response.ok and wrap in try/catch."
+  when line matches /\bfetch\s*\(/
+  and  line not matches /\.catch\(/
+}

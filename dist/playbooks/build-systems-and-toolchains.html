@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Systems and Toolchains · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Build Systems and Toolchains · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Build Systems and Toolchains</span></nav>
+  <h1>Build Systems and Toolchains</h1>
+  <p class="lede">Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed order.</p>
+  <p class="muted"><code>references/core/build-systems-and-toolchains.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed order.</p>
+<h2 id="the-build-systems-per-ecosystem">The build systems, per ecosystem</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Ecosystem</th><th>Build / package</th><th>Manifest</th><th>Lockfile</th><th>Run tests</th></tr></thead><tbody><tr><td>Python</td><td>pip, uv, poetry, hatch</td><td><code>pyproject.toml</code>, <code>requirements.txt</code></td><td><code>uv.lock</code>, <code>poetry.lock</code>, <code>requirements.lock</code></td><td><code>pytest</code></td></tr><tr><td>Rust</td><td>cargo</td><td><code>Cargo.toml</code></td><td><code>Cargo.lock</code></td><td><code>cargo test</code></td></tr><tr><td>Node</td><td>npm, pnpm, yarn, bun</td><td><code>package.json</code></td><td><code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code></td><td><code>npm test</code></td></tr><tr><td>Java</td><td>maven, gradle</td><td><code>pom.xml</code>, <code>build.gradle(.kts)</code></td><td>(none by default)</td><td><code>mvn test</code>, <code>gradle test</code></td></tr><tr><td>C#</td><td>msbuild, dotnet</td><td><code><em>.csproj</code>, <code></em>.sln</code>, <code>Directory.Build.props</code></td><td><code>packages.lock.json</code></td><td><code>dotnet test</code></td></tr><tr><td>C/C++</td><td>make, cmake, meson, bazel, autotools</td><td><code>Makefile</code>, <code>CMakeLists.txt</code>, <code>meson.build</code>, <code>BUILD</code></td><td>(none)</td><td><code>ctest</code>, <code>meson test</code></td></tr><tr><td>Go</td><td>go tool</td><td><code>go.mod</code></td><td><code>go.sum</code></td><td><code>go test ./...</code></td></tr><tr><td>Kotlin</td><td>gradle</td><td><code>build.gradle.kts</code></td><td><code>gradle.lockfile</code></td><td><code>gradle test</code></td></tr><tr><td>Swift</td><td>swiftpm, xcodebuild</td><td><code>Package.swift</code>, <code>*.xcodeproj</code></td><td><code>Package.resolved</code></td><td><code>swift test</code></td></tr><tr><td>Ruby</td><td>bundler</td><td><code>Gemfile</code>, <code>*.gemspec</code></td><td><code>Gemfile.lock</code></td><td><code>rspec</code></td></tr><tr><td>PHP</td><td>composer</td><td><code>composer.json</code></td><td><code>composer.lock</code></td><td><code>phpunit</code></td></tr><tr><td>Elixir</td><td>mix</td><td><code>mix.exs</code></td><td><code>mix.lock</code></td><td><code>mix test</code></td></tr><tr><td>Dart</td><td>pub</td><td><code>pubspec.yaml</code></td><td><code>pubspec.lock</code></td><td><code>dart test</code></td></tr><tr><td>Scala</td><td>sbt, mill</td><td><code>build.sbt</code></td><td>(none)</td><td><code>sbt test</code></td></tr><tr><td>Haskell</td><td>cabal, stack</td><td><code>*.cabal</code>, <code>stack.yaml</code></td><td><code>cabal.project.freeze</code>, <code>stack.lock</code></td><td><code>cabal test</code></td></tr></tbody></table></div>
+<p><strong>Always use the project&#x27;s own command.</strong> If a <code>Makefile</code> has <code>make dev</code>, that is the run command, not <code>npm run dev</code>.</p>
+<h2 id="the-diagnosis-ladder">The diagnosis ladder</h2>
+<p>Work top to bottom; each step rules out a whole class.</p>
+<pre><code>1  Read the FIRST error            not the last, not the summary
+2  Check the toolchain version     the project&#x27;s pinned version, not yours
+3  Check dependencies resolve      clean install from the lockfile
+4  Clear the cache                 a stale build artefact is a top-3 cause
+5  Check the environment           env vars, PATH, proxies, locale
+6  Check native/system deps        headers, libs, compilers, Python dev headers
+7  Check permissions and disk      write access, inodes, free space
+8  Only now read the code          if 1–7 are clean, it is a real code error</code></pre>
+<h3 id="1-read-the-first-error">1. Read the first error</h3>
+<p>Compilers cascade. One missing import produces forty errors, the first of which is the real one. Same for linker errors (the first undefined symbol is the cause), TypeScript (the first type error usually explains the rest), and C++ templates (the <em>instantiation</em> line names the real type).</p>
+<h3 id="2-toolchain-version">2. Toolchain version</h3>
+<pre><code class="lang-bash">node -v ; npm -v ; python --version ; rustc --version ; go version
+java -version ; dotnet --info ; ruby -v ; php -v ; gcc --version ; cmake --version</code></pre>
+<p>Look for the project&#x27;s pin: <code>.nvmrc</code>, <code>.tool-versions</code>, <code>rust-toolchain.toml</code>, <code>.python-version</code>, <code>global.json</code>, <code>engines</code> in <code>package.json</code>, <code>&lt;TargetFramework&gt;</code> in a csproj, <code>sourceCompatibility</code> in gradle. A mismatch explains an enormous share of &quot;works on my machine&quot;.</p>
+<h3 id="3-dependencies">3. Dependencies</h3>
+<pre><code class="lang-bash">rm -rf node_modules &amp;&amp; npm ci                 # ci = from the lockfile, deterministic
+python -m venv .venv &amp;&amp; pip install -r requirements.txt --no-cache-dir
+cargo build --locked
+go mod download &amp;&amp; go mod verify
+mvn -U clean install -DskipTests
+dotnet restore --force</code></pre>
+<p>&quot;No matching version found&quot; / &quot;unable to resolve dependency&quot; is a registry, version-range or network problem, not a code problem. Check the registry reachable, the proxy settings, and whether the lockfile is consistent with the manifest.</p>
+<h3 id="4-caches">4. Caches</h3>
+<p>The single most common cause of &quot;it built fine yesterday&quot;.</p>
+<pre><code class="lang-bash">cargo clean            # Rust
+npm cache clean --force; rm -rf node_modules .next dist
+go clean -modcache -cache
+mvn clean; gradle clean --refresh-dependencies
+dotnet nuget locals all --clear
+rm -rf build/ .venv/ __pycache__/ *.pyc
+pip cache purge</code></pre>
+<p>CI caches are a separate cache and are the usual culprit when local builds pass and CI fails.</p>
+<h3 id="5-environment">5. Environment</h3>
+<ul><li><code>PATH</code> — is the tool you think you are calling the one being called? <code>which -a python3 node java</code>.</li><li><strong>Proxies</strong> — <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>NO_PROXY</code>; a proxy that intercepts TLS breaks package managers.</li><li><strong>Locale</strong> — <code>LANG=C</code> breaks UTF-8 source files; Turkish locale breaks case-insensitive comparisons in build scripts.</li><li><strong>Env vars the build needs</strong> — a missing <code>API_URL</code> at build time fails the frontend build with a message about a different thing.</li><li><strong>Case-insensitive filesystem</strong> — a file named <code>Button.tsx</code> imported as <code>button</code> works on macOS and fails on Linux CI.</li></ul>
+<h3 id="6-native-and-system-dependencies">6. Native and system dependencies</h3>
+<p>The classic messages and what they mean:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td><code>Python.h: No such file or directory</code></td><td>Python dev headers missing</td><td><code>apt install python3-dev</code> (needs root; else use a wheel or a container)</td></tr><tr><td><code>linker command failed</code> / <code>cannot find -lfoo</code></td><td>library or its dev package missing</td><td>install the <code>-dev</code>/<code>-devel</code> package</td></tr><tr><td><code>error: linker &#x27;cc&#x27; not found</code></td><td>no C toolchain</td><td>install build-essential / xcode-select</td></tr><tr><td><code>pkg-config: command not found</code></td><td>pkg-config missing</td><td>install it</td></tr><tr><td><code>gyp ERR! stack Error: not found: make</code></td><td>node-gyp needs a toolchain</td><td>install make + a compiler</td></tr><tr><td><code>Could not find a version that satisfies</code></td><td>wrong Python version, or no wheel for the platform</td><td>pin, or build from source</td></tr><tr><td><code>incompatible architecture (have &#x27;arm64&#x27;, need &#x27;x86_64&#x27;)</code></td><td>native module built for another CPU</td><td>reinstall under the right arch, or use Rosetta</td></tr><tr><td><code>GLIBC_2.xx not found</code></td><td>binary built on a newer distro</td><td>build in an older image / a container matching production</td></tr></tbody></table></div>
+<h3 id="7-permissions-and-disk">7. Permissions and disk</h3>
+<p><code>EACCES</code>, <code>Permission denied</code>, <code>Read-only file system</code>, <code>No space left on device</code> (also the cause of bizarre compile errors and of &quot;database is locked&quot;). Check <code>df -h</code>, <code>df -i</code> (inodes), and whether the build directory is owned by another user (a classic after <code>sudo npm install</code>).</p>
+<h2 id="reproducibility-the-fix-for-all-of-the-above">Reproducibility — the fix for all of the above</h2>
+<ul><li><strong>Commit the lockfile.</strong> Always. It is the only record of what actually built.</li><li><strong>Pin the toolchain</strong> in a file the project carries (<code>.nvmrc</code>, <code>rust-toolchain.toml</code>, <code>global.json</code>, <code>.python-version</code>).</li><li><strong>Build in the same container as production</strong> — the same base image, the same OS, the same arch.</li><li><strong>No global installs.</strong> Everything project-local (<code>npx</code>, <code>uv run</code>, <code>./mvnw</code>, <code>./gradlew</code> — the wrapper is there for a reason; use it).</li><li><strong><code>-Werror</code> and warnings as failures</strong> in CI, so the build does not silently rot.</li></ul>
+<h2 id="monorepos-and-workspaces">Monorepos and workspaces</h2>
+<ul><li>Run the target&#x27;s own task runner (<code>turbo</code>, <code>nx</code>, <code>bazel</code>, <code>melos</code>, <code>pnpm -r</code>), not the raw tool per package — it knows the dependency graph and the cache.</li><li>A change in a shared package must rebuild its dependents; if CI did not, that is the bug.</li><li>Check for <strong>two copies of the same library</strong> at different versions (<code>npm ls &lt;pkg&gt;</code>, <code>cargo tree -d</code>, <code>mvn dependency:tree -Dverbose</code>). Duplicate copies cause type mismatches, double registration and singleton bugs.</li></ul>
+<h2 id="ci-specific-failures">CI-specific failures</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody><tr><td>Passes locally, fails in CI</td><td>toolchain version, missing env var, case sensitivity, network egress</td></tr><tr><td>Fails only on the first run</td><td>cache empty; a build step assumed a previous artefact</td></tr><tr><td>Fails only on the second run</td><td>a test left state behind, or a lock/cache is stale</td></tr><tr><td>Timeout</td><td>a test waiting on a real network or a real clock</td></tr><tr><td>&quot;No such file&quot;</td><td>the working directory differs; use paths relative to the script</td></tr><tr><td>Intermittent</td><td>port collision, parallel tests sharing a DB, resource limits</td></tr></tbody></table></div>
+<p>Always reproduce CI locally with the same container image before changing code.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#the-build-systems-per-ecosystem">The build systems, per ecosystem</a><a href="#the-diagnosis-ladder">The diagnosis ladder</a><a href="#reproducibility-the-fix-for-all-of-the-above">Reproducibility — the fix for all of the above</a><a href="#monorepos-and-workspaces">Monorepos and workspaces</a><a href="#ci-specific-failures">CI-specific failures</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="apk-analysis.html">← APK Analysis</a><a class="next" href="cloning-and-studying-codebase.html">Studying and Cloning a Codebase →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

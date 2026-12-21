@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elixir · Coding Master</title>
+<meta name="description" content="Elixir reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Elixir · Coding Master">
+<meta property="og:description" content="Elixir reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Elixir</span></nav>
+  <h1>Elixir</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/elixir.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Functional, immutable, on the BEAM VM: lightweight processes, preemptive scheduling, supervision trees, &quot;let it crash&quot;. Pattern matching and the pipe operator are the core idioms. No mutable state — state lives in a process and is changed by messages.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">mix deps.get
+mix compile --warnings-as-errors
+mix test
+mix test test/app_test.exs:42
+mix format --check-formatted
+mix credo --strict
+mix dialyzer
+mix deps.audit &amp;&amp; mix hex.audit
+iex -S mix                # REPL with the app loaded
+iex -S mix phx.server</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Match failure on a struct/tuple</td><td><code>FunctionClauseError</code> / <code>MatchError</code></td><td>handle the unexpected shape explicitly; let it crash where a supervisor restarts</td></tr><tr><td><code>Map.get</code> returning nil, then a call</td><td><code>KeyError</code> or a nil crash</td><td>pattern match <code>%{key: v}</code>, or <code>Map.fetch</code>/<code>fetch!</code></td></tr><tr><td>Silent <code>rescue</code></td><td>lost error</td><td>log with context, or let it crash</td></tr><tr><td>Unbounded process spawning</td><td>memory/process explosion</td><td><code>Task.async_stream</code> with <code>max_concurrency</code>, or a pool</td></tr><tr><td>Blocking a GenServer</td><td>whole server stalls</td><td>do the slow work outside, or <code>handle_continue</code></td></tr><tr><td>Shared state in module attributes</td><td>stale values</td><td><code>@</code> is compile-time; use a process or ETS</td></tr><tr><td>ETS table not owned by a long-lived process</td><td>table vanishes</td><td>create it in a supervised GenServer</td></tr><tr><td>N+1 queries with Ecto</td><td>slow</td><td><code>preload</code>, <code>join</code>, <code>Repo.preload</code></td></tr><tr><td>Atom creation from user input</td><td>atom table exhaustion (VM crash)</td><td>never <code>String.to_atom/1</code> on input; use <code>to_existing_atom</code></td></tr><tr><td>String vs charlist confusion</td><td>wrong function clause</td><td><code>~s</code>/binaries everywhere; charlists only for Erlang interop</td></tr><tr><td>Timezone-less <code>NaiveDateTime</code></td><td>wrong times</td><td><code>DateTime.utc_now()</code>, store UTC</td></tr><tr><td>OTP app not started in test</td><td><code>:noproc</code> errors</td><td><code>start_supervised!</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>IEx.pry()</code> inside code with <code>iex -S mix</code> for a breakpoint; <code>:observer.start()</code> for a live process view; <code>:sys.get_state(pid)</code> to inspect a GenServer; <code>Process.info(pid)</code> for mailbox size (a growing mailbox is the classic sign of a slow consumer). <code>:erlang.process_info</code> and <code>:recon</code> for production. Errors in Elixir are usually pattern mismatches — read the value that failed to match, not the stack.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>FunctionClauseError</code> → no clause matched the arguments; the message shows the value. <code>KeyError</code> → a missing map key. <code>** (exit) :noproc</code> → the process is not running (not started or crashed). <code>could not compile dependency</code> → a version/OTP mismatch. <code>(DBConnection.ConnectionError)</code> → the pool is exhausted. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>:fprof</code>/<code>:eprof</code> sparingly; <code>:telemetry</code> plus <code>:observer</code> in practice. Wins: <code>Task.async_stream</code> with bounded concurrency, <code>Stream</code> instead of <code>Enum</code> for large data, <code>:ets</code> for hot read-mostly state, <code>preload</code> in Ecto, avoid building huge lists (use streams), binary pattern matching instead of regex where possible, and check mailbox lengths before blaming the database.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every function head handles the shapes it can actually receive.</li><li>No <code>String.to_atom</code> on external input.</li><li>GenServers do not block; slow work is off the critical path.</li><li>Concurrency is bounded; no unbounded <code>Task</code> spawning.</li><li>Ecto preloads present on list endpoints.</li><li>Supervisors restart the right things; <code>:temporary</code> where a restart loop would be worse.</li><li><code>mix format</code>/<code>credo</code>/<code>dialyzer</code> clean; warnings as errors.</li><li>Tests use <code>start_supervised!</code> and cover the failure path.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="dart-flutter.html">← Dart / Flutter</a><a class="next" href="elm.html">Elm →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

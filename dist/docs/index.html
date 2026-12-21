@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docs · Polyglotarium</title>
-<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<title>Docs · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Docs · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 </head>
@@ -14,9 +16,9 @@
   <div class="wrap head-inner">
     <a class="brand" href="../">
       <img src="../assets/mark.svg" alt="" width="28" height="28">
-      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+      <span>Coding Master<em>One skill for every coding turn</em></span>
     </a>
-    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../modules/">Modules</a><a href="../skills/">Skills</a><a href="../docs/" class="on">Docs</a><a href="../about.html">About</a></nav>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
@@ -27,19 +29,24 @@
 <section class="wrap page-head">
   <p class="eyebrow">Documentation</p>
   <h1>Docs</h1>
-  <p class="lede">How the packs are structured, where the knowledge comes from and how to add a language.</p>
+  <p class="lede">The skill's own documents, rendered.</p>
 </section>
-<section class="wrap block"><div class="doc-grid"><a class="doc-card" href="adding-a-language.html"><strong>Adding a language</strong><span>adding a language</span></a><a class="doc-card" href="architecture.html"><strong>Architecture</strong><span>architecture</span></a><a class="doc-card" href="deployment.html"><strong>Deployment</strong><span>deployment</span></a><a class="doc-card" href="devanagari.html"><strong>देवनागरी — a complete reference</strong><span>devanagari</span></a><a class="doc-card" href="knowledge-graph.html"><strong>Concepts and relations</strong><span>knowledge graph</span></a><a class="doc-card" href="pack-spec.html"><strong>Pack specification</strong><span>pack spec</span></a><a class="doc-card" href="wikipedia-sourcing.html"><strong>Sourcing</strong><span>wikipedia sourcing</span></a></div></section>
+<section class="wrap block"><div class="doc-grid">
+<a class="doc-card" href="skill.html"><strong>SKILL.md</strong><span>The entry point</span><p>Routing, the fix loop and the sweep — what the skill tells an agent to do, in order.</p></a>
+<a class="doc-card" href="readme.html"><strong>README.md</strong><span>What changed in 2.0</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
+<a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
+<a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
+</div></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
-    <p class="foot-links"><a href="../docs/">Documentation</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>
 <div class="search-panel" id="searchPanel" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div>
   <ul id="searchResults" class="search-results"></ul>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scala · Coding Master</title>
+<meta name="description" content="Scala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Scala · Coding Master">
+<meta property="og:description" content="Scala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Scala</span></nav>
+  <h1>Scala</h1>
+  <p class="muted">Reference · 8 sections · 4 KB · <code>references/languages/scala.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed on the JVM, functional-first with OO support, immutability by default, pattern matching, implicits/givens for type classes, lazy evaluation. Scala 2 vs Scala 3 differ meaningfully (implicits vs <code>given</code>/<code>using</code>, <code>enum</code>, indentation syntax) — check the <code>scalaVersion</code> before writing code.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>build.sbt                   build (sbt)
+project/plugins.sbt
+src/main/scala/...          code
+src/test/scala/...          tests (ScalaTest / MUnit / Specs2)</code></pre>
+<pre><code class="lang-bash">sbt compile
+sbt test
+sbt &quot;testOnly com.acme.MySpec&quot;
+sbt run
+sbt scalafmtAll
+sbt &quot;scalafix All&quot;
+sbt dependencyTree
+sbt dependencyCheck          # OWASP</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>val</code> over <code>var</code>; immutable collections (<code>List</code>, <code>Vector</code>, <code>Map</code>) over mutable ones.</li><li><code>case class</code> for data; <code>sealed trait</code>/<code>enum</code> + exhaustive <code>match</code> for state.</li><li><code>Option</code> instead of null; <code>Either[Error, A]</code> for expected failures; <code>Try</code> at Java interop boundaries. Never <code>.get</code> on an <code>Option</code>.</li><li>For-comprehensions for chained <code>flatMap</code>/<code>map</code> — readable, but each step is a closure; a hot loop may want a <code>while</code>.</li><li>Pattern matching over <code>isInstanceOf</code>+cast.</li><li><code>Future</code> needs an implicit <code>ExecutionContext</code>; blocking inside it starves the pool. Prefer a dedicated blocking pool or a modern effect system if the project has one.</li><li>Implicits/givens: keep them near the type, never global magic. In Scala 3, <code>given</code>/<code>using</code>.</li><li><code>lazy val</code> for expensive initialisation — but beware initialisation order and thread-safety expectations.</li><li>Type classes for ad-hoc polymorphism; avoid inheritance hierarchies for behaviour.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>Option.get</code> / <code>head</code> on empty</td><td><code>NoSuchElementException</code></td><td><code>getOrElse</code>, <code>fold</code>, <code>headOption</code>, pattern match</td></tr><tr><td><code>null</code> from Java interop</td><td>NPE</td><td>wrap in <code>Option(javaCall())</code></td></tr><tr><td>Non-exhaustive match</td><td><code>MatchError</code> at runtime</td><td>sealed + compiler warning as error</td></tr><tr><td>Blocking in the default EC</td><td>thread starvation</td><td><code>blocking { }</code> or a separate pool</td></tr><tr><td><code>Future</code> failure swallowed</td><td>silent wrong result</td><td><code>.recover</code>, log the failure</td></tr><tr><td><code>var</code> shared across threads</td><td>race</td><td>immutable + <code>Atomic</code>/<code>Ref</code>/<code>synchronized</code></td></tr><tr><td>Implicit resolution surprise</td><td>wrong instance chosen</td><td>explicit <code>using</code>, narrow the scope</td></tr><tr><td><code>==</code> on <code>Array</code></td><td>reference equality</td><td><code>sameElements</code>, or use a <code>Vector</code>/<code>List</code></td></tr><tr><td>Float money</td><td>rounding</td><td><code>BigDecimal</code></td></tr><tr><td>Lazy val deadlock</td><td>hang on first access</td><td>avoid cycles in lazy init</td></tr><tr><td><code>map</code> over a huge collection</td><td>memory blowup</td><td><code>iterator</code>/<code>view</code> for lazy chains</td></tr><tr><td><code>toList</code> on a large result</td><td>OOM</td><td>stream or paginate</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>sbt -debug</code>, IDE debugger (IntelliJ/Metals) with breakpoints in lambdas. Stack traces are long because of the JVM + closures: read the first frame in your package. <code>MatchError: &lt;value&gt; (of class ...)</code> names the unmatched value — the fix is usually a missing case. For a hang, <code>jstack</code> and look for <code>Future</code>/<code>Await</code> frames. <code>Await.result(f, 5.seconds)</code> in a test is a legitimate way to find which future never completes.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>NoSuchElementException: None.get</code> → an <code>Option</code> that was empty. <code>MatchError</code> → non-exhaustive match. <code>java.lang.NullPointerException</code> → usually Java interop. <code>Implicit not found</code> → a missing <code>given</code>/import. <code>sbt: not a valid command</code> → wrong sbt version for the build. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>JVM warm-up applies; use JMH. Wins: avoid boxing (<code>@specialized</code> or primitive arrays), <code>Vector</code> for random access, <code>Array</code>/<code>ArrayBuffer</code> for hot numeric loops, <code>iterator</code> to avoid intermediate collections, <code>view</code> for chained lazy transforms, avoid <code>groupBy</code> on huge data (stream it), tune the JVM and the EC pool for the workload. Effect systems (Cats Effect, ZIO) add structure, not free speed.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No <code>.get</code>, <code>head</code>, <code>reduce</code> on possibly-empty collections.</li><li>Sealed hierarchies matched exhaustively; compiler warnings as errors.</li><li>Futures have an <code>ExecutionContext</code> that is appropriate, and failures are handled.</li><li>Immutability by default; no shared <code>var</code> without synchronisation.</li><li>Money in <code>BigDecimal</code>; time in <code>java.time</code> with an explicit zone.</li><li>Implicits/givens are scoped and discoverable.</li><li><code>scalafmt</code>/<code>scalafix</code> clean; <code>dependencyCheck</code> clean.</li><li>Tests cover the <code>Left</code>/<code>Failure</code> branches.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="sas.html">← SAS</a><a class="next" href="smalltalk.html">Smalltalk →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

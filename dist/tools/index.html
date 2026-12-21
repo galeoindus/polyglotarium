@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Tools · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/" class="on">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="eyebrow">Tooling</p>
+  <h1>Tools</h1>
+  <p class="lede">The skill ships its own instruments so a claim can be checked instead of believed: a scanner, a triage report, a repo map, an APK analyser and a grammar checker for the rule language.</p>
+</section>
+<section class="wrap block">
+  <h2>Python scripts</h2>
+  <p class="block-lede">Standard library only. Nothing to install.</p>
+  <div class="table-wrap"><table class="grid">
+    <thead><tr><th>Script</th><th>What it does</th><th>Lines</th></tr></thead>
+    <tbody><tr><td><code>scripts/py/cm_apk.py</code></td><td>cm_apk.py — deep static analysis of an Android APK, with no external tools. Goes inside the package and reports what is actually in there: * every entry, its size and its kind (dex, resources, native libs, assets, certs) * the binary AndroidManifest.xml — package, version, SDK levels, permissions, every activity/service/receiver/provider with its exported flag and intent filters, and the application flags that matter for security * classes.dex (and every classesN.dex) — class names, packages, method and field counts, native methods, and the API calls that usually mean trouble * resources.arsc and assets — printable strings, scanned for secrets and hosts * the signing material — v1 certs, the v2/v3 signing block, and cert details when openssl is available * a findings list: what is wrong, why it matters, and what to change Only the Python standard library is used, and large entries are read in bounded chunks so a 2 GB APK does not need 2 GB of RAM. Usage python3 cm_apk.py app.apk # markdown report python3 cm_apk.py app.apk --json # machine-readable python3 cm_apk.py app.apk --strings --limit 200 python3 cm_apk.py app.apk --decompile # use jadx/apktool if installed python3 cm_apk.py app.apk --extract-dex ./out # dump classes*.dex for other tools Exit codes: 0 analysed, 2 not an APK / IO error.</td><td class="num">1003</td></tr><tr><td><code>scripts/py/cm_bundle.py</code></td><td>cm_bundle.py — build one big ALL-LANGUAGES.md from the per-language references. Some readers want a single file they can search, print or hand to a model in one go. This produces it from the individual references so the two can never drift. Usage python3 cm_bundle.py # writes references/languages/ALL-LANGUAGES.md python3 cm_bundle.py --out /tmp/all.md python3 cm_bundle.py --check # is the bundle up to date? exit 1 if not</td><td class="num">93</td></tr><tr><td><code>scripts/py/cm_scan.py</code></td><td>cm_scan.py — repository census, entry points and defect-smell scan. The Python twin of tools/rust/src/bin/cm_scan.rs: same output, no toolchain required. Reads the shared rule file tools/rust/rules/defects.tsv. Usage python3 cm_scan.py &lt;path&gt; # markdown report python3 cm_scan.py &lt;path&gt; --format json # machine-readable python3 cm_scan.py &lt;path&gt; --top 25 python3 cm_scan.py &lt;path&gt; --rules my.tsv --severity high Exit codes: 0 ok, 2 usage/IO error.</td><td class="num">265</td></tr><tr><td><code>scripts/py/cm_triage.py</code></td><td>cm_triage.py — classify an error/log and print the next diagnostic commands. The Python twin of tools/rust/src/bin/cm_triage.rs. Heuristic front-end to references/core/error-message-decoder.md and debugging-playbook.md: it narrows the search, it does not replace reading the message. Usage python3 cm_triage.py error.txt some-command 2&gt;&amp;1 | python3 cm_triage.py - python3 cm_triage.py error.txt --json Exit codes: 0 ok, 1 empty input, 2 IO error.</td><td class="num">267</td></tr><tr><td><code>scripts/py/cm_unpack.py</code></td><td>cm_unpack.py — safe archive extraction. Unpacks zip / tar / tar.gz / tar.bz2 / tar.xz / plain .gz into a fresh directory while refusing the four hazards of an untrusted archive: 1. path traversal (&quot;../../.ssh/authorized_keys&quot;, absolute paths, drive letters) 2. archive bombs (total uncompressed size, member count, per-member size, ratio) 3. symlink escapes (links are skipped unless they stay inside the destination) 4. silent overwrite of an existing file outside the destination Needs nothing but the Python standard library. Usage python3 cm_unpack.py archive.zip --list python3 cm_unpack.py archive.zip --dest ./incoming python3 cm_unpack.py archive.tar.gz --dest ./incoming --max-bytes 500000000 python3 cm_unpack.py archive.zip --dest ./incoming --include &#x27;src/*&#x27; --exclude &#x27;node_modules/*&#x27; Exit codes: 0 ok, 1 refused (unsafe), 2 usage/IO error.</td><td class="num">245</td></tr><tr><td><code>scripts/py/sutra.py</code></td><td>sutra.py — the reference implementation of the Sutra defect-rule language. Sutra lets you write down what a defect looks like, so a checker can find it and tell the author what to change. The specification is language/sutra/SPEC.md. # rules/python.sutra severity high language python rule bare_except { message &quot;A bare `except:` catches everything, including Ctrl-C.&quot; fix &quot;Catch Exception, or something narrower, and handle or re-raise.&quot; when line matches /^\\s*except\\s*:/ } Usage python3 sutra.py rules/*.sutra --root ./src # report python3 sutra.py rules/*.sutra --root . --json # machine-readable python3 sutra.py rules/*.sutra --check # parse only, no scan python3 sutra.py rules/*.sutra --root . --fail-on high # exit 1 if any high finding Exit codes: 0 ok, 1 findings at or above --fail-on, 2 rule or usage error.</td><td class="num">667</td></tr></tbody>
+  </table></div>
+  <h2>Rust binaries</h2>
+  <p class="block-lede">Built with no external crates, so <code>cargo build --release</code> works offline.</p>
+  <div class="table-wrap"><table class="grid">
+    <thead><tr><th>Binary</th><th>What it does</th><th>Lines</th></tr></thead>
+    <tbody><tr><td><code>cm_map</code></td><td>—</td><td class="num">322</td></tr><tr><td><code>cm_scan</code></td><td>—</td><td class="num">425</td></tr><tr><td><code>cm_triage</code></td><td>—</td><td class="num">308</td></tr><tr><td><code>sutra_check</code></td><td>—</td><td class="num">353</td></tr></tbody>
+  </table></div>
+  <h2>Pattern rules</h2>
+  <p class="block-lede">127 defect patterns in <code>tools/rust/rules/defects.tsv</code> — a plain table, editable without rebuilding anything. The 89 Sutra rules are the richer form of the same idea.</p>
+</section>
+<section class="wrap block doc-body">
+  <h2>Rust tooling notes</h2>
+  <h1>Helper tools</h1>
+<p>Deterministic helpers for the coding-master skill. They exist so that the same job — census a repo, triage an error, extract an archive safely, map dependencies — is done the same way every time, instead of being improvised per session.</p>
+<h2 id="two-implementations-on-purpose">Two implementations, on purpose</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Tool</th><th>Rust (fast, std-only)</th><th>Python (no toolchain needed)</th></tr></thead><tbody><tr><td>repo census + smell scan</td><td><code>src/bin/cm_scan.rs</code></td><td><code>../../scripts/py/cm_scan.py</code></td></tr><tr><td>error triage</td><td><code>src/bin/cm_triage.rs</code></td><td><code>../../scripts/py/cm_triage.py</code></td></tr><tr><td>safe archive extraction</td><td>— (see note)</td><td><code>../../scripts/py/cm_unpack.py</code></td></tr><tr><td>dependency graph (DOT)</td><td><code>src/bin/cm_map.rs</code></td><td>—</td></tr><tr><td>Sutra rule-file grammar check</td><td><code>src/bin/sutra_check.rs</code></td><td><code>sutra.py --check</code> (full engine)</td></tr><tr><td>APK deep analysis</td><td>—</td><td><code>scripts/py/cm_apk.py</code></td></tr></tbody></table></div>
+<p><strong>Note on APK analysis.</strong> An APK is a ZIP, so reading it needs inflate, which needs a crate (<code>flate2</code>/<code>zip</code>). Rather than add the first dependency to a deliberately dependency-free toolset, APK analysis lives in Python, where <code>zipfile</code> and <code>struct</code> are in the standard library. The parsers themselves — binary AndroidManifest.xml and DEX — are hand-written in both cases, and the Python ones are tested against a synthetic APK built by <code>tests/make_fixtures.py</code>.</p>
+<p><strong>Note on unpacking in Rust.</strong> Zip and gzip decompression need crates (<code>flate2</code>, <code>zip</code>), and this toolset deliberately has zero dependencies so it builds offline on a machine that has nothing but a Rust toolchain. Archive extraction therefore lives in the Python version, which uses only the standard library (<code>zipfile</code>, <code>tarfile</code>, <code>gzip</code>) and enforces the safety limits itself. That is a considered trade-off, not an omission.</p>
+<p>The Python tools need nothing installed — any Python 3.9+ works.</p>
+<h2 id="build">Build</h2>
+<pre><code class="lang-bash">cd tools/rust
+cargo build --release
+# binaries land in target/release/</code></pre>
+<p>No network, no crates, no build script. <code>cm-scan</code> looks for the rule file at <code>../../rules/defects.tsv</code> relative to the binary, falling back to <code>./rules/defects.tsv</code>; pass <code>--rules</code> to be explicit.</p>
+<h2 id="use">Use</h2>
+<pre><code class="lang-bash"># census a repo you were just handed
+python3 scripts/py/cm_scan.py ./incoming --top 20
+
+# machine-readable, for further processing
+python3 scripts/py/cm_scan.py ./incoming --format json &gt; census.json
+
+# only the things worth looking at first
+python3 scripts/py/cm_scan.py ./incoming --severity high
+
+# what does this error mean and what do I run next
+some-command 2&gt;&amp;1 | python3 scripts/py/cm_triage.py -
+
+# a stranger&#x27;s archive: list, then extract with limits
+python3 scripts/py/cm_unpack.py drop.zip --list
+python3 scripts/py/cm_unpack.py drop.zip --dest ./incoming --max-bytes 500000000
+
+# dependency graph
+./tools/rust/target/release/cm-map ./src --out graph.dot
+dot -Tsvg graph.dot -o graph.svg</code></pre>
+<h2 id="the-rule-file">The rule file</h2>
+<p><code>rules/defects.tsv</code> holds the smell patterns: one rule per line, four TAB-separated fields.</p>
+<pre><code>lang &lt;TAB&gt; severity &lt;TAB&gt; literal pattern &lt;TAB&gt; hint</code></pre>
+<p><code>lang</code> is <code>*</code> for every language or a name from the scan&#x27;s language list. Patterns are <strong>literal substrings</strong>, not regex: that keeps the same file usable from both implementations with no escaping differences, and keeps false positives cheap to judge. Lines starting with <code>#</code> are comments.</p>
+<p>Add a rule when you find a defect class worth catching mechanically. Keep the hint actionable (&quot;verify an explicit encoding&quot; beats &quot;bad practice&quot;). A hit is a question, never a verdict — read <code>../../references/core/defect-taxonomy.md</code> before acting on one.</p>
+<h2 id="what-these-tools-do-not-do">What these tools do not do</h2>
+<p>They do not judge code, decide a fix, or replace reading the message. <code>cm_triage</code> narrows a category; the diagnosis still comes from <code>references/core/debugging-playbook.md</code>. <code>cm_scan</code> finds candidates; deciding which are real is the review in <code>references/core/ai-era-code-review.md</code>.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

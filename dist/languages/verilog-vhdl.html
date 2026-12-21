@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verilog / VHDL · Coding Master</title>
+<meta name="description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Verilog / VHDL · Coding Master">
+<meta property="og:description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Verilog / VHDL</span></nav>
+  <h1>Verilog / VHDL</h1>
+  <p class="muted">Reference · 6 sections · 3 KB · <code>references/languages/verilog-vhdl.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Hardware description languages: you are describing circuits, not writing a program. Everything happens in parallel unless you explicitly sequence it; a <code>for</code> loop unrolls at elaboration time. Two dialects per language: Verilog/SystemVerilog and VHDL-93/2008. Simulation is your only realistic debugging tool.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash"># Verilog / SystemVerilog (Icarus, Verilator, commercial sims)
+iverilog -g2012 -o sim tb.v design.v &amp;&amp; vvp sim
+verilator --lint-only -Wall design.v
+verilator --binary --timing tb.sv -o simobj
+# VHDL (GHDL)
+ghdl -a --std=08 design.vhd tb.vhd &amp;&amp; ghdl -e tb &amp;&amp; ghdl -r tb --vcd=wave.vcd
+# synthesis
+yosys -p &quot;read_verilog design.v; synth; stat&quot;</code></pre>
+<h2 id="the-defects-that-matter">The defects that matter</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><strong>Latch inferred</strong></td><td>works in sim, wrong/glitchy in hardware</td><td>every combinational branch assigns every output (<code>default:</code> in <code>case</code>, complete <code>if/else</code>)</td></tr><tr><td>Blocking (<code>=</code>) in a sequential block</td><td>simulation/synthesis mismatch, races</td><td><code>&lt;=</code> (non-blocking) in <code>always_ff</code>/clocked processes</td></tr><tr><td>Non-blocking (<code>&lt;=</code>) in a combinational block</td><td>simulation-only value</td><td><code>=</code> in <code>always_comb</code></td></tr><tr><td>Missing sensitivity list</td><td>sim differs from synthesis</td><td><code>always_comb</code>/<code>always @(*)</code> (Verilog), <code>process(all)</code> (VHDL)</td></tr><tr><td>Multiple drivers on one signal</td><td>X in simulation, contention in hardware</td><td>one driver per signal; use a mux</td></tr><tr><td>Width mismatch</td><td>silent truncation</td><td>explicit widths, <code>-Wall</code>/lint</td></tr><tr><td>Unsigned/signed mix</td><td>wrong comparison</td><td><code>$signed</code>, <code>signed</code>/<code>unsigned</code> casts</td></tr><tr><td>Clock domain crossing without synchroniser</td><td>metastability, rare field failures</td><td>2-flop synchroniser, or an async FIFO</td></tr><tr><td>Reset not asserted asynchronously when needed</td><td>startup in an unknown state</td><td><code>always_ff @(posedge clk or negedge rst_n)</code></td></tr><tr><td><code>initial</code> block in synthesised logic</td><td>works in sim, not in hardware</td><td>testbench only</td></tr><tr><td>Combinational loop</td><td>sim hangs, synthesis error</td><td>break the loop</td></tr><tr><td>Testbench with no clock</td><td>nothing happens</td><td>generate the clock explicitly</td></tr><tr><td>Race between two <code>always</code> blocks on one variable</td><td>nondeterministic</td><td>one driver, or handshake</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Waveforms are the debugger: dump VCD/FSDB (<code>$dumpfile</code>/<code>$dumpvars</code>, or <code>--vcd</code>) and look at the signal at the failing cycle. <code>$display</code>/<code>report</code> with <code>$time</code> for event ordering. <code>$assert</code>/SVA assertions catch protocol violations as they happen. Verilator&#x27;s <code>--lint-only -Wall</code> and GHDL&#x27;s <code>-Wbinding</code>-style checks catch most width and latch issues statically. Bisect by disabling blocks until the symptom disappears.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Latch inferred for signal</code> → an incomplete combinational assignment. <code>X</code> in simulation → uninitialised register or multiple drivers. <code>Port width mismatch</code> → an explicit width bug. <code>Signal &#x27;x&#x27; has multiple drivers</code> → two assignments. <code>Simulation timeout</code> → a clock not toggling or a deadlock in a handshake. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No inferred latches: every combinational path assigns every output.</li><li><code>&lt;=</code> in clocked blocks, <code>=</code> in combinational blocks; never mixed.</li><li>One driver per signal.</li><li>All widths explicit; lint (<code>verilator --lint-only -Wall</code>) clean.</li><li>Reset strategy documented and consistent; CDC crossings synchronised.</li><li>Testbench has a clock, a reset, timeouts, and self-checking assertions.</li><li>Simulation and synthesis both run, and the resource report is reviewed.</li><li><code>initial</code> blocks only in testbenches.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#the-defects-that-matter">The defects that matter</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="vbnet.html">← VB.NET</a><a class="next" href="zig.html">Zig →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

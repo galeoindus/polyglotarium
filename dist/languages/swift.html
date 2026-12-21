@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift · Coding Master</title>
+<meta name="description" content="Swift reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Swift · Coding Master">
+<meta property="og:description" content="Swift reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Swift</span></nav>
+  <h1>Swift</h1>
+  <p class="muted">Reference · 8 sections · 4 KB · <code>references/languages/swift.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, compiled, ARC memory management (no GC), value types (<code>struct</code>, <code>enum</code>) by default and reference types (<code>class</code>) when identity matters, optionals in the type system, protocol-oriented. Errors are <code>throws</code> + <code>do/catch</code>, not exceptions in the Java sense.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>Package.swift               SwiftPM manifest (server/CLI)
+*.xcodeproj | *.xcworkspace  Xcode project (apps)
+Sources/ Tests/             SwiftPM layout</code></pre>
+<pre><code class="lang-bash">swift build &amp;&amp; swift test
+swift run
+swift package resolve
+xcodebuild -scheme App -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27; test
+swift-format -i -r Sources
+swiftlint
+swift test --sanitize=address</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>let</code> over <code>var</code>; <code>struct</code> over <code>class</code> unless you need identity or shared mutation.</li><li>Optionals: <code>if let</code>, <code>guard let ... else { return }</code>, <code>??</code>. Never force-unwrap (<code>!</code>) outside a test or a provably-safe initialiser.</li><li><code>guard</code> for early exit — it keeps the happy path unindented.</li><li>Protocol + extension for shared behaviour; composition over inheritance.</li><li><code>enum</code> with associated values for state; exhaustive <code>switch</code> (the compiler enforces it).</li><li><code>async</code>/<code>await</code> + <code>actor</code> for concurrency safety; <code>Task</code>, <code>TaskGroup</code>, <code>MainActor</code> for UI.</li><li>Value semantics mean copying a struct is cheap (copy-on-write for collections) and safe — use it.</li><li>Error handling: <code>throws</code> for recoverable, <code>fatalError</code>/<code>precondition</code> for programmer error only.</li><li><code>Codable</code> for JSON, with explicit <code>CodingKeys</code> when names differ.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Force unwrap <code>!</code></td><td>crash on nil</td><td><code>guard let</code>, <code>??</code>, or a default</td></tr><tr><td>Implicitly unwrapped optional</td><td>crash later, far from the cause</td><td>make it a real optional</td></tr><tr><td>Retain cycle (closure capturing <code>self</code>)</td><td>memory never freed</td><td><code>[weak self]</code> in escaping closures</td></tr><tr><td>Delegate not <code>weak</code></td><td>retain cycle</td><td><code>weak var delegate</code> + <code>AnyObject</code> protocol</td></tr><tr><td>Mutating a struct in a <code>let</code></td><td>compile error, or a copy that changes nothing</td><td><code>var</code>, or mutate in place</td></tr><tr><td>Array index out of range</td><td>crash</td><td><code>indices</code>, <code>first</code>, <code>safe:</code> subscript</td></tr><tr><td><code>String</code> index by <code>Int</code></td><td>compile error (Swift strings are not random-access)</td><td><code>index(_:offsetBy:)</code>, or work on <code>Array(s)</code>)</td></tr><tr><td><code>MainActor</code> violation</td><td>UI update off the main thread</td><td><code>@MainActor</code>, <code>await MainActor.run</code></td></tr><tr><td>Task not cancelled</td><td>work continues after the view is gone</td><td>store the task, cancel on disappear</td></tr><tr><td>Date formatting without locale</td><td>wrong format in another locale</td><td><code>Locale(identifier:)</code>, <code>ISO8601DateFormatter</code></td></tr><tr><td>Floating money</td><td>rounding</td><td><code>Decimal</code></td></tr><tr><td>Force-cast <code>as!</code></td><td>crash</td><td><code>as?</code> + handle nil</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>Xcode debugger (LLDB): <code>po object</code>, <code>p expression</code>, <code>bt</code>, breakpoints with conditions, &quot;break on Swift error&quot; for thrown errors. Memory graph for retain cycles (the purple exclamation). Instruments: Time Profiler, Allocations, Leaks, and the Swift Concurrency template for hangs. <code>swift test</code> output gives the failing assertion with file:line. A crash on a background thread with a UI symptom is a MainActor violation.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Unexpectedly found nil while unwrapping an Optional</code> → the <code>!</code>. <code>Fatal error: Index out of range</code> → a bad subscript. <code>EXC_BAD_ACCESS</code> → usually a deallocated object or a force-unwrap. <code>Type &#x27;X&#x27; does not conform to protocol &#x27;Y&#x27;</code> → a missing requirement; read the fix-it. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Instruments Time Profiler first. Wins: avoid repeated <code>Array(string)</code> conversions, use <code>reserveCapacity</code>, prefer <code>struct</code> and value semantics for hot data, avoid bridging to Objective-C in hot loops (<code>NSArray</code>/<code>NSDictionary</code>), reduce view body recomputation in SwiftUI (stable identity, <code>Equatable</code> views), lazy loading, image downsampling, <code>@inlinable</code> where measured.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No force unwraps or force casts in production code.</li><li>Every escaping closure that captures <code>self</code> uses <code>[weak self]</code>.</li><li>Delegates are <code>weak</code>; protocols are <code>AnyObject</code>-constrained where needed.</li><li>UI work is <code>@MainActor</code>; tasks are cancellable.</li><li><code>struct</code> used unless identity is required.</li><li>Money as <code>Decimal</code>; dates formatted with an explicit locale and timezone.</li><li><code>swiftlint</code>/<code>swift-format</code> clean; tests cover the failure paths.</li><li>No <code>fatalError</code> on input the user can influence.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="sql.html">← SQL</a><a class="next" href="tcl-awk-sed.html">Tcl / AWK / sed →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

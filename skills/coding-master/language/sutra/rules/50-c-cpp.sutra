@@ -1,0 +1,78 @@
+# C and C++ rules.
+
+language c
+severity med
+
+rule unbounded_string_copy {
+  severity high
+  message "strcpy/strcat/sprintf/gets write without a bound — the classic buffer overflow."
+  fix "Use snprintf with the destination size, or a std::string in C++."
+  when line matches /\b(strcpy|strcat|sprintf|gets)\s*\(/
+}
+
+rule malloc_without_check {
+  severity med
+  message "malloc can return NULL; dereferencing it is a crash at the least."
+  fix "Check the result, or use calloc and handle NULL at the boundary."
+  when line matches /\bmalloc\s*\(/
+  and  line not matches /(if\s*\(|==\s*NULL|!=\s*NULL)/
+}
+
+rule sizeof_pointer_not_type {
+  severity high
+  message "sizeof(ptr) is the size of the pointer, not of the buffer it points at."
+  fix "Use sizeof(*ptr) or track the length explicitly."
+  when line matches /sizeof\s*\(\s*\w+\s*\)/
+  and  line matches /(malloc|memcpy|memset|calloc)/
+}
+
+rule free_on_non_heap_or_double {
+  severity med
+  message "Verify this pointer was allocated here and is not freed twice."
+  fix "Give each allocation one owner; set the pointer to NULL after free."
+  when line matches /^\s*free\s*\(/
+}
+
+rule return_address_of_local {
+  severity high
+  message "Returning the address of a local variable leaves a dangling pointer."
+  fix "Return by value, take an output parameter, or allocate with a documented owner."
+  when line matches /return\s*&\w+\s*;/
+}
+
+rule implicit_function_declaration {
+  severity med
+  message "Calling a function with no visible declaration assumes an int return and breaks the ABI."
+  fix "Include the header; build with -Werror=implicit-function-declaration."
+  when line matches /^\s*\w+\s*\(.*\)\s*;/
+  and  line not matches /(extern|typedef|struct|class)/
+}
+
+rule cpp_raw_new_delete {
+  severity med
+  message "Raw new/delete needs manual exception safety and lifetime tracking."
+  fix "Use std::make_unique / std::make_shared and RAII containers."
+  when line matches /\bnew\s+\w+/
+  and  line not matches /(make_unique|make_shared|placement|nothrow)/
+}
+
+rule cpp_using_namespace_in_header {
+  severity med
+  message "`using namespace` in a header leaks names into every file that includes it."
+  fix "Qualify names, or put the using-directive inside the .cpp."
+  when line contains "using namespace std"
+}
+
+rule cpp_endl_in_loop {
+  severity low
+  message "std::endl flushes the stream on every call; in a loop that is a syscall per line."
+  fix "Use '\\n' and flush explicitly when you actually need it."
+  when line matches /std::endl/
+}
+
+rule unsafe_string_format {
+  severity med
+  message "A format string that is not a literal cannot be checked by the compiler."
+  fix "Use a literal format, or the {fmt} library's compile-time checks."
+  when line matches /printf\s*\(\s*[a-z_]\w*\s*,/
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groovy / Gradle · Coding Master</title>
+<meta name="description" content="Groovy / Gradle reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Groovy / Gradle · Coding Master">
+<meta property="og:description" content="Groovy / Gradle reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Groovy / Gradle</span></nav>
+  <h1>Groovy / Gradle</h1>
+  <p class="muted">Reference · 8 sections · 3 KB · <code>references/languages/groovy-gradle.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Dynamic JVM language, optionally typed (<code>@CompileStatic</code>), closures, Groovy truth (empty collections are false), builders and DSLs. Its main modern use is <strong>Gradle build scripts</strong> (<code>build.gradle</code>, <code>build.gradle.kts</code>), Jenkins pipelines and legacy Java-adjacent code.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">groovy script.groovy
+./gradlew tasks
+./gradlew build --scan
+./gradlew dependencies --configuration runtimeClasspath
+./gradlew clean build --refresh-dependencies
+./gradlew build -i            # info logging
+./gradlew build --stacktrace --debug
+groovyConsole</code></pre>
+<h2 id="gradle-specifics-worth-knowing">Gradle specifics worth knowing</h2>
+<ul><li><strong><code>build.gradle</code> (Groovy) vs <code>build.gradle.kts</code> (Kotlin)</strong> — different syntax, same model. Match the file you are in.</li><li><code>plugins { }</code> block first; avoid the legacy <code>apply plugin:</code> form in new code.</li><li>Prefer <code>implementation</code> over <code>api</code> (smaller compile classpath, faster builds).</li><li>Use the wrapper (<code>./gradlew</code>) and the version catalog (<code>gradle/libs.versions.toml</code>) if present — never a global Gradle.</li><li>The build cache and configuration cache change behaviour; a &quot;works locally, fails in CI&quot; build is often a cache difference (<code>--no-build-cache</code> to test).</li><li><code>tasks.register</code> (lazy) over <code>task</code> (eager) for performance.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Dynamic typing surprise</td><td><code>MissingPropertyException</code></td><td><code>@CompileStatic</code> on classes that matter</td></tr><tr><td>Groovy truth</td><td><code>[]</code>/<code>0</code>/<code>&quot;&quot;</code> treated as false</td><td>explicit <code>!= null</code>, <code>!isEmpty()</code></td></tr><tr><td>GString vs String as a map key</td><td>key not found</td><td><code>.toString()</code> on the key</td></tr><tr><td>Closure delegate confusion</td><td><code>delegate</code> calls the wrong object</td><td><code>@DelegatesTo</code>, explicit <code>owner</code>/<code>delegate</code></td></tr><tr><td>Gradle configuration-time work</td><td>slow builds</td><td>move to execution time (<code>doLast</code>, providers)</td></tr><tr><td>Version conflict on the classpath</td><td><code>NoSuchMethodError</code></td><td><code>dependencyInsight</code>, <code>resolutionStrategy</code></td></tr><tr><td><code>+=</code> on a collection in a loop</td><td>O(n²)</td><td><code>addAll</code>, or a builder</td></tr><tr><td>Swallowed exception in a pipeline step</td><td>green build, broken deploy</td><td>fail the stage, log the cause</td></tr><tr><td>Unpinned plugin version</td><td>non-reproducible build</td><td>pin every plugin version</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>./gradlew build --stacktrace --info</code> (and <code>--debug</code> when that is not enough). <code>./gradlew dependencyInsight --dependency &lt;lib&gt;</code> to find who pulls a version. <code>groovy -e &#x27;println 1+1&#x27;</code> for a quick expression. Jenkins: <code>sh &#x27;set -x; ...&#x27;</code> for tracing, and read the stage log, not just the summary. For a closure that &quot;does nothing&quot;, print <code>owner</code>, <code>delegate</code> and <code>thisObject</code>.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>Could not resolve all dependencies</code> → repository/auth/network/version. <code>NoSuchMethodError</code> at runtime → two versions of a library. <code>MissingPropertyException</code> → a typo or an undeclared variable. <code>Unsupported class file major version</code> → Gradle&#x27;s JVM is too old for the target. <code>Execution failed for task &#x27;:compileJava&#x27;</code> → the real error is above that line. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Gradle: enable the build cache and configuration cache, use <code>implementation</code>, avoid <code>allprojects { }</code> scans, keep the build script declarative, and measure with <code>--profile</code>. Groovy runtime: <code>@CompileStatic</code> gives near-Java speed; dynamic dispatch in a hot loop does not.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>@CompileStatic</code> on performance-sensitive or large classes.</li><li>GStrings converted to <code>String</code> when used as keys or stored.</li><li>Build scripts declarative; no work at configuration time.</li><li>Dependencies pinned (catalog or explicit versions); <code>implementation</code> over <code>api</code>.</li><li>Exceptions in pipeline steps fail the stage and log context.</li><li>Groovy truth not used where <code>null</code> must be distinguished from empty.</li><li><code>./gradlew build</code> reproducible from a clean checkout.</li><li>No credentials in build scripts; use environment variables or a credentials plugin.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#gradle-specifics-worth-knowing">Gradle specifics worth knowing</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="go.html">← Go</a><a class="next" href="haskell.html">Haskell →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

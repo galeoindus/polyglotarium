@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APK Analysis · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="APK Analysis · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>APK Analysis</span></nav>
+  <h1>APK Analysis</h1>
+  <p class="lede">How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this file is the judgement around it.</p>
+  <p class="muted"><code>references/core/apk-analysis.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>How to open an Android package, what is inside it, and how to read what you find. The tool is <code>scripts/py/cm_apk.py</code>; this file is the judgement around it.</p>
+<h2 id="what-an-apk-actually-is">What an APK actually is</h2>
+<p>A ZIP with a fixed shape. Knowing the shape tells you where to look:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Entry</th><th>What it holds</th><th>Why you care</th></tr></thead><tbody><tr><td><code>AndroidManifest.xml</code></td><td>binary XML: package, SDK levels, permissions, every component and its <code>exported</code> flag</td><td>the attack surface and the compatibility behaviour</td></tr><tr><td><code>classes.dex</code>, <code>classes2.dex</code>, …</td><td>Dalvik bytecode: class and method tables, string pool</td><td>the code, and every literal string in it</td></tr><tr><td><code>resources.arsc</code></td><td>compiled resources: strings, layouts, ids</td><td>hardcoded hosts, keys, copy that reveals internals</td></tr><tr><td><code>lib/&lt;abi&gt;/*.so</code></td><td>native code, one directory per ABI</td><td>packers, hidden logic, crypto</td></tr><tr><td><code>assets/</code></td><td>arbitrary files the app reads</td><td>config, certificates, bundled databases, keys</td></tr><tr><td><code>res/</code></td><td>layouts, drawables, XML config</td><td><code>network_security_config</code>, exported deep links</td></tr><tr><td><code>META-INF/*.RSA/.SF</code></td><td>v1 (JAR) signing</td><td>who signed it, and whether only v1</td></tr><tr><td>(after the ZIP)</td><td>v2/v3 signing block</td><td>modern signing, integrity over the whole file</td></tr></tbody></table></div>
+<h2 id="run-it">Run it</h2>
+<pre><code class="lang-bash">python3 scripts/py/cm_apk.py app.apk                 # markdown report
+python3 scripts/py/cm_apk.py app.apk --json           # for further processing
+python3 scripts/py/cm_apk.py app.apk --limit 80       # more findings
+python3 scripts/py/cm_apk.py app.apk --decompile      # jadx/apktool if installed
+python3 scripts/py/cm_apk.py app.apk --extract-dex ./out</code></pre>
+<p>It reads the binary manifest and every <code>classes*.dex</code> directly — no apktool, no jadx, no Java — and it streams large entries so a 2 GB package does not need 2 GB of RAM.</p>
+<h2 id="reading-the-findings">Reading the findings</h2>
+<p>The tool sorts by severity and, for each finding, gives <strong>what</strong>, <strong>why it matters</strong>, <strong>the fix</strong> and <strong>where</strong>. The ones that actually matter, in order:</p>
+<p><strong>1. Exported components without a permission.</strong> Any app on the device can start them. A provider exposes data; a receiver can be triggered by a broadcast; a service can be bound. <code>android:exported=&quot;false&quot;</code> unless another app genuinely needs it. The subtle version: no explicit flag plus an intent filter — exported by default below API 31.</p>
+<p><strong>2. <code>debuggable=&quot;true&quot;</code> in a release.</strong> Anyone can attach a debugger, read memory and pull app-private files. It almost always comes from a debug manifest merged into the release build.</p>
+<p><strong>3. Cleartext traffic allowed.</strong> <code>usesCleartextTraffic=&quot;true&quot;</code> or no network security config means HTTP is permitted to any host. The fix is a <code>network_security_config.xml</code> with explicit exceptions, not a global flag.</p>
+<p><strong>4. Secrets in the package.</strong> An API key in a dex string is public the moment the APK is public. Rotate first — deleting it from the build does not revoke it — then move it server-side or into the Android Keystore. A &quot;secret&quot; that ships in the app is a public constant, whatever the variable is called.</p>
+<p><strong>5. A packer.</strong> Names like <code>libjiagu</code>, <code>libmobisec</code>, <code>libsecex</code> mean the real dex is decrypted at runtime. Static dex analysis then tells you almost nothing: say so, and stop rather than drawing conclusions from a stub.</p>
+<p><strong>6. Weak signing.</strong> v1-only is not accepted on modern Android; no signing material at all means the package was re-packed after signing.</p>
+<p><strong>7. Dangerous permissions.</strong> Read them as a statement of intent: SMS + install-packages + accessibility on a &quot;flashlight&quot; app is the whole story.</p>
+<p><strong>8. Risky API usage.</strong> <code>addJavascriptInterface</code>, <code>TrustAllCerts</code>, <code>setDefaultHostnameVerifier</code>, <code>Runtime.exec</code>, <code>DexClassLoader</code>, <code>AES/ECB</code>. Each is a <em>question</em>: is the input attacker-controlled? A WebView bridge over a page that loads a remote URL is a real vulnerability; the same call on a bundled local asset is not.</p>
+<h2 id="the-workflow">The workflow</h2>
+<pre><code>1  census        what is in the package (the tool&#x27;s entry table)
+2  surface       manifest: permissions, exported components, SDK levels
+3  code shape    dex: packages, class count, native methods, risky APIs
+4  literals      strings: hosts, keys, endpoints, feature flags
+5  native        .so list and ABIs — what static analysis cannot see
+6  signing       who signed it, and how
+7  report        findings with fixes, and an explicit &quot;not visible here&quot; list</code></pre>
+<p>Steps 1–6 are mechanical and the tool does them. Step 7 is the job: a report that says &quot;these three are exploitable, these five are hygiene, and these two cannot be judged without the native code&quot; is worth more than a list of forty warnings.</p>
+<h2 id="what-static-analysis-cannot-see">What static analysis cannot see</h2>
+<p>Say this out loud in any report, because it bounds every conclusion:</p>
+<ul><li>Code inside <code>lib/*.so</code>, and anything a packer decrypts at runtime.</li><li>Server-side behaviour: an endpoint can be insecure no matter how clean the client is.</li><li>Runtime permissions actually requested, and how the app behaves when denied.</li><li>Anything behind certificate pinning or an authenticated API.</li><li>Whether a leaked key is still live. That needs the provider&#x27;s console, not the APK.</li></ul>
+<h2 id="when-to-go-deeper">When to go deeper</h2>
+<ul><li><strong>Decompile</strong>: <code>jadx</code> (dex → readable Java) or <code>apktool</code> (resources + smali). Read the smali only for the specific method you care about; a full smali review does not scale.</li><li><strong>Native code</strong>: <code>strings lib/x.so</code>, <code>nm -D</code>, <code>objdump -d</code>, and Ghidra/rizin if it matters. Look for crypto constants, URLs and JNI entry points.</li><li><strong>Dynamic</strong>: an emulator plus <code>frida</code> and <code>mitmproxy</code> shows what the app actually sends. That is outside this skill&#x27;s sandbox — say so, and give the user the steps.</li></ul>
+<h2 id="the-review-checklist">The review checklist</h2>
+<ol><li>Is every exported component intentional, and permission-guarded where it is?</li><li>Is <code>debuggable</code> absent from the release?</li><li>Is cleartext blocked, with a network security config for the exceptions?</li><li>Are there secrets? Were they rotated, not just removed?</li><li>Is the package packed or obfuscated — and does that make the rest of the report unreliable?</li><li>Is it signed with v2/v3?</li><li>Does every finding carry a concrete fix, and does the report state what could not be checked?</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#what-an-apk-actually-is">What an APK actually is</a><a href="#run-it">Run it</a><a href="#reading-the-findings">Reading the findings</a><a href="#the-workflow">The workflow</a><a href="#what-static-analysis-cannot-see">What static analysis cannot see</a><a href="#when-to-go-deeper">When to go deeper</a><a href="#the-review-checklist">The review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="ai-era-code-review.html">← Reviewing Code in the AI Era</a><a class="next" href="build-systems-and-toolchains.html">Build Systems and Toolchains →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

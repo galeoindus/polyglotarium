@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Analysis, Linting and Mechanical Defect Detection · Coding Master</title>
+<meta name="description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Static Analysis, Linting and Mechanical Defect Detection · Coding Master">
+<meta property="og:description" content="Coding Master v2.0.0 — One skill for every coding turn. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Static Analysis, Linting and Mechanical Defect Detection</span></nav>
+  <h1>Static Analysis, Linting and Mechanical Defect Detection</h1>
+  <p class="lede">Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to turn on, and how to use findings without drowning in noise.</p>
+  <p class="muted"><code>references/core/static-analysis-and-linting.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to turn on, and how to use findings without drowning in noise.</p>
+<h2 id="the-four-layers">The four layers</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Layer</th><th>Finds</th><th>Cost</th><th>Run it</th></tr></thead><tbody><tr><td>Formatter</td><td>nothing (style only)</td><td>seconds</td><td>every save, and in CI as a check</td></tr><tr><td>Linter</td><td>smells, dead code, real bugs (shadowing, unreachable, mutable default)</td><td>seconds</td><td>every commit</td></tr><tr><td>Type checker</td><td>null/undefined paths, wrong arguments, missing fields</td><td>seconds–minutes</td><td>every commit, blocking</td></tr><tr><td>Deep analyser (SAST / sanitizer / fuzzer)</td><td>taint flows, UB, memory errors, crashes</td><td>minutes–hours</td><td>nightly, plus before release</td></tr></tbody></table></div>
+<p>Order matters: formatter and linter first (cheap, noisy if left to rot), type checker as a hard gate, deep analysis on a schedule. A team that runs a fuzzer but has no type checker has optimised the wrong end.</p>
+<h2 id="per-ecosystem-table">Per-ecosystem table</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Ecosystem</th><th>Format</th><th>Lint</th><th>Types</th><th>Deep / security</th><th>Tests</th></tr></thead><tbody><tr><td>Python</td><td><code>black</code>/<code>ruff format</code></td><td><code>ruff</code>, <code>flake8</code>, <code>pylint</code></td><td><code>mypy</code>, <code>pyright</code></td><td><code>bandit</code>, <code>semgrep</code>, <code>py-spy</code> for runtime</td><td><code>pytest</code> (+<code>hypothesis</code>)</td></tr><tr><td>Rust</td><td><code>rustfmt</code></td><td><code>clippy -D warnings</code></td><td>compiler</td><td><code>cargo audit</code>, <code>cargo deny</code>, <code>miri</code> (UB), <code>cargo fuzz</code></td><td><code>cargo test</code>, <code>proptest</code></td></tr><tr><td>JS/TS</td><td><code>prettier</code></td><td><code>eslint</code></td><td><code>tsc --noEmit</code> (with <code>strict</code>)</td><td><code>npm audit</code>, <code>semgrep</code>, <code>eslint-plugin-security</code></td><td><code>vitest</code>/<code>jest</code>, <code>fast-check</code></td></tr><tr><td>Java</td><td><code>google-java-format</code></td><td><code>checkstyle</code>, <code>spotbugs</code></td><td>javac <code>-Xlint:all</code></td><td><code>pmd</code>, <code>error-prone</code>, <code>dependency-check</code></td><td>JUnit + <code>jqwik</code></td></tr><tr><td>C</td><td><code>clang-format</code></td><td><code>clang-tidy</code></td><td>compiler warnings (<code>-Wall -Wextra -Werror</code>)</td><td>ASan/UBSan/TSan, <code>cppcheck</code>, <code>scan-build</code></td><td><code>cmocka</code>/Unity</td></tr><tr><td>C++</td><td><code>clang-format</code></td><td><code>clang-tidy</code></td><td>compiler</td><td>ASan/UBSan, <code>valgrind</code>, <code>libFuzzer</code></td><td>GoogleTest/Catch2</td></tr><tr><td>C#/.NET</td><td><code>dotnet format</code></td><td>Roslyn analyzers</td><td>compiler + nullable</td><td><code>dotnet list package --vulnerable</code>, <code>security-code-scan</code></td><td>xUnit + FsCheck</td></tr><tr><td>Go</td><td><code>gofmt</code></td><td><code>go vet</code>, <code>staticcheck</code>, <code>golangci-lint</code></td><td>compiler</td><td><code>govulncheck</code>, <code>-race</code></td><td><code>go test -race</code>, <code>go fuzz</code></td></tr><tr><td>Kotlin</td><td><code>ktlint</code></td><td><code>detekt</code></td><td>compiler</td><td><code>dependency-check</code></td><td>JUnit + kotest</td></tr><tr><td>Swift</td><td><code>swift-format</code></td><td><code>swiftlint</code></td><td>compiler</td><td>ASan, <code>swift test --sanitize=address</code></td><td>XCTest</td></tr><tr><td>Ruby</td><td><code>rubocop -a</code></td><td><code>rubocop</code>, <code>reek</code></td><td><code>sorbet</code>, <code>steep</code></td><td><code>brakeman</code>, <code>bundler-audit</code></td><td>RSpec + <code>rantly</code></td></tr><tr><td>PHP</td><td><code>php-cs-fixer</code></td><td><code>phpcs</code>, <code>phpstan</code>/<code>psalm</code></td><td><code>phpstan</code> level 8</td><td><code>composer audit</code>, <code>semgrep</code></td><td>PHPUnit</td></tr><tr><td>Scala</td><td><code>scalafmt</code></td><td><code>scalafix</code></td><td>compiler</td><td><code>sbt dependencyCheck</code></td><td>ScalaTest + ScalaCheck</td></tr><tr><td>Shell</td><td><code>shfmt</code></td><td><code>shellcheck</code></td><td>—</td><td>manual review</td><td><code>bats</code></td></tr><tr><td>SQL</td><td><code>sqlfluff format</code></td><td><code>sqlfluff lint</code></td><td>—</td><td><code>EXPLAIN ANALYZE</code>, <code>pg_stat_statements</code></td><td>dbt tests</td></tr><tr><td>R</td><td><code>styler</code></td><td><code>lintr</code></td><td>—</td><td>—</td><td><code>testthat</code></td></tr><tr><td>Dart</td><td><code>dart format</code></td><td><code>dart analyze</code></td><td>compiler</td><td><code>dart pub outdated</code></td><td><code>flutter test</code></td></tr><tr><td>Elixir</td><td><code>mix format</code></td><td><code>credo</code></td><td><code>dialyxir</code></td><td><code>mix deps.audit</code>, <code>mix hex.audit</code></td><td>ExUnit + StreamData</td></tr><tr><td>Haskell</td><td><code>ormolu</code></td><td><code>hlint</code></td><td>compiler</td><td><code>cabal check</code></td><td>HUnit/QuickCheck</td></tr><tr><td>Lua</td><td><code>stylua</code></td><td><code>luacheck</code></td><td>—</td><td>—</td><td><code>busted</code></td></tr><tr><td>Zig</td><td><code>zig fmt</code></td><td>compiler</td><td>compiler</td><td><code>-fsanitize-c</code></td><td><code>zig test</code></td></tr><tr><td>Solidity</td><td><code>forge fmt</code></td><td><code>slither</code></td><td>compiler</td><td><code>slither</code>, <code>echidna</code> (fuzz)</td><td><code>forge test</code></td></tr></tbody></table></div>
+<p>If a tool in this table is not installed, say so and use what is available — <code>grep</code>-based scanning (<code>defect-taxonomy.md</code>) is always available and catches a real share of these classes.</p>
+<h2 id="the-universal-compiler-warning-discipline">The universal compiler-warning discipline</h2>
+<p>Turn warnings into errors and fix them all. Almost every warning is a defect that has not fired yet.</p>
+<pre><code class="lang-bash"># C / C++
+cc -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror ...
+# Go
+go vet ./... &amp;&amp; staticcheck ./...
+# Rust
+RUSTFLAGS=&quot;-D warnings&quot; cargo clippy --all-targets
+# TypeScript
+tsc --noEmit --strict
+# Python
+mypy --strict src/  (start per-module, not repo-wide)</code></pre>
+<p><code>-Wconversion</code> and <code>-Wshadow</code> are the two flags teams skip and later regret: silent narrowing and a shadowed variable that hides a bug are both extremely hard to see by eye.</p>
+<h2 id="sanitizers-run-the-code-not-just-read-it">Sanitizers — run the code, not just read it</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Sanitizer</th><th>Flag</th><th>Catches</th></tr></thead><tbody><tr><td>AddressSanitizer</td><td><code>-fsanitize=address</code></td><td>use-after-free, buffer overflow, double free</td></tr><tr><td>UndefinedBehaviorSanitizer</td><td><code>-fsanitize=undefined</code></td><td>signed overflow, misaligned access, null deref</td></tr><tr><td>ThreadSanitizer</td><td><code>-fsanitize=thread</code></td><td>data races (not with ASan at the same time)</td></tr><tr><td>MemorySanitizer</td><td><code>-fsanitize=memory</code></td><td>uninitialised reads</td></tr><tr><td>LeakSanitizer</td><td><code>-fsanitize=leak</code></td><td>leaks at exit</td></tr><tr><td>Go race detector</td><td><code>go test -race</code></td><td>races</td></tr><tr><td>Rust miri</td><td><code>cargo +nightly miri test</code></td><td>UB in unsafe code</td></tr></tbody></table></div>
+<p>Run the <em>test suite</em> under the sanitizer, not just a smoke test. Most sanitizer findings need a code path that tests already exercise.</p>
+<h2 id="fuzzing-the-highest-yield-tool-nobody-runs">Fuzzing — the highest-yield tool nobody runs</h2>
+<p>Feed random input to a parser, a decoder, a protocol handler or an input validator and let the sanitizer catch the crash. Ten minutes of fuzzing on a hand-written parser finds more than a day of reading.</p>
+<pre><code class="lang-bash"># C/C++: libFuzzer
+clang -g -O1 -fsanitize=fuzzer,address fuzz_target.c -o fuzz &amp;&amp; ./fuzz corpus/
+# Rust
+cargo fuzz run target_name
+# Go
+go test -fuzz=FuzzParse -fuzztime=60s
+# Python
+hypothesis: @given(st.text()) on the parse function</code></pre>
+<p>Fuzz the boundary: the thing that reads bytes from outside your program. Then keep the crashing input as a regression test.</p>
+<h2 id="using-findings-without-drowning">Using findings without drowning</h2>
+<ul><li><strong>Fix the class, not the instance.</strong> Ten <code>-Wconversion</code> hits in one file usually mean one wrong type choice at the top.</li><li><strong>Never blanket-suppress.</strong> Every suppression gets a reason on the same line: <code>//nolint:errcheck // closing a read-only file cannot fail meaningfully</code>.</li><li><strong>Baseline, then ratchet.</strong> On an old codebase, snapshot current findings and fail CI only on new ones. Nothing gets fixed otherwise.</li><li><strong>Triage by reachability.</strong> A SAST finding on dead code is noise; the same finding on a request handler is urgent.</li><li><strong>One source of truth for config.</strong> Linter config committed, versioned, and identical in CI and in the editor. The &quot;works in my editor&quot; linter is worse than none.</li><li><strong>Don&#x27;t let the formatter fight the linter.</strong> Configure once; a repo where format and lint disagree produces pure churn diffs.</li></ul>
+<h2 id="what-static-analysis-cannot-see">What static analysis cannot see</h2>
+<p>It cannot see: wrong business logic, a misnamed field that is still valid, a race that needs three specific threads, a contract mismatch with a remote service, a migration that drops a column, a timezone assumption, or a test that asserts nothing. Those need the reading in <code>defect-taxonomy.md</code> and the runtime work in <code>debugging-playbook.md</code>.</p></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#the-four-layers">The four layers</a><a href="#per-ecosystem-table">Per-ecosystem table</a><a href="#the-universal-compiler-warning-discipline">The universal compiler-warning discipline</a><a href="#sanitizers-run-the-code-not-just-read-it">Sanitizers — run the code, not just read it</a><a href="#fuzzing-the-highest-yield-tool-nobody-runs">Fuzzing — the highest-yield tool nobody runs</a><a href="#using-findings-without-drowning">Using findings without drowning</a><a href="#what-static-analysis-cannot-see">What static analysis cannot see</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="security-and-secrets.html">← Security and Secrets</a><a class="next" href="testing-strategy.html">Testing Strategy →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

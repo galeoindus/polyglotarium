@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ · Coding Master</title>
+<meta name="description" content="C++ reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="C++ · Coding Master">
+<meta property="og:description" content="C++ reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>C++</span></nav>
+  <h1>C++</h1>
+  <p class="muted">Reference · 8 sections · 5 KB · <code>references/languages/cpp.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, compiled, zero-overhead abstractions, RAII, templates, multiple inheritance, manual lifetime with library help. The language spans C-with-classes to heavily generic modern code. <code>std::</code> containers and smart pointers are the default; raw <code>new</code>/<code>delete</code> is legacy.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>CMakeLists.txt            build (prefer CMake + a preset file)
+include/ src/             headers and sources
+tests/                    GoogleTest / Catch2 / doctest
+build/                    out-of-tree build directory</code></pre>
+<pre><code class="lang-bash">cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+clang++ -std=c++20 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror ...
+clang-tidy -p build src/*.cpp
+clang-format -i src/*.cpp
+clang++ -g -fsanitize=address,undefined ...
+clang++ -g -fsanitize=thread ...
+valgrind --leak-check=full ./app
+gdb ./app  |  lldb ./app
+perf record -g ./app</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li>RAII for every resource: <code>std::unique_ptr</code>, <code>std::shared_ptr</code> (only for genuinely shared ownership), <code>std::vector</code>, <code>std::string</code>, <code>std::fstream</code>.</li><li>Rule of zero: if you can avoid declaring a destructor, copy and move constructor, do — let the members handle it.</li><li>Pass by <code>const&amp;</code> for read-only, by value for cheap types and for &quot;I will copy anyway&quot;, <code>&amp;&amp;</code> for moves.</li><li><code>std::string_view</code> / <code>std::span</code> for non-owning views — and never outlive the owner.</li><li><code>emplace_back</code> over <code>push_back</code> when constructing in place; <code>reserve</code> before a known-size loop.</li><li><code>override</code> on every override; <code>final</code> where further derivation is wrong; <code>= default</code> / <code>= delete</code> explicitly.</li><li><code>constexpr</code> for compile-time values; <code>[[nodiscard]]</code> on functions whose result matters.</li><li>Range-<code>for</code> with <code>const auto&amp;</code>; structured bindings for pairs/tuples.</li><li>Errors: exceptions for exceptional cases, <code>std::optional</code> for absence, <code>std::expected</code> (C++23) or an <code>outcome</code>-style type where exceptions are banned.</li><li>Templates: constrain with concepts (C++20) so errors name the real requirement.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Dangling reference/view</td><td>garbage or crash later</td><td>own the data, or keep the owner alive</td></tr><tr><td>Iterator invalidation</td><td>crash after <code>push_back</code>/<code>erase</code></td><td>re-acquire the iterator; use index or <code>erase-remove</code></td></tr><tr><td>Use after move</td><td>empty string/vector</td><td>do not use a moved-from object</td></tr><tr><td>Slicing</td><td>derived part lost</td><td>take by reference, or make the base abstract</td></tr><tr><td>Virtual call in a constructor</td><td>base version runs</td><td>do not call virtuals during construction</td></tr><tr><td>Missing virtual destructor</td><td>leak / UB on delete via base</td><td><code>virtual ~Base() = default;</code></td></tr><tr><td>Returning a reference to a local</td><td>UB</td><td>return by value</td></tr><tr><td>Uninitialised member</td><td>garbage</td><td>in-class initialisers <code>int x = 0;</code></td></tr><tr><td><code>shared_ptr</code> cycle</td><td>leak</td><td><code>weak_ptr</code> for back edges</td></tr><tr><td>Integer signed/unsigned mix</td><td>wrong comparisons, huge values</td><td><code>-Wsign-conversion</code>, explicit casts</td></tr><tr><td><code>std::endl</code> in a loop</td><td>flushed every line, slow</td><td><code>&#x27;\n&#x27;</code></td></tr><tr><td>Copying a big object by value</td><td>O(n) copies</td><td><code>const&amp;</code>, move</td></tr><tr><td>Exception escaping a destructor</td><td>terminate</td><td>destructors <code>noexcept</code>, catch inside</td></tr><tr><td>ODR violation (header definitions)</td><td>link errors, weird runtime</td><td><code>inline</code>, or move to a .cpp</td></tr><tr><td>Template error wall</td><td>200 lines for one mistake</td><td>read the first &quot;required from&quot; line, use concepts</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>-g -O0</code> for stepping, <code>-g -O2</code> to reproduce optimiser-only bugs (usually UB — go to ASan/UBSan). <code>gdb</code>: <code>bt full</code>, <code>info locals</code>, <code>p *ptr</code>, <code>watch -l obj.member</code>, <code>catch throw</code> to break at the throw site instead of the catch. ASan gives the allocation and free stack for use-after-free; TSan for races; <code>-D_GLIBCXX_DEBUG</code> catches container misuse (at a cost). For template errors, read the <em>first</em> line that mentions your own type.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>undefined reference to &#x27;Foo::bar()&#x27;</code> → missing definition or a link-order problem. <code>multiple definition</code> → a non-<code>inline</code> function in a header. <code>terminate called after throwing</code> → an exception escaped a <code>noexcept</code> context. <code>pure virtual method called</code> → a virtual call on a destroyed/incomplete object. <code>std::bad_alloc</code> → out of memory or a huge size computation. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>perf</code> first. Wins: better algorithm and data layout, avoid copies (<code>const&amp;</code>, move, <code>reserve</code>), cache locality (contiguous <code>std::vector</code> beats a list of pointers), fewer allocations (arena, pool, <code>small_vector</code>), avoid <code>shared_ptr</code> atomic refcounts in hot paths, <code>std::pmr</code> for allocation-heavy code, then <code>-O3 -march=native -flto</code>. Virtual dispatch is cheap; a virtual call in a per-element loop is not.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No raw <code>new</code>/<code>delete</code>; ownership expressed in types.</li><li>No dangling <code>string_view</code>/<code>span</code>/reference returned from a function.</li><li>Every class with virtual functions has a virtual destructor.</li><li>Rule of zero/five applied consistently; no accidental shallow copies.</li><li>Builds clean with <code>-Wall -Wextra -Wconversion -Wshadow -Werror</code>; clean under ASan/UBSan/TSan in CI.</li><li>No <code>using namespace std;</code> in headers.</li><li><code>const</code> correctness; <code>[[nodiscard]]</code> on fallible returns.</li><li>Exceptions cannot escape destructors; no exceptions across a C ABI boundary.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="csharp-dotnet.html">← C# / .NET</a><a class="next" href="clojure.html">Clojure →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,63 +1,117 @@
-# Coding Master — an all-in-one coding skill
+# Coding Master 2.0 — an all-in-one coding skill
 
-One skill for every coding turn: write it, read it, break it, fix it, review it, port it, and open a stranger's archive before touching a line of it.
+One skill for every coding turn: write it, read it, break it, fix it, review it, port it, open a stranger's archive — or a stranger's **APK** — and tell the author exactly what is wrong and what to change.
 
-44 language references, 13 cross-cutting playbooks, 127 machine-checkable defect rules, and four helper tools (three in std-only Rust, one in stdlib Python).
+**60 language references · 13 cross-cutting playbooks · one combined 208 KB languages file · 89 defect rules in a purpose-built rule language · deep APK analysis · 4 Rust binaries.**
+
+## What changed in 2.0
+
+| 1.0 | 2.0 |
+|---|---|
+| 44 languages | **60**, plus `ALL-LANGUAGES.md` — every language in one file |
+| defect rules as a TSV of substrings | **Sutra**, a small declarative language for defects: conditions, negation, thresholds, and a `fix` for every finding |
+| repo census + triage | same, plus **deep APK analysis** (manifest, dex, resources, signing, secrets) |
+| 3 Rust binaries | 4, plus a grammar checker for the new rule language |
+| findings were hints | findings now carry **what is wrong, where, and the exact fix** — so the reader can fix it themselves |
 
 ## What is in here
 
 ```
 coding-master/
-├── SKILL.md                       the entry point: routing, the loop, the 12-question sweep
-├── README.md                      this file
-├── manifest.json                  machine-readable inventory (files, languages, checksums)
+├── SKILL.md                     entry point: routing, the fix loop, the 12-question sweep
+├── README.md                    this file
+├── manifest.json                inventory with checksums
 ├── references/
-│   ├── core/                      13 cross-language playbooks
-│   └── languages/                 44 language references + 00-language-index.md
-├── scripts/py/                    cm_scan.py · cm_triage.py · cm_unpack.py (stdlib only)
-├── tools/rust/                    cm-scan · cm-triage · cm-map (std only) + rules/defects.tsv
-└── evals/evals.json               test prompts used to check the skill works
+│   ├── core/                    14 cross-language playbooks (incl. apk-analysis)
+│   └── languages/               60 language files + index + ALL-LANGUAGES.md
+├── language/sutra/              the defect-rule language: SPEC.md, README.md, rules/*.sutra
+├── scripts/py/                  cm_apk · sutra · cm_scan · cm_triage · cm_unpack · cm_bundle
+├── tools/rust/                  cm-scan · cm-triage · cm-map · sutra-check (std only) + rules
+├── tests/                       make_fixtures.py (synthetic APK) and its fixtures
+└── evals/evals.json             test prompts
 ```
 
-### The 13 cross-cutting playbooks
-`debugging-playbook` · `defect-taxonomy` (40 defect classes) · `static-analysis-and-linting` · `testing-strategy` · `performance-profiling` · `concurrency-and-memory` · `security-and-secrets` · `ai-era-code-review` · `zip-and-repo-forensics` · `cloning-and-studying-codebase` · `porting-between-languages` · `build-systems-and-toolchains` · `error-message-decoder`
+### The 14 cross-cutting playbooks
+`debugging-playbook` · `defect-taxonomy` (40 defect classes) · `static-analysis-and-linting` · `testing-strategy` · `performance-profiling` · `concurrency-and-memory` · `security-and-secrets` · `ai-era-code-review` · `zip-and-repo-forensics` · `cloning-and-studying-codebase` · `porting-between-languages` · `build-systems-and-toolchains` · `error-message-decoder` · **`apk-analysis`**
 
-### The 44 languages
-Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL.
+### The 60 languages
+Python, Rust, JavaScript/TypeScript, Java, C, C++, C#/.NET, Go, SQL, Kotlin, Swift, Ruby, PHP, Scala, Bash/Shell, PowerShell, R, MATLAB/Octave, Dart/Flutter, Elixir, Erlang, Haskell, Lua, Perl, Objective-C, Assembly (x86-64), Julia, Zig, Nim, Crystal, F#, Clojure, Groovy/Gradle, Solidity, HTML/CSS, VB.NET, Fortran, COBOL, OCaml, Lisp/Scheme/Racket, Elm, Tcl/AWK/sed, Verilog/VHDL, CUDA/OpenCL, **Ada, Pascal/Delphi, Prolog, ABAP, SAS, D, Vala, Gleam, Mojo, Odin, Smalltalk, Forth, Haxe, CoffeeScript, ActionScript, Ballerina.**
 
-Every language file has the same six sections, so you can jump straight to what you need: **snapshot · layout and commands · idioms that matter · top defects · debugging · review checklist**.
+Every file has the same six sections: **snapshot · layout and commands · idioms · top defects · debugging · review checklist**.
 
-## How to use it
-
-**As an agent skill.** Put the `coding-master/` folder in the skills directory your agent reads, or upload the folder as a skill. The frontmatter `description` is the trigger — it fires on coding turns, including a pasted compiler error or an unfamiliar ZIP.
-
-**By hand, as documentation.** The reference files stand alone. If you are debugging a Python `AttributeError` at 2 a.m., read `references/languages/python.md` and `references/core/error-message-decoder.md`.
-
-**The tools, standalone.**
+## Using it
 
 ```bash
-python3 scripts/py/cm_scan.py ./some-repo --top 20
-python3 scripts/py/cm_unpack.py drop.zip --dest ./incoming
+# deep APK analysis — manifest, components, dex, signing, secrets, findings with fixes
+python3 scripts/py/cm_apk.py app.apk
+
+# defect report a person can act on: what is wrong, where, and the fix
+python3 scripts/py/sutra.py language/sutra/rules/*.sutra --root ./src
+
+# census a repo you were just handed
+python3 scripts/py/cm_scan.py ./incoming --top 20
+
+# what does this error mean, and what do I run next
 some-command 2>&1 | python3 scripts/py/cm_triage.py -
-cd tools/rust && cargo build --release   # then: target/release/cm-map ./src
+
+# a stranger's archive, safely
+python3 scripts/py/cm_unpack.py drop.zip --dest ./incoming
+
+# rebuild the combined language file after editing any language reference
+python3 scripts/py/cm_bundle.py
+
+# the Rust side
+cd tools/rust && cargo build --release
 ```
 
-## Design rules this skill follows
+As a skill: unzip and put the `coding-master/` folder where your agent reads skills, or upload the
+folder as a skill. The frontmatter `description` is the trigger.
 
-1. **Route before typing.** Every turn starts by naming the kind of turn, the language, and the playbooks that apply. An unrecorded route is how a quick question gets an invented answer.
-2. **Reproduce before fixing.** No fix without the exact failing case. No "fixed" without a check that would have failed before.
-3. **Explain the why.** The files give reasons, not rules shouted in capitals, because a reason transfers to the next bug and a rule does not.
-4. **Literal patterns, not regex.** The rule file is plain substrings so the same file works from Rust and Python with no escaping differences and false positives are cheap to judge.
-5. **Honest limits.** Every file says what its method cannot see. The report format ends with "Not checked", and that section is not optional.
+## The new language: Sutra
+
+A rule is a condition and a consequence:
+
+```sutra
+rule http_without_timeout {
+  severity high
+  message "An outbound HTTP call with no timeout can block a worker forever."
+  fix     "Pass an explicit timeout: requests.get(url, timeout=(3.05, 30))."
+  when  line matches /requests\.(get|post|put|patch|delete)\s*\(/
+  and   line not matches /timeout\s*=/
+}
+```
+
+Subjects `line`, `file`, `path`, `text`; tests `contains`, `matches`, `starts with`, `ends with`, `not`;
+combine with `and`/`or`/`not`/parentheses; `count matches /re/ > N` for structural rules; `unless` for
+exclusions. No loops, no variables, no code execution — a rule file from an untrusted repository is safe
+to load. Full grammar in `language/sutra/SPEC.md`; 89 working rules in `language/sutra/rules/`.
 
 ## Verification status of this build
 
-Be clear about what was and was not run when this package was assembled:
+What was actually run while assembling this package:
 
-- **Python tools:** executed against a fixture project (census, smell scan, JSON output), a Python traceback (triage), a normal zip and a zip containing a `../../escaped.txt` traversal entry (refused with exit code 1). Working.
-- **Rust tools:** written in std-only Rust and **not compiled** — the build machine had no Rust toolchain and no network path to install one. They are deliberately dependency-free and conservative, but treat the first `cargo build --release` as the real test. If a binary fails to build, the Python twin does the same job.
-- **Language references:** written from the languages' documented semantics and common failure modes. Version-specific flags are named only where they are stable; where a version matters, the file tells you to check the installed tool rather than trusting a number in the text.
+- **`cm_apk.py`** — run against a synthetic APK built by `tests/make_fixtures.py`, which contains a
+  hand-encoded binary `AndroidManifest.xml` and a hand-encoded minimal `classes.dex`. It correctly
+  read the package name, version, SDK levels, both permissions, all three components and their
+  `exported` flags, the intent filter, the dex class/method tables (including the native method),
+  the two ABIs, the packer library, the v1-only signing, and four distinct secret patterns.
+  Writing an encoder was the only way to test a parser for a format with no sample available here.
+- **`sutra.py`** — 89 rules parse; run against a fixture project it found the mutable default
+  argument, the `eval`, the swallowed exception, the unencoded `open()` and the Rust `unwrap()`;
+  `--fail-on high` returns exit 1; a clean tree returns 0; JSON output verified.
+- **`cm_scan.py`, `cm_triage.py`, `cm_unpack.py`** — as in 1.0: census and smell scan, traceback
+  triage (found `src/app.py:12`), and a zip containing `../../escaped.txt` refused with exit 1.
+- **`cm_bundle.py`** — generates `ALL-LANGUAGES.md` (208 KB, 31,855 words) and `--check` confirms it
+  is in sync with the per-language files.
+- **Rust binaries (`cm-scan`, `cm-triage`, `cm-map`, `sutra-check`)** — **not compiled**: there is no
+  Rust toolchain in this sandbox and no network path to install one. They are dependency-free and
+  written conservatively, but treat your first `cargo build --release` as the real test. Where a Rust
+  binary fails to build, the Python twin does the same job (`sutra-check`'s twin is `sutra.py --check`).
+- **Language references** — written from each language's documented semantics and common failure
+  modes. Where a version matters, the file tells you to check the installed tool rather than trust a
+  number in the text.
 
 ## Licence
 
-Internal use. No warranty. Read a tool's source before running it on anything you care about — including these.
+Internal use. No warranty. Read a tool's source before running it on anything you care about —
+including these.

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin · Coding Master</title>
+<meta name="description" content="Kotlin reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Kotlin · Coding Master">
+<meta property="og:description" content="Kotlin reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Kotlin</span></nav>
+  <h1>Kotlin</h1>
+  <p class="muted">Reference · 8 sections · 4 KB · <code>references/languages/kotlin.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed on the JVM (also Native/JS), null-safety in the type system (<code>String?</code> vs <code>String</code>), coroutines for async, data classes, sealed classes, extension functions. Interoperates with Java, which means Java&#x27;s nullability is invisible unless annotated — treat every Java return value as nullable.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>build.gradle.kts            build (or pom.xml)
+src/main/kotlin/...         code
+src/test/kotlin/...         tests
+gradle/wrapper/             use ./gradlew, never a global gradle</code></pre>
+<pre><code class="lang-bash">./gradlew build
+./gradlew test
+./gradlew ktlintFormat detekt
+./gradlew dependencies
+./gradlew run --args=&quot;...&quot;
+./gradlew installDist</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>val</code> by default, <code>var</code> when needed. Immutable collections (<code>listOf</code>, <code>mapOf</code>) unless mutation is required.</li><li><code>data class</code> for carriers; <code>sealed interface</code>/<code>sealed class</code> + exhaustive <code>when</code> for state.</li><li>Nullability: <code>?.</code>, <code>?:</code>, <code>?.let</code>, <code>requireNotNull</code> at boundaries. <code>!!</code> is a defect marker — every <code>!!</code> needs a reason it cannot be null.</li><li>Scope functions: <code>let</code> (transform/nullable), <code>apply</code> (configure), <code>also</code> (side effect), <code>run</code> (compute), <code>with</code> (grouped calls). Do not nest them.</li><li>Coroutines: <code>suspend</code> functions, <code>coroutineScope</code>, structured concurrency. Never <code>GlobalScope</code>; never block inside a coroutine (<code>withContext(Dispatchers.IO)</code>).</li><li>Extension functions for utility, but not to hide a bad design in another module.</li><li><code>Sequence</code> for lazy chains over large collections; <code>List</code> for small ones.</li><li><code>Result</code>/sealed error types or exceptions — pick one per layer and be consistent.</li><li><code>@JvmStatic</code>, <code>@JvmOverloads</code> when the Java side must call it comfortably.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>!!</code> on a nullable</td><td><code>NullPointerException</code> at runtime</td><td><code>?:</code>, <code>?.let</code>, or fail with <code>requireNotNull</code> and a message</td></tr><tr><td>Platform type from Java</td><td>silent NPE</td><td>annotate the Java side, or treat as nullable</td></tr><tr><td><code>GlobalScope.launch</code></td><td>work outlives its scope, lost errors</td><td><code>viewModelScope</code>/<code>coroutineScope</code>, structured</td></tr><tr><td>Blocking in a coroutine</td><td>stalled dispatcher</td><td><code>withContext(Dispatchers.IO)</code></td></tr><tr><td><code>runBlocking</code> in production</td><td>thread starvation</td><td>suspend all the way</td></tr><tr><td>Mutable shared state in a coroutine</td><td>race</td><td><code>Mutex</code>, <code>StateFlow</code>, confinement</td></tr><tr><td><code>==</code> on <code>Float</code>/<code>Double</code></td><td>false negatives</td><td>tolerance compare</td></tr><tr><td><code>BigDecimal</code> equality</td><td>scale-sensitive</td><td><code>compareTo</code></td></tr><tr><td>Lateinit uninitialised</td><td><code>UninitializedPropertyAccessException</code></td><td><code>by lazy</code>, nullable, or constructor</td></tr><tr><td>Java interop generics</td><td><code>ClassCastException</code></td><td>explicit types at the boundary</td></tr><tr><td><code>listOf</code> mutated via cast</td><td><code>UnsupportedOperationException</code></td><td><code>toMutableList()</code></td></tr><tr><td>Non-exhaustive <code>when</code> after adding a subtype</td><td>compile error or wrong branch</td><td>sealed + <code>when</code> without <code>else</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>IDE debugger with coroutine-aware stepping; <code>kotlinx-coroutines-debug</code> (<code>-Dkotlinx.coroutines.debug</code>) prints coroutine names in stack traces. <code>jstack</code> for a hang. A coroutine that never completes is usually a missing <code>join</code>/<code>await</code>, a dispatcher with one thread, or an exception swallowed by a <code>launch</code> (use <code>CoroutineExceptionHandler</code> or <code>async</code> + <code>await</code>). <code>./gradlew test --tests &quot;pkg.Class.method&quot;</code> for one test.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>NullPointerException</code> with <code>!!</code> in the trace → the assertion you wrote. <code>UninitializedPropertyAccessException</code> → <code>lateinit</code>. <code>Unresolved reference</code> → missing import/dependency. Gradle <code>Could not resolve</code> → repository/auth/network. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>JVM rules apply: warm up, JMH for microbenchmarks. Wins: sequences for large lazy chains, avoid boxing (<code>IntArray</code> over <code>List&lt;Int&gt;</code> in hot loops), <code>inline</code> for higher-order hot functions, <code>StringBuilder</code>, coroutines instead of thread-per-request, connection pooling, <code>Dispatchers.IO</code> sized for the workload.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No <code>!!</code> without a comment proving non-nullness.</li><li>Coroutines scoped and structured; no <code>GlobalScope</code>, no <code>runBlocking</code> in production.</li><li><code>sealed</code> + exhaustive <code>when</code> for state, no silent <code>else</code>.</li><li>Immutable data by default; mutable only where justified.</li><li><code>val</code> over <code>var</code>; no public mutable collections.</li><li>Money as <code>BigDecimal</code> (or <code>Long</code> minor units) compared with <code>compareTo</code>.</li><li>Java interop boundaries annotated and tested.</li><li>ktlint + detekt clean.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="julia.html">← Julia</a><a class="next" href="lisp-scheme-racket.html">Lisp / Scheme / Racket →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

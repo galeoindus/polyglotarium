@@ -1,7 +1,0 @@
-{
- "schema": "polyglot.lexicon/1",
- "source": "en",
- "target": "mr",
- "note": "One row per English lemma. Copy the shape from packs/hi/lexicon/en-hi.json.",
- "entries": []
-}

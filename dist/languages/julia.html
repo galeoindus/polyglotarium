@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julia · Coding Master</title>
+<meta name="description" content="Julia reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Julia · Coding Master">
+<meta property="og:description" content="Julia reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Julia</span></nav>
+  <h1>Julia</h1>
+  <p class="muted">Reference · 7 sections · 3 KB · <code>references/languages/julia.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Dynamically typed with multiple dispatch, JIT-compiled, 1-based indexing, column-major arrays, GC&#x27;d. Fast when types are stable and slow when they are not — type instability is the central performance defect. Best for numerical and scientific computing.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">julia script.jl
+julia --project=. -e &#x27;using Pkg; Pkg.instantiate()&#x27;
+julia --project=. -e &#x27;using Pkg; Pkg.test()&#x27;
+julia -e &#x27;using Profile; @profile f(); Profile.print()&#x27;
+julia -e &#x27;using BenchmarkTools; @benchmark f(x)&#x27;
+julia --project=. -t auto script.jl     # threads
+julia --project=. -e &#x27;using JET; @report_opt f(1)&#x27;</code></pre>
+<h2 id="idioms-and-top-defects">Idioms and top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Type instability (an untyped container or a union return)</td><td>10–100× slower</td><td>annotate fields, <code>@code_warntype</code>, concrete types</td></tr><tr><td>Global variables in a function</td><td>slow, untyped</td><td>pass as arguments, or <code>const</code></td></tr><tr><td>Growing an array in a loop</td><td>O(n²)</td><td><code>push!</code> with <code>sizehint!</code>, or preallocate</td></tr><tr><td>Column-major misunderstanding</td><td>very slow iteration</td><td>iterate columns first (first index innermost)</td></tr><tr><td><code>Array{Any}</code></td><td>boxing on every element</td><td>concrete element type</td></tr><tr><td>Float vs Int in a loop</td><td>type instability</td><td>consistent types</td></tr><tr><td>Broadcasting vs loop confusion</td><td>wrong shape or slow</td><td><code>.</code> operators for vectorised, loops when clearer</td></tr><tr><td><code>==</code> on floats</td><td>false</td><td><code>isapprox</code></td></tr><tr><td>Mutating a function argument unexpectedly</td><td>aliasing bugs</td><td><code>!</code> convention, document mutation</td></tr><tr><td><code>@time</code> including compilation</td><td>misleading</td><td><code>@btime</code> from BenchmarkTools, after a warm-up</td></tr><tr><td>Missing <code>const</code> on a module-level constant</td><td>recompilation, slow access</td><td><code>const X = ...</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>@code_warntype f(x)</code> for type stability (red <code>Any</code> is the problem), <code>@code_llvm</code>/<code>@code_native</code> for what was generated. <code>Infiltrator.jl</code> <code>@infiltrate</code> for a real breakpoint inside a function. <code>Debugger.jl</code> <code>@enter f(x)</code> for stepping. <code>JET.jl</code> for static error detection. Errors name the method and the argument types — a <code>MethodError</code> almost always means a type mismatch, not a missing function.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>MethodError: no method matching f(::Int64)</code> → the signature does not accept that type; read the &quot;closest candidates&quot; list. <code>UndefVarError</code> → a typo or a missing <code>using</code>. <code>BoundsError</code> → an index out of range (1-based). <code>DimensionMismatch</code> → array shapes. <code>StackOverflowError</code> → infinite recursion. <code>InexactError</code> → a float where an integer was required. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>@btime</code> and <code>Profile</code> first. Wins: kill type instability, avoid globals, preallocate and <code>sizehint!</code>, iterate in memory order, <code>@views</code>/<code>@inbounds</code> only with proven bounds, <code>StaticArrays</code> for tiny fixed arrays, multithread with <code>Threads.@threads</code> over independent work, and check allocation counts with <code>@time</code> before blaming the algorithm.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>No untyped globals in hot code; module-level constants are <code>const</code>.</li><li>Struct fields have concrete types; no <code>Array{Any}</code> in a hot path.</li><li><code>@code_warntype</code> clean on the hot functions.</li><li>Mutation marked with <code>!</code> and documented.</li><li><code>isapprox</code> for float comparisons.</li><li>Iteration order respects column-major layout.</li><li><code>Pkg.test()</code> green; <code>Project.toml</code>/<code>Manifest.toml</code> committed.</li><li>Benchmarks (<code>@btime</code>) exist for the performance-critical path.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#idioms-and-top-defects">Idioms and top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="javascript-typescript.html">← JavaScript / TypeScript</a><a class="next" href="kotlin.html">Kotlin →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

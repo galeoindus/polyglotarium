@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAS · Coding Master</title>
+<meta name="description" content="SAS reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="SAS · Coding Master">
+<meta property="og:description" content="SAS reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>SAS</span></nav>
+  <h1>SAS</h1>
+  <p class="muted">Reference · 5 sections · 2 KB · <code>references/languages/sas.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Data step + PROC steps. Everything is a table (<code>DATA</code> step builds one, <code>PROC</code> steps analyse it), missing values are <code>.</code> for numerics and blank for characters, and the macro language generates code as text. Dominant in clinical trials, banking and government reporting.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-sas">/* in a .sas program, run with SAS Studio, EG, or: */
+sas program.sas -log program.log -print program.lst</code></pre>
+<pre><code class="lang-sas">data work.clean;
+  set raw.sales;
+  where amount &gt; 0;
+  if missing(region) then region = &#x27;UNKNOWN&#x27;;
+run;
+proc sql; select region, sum(amount) as total from work.clean group by region; quit;</code></pre>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Missing values in arithmetic</td><td>a <code>.</code> propagates, the mean is wrong</td><td><code>if missing(x) then ...</code>, <code>PROC MEANS</code> with <code>NMISS</code></td></tr><tr><td>Character vs numeric comparison</td><td><code>&#x27;10&#x27; &lt; &#x27;9&#x27;</code> is true</td><td>convert explicitly (<code>input(x, best12.)</code>)</td></tr><tr><td><code>MERGE</code> without <code>BY</code> sorted</td><td>wrong join, silent</td><td>sort both, or use <code>PROC SQL</code> join</td></tr><tr><td>Implicit retain in the data step</td><td>a value carries to the next row</td><td>explicit <code>RETAIN</code> and initialise</td></tr><tr><td><code>PROC SQL</code> cartesian join</td><td>row explosion</td><td>check the join keys, use <code>EXPLAIN</code>-style review</td></tr><tr><td>Macro variable quoting</td><td><code>%eval</code> vs <code>%sysevalf</code>, unresolved <code>&amp;</code></td><td><code>%superq</code>, <code>%str</code> around special characters</td></tr><tr><td>Truncation on assign</td><td><code>NOTE: Invalid numeric data</code> ignored</td><td>size <code>length</code> from the domain, read the log</td></tr><tr><td>Formats vs informats mixed</td><td>misread numbers/dates</td><td><code>input()</code> with the informat, <code>put()</code> with the format</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>The <strong>log</strong> is the debugger — read the <code>NOTE:</code> and <code>WARNING:</code> lines, especially &quot;Invalid numeric data&quot; and &quot;character values have been converted to numeric&quot;. <code>options mprint mlogic symbolgen;</code> for macro debugging. <code>PROC PRINT</code>/<code>PROC CONTENTS</code> on the intermediate dataset after each step; a step whose row count is unexpected is the bug. <code>ods trace on;</code> to find the output object names.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Log free of conversion and invalid-data notes.</li><li>Every <code>MERGE</code> has sorted inputs and matching <code>BY</code>.</li><li>Missing values handled explicitly, and the count reported.</li><li>Formats/informats correct for dates and numbers.</li><li>Macro code uses <code>%superq</code> for values that could contain special characters.</li><li>Row counts asserted between steps.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="rust.html">← Rust</a><a class="next" href="scala.html">Scala →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

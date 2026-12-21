@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# / .NET · Coding Master</title>
+<meta name="description" content="C# / .NET reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="C# / .NET · Coding Master">
+<meta property="og:description" content="C# / .NET reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>C# / .NET</span></nav>
+  <h1>C# / .NET</h1>
+  <p class="muted">Reference · 8 sections · 4 KB · <code>references/languages/csharp-dotnet.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, JVM-like runtime (CLR), GC&#x27;d, reference types plus value types (<code>struct</code>), properties, LINQ, async/await with a real state machine, <code>decimal</code> for money. Nullable reference types (NRT) turn a whole class of defects into warnings — turn them on.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>*.sln                        solution
+src/App/App.csproj           project (TargetFramework, PackageReference)
+tests/App.Tests/             xUnit / NUnit
+bin/ obj/                    build output
+Directory.Build.props        shared settings (enable NRT + warnings here)</code></pre>
+<pre><code class="lang-bash">dotnet restore
+dotnet build -warnaserror
+dotnet test --collect:&quot;XPlat Code Coverage&quot;
+dotnet run --project src/App
+dotnet format
+dotnet list package --vulnerable --include-transitive
+dotnet list package --outdated
+dotnet trace collect -- dotnet run --project src/App     # dotnet-trace
+dotnet counters monitor -p &lt;pid&gt;
+dotnet-counters / dotnet-gcdump / dotnet-dump</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> and <code>&lt;TreatWarningsAsErrors&gt;true&lt;/TreatWarningsAsErrors&gt;</code> in <code>Directory.Build.props</code>, once, for every project.</li><li><code>async</code>/<code>await</code> all the way down; never <code>.Result</code> or <code>.Wait()</code> (deadlocks in sync contexts, thread-pool starvation); <code>ConfigureAwait(false)</code> in libraries.</li><li><code>record</code> / <code>record struct</code> for data; <code>init</code> setters for immutable construction; <code>required</code> members.</li><li>LINQ for readable transforms, but know the cost: <code>IEnumerable</code> chains defer and can enumerate repeatedly. <code>.ToList()</code> when you need it once and reuse it.</li><li><code>using</code> declarations for disposable resources; <code>IAsyncDisposable</code> + <code>await using</code> for async ones.</li><li><code>decimal</code> for money, <code>double</code> for measurement, <code>long</code> for IDs.</li><li><code>string?</code> and explicit null checks; <code>?.</code>/<code>??</code>/<code>??=</code>.</li><li><code>ArgumentNullException.ThrowIfNull(x)</code> at public boundaries.</li><li>Pattern matching (<code>switch</code> expressions, <code>is not null</code>) over casts and type checks.</li><li>Dependency injection in ASP.NET; no <code>new</code>-ing services inside controllers.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Null deref on a non-nullable path</td><td>NRE</td><td>enable NRT; check at the boundary</td></tr><tr><td><code>.Result</code> on an async call</td><td>deadlock, thread starvation</td><td><code>await</code></td></tr><tr><td><code>async void</code></td><td>unobservable exceptions</td><td><code>async Task</code> (except event handlers)</td></tr><tr><td>Fire-and-forget task</td><td>lost exception</td><td>keep a reference, log in a continuation</td></tr><tr><td><code>foreach</code> with mutation</td><td><code>InvalidOperationException</code></td><td>iterate a copy</td></tr><tr><td><code>DateTime.Now</code></td><td>timezone bugs, test flakiness</td><td><code>DateTimeOffset.UtcNow</code>, inject a clock</td></tr><tr><td>Double money</td><td>rounding errors</td><td><code>decimal</code></td></tr><tr><td><code>==</code> on <code>double</code></td><td>false negatives</td><td>tolerance compare</td></tr><tr><td>Disposable not disposed</td><td>socket/DB exhaustion</td><td><code>using</code></td></tr><tr><td>LINQ multiple enumeration</td><td>double DB query</td><td>materialise once</td></tr><tr><td>String concat in a loop</td><td>O(n²)</td><td><code>StringBuilder</code></td></tr><tr><td><code>catch (Exception) { }</code></td><td>silent failure</td><td>log + rethrow with context</td></tr><tr><td>Culture-dependent parsing/formatting</td><td>wrong in another locale</td><td><code>CultureInfo.InvariantCulture</code></td></tr><tr><td><code>static</code> mutable state</td><td>test bleed, thread-unsafe</td><td>scoped services, DI</td></tr><tr><td>Blocking call in ASP.NET request thread</td><td>throughput collapse</td><td>async all the way</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>dotnet watch</code> for the loop; attach with VS/Rider, or <code>dotnet-dump</code> for a production crash. A hang: <code>dotnet-stack report -p &lt;pid&gt;</code> shows every managed thread. Memory: <code>dotnet-gcdump</code> then analyse growth per type. Exceptions: enable first-chance exception breaking in the debugger to catch the throw site rather than the handler. Read the <em>deepest</em> frame in your code, and remember <code>async</code> stack traces are logical, not physical.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>NullReferenceException</code> → NRT would have caught it. <code>InvalidOperationException: Collection was modified</code> → mutation in a loop. <code>Could not load file or assembly</code> → version/arch mismatch (<code>dotnet restore</code>). <code>MSB3021 file in use</code> → stop the running process (<code>dotnet build-server shutdown</code>). <code>NU1101</code> → feed/auth/network. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p><code>dotnet-counters</code> first (CPU, GC, thread pool), then <code>dotnet-trace</code>. Wins: <code>async</code> instead of blocking, <code>Span&lt;T&gt;</code>/<code>Memory&lt;T&gt;</code> to avoid allocations, <code>ArrayPool</code>/<code>ObjectPool</code>, <code>StringBuilder</code>, avoid boxing value types in collections, compiled EF queries (<code>.AsNoTracking()</code>, projection instead of full entities), response compression, <code>IAsyncEnumerable</code> for streaming. Server GC for web workloads (<code>&lt;ServerGarbageCollection&gt;true&lt;/ServerGarbageCollection&gt;</code>).</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>NRT enabled, build warnings-as-errors, zero warnings in the diff.</li><li>No <code>.Result</code>/<code>.Wait()</code>/<code>async void</code>.</li><li>Every <code>IDisposable</code> in a <code>using</code>; async equivalents for async disposables.</li><li><code>decimal</code> for money; <code>DateTimeOffset</code> for time; invariant culture for parsing/formatting.</li><li>LINQ chains materialised before reuse; no query inside a loop.</li><li>Every caught exception logged with context or rethrown.</li><li>DI used for services; no static mutable state.</li><li><code>dotnet list package --vulnerable</code> clean.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="c.html">← C</a><a class="next" href="cpp.html">C++ →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

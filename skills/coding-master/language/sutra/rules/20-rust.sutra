@@ -1,0 +1,78 @@
+# Rust rules.
+
+language rust
+severity med
+
+rule unwrap_on_fallible {
+  severity high
+  message "unwrap() turns a recoverable failure into a panic — in a library that is a contract violation, in a service it is an outage."
+  fix "Use `?` with a typed error, or handle the None/Err branch explicitly."
+  when line matches /\.unwrap\(\)/
+  unless line matches /(test|assert|#\[cfg\(test\)\])/
+}
+
+rule expect_without_reason {
+  severity med
+  message "expect() is a panic with a message; it is only acceptable when the message proves the case cannot happen."
+  fix "Either handle the error, or make the message say why this cannot fail."
+  when line matches /\.expect\(""\)/
+}
+
+rule unsafe_without_safety_comment {
+  severity high
+  message "An unsafe block with no SAFETY comment is unreviewable — nobody can check the invariant it relies on."
+  fix "Add `// SAFETY: ...` stating the invariant and why it holds here."
+  when line matches /unsafe\s*\{/
+}
+
+rule clone_to_silence_borrowck {
+  severity low
+  message "clone() here may be a workaround for the borrow checker rather than a design decision."
+  fix "Check whether a borrow, a reference parameter, or a restructure removes the copy."
+  when line matches /\.clone\(\)/
+}
+
+rule lock_guard_across_await {
+  severity high
+  message "A lock guard held across .await can deadlock the runtime and is usually a compile error (not Send)."
+  fix "Scope the guard: take what you need, drop it, then await."
+  when line matches /\.await/
+  and  line matches /(guard|lock\(\))/
+}
+
+rule blocking_in_async {
+  severity high
+  message "A blocking call inside an async task stalls the whole runtime thread."
+  fix "Use the async equivalent, or wrap it in tokio::task::spawn_blocking."
+  when  line matches /(std::fs::|std::thread::sleep|\.recv\(\)|\.send\(\))/
+  and   line not matches /spawn_blocking|test/
+}
+
+rule panic_in_library {
+  severity med
+  message "panic!/todo!/unimplemented! in library code crashes the caller's process."
+  fix "Return a Result. Reserve panics for genuine programming errors in binaries."
+  when line matches /\b(panic!|todo!|unimplemented!)\(/
+}
+
+rule index_without_get {
+  severity med
+  message "Direct indexing panics on an out-of-range index."
+  fix "Use .get(i) and handle None when the index comes from data."
+  when line matches /\[\s*\w+\s*\]\s*[;)]/
+  and  line not matches /(for |\.get\(|\.len\(\))/
+}
+
+rule as_cast_narrowing {
+  severity low
+  message "`as` silently truncates or reinterprets; it is not a checked conversion."
+  fix "Use TryFrom, or state the range invariant in a comment."
+  when line matches /\bas\s+(u8|u16|u32|i8|i16|i32)\b/
+}
+
+rule dbg_macro_left {
+  severity low
+  message "dbg! output left in the code."
+  fix "Remove it, or use tracing at debug level."
+  when line matches /\bdbg!\(/
+}

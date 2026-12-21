@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tcl / AWK / sed · Coding Master</title>
+<meta name="description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Tcl / AWK / sed · Coding Master">
+<meta property="og:description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Tcl / AWK / sed</span></nav>
+  <h1>Tcl / AWK / sed</h1>
+  <p class="muted">Reference · 4 sections · 3 KB · <code>references/languages/tcl-awk-sed.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><p>Three small text-processing languages that still run a lot of the world&#x27;s plumbing. Grouped because their defects are the same shape: unquoted text, silently wrong field splitting, and a missing error check.</p>
+<h2 id="tcl">Tcl</h2>
+<pre><code class="lang-tcl">puts &quot;hello $name&quot;          ;# variables interpolate in double quotes
+set x [expr {$a + $b}]      ;# braces prevent a second substitution — always use them
+if {[string equal $a $b]} { ... }
+proc f {a b} { return [expr {$a*$b}] }</code></pre>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Missing braces in <code>expr</code>/<code>if</code></td><td>a value is substituted twice; injection</td><td><code>expr {$a + $b}</code> always</td></tr><tr><td>Unquoted <code>$var</code> with spaces</td><td>wrong argument count</td><td>quote it</td></tr><tr><td><code>list</code> built by string concatenation</td><td>broken on spaces/braces</td><td><code>lappend</code>, <code>list</code>, <code>lindex</code></td></tr><tr><td><code>exec</code> with user input</td><td>command injection</td><td>pass a list, never a string</td></tr><tr><td>Missing <code>catch</code></td><td>script aborts</td><td><code>if {[catch {cmd} err]} { ... }</code></td></tr><tr><td><code>puts</code> to the wrong channel</td><td>output lost</td><td><code>puts stderr</code> explicitly</td></tr></tbody></table></div>
+<p>Debug: <code>puts stderr</code> with a tag, <code>-verbose</code> on <code>catch</code>, <code>tclsh</code> interactively, <code>info level</code>/<code>info frame</code> for the call context.</p>
+<h2 id="awk">AWK</h2>
+<pre><code class="lang-awk">awk -F, &#x27;NR&gt;1 { sum[$1] += $3 } END { for (k in sum) print k, sum[k] }&#x27; data.csv</code></pre>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>Wrong <code>FS</code></td><td>every field is <code>$0</code></td><td>set <code>-F</code> or <code>BEGIN{FS=...}</code></td></tr><tr><td>CSV with quoted commas</td><td>fields split wrongly</td><td>use a real CSV parser (<code>python -c</code>), not awk</td></tr><tr><td><code>$0</code> vs <code>$1</code></td><td>whole line printed</td><td>be explicit</td></tr><tr><td>Uninitialised variable</td><td>treated as 0/&quot;&quot; silently</td><td><code>BEGIN { }</code> initialise</td></tr><tr><td>String vs number comparison</td><td><code>&quot;10&quot; &lt; &quot;9&quot;</code> is true</td><td>force numeric with <code>+0</code></td></tr><tr><td>Locale decimal separator</td><td><code>1,5</code> parses as 1</td><td><code>LC_ALL=C</code></td></tr><tr><td><code>for (k in arr)</code> order</td><td>nondeterministic</td><td>pipe through <code>sort</code></td></tr><tr><td>Missing <code>END</code> for a summary</td><td>no output</td><td>add it</td></tr><tr><td>Huge file into memory</td><td>OOM</td><td>stream; do not build giant arrays</td></tr></tbody></table></div>
+<p>Debug: <code>awk &#x27;{ print NF, $0 }&#x27;</code> to see field counts, <code>--dump-variables</code> (gawk), and test on three lines before running on a million.</p>
+<h2 id="sed">sed</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>In-place edit without a backup</td><td>data loss</td><td><code>sed -i.bak</code> first, then remove</td></tr><tr><td>Greedy regex surprises</td><td>wrong span replaced</td><td>anchor with <code>^</code>/<code>$</code>, be specific</td></tr><tr><td>Basic vs extended regex</td><td><code>+</code>/<code>?</code> not special</td><td><code>sed -E</code></td></tr><tr><td>Special characters in the pattern</td><td>broken command</td><td>choose a different delimiter (`s</td><td>a</td><td>b</td><td>`)</td></tr><tr><td>Escaping the replacement <code>&amp;</code></td><td>the match is re-inserted</td><td><code>\&amp;</code></td></tr><tr><td>Line endings (CRLF)</td><td>pattern does not match</td><td><code>tr -d &#x27;\r&#x27;</code> or <code>sed &#x27;s/\r$//&#x27;</code></td></tr><tr><td>Binary file edited as text</td><td>corruption</td><td>never; use the right tool</td></tr><tr><td>Non-idempotent script</td><td>running twice changes the file again</td><td>check with <code>grep -c</code> before/after</td></tr></tbody></table></div>
+<p>Debug: <code>sed -n &#x27;1,10p&#x27;</code> to preview, always run without <code>-i</code> first and diff (<code>sed ... file | diff - file</code>), and prefer <code>python -c</code> once the logic has branches.</p>
+<h2 id="shared-review-checklist">Shared review checklist</h2>
+<ol><li>Every value quoted; every regex anchored and tested on real data.</li><li>No <code>exec</code>/<code>system</code> with concatenated user input.</li><li>Encoding and locale explicit (<code>LC_ALL=C</code> for parsing, UTF-8 for output).</li><li>Preview before an in-place edit; keep a backup.</li><li>Idempotent: running it twice produces the same file.</li><li>The right tool: awk for fields, sed for substitutions, Python the moment there is CSV quoting, JSON or logic.</li><li>Exit codes checked in a pipeline; <code>set -o pipefail</code> in the surrounding shell.</li><li>Tested on a 3-line sample and on the real file&#x27;s edge cases (empty lines, last line without a newline).</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#tcl">Tcl</a><a href="#awk">AWK</a><a href="#sed">sed</a><a href="#shared-review-checklist">Shared review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="swift.html">← Swift</a><a class="next" href="vala.html">Vala →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

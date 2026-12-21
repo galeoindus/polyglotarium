@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java · Coding Master</title>
+<meta name="description" content="Java reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Java · Coding Master">
+<meta property="og:description" content="Java reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Java</span></nav>
+  <h1>Java</h1>
+  <p class="muted">Reference · 8 sections · 5 KB · <code>references/languages/java.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, JVM, GC&#x27;d, reference semantics, nominal typing, checked exceptions. <code>int</code> is always 32-bit, <code>long</code> 64-bit. Values are boxed (<code>Integer</code>) when in collections — identity and null become traps. Modern Java (17+) has records, sealed types, pattern matching and text blocks; use them.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>pom.xml | build.gradle(.kts)     build
+src/main/java/...                code (package = directory)
+src/test/java/...                tests
+target/ | build/                 output</code></pre>
+<pre><code class="lang-bash">./mvnw test                      # or ./gradlew test  — always the wrapper
+./mvnw -q compile
+./mvnw dependency:tree           # duplicate / conflicting versions
+./mvnw -U clean install -DskipTests
+java -jar target/app.jar
+javac -Xlint:all -Werror src/...  # all warnings, as errors
+java -XX:+ShowCodeDetailsInExceptionMessages -jar app.jar   # helpful NPEs
+jstack &lt;pid&gt;                     # thread dump (deadlock / hang)
+jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;
+jcmd &lt;pid&gt; GC.heap_info
+java -XX:StartFlightRecording=filename=rec.jfr app.jar      # JFR profiling</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>record</code> for data carriers; <code>final</code> fields; immutable objects.</li><li><code>Optional&lt;T&gt;</code> for a return that may be absent — never as a field, never as a parameter, never <code>.get()</code> without <code>isPresent</code>.</li><li>Try-with-resources for anything <code>AutoCloseable</code>; it closes on the exception path too.</li><li>Streams for collection transforms; a plain <code>for</code> loop when there is side effects, early exit, or an index.</li><li><code>List.of</code> / <code>Map.of</code> for immutable literals; <code>new ArrayList&lt;&gt;(existing)</code> for a mutable copy.</li><li>Exceptions: unchecked for programming errors, checked for recoverable contract failures. Never <code>catch (Exception e) {}</code>.</li><li><code>StringBuilder</code> in loops; <code>String.format</code> or a logger&#x27;s <code>{}</code> placeholders, not <code>+</code> in a hot path.</li><li>Concurrency: <code>java.util.concurrent</code> (<code>ExecutorService</code>, <code>ConcurrentHashMap</code>, <code>CompletableFuture</code>), not raw <code>synchronized</code> blocks scattered around. Virtual threads (21+) for blocking I/O at scale.</li><li><code>equals</code> and <code>hashCode</code> together, or neither; <code>Objects.equals</code>/<code>Objects.hash</code>.</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td>NPE at a use site</td><td>the cause is a method returning null</td><td><code>Optional</code>, or fail fast in the producer</td></tr><tr><td><code>==</code> on boxed types / Strings</td><td>works for small ints and interned strings only</td><td><code>.equals</code></td></tr><tr><td><code>equals</code> without <code>hashCode</code></td><td>object lost in a <code>HashMap</code>/<code>HashSet</code></td><td>override both, or use a record</td></tr><tr><td>Mutable key in a map</td><td>entry cannot be found after mutation</td><td>immutable keys</td></tr><tr><td><code>ConcurrentModificationException</code></td><td>mutation during iteration</td><td>iterate a copy, or <code>Iterator.remove</code></td></tr><tr><td>Unclosed resource</td><td>connection pool exhaustion</td><td>try-with-resources</td></tr><tr><td>Swallowed exception</td><td>silent failure, green logs</td><td>log + rethrow with context</td></tr><tr><td>Integer division</td><td><code>5/2 == 2</code></td><td><code>double</code> or explicit rounding</td></tr><tr><td><code>int</code> overflow on money/IDs</td><td>negative totals</td><td><code>long</code> or <code>BigDecimal</code></td></tr><tr><td><code>BigDecimal.equals</code> vs <code>compareTo</code></td><td><code>1.0</code> != <code>1.00</code></td><td><code>compareTo(...) == 0</code> for values</td></tr><tr><td>String concat in a loop</td><td>O(n²)</td><td><code>StringBuilder</code></td></tr><tr><td>Static mutable state</td><td>tests interfere, thread-unsafe</td><td>instance state, or a proper singleton</td></tr><tr><td><code>System.out.println</code> in production</td><td>no levels, no context</td><td>a logger (<code>slf4j</code>)</td></tr><tr><td>Catching <code>Throwable</code></td><td>swallows <code>OutOfMemoryError</code></td><td>catch what you can handle</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p><code>jdb</code> or IDE remote debug (<code>-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005</code>). For a hang: <code>jstack</code> twice, a few seconds apart, and look for threads stuck in the same frame. For memory: heap dump + Eclipse MAT dominator tree. For CPU: JFR or <code>async-profiler</code> (<code>-e cpu</code>). <code>-XX:+HeapDumpOnOutOfMemoryError</code> should be on in production. Read the <em>deepest</em> application frame in the stack, and remember the NPE line tells you what was null only if you enable detailed messages.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>NoSuchMethodError</code>/<code>NoClassDefFoundError</code> → two versions of one library on the classpath: <code>dependency:tree</code>. <code>UnsupportedClassVersionError</code> → compiled for a newer JDK. <code>OutOfMemoryError: Metaspace</code> → classloader leak. <code>Could not resolve dependencies</code> → registry/auth/network. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Warm up before measuring; JMH for microbenchmarks (never <code>System.nanoTime</code> in a loop). Wins: fix the N+1, add the index, cache with a bounded cache, avoid boxing in hot loops, size collections, use <code>StringBuilder</code>, stream large results instead of loading a list, raise <code>-Xmx</code> only after a heap analysis. GC tuning is the last step: pick the collector for the workload (G1 default, ZGC for huge heaps and low pause) and measure with GC logs (<code>-Xlog:gc*</code>).</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>Every resource in try-with-resources.</li><li>No <code>Optional.get()</code>, no <code>null</code> returned from a public method without a documented reason.</li><li><code>equals</code>/<code>hashCode</code> consistent; records where possible.</li><li>No mutable statics; no shared mutable state without a concurrent structure.</li><li>Exceptions logged with context and either handled or propagated.</li><li><code>-Xlint:all</code> clean; no raw types, no unchecked casts without a reason.</li><li>Money in <code>BigDecimal</code> or <code>long</code> minor units, never <code>double</code>.</li><li>Tests cover the failure branch of every external call (use a fake, not a mock of the class under test).</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="html-css.html">← HTML / CSS</a><a class="next" href="javascript-typescript.html">JavaScript / TypeScript →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

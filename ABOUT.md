@@ -1,11 +1,23 @@
-# About Polyglotarium
+# About Coding Master
 
-Polyglotarium is an independent multilingual knowledge library. Its central idea is simple: give every language the same detailed, inspectable structure, so that two languages can be compared line by line instead of ad hoc.
+Coding Master is a skill pack for coding work: one entry point, sixty language references, fourteen cross-cutting playbooks, eighty-nine defect rules and a set of small tools that check rather than assert.
 
-Each language is a **pack** — a folder of JSON covering identity and locale, script, phonology, prosody, pronunciation, orthography, lexicon, senses, multiword units, idioms, noun and verb morphology, derivation, parts of speech, pronouns, function words, word order, clauses, concepts, registers, named entities, numerals and dates, dialect varieties, sentence generation, irregular forms, sources and a completeness ledger.
+## The idea
 
-Every record states three things: what it claims, how far it has been verified, and which source it came from. Wikipedia is used as a discovery and reference source with paraphrased notes and links; every operational rule still needs a grammar reference and, ideally, native-speaker review.
+Most failed coding turns fail the same three ways: the code was written against an imagined API instead of the real one, the fix was verified by something that cannot see the problem, and the reply claimed more certainty than the work earned. Everything in the pack exists to prevent those three.
 
-The project publishes knowledge, not a translation service. There is no machine-translation engine in this repository: what other tools do with the packs is up to them.
+## How it is organised
 
-The name and visual identity are original to this project. The interface uses an indigo, teal and coral palette and supports light, dark and system appearance.
+- **Route first.** The skill opens with a map: what kind of turn this is, which language is actually in play, which playbook the failure belongs to.
+- **One reference, six sections.** Every language file has the same shape, so you can jump straight to top defects or the error decoder.
+- **A fix for every finding.** The Sutra rules carry severity, message and the exact change that removes the problem. A finding nobody can act on is noise.
+- **Check, do not assert.** The scanner, triage report, repo map, APK analyser and rule-grammar checker exist so a claim can be verified.
+- **Evals.** Eight prompts state what a good answer must contain, so a regression is visible instead of felt.
+
+## The site
+
+The site is the same pack in a readable form, generated from the files by `tools/build_site.py`. It is static: no runtime engine, no API key, no network call. Editing a reference and pushing rebuilds it.
+
+## What it is not
+
+It is not a framework, not a linter you install, and not a promise that every finding is right. It is judgement written down: what to look at first, what the failure usually means, and what the fix costs.

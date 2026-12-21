@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript / TypeScript · Coding Master</title>
+<meta name="description" content="JavaScript / TypeScript reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="JavaScript / TypeScript · Coding Master">
+<meta property="og:description" content="JavaScript / TypeScript reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>JavaScript / TypeScript</span></nav>
+  <h1>JavaScript / TypeScript</h1>
+  <p class="muted">Reference · 8 sections · 5 KB · <code>references/languages/javascript-typescript.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Dynamic, single-threaded event loop, prototype-based objects, <code>number</code> is a float64, GC&#x27;d, mutable by default. TypeScript adds a compile-time type layer that is erased at runtime — it protects you only where types actually reach, so validate at every boundary. <code>await</code> yields, and anything can change across it.</p>
+<h2 id="layout-and-commands">Layout and commands</h2>
+<pre><code>package.json               scripts + deps; lockfile next to it
+tsconfig.json              strict: true, noImplicitAny, strictNullChecks
+src/                       source
+dist/ or build/            output (never edit by hand)
+node_modules/              deps (never commit)</code></pre>
+<pre><code class="lang-bash">npm ci                        # deterministic install from the lockfile
+npm run dev / build / test    # use the project&#x27;s scripts
+npx tsc --noEmit              # type check without emitting
+npx eslint . --max-warnings 0
+npx prettier --check .
+npx vitest run --coverage     # or: npx jest
+node --inspect-brk dist/index.js
+node --cpu-prof app.js        # writes a .cpuprofile
+node --trace-warnings app.js
+npx clinic doctor -- node app.js</code></pre>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li><code>const</code> by default, <code>let</code> when reassigned, never <code>var</code>.</li><li><code>===</code>/<code>!==</code> always. <code>==</code> coerces (<code>&quot;&quot; == 0</code> is true).</li><li>Optional chaining <code>a?.b?.c</code> and nullish <code>??</code> (not <code>||</code>, which also swallows <code>0</code> and <code>&quot;&quot;</code>).</li><li><code>async/await</code> with <code>try/catch</code>; <code>Promise.all</code> for parallel independent work; <code>Promise.allSettled</code> when partial failure is acceptable.</li><li>Modules: ESM (<code>import</code>/<code>export</code>). Mixing with CommonJS (<code>require</code>) in one project is a top source of &quot;x is not a function&quot;.</li><li>Immutability at boundaries: <code>{ ...obj, field }</code> for updates, <code>structuredClone</code> for deep copies, <code>Object.freeze</code> where mutation would be a bug.</li><li><code>Array</code> methods over <code>for</code> with index, unless you need early exit (<code>for...of</code> + <code>break</code>).</li><li>Types: <code>unknown</code> at boundaries then narrow; avoid <code>any</code>; <code>readonly</code> on data that must not change; discriminated unions for state.</li><li>Never trust <code>JSON.parse</code> output — validate it (<code>zod</code>, <code>valibot</code>, a hand-written guard).</li></ul>
+<h2 id="top-defects">Top defects</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Shows as</th><th>Fix</th></tr></thead><tbody><tr><td><code>undefined</code> from a missing field</td><td>&quot;cannot read properties of undefined&quot;</td><td>optional chaining + a real check + boundary validation</td></tr><tr><td><code>await</code> in a <code>forEach</code></td><td>nothing waits, results empty</td><td><code>for...of</code> or <code>Promise.all(map)</code></td></tr><tr><td>Floating point money</td><td>0.1+0.2 = 0.30000000000000004</td><td>integer paise, or a decimal library</td></tr><tr><td><code>this</code> binding lost</td><td>method passed as a callback fails</td><td>arrow function, or <code>.bind</code></td></tr><tr><td>Mutating shared state in React</td><td>UI does not update, or updates wrongly</td><td>new objects/arrays, <code>setState(prev =&gt; ...)</code></td></tr><tr><td>Stale closure</td><td>handler uses old state</td><td>functional updates, or a ref</td></tr><tr><td><code>sort()</code> default</td><td><code>[10,9,1].sort()</code> → <code>[1,10,9]</code></td><td>always pass a comparator</td></tr><tr><td>Number precision on IDs</td><td>big int IDs lose precision</td><td><code>BigInt</code>, or keep them as strings</td></tr><tr><td>Blocking the event loop</td><td>all requests stall</td><td>async IO, worker threads, streaming</td></tr><tr><td>Unhandled rejection</td><td>silent crash or unlogged failure</td><td><code>await</code> everything; a process-level handler that logs</td></tr><tr><td><code>parseInt</code> without radix / with garbage</td><td><code>parseInt(&quot;12px&quot;)</code> = 12</td><td><code>Number()</code> + validation, or a schema</td></tr><tr><td>Date mutation</td><td><code>setDate</code> mutates in place</td><td>create a new <code>Date</code>; prefer <code>Temporal</code>/<code>date-fns</code></td></tr><tr><td>Prototype pollution</td><td><code>Object.assign({}, userJson)</code> with <code>__proto__</code></td><td>validate keys, <code>Object.create(null)</code>, schema</td></tr><tr><td>Import cycle</td><td>one side is <code>undefined</code> at load</td><td>restructure; move shared types to their own module</td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<pre><code class="lang-bash">node --inspect-brk app.js          # then chrome://inspect
+node --trace-warnings app.js
+DEBUG=* node app.js                # for the `debug` package
+npx tsc --noEmit                   # TS errors first, before runtime guesses</code></pre>
+<p>Browser: DevTools console, Network tab (status, payload, timing), Sources breakpoints, <code>debugger;</code> statement, <code>console.table</code>/<code>console.trace</code>. A <code>TypeError</code> on a DOM element usually means the script ran before the element existed — check script placement and <code>defer</code>.</p>
+<h2 id="error-decoder">Error decoder</h2>
+<p><code>x is not a function</code> → wrong import shape or a stale build: check the export and rebuild. <code>Unexpected token &#x27;&lt;&#x27;</code> → the server returned HTML (a 404 page) where JS was expected. <code>ERR_OSSL_EVP_UNSUPPORTED</code> → old webpack on Node 17+. <code>Hydration failed</code> → server and client rendered differently. <code>EADDRINUSE</code> → port taken. Full table: <code>../core/error-message-decoder.md</code>.</p>
+<h2 id="performance">Performance</h2>
+<p>Measure with the Performance panel or <code>--cpu-prof</code>; <code>clinic</code> for a diagnosis. Wins: reduce bundle size (dynamic import, drop a dependency), virtualise long lists, debounce input handlers, memoise expensive renders, avoid layout thrash (batch DOM reads then writes), stream large payloads, use <code>Set</code>/<code>Map</code> for lookups, paginate instead of <code>slice</code> on a huge array every render.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li><code>strict</code> in tsconfig, no <code>any</code> in new code, <code>unknown</code> narrowed at boundaries.</li><li>Every external payload validated, not cast.</li><li>Every promise awaited or explicitly handled.</li><li>No <code>==</code>; no <code>||</code> where <code>??</code> is meant.</li><li>Money and IDs not in <code>number</code> where precision matters.</li><li>No mutation of props/state/imported objects.</li><li>Cleanup returned from every <code>useEffect</code> that subscribes, listens or starts a timer.</li><li><code>npm audit</code> clean for production deps; lockfile committed.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#layout-and-commands">Layout and commands</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="java.html">← Java</a><a class="next" href="julia.html">Julia →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

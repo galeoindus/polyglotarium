@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solidity · Coding Master</title>
+<meta name="description" content="Solidity reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:title" content="Solidity · Coding Master">
+<meta property="og:description" content="Solidity reference: toolchain, idioms, top defects, debugging and review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Coding Master<em>One skill for every coding turn</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Solidity</span></nav>
+  <h1>Solidity</h1>
+  <p class="muted">Reference · 6 sections · 3 KB · <code>references/languages/solidity.md</code></p>
+</section>
+<section class="wrap block two-col">
+  <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
+<p>Statically typed, contract-oriented, compiled to EVM bytecode. Everything is public and adversarial: any function is callable by anyone unless guarded, gas is money, and a bug is usually irreversible. Reentrancy, integer handling and access control are the whole game.</p>
+<h2 id="commands">Commands</h2>
+<pre><code class="lang-bash">forge build
+forge test -vvv
+forge test --match-test test_Withdraw --fork-url $RPC
+forge coverage
+forge fmt
+slither .                       # static analysis
+echidna-test . --contract X     # property-based fuzzing
+cast call / cast send           # chain interaction
+anvil                           # local chain</code></pre>
+<h2 id="the-defects-that-lose-money">The defects that lose money</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>Mechanism</th><th>Fix</th></tr></thead><tbody><tr><td><strong>Reentrancy</strong></td><td>external call before state update; the callee re-enters</td><td>checks-effects-interactions, <code>nonReentrant</code>, update state first</td></tr><tr><td>Missing access control</td><td>any address calls an admin function</td><td><code>onlyOwner</code>/role modifiers on every privileged function</td></tr><tr><td>Integer issues</td><td>pre-0.8 wrap; 0.8+ reverts on overflow</td><td>solidity ≥0.8, or SafeMath; watch <code>unchecked</code> blocks</td></tr><tr><td>Precision loss in division</td><td>integer maths</td><td>multiply before dividing; scale with fixed-point</td></tr><tr><td><code>tx.origin</code> for auth</td><td>phishing via a proxy contract</td><td><code>msg.sender</code></td></tr><tr><td>Unchecked external call</td><td>call fails silently</td><td>check the return / use a safe transfer helper</td></tr><tr><td>Delegatecall to untrusted code</td><td>full storage takeover</td><td>allow-list targets, never user-supplied</td></tr><tr><td>Front-running</td><td>transaction ordering</td><td>commit-reveal, slippage limits, private mempool</td></tr><tr><td>Oracle manipulation</td><td>spot price from a manipulable pool</td><td>TWAP, multiple sources, sanity bounds</td></tr><tr><td>Unbounded loop</td><td>gas limit DoS</td><td>paginate, cap the array length</td></tr><tr><td><code>selfdestruct</code>/<code>delegatecall</code> assumptions</td><td>behaviour changed across forks</td><td>avoid, or verify against the target EVM version</td></tr><tr><td>Upgrade storage collision</td><td>corrupted state</td><td>storage gaps, append-only layouts, OpenZeppelin upgrades</td></tr><tr><td>Randomness from block data</td><td>predictable</td><td>commit-reveal or an oracle (Chainlink VRF)</td></tr><tr><td>Missing slippage/deadline</td><td>value extracted by MEV</td><td><code>minOut</code>, <code>deadline</code> parameters</td></tr></tbody></table></div>
+<h2 id="idioms-that-matter">Idioms that matter</h2>
+<ul><li>Checks-effects-interactions, in that order, always.</li><li><code>immutable</code>/<code>constant</code> for values fixed at deploy/compile time (cheaper gas, clearer intent).</li><li>Custom errors (<code>error NotOwner();</code>) over string reverts (cheaper, typed).</li><li><code>external</code> over <code>public</code> when the function is not called internally; <code>calldata</code> over <code>memory</code> for read-only args.</li><li>Events for every state change that off-chain code needs.</li><li>OpenZeppelin for standard pieces (ERC20/721, <code>Ownable</code>, <code>ReentrancyGuard</code>, <code>SafeERC20</code>) instead of hand-rolling.</li><li>Interfaces for external contracts; never call an address with a raw low-level call unless you must.</li><li>Test with Foundry: unit tests, fuzz tests (<code>function testFuzz_...</code>), fork tests against mainnet state, and invariant tests for the economic properties.</li></ul>
+<h2 id="debugging">Debugging</h2>
+<p><code>forge test -vvvv</code> prints the full call trace with gas — the fastest tool available. <code>console2.log</code> from <code>forge-std</code> for values inside a test. <code>cast run &lt;txhash&gt;</code> replays a real transaction with a trace. Slither for the classes a human misses; Echidna for invariants. A revert with no reason is usually a require in a library — trace it.</p>
+<h2 id="review-checklist">Review checklist</h2>
+<ol><li>State updated before every external call; <code>nonReentrant</code> where it applies.</li><li>Every privileged function has an explicit access check.</li><li>Arithmetic: multiply before divide, no <code>unchecked</code> without a proof.</li><li>External calls checked; <code>SafeERC20</code> for tokens.</li><li>No <code>tx.origin</code>, no user-supplied <code>delegatecall</code> target.</li><li>Loops bounded; storage writes minimised.</li><li>Fuzz and invariant tests for the economic properties; a fork test for integration.</li><li>Slither clean, or every finding explained in a comment.</li></ol></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#commands">Commands</a><a href="#the-defects-that-lose-money">The defects that lose money</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#debugging">Debugging</a><a href="#review-checklist">Review checklist</a></aside>
+</section>
+<section class="wrap block"><nav class="pager"><a class="prev" href="smalltalk.html">← Smalltalk</a><a class="next" href="sql.html">SQL →</a></nav></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Coding Master</strong> v2.0.0 · One skill for every coding turn. A skill pack for agents and people: language references, playbooks, defect rules and tooling. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
