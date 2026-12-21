@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Go · Polyglotarium</title>
-<meta name="description" content="Go reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Go reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Go · Polyglotarium">
-<meta property="og:description" content="Go reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Go reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,60 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Go</span></nav>
   <h1>Go</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/go.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/go.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/go.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/go.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Compiled, statically typed; nominal structs, structural interfaces, embedding instead of inheritance; generics since 1.18</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM: one static native binary plus a runtime (goroutine scheduler, concurrent GC, stack growth)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Go modules (<code>go.mod</code>/<code>go.sum</code>) driven by the <code>go</code> command; no separate build system needed</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>go test</code>: tests, benchmarks, fuzzing, <code>-race</code>, coverage, <code>-shuffle</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>go vet</code> built in; staticcheck or golangci-lint in CI; <code>govulncheck</code> for known CVEs</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>gofmt</code> (also <code>go fmt</code>); goimports or gofumpt for import grouping and stricter style</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Delve: <code>dlv debug</code>, <code>dlv test</code>, <code>dlv attach</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>go tool pprof</code> (cpu, heap, block, mutex, goroutineleak) and <code>go tool trace</code></p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Compiled, statically typed; nominal structs, structural interfaces, embedding instead of inheritance; generics since 1.18, generic methods since 1.27</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM: one static native binary plus a runtime (goroutine scheduler, concurrent GC, stack growth). Green Tea GC is the default since 1.26</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Go modules (<code>go.mod</code>/<code>go.sum</code>) driven by the <code>go</code> command; no separate build system needed</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>go test</code>: tests, benchmarks, fuzzing, <code>-race</code>, coverage, <code>-shuffle</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>go vet</code> built in; staticcheck or golangci-lint in CI; <code>govulncheck</code> for known CVEs</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>gofmt</code> (also <code>go fmt</code>); goimports or gofumpt for import grouping and stricter style</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Delve: <code>dlv debug</code>, <code>dlv test</code>, <code>dlv attach</code>, <code>dlv exec</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>go tool pprof</code> (cpu, heap, block, mutex, goroutineleak) and <code>go tool trace</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Every six months, February and August (1.26 in February 2026, 1.27 in August 2026); the two most recent majors are supported with security fixes</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Network services and gRPC/HTTP backends, CLIs, and most of the cloud-native infrastructure layer — Docker, Kubernetes, Terraform, Prometheus, etcd</p></strong></div><div class="poster-cell"><span>Module path convention</span><strong><p>A repo path (<code>example.com/myapp</code>), never a local directory name; it is the import prefix, not a location</p></strong></div><div class="poster-cell"><span>Binary story</span><strong><p><code>CGO_ENABLED=0 go build</code> gives a static binary with no runtime dependency; cross-compilation is a <code>GOOS</code>/<code>GOARCH</code> pair</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Go is a statically typed, garbage-collected, compiled language with a deliberately small feature set: no exceptions, no inheritance, no operator overloading, no macros. Interfaces are satisfied implicitly, so a type declares nothing to implement an interface; the consumer defines the interface it needs and any type with those methods fits. Memory is managed by a concurrent mark-and-sweep collector (Green Tea GC by default since 1.26), but value semantics dominate: structs and arrays are copied on assignment, while slices, maps and channels are small descriptors pointing at shared backing storage. Concurrency is CSP-flavoured: goroutines are growable stacks multiplexed by the runtime scheduler onto OS threads, and channels carry values between them, with <code>sync</code> for shared state. <code>go build</code> produces a single statically linked binary with no runtime dependency, cross-compilation is a <code>GOOS</code>/<code>GOARCH</code> pair, and <code>go test</code> is the only test tool you need. It is used today for network services, gRPC/HTTP backends, CLIs, and most of the cloud-native infrastructure layer (Docker, Kubernetes, Terraform, Prometheus, etcd).</p>
+<p>Go is a statically typed, garbage-collected, compiled language with a deliberately small feature set: no exceptions, no inheritance, no operator overloading, no macros. Interfaces are satisfied implicitly — a type declares nothing to implement an interface; the consumer defines the interface it needs and any type with those methods fits.</p>
+<p>Memory is managed by a concurrent mark-and-sweep collector, with the Green Tea collector the default since Go 1.26: it scans whole pages rather than chasing individual objects, which the release notes put at a 10-40% reduction in GC overhead for allocation-heavy programs. Value semantics dominate: structs and arrays are copied on assignment, while slices, maps and channels are small descriptors pointing at shared backing storage.</p>
+<p>Concurrency is CSP-flavoured. Goroutines are growable stacks multiplexed by the runtime scheduler onto OS threads; channels carry values between them, and <code>sync</code> covers shared state. <code>go build</code> produces one statically linked binary, cross-compilation is a <code>GOOS</code>/<code>GOARCH</code> pair, and <code>go test</code> is the only test tool you need.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<ul><li>2009: announced at Google. 2012: Go 1.0, with the compatibility promise that still holds — almost all programs continue to compile and run as before.</li><li>2015-2017: <code>internal/</code> and vendoring, then modules (<code>go.mod</code>) arrive in 1.11, retiring <code>GOPATH</code>.</li><li>2020-2021: <code>errors.Is</code>/<code>As</code>/<code>%w</code> (1.13), <code>embed</code> (1.16), fuzzing (1.18), generics (1.18), <code>slices</code>/<code>maps</code>/<code>cmp</code> and the <code>min</code>/<code>max</code> builtins (1.21).</li><li>2022-2023: loop variables become per-iteration (1.22), <code>ServeMux</code> gains method-and-path patterns (1.22).</li><li>2024-2025: <code>go get -tool</code> and <code>go tool</code> for tool dependencies, <code>b.Loop()</code> in benchmarks, <code>os.Root</code> (1.24); <code>GOMAXPROCS</code> becomes cgroup-aware (1.25); Green Tea GC available as <code>GOEXPERIMENT=greenteagc</code> (1.25).</li><li>2026: Go 1.26 (February) makes Green Tea the default and cuts baseline cgo call overhead by about 30%. Go 1.27 (August) adds generic methods, <code>encoding/json/v2</code> with <code>encoding/json/jsontext</code>, <code>crypto/mldsa</code> (FIPS 204), a <code>uuid</code> package, size-specialised allocation for small objects, the <code>goroutineleak</code> profile as generally available, and a <code>stdversion</code> vet check that <code>go test</code> now runs by default. Go 1.27 requires macOS 13 or later.</li></ul>
+<p>Practical consequence of the cadence: the <code>go</code> directive in <code>go.mod</code> is a language-and-semantics switch, not a formality. <code>GODEBUG</code> defaults are pinned to the version in that directive, which is why a module that upgrades the directive can change runtime behaviour without a code change.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>Declarations read left to right, and types come after names. There are no default arguments, no overloading, and no implicit conversions — an <code>int</code> is not an <code>int64</code>.</p>
+<pre><code>package main
+
+import &quot;fmt&quot;
+
+type Account struct {
+	ID      string
+	Balance int64 // paise
+}
+
+func (a *Account) Deposit(paise int64) error {
+	if paise &lt;= 0 {
+		return fmt.Errorf(&quot;deposit must be positive, got %d&quot;, paise)
+	}
+	a.Balance += paise
+	return nil
+}
+
+func main() {
+	a := &amp;Account{ID: &quot;acct_1&quot;}
+	if err := a.Deposit(500_00); err != nil {
+		fmt.Println(&quot;failed:&quot;, err)
+		return
+	}
+	fmt.Println(a.Balance)
+}</code></pre>
+<p>Interfaces are structural and small. <code>io.Reader</code> is one method; anything with <code>Read([]byte) (int, error)</code> satisfies it, including types written years earlier in another module.</p>
+<pre><code>type Store interface {
+	Get(ctx context.Context, id string) (Account, error)
+}</code></pre>
+<p>Slices are a pointer, a length and a capacity. <code>append</code> may reallocate, so the result must be assigned back; passing a slice to a function passes the header, not the array.</p>
+<pre><code>xs := make([]int, 0, 8) // length 0, capacity 8: no reallocation for the first 8
+xs = append(xs, 1)
+sub := xs[1:3] // shares the backing array with xs</code></pre>
+<p>Errors are values, returned last, and checked immediately. There is no <code>try</code>, no <code>?</code>, and no automatic propagation.</p>
+<pre><code>f, err := os.Open(path)
+if err != nil {
+	return fmt.Errorf(&quot;open %s: %w&quot;, path, err)
+}
+defer f.Close()</code></pre>
+<p>Maps are reference types with a zero value of <code>nil</code>; reading from a <code>nil</code> map is fine, writing panics. Channels are first-class values with a direction in the type (<code>chan&lt;- T</code>, <code>&lt;-chan T</code>), and <code>select</code> chooses among ready cases.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>go.mod                          module path, go directive, requirements, tool deps
 go.sum                          checksums of every module in the build graph (commit it)
@@ -50,13 +99,25 @@ pkg/&lt;pkg&gt;/                      optional: API you promise to other modules
 &lt;domain&gt;/&lt;pkg&gt;/export_test.go   test-only exported helpers (compiled only for tests)
 api/, migrations/, web/         non-Go assets, kept outside package directories
 Makefile or Taskfile           thin wrapper over go commands, nothing clever</code></pre>
-<p>Beginners put <code>main.go</code> at the repo root and grow one <code>package main</code> holding everything; that blocks <code>internal/</code> and makes tests import the binary. The second mistake is <code>pkg/</code> for code that is actually private, or <code>utils/</code> as a package name, which gives you an untestable import cycle magnet. The third is a <code>tests/</code> directory: Go tests must sit in the package directory to reach unexported identifiers.</p>
+<p>A minimal <code>go.mod</code> after <code>go mod init example.com/myapp</code> and two <code>go get</code>s:</p>
+<pre><code>module example.com/myapp
+
+go 1.27
+
+require (
+	github.com/redis/go-redis/v9 v9.7.0
+	golang.org/x/sync v0.10.0
+)
+
+tool golang.org/x/tools/cmd/stringer</code></pre>
+<p><code>go.sum</code> holds hashes for every module in the build graph, including transitive ones; it is committed and never edited by hand. <code>go mod tidy</code> adds what is missing, removes what is unused, and rewrites both files — run it before every commit that touches imports.</p>
+<p>Beginners put <code>main.go</code> at the repo root and grow one <code>package main</code> holding everything; that blocks <code>internal/</code> and makes tests import the binary. The second mistake is <code>pkg/</code> for code that is actually private, or <code>utils/</code> as a package name, which becomes an import-cycle magnet. The third is a <code>tests/</code> directory: Go tests must sit in the package directory to reach unexported identifiers.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create a project
+<pre><code>  # create a project
 mkdir -p myapp/cmd/myapp &amp;&amp; cd myapp
 go mod init example.com/myapp
 
-# dependencies
+  # dependencies
 go get github.com/redis/go-redis/v9@latest
 go get -tool golang.org/x/tools/cmd/stringer   # tool dependency recorded in go.mod (1.24+)
 go tool stringer ./...                          # run a tool dependency by name
@@ -64,22 +125,23 @@ go mod tidy      # add missing, drop unused, refresh go.sum
 go mod verify
 go mod vendor    # optional: copy deps into vendor/ for hermetic builds
 
-# build and run
+  # build and run
 go build ./...
 go build -trimpath -ldflags=&quot;-s -w -X main.version=$(git describe --tags)&quot; -o bin/app ./cmd/myapp
 GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o bin/app-arm64 ./cmd/myapp
 go run ./cmd/myapp -config ./config.yaml
 go install ./cmd/myapp                          # into GOBIN / GOPATH/bin
 
-# test
+  # test
 go test ./...
 go test -race -shuffle=on -count=1 ./...
 go test -run &#x27;TestParse/empty_input&#x27; -v ./internal/parse
 go test -bench=. -benchmem -count=10 ./internal/parse
 go test -fuzz=FuzzParse -fuzztime=60s ./internal/parse
 go test -coverprofile=cover.out ./... &amp;&amp; go tool cover -func=cover.out
+go test -timeout 90s ./...                      # default is 10m per package
 
-# format, lint, type-check
+  # format, lint, type-check
 gofmt -l .        # list files that need formatting
 gofmt -w .
 go vet ./...
@@ -89,11 +151,11 @@ govulncheck ./...
 go build ./...    # the compiler is the type checker; there is no separate pass
 gopls check ./internal/parse/*.go
 
-# package and ship
+  # package and ship
 go build -o dist/app ./cmd/myapp &amp;&amp; tar -czf dist/app.tgz dist/app
 go version -m dist/app            # module versions baked into the binary
 
-# debug and profile
+  # debug and profile
 dlv debug ./cmd/myapp -- -config ./config.yaml
 dlv test ./internal/parse
 GOTRACEBACK=all go test -run TestCheckout ./...
@@ -102,44 +164,277 @@ go tool pprof -http=:8080 cpu.out
 go tool trace trace.out
 go build -gcflags=&#x27;-m&#x27; ./...      # escape analysis: what moves to the heap
 GODEBUG=gctrace=1 ./bin/app</code></pre>
+<p>Three facts about the toolchain that surprise people. <code>go test</code> caches successful results keyed on the test binary, its inputs and the environment — <code>-count=1</code> is how you force a real run. <code>go vet</code> runs a subset of its checks automatically inside <code>go test</code>, so a test run that passes has already been vetted; as of 1.27 that subset includes <code>stdversion</code>, which flags standard-library symbols newer than the <code>go</code> directive. And <code>go build</code> caches aggressively in <code>GOCACHE</code>, so a build that &quot;did nothing&quot; is a cache hit, not a broken build — <code>go clean -cache</code> is the sledgehammer, not the first move.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Wrap every error with context: <code>return fmt.Errorf(&quot;loading config: %w&quot;, err)</code>, then match with <code>errors.Is</code>/<code>errors.As</code>. Wrapping with <code>%v</code> breaks the chain and the caller can no longer classify the failure.</li><li>Return early and keep the happy path at one indentation level. Go&#x27;s error-per-call style makes deep nesting unreadable fast.</li><li>Accept interfaces, return concrete types; declare the interface in the package that consumes it, with one to three methods. Big interfaces defined next to their implementation cannot be faked in tests.</li><li>Take <code>ctx context.Context</code> as the first parameter of anything that does I/O, and <code>defer cancel()</code> immediately. A context that is created but never cancelled leaks a timer and its goroutine.</li><li>Every goroutine needs an owner and a stop path: <code>errgroup.Group</code>, a <code>sync.WaitGroup</code> plus a closed channel, or a documented lifetime. &quot;Fire and forget&quot; is a leak with a delay fuse.</li><li>Use channels to transfer ownership, mutexes to protect state. A struct field guarded by a channel is a mutex written the hard way and is slower and harder to reason about.</li><li><code>defer</code> the cleanup on the line after you acquire the resource, not at the end of the function. That is what makes the code survive an early return added six months later.</li><li>Zero values are designed to be useful: a <code>sync.Mutex</code>, a <code>bytes.Buffer</code>, a <code>nil</code> slice you can <code>append</code> to, all work without a constructor. Design your own types so the zero value is valid, and avoid <code>New()</code> when you can.</li><li>Never keep a small sub-slice of a large slice: the backing array stays alive. Copy with <code>append([]T(nil), s...)</code> or <code>slices.Clone(s)</code> when you only need a fragment.</li><li>Preallocate when the size is known: <code>make([]T, 0, n)</code>, <code>make(map[K]V, n)</code>. Growth is amortised but the copies and GC pressure are real in hot paths.</li><li>Write table-driven tests with <code>t.Run</code> subtests and <code>t.Parallel()</code> where safe, and include the error branch. A test file that only covers success is documentation of the happy path, not a test.</li><li>Prefer <code>slices</code>, <code>maps</code> and <code>cmp</code> from the standard library over hand-rolled loops; they are generic, tested, and inlined better than most copies.</li></ul>
+<ul><li>Wrap every error with context: <code>return fmt.Errorf(&quot;loading config: %w&quot;, err)</code>, then match with <code>errors.Is</code>/<code>errors.As</code>. Wrapping with <code>%v</code> breaks the chain and the caller can no longer classify the failure.</li><li>Return early and keep the happy path at one indentation level. Go&#x27;s error-per-call style makes deep nesting unreadable fast.</li><li>Accept interfaces, return concrete types; declare the interface in the package that consumes it, with one to three methods. Big interfaces defined next to their implementation cannot be faked in tests.</li><li>Take <code>ctx context.Context</code> as the first parameter of anything that does I/O, and <code>defer cancel()</code> immediately. A context that is created but never cancelled leaks a timer and its goroutine.</li><li>Every goroutine needs an owner and a stop path: <code>errgroup.Group</code>, a <code>sync.WaitGroup</code> plus a closed channel, or a documented lifetime. &quot;Fire and forget&quot; is a leak with a delay fuse.</li><li>Use channels to transfer ownership, mutexes to protect state. A struct field guarded by a channel is a mutex written the hard way, and it is slower and harder to reason about.</li><li><code>defer</code> the cleanup on the line after you acquire the resource, not at the end of the function. That is what makes the code survive an early return added six months later.</li><li>Zero values are designed to be useful: a <code>sync.Mutex</code>, a <code>bytes.Buffer</code>, a <code>nil</code> slice you can <code>append</code> to, all work without a constructor. Design your own types so the zero value is valid, and avoid <code>New()</code> when you can.</li><li>Never keep a small sub-slice of a large slice: the backing array stays alive. Copy with <code>slices.Clone(s)</code> when you only need a fragment.</li><li>Preallocate when the size is known: <code>make([]T, 0, n)</code>, <code>make(map[K]V, n)</code>. Growth is amortised, but the copies and GC pressure are real in hot paths.</li><li>Write table-driven tests with <code>t.Run</code> subtests and <code>t.Parallel()</code> where safe, and include the error branch. A test file that only covers success documents the happy path; it does not test.</li><li>Prefer <code>slices</code>, <code>maps</code> and <code>cmp</code> over hand-rolled loops; they are generic, tested, and inline better than most copies.</li></ul>
+<h2 id="generics-and-error-handling-honestly">Generics and error handling, honestly</h2>
+<p>Generics arrived in 1.18 and are deliberately limited. Type parameters work on functions, types and (since 1.27) methods; constraints are interfaces, with <code>~T</code> for &quot;underlying type&quot; and unions for sets of types. What you do not get: specialisation per instantiation (the compiler stencils by GC shape, so <code>Sum[int]</code> and <code>Sum[int64]</code> may share code and box), operator overloading, or generic methods on interfaces.</p>
+<pre><code>package agg
+
+import (
+	&quot;cmp&quot;
+	&quot;slices&quot;
+)
+
+// ~int | ~int64 | ~float64 admits every type whose underlying type is one of these.
+type Number interface {
+	~int | ~int64 | ~float64
+}
+
+func Sum[T Number](xs []T) T {
+	var total T
+	for _, x := range xs {
+		total += x
+	}
+	return total
+}
+
+func TopN[T cmp.Ordered](xs []T, n int) []T {
+	out := slices.Clone(xs)
+	slices.Sort(out)
+	if n &gt; len(out) {
+		n = len(out)
+	}
+	return out[len(out)-n:]
+}</code></pre>
+<p>The honest limits: a generic function cannot do anything the constraint does not name, so <code>Sum</code> above needs the union to have <code>+</code> in common; you cannot write a generic method before 1.27; there is no way to express &quot;T has a field <code>ID</code>&quot;; and generics over interface constraints box on every call, which is why hot paths still use concrete types. Reach for generics when the algorithm is identical and the type is incidental — <code>slices</code>, <code>maps</code>, a typed cache. Do not reach for them to build a mini-framework.</p>
+<p>Error handling is the other place where Go is opinionated and limited. There is no sum type, so an error is an interface with one method, and &quot;which error is this&quot; is answered by <code>errors.Is</code> (sentinel or wrapped value), <code>errors.As</code> (typed error), or nothing at all.</p>
+<pre><code>var ErrNotFound = errors.New(&quot;not found&quot;)
+
+type ValidationError struct {
+	Field string
+	Msg   string
+}
+
+func (e *ValidationError) Error() string { return e.Field + &quot;: &quot; + e.Msg }
+
+func Lookup(ctx context.Context, store Store, id string) (Account, error) {
+	acct, err := store.Get(ctx, id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Account{}, fmt.Errorf(&quot;lookup %q: %w&quot;, id, ErrNotFound)
+	}
+	if err != nil {
+		return Account{}, fmt.Errorf(&quot;lookup %q: %w&quot;, id, err)
+	}
+	return acct, nil
+}
+
+// caller
+acct, err := Lookup(ctx, store, id)
+switch {
+case errors.Is(err, ErrNotFound):
+	http.Error(w, &quot;not found&quot;, http.StatusNotFound)
+	return
+case err != nil:
+	var verr *ValidationError
+	if errors.As(err, &amp;verr) {
+		http.Error(w, verr.Field+&quot; is invalid&quot;, http.StatusBadRequest)
+		return
+	}
+	http.Error(w, &quot;internal error&quot;, http.StatusInternalServerError)
+	return
+}</code></pre>
+<p>What the model does not give you: no stack traces (a wrapped error carries a message, not a call site — add <code>runtime/debug.Stack()</code> at the boundary if you need one), no <code>%w</code> more than once per <code>Errorf</code> (use <code>errors.Join</code> for several), no compiler check that you handled something, and no way to make an error un-ignorable. The compensations are convention and tooling: error strings are lowercase with no trailing punctuation (staticcheck ST1005), <code>errcheck</code>/golangci-lint catch <code>_ = err</code>, and <code>%w</code> at exactly one level per hop keeps the chain readable. <code>panic</code> is for programmer error and impossible states only; recovering from a panic to convert it into an error is a web-framework concern, not an application one.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A complete service: an HTTP handler with a body limit and strict JSON, wrapped in a server with timeouts and graceful shutdown. This is the shape most Go services should start from.</p>
+<pre><code>package main
+
+import (
+	&quot;context&quot;
+	&quot;encoding/json&quot;
+	&quot;errors&quot;
+	&quot;fmt&quot;
+	&quot;log/slog&quot;
+	&quot;net/http&quot;
+	&quot;os&quot;
+	&quot;os/signal&quot;
+	&quot;syscall&quot;
+	&quot;time&quot;
+)
+
+type createReq struct {
+	SKU string `json:&quot;sku&quot;`
+	Qty int    `json:&quot;qty&quot;`
+}
+
+func createHandler(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1&lt;&lt;20)
+
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
+
+	var req createReq
+	if err := dec.Decode(&amp;req); err != nil {
+		http.Error(w, &quot;bad request&quot;, http.StatusBadRequest)
+		return
+	}
+	if req.SKU == &quot;&quot; || req.Qty &lt;= 0 {
+		http.Error(w, &quot;sku and qty are required&quot;, http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(map[string]any{&quot;sku&quot;: req.SKU, &quot;qty&quot;: req.Qty})
+}
+
+func run() error {
+	mux := http.NewServeMux()
+	mux.HandleFunc(&quot;POST /orders&quot;, createHandler)
+	mux.HandleFunc(&quot;GET /healthz&quot;, func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})
+
+	srv := &amp;http.Server{
+		Addr:              &quot;:8080&quot;,
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	errCh := make(chan error, 1)
+	go func() { errCh &lt;- srv.ListenAndServe() }()
+
+	select {
+	case err := &lt;-errCh:
+		if !errors.Is(err, http.ErrServerClosed) {
+			return fmt.Errorf(&quot;listen: %w&quot;, err)
+		}
+		return nil
+	case &lt;-ctx.Done():
+	}
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		return fmt.Errorf(&quot;shutdown: %w&quot;, err)
+	}
+	return nil
+}
+
+func main() {
+	if err := run(); err != nil {
+		slog.Error(&quot;fatal&quot;, &quot;err&quot;, err)
+		os.Exit(1)
+	}
+}</code></pre>
+<p>Tests, a benchmark and a fuzz target for a pure function — the three things <code>go test</code> does that most languages need three tools for:</p>
+<pre><code>package agg_test
+
+import (
+	&quot;testing&quot;
+
+	&quot;example.com/myapp/internal/agg&quot;
+)
+
+func TestSum(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		in   []int
+		want int
+	}{
+		{name: &quot;empty&quot;, in: nil, want: 0},
+		{name: &quot;single&quot;, in: []int{4}, want: 4},
+		{name: &quot;negatives&quot;, in: []int{-1, 1, 2}, want: 2},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			if got := agg.Sum(tc.in); got != tc.want {
+				t.Fatalf(&quot;Sum(%v) = %d, want %d&quot;, tc.in, got, tc.want)
+			}
+		})
+	}
+}
+
+func FuzzSum(f *testing.F) {
+	f.Add(1, 2)
+	f.Fuzz(func(t *testing.T, a, b int) {
+		if got := agg.Sum([]int{a, b}); got != a+b {
+			t.Fatalf(&quot;Sum(%d, %d) = %d, want %d&quot;, a, b, got, a+b)
+		}
+	})
+}
+
+func BenchmarkSum(b *testing.B) {
+	xs := make([]int, 1024)
+	b.ReportAllocs()
+	for b.Loop() { // Go 1.24+: timing and allocations per iteration, no b.N juggling
+		agg.Sum(xs)
+	}
+}</code></pre>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>go test</code> is the runner, and it covers unit tests, benchmarks, fuzz targets and examples. Coverage is per-package, <code>-race</code> is a real detector (not a heuristic), and <code>-shuffle=on</code> randomises test order to expose shared state.</p>
+<pre><code>go vet ./...
+gofmt -l . | tee /tmp/fmt.txt &amp;&amp; test ! -s /tmp/fmt.txt
+staticcheck ./...
+go test -race -shuffle=on -count=1 -coverprofile=cover.out ./...
+go tool cover -func=cover.out | tail -1
+govulncheck ./...</code></pre>
+<pre><code>name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          check-latest: true
+      - run: go mod verify
+      - run: go vet ./...
+      - run: go test -race -shuffle=on -count=1 ./...
+      - run: go build -trimpath ./...</code></pre>
+<p>Two CI details worth the keystrokes. <code>go-version-file: go.mod</code> keeps the toolchain in one place, so the workflow cannot drift from the module&#x27;s <code>go</code> directive. And <code>-count=1</code> disables the test cache; without it a &quot;passing&quot; job can be replaying a cached result from before the change under test.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Ignored error</td><td><code>nil</code> value used later, panic or silent bad data</td><td>check every <code>err</code>; <code>errcheck</code>/golangci-lint catches the rest</td></tr><tr><td>Nil map write</td><td><code>panic: assignment to entry in nil map</code></td><td><code>make(map[K]V)</code> or a struct literal with a map</td></tr><tr><td>Unsynchronised map access</td><td><code>fatal error: concurrent map writes</code></td><td>mutex around the map, or <code>sync.Map</code> for read-mostly keys</td></tr><tr><td>Goroutine leak</td><td>RSS climbs, shutdown hangs, goroutine count only grows</td><td>context + WaitGroup, close channels, <code>goroutineleak</code> profile</td></tr><tr><td><code>defer</code> inside a loop</td><td>file descriptors or connections exhausted under load</td><td>wrap the body in a function, or close explicitly</td></tr><tr><td>Nil pointer dereference</td><td><code>invalid memory address</code> at a small offset like <code>0x18</code></td><td>check the pointer; never ignore the error that should have set it</td></tr><tr><td>Typed nil in an interface</td><td><code>x != nil</code> is true, then the method call panics</td><td>return an untyped <code>nil</code>, not <code>(*T)(nil)</code></td></tr><tr><td>Slice aliasing</td><td>two &quot;independent&quot; slices mutate each other</td><td><code>slices.Clone</code>, or copy at the boundary</td></tr><tr><td>Unbuffered channel with no receiver</td><td><code>all goroutines are asleep - deadlock!</code></td><td>ensure the receiver exists before sending, or buffer</td></tr><tr><td>Sending on a closed channel</td><td><code>panic: send on closed channel</code></td><td>only the owner closes, and only after all senders finish</td></tr><tr><td>Loop variable capture</td><td>all closures see the last value (pre-1.22 only)</td><td>upgrade to 1.22+, or shadow <code>v := v</code></td></tr><tr><td>Float for money</td><td>rounding drift in totals and invoices</td><td>integer minor units, or a decimal library</td></tr><tr><td>Missing <code>http.Server</code> timeouts</td><td>connections pile up, Slowloris takes the process down</td><td>set <code>ReadHeaderTimeout</code>, <code>ReadTimeout</code>, <code>WriteTimeout</code>, <code>IdleTimeout</code></td></tr><tr><td>Unbounded request body</td><td>memory spike, OOM on one request</td><td><code>http.MaxBytesReader</code>, <code>io.LimitReader</code></td></tr><tr><td>Shadowed <code>err</code></td><td>a check that can never fire</td><td>avoid <code>:=</code> when an <code>err</code> is already in scope; enable shadow checking</td></tr><tr><td><code>time.Now()</code> in domain code</td><td>flaky tests, untestable expiry logic</td><td>inject a clock interface</td></tr><tr><td>Interface boxing in a hot loop</td><td>allocations that pprof attributes to <code>convT</code></td><td>use concrete types or generics in the hot path</td></tr><tr><td><code>context</code> ignored after cancellation</td><td>work continues after the client left</td><td>check <code>ctx.Err()</code> in loops, pass <code>ctx</code> to every call</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Ignored error</td><td><code>nil</code> value used later, panic or silent bad data</td><td>Check every <code>err</code>; <code>errcheck</code>/golangci-lint catches the rest</td></tr><tr><td>Nil map write</td><td><code>panic: assignment to entry in nil map</code></td><td><code>make(map[K]V)</code> or a struct literal with a map</td></tr><tr><td>Unsynchronised map access</td><td><code>fatal error: concurrent map writes</code></td><td>Mutex around the map, or <code>sync.Map</code> for read-mostly keys</td></tr><tr><td>Goroutine leak</td><td>RSS climbs, shutdown hangs, goroutine count only grows</td><td>Context + WaitGroup, close channels, the <code>goroutineleak</code> profile</td></tr><tr><td><code>defer</code> inside a loop</td><td>File descriptors or connections exhausted under load</td><td>Wrap the body in a function, or close explicitly</td></tr><tr><td>Nil pointer dereference</td><td><code>invalid memory address</code> at a small offset like <code>0x18</code></td><td>Check the pointer; never ignore the error that should have set it</td></tr><tr><td>Typed nil in an interface</td><td><code>x != nil</code> is true, then the method call panics</td><td>Return an untyped <code>nil</code>, not <code>(*T)(nil)</code></td></tr><tr><td>Slice aliasing</td><td>Two &quot;independent&quot; slices mutate each other</td><td><code>slices.Clone</code>, or copy at the boundary</td></tr><tr><td>Unbuffered channel with no receiver</td><td><code>all goroutines are asleep - deadlock!</code></td><td>Ensure the receiver exists before sending, or buffer</td></tr><tr><td>Loop variable capture</td><td>All closures see the last value (pre-1.22 only)</td><td>Upgrade to 1.22+, or shadow <code>v := v</code></td></tr><tr><td>Float for money</td><td>Rounding drift in totals and invoices</td><td>Integer minor units, or a decimal library</td></tr><tr><td>Missing <code>http.Server</code> timeouts</td><td>Connections pile up, Slowloris takes the process down</td><td>Set <code>ReadHeaderTimeout</code>, <code>ReadTimeout</code>, <code>WriteTimeout</code>, <code>IdleTimeout</code></td></tr><tr><td>Unbounded request body</td><td>Memory spike, OOM on one request</td><td><code>http.MaxBytesReader</code>, <code>io.LimitReader</code></td></tr><tr><td><code>time.Now()</code> in domain code</td><td>Flaky tests, untestable expiry logic</td><td>Inject a clock interface</td></tr><tr><td>Interface boxing in a hot loop</td><td>Allocations that pprof attributes to <code>convT</code></td><td>Use concrete types or generics in the hot path</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach with Delve: <code>dlv debug ./cmd/myapp -- -config x.yaml</code> compiles with debug info and drops you at a <code>(dlv)</code> prompt; <code>dlv attach &lt;pid&gt;</code> for a running process, <code>dlv test ./pkg</code> for a test binary, and <code>dlv exec ./bin/app</code> for a prebuilt one. In the prompt, <code>b internal/parse.Parse</code>, <code>c</code>, <code>n</code>, <code>s</code>, <code>p err</code>, <code>goroutines</code>, <code>goroutine 12 bt</code>, <code>frame 3 locals</code>, <code>on 42 print x</code> are the commands you will actually use; <code>goroutines -u</code> shows only user goroutines, which is the fastest way to find the 4,000 stuck request handlers.</p>
-<p>A Go stack trace reads bottom-up: <code>main.main</code> at the bottom, the panic site at the top, one frame per call with <code>file.go:line</code>. The frame line also shows the arguments, which is often the whole bug (<code>foo(0x0)</code> where a pointer was expected). Panics in another goroutine print that goroutine&#x27;s stack, not the current one — always look at which goroutine header (<code>goroutine 47 [chan receive]</code>) precedes the trace. The bracketed state (<code>IO wait</code>, <code>chan send</code>, <code>select</code>, <code>semacquire</code>) is the runtime&#x27;s own diagnosis of what the goroutine was blocked on.</p>
-<ul><li><code>GOTRACEBACK=all</code> prints every goroutine on a panic; <code>GOTRACEBACK=system</code> adds runtime frames when the scheduler itself is the suspect.</li><li><code>go test -race</code> on every run you can afford: data races are invisible otherwise and the report names both conflicting accesses with their creation stacks.</li><li><code>go tool pprof -http=:8080 cpu.out</code>, then look at <code>top</code>, <code>list &lt;func&gt;</code>, and <code>-peek</code>. For heap, <code>-inuse_space</code> versus <code>-alloc_space</code> answers different questions: what is resident now, versus what churns.</li><li><code>go tool trace trace.out</code> for scheduler problems: goroutine analysis, long GC pauses, blocked-on-syscall goroutines. pprof shows hot code, trace shows waiting.</li><li><code>go build -gcflags=&#x27;-m&#x27;</code> tells you which variables escape to the heap; the answer explains most surprising allocation counts.</li><li><code>GODEBUG=gctrace=1,schedtrace=500</code> prints GC cycles and scheduler summaries to stderr, no code change needed.</li><li>Add <code>runtime/pprof</code> or <code>net/http/pprof</code> temporarily and hit <code>/debug/pprof/goroutine?debug=2</code> on a live service: the full dump is usually enough to see a leak&#x27;s shape.</li></ul>
+<p>Attach with Delve: <code>dlv debug ./cmd/myapp -- -config x.yaml</code> compiles with debug info and drops you at a <code>(dlv)</code> prompt; <code>dlv attach &lt;pid&gt;</code> for a running process, <code>dlv test ./pkg</code> for a test binary, <code>dlv exec ./bin/app</code> for a prebuilt one. The commands you will actually use are <code>b internal/parse.Parse</code>, <code>c</code>, <code>n</code>, <code>s</code>, <code>p err</code>, <code>goroutines</code>, <code>goroutine 12 bt</code>, <code>frame 3 locals</code>, <code>on 42 print x</code>; <code>goroutines -u</code> shows only user goroutines, which is the fastest way to find 4,000 stuck request handlers.</p>
+<p>A Go stack trace reads bottom-up: <code>main.main</code> at the bottom, the panic site at the top, one frame per call with <code>file.go:line</code>. The frame line also shows the arguments, which is often the whole bug (<code>foo(0x0)</code> where a pointer was expected). A panic in another goroutine prints that goroutine&#x27;s stack, not the current one — always look at the <code>goroutine 47 [chan receive]</code> header that precedes the trace. The bracketed state (<code>IO wait</code>, <code>chan send</code>, <code>select</code>, <code>semacquire</code>) is the runtime&#x27;s own diagnosis of what the goroutine was blocked on.</p>
+<ul><li><code>GOTRACEBACK=all</code> prints every goroutine on a panic; <code>GOTRACEBACK=system</code> adds runtime frames when the scheduler itself is the suspect.</li><li><code>go test -race</code> on every run you can afford: data races are invisible otherwise, and the report names both conflicting accesses with their creation stacks.</li><li><code>go tool pprof -http=:8080 cpu.out</code>, then <code>top</code>, <code>list &lt;func&gt;</code> and <code>-peek</code>. For heap, <code>-inuse_space</code> versus <code>-alloc_space</code> answers different questions: what is resident now, versus what churns.</li><li><code>go tool trace trace.out</code> for scheduler problems: goroutine analysis, long GC pauses, goroutines blocked on syscalls. pprof shows hot code; trace shows waiting.</li><li><code>go build -gcflags=&#x27;-m&#x27;</code> reports which variables escape to the heap, which explains most surprising allocation counts.</li><li><code>GODEBUG=gctrace=1,schedtrace=500</code> prints GC cycles and scheduler summaries to stderr with no code change.</li><li><code>/debug/pprof/goroutine?debug=2</code> on a live service gives a full dump, usually enough to see a leak&#x27;s shape. Since 1.27 there is also <code>/debug/pprof/goroutineleak</code>, which reports goroutines blocked on a primitive that nothing runnable can unblock.</li></ul>
 <p>Three tells that identify the usual culprit:</p>
-<ul><li>A panic at a small address (<code>0x0</code>, <code>0x8</code>, <code>0x18</code>) with a short stack means a nil pointer whose field was read; the bug is one frame above the panic, in whatever returned the pointer without checking the error.</li><li><code>all goroutines are asleep - deadlock!</code> with every goroutine parked on <code>chan send</code> or <code>chan receive</code> means the pairing is wrong, not the data: a receiver that exited early on an error, or a producer that sends before anyone subscribes.</li><li>A traceback that ends in <code>net/http.(*conn).serve</code> with thousands of identical <code>select</code> frames, plus rising RSS, means handlers are blocked on a downstream call with no timeout — look for a missing <code>context.WithTimeout</code> before the fan-out.</li></ul>
+<ul><li>A panic at a small address (<code>0x0</code>, <code>0x8</code>, <code>0x18</code>) with a short stack means a nil pointer whose field was read; the bug is one frame above, in whatever returned the pointer without checking the error.</li><li><code>all goroutines are asleep - deadlock!</code> with every goroutine parked on <code>chan send</code> or <code>chan receive</code> means the pairing is wrong, not the data: a receiver that exited early on an error, or a producer that sends before anyone subscribes.</li><li>A traceback that ends in <code>net/http.(*conn).serve</code> with thousands of identical <code>select</code> frames, plus rising RSS, means handlers are blocked on a downstream call with no timeout — look for a missing <code>context.WithTimeout</code> before the fan-out.</li></ul>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>declared and not used: x</code></td><td>a local is assigned and never read</td><td>use it, or replace with <code>_</code></td></tr><tr><td><code>undefined: X</code></td><td>symbol is not in scope, not exported, or the import is missing</td><td>check capitalisation, import path, and build tags</td></tr><tr><td><code>import cycle not allowed</code></td><td>two packages import each other</td><td>move the shared type into a third package or invert with an interface</td></tr><tr><td><code>cannot use x (variable of type A) as B value</code></td><td>real type mismatch, often <code>int</code> vs <code>int64</code> or pointer vs value</td><td>convert explicitly: <code>B(x)</code>, <code>&amp;x</code></td></tr><tr><td><code>missing return</code></td><td>a branch of the function does not return a value</td><td>add the return, usually after a <code>switch</code> without <code>default</code></td></tr><tr><td><code>missing go.sum entry for module</code></td><td>dependency graph changed without updating checksums</td><td><code>go mod tidy</code>, then rebuild</td></tr><tr><td><code>build constraints exclude all Go files in ...</code></td><td>wrong <code>GOOS</code>/<code>GOARCH</code> or tags for this package</td><td>set the right pair or pass <code>-tags</code></td></tr><tr><td><code>panic: assignment to entry in nil map</code></td><td>map declared but never made</td><td><code>make(map[K]V)</code> before the first write</td></tr><tr><td><code>fatal error: concurrent map writes</code></td><td>two goroutines wrote the same map</td><td>add a mutex or use <code>sync.Map</code>; run <code>-race</code> to find both sites</td></tr><tr><td><code>fatal error: all goroutines are asleep - deadlock!</code></td><td>every goroutine is blocked forever</td><td>find the unpaired send/receive; check for a channel nobody closes</td></tr><tr><td><code>panic: interface conversion: interface {} is nil, not string</code></td><td>type assertion on a missing or null value</td><td>use the comma-ok form: <code>v, ok := x.(string)</code></td></tr><tr><td><code>http: superfluous response.WriteHeader call</code></td><td>handler wrote the header twice, or wrote body first</td><td>write the header once, before any body bytes</td></tr><tr><td><code>context deadline exceeded</code></td><td>a downstream call ran past its deadline</td><td>check which call lacks a timeout; do not retry blindly inside the deadline</td></tr><tr><td><code>write: broken pipe</code> / <code>connection reset by peer</code></td><td>the client went away mid-write</td><td>treat as normal for streaming handlers; do not log as an error at error level</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>declared and not used: x</code></td><td>A local is assigned and never read</td><td>Use it, or replace with <code>_</code></td></tr><tr><td><code>undefined: X</code></td><td>Symbol is not in scope, not exported, or the import is missing</td><td>Check capitalisation, import path, and build tags</td></tr><tr><td><code>import cycle not allowed</code></td><td>Two packages import each other</td><td>Move the shared type into a third package, or invert with an interface</td></tr><tr><td><code>cannot use x (variable of type A) as B value</code></td><td>Real type mismatch, often <code>int</code> vs <code>int64</code> or pointer vs value</td><td>Convert explicitly: <code>B(x)</code>, <code>&amp;x</code></td></tr><tr><td><code>missing go.sum entry for module</code></td><td>The dependency graph changed without updating checksums</td><td><code>go mod tidy</code>, then rebuild</td></tr><tr><td><code>panic: assignment to entry in nil map</code></td><td>Map declared but never made</td><td><code>make(map[K]V)</code> before the first write</td></tr><tr><td><code>fatal error: concurrent map writes</code></td><td>Two goroutines wrote the same map</td><td>Add a mutex or use <code>sync.Map</code>; run <code>-race</code> to find both sites</td></tr><tr><td><code>fatal error: all goroutines are asleep - deadlock!</code></td><td>Every goroutine is blocked forever</td><td>Find the unpaired send/receive; check for a channel nobody closes</td></tr><tr><td><code>panic: interface conversion: interface {} is nil, not string</code></td><td>Type assertion on a missing or null value</td><td>Use the comma-ok form: <code>v, ok := x.(string)</code></td></tr><tr><td><code>http: superfluous response.WriteHeader call</code></td><td>The handler wrote the header twice, or wrote the body first</td><td>Write the header once, before any body bytes</td></tr><tr><td><code>context deadline exceeded</code></td><td>A downstream call ran past its deadline</td><td>Find the call without a timeout; do not retry blindly inside the deadline</td></tr><tr><td><code>write: broken pipe</code> / <code>connection reset by peer</code></td><td>The client went away mid-write</td><td>Normal for streaming handlers; do not log at error level</td></tr><tr><td><code>go.mod file indicates go 1.27, but maximum version supported by tidy is 1.26</code></td><td>The local toolchain is older than the directive</td><td>Upgrade Go, or lower the directive — do not hand-edit <code>go.sum</code></td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>The cost is almost always allocation count and blocking, not CPU instructions. First measure with <code>go test -bench=. -benchmem</code> for a microbenchmark, and <code>go tool pprof</code> on a CPU profile of the real workload; the heap profile (<code>-alloc_space</code>) tells you what churns and <code>-inuse_space</code> what is resident. Look at the GC line from <code>GODEBUG=gctrace=1</code> to see whether collection is even a factor before optimising around it.</p>
-<ol><li>Cut allocations in the hot path: preallocate with capacity, reuse buffers, <code>strings.Builder</code> instead of <code>+=</code>, <code>strconv</code> and <code>append</code> instead of <code>fmt.Sprintf</code>, <code>sync.Pool</code> for per-request scratch buffers.</li><li>Buffer I/O: <code>bufio.Scanner</code>/<code>bufio.Writer</code> around files and sockets, and one JSON <code>Encoder</code> per response rather than repeated <code>Marshal</code> into temporary slices.</li><li>Fix the N+1 pattern: batch the query, or use <code>errgroup</code> with a bounded concurrency so latency is one round trip plus fan-out instead of N sequential trips.</li><li>Size the pools: <code>db.SetMaxOpenConns</code>, <code>SetMaxIdleConns</code>, <code>SetConnMaxLifetime</code>, and <code>http.Transport.MaxIdleConnsPerHost</code>. Defaults under-utilise or thrash depending on the workload.</li><li>Reduce pointer chasing: a <code>[]T</code> of values is faster to iterate and cheaper for the GC than <code>[]*T</code>; sort and iterate on the value slice, index into the pointer slice only when needed.</li><li>Stop copying large structs by value in hot signatures and stop returning interfaces from hot functions; both are visible as <code>memmove</code> and <code>convT</code> in the profile.</li><li>Tune concurrency to the machine, not to a constant: <code>GOMAXPROCS</code> is container-aware since 1.25, so remove hardcoded values and bound worker pools instead of spawning per item.</li></ol>
-<p>The common waste of time is micro-optimising string building or <code>fmt</code> calls that the profile shows at 2%, while 70% of the request is spent waiting on the database or on JSON decode of a payload nobody needs. Read the profile&#x27;s flat percentages before touching code, and delete work (unused fields, extra round trips, redundant validation) before making work faster.</p>
+<p>The cost is almost always allocation count and blocking, not CPU instructions. Measure with <code>go test -bench=. -benchmem</code> for a microbenchmark and <code>go tool pprof</code> on a CPU profile of the real workload; the heap profile (<code>-alloc_space</code>) tells you what churns, <code>-inuse_space</code> what is resident. Check the GC line from <code>GODEBUG=gctrace=1</code> before optimising around collection at all.</p>
+<ol><li>Cut allocations in the hot path: preallocate with capacity, reuse buffers, <code>strings.Builder</code> instead of <code>+=</code>, <code>strconv</code> and <code>append</code> instead of <code>fmt.Sprintf</code>, <code>sync.Pool</code> for per-request scratch buffers.</li><li>Buffer I/O: <code>bufio.Scanner</code>/<code>bufio.Writer</code> around files and sockets, and one JSON <code>Encoder</code> per response rather than repeated <code>Marshal</code> into temporary slices.</li><li>Fix the N+1 pattern: batch the query, or use <code>errgroup</code> with bounded concurrency so latency is one round trip plus fan-out instead of N sequential trips.</li><li>Size the pools: <code>db.SetMaxOpenConns</code>, <code>SetMaxIdleConns</code>, <code>SetConnMaxLifetime</code>, and <code>http.Transport.MaxIdleConnsPerHost</code>. The defaults under-utilise or thrash depending on the workload.</li><li>Reduce pointer chasing: a <code>[]T</code> of values iterates faster and costs the GC less than <code>[]*T</code>; sort and iterate on the value slice, index into the pointer slice only when needed.</li><li>Tune concurrency to the machine: <code>GOMAXPROCS</code> is container-aware since 1.25, so remove hardcoded values and bound worker pools instead of spawning per item.</li></ol>
+<p>The common waste of time is micro-optimising string building or <code>fmt</code> calls that the profile shows at 2%, while 70% of the request is waiting on the database or decoding a payload nobody needs. Read the flat percentages before touching code, and delete work — unused fields, extra round trips, redundant validation — before making work faster.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>No sum types.</strong> Modelling &quot;one of these three&quot; means an interface, a struct with a kind tag and unenforced invariants, or generated code. Every serious Go codebase reinvents this, and every version is slightly wrong.</li><li><strong>Error verbosity.</strong> A five-step operation is five <code>if err != nil</code> blocks, and the error text is your only structured channel unless you define typed errors for everything. <code>%w</code> gives a chain but not a tree; <code>errors.Join</code> gives a tree but no ordering.</li><li><strong>Generics do not reach the places that need them.</strong> No generic methods before 1.27, no type-parameterised struct fields with per-instance methods, no way to express a field constraint. Libraries that would be generic in other languages use <code>any</code> plus reflection, and reflection is slow and untyped.</li><li><strong>GC ceiling for allocation-heavy workloads.</strong> Green Tea reduced the cost but did not remove it; services that allocate per request still trade throughput for latency, and <code>GOGC</code>/<code>GOMEMLIMIT</code> tuning becomes a production concern.</li><li><strong>Nil is overloaded.</strong> <code>nil</code> pointer, <code>nil</code> slice, <code>nil</code> map, <code>nil</code> channel, <code>nil</code> interface, <code>nil</code> func — six behaviours, one keyword, and the typed-nil-in-interface trap that survives code review.</li><li><strong>Dependency graph drift.</strong> <code>go.sum</code> grows with the transitive graph, and a single indirect bump can change behaviour through a <code>GODEBUG</code> default or a transitive major version. <code>go mod graph</code> and <code>go mod why</code> are the tools nobody runs until an incident.</li><li><strong>Monorepos and <code>internal/</code>.</strong> The module boundary is the unit of versioning, so a monorepo with several modules needs <code>replace</code> directives or a versioning discipline, and neither is pleasant.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li>SQL built by concatenation is the classic breach: use <code>db.QueryContext(ctx, &quot;... WHERE id = $1&quot;, id)</code> placeholders, and never <code>fmt.Sprintf</code> into SQL even for <code>ORDER BY</code> (whitelist the column names instead).</li><li>Rendering user data with <code>text/template</code> into HTML is an XSS hole; use <code>html/template</code>, which escapes by context. The two packages have near-identical APIs, which is exactly why this gets shipped.</li><li><code>exec.Command(&quot;sh&quot;, &quot;-c&quot;, userInput)</code> is command injection. Pass arguments as a slice, never through a shell, and validate the binary path if it is configurable.</li><li>Path traversal: joining a user-supplied path with <code>filepath.Join</code> and serving it lets <code>../</code> escape the root. Use <code>os.Root</code> (1.24+) or resolve and verify the prefix, and never serve <code>http.Dir</code> over an unvalidated path.</li><li>Weak crypto defaults cause real breaches: <code>math/rand</code> for tokens, session ids or reset codes is predictable (use <code>crypto/rand</code>; <code>math/rand/v2</code> is still not cryptographic), and <code>tls.Config{InsecureSkipVerify: true}</code> outside a test disables certificate validation entirely — add your private CA to <code>RootCAs</code> instead.</li><li>An <code>http.Server</code> with no timeouts, plus <code>io.ReadAll(r.Body)</code> with no limit, is a one-request denial of service. Set timeouts and wrap the body in <code>http.MaxBytesReader</code>.</li><li>SSRF: passing a user-supplied URL to <code>http.Get</code> reaches internal metadata endpoints and admin ports. Restrict scheme and host against an allowlist, and block link-local ranges after DNS resolution.</li><li>Run <code>govulncheck ./...</code> in CI and keep the <code>go</code> directive current: most Go CVEs are fixed in the standard library and only arrive by upgrading the toolchain.</li></ul>
+<ul><li><strong>SQL built by concatenation</strong> is the classic breach: use <code>db.QueryContext(ctx, &quot;... WHERE id = $1&quot;, id)</code> placeholders, and never <code>fmt.Sprintf</code> into SQL even for <code>ORDER BY</code> (whitelist the column names instead).</li><li><strong>Rendering user data with <code>text/template</code> into HTML</strong> is an XSS hole; use <code>html/template</code>, which escapes by context. The two packages have near-identical APIs, which is exactly why this gets shipped.</li><li><strong><code>exec.Command(&quot;sh&quot;, &quot;-c&quot;, userInput)</code></strong> is command injection. Pass arguments as a slice, never through a shell, and validate the binary path if it is configurable.</li><li><strong>Path traversal:</strong> joining a user-supplied path and serving it lets <code>../</code> escape the root. Use <code>os.Root</code> (1.24+) or resolve and verify the prefix, and never serve <code>http.Dir</code> over an unvalidated path.</li><li><strong>Weak crypto defaults</strong> cause real breaches: <code>math/rand</code> for tokens, session ids or reset codes is predictable (<code>math/rand/v2</code> is still not cryptographic — use <code>crypto/rand</code>), and <code>tls.Config{InsecureSkipVerify: true}</code> outside a test disables certificate validation entirely; add your private CA to <code>RootCAs</code> instead.</li><li><strong>An <code>http.Server</code> with no timeouts plus <code>io.ReadAll(r.Body)</code> with no limit</strong> is a one-request denial of service. Set timeouts and wrap the body in <code>http.MaxBytesReader</code>.</li><li><strong>SSRF:</strong> passing a user-supplied URL to <code>http.Get</code> reaches internal metadata endpoints and admin ports. Restrict scheme and host against an allowlist, and block link-local ranges after DNS resolution.</li><li><strong>Run <code>govulncheck ./...</code> in CI and keep the <code>go</code> directive current</strong>: most Go CVEs are fixed in the standard library and only arrive by upgrading the toolchain.</li></ul>
+<h2 id="interop-and-cgo">Interop and cgo</h2>
+<ul><li><strong>Calling C.</strong> <code>import &quot;C&quot;</code> with a preamble comment, then <code>C.foo(...)</code>. It works, and it costs: every cgo call crosses into the C stack, the binary needs a C toolchain, <code>CGO_ENABLED=0</code> stops compiling, and cross-compilation becomes painful. Go 1.26 cut the baseline cgo call overhead by roughly 30%, which makes it viable in more places, not free.</li><li><strong>The rule of thumb.</strong> cgo for a thin wrapper over an unavoidable C library (SQLite, a vendor SDK, a GPU driver). Anything else — a pure-Go parser, a reimplementation of a crypto primitive — is worth the effort, because a cgo dependency pins your build environment.</li><li><strong>Passing memory across the boundary.</strong> A Go pointer may not be stored in C memory, and a C pointer may not be kept after the call unless it came from C allocation. Use <code>C.CString</code>/<code>C.free</code>, <code>C.malloc</code> with <code>runtime.KeepAlive</code>, and <code>unsafe.Slice</code> deliberately.</li><li><strong>Calling Go from C</strong> uses <code>//export</code> with <code>c-shared</code> build mode; the entry point must be in <code>package main</code>, and callbacks need a registry because C cannot hold a Go function value.</li><li><strong>WebAssembly.</strong> <code>GOOS=js GOARCH=wasm</code> produces a <code>.wasm</code> with <code>syscall/js</code> for the DOM bridge; <code>GOOS=wasip1 GOARCH=wasm</code> targets WASI for server-side sandboxes. Both are real, and both have gaps — goroutines map onto a single-threaded event loop on <code>js/wasm</code>.</li><li><strong>Assembly.</strong> A <code>.s</code> file in a package plus a Go declaration with no body (<code>func add(x, y uint64) uint64</code>) gives you ABI0 assembly; the standard library uses it for crypto primitives, and almost nobody else should.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every returned error is checked, wrapped with <code>%w</code>, and either handled or propagated; no <code>_ = err</code>.</li><li>Every goroutine has a documented owner, a <code>ctx</code>, and a path that ends it; <code>-race</code> is clean.</li><li>No writes to a shared map without a lock; no <code>defer</code> inside a loop.</li><li><code>ctx</code> is the first parameter and is passed to every downstream call that accepts one.</li><li>Interfaces are small and declared at the consumer; no interface with more than three methods without a reason.</li><li>Slices and maps are preallocated where the size is known, and no sub-slice of a large buffer escapes.</li><li>Exported identifiers have doc comments starting with the name; unexported helpers stay unexported.</li><li>Tests cover the error branch and use <code>t.Run</code>; no <code>time.Sleep</code> in place of synchronisation.</li><li><code>gofmt -l .</code> is empty, <code>go vet</code> and staticcheck are clean, <code>govulncheck</code> reports nothing new.</li><li>Server code sets timeouts and body limits; clients set timeouts and reuse a <code>Transport</code>.</li><li>No <code>fmt.Sprintf</code> building SQL, HTML, shell commands or file paths from user input.</li><li><code>go.mod</code> <code>go</code> directive matches the toolchain used to build, and <code>go.sum</code> is committed and tidy.</li></ol>
+<ol><li>Every returned error is checked, wrapped with <code>%w</code>, and either handled or propagated; no <code>_ = err</code>.</li><li>Every goroutine has a documented owner, a <code>ctx</code>, and a path that ends it; <code>-race</code> is clean.</li><li>No writes to a shared map without a lock; no <code>defer</code> inside a loop.</li><li><code>ctx</code> is the first parameter and is passed to every downstream call that accepts one.</li><li>Interfaces are small and declared at the consumer; no interface with more than three methods without a reason.</li><li>Slices and maps are preallocated where the size is known, and no sub-slice of a large buffer escapes.</li><li>Exported identifiers have doc comments starting with the name; unexported helpers stay unexported.</li><li>Tests cover the error branch and use <code>t.Run</code>; no <code>time.Sleep</code> in place of synchronisation.</li><li><code>gofmt -l .</code> is empty, <code>go vet</code> and staticcheck are clean, <code>govulncheck</code> reports nothing new.</li><li>Server code sets timeouts and body limits; clients set timeouts and reuse a <code>Transport</code>.</li><li>No <code>fmt.Sprintf</code> building SQL, HTML, shell commands or file paths from user input.</li><li><code>go.mod</code>&#x27;s <code>go</code> directive matches the toolchain used to build, and <code>go.sum</code> is committed and tidy.</li><li>Generic code is used where the algorithm is type-independent, not to build a framework; hot paths still use concrete types.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://go.dev/doc/">https://go.dev/doc/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://go.dev/ref/spec">The Go Programming Language specification</a></li><li><a href="https://go.dev/doc/">Go documentation</a></li><li><a href="https://go.dev/doc/devel/release">Go release history</a></li><li><a href="https://go.dev/doc/go1.27">Go 1.27 release notes</a></li><li><a href="https://go.dev/doc/go1.26">Go 1.26 release notes</a></li><li><a href="https://go.dev/blog/">The Go blog</a></li><li><a href="https://pkg.go.dev/std">Standard library package index</a></li><li><a href="https://pkg.go.dev/cmd/go">The go command</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#generics-and-error-handling-honestly">Generics and error handling, honestly</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#interop-and-cgo">Interop and cgo</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="gleam.html">← Gleam</a><a class="next" href="groovy-gradle.html">Groovy / Gradle →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="gleam.html">← Gleam</a><a class="next" href="groovy-gradle.html">Groovy / Gradle →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

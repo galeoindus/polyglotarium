@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contributing · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
 <meta property="og:title" content="Contributing · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/" class="on">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -39,8 +40,8 @@
 <pre><code>python3 tools/check.py</code></pre>
 <p>That runs the tests, builds the site, parses the rule grammar and scans this repository&#x27;s own code with the rules it ships. A high-severity finding fails the build.</p>
 <h2 id="editing-a-language-reference">Editing a language reference</h2>
-<p>Every file in <code>skills/coding-master/references/languages/</code> follows the same eleven sections, in this order:</p>
-<ol><li><code>## Poster</code> — a <code>| Fact | Value |</code> table with eight rows: paradigm and type system, runtime or VM, package and build tool, test runner, linter, formatter, debugger, profiler. Values are concrete, never prose.</li><li><code>## Snapshot</code> — three to six sentences: type system, memory model, concurrency, how it is built and run, what it is used for today.</li><li><code>## Project structure</code> — the canonical layout, plus where beginners put things in the wrong place.</li><li><code>## Toolchain</code> — create, install, build, run, test, lint, format, type-check, package, debug. Only commands that work.</li><li><code>## Idioms that matter</code> — eight to twelve rules, each with its reason.</li><li><code>## Top defects</code> — <code>| Defect | How it shows up | Fix |</code>, twelve to eighteen rows, ordered by how often they bite.</li><li><code>## Debugging</code> — how to attach a debugger, what the trace means, and the three tells that identify the usual culprit.</li><li><code>## Error decoder</code> — <code>| Message | What it means | What to do |</code>, eight to fourteen messages people actually hit.</li><li><code>## Performance</code> — where the cost is, what to measure, the wins in order, and one optimisation that is a waste of time.</li><li><code>## Security</code> — the defects in that language that cause real breaches.</li><li><code>## Review checklist</code> — eight to twelve checks a reviewer can run on a diff in two minutes.</li></ol>
+<p>Every file in <code>skills/coding-master/references/languages/</code> carries these eleven sections, in this order, and may add more of its own after them:</p>
+<ol><li><code>## Poster</code> — a <code>| Fact | Value |</code> table with at least ten rows: paradigm and type system, runtime or VM, package and build tool, test runner, linter, formatter, debugger, profiler. Values are concrete, never prose.</li><li><code>## Snapshot</code> — three to six sentences: type system, memory model, concurrency, how it is built and run, what it is used for today.</li><li><code>## Project structure</code> — the canonical layout, plus where beginners put things in the wrong place.</li><li><code>## Toolchain</code> — create, install, build, run, test, lint, format, type-check, package, debug. Only commands that work.</li><li><code>## Idioms that matter</code> — eight to twelve rules, each with its reason.</li><li><code>## Top defects</code> — <code>| Defect | How it shows up | Fix |</code>, twelve to eighteen rows, ordered by how often they bite.</li><li><code>## Debugging</code> — how to attach a debugger, what the trace means, and the three tells that identify the usual culprit.</li><li><code>## Error decoder</code> — <code>| Message | What it means | What to do |</code>, eight to fourteen messages people actually hit.</li><li><code>## Performance</code> — where the cost is, what to measure, the wins in order, and one optimisation that is a waste of time.</li><li><code>## Security</code> — the defects in that language that cause real breaches.</li><li><code>## Review checklist</code> — eight to twelve checks a reviewer can run on a diff in two minutes.</li></ol>
 <p>Keep the file self-contained: no links to other files in the pack, no HTML, no emoji, no marketing voice. A file that is shorter than two hundred lines is usually missing a section.</p>
 <p>After editing, regenerate the combined file:</p>
 <pre><code>python3 skills/coding-master/scripts/py/cm_bundle.py</code></pre>
@@ -64,15 +65,15 @@ python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/s
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

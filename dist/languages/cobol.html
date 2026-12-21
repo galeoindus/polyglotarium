@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COBOL · Polyglotarium</title>
-<meta name="description" content="COBOL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="COBOL reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="COBOL · Polyglotarium">
-<meta property="og:description" content="COBOL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="COBOL reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,55 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>COBOL</span></nav>
   <h1>COBOL</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/cobol.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cobol.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/cobol.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cobol.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, procedural, paragraph-based; no static types — <code>PIC</code> clauses declare exact storage and decimal scale</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None — native code plus a COBOL runtime library (libcob for GnuCOBOL, LE on z/OS) for I/O, <code>CALL</code> and arithmetic</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>No package manager. <code>cobc</code> + Makefile locally; JCL + ISPF/Endevor/Changeman on z/OS</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None built in. MFUnit (Micro Focus), <code>cobol-unit-test</code>, or a shell harness diffing output against expected</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>cobc -Wall -Wextra</code>; the compiler listing and <code>-std=</code> conformance check on z/OS</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard; <code>cobc -free</code> to move to free format, then editor re-indent</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> on GnuCOBOL; IBM Debug Tool / z/OS Debugger on the mainframe</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf</code> on GnuCOBOL; IBM Performance Analyzer or Strobe, SMF/RMF records on z/OS</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, procedural and paragraph-based, with an optional object model since COBOL 2002. There is no type system in the modern sense: every data item is a <code>PIC</code> clause that fixes storage format, width and implied decimal scale, and the compiler checks almost nothing about compatibility</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None. Native code plus a COBOL runtime library — <code>libcob</code> for GnuCOBOL, Language Environment (LE) on z/OS — that provides file I/O, <code>CALL</code> resolution and decimal arithmetic helpers</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>No package manager. <code>cobc</code> plus a Makefile locally; JCL plus ISPF/Endevor/Changeman or a Git-based pipeline on z/OS</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None built in. MFUnit (Micro Focus), <code>cobol-unit-test</code>, or a shell harness that runs the program and diffs output against golden files</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>cobc -Wall -Wextra</code> and <code>-std=</code> conformance checks; the compiler listing on z/OS, plus vendor analysers</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard. <code>cobc -free</code> to move a program to free format, then an editor re-indent; most shops have a house style guide instead of a tool</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> on GnuCOBOL with <code>-g -debug</code>; IBM Debug Tool or z/OS Debugger on the mainframe with <code>DEBUG=-TEST</code> on the <code>EXEC</code> statement</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf</code> on GnuCOBOL; IBM Performance Analyzer, Strobe, and SMF type 30 records on z/OS</p></strong></div><div class="poster-cell"><span>Current compiler</span><strong><p>GnuCOBOL 3.2, released 28 July 2023, is the current stable release; IBM Enterprise COBOL for z/OS is the mainframe compiler — check the current release and the vendor&#x27;s supported-level matrix before pinning</p></strong></div><div class="poster-cell"><span>Standards</span><strong><p>ISO/IEC 1989, revised in 1985, 2002, 2014 and 2023. GnuCOBOL 3.2 implements substantial parts of COBOL 85, 2002 and 2014 plus X/Open COBOL; check the current edition before claiming conformance</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>GnuCOBOL ships a major release every few years (3.1.2 in December 2020, 3.2 in July 2023) with source compatibility across them. Enterprise COBOL ships with the z/OS release cycle and keeps decades of backward compatibility</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Core banking transaction processing, insurance policy administration, government tax and benefits systems, airline and rail reservation back-ends, payroll, and any batch job measured in millions of records</p></strong></div><div class="poster-cell"><span>Arithmetic</span><strong><p>Decimal and exact by default — <code>COMP-3</code> packed decimal is the money type. Binary floating point exists (<code>COMP-1</code>, <code>COMP-2</code>) and is the wrong choice for money</p></strong></div><div class="poster-cell"><span>Memory</span><strong><p>A static working-storage area plus per-file record areas and an optional <code>LOCAL-STORAGE</code> per invocation. No heap, no garbage collector, so an item keeps its value from the previous <code>CALL</code> unless you clear it</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>One program per transaction (batch step, or a CICS task). There is no in-language threading; parallelism is a property of the scheduler and the transaction monitor</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>COBOL&#x27;s type system is not a type system in the modern sense: every data item is declared as a picture (<code>PIC S9(7)V99 COMP-3</code>) that fixes its storage format, width and implied decimal position, and the compiler checks almost nothing about whether two items are compatible. Arithmetic is decimal and exact by default — no binary floating point in the money path — which is precisely why the language still runs the world&#x27;s banking and insurance cores. Memory is a static working-storage area plus per-file record areas; there is no heap and no garbage collector, so an item holds its value from the previous call unless you clear it. Concurrency is either one program per transaction (batch, CICS) or the mainframe&#x27;s own address-space model; there is no in-language threading. It is compiled by <code>cobc</code> (GnuCOBOL) or IBM Enterprise COBOL into native code and driven either from a shell or from JCL. Today it processes the majority of core banking transactions, insurance policy admin, government tax and benefits systems, and airline and rail reservation back-ends.</p>
+<p>COBOL&#x27;s data model is not a type system: every data item is declared as a picture — <code>PIC S9(7)V99 COMP-3</code> — that fixes its storage format, width and implied decimal position, and the compiler checks almost nothing about whether two items are compatible. Arithmetic is decimal and exact by default, with no binary floating point anywhere in the money path, which is precisely why the language still runs the world&#x27;s banking and insurance cores. <code>V</code> is an <em>implied</em> decimal point and occupies no storage; <code>S</code> is a sign that packed decimal stores in a trailing nibble; <code>COMP-3</code> packs two digits per byte.</p>
+<p>Memory is a static working-storage area plus per-file record areas. There is no heap and no garbage collector, so an item holds its value from the previous invocation unless you clear it — a <code>VALUE</code> clause applies once, at program load, not on every <code>CALL</code>. <code>LOCAL-STORAGE SECTION</code> (COBOL 2002) is the fix and is what new subprograms should use.</p>
+<p>Concurrency is either one program per transaction (a batch step, or a CICS task) or the mainframe&#x27;s own address-space model; there is no in-language threading. It is compiled by <code>cobc</code> (GnuCOBOL) or IBM Enterprise COBOL into native code, and driven either from a shell or from JCL.</p>
+<p>The language rewards a specific discipline: read the copybook, test the file status, size the picture from the domain, round where the business rule rounds, and set <code>RETURN-CODE</code>.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Edition</th><th>What it established</th></tr></thead><tbody><tr><td>COBOL-60 (1959-1960)</td><td>The CODASYL design: English-like <code>DIVISION</code>s, <code>PIC</code> clauses, sequential files. The shape has not changed</td></tr><tr><td>ANSI X3.23-1968 / -1974</td><td>First real standards; <code>SORT</code>, <code>REPORT WRITER</code></td></tr><tr><td>ISO/IEC 1989:1985</td><td>Structured COBOL: scope terminators (<code>END-IF</code>, <code>END-PERFORM</code>), inline <code>PERFORM</code>, <code>EVALUATE</code>, <code>CONTINUE</code>. This is the dialect every mainframe program is written in</td></tr><tr><td>1989 addendum</td><td>Intrinsic functions — <code>FUNCTION CURRENT-DATE</code>, <code>FUNCTION NUMVAL</code>, <code>FUNCTION TRIM</code> — and the <code>FUNCTION</code> keyword</td></tr><tr><td>ISO/IEC 1989:2002</td><td>Object orientation (<code>CLASS</code>, <code>METHOD</code>, <code>INVOKE</code>), <code>LOCAL-STORAGE</code>, <code>RECURSIVE</code>, user-defined functions, <code>COMP-5</code></td></tr><tr><td>ISO/IEC 1989:2014</td><td>Dynamic-capacity tables (<code>OCCURS ... DEPENDING ON</code> with unbounded allocation), <code>FUNCTION-ID</code>, <code>MODULE</code>, better interop with C and Java</td></tr><tr><td>ISO/IEC 1989:2023</td><td>JSON <code>GENERATE</code>/<code>PARSE</code>, asynchronous messaging, mobile and web service support. Check the current edition before targeting it</td></tr><tr><td>GnuCOBOL 1.1 → 3.2</td><td>OpenCOBOL renamed; 3.1.2 (December 2020) added exception handling per 2002/2014 and modern diagnostic messages; 3.2 (July 2023) reworked dialect handling and file I/O, and added a GCOS dialect</td></tr></tbody></table></div>
+<p><code>-std=</code> on <code>cobc</code> selects a dialect and changes more than error messages — GnuCOBOL 3.2&#x27;s release notes warn that dialect defaults for file handling changed, so a program that compiled cleanly on 3.1.2 can behave differently under 3.2 with no source change. And <code>EXIT PARAGRAPH</code>/<code>EXIT PERFORM</code> are COBOL 2002 constructs: a strict COBOL-85 shop needs a restructure instead.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>Free format throughout. Every program has the same four divisions in the same order.</p>
+<pre><code>       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TOUR.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-NAME       PIC X(20) VALUE &quot;ada&quot;.
+       01  WS-COUNT      PIC 9(3)  VALUE ZERO.
+       01  WS-RATE       PIC S9(5)V99 COMP-3 VALUE 12.50.
+       01  WS-FLAG       PIC X VALUE &quot;N&quot;.
+           88  WS-DONE   VALUE &quot;Y&quot;.
+       01  WS-TABLE.
+           05 WS-ROW     OCCURS 3 TIMES.
+              10 WS-KEY  PIC X(4).
+              10 WS-VAL  PIC 9(4).
+       PROCEDURE DIVISION.
+       0000-MAIN.
+           DISPLAY &quot;hello, &quot; WS-NAME
+           PERFORM VARYING WS-COUNT FROM 1 BY 1
+                   UNTIL WS-COUNT &gt; 3
+               MOVE WS-COUNT TO WS-VAL(WS-COUNT)
+           END-PERFORM
+           EVALUATE TRUE
+               WHEN WS-COUNT &gt; 2  DISPLAY &quot;more than two&quot;
+               WHEN OTHER         DISPLAY &quot;two or fewer&quot;
+           END-EVALUATE
+           COMPUTE WS-RATE ROUNDED = WS-RATE * 1.18
+               ON SIZE ERROR DISPLAY &quot;overflow&quot;
+           END-COMPUTE
+           DISPLAY &quot;rate=&quot; WS-RATE
+           SET WS-DONE TO TRUE
+           IF WS-DONE DISPLAY &quot;done&quot; END-IF
+           GOBACK.</code></pre>
+<p>Four things to internalise. <code>PIC 9(3)</code> is three <em>display</em> bytes, one character each, not a binary integer — <code>PIC 9(3) COMP-3</code> is two bytes, and <code>PIC 9(3) COMP</code> is two bytes of binary. Level-88 items are condition names attached to a field, checked by the compiler against their <code>VALUE</code>, so <code>IF WS-DONE</code> cannot be defeated by a typo the way <code>IF WS-FLAG = &quot;Y&quot;</code> can. <code>OCCURS</code> defines a table whose subscripts start at 1, not 0. And <code>GOBACK</code> returns from the program; <code>STOP RUN</code> ends the entire run unit, taking the caller with it.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>payroll/
 ├── src/
@@ -55,7 +99,7 @@
 │   └── expected/          # golden output, diffed by the test script
 ├── bin/                   # cobc output; on z/OS this is the LOAD library
 └── Makefile               # one cobc line per program</code></pre>
-<p>The classic mistake is retyping a record layout in each program instead of <code>COPY</code>ing one copybook: the layouts drift, a field shifts by two bytes, and every amount in the file is read from the wrong offset. The second is test data that does not match the declared <code>RECORD CONTAINS n CHARACTERS</code> — a short record silently pads or truncates and the test passes on data production will never produce. The third is putting a <code>SELECT</code>/<code>FD</code>/<code>FILE STATUS</code> block inline in one program and duplicating it, so the DD name in JCL only matches one of them.</p>
+<p>The classic mistake is retyping a record layout in each program instead of <code>COPY</code>ing one copybook: the layouts drift, a field shifts by two bytes, and every amount in the file is read from the wrong offset. The second is test data that does not match the declared record length — a short record silently pads or truncates and the test passes on data production will never produce. The third is duplicating a <code>SELECT</code>/<code>FD</code>/<code>FILE STATUS</code> block so the DD name in JCL matches only one copy.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create: no scaffold tool — a directory, a copybook dir, and a Makefile
 mkdir -p src copy jcl test/data test/expected bin
@@ -64,7 +108,7 @@ cobc --version
 # build an executable (free format; drop -free for fixed-format columns 8-72)
 cobc -x -free -Wall -Wextra -I copy src/PAYROLL.cbl -o bin/payroll
 
-# build a called subprogram as a loadable module (CALL &#x27;CALCINT&#x27;)
+# build a called subprogram as a loadable module (CALL &quot;CALCINT&quot;)
 cobc -m -free -Wall -Wextra -I copy src/CALCINT.cbl -o bin/CALCINT.so
 
 # copybooks from a directory tree instead of -I
@@ -91,51 +135,235 @@ COB_SET_TRACE=1 ./bin/payroll
 
 # profile
 perf record -g ./bin/payroll &amp;&amp; perf report</code></pre>
+<p><code>-x</code> and <code>-m</code> are not interchangeable: <code>-x</code> produces a program with a <code>main</code>, <code>-m</code> a shared module with no entry point that a <code>CALL &quot;NAME&quot;</code> loads at run time. Built with the wrong one it links fine and fails at the first <code>CALL</code>.</p>
 <p>On z/OS the same build is a JCL job, and the JCL is part of the artefact:</p>
 <pre><code>//PAYRUN  JOB (ACCT),&#x27;PAYROLL RUN&#x27;,CLASS=A,MSGCLASS=X
-//STEP1   EXEC PGM=PAYROLL
+//STEP1   EXEC PGM=PAYROLL,PARM=&#x27;2026-12&#x27;
 //STEPLIB DD DSN=PROD.LOADLIB,DISP=SHR
 //INFILE  DD DSN=PROD.PAYROLL.INPUT,DISP=SHR
 //OUTFILE DD DSN=PROD.PAYROLL.OUTPUT,DISP=(NEW,CATLG,DELETE),
 //            SPACE=(CYL,(10,5),RLSE)</code></pre>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Size every numeric <code>PIC</code> from the domain, and handle <code>ON SIZE ERROR</code>.</strong> Arithmetic that overflows a <code>PIC</code> truncates the high-order digits without any diagnostic; a salary silently becomes a smaller salary and the job ends with <code>RETURN-CODE 0</code>.</li><li><strong>Use <code>COMPUTE ... ROUNDED</code> where the business rule rounds.</strong> Without <code>ROUNDED</code>, excess decimal places are truncated toward zero, so every rounding decision goes the same direction and the ledger drifts by cents per transaction.</li><li><strong>Declare <code>FILE STATUS</code> and test it after every I/O verb.</strong> An ignored status of <code>35</code> (file not found) leaves the record area empty, the loop runs zero times, and the run reports a total of zero as success.</li><li><strong>Use inline <code>PERFORM ... END-PERFORM</code>, never <code>PERFORM para-a THRU para-b</code>.</strong> <code>THRU</code> executes every paragraph in the range, including the one somebody inserted last quarter that now runs once per record.</li><li><strong><code>EVALUATE</code> instead of nested <code>IF</code>, and no <code>GO TO</code> in new code.</strong> Both make the control flow read top to bottom, which is the only defence against a 3000-line procedure division.</li><li><strong>Name conditions with level-88 items.</strong> <code>IF WS-EOF</code> is checked by the compiler against its <code>VALUE</code>; <code>IF WS-EOF-FLAG = &quot;Y&quot;</code> is a string comparison that a typo turns into a permanently false test.</li><li><strong>Keep <code>PROGRAM-ID</code>, division and section headers and paragraph names in Area A (columns 8–11); statements in Area B (12–72).</strong> Fixed-format code outside those columns is either a syntax error or silently truncated at column 72.</li><li><strong><code>GOBACK</code>, not <code>STOP RUN</code>, inside a subprogram.</strong> <code>STOP RUN</code> terminates the entire run unit, taking the caller and every other pending unit with it.</li><li><strong><code>INITIALIZE</code> working storage at the top of a subprogram, or declare it <code>LOCAL-STORAGE</code>.</strong> <code>VALUE</code> clauses apply once at program load; on the second <code>CALL</code> the items hold whatever the first call left.</li><li><strong>Store money as <code>PIC S9(n)V99 COMP-3</code>, never <code>COMP-1</code>/<code>COMP-2</code>.</strong> Packed decimal is exact and is what every downstream copybook, file and report expects; binary floating point reintroduces the rounding error COBOL exists to avoid.</li><li><strong>Compare like with like.</strong> A comparison between a numeric item and an alphanumeric one is performed as an alphanumeric comparison, so <code>9</code> sorts after <code>10</code> and a range test silently accepts the wrong records.</li><li><strong>Set <code>RETURN-CODE</code> to a non-zero value on every failure path.</strong> JCL, the scheduler and the on-call operator only see the step&#x27;s return code; a program that writes an error message and ends normally is a failure nobody notices.</li></ul>
+<ul><li><strong>Size every numeric <code>PIC</code> from the domain, and handle <code>ON SIZE ERROR</code>.</strong> Arithmetic that overflows a <code>PIC</code> truncates the high-order digits with no diagnostic; a salary silently becomes a smaller salary and the job ends with <code>RETURN-CODE 0</code>.</li><li><strong>Use <code>COMPUTE ... ROUNDED</code> where the business rule rounds.</strong> Without <code>ROUNDED</code>, excess decimal places are truncated toward zero, so every rounding decision goes the same direction and the ledger drifts by cents per transaction.</li><li><strong>Declare <code>FILE STATUS</code> and test it after every I/O verb.</strong> An ignored status of <code>35</code> (file not found) leaves the record area empty, the loop runs zero times, and the run reports a total of zero as success.</li><li><strong>Use inline <code>PERFORM ... END-PERFORM</code>, never <code>PERFORM para-a THRU para-b</code>.</strong> <code>THRU</code> executes every paragraph in the range, including the one somebody inserted last quarter that now runs once per record.</li><li><strong><code>EVALUATE</code> instead of nested <code>IF</code>, and no <code>GO TO</code> in new code.</strong> Both make the control flow read top to bottom, which is the only defence against a 3000-line procedure division.</li><li><strong>Name conditions with level-88 items.</strong> <code>IF WS-EOF</code> is checked by the compiler against its <code>VALUE</code>; <code>IF WS-EOF-FLAG = &quot;Y&quot;</code> is a string comparison a typo turns into a permanently false test.</li><li><strong>Keep <code>PROGRAM-ID</code>, division and section headers and paragraph names in Area A (columns 8–11); statements in Area B (12–72).</strong> Fixed-format code outside those columns is either a syntax error or silently truncated at column 72.</li><li><strong><code>GOBACK</code>, not <code>STOP RUN</code>, inside a subprogram.</strong> <code>STOP RUN</code> terminates the entire run unit, taking the caller and every other pending unit with it.</li><li><strong><code>INITIALIZE</code> working storage at the top of a subprogram, or declare it <code>LOCAL-STORAGE</code>.</strong> <code>VALUE</code> clauses apply once at program load; on the second <code>CALL</code> the items hold whatever the first call left.</li><li><strong>Store money as <code>PIC S9(n)V99 COMP-3</code>, never <code>COMP-1</code>/<code>COMP-2</code>.</strong> Packed decimal is exact and is what every downstream copybook, file and report expects; binary floating point reintroduces the rounding error COBOL exists to avoid.</li><li><strong>Compare like with like.</strong> A comparison between a numeric item and an alphanumeric one is performed as an alphanumeric comparison, so <code>9</code> sorts after <code>10</code> and a range test silently accepts the wrong records.</li><li><strong>Set <code>RETURN-CODE</code> to a non-zero value on every failure path.</strong> JCL, the scheduler and the on-call operator only see the step&#x27;s return code; a program that writes an error message and ends normally is a failure nobody notices.</li></ul>
+<p>The idiom that changes a program&#x27;s character, before and after:</p>
+<pre><code>      *&gt; before — THRU runs the paragraph somebody inserted last quarter,
+      *&gt; and the file status is never looked at.
+           PERFORM 1000-OPEN THRU 1000-EXIT
+           PERFORM 2000-PROCESS THRU 2000-EXIT UNTIL WS-EOF.
+
+      *&gt; after — inline PERFORM, explicit terminators, status checked.
+           OPEN INPUT EMP-FILE
+           IF WS-EMP-STATUS NOT = &quot;00&quot;
+               DISPLAY &quot;OPEN failed, status=&quot; WS-EMP-STATUS
+               MOVE 12 TO RETURN-CODE
+               GOBACK
+           END-IF
+           PERFORM UNTIL WS-EOF
+               READ EMP-FILE
+                   AT END SET WS-EOF TO TRUE
+                   NOT AT END PERFORM 2000-PROCESS-RECORD
+               END-READ
+           END-PERFORM
+           CLOSE EMP-FILE.</code></pre>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A complete program: read a fixed-width employee file, compute gross pay, total it, and fail loudly when anything is wrong.</p>
+<pre><code>       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYSUM.
+      *&gt; Read a fixed-width employee file, total gross pay, report.
+      *&gt; cobc -x -free -Wall -Wextra -I copy src/PAYSUM.cbl -o bin/paysum
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT EMP-FILE ASSIGN TO &quot;employees.dat&quot;
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS WS-EMP-STATUS.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  EMP-FILE.
+       01  EMP-RECORD.
+           05 EMP-ID        PIC X(8).
+           05 EMP-NAME      PIC X(20).
+           05 EMP-RATE      PIC 9(5)V99.
+           05 EMP-HOURS     PIC 9(3).
+       WORKING-STORAGE SECTION.
+       01  WS-EMP-STATUS    PIC X(2).
+       01  WS-EOF-FLAG      PIC X VALUE &quot;N&quot;.
+           88  WS-EOF       VALUE &quot;Y&quot;.
+       01  WS-PAY           PIC S9(9)V99 COMP-3.
+       01  WS-TOTAL-PAY     PIC S9(11)V99 COMP-3 VALUE ZERO.
+       01  WS-COUNT         PIC 9(7) COMP-3 VALUE ZERO.
+       01  WS-EDITED-TOTAL  PIC Z(11)9.99-.
+       01  WS-DETAIL.
+           05 WS-D-ID       PIC X(8).
+           05 FILLER        PIC X VALUE SPACE.
+           05 WS-D-NAME     PIC X(20).
+           05 FILLER        PIC X VALUE SPACE.
+           05 WS-D-PAY      PIC Z(8)9.99-.
+       PROCEDURE DIVISION.
+       0000-MAIN.
+           OPEN INPUT EMP-FILE
+           IF WS-EMP-STATUS NOT = &quot;00&quot;
+               DISPLAY &quot;PAYSUM: OPEN failed, status=&quot; WS-EMP-STATUS
+               MOVE 12 TO RETURN-CODE
+               GOBACK
+           END-IF
+           PERFORM UNTIL WS-EOF
+               READ EMP-FILE
+                   AT END SET WS-EOF TO TRUE
+                   NOT AT END PERFORM 2000-PROCESS-RECORD
+               END-READ
+           END-PERFORM
+           CLOSE EMP-FILE
+           MOVE WS-TOTAL-PAY TO WS-EDITED-TOTAL
+           DISPLAY &quot;PAYSUM: records=&quot; WS-COUNT
+                   &quot; total=&quot; WS-EDITED-TOTAL
+           GOBACK.
+       2000-PROCESS-RECORD.
+           IF EMP-RATE IS NOT NUMERIC OR EMP-HOURS IS NOT NUMERIC
+               DISPLAY &quot;PAYSUM: bad record &quot; EMP-ID
+               MOVE 8 TO RETURN-CODE
+               EXIT PARAGRAPH
+           END-IF
+           COMPUTE WS-PAY ROUNDED = EMP-RATE * EMP-HOURS
+               ON SIZE ERROR
+                   DISPLAY &quot;PAYSUM: size error on &quot; EMP-ID
+                   MOVE 8 TO RETURN-CODE
+                   EXIT PARAGRAPH
+           END-COMPUTE
+           MOVE EMP-ID   TO WS-D-ID
+           MOVE EMP-NAME TO WS-D-NAME
+           MOVE WS-PAY   TO WS-D-PAY
+           DISPLAY WS-DETAIL
+           ADD 1 TO WS-COUNT
+           ADD WS-PAY TO WS-TOTAL-PAY
+               ON SIZE ERROR
+                   DISPLAY &quot;PAYSUM: total overflow&quot;
+                   MOVE 8 TO RETURN-CODE
+           END-ADD.</code></pre>
+<p>The test harness is a shell script, because there is no runner to install — the version in the next section is the one to copy.</p>
+<h3 id="a-called-subprogram-and-the-copybook-both-sides-share">A called subprogram, and the copybook both sides share</h3>
+<pre><code>      *&gt; CALCPAY.cbl — CALL &quot;CALCPAY&quot; USING WS-HOURS WS-PAY
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CALCPAY.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01  LK-HOURS   PIC S9(3)    COMP-3.
+       01  LK-PAY     PIC S9(9)V99 COMP-3.
+       PROCEDURE DIVISION USING LK-HOURS LK-PAY.
+       0000-MAIN.
+           COMPUTE LK-PAY ROUNDED = LK-HOURS * 25.50
+               ON SIZE ERROR
+                   MOVE ZERO TO LK-PAY
+           END-COMPUTE
+           GOBACK.</code></pre>
+<p><code>LINKAGE SECTION</code> items occupy no storage — they are a <em>description</em> of the caller&#x27;s memory, so a mismatch between the caller&#x27;s picture and the callee&#x27;s is not an error, it is a silent reinterpretation of bytes. That is why the copybook below exists and why both sides must <code>COPY</code> it rather than retype it.</p>
+<pre><code>      *&gt; EMPREC.cpy — one layout, one owner, one version.
+       01  EMP-RECORD.
+           05 EMP-ID        PIC X(8).
+           05 EMP-NAME      PIC X(20).
+           05 EMP-RATE      PIC 9(5)V99.
+           05 EMP-HOURS     PIC 9(3).</code></pre>
+<p>Use it with <code>COPY &quot;EMPREC&quot;.</code> and rename fields per program with <code>COPY &quot;EMPREC&quot; REPLACING ==EMP-== BY ==WS-==.</code> — the <code>==</code> delimiters are required because a bare text replacement would also rewrite <code>EMPLOYEE</code> inside a comment.</p>
+<h3 id="cics-and-db2-in-three-lines-each">CICS and DB2, in three lines each</h3>
+<pre><code>      *&gt; CICS: read a record by key, check the response, abend on failure.
+           EXEC CICS READ FILE(&#x27;EMPMAST&#x27;)
+                     INTO(EMP-RECORD)
+                     RIDFLD(EMP-ID)
+                     RESP(WS-CICS-RESP)
+           END-EXEC
+           IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+               EXEC CICS ABEND ABCODE(&#x27;EMPF&#x27;) END-EXEC
+           END-IF
+
+      *&gt; DB2: one row into host variables, SQLCODE checked exhaustively.
+           EXEC SQL
+               SELECT EMP_NAME, EMP_RATE
+                 INTO :EMP-NAME, :EMP-RATE
+                 FROM EMPLOYEE
+                WHERE EMP_ID = :EMP-ID
+           END-EXEC
+           EVALUATE SQLCODE
+               WHEN 0      CONTINUE
+               WHEN +100   MOVE 4 TO RETURN-CODE
+               WHEN OTHER  DISPLAY &#x27;SQL error &#x27; SQLCODE
+           END-EVALUATE</code></pre>
+<p><code>SQLCODE</code> of <code>+100</code> is &quot;no rows found&quot;, not an error — conflating it with a real failure is how a missing employee becomes a zero salary instead of a rejected transaction.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>There is no runner, so the shape that works is: golden files, a diff, and an exit code.</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+cobc -x -free -Wall -Wextra -I copy src/PAYSUM.cbl -o bin/paysum
+fail=0
+for case in test/data/*.dat; do
+  name=$(basename &quot;$case&quot; .dat)
+  ./bin/paysum &lt; &quot;$case&quot; &gt; &quot;/tmp/$name.out&quot; 2&gt;&amp;1 || true
+  diff -u &quot;test/expected/$name.out&quot; &quot;/tmp/$name.out&quot; || fail=1
+done
+exit $fail</code></pre>
+<p>Two properties make those tests worth having. The fixture must be exactly the <code>LRECL</code> the <code>FD</code> declares — generate it, never type it by hand, and include one record at the maximum length and one malformed record. And the exit code must be part of the assertion: a non-zero <code>RETURN-CODE</code> on the malformed-record case is a test, <code>diff</code> alone is not.</p>
+<p>CI on Linux is straightforward; the difficulty is that most COBOL is tested on z/OS. Keep the program portable enough to compile under GnuCOBOL in CI (avoid vendor extensions, or isolate them behind a copybook), and let the mainframe test be the integration gate rather than the unit gate.</p>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update &amp;&amp; sudo apt-get install -y gnucobol
+      - run: cobc --version
+      - run: bash test/run.sh</code></pre>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Working storage never initialised between calls</td><td>second and later calls accumulate: totals double, counters never reset</td><td><code>INITIALIZE</code> at entry, or declare the group in <code>LOCAL-STORAGE</code></td></tr><tr><td><code>PERFORM ... THRU</code> running into the next paragraph</td><td>an extra report line, or a paragraph executed once per record instead of once</td><td>inline <code>PERFORM ... END-PERFORM</code>; drop <code>THRU</code></td></tr><tr><td><code>FILE STATUS</code> declared but never tested</td><td>empty report with a zero total and a successful return code</td><td>test <code>&#x27;00&#x27;</code> after <code>OPEN</code>/<code>READ</code>/<code>WRITE</code>/<code>CLOSE</code>, and branch on <code>&#x27;10&#x27;</code> for end-of-file</td></tr><tr><td>Numeric <code>PIC</code> too small for the domain</td><td>high-order digits lost, no abend, plausible-looking wrong amount</td><td>size from the maximum value, handle <code>ON SIZE ERROR</code>, add a range check on input</td></tr><tr><td><code>MOVE</code> between items of different <code>PIC</code> scale</td><td>value off by a power of ten</td><td>make both sides the same <code>PIC S9(n)V99</code>, or <code>COMPUTE</code> with <code>ROUNDED</code></td></tr><tr><td><code>COMPUTE</code> without <code>ROUNDED</code></td><td>totals short by a cent per record; reconciliation fails</td><td><code>ROUNDED</code> wherever the business rule rounds</td></tr><tr><td><code>V</code> treated as a stored decimal point</td><td>the field is read as an integer, off by 100</td><td><code>V</code> is an implied position and occupies no storage — check the copybook, not the <code>MOVE</code></td></tr><tr><td>Copybook layout does not match the real file</td><td>every field after the mismatch is garbage; one amount appears in the name field</td><td><code>COPY</code> one copybook from a shared library; verify against a hex dump of a real record</td></tr><tr><td>Fixed-format code in the wrong column</td><td>syntax error, or a literal silently truncated at column 72</td><td>keep Area A/B strictly; put <code>&gt;&gt;SOURCE FORMAT FREE</code> at the top for new code</td></tr><tr><td><code>COMP-3</code> field with a non-numeric byte</td><td><code>S0C7</code> abend on the first <code>ADD</code>/<code>MOVE</code> of that record</td><td>validate with <code>IF field IS NUMERIC</code> before arithmetic; find the record that produced it</td></tr><tr><td>Subscript out of range on a table</td><td><code>S0C4</code> protection exception, or a corrupted neighbour field</td><td>bound the index before <code>OCCURS</code> lookup; enable runtime subscript checks</td></tr><tr><td>Table search by linear <code>SEARCH</code> on a large table</td><td>CPU time grows with records × table size</td><td>sort the table and use <code>SEARCH ALL</code> (binary), or move the table to a keyed file or DB2</td></tr><tr><td>Missing <code>INVALID KEY</code> / <code>AT END</code> handling</td><td>the previous record is processed twice, or a write is silently lost</td><td>always supply <code>INVALID KEY</code>/<code>NOT INVALID KEY</code> and <code>AT END</code>/<code>NOT AT END</code></td></tr><tr><td><code>STRING</code>/<code>UNSTRING</code> without <code>ON OVERFLOW</code></td><td>truncated name or key, no diagnostic</td><td>handle <code>ON OVERFLOW</code>, or use <code>WITH POINTER</code> and check the pointer</td></tr><tr><td>Recursive call without <code>RECURSIVE</code>/<code>LOCAL-STORAGE</code></td><td>each level overwrites the previous level&#x27;s data</td><td>declare <code>RECURSIVE</code> and put per-level data in <code>LOCAL-STORAGE</code></td></tr><tr><td>Alphanumeric vs numeric comparison</td><td>range tests accept or reject the wrong records; <code>9</code> sorts after <code>10</code></td><td>compare numeric to numeric with matching <code>USAGE</code></td></tr><tr><td><code>GO TO</code> into the middle of a paragraph</td><td>skipped initialisation, unpredictable flow after an edit</td><td>restructure with <code>PERFORM</code>; <code>GO TO</code> only for a single forward exit in legacy code</td></tr><tr><td><code>STOP RUN</code> inside a subprogram</td><td>the caller and all pending units terminate</td><td><code>GOBACK</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Working storage never initialised between calls</td><td>second and later calls accumulate: totals double, counters never reset</td><td><code>INITIALIZE</code> at entry, or declare the group in <code>LOCAL-STORAGE</code></td></tr><tr><td><code>PERFORM ... THRU</code> running into the next paragraph</td><td>an extra report line, or a paragraph executed once per record instead of once</td><td>inline <code>PERFORM ... END-PERFORM</code>; drop <code>THRU</code></td></tr><tr><td>Numeric <code>PIC</code> too small for the domain</td><td>high-order digits lost, no abend, plausible-looking wrong amount</td><td>size from the maximum value, handle <code>ON SIZE ERROR</code>, add a range check on input</td></tr><tr><td><code>COMPUTE</code> without <code>ROUNDED</code></td><td>totals short by a cent per record; reconciliation fails</td><td><code>ROUNDED</code> wherever the business rule rounds</td></tr><tr><td>Copybook layout does not match the real file</td><td>every field after the mismatch is garbage; one amount appears in the name field</td><td><code>COPY</code> one copybook from a shared library; verify against a hex dump of a real record</td></tr><tr><td>Fixed-format code in the wrong column</td><td>syntax error, or a literal silently truncated at column 72</td><td>keep Area A/B strictly; put <code>&gt;&gt;SOURCE FORMAT FREE</code> at the top for new code</td></tr><tr><td><code>COMP-3</code> field with a non-numeric byte</td><td><code>S0C7</code> abend on the first <code>ADD</code>/<code>MOVE</code> of that record</td><td>validate with <code>IF field IS NUMERIC</code> before arithmetic; find the record that produced it</td></tr><tr><td>Subscript out of range on a table</td><td><code>S0C4</code> protection exception, or a corrupted neighbour field</td><td>bound the index before the <code>OCCURS</code> lookup; enable runtime subscript checks</td></tr><tr><td><code>STOP RUN</code> inside a subprogram</td><td>the caller and all pending units terminate</td><td><code>GOBACK</code></td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach with <code>cobc -x -g -debug</code> and <code>gdb ./bin/payroll</code>; <code>-debug</code> turns on runtime subscript and <code>PERFORM</code> checks so an out-of-range table access aborts with a message instead of corrupting storage. On z/OS, IBM Debug Tool attaches to the step (<code>DEBUG=-TEST</code> on the <code>EXEC</code> statement) and gives you the same breakpoints, plus <code>EXHIBIT</code> of working storage.</p>
-<p>A COBOL &quot;stack trace&quot; is usually a completion code, not a call chain. <code>S0C7</code> means the data exception: a numeric field contained a byte that is not a digit, almost always because the record was read with the wrong layout or a <code>COMP-3</code> field was truncated. <code>S0C4</code> means a protection exception: an address outside the program&#x27;s storage, almost always a bad subscript or a <code>LINKAGE</code> item whose caller passed a shorter record. The offset in the dump points into the procedure division, so map it back through the compile listing to a statement number.</p>
-<ul><li><code>DISPLAY &quot;PGM=PAYROLL PARA=2000-PROCESS REC=&quot; WS-REC-COUNT</code> at paragraph boundaries. It is the traditional instrument and remains the fastest way to find where a batch run diverges.</li><li><code>COB_SET_TRACE=1 ./bin/payroll</code> prints paragraph entry and exit with source lines, which locates a runaway <code>PERFORM</code> loop without editing the source.</li><li><code>cobc -C</code> writes the generated C; reading it shows what the compiler did with <code>PIC</code> arithmetic, <code>MOVE</code> alignment and the actual field offsets.</li><li><code>cobc -x -debug</code> plus <code>gdb</code>: <code>break PAYROLL.cob:412</code>, <code>print ws-total</code>, <code>next</code>. Structures are printable as <code>print *ws-rec</code>.</li><li>Check <code>RETURN-CODE</code> and <code>FILE STATUS</code> before believing any output: <code>echo $?</code> after the run, and log the status of every <code>OPEN</code>/<code>CLOSE</code>.</li><li>Dump the first record of each file with <code>od -c</code> (or <code>hexdump -C</code>) and compare byte positions against the copybook — this settles layout arguments in one minute.</li><li>On z/OS, read the <code>SYSUDUMP</code>/<code>CEEDUMP</code> for the failing statement and the contents of working storage at abend; <code>CEE3DMP</code> produces the same on demand.</li><li>Bisect the input: run the same program on the first half of the file. If it succeeds, the bad record is in the second half — then binary search for the record number that abends.</li></ul>
-<p>Three tells that identify the usual culprit: a report total of exactly zero with a clean return code (the file was never opened or the <code>PERFORM UNTIL</code> never executed — <code>FILE STATUS</code> ignored); every amount off by exactly a factor of ten or a hundred (a <code>V</code> position or <code>COMP-3</code>-vs-<code>DISPLAY</code> mismatch); an abend on the same record number on every run (one malformed input record, and the <code>S0C7</code>/<code>S0C4</code> names which class).</p>
+<p>Attach with <code>cobc -x -g -debug</code> and <code>gdb ./bin/payroll</code>; <code>-debug</code> turns on runtime subscript and <code>PERFORM</code> checks so an out-of-range table access aborts with a message instead of corrupting storage. On z/OS, IBM Debug Tool attaches to the step (<code>DEBUG=-TEST</code> on the <code>EXEC</code> statement) and gives the same breakpoints, plus <code>EXHIBIT</code> of working storage.</p>
+<p>A COBOL &quot;stack trace&quot; is usually a completion code, not a call chain. <code>S0C7</code> is the data exception: a numeric field contained a byte that is not a digit, almost always because the record was read with the wrong layout or a <code>COMP-3</code> field was truncated. <code>S0C4</code> is a protection exception: an address outside the program&#x27;s storage, almost always a bad subscript or a <code>LINKAGE</code> item whose caller passed a shorter record. The offset in the dump points into the procedure division, so map it back through the compile listing to a statement number.</p>
+<ul><li><code>DISPLAY &quot;PGM=PAYROLL PARA=2000-PROCESS REC=&quot; WS-COUNT</code> at paragraph boundaries. It is the traditional instrument and remains the fastest way to find where a batch run diverges.</li><li><code>COB_SET_TRACE=1 ./bin/payroll</code> prints paragraph entry and exit with source lines, which locates a runaway <code>PERFORM</code> loop without editing the source.</li><li><code>cobc -C</code> writes the generated C; reading it shows what the compiler did with <code>PIC</code> arithmetic, <code>MOVE</code> alignment and the actual field offsets.</li><li><code>gdb</code>: <code>break PAYROLL.cbl:412</code>, <code>print ws-total</code>, <code>print *ws-rec</code>, <code>next</code>. Structures print as structs because the generated C has matching members.</li><li>Check <code>RETURN-CODE</code> and <code>FILE STATUS</code> before believing any output: <code>echo $?</code> after the run, and log the status of every <code>OPEN</code>/<code>CLOSE</code>.</li><li>Dump the first record of each file with <code>od -c</code> or <code>hexdump -C</code> and compare byte positions against the copybook — this settles layout arguments in one minute.</li><li>On z/OS, read the <code>SYSUDUMP</code>/<code>CEEDUMP</code> for the failing statement and the contents of working storage at abend; <code>CEE3DMP</code> produces the same on demand.</li><li>Bisect the input: run on the first half of the file. If it succeeds, the bad record is in the second half — then binary search for the record number that abends.</li></ul>
+<p>Three tells: a total of exactly zero with a clean return code means the file was never opened or the loop never ran — <code>FILE STATUS</code> ignored; every amount off by a factor of ten or a hundred is a <code>V</code> position or a <code>COMP-3</code>-versus-<code>DISPLAY</code> mismatch; an abend on the same record number every run is one malformed input record, and the <code>S0C7</code>/<code>S0C4</code> name tells you which class.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>S0C7</code> / <code>CEE3207S ... data exception</code></td><td>a numeric field held a non-digit byte during decimal arithmetic</td><td>find the record; validate with <code>IS NUMERIC</code>; check the copybook against the file layout</td></tr><tr><td><code>S0C4</code> / <code>CEE3204S ... protection exception</code></td><td>an address outside program storage — bad subscript or a <code>LINKAGE</code> mismatch</td><td>bound the index; check the caller&#x27;s record length against the callee&#x27;s copybook</td></tr><tr><td><code>S0CB</code></td><td>decimal divide exception: division by zero with no <code>ON SIZE ERROR</code></td><td>test the divisor before dividing; handle <code>ON SIZE ERROR</code></td></tr><tr><td><code>S0C1</code></td><td>operation exception: control transferred to a non-instruction, usually a corrupt <code>GO TO</code> target or overwritten code</td><td>check for an out-of-bounds write and any <code>ALTER</code>/computed <code>GO TO</code></td></tr><tr><td><code>S0C1</code>/<code>S806</code> module not found</td><td>the called program is not in the load library or <code>STEPLIB</code></td><td>put the module in the <code>STEPLIB</code> concatenation; check <code>PROGRAM-ID</code> vs member name</td></tr><tr><td><code>IGZ0035S</code> attempt to use a file that was not open</td><td><code>READ</code>/<code>WRITE</code> before a successful <code>OPEN</code>, usually because <code>OPEN</code> failed and the status was ignored</td><td>test <code>FILE STATUS</code> after <code>OPEN</code> and branch to an error paragraph</td></tr><tr><td><code>IEC141I 013-...</code></td><td>JCL data set not found: the DD name or DSN is wrong, or the file was never created</td><td>compare the <code>SELECT ... ASSIGN TO</code> name with the <code>DD</code> name in the JCL</td></tr><tr><td><code>IEC030I B37-04</code> / <code>SB37</code></td><td>out of space on the output volume — the step abends mid-write</td><td>increase <code>SPACE=</code> (primary and secondary) or add a volume; check for a runaway write loop</td></tr><tr><td><code>cobc: error: &#x27;WS-TOTAL&#x27; is not defined</code></td><td>the item is not declared, or is declared after the paragraph that uses it, or the copybook was not found</td><td>check the <code>COPY</code> path (<code>-I</code>/<code>COBCPY</code>) and the declaration order</td></tr><tr><td><code>cobc: error: cannot find copybook &#x27;EMPREC&#x27;</code></td><td>the copybook is not on the search path</td><td><code>-I copy</code> or <code>COBCPY=copy</code>; check the member name case</td></tr><tr><td><code>syntax error, unexpected ...</code> at a plausible statement</td><td>fixed-format column violation, a missing period terminating a paragraph, or a missing <code>END-IF</code></td><td>check columns 8–72 and the period placement</td></tr><tr><td><code>libcob: error: subscript out of bounds</code></td><td>a table index outside <code>OCCURS</code> (GnuCOBOL with <code>-debug</code>)</td><td>bound the index; check the <code>OCCURS ... TIMES</code> count against the loaded data</td></tr><tr><td><code>JCL ERROR</code> before the step runs</td><td>the job card, a <code>DD</code> statement or a <code>EXEC</code> parameter is wrong — the program never started</td><td>read the JES messages; nothing in the COBOL source can cause this</td></tr><tr><td><code>S322</code></td><td>the step exceeded its time limit, usually an infinite <code>PERFORM UNTIL</code></td><td>check the loop&#x27;s terminating condition; raise <code>TIME=</code> only after understanding why</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>S0C7</code> / <code>CEE3207S ... data exception</code></td><td>a numeric field held a non-digit byte during decimal arithmetic</td><td>find the record; validate with <code>IS NUMERIC</code>; check the copybook against the file layout</td></tr><tr><td><code>S0C4</code> / <code>CEE3204S ... protection exception</code></td><td>an address outside program storage — bad subscript or a <code>LINKAGE</code> mismatch</td><td>bound the index; check the caller&#x27;s record length against the callee&#x27;s copybook</td></tr><tr><td><code>S0CB</code></td><td>decimal divide exception: division by zero with no <code>ON SIZE ERROR</code></td><td>test the divisor before dividing; handle <code>ON SIZE ERROR</code></td></tr><tr><td><code>IGZ0035S</code> attempt to use a file that was not open</td><td><code>READ</code>/<code>WRITE</code> before a successful <code>OPEN</code>, usually because <code>OPEN</code> failed and the status was ignored</td><td>test <code>FILE STATUS</code> after <code>OPEN</code> and branch to an error paragraph</td></tr><tr><td><code>IEC141I 013-...</code></td><td>JCL data set not found: the DD name or DSN is wrong, or the file was never created</td><td>compare the <code>SELECT ... ASSIGN TO</code> name with the <code>DD</code> name in the JCL</td></tr><tr><td><code>cobc: error: &#x27;WS-TOTAL&#x27; is not defined</code></td><td>the item is not declared, or is declared after the paragraph that uses it, or the copybook was not found</td><td>check the <code>COPY</code> path (<code>-I</code>/<code>COBCPY</code>) and the declaration order</td></tr><tr><td><code>S322</code></td><td>the step exceeded its time limit, usually an infinite <code>PERFORM UNTIL</code></td><td>check the loop&#x27;s terminating condition; raise <code>TIME=</code> only after understanding why</td></tr><tr><td><code>libcob: error: module not found</code></td><td>the <code>CALL</code> target was compiled with <code>-x</code> instead of <code>-m</code>, or is not on <code>COB_LIBRARY_PATH</code></td><td>build the callee with <code>-m</code>, and set <code>COB_LIBRARY_PATH=bin</code></td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>Cost in COBOL is dominated by I/O, then by CPU per record. A sequential job reading a large file with an undersized block size spends most of its time waiting on the channel, and no amount of paragraph restructuring changes that. Measure first: on z/OS read the step&#x27;s CPU and EXCP counts from the job log and SMF type 30 records; locally use <code>perf record</code> or wrap paragraph boundaries with <code>DISPLAY</code> of <code>FUNCTION CURRENT-DATE</code> / CPU time. Count records processed per CPU second, not total elapsed time.</p>
-<p>Wins, in order:</p>
-<ol><li><strong>Fix the I/O: block size and buffer counts.</strong> <code>BLOCK CONTAINS 0 RECORDS</code> (system-chosen) or a large explicit block, plus more buffers, cuts EXCPs by an order of magnitude. This is nearly always the first real win.</li><li><strong>Replace linear <code>SEARCH</code> with <code>SEARCH ALL</code> on a sorted table</strong>, or move the lookup to a keyed VSAM file or a DB2 table. A linear search inside a per-record loop is O(records × table) and shows up as pure CPU.</li><li><strong>Stop re-<code>INITIALIZE</code>ing large groups per record.</strong> Clear only the fields that actually carry over; <code>INITIALIZE</code> on a 2000-byte group runs once per record.</li><li><strong>Prefer <code>COMP</code>/<code>COMP-3</code> to <code>DISPLAY</code> for arithmetic-heavy fields.</strong> Display numerics are converted on every operation; packed decimal is not.</li><li><strong>Avoid <code>STRING</code>/<code>UNSTRING</code> and reference modification in the innermost loop.</strong> They are the slowest verbs in the runtime; build the key once and reuse it.</li><li><strong>Use the <code>SORT</code>/<code>MERGE</code> verbs (or DFSORT) instead of a hand-coded in-memory sort.</strong> The vendor sort is optimised and can spill efficiently.</li><li><strong>Keep called subprograms resident.</strong> A dynamic <code>CALL</code> per record pays load and address-resolution cost; <code>CALL</code> once, or link statically, or use <code>IS INITIAL</code> only when you need the reset.</li><li><strong>Reduce records before processing them.</strong> Filter with DFSORT <code>INCLUDE</code>/<code>OMIT</code> or a DB2 predicate so the COBOL program handles a fraction of the volume.</li></ol>
+<p>Cost in COBOL is dominated by I/O, then by CPU per record. A sequential job reading a large file with an undersized block size spends most of its time waiting on the channel, and no amount of paragraph restructuring changes that. Measure first: on z/OS read the step&#x27;s CPU and EXCP counts from the job log and SMF type 30 records; locally use <code>perf record</code> or wrap paragraph boundaries with <code>DISPLAY</code> of <code>FUNCTION CURRENT-DATE</code>. Count records processed per CPU second, not total elapsed time.</p>
+<ol><li><strong>Fix the I/O: block size and buffer counts.</strong> <code>BLOCK CONTAINS 0 RECORDS</code> (system-chosen) or a large explicit block, plus more buffers, cuts EXCPs by an order of magnitude. This is nearly always the first real win.</li><li><strong>Replace linear <code>SEARCH</code> with <code>SEARCH ALL</code> on a sorted table</strong>, or move the lookup to a keyed VSAM file or a DB2 table. A linear search inside a per-record loop is O(records × table) and shows up as pure CPU.</li><li><strong>Stop re-<code>INITIALIZE</code>ing large groups per record.</strong> Clear only the fields that actually carry over; <code>INITIALIZE</code> on a 2000-byte group runs once per record.</li><li><strong>Prefer <code>COMP</code>/<code>COMP-3</code> to <code>DISPLAY</code> for arithmetic-heavy fields.</strong> Display numerics are converted on every operation; packed decimal is not.</li><li><strong>Avoid <code>STRING</code>/<code>UNSTRING</code> and reference modification in the innermost loop.</strong> They are among the slowest verbs in the runtime; build the key once and reuse it.</li></ol>
 <p>The waste of time: <strong>shaving <code>PIC</code> widths to save storage.</strong> Packing a <code>PIC 9(7)</code> down to <code>PIC 9(6)</code> saves a byte on DASD that costs nothing, while risking a silent truncation that costs a reconciliation. If a job is slow, the record count and the block size are the levers, not the field widths.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong>Silent numeric truncation in a money calculation.</strong> An undersized <code>PIC</code> drops high-order digits with no error and the batch reports success. Fix: size from the domain maximum, handle <code>ON SIZE ERROR</code> on every arithmetic statement, and assert a range on the result.</li><li><strong>Copybook drift between programs.</strong> One program reads the amount from offset 40, another writes it at 42; money is posted to the wrong account. Fix: one copybook per record in a shared, versioned library, copied by <code>COPY</code> — never retyped — and a layout checksum in the record header.</li><li><strong>Ignored <code>FILE STATUS</code> leading to a re-run on stale data.</strong> A missing or empty input file is processed as zero records, and the downstream step runs on yesterday&#x27;s output. Fix: test the status after <code>OPEN</code>, fail with a non-zero <code>RETURN-CODE</code>, and require a control-total check.</li><li><strong><code>CALL ... BY REFERENCE</code> with a mismatched <code>LINKAGE SECTION</code>.</strong> The callee writes past the caller&#x27;s record and corrupts adjacent storage. Fix: pass <code>BY CONTENT</code> for read-only parameters, keep the copybook identical on both sides, and pass a length prefix for variable records.</li><li><strong>Unbounded subscripts on <code>OCCURS</code> tables.</strong> <code>S0C4</code>, or a silent overwrite of the field declared after the table. Fix: range-check every index before use, enable runtime subscript checking in test, and size the table from the data.</li><li><strong>Sensitive fields written to the job spool.</strong> <code>DISPLAY</code> of a card number or account number lands in SYSOUT, which is widely readable and retained. Fix: mask before display, and treat <code>DISPLAY</code> as a public channel.</li><li><strong>Credentials in JCL, <code>PARM</code> strings or a <code>SELECT</code> assignment.</strong> Visible in the spool and in the scheduler&#x27;s job definitions. Fix: use the security product&#x27;s facility (RACF keyrings, a CICS/DB2 connection profile), never a literal in the source or JCL.</li><li><strong>Rounding that disagrees with the ledger.</strong> <code>COMPUTE</code> truncation on one side and <code>ROUNDED</code> on the other makes interest and tax totals fail reconciliation — a compliance finding, not just a bug. Fix: one documented rounding rule, implemented in a single copybook-level paragraph used everywhere.</li></ul>
+<ul><li><strong>Silent numeric truncation in a money calculation.</strong> An undersized <code>PIC</code> drops high-order digits with no error and the batch reports success. Fix: size from the domain maximum, handle <code>ON SIZE ERROR</code> on every arithmetic statement, and assert a range on the result.</li><li><strong>Copybook drift between programs.</strong> One program reads the amount from offset 40, another writes it at 42; money is posted to the wrong account. Fix: one copybook per record in a shared, versioned library, copied by <code>COPY</code> — never retyped — and a layout checksum in the record header.</li><li><strong>Ignored <code>FILE STATUS</code> leading to a re-run on stale data.</strong> A missing or empty input file is processed as zero records, and the downstream step runs on yesterday&#x27;s output. Fix: test the status after <code>OPEN</code>, fail with a non-zero <code>RETURN-CODE</code>, and require a control-total check.</li><li><strong><code>CALL ... BY REFERENCE</code> with a mismatched <code>LINKAGE SECTION</code>.</strong> The callee writes past the caller&#x27;s record and corrupts adjacent storage. Fix: pass <code>BY CONTENT</code> for read-only parameters, keep the copybook identical on both sides, and pass a length prefix for variable records.</li><li><strong>Unbounded subscripts on <code>OCCURS</code> tables.</strong> <code>S0C4</code>, or a silent overwrite of the field declared after the table. Fix: range-check every index before use, enable runtime subscript checking in test, and size the table from the data.</li><li><strong>Rounding that disagrees with the ledger.</strong> <code>COMPUTE</code> truncation on one side and <code>ROUNDED</code> on the other makes interest and tax totals fail reconciliation — a compliance finding, not just a bug. Fix: one documented rounding rule, implemented in a single copybook-level paragraph used everywhere.</li></ul>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>GnuCOBOL is designed for this: it compiles COBOL to C and links against <code>libcob</code>, so a COBOL program is a C object with an entry point.</p>
+<pre><code>      *&gt; Call a C function. Arguments are pointers unless you say BY VALUE.
+           CALL &quot;strlen&quot; USING BY VALUE WS-CSTRING
+                RETURNING WS-LEN
+           END-CALL
+
+      *&gt; Call a COBOL-ABI C function with reference semantics.
+           CALL &quot;compute_tax&quot; USING WS-AMOUNT WS-RATE
+                RETURNING WS-RC
+           END-CALL</code></pre>
+<p><code>USING BY REFERENCE</code> (the default) passes an address, so the C side must take a pointer and must not assume NUL termination — COBOL strings are space-padded fixed-width, and a <code>PIC X(20)</code> holding <code>&quot;ada&quot;</code> is <code>&quot;ada&quot;</code> followed by seventeen spaces. Use <code>BY VALUE</code> for scalars and <code>BY CONTENT</code> when the callee must not modify the caller&#x27;s copy.</p>
+<p>From the C side, calling a GnuCOBOL module means linking against <code>libcob</code> and initialising the runtime:</p>
+<p>From the C side, calling a GnuCOBOL module means linking against <code>libcob</code>, calling <code>cob_init(argc, argv)</code> once before anything else, and then <code>cob_call(&quot;PAYSUM&quot;, 0, NULL)</code> by <code>PROGRAM-ID</code>. Get the order wrong and the first COBOL statement dereferences an uninitialised runtime.</p>
+<p>The standard COBOL call interface also exposes system services you would otherwise reimplement: <code>CBL_GET_CURRENT_DATE</code>, <code>CBL_AND</code>/<code>CBL_OR</code>, and the <code>CBL_</code> file routines. On z/OS the equivalents are LE services and <code>EXEC CICS</code>/<code>EXEC SQL</code> rather than C calls, and the interop boundary is usually a queue or a DB2 table rather than a function call.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>Copybooks are the API and they have no versioning.</strong> Two hundred programs share <code>EMPREC</code>, and a field added in the middle shifts every subsequent offset in every program that did not recompile. Mitigation is discipline plus tooling: append new fields at the end, keep a layout hash in the record header, and recompile the world on every copybook change rather than trusting incremental builds.</li><li><strong>The procedure division has no scoping.</strong> Paragraph names are global within the program, <code>PERFORM</code> can reach any of them, and there is no module boundary inside a 5000-line program. The only defence is small programs and <code>CALL</code> between them.</li><li><strong>Testing is golden-file testing.</strong> There is no assertion library in the language and no fixture framework, so coverage is whatever the fixture set happens to include. The fixtures become the specification, which is fine until nobody updates them.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every numeric <code>PIC</code> is sized from the documented domain maximum, and every arithmetic verb handles <code>ON SIZE ERROR</code>.</li><li><code>ROUNDED</code> appears wherever the business rule rounds, and the rounding direction matches the ledger.</li><li><code>FILE STATUS</code> is declared for every file and tested after every <code>OPEN</code>, <code>READ</code>, <code>WRITE</code>, <code>CLOSE</code>.</li><li>No <code>PERFORM ... THRU</code> in new or touched code; inline <code>PERFORM ... END-PERFORM</code> with explicit terminators.</li><li>Working storage is initialised per invocation (or declared <code>LOCAL-STORAGE</code>), and <code>VALUE</code> clauses are not relied on across calls.</li><li>No new <code>GO TO</code>; existing ones are single forward exits, and nothing branches into the middle of a paragraph.</li><li>Record layouts come from a <code>COPY</code>d copybook that is shared with the writer of the file — not retyped.</li><li>Fixed-format code sits in columns 8–72 with valid indicators; no line can be truncated at 72.</li><li>Every table index is bounded before the <code>OCCURS</code> reference, and every <code>SEARCH</code> has an <code>AT END</code> action.</li><li><code>RETURN-CODE</code> is set non-zero on every failure path, and the program does not <code>STOP RUN</code> from a subprogram.</li><li>Comparisons pair numeric with numeric and alphanumeric with alphanumeric, with matching <code>USAGE</code>.</li><li>The change was tested against a file at the real record length and volume, including the maximum-length record and one malformed record.</li></ol>
+<ol><li>Every numeric <code>PIC</code> is sized from the documented domain maximum, and every arithmetic verb handles <code>ON SIZE ERROR</code>.</li><li><code>ROUNDED</code> appears wherever the business rule rounds, and the rounding direction matches the ledger.</li><li><code>FILE STATUS</code> is declared for every file and tested after every <code>OPEN</code>, <code>READ</code>, <code>WRITE</code>, <code>CLOSE</code>.</li><li>No <code>PERFORM ... THRU</code> in new or touched code; inline <code>PERFORM ... END-PERFORM</code> with explicit terminators.</li><li>Working storage is initialised per invocation (or declared <code>LOCAL-STORAGE</code>), and <code>VALUE</code> clauses are not relied on across calls.</li><li>No new <code>GO TO</code>; existing ones are single forward exits, and nothing branches into the middle of a paragraph.</li><li>Record layouts come from a <code>COPY</code>d copybook shared with the writer of the file — not retyped.</li><li>Fixed-format code sits in columns 8–72 with valid indicators; no line can be truncated at 72.</li><li>Every table index is bounded before the <code>OCCURS</code> reference, and every <code>SEARCH</code> has an <code>AT END</code> action.</li><li><code>RETURN-CODE</code> is set non-zero on every failure path, and the program does not <code>STOP RUN</code> from a subprogram.</li><li>Comparisons pair numeric with numeric and alphanumeric with alphanumeric, with matching <code>USAGE</code>, and the change was tested against a file at the real record length and volume, including the maximum-length record and one malformed record.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://www.ibm.com/docs/en/cobol-zos">https://www.ibm.com/docs/en/cobol-zos</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<p>These are primary documentation and release entry points, not a claim that every statement above is current for every release or every dialect. Before relying on a version-sensitive command, compiler flag, runtime guarantee or security behaviour, check the exact compiler and standard level used by the target project and record the version and date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
+<ul><li><a href="https://gnucobol.sourceforge.io/">GnuCOBOL — GNU Project (current release and features)</a></li><li><a href="https://sourceforge.net/projects/gnucobol/files/">GnuCOBOL release files</a></li><li><a href="https://www.gnu.org/software/gnucobol/">GnuCOBOL project page at GNU</a></li><li><a href="https://www.ibm.com/docs/en/cobol-zos">IBM Enterprise COBOL for z/OS documentation</a></li><li><a href="https://www.ibm.com/docs/en/cics-ts">IBM CICS Transaction Server for z/OS documentation</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="clojure.html">← Clojure</a><a class="next" href="coffeescript.html">CoffeeScript →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="clojure.html">← Clojure</a><a class="next" href="coffeescript.html">CoffeeScript →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Objective-C · Polyglotarium</title>
-<meta name="description" content="Objective-C reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Objective-C reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Objective-C · Polyglotarium">
-<meta property="og:description" content="Objective-C reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Objective-C reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,76 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Objective-C</span></nav>
   <h1>Objective-C</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/objective-c.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/objective-c.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/objective-c.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/objective-c.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO on top of C: Smalltalk-style message passing, single inheritance, protocols for interfaces; static C types plus <code>id</code> for dynamic dispatch</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>libobjc: a real runtime (<code>objc_msgSend</code>, method caches, class metadata) but no VM and no JIT; ARC inserts <code>retain</code>/<code>release</code> at compile time</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CocoaPods or Swift Package Manager (C-family targets) for dependencies; Xcode + <code>xcodebuild</code>, or plain <code>clang</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>XCTest via <code>xcodebuild test</code>; OCMock or OCHamcrest for doubles and matchers</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>clang-tidy</code> with <code>clang-analyzer-*</code>; Xcode&#x27;s <code>xcodebuild analyze</code> (Clang static analyser)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> with a committed <code>.clang-format</code> (the LLVM or Google style is common)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>LLDB, driven from Xcode or <code>lldb</code> on the command line</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Instruments / <code>xctrace</code> (Time Profiler, Allocations, Leaks, Zombies, Animation Hitches)</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO on top of C: Smalltalk-style message passing, single inheritance, protocols for interfaces; static C types plus <code>id</code> for dynamic dispatch</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>libobjc at <code>/usr/lib/libobjc.A.dylib</code>: a real runtime (<code>objc_msgSend</code>, method caches, class metadata) with no VM and no JIT. ARC inserts <code>retain</code>/<code>release</code> at compile time</p></strong></div><div class="poster-cell"><span>Memory management</span><strong><p>ARC: compile-time retain/release, zeroing <code>weak</code>, no cycle collector, so a strong cycle is a permanent leak. Manual retain/release only in <code>-fno-objc-arc</code> files</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CocoaPods or Swift Package Manager for dependencies; Xcode plus <code>xcodebuild</code>, or plain <code>clang</code> with <code>-framework Foundation</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>XCTest via <code>xcodebuild test</code>; XCUITest for UI; OCMock or OCHamcrest for doubles and matchers</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>clang-tidy</code> with <code>clang-analyzer-*</code>; Xcode&#x27;s Clang static analyser via <code>xcodebuild analyze</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> with a committed <code>.clang-format</code> (LLVM or Google style is common)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>LLDB, from Xcode or <code>lldb</code> on the command line; Zombies and the memory graph for lifetime bugs</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Instruments and <code>xctrace</code> (Time Profiler, Allocations, Leaks, Animation Hitches)</p></strong></div><div class="poster-cell"><span>Compiler</span><strong><p>Clang only, in practice. <code>.m</code> for Objective-C, <code>.mm</code> for Objective-C++; ARC requires <code>-fobjc-arc</code> or the Xcode default</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Tied to Xcode, not the language: Xcode 26 shipped Swift 6.2 with the iOS 26 SDKs, and later 26.x and 27.x releases ship newer Swift. Check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Legacy and long-lived iOS/macOS apps, binary SDKs that must expose a stable ABI to Swift clients, Objective-C++ layers where a C++ engine meets Apple&#x27;s UI, and every crash log you will read from a pre-2015 app</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Objective-C is C with a dynamic object layer: types are nominally declared, but a message send is resolved at runtime by looking the selector up in the receiver&#x27;s class, so the compiler checks the <em>declared</em> type and the runtime decides what actually runs. Memory is reference-counted, and with ARC the compiler inserts the retain/release calls for <code>strong</code>, <code>weak</code> (zeroing), <code>__unsafe_unretained</code> and <code>__autoreleasing</code> locals and properties; there is no cycle collector, so a strong reference cycle is a permanent leak. <code>nil</code> is a valid receiver — a message to <code>nil</code> returns <code>nil</code> or <code>0</code> (for pointer and integer returns) instead of crashing, which removes a whole class of null checks and creates a different class of silent-failure bugs. Concurrency is GCD (<code>dispatch_queue_t</code>, <code>dispatch_async</code>) and <code>NSOperationQueue</code> on top of it, with a main thread that owns all UI and is the only place UI may be touched; <code>@synchronized</code>, <code>os_unfair_lock</code> and <code>NSLock</code> cover the rest. It is built by <code>clang</code> from <code>.m</code>/<code>.mm</code> files against the Foundation/UIKit/AppKit frameworks and linked into an app bundle. Today it is maintenance work: legacy iOS and macOS apps, frameworks that must expose a stable ABI to Swift, and the Objective-C++ layer where C++ engines meet Apple&#x27;s UI.</p>
+<p>Objective-C is C with a dynamic object layer. Types are nominally declared, but a message send is resolved at runtime by looking the selector up in the receiver&#x27;s class, so the compiler checks the <em>declared</em> type and the runtime decides what runs. That is why <code>-[Foo bar]: unrecognized selector sent to instance 0x...</code> is a runtime error, and why <code>respondsToSelector:</code> is normal defensive code.</p>
+<p>Memory is reference-counted, and with ARC the compiler inserts the retain/release calls for <code>strong</code>, <code>weak</code> (zeroing), <code>__unsafe_unretained</code> and <code>__autoreleasing</code> locals and properties. There is no cycle collector: a strong reference cycle is a permanent leak, and the only tools are <code>weak</code>, breaking the cycle by hand, and the memory graph debugger. <code>nil</code> is a valid receiver: a message to <code>nil</code> returns <code>nil</code> or <code>0</code> for pointer and integer returns instead of crashing, which removes a class of null checks and creates a different class of silent-failure bugs.</p>
+<p>Concurrency is GCD (<code>dispatch_queue_t</code>, <code>dispatch_async</code>) and <code>NSOperationQueue</code> on top of it, with a main thread that owns all UI and is the only thread allowed to touch it. <code>@synchronized</code>, <code>NSLock</code> and serial queues cover the rest. It is built by <code>clang</code> from <code>.m</code> and <code>.mm</code> files against Foundation, UIKit or AppKit and linked into an app bundle.</p>
+<p>Its current role is the part most references get wrong. Objective-C is not the language for new Apple work: Swift is Apple&#x27;s primary language, SwiftUI and SwiftData are Swift-only, and Xcode&#x27;s templates assume Swift. Objective-C survives because it is a runtime and an ABI as much as a syntax: Apple&#x27;s SDKs still publish Objective-C interfaces for Foundation, UIKit and most low-level frameworks, a framework with an Objective-C surface is callable from both languages across a wide range of toolchains, and millions of lines of shipping code are Objective-C. TIOBE&#x27;s index for October 2026 puts Objective-C at 25 and Swift at 14: declining, not disappearing. Read it, debug it, extend it deliberately, and write new features in Swift inside the same target.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete Foundation program, no Xcode project, that compiles with one clang command:</p>
+<pre><code>#import &lt;Foundation/Foundation.h&gt;
+
+@interface PNWordCounter : NSObject
+@property (nonatomic, copy, readonly) NSDictionary&lt;NSString *, NSNumber *&gt; *counts;
+- (instancetype)initWithText:(NSString *)text NS_DESIGNATED_INITIALIZER;
+- (instancetype)init NS_UNAVAILABLE;
+@end
+
+@implementation PNWordCounter {
+  NSMutableDictionary&lt;NSString *, NSNumber *&gt; *_mutable;   // private state in a class extension-like ivar block
+}
+
+- (instancetype)initWithText:(NSString *)text {
+  self = [super init];
+  if (self) {
+    _mutable = [NSMutableDictionary dictionary];
+    NSCharacterSet *seps = [NSCharacterSet whitespaceAndNewlineCharacterSet];
+    for (NSString *raw in [text componentsSeparatedByCharactersInSet:seps]) {
+      NSString *w = [raw lowercaseString];
+      if (w.length == 0) { continue; }
+      _mutable[w] = @(_mutable[w].unsignedIntegerValue + 1);
+    }
+    _counts = [_mutable copy];     // copy, so the published value cannot be mutated later
+  }
+  return self;
+}
+@end
+
+int main(int argc, const char *argv[]) {
+  @autoreleasepool {
+    if (argc &lt; 2) {
+      fprintf(stderr, &quot;usage: wordcount &lt;file&gt;\n&quot;);
+      return 64;
+    }
+    NSError *error = nil;
+    NSString *text = [NSString stringWithContentsOfFile:@(argv[1])
+                                               encoding:NSUTF8StringEncoding
+                                                  error:&amp;error];
+    if (text == nil) {
+      fprintf(stderr, &quot;%s\n&quot;, error.localizedDescription.UTF8String);
+      return 1;
+    }
+    PNWordCounter *counter = [[PNWordCounter alloc] initWithText:text];
+    NSArray&lt;NSString *&gt; *keys = [counter.counts.allKeys
+        sortedArrayUsingComparator:^NSComparisonResult(NSString *a, NSString *b) {
+      return [counter.counts[b] compare:counter.counts[a]];
+    }];
+    for (NSString *k in [keys subarrayWithRange:NSMakeRange(0, MIN(20, keys.count))]) {
+      printf(&quot;%lu\t%s\n&quot;, (unsigned long)counter.counts[k].unsignedIntegerValue, k.UTF8String);
+    }
+  }
+  return 0;
+}</code></pre>
+<pre><code>clang -fobjc-arc -fblocks -Wall -Wextra -Werror -framework Foundation main.m -o wordcount</code></pre>
+<p>What to notice, because these are the places the language differs from C:</p>
+<ul><li><code>@interface</code> in the header, <code>@implementation</code> in the file, and the class extension <code>@interface PNWordCounter ()</code> in the <code>.m</code> for anything private. A category cannot add ivars; a class extension can.</li><li><code>instancetype</code> for init and factory return types, never <code>id</code>: subclass-correct typing, and the compiler checks the assignment.</li><li><code>@(...)</code> boxes a scalar into <code>NSNumber</code>, <code>@[...]</code> and <code>@{...}</code> are collection literals, <code>array[0]</code>/<code>dict[@&quot;k&quot;]</code> are subscripting, all sugar over <code>numberWithInt:</code>, <code>arrayWithObjects:count:</code> and <code>objectForKeyedSubscript:</code>. <code>NSError **</code> with a <code>nil</code> return is the whole error convention outside exceptions, and <code>for ... in</code> is the readable loop.</li></ul>
+<p>Literal details that bite: <code>nil</code> cannot appear inside <code>@[]</code> or <code>@{}</code> (use <code>NSNull</code>), a literal&#x27;s <code>isa</code> is the immutable Foundation class (<code>@[]</code> is an <code>NSArray</code>, not <code>NSMutableArray</code>), and comparing two literal pointers with <code>==</code> is undefined behaviour, so <code>@&quot;a&quot; == @&quot;a&quot;</code> may be true or false. Always <code>isEqualToString:</code>.</p>
+<p>Dispatch is visible: <code>NSClassFromString</code> and <code>NSSelectorFromString</code> turn strings into a class and a selector, and <code>((id (*)(id, SEL, id))objc_msgSend)(obj, sel, arg)</code> is exactly what the compiler emits for every message send. That cast is how you call a selector you only know at runtime, and the reason the runtime is a real subsystem rather than a formality.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>App/
   App.xcodeproj/            or App.xcworkspace when using CocoaPods
@@ -54,44 +119,38 @@
     Resources/              images, localisation .lproj, asset catalogs
   AppTests/                 XCTest unit tests, hosted by the app target
   AppUITests/               XCUITest, slow: keep them few</code></pre>
-<p>Beginners put business logic in <code>UIViewController</code> subclasses, which then cannot be unit-tested without a host app; the fix is a plain <code>NSObject</code> model or service the controller owns. They also put framework imports and <code>#define</code>s in a <code>.pch</code> that every file inherits, so a change to one macro rebuilds everything and a name collides across the project. The third common error is checking in <code>Pods/</code> and <code>Podfile.lock</code> inconsistently — the lock file is the reproducible build, <code>Pods/</code> is generated.</p>
+<p>Where beginners go wrong: business logic in <code>UIViewController</code> subclasses, which then cannot be unit-tested without a host app (the fix is a plain <code>NSObject</code> model or service the controller owns); framework imports and <code>#define</code>s in a <code>.pch</code> every file inherits, so one macro change rebuilds everything; and checking in <code>Pods/</code> while treating <code>Podfile.lock</code> as optional, when the lock file is the reproducible build.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create — Xcode&#x27;s New Project template, or by hand for a command-line tool
-clang -fobjc-arc -fmodules -Wall -Wextra -Werror -framework Foundation main.m -o app
+<pre><code># build a single file without Xcode
+clang -fobjc-arc -fblocks -Wall -Wextra -Werror -framework Foundation main.m -o app
 
 # dependencies
-pod init &amp;&amp; pod install &amp;&amp; open App.xcworkspace   # CocoaPods; commit Podfile.lock
+pod init &amp;&amp; pod install &amp;&amp; open App.xcworkspace   # commit Podfile.lock
 pod update SDWebImage                              # update one pod only
-# Swift Package Manager: File &gt; Add Package Dependencies in Xcode, or Package.swift
-#   (C-family targets are supported; the package must declare its headers)
+# Swift Package Manager: File &gt; Add Package Dependencies, or a Package.swift target
 
 # build
 xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug build
 xcodebuild -project App.xcodeproj -scheme App \
-           -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27; build
+           -destination &#x27;platform=iOS Simulator,name=iPhone 17&#x27; build
 xcodebuild -list -workspace App.xcworkspace    # the schemes and targets that exist
 
-# run — install the built .app on a booted simulator and launch it
-xcrun simctl boot &#x27;iPhone 15&#x27;
-xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
-xcrun simctl launch --console booted com.example.app
-
+# run on a simulator: xcrun simctl boot, install and launch the built .app
 # test
 xcodebuild test -workspace App.xcworkspace -scheme App \
-           -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27;
-xcodebuild test -only-testing:AppTests/LoginServiceTests -scheme App \
-           -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27;
+           -destination &#x27;platform=iOS Simulator,name=iPhone 17&#x27;
+xcodebuild test -only-testing:AppTests/PNWordCounterTests -scheme App \
+           -destination &#x27;platform=iOS Simulator,name=iPhone 17&#x27;
+xcodebuild test -scheme App -parallel-testing-enabled YES -destination &#x27;...&#x27;
 
-# lint
-clang-tidy src/*.m -- -fobjc-arc -isysroot &quot;$(xcrun --sdk iphonesimulator --show-sdk-path)&quot;
+# lint and format
+clang-tidy App/*.m -- -fobjc-arc -isysroot &quot;$(xcrun --sdk iphonesimulator --show-sdk-path)&quot;
 xcodebuild analyze -workspace App.xcworkspace -scheme App     # Clang static analyser
-
-# format
 clang-format -i App/**/*.m App/**/*.h
 clang-format --dry-run --Werror App/Models/*.m                # CI gate
 
-# type-check only
-clang -fsyntax-only -fobjc-arc -fmodules -Wall -Wextra \
+# type-check only, no link
+clang -fsyntax-only -fobjc-arc -fblocks -Wall -Wextra \
       -isysroot &quot;$(xcrun --sdk iphonesimulator --show-sdk-path)&quot; App/Models/*.m
 
 # package
@@ -100,60 +159,169 @@ xcodebuild archive -workspace App.xcworkspace -scheme App \
 xcodebuild -exportArchive -archivePath build/App.xcarchive \
            -exportOptionsPlist ExportOptions.plist -exportPath build/ipa
 
-# debug
+# debug and profile
 lldb ./build/Debug/app
 xctrace record --template &#x27;Time Profiler&#x27; --launch -- ./build/Debug/app
-xctrace record --template &#x27;Allocations&#x27; --attach App --time-limit 30s</code></pre>
+xctrace record --template &#x27;Leaks&#x27; --attach App --time-limit 30s
+xctrace list templates</code></pre>
+<p>Sanitizers and diagnostics are build settings, not separate tools:</p>
+<pre><code>xcodebuild test -scheme App -destination &#x27;platform=iOS Simulator,name=iPhone 17&#x27; \
+  -enableAddressSanitizer YES            # over-release and use-after-free
+xcodebuild test -scheme App -destination &#x27;platform=iOS Simulator,name=iPhone 17&#x27; \
+  -enableThreadSanitizer YES             # races between queues and threads
+xcodebuild build -scheme App OTHER_CFLAGS=&#x27;-Wformat=2 -Wnullable-to-nonnull-conversion&#x27;</code></pre>
+<p>Zombies are scheme-only: Edit Scheme, Diagnostics, Zombie Objects, plus Malloc Scribble for the second half of the picture.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A block that outlives the call, done correctly:</p>
+<pre><code>- (void)reloadWithCompletion:(void (^)(NSArray&lt;NSString *&gt; *rows, NSError *error))completion {
+  __weak typeof(self) weakSelf = self;
+  [self.client fetchRowsWithCompletion:^(NSArray&lt;NSString *&gt; *rows, NSError *error) {
+    __strong typeof(weakSelf) self = weakSelf;    // re-strongify for the body
+    if (self == nil) { return; }                  // the screen went away; nothing to update
+    dispatch_async(dispatch_get_main_queue(), ^{
+      [self.tableView reloadData];
+      if (completion) { completion(rows, error); }
+    });
+  }];
+}</code></pre>
+<p><code>__weak</code> breaks the self-to-block-to-self cycle; the inner <code>__strong</code> keeps the object alive for the duration of the body so it cannot vanish between two statements. <code>dealloc</code> running when the screen is dismissed is the only proof that the cycle is actually gone.</p>
+<p>A singleton, and a lock that is not <code>@synchronized</code>:</p>
+<pre><code>+ (instancetype)sharedClient {
+  static PNClient *shared;
+  static dispatch_once_t once;
+  dispatch_once(&amp;once, ^{ shared = [[PNClient alloc] init]; });
+  return shared;
+}
+
+// hot path: one serial queue per cache, so a reader never sees a half-written table
+static dispatch_queue_t cacheQueue(void) {
+  static dispatch_queue_t q;
+  static dispatch_once_t once;
+  dispatch_once(&amp;once, ^{ q = dispatch_queue_create(&quot;com.example.cache&quot;, DISPATCH_QUEUE_SERIAL); });
+  return q;
+}
+
+__block NSDictionary *snapshot;
+dispatch_sync(cacheQueue(), ^{ snapshot = [gCache copy]; });</code></pre>
+<p><code>dispatch_once</code> is lock-free after the first call and correct under contention; <code>if (!shared) shared = ...</code> is a race that surfaces once a year. <code>@synchronized(self)</code> is the wrong primitive for a cache: it is slow, it serialises unrelated state, and two call sites using different objects do not protect each other.</p>
+<p>For expected failure the signature is <code>- (nullable PNUser *)userWithID:(NSString *)userID error:(NSError **)error</code>: return <code>nil</code> and write through <code>*error</code>. Two rules make it usable — check <code>error != NULL</code> before writing through it, and set exactly one of &quot;return value&quot; or &quot;error&quot;, because a method that returns <code>nil</code> with a <code>nil</code> error is a bug the caller cannot diagnose.</p>
+<p>Delegation is a protocol plus a <code>weak, nullable</code> property: <code>@property (nonatomic, weak, nullable) id&lt;PNClientDelegate&gt; delegate;</code>. A <code>strong</code> delegate is the second most common leak in Objective-C after the block cycle, and it is invisible in review because the declaration looks ordinary.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>A message to <code>nil</code> is a no-op returning <code>nil</code>/<code>0</code>.</strong> That is a feature at the edges (delegate not set yet) and a bug in the middle: a silently missing result looks like an empty array. Check explicitly when the difference between &quot;nothing&quot; and &quot;failed&quot; matters.</li><li><strong><code>copy</code> for value-like properties, <code>strong</code> for owned objects, <code>weak</code> for delegates and back references.</strong> <code>NSString</code>, <code>NSArray</code>, <code>NSDictionary</code>, <code>NSAttributedString</code> and blocks are mutable subclasses away from being mutated under you; <code>copy</code> is what makes the property actually immutable.</li><li><strong><code>__weak typeof(self) weakSelf = self;</code> in every block that outlives the call.</strong> A block captures its references strongly, so <code>self</code> retaining a block that captures <code>self</code> is a cycle, and the object never deallocates. Re-<code>strong</code>ify inside the block (<code>__strong typeof(weakSelf) self = weakSelf;</code>) when you need it to survive the body.</li><li><strong>Declare the designated initialiser.</strong> <code>NS_DESIGNATED_INITIALIZER</code> plus <code>NS_UNAVAILABLE</code> on the inherited ones makes the compiler enforce the one path that sets up invariants.</li><li><strong>Use <code>instancetype</code>, not <code>id</code>, for factory and init return types.</strong> <code>instancetype</code> gives subclass-correct typing and lets the compiler check the assignment; <code>id</code> throws that away.</li><li><strong>Nullability annotations and lightweight generics on every public header.</strong> <code>NS_ASSUME_NONNULL_BEGIN</code>/<code>END</code> plus <code>nullable</code> where it applies, and <code>NSArray&lt;NSString *&gt; *</code> instead of a bare <code>NSArray</code>: both are erased at runtime, both are checked by the compiler, and nullability is what makes the API safe to call from Swift.</li><li><strong><code>dispatch_once</code> for singletons, not <code>@synchronized</code>.</strong> <code>static dispatch_once_t once; dispatch_once(&amp;once, ^{ ... });</code> is lock-free after the first call and correct; a hand-rolled <code>if (!shared)</code> is a race.</li><li><strong>Main thread for UI, always.</strong> Mutating a view off the main queue corrupts layout state and crashes in a place unrelated to the write; <code>dispatch_async(dispatch_get_main_queue(), ^{ ... })</code> at the boundary.</li><li><strong><code>NSAssert</code>/<code>NSParameterAssert</code> for programmer errors, <code>NSError **</code> for expected failures.</strong> An assertion is a crash in debug and nothing in release; an <code>NSError</code> is the contract for a failure the caller must handle.</li><li><strong>Prefix every category method.</strong> Categories add methods to a class globally, and two categories defining the same selector resolve to whichever the linker loaded last — no warning, no error.</li><li><strong>Class extension (<code>@interface Foo ()</code>) for private state, category only for grouping.</strong> A class extension in the <code>.m</code> keeps ivars and private methods invisible; a category cannot add ivars.</li><li><strong><code>@autoreleasepool</code> around loops that create many temporary objects.</strong> Without it the pool drains only at the end of the run loop iteration, so a 100k-iteration loop holds 100k autoreleased objects.</li></ul>
+<ul><li>A message to <code>nil</code> is a no-op returning <code>nil</code> or <code>0</code>. That is a feature at the edges (delegate not set yet) and a bug in the middle: a silently missing result looks like an empty array. Check explicitly when &quot;nothing&quot; and &quot;failed&quot; differ.</li><li><code>__weak typeof(self) weakSelf = self;</code> in every block that outlives the call, and <code>__strong</code> inside the body when you need it to survive more than one statement.</li><li><code>copy</code> for value-like properties, <code>strong</code> for owned objects, <code>weak</code> for delegates and back references: <code>NSString</code>, <code>NSArray</code>, <code>NSDictionary</code>, <code>NSAttributedString</code> and blocks are one mutable subclass away from being mutated under you, and <code>copy</code> is what makes the property actually immutable.</li><li><code>instancetype</code>, not <code>id</code>, for factory and init return types; declare the designated initialiser with <code>NS_DESIGNATED_INITIALIZER</code> and <code>NS_UNAVAILABLE</code> on the inherited ones, and the compiler enforces the single path that sets up invariants.</li><li>Nullability annotations and lightweight generics on every public header: <code>NS_ASSUME_NONNULL_BEGIN</code>/<code>END</code>, <code>nullable</code> where it applies, <code>NSArray&lt;NSString *&gt; *</code> instead of a bare <code>NSArray</code>. Both are erased at runtime, both are checked by the compiler, and nullability is what makes the API safe to call from Swift.</li><li><code>dispatch_once</code> for singletons, never <code>@synchronized</code> for initialisation, and a dedicated serial queue or a lock object for shared mutable state.</li><li>Main thread for UI, always. Mutating a view off the main queue corrupts layout state and crashes somewhere unrelated; hop with <code>dispatch_async(dispatch_get_main_queue(), ^{ ... })</code> at the boundary.</li><li><code>NSAssert</code>/<code>NSParameterAssert</code> for programmer errors, <code>NSError **</code> for expected failures. An assertion is a crash in debug and nothing in release; an <code>NSError</code> is a contract the caller must handle.</li><li>Prefix every category method. Categories add methods to a class globally, and two categories defining the same selector resolve to whichever the linker loaded last: no warning, no error, different behaviour per build.</li><li>Class extension (<code>@interface Foo ()</code>) for private state, category only for grouping. Implement <code>isEqual:</code> and <code>hash</code> together on any model used as a dictionary key, or <code>NSSet</code> and <code>NSDictionary</code> misbehave silently.</li><li><code>@autoreleasepool</code> around loops that create many temporary objects, or the pool drains only at the end of the run-loop iteration and a 100k-iteration loop holds 100k autoreleased objects.</li></ul>
+<p>The before/after that matters most in review:</p>
+<pre><code>// before: strong delegate, mutable published value, cycle
+@property (nonatomic, strong) id&lt;PNClientDelegate&gt; delegate;
+@property (nonatomic, strong) NSMutableArray *rows;
+
+// after
+@property (nonatomic, weak, nullable) id&lt;PNClientDelegate&gt; delegate;
+@property (nonatomic, copy, readonly) NSArray *rows;</code></pre>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Retain cycle via block capturing <code>self</code></td><td>memory grows monotonically, <code>dealloc</code> never called</td><td><code>__weak</code> capture; verify with the memory graph debugger</td></tr><tr><td>Strong delegate property</td><td>the delegate is never released; cycle</td><td><code>weak</code> (or <code>assign</code> on pre-ARC) for delegates</td></tr><tr><td>Message to a nil that mattered</td><td>empty array, zero, no-op — no crash, wrong result</td><td>check for nil where absence is not equivalent to empty</td></tr><tr><td><code>nil</code> inserted into a collection</td><td><code>NSInvalidArgumentException: object cannot be nil</code></td><td><code>NSNull</code>, or guard before adding</td></tr><tr><td>Mutating a collection while enumerating</td><td><code>Collection was mutated while being enumerated</code></td><td>enumerate <code>[array copy]</code>, or collect changes and apply after</td></tr><tr><td>Missing <code>[super dealloc]</code> / ARC mix</td><td>over-release or leak, <code>EXC_BAD_ACCESS</code></td><td>ARC everywhere; never call <code>release</code>/<code>dealloc</code> under ARC</td></tr><tr><td><code>assign</code> instead of <code>weak</code> for an object property</td><td>dangling pointer after dealloc</td><td><code>weak</code>; <code>assign</code> only for scalars</td></tr><tr><td>Format string mismatch</td><td>garbage values, or a crash reading a pointer as an int</td><td>match <code>%@</code>/<code>%d</code>/<code>%ld</code>/<code>%f</code> to the argument; <code>-Wformat</code></td></tr><tr><td><code>strong</code> on <code>NSString</code>/<code>NSArray</code></td><td>the value mutates under you</td><td><code>copy</code></td></tr><tr><td>Category method collision</td><td>one implementation silently wins, behaviour differs by link order</td><td>prefix methods; prefer a class extension or a subclass</td></tr><tr><td>KVO observer not removed</td><td>crash in <code>dealloc</code> or on a later notification</td><td>remove in <code>dealloc</code>; prefer block-based KVO with a token</td></tr><tr><td><code>dispatch_sync</code> onto the current queue</td><td>deadlock, no stack trace that explains it</td><td><code>dispatch_async</code>, or <code>dispatch_assert_queue</code> to catch it</td></tr><tr><td><code>@synchronized(self)</code> in two places with different locks</td><td>partial protection, race</td><td>one lock object, <code>os_unfair_lock</code> for hot paths</td></tr><tr><td>Autoreleased objects in a big loop</td><td>peak memory spikes, then a jetsam kill</td><td><code>@autoreleasepool</code> per batch</td></tr><tr><td>Using <code>NSDateFormatter</code> per cell/row</td><td>table scrolling drops frames</td><td>create once, cache per format</td></tr><tr><td><code>UIWebView</code>/deprecated API</td><td>App Store rejection</td><td><code>WKWebView</code> and the current API</td></tr><tr><td>Reading <code>NSUserDefaults</code> for secrets</td><td>data readable from a backup</td><td>Keychain</td></tr><tr><td>Unbalanced KVO/notification in a category</td><td>observers multiply on every call</td><td>pair add/remove in the same scope; use tokens</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Retain cycle via a block capturing <code>self</code></td><td>memory grows monotonically, <code>dealloc</code> never called</td><td><code>__weak</code> capture; verify with the memory graph debugger</td></tr><tr><td>Strong delegate property</td><td>the delegate is never released; a cycle</td><td><code>weak</code> for delegates and back references</td></tr><tr><td>Message to a <code>nil</code> that mattered</td><td>empty array, zero, no-op; no crash, wrong result</td><td>check for nil where absence is not equivalent to empty</td></tr><tr><td>Mutating a collection while enumerating</td><td><code>Collection was mutated while being enumerated</code></td><td>enumerate a copy, or collect changes and apply after</td></tr><tr><td><code>assign</code> instead of <code>weak</code> on an object property</td><td>dangling pointer after dealloc</td><td><code>weak</code>; <code>assign</code> for scalars only</td></tr><tr><td>Format string mismatch</td><td>garbage values, or a crash reading a pointer as an int</td><td>match <code>%@</code>/<code>%d</code>/<code>%ld</code>/<code>%f</code> to the argument; build with <code>-Wformat</code></td></tr><tr><td>Category method collision</td><td>one implementation silently wins; behaviour differs by link order</td><td>prefix methods; prefer a class extension or a subclass</td></tr><tr><td>KVO observer not removed, or added twice</td><td>crash in <code>dealloc</code> or on a later notification; observers multiply</td><td>remove in <code>dealloc</code>; pair add and remove in one scope; prefer block-based KVO with a token</td></tr><tr><td><code>NSDateFormatter</code> created per cell</td><td>scrolling drops frames</td><td>create once, cache per format and thread</td></tr><tr><td>Concurrent writes to a <code>nonatomic</code> property</td><td>in Xcode 26 and later, a crash on the sentinel <code>0x400000000000bad0</code> (<code>0xbad0</code> on 32-bit watchOS) that the synthesized setter briefly stores</td><td>the sentinel is a diagnostic: serialise access to the property</td></tr><tr><td>Missing <code>[super dealloc]</code> or ARC mixing</td><td>over-release or leak, <code>EXC_BAD_ACCESS</code></td><td>ARC everywhere; never call <code>release</code>/<code>dealloc</code> under ARC</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach LLDB from Xcode (Run, then pause) or with <code>lldb ./build/Debug/app</code> and <code>process launch</code>. Build Debug with <code>-Onone -g</code> for stepping; optimised builds inline and reorder, and <code>po</code> on an optimised-out variable shows garbage.</p>
-<p>A stack trace here is read differently from C: the top frames are usually UIKit/Foundation internals and the interesting frame is the first one in your own code, because the raise happened several frames below your call into the framework. For an <code>NSException</code>, the exception breakpoint (<code>breakpoint set -E objc</code>) stops at the <code>@throw</code> site, before unwinding, which is the only place the responsible stack still exists. For a crash, <code>EXC_BAD_ACCESS</code> with a plausible-looking address means an over-released or deallocated object — turn on Zombies to get the class name and the address history.</p>
+<p>Attach LLDB from Xcode, or <code>lldb ./build/Debug/app</code> then <code>process launch</code>. Build Debug with <code>-Onone -g</code> for stepping: optimised builds inline and reorder, and <code>po</code> on an optimised-out variable shows garbage.</p>
+<p>A stack trace reads differently from C: the top frames are usually UIKit or Foundation internals and the interesting frame is the first one in your own code, because the raise happened several frames below your call into the framework. For an <code>NSException</code>, the exception breakpoint (<code>breakpoint set -E objc</code>) stops at the <code>@throw</code> site before unwinding, which is the only moment the responsible stack still exists. For a crash, <code>EXC_BAD_ACCESS</code> with a plausible-looking address means an over-released or deallocated object: turn on Zombies to get the class name and the address history.</p>
 <pre><code>lldb ./build/Debug/app
 (lldb) po self.view.subviews            # print an object description
 (lldb) p (NSInteger)[array count]       # cast and evaluate an expression
 (lldb) bt                               # backtrace of the current thread
-(lldb) thread backtrace all
 (lldb) breakpoint set -E objc           # break on any Objective-C exception
 (lldb) breakpoint set -n objc_exception_throw
 (lldb) image lookup -a 0x0000000104a2c000   # which symbol owns a crash address</code></pre>
-<pre><code># Address Sanitizer from the command line (catches over-release as a use-after-free)
-xcodebuild test -scheme App -destination &#x27;platform=iOS Simulator,name=iPhone 15&#x27; \
-  -enableAddressSanitizer YES
-# Zombies is scheme-only: Edit Scheme &gt; Diagnostics &gt; Zombie Objects, then Malloc Scribble
-xctrace record --template &#x27;Leaks&#x27; --attach App --time-limit 30s</code></pre>
-<p>The three tells that identify the usual culprit: <strong><code>EXC_BAD_ACCESS</code> on an object you can name</strong> is a lifetime bug — either an over-release from ARC mixing or a strong/weak mistake, and Zombies names the deallocated instance; <strong>memory that only grows, with <code>dealloc</code> never firing on a screen you dismissed</strong> is a retain cycle, almost always a block capturing <code>self</code> or a strong delegate; <strong>a crash inside UIKit during layout or a table reload</strong> is a UI mutation off the main thread, so check every <code>dispatch_async</code> block that touches a view.</p>
+<p>The three tells: <code>EXC_BAD_ACCESS</code> on an object you can name is a lifetime bug (ARC mixing or a strong/weak mistake), and Zombies names the deallocated instance; memory that only grows with <code>dealloc</code> never firing on a dismissed screen is a retain cycle, almost always a block capturing <code>self</code> or a strong delegate; a crash inside UIKit during layout or a table reload is a UI mutation off the main thread, so check every <code>dispatch_async</code> block that touches a view.</p>
+<p>For anything reproducible only under load, sanitizers beat stepping: ASan reports the over-release as a use-after-free with an allocation stack, TSan reports the queue race, and Debug Memory Graph shows the cycle with the retaining edges labelled.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>-[Foo bar]: unrecognized selector sent to instance 0x...</code></td><td>The object&#x27;s class does not implement that selector</td><td>wrong type or wrong cast; check <code>respondsToSelector:</code>, and the class of the receiver</td></tr><tr><td><code>EXC_BAD_ACCESS (code=1, address=0x...)</code></td><td>Dereferenced a deallocated object or a bad pointer</td><td>Zombies + ASan; audit strong/weak/assign and ARC mixing</td></tr><tr><td><code>-[Foo bar]: message sent to deallocated instance 0x...</code></td><td>Use after free, named by the Zombie detector</td><td>find the over-release or the missing strong reference</td></tr><tr><td><code>*** -[__NSArrayM insertObject:atIndex:]: object cannot be nil</code></td><td>Inserting <code>nil</code> into a collection</td><td>guard, or use <code>NSNull</code> for a placeholder</td></tr><tr><td><code>*** -[__NSArrayM objectAtIndex:]: index 5 beyond bounds [0 .. 2]</code></td><td>Out-of-range index</td><td>check <code>count</code> before indexing; use <code>firstObject</code>/<code>lastObject</code> where appropriate</td></tr><tr><td><code>Collection &lt;__NSArrayM: 0x...&gt; was mutated while being enumerated</code></td><td>Modified a collection inside its own enumeration</td><td>enumerate a copy; collect then apply</td></tr><tr><td><code>Terminating app due to uncaught exception &#x27;NSInvalidArgumentException&#x27;</code></td><td>A message with an invalid argument; the <code>reason:</code> names which</td><td>read <code>reason:</code> — it is almost always <code>nil</code>, a range, or a bad type</td></tr><tr><td><code>-[UIViewController foo]: unrecognized selector</code> after adding a category in a static library</td><td>The category object file was not linked in</td><td>add <code>-ObjC</code> (or <code>-all_load</code>) to Other Linker Flags</td></tr><tr><td><code>Undefined symbols for architecture arm64: &quot;_OBJC_CLASS_$_Foo&quot;</code></td><td>The class is used but its <code>.m</code> is not in the target</td><td>add the file to the target&#x27;s Compile Sources</td></tr><tr><td><code>duplicate symbol _OBJC_CLASS_$_Foo</code></td><td>The same class is compiled into two targets or two pods</td><td>remove one source, or merge the targets</td></tr><tr><td><code>error: cannot find interface declaration for &#x27;Foo&#x27;</code></td><td>Missing import, or a forward <code>@class</code> used where the full type is needed</td><td><code>#import &quot;Foo.h&quot;</code></td></tr><tr><td><code>warning: instance method &#x27;-foo&#x27; not found (return type defaults to &#x27;id&#x27;)</code></td><td>The selector is undeclared at that point</td><td>import the header that declares it; the warning hides a real type error</td></tr><tr><td><code>ARC forbids explicit message send of &#x27;release&#x27;</code></td><td>Manual retain/release in an ARC file</td><td>delete the call; mark the file <code>-fno-objc-arc</code> only for legacy code</td></tr><tr><td><code>linker command failed with exit code 1</code></td><td>The real cause is one of the lines above it</td><td>read the first <code>Undefined symbols</code>/<code>duplicate symbol</code> block, not the last line</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>-[Foo bar]: unrecognized selector sent to instance 0x...</code></td><td>the object&#x27;s class does not implement that selector</td><td>wrong type or wrong cast; check <code>respondsToSelector:</code> and the receiver&#x27;s class</td></tr><tr><td><code>EXC_BAD_ACCESS (code=1, address=0x...)</code></td><td>dereferenced a deallocated object or a bad pointer</td><td>Zombies plus ASan; audit strong/weak/assign and ARC mixing</td></tr><tr><td><code>-[Foo bar]: message sent to deallocated instance 0x...</code></td><td>use after free, named by the Zombie detector</td><td>find the over-release or the missing strong reference</td></tr><tr><td><code>*** -[__NSArrayM insertObject:atIndex:]: object cannot be nil</code></td><td>inserting <code>nil</code> into a collection</td><td>guard, or use <code>NSNull</code> as a placeholder</td></tr><tr><td><code>*** -[__NSArrayM objectAtIndex:]: index 5 beyond bounds [0 .. 2]</code></td><td>out-of-range index</td><td>check <code>count</code> first; use <code>firstObject</code>/<code>lastObject</code> where appropriate</td></tr><tr><td><code>Terminating app due to uncaught exception &#x27;NSInvalidArgumentException&#x27;</code></td><td>a message with an invalid argument; the <code>reason:</code> names which</td><td>read <code>reason:</code>: it is almost always <code>nil</code>, a range, or a bad type</td></tr><tr><td><code>-[UIViewController foo]: unrecognized selector</code> after adding a category in a static library</td><td>the category object file was not linked in</td><td>add <code>-ObjC</code> (or <code>-all_load</code>) to Other Linker Flags</td></tr><tr><td><code>Undefined symbols for architecture arm64: &quot;_OBJC_CLASS_$_Foo&quot;</code></td><td>the class is used but its <code>.m</code> is not in the target</td><td>add the file to the target&#x27;s Compile Sources</td></tr><tr><td><code>ARC forbids explicit message send of &#x27;release&#x27;</code></td><td>manual retain/release in an ARC file</td><td>delete the call; <code>-fno-objc-arc</code> only for legacy files</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>The cost is in three places: doing work on the main thread (any hitch is a dropped frame, not a slow function), allocating and formatting objects in scrolling lists, and unnecessary drawing or image decoding. <code>objc_msgSend</code> is fast — a cached selector lookup and an indirect jump — and only matters in loops that run millions of times, so measure before optimising dispatch away.</p>
-<p>Measure with Instruments Time Profiler on a Release build (<code>-Os</code>), with &quot;Invert Call Tree&quot; and &quot;Hide System Libraries&quot; on, so the first frames are yours. For memory, Allocations plus the memory graph; for hitches, the Animation Hitches template and the main-thread timeline.</p>
-<ol><li><strong>Get work off the main thread.</strong> Decoding, parsing, disk and network go to a background queue; only the final UI update returns to the main queue. This is the whole win for most apps.</li><li><strong>Cache formatters and regular expressions.</strong> <code>NSDateFormatter</code>, <code>NSNumberFormatter</code> and <code>NSRegularExpression</code> are expensive to create and thread-unsafe — one per format per thread, created once.</li><li><strong>Reuse cells and do not configure off-screen.</strong> Correct <code>prepareForReuse</code>, no layout in <code>cellForRow</code>, and precompute row heights.</li><li><strong>Downsample images to the display size</strong> on a background thread instead of decoding a full-resolution image into a small view; this is usually the single largest memory and hitch win.</li><li><strong>Use <code>NSMutableString</code>/<code>NSMutableArray</code> for building, then copy once.</strong> <code>stringByAppendingString:</code> in a loop is O(n²).</li><li><strong><code>@autoreleasepool</code> in batch loops</strong> to cap peak memory between iterations.</li><li><strong>Draw less.</strong> <code>drawRect:</code> with Core Graphics for complex content, <code>shouldRasterize</code> sparingly, and avoid <code>cornerRadius</code> + <code>masksToBounds</code> on scrolling views without a rasterised path.</li><li><strong>Reduce <code>objc_msgSend</code> traffic only in measured hot loops</strong> — hoist a property into a local, or use a C function over a plain struct for a tight numeric inner loop.</li></ol>
-<p>The waste of time: micro-optimising <code>objc_msgSend</code> or replacing small Foundation calls with C in ordinary code, before Instruments has shown a hot function. Dispatch is a few nanoseconds; a single main-thread image decode is milliseconds, and that is where the frame budget went. Equally wasted: adding <code>-Ofast</code> to a build whose profile is dominated by UIKit layout.</p>
+<p>Cost sits in three places: work on the main thread (any hitch is a dropped frame, not a slow function), allocating and formatting objects in scrolling lists, and unnecessary drawing or image decoding. <code>objc_msgSend</code> is fast, a cached selector lookup plus an indirect jump, and only matters in loops that run millions of times.</p>
+<p>Measure with Instruments Time Profiler on a Release build (<code>-Os</code>), with Invert Call Tree and Hide System Libraries on so the first frames are yours. For memory use Allocations plus the memory graph; for hitches, the Animation Hitches template and the main-thread timeline.</p>
+<ol><li>Get work off the main thread. Decoding, parsing, disk and network go to a background queue; only the final UI update returns to the main queue. This is the whole win for most apps.</li><li>Cache formatters and regular expressions. <code>NSDateFormatter</code>, <code>NSNumberFormatter</code> and <code>NSRegularExpression</code> are expensive to create and not thread-safe: one per format per thread, created once.</li><li>Reuse cells and do not configure off-screen: correct <code>prepareForReuse</code>, no layout in <code>cellForRow</code>, precomputed row heights.</li><li>Downsample images to the display size on a background thread instead of decoding a full-resolution image into a small view. This is usually the largest memory and hitch win available.</li><li>Build with <code>NSMutableString</code> or <code>NSMutableArray</code>, then copy once. <code>stringByAppendingString:</code> in a loop is quadratic.</li></ol>
+<p><code>@autoreleasepool</code> in batch loops caps peak memory between iterations. Draw less: <code>drawRect:</code> with Core Graphics for complex content, <code>shouldRasterize</code> sparingly, and no <code>cornerRadius</code> plus <code>masksToBounds</code> on scrolling views without a rasterised path. Reducing <code>objc_msgSend</code> traffic is worth it only in measured hot loops. The waste of time is micro-optimising dispatch or replacing small Foundation calls with C before Instruments has shown a hot function. Dispatch costs a few nanoseconds; a single main-thread image decode costs milliseconds, and that is where the frame budget went. Equally wasted: adding <code>-Ofast</code> to a build whose profile is dominated by UIKit layout.</p>
+<h2 id="arc-in-practice">ARC in practice</h2>
+<p>ARC is a compiler transformation with a precise specification, and the edge cases are where leaks and crashes live.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Declaration</th><th>Meaning</th></tr></thead><tbody><tr><td><code>strong</code></td><td>owning reference; the default for object properties and locals</td></tr><tr><td><code>weak</code></td><td>non-owning, zeroed when the object dies; requires a runtime that supports weak references (all current Apple platforms)</td></tr><tr><td><code>__unsafe_unretained</code></td><td>non-owning, not zeroed: a dangling pointer waiting to happen</td></tr><tr><td><code>__autoreleasing</code></td><td>the convention for <code>NSError **</code> out-parameters; the compiler inserts the autorelease</td></tr><tr><td><code>__block</code></td><td>a block-captured variable that can be assigned inside the block; for objects under ARC it is retained</td></tr></tbody></table></div>
+<p>The casts at the Core Foundation boundary are explicit because ARC does not manage CF types: <code>CFStringRef cf = CFStringCreateWithCString(NULL, &quot;hi&quot;, kCFStringEncodingUTF8); NSString *s = (__bridge_transfer NSString *)cf;</code> hands ownership to ARC, so the string must not be <code>CFRelease</code>d. <code>__bridge</code> transfers nothing, <code>__bridge_transfer</code> gives ownership to ARC, <code>__bridge_retained</code> gives ownership to you, and getting one wrong is a leak or a double free that the compiler cannot detect.</p>
+<p>Practical rules: ARC is a per-file setting (<code>-fobjc-arc</code> or <code>-fno-objc-arc</code>, and the last flag on the command line wins, which is why a stray flag in Other C Flags can silently disable ARC for one file); <code>dealloc</code> under ARC must not call <code>[super dealloc]</code>; and <code>dealloc</code> is still the right place to remove observers and invalidate timers, because ARC will not do that for you.</p>
+<p>Blocks are objects: a block assigned to a property needs <code>copy</code> (not <code>strong</code>), and a block passed to a C API that stores it must be <code>Block_copy</code>ed and later <code>Block_release</code>d. Under ARC, <code>Block_copy</code> is spelled <code>[block copy]</code> and the ownership rule is the same.</p>
+<h2 id="life-next-to-swift">Life next to Swift</h2>
+<p>The bridge is asymmetric and it is worth knowing exactly which direction loses information.</p>
+<ul><li>Objective-C to Swift: list the headers in a bridging header (app target) or expose them through a module (framework). Everything Objective-C is visible to Swift.</li><li>Swift to Objective-C: Xcode generates <code>App-Swift.h</code>; Objective-C imports it and sees only classes that inherit <code>NSObject</code> and are marked <code>@objc</code> or <code>@objcMembers</code>.</li><li>What does not cross: Swift structs, enums with associated values, generic types and functions, tuples, top-level functions, protocol extensions, protocols with associated types, SwiftUI views. <code>@objc</code> enums with integer raw values do cross.</li><li>Nullability is the contract: an unannotated Objective-C pointer imports into Swift as an implicitly unwrapped optional, which is exactly where Swift crashes come from. <code>NS_SWIFT_NAME</code> renames an API for Swift without changing the selector, so both callers stay idiomatic.</li></ul>
+<p>A framework that must serve both languages keeps a small Objective-C surface: <code>NSObject</code> subclasses, <code>NSString</code>/<code>NSArray</code>/<code>NSDictionary</code> in signatures, <code>NSError **</code> rather than Swift <code>throws</code>-only APIs, and nullability annotations everywhere. Everything internal can be Swift.</p>
+<p>For migration the cheap order is new features in Swift, then leaf screens and services, then the shared model layer last. Keep each migrated piece&#x27;s Objective-C surface stable so both callers compile during the transition, and delete the bridging-header entry only when the last Objective-C caller is gone.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>XCTest is the framework; there is no serious alternative on Apple platforms.</p>
+<pre><code>#import &lt;XCTest/XCTest.h&gt;
+#import &quot;PNWordCounter.h&quot;
+
+@interface PNWordCounterTests : XCTestCase
+@end
+
+@implementation PNWordCounterTests
+
+- (void)testCountsCaseInsensitively {
+  PNWordCounter *c = [[PNWordCounter alloc] initWithText:@&quot;The the THE&quot;];
+  XCTAssertEqualObjects(c.counts[@&quot;the&quot;], @3);
+}
+
+- (void)testEmptyTextYieldsEmptyCounts {
+  PNWordCounter *c = [[PNWordCounter alloc] initWithText:@&quot;&quot;];
+  XCTAssertEqual(c.counts.count, 0u);
+}
+
+@end</code></pre>
+<p>For asynchronous code, <code>XCTestExpectation</code> plus <code>waitForExpectationsWithTimeout:</code> is the mechanism: create the expectation, <code>fulfill</code> it in the completion block, and assert inside the block that the callback arrived on the main thread. <code>-only-testing:AppTests/PNWordCounterTests</code> runs one class, which is what you want in the inner loop, and <code>-parallel-testing-enabled YES</code> cuts a suite&#x27;s wall time on CI. UI tests are ten to a hundred times slower, so keep them to the flows that break silently (login, purchase, first launch) and cover the rest with unit tests against a plain <code>NSObject</code> service.</p>
+<p>CI checklist: <code>xcodebuild analyze</code> clean (the Clang analyser finds retain cycles and nil-derefs a reviewer misses); <code>clang-format --dry-run --Werror</code> clean; one test run with <code>-enableAddressSanitizer YES</code>; one with TSan on the concurrency code; the deployment target pinned so <code>@available</code> checks match reality; and the Xcode version pinned, because a compiler upgrade changes warnings and occasionally ARC codegen.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>C is the base layer, so C interop is free: include the header and call the function. The parts that need care are ownership and exceptions.</p>
+<pre><code>// C callback into Objective-C
+static void on_bytes(void *ctx, const uint8_t *buf, size_t len) {
+  PNReader *reader = (__bridge PNReader *)ctx;   // borrowed: the reader owns itself
+  [reader consumeBytes:buf length:len];
+}
+
+- (void)start {
+  reader_start(&amp;_handle, (__bridge void *)self, on_bytes);   // do not let self die while C runs
+}</code></pre>
+<p>Objective-C++ (<code>.mm</code>) is where a C++ engine meets Apple&#x27;s UI, and it is a real language boundary: C++ exceptions and <code>NSException</code> do not interoperate, so a <code>throw</code> inside a <code>.mm</code> file must not cross into a frame that expects <code>NSException</code> and vice versa. Build with <code>-fobjc-arc -std=c++20</code>, and keep the C++ types out of headers that pure Objective-C files include:</p>
+<pre><code>// PNGraphicsBridge.h  -- pure Objective-C, no C++ types visible
+@interface PNGraphicsBridge : NSObject
+- (void)renderScene:(NSString *)path intoLayer:(CALayer *)layer;
+@end
+
+// PNGraphicsBridge.mm -- the C++ is private
+#import &quot;PNGraphicsBridge.h&quot;
+#include &lt;memory&gt;
+#include &quot;scene.hpp&quot;
+
+@implementation PNGraphicsBridge {
+  std::unique_ptr&lt;Scene&gt; _scene;
+}
+- (void)renderScene:(NSString *)path intoLayer:(CALayer *)layer { /* ... */ }
+@end</code></pre>
+<p>That split, an Objective-C header with an Objective-C++ implementation and C++ types only in ivars, is the only pattern that keeps a mixed codebase compilable in both languages.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li>Every message send is dynamic: no whole-program devirtualisation, no inlining across a selector unless the compiler sees the receiver&#x27;s class.</li><li>No module system worth the name: <code>#import</code>, a prefix header and naming conventions. Collisions are handled with prefixes (<code>PN</code>), and a missing prefix is a bug you find at link time.</li><li>Runtime dynamism is a maintenance liability: swizzling, KVC on private keys and <code>respondsToSelector:</code> chains work until an OS update changes behaviour, and none of it is compiler-checked.</li><li>The talent pool is shrinking and new Apple APIs (SwiftUI, SwiftData, most of the modern concurrency story) are Swift-only, so a purely Objective-C codebase stops receiving platform improvements.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li><strong>Secrets in <code>NSUserDefaults</code> or a plist.</strong> Readable from an unencrypted backup and from the container. Fix: Keychain (<code>kSecClassGenericPassword</code> with <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>), never defaults, never a hardcoded key in the binary.</li><li><strong>ATS disabled or <code>NSAllowsArbitraryLoads</code> set.</strong> Plaintext HTTP in the app, trivially intercepted on a shared network. Fix: keep App Transport Security on; if a legacy host must be reached, add a per-domain exception with a justification string.</li><li><strong>Insecure deserialisation with <code>NSKeyedUnarchiver</code>.</strong> Unarchiving untrusted data can instantiate arbitrary classes and is a known crash/exploit path. Fix: <code>setRequiringSecureCoding:YES</code> with an explicit <code>NSSecureCoding</code> allow-list, and never unarchive data from the network or a pasteboard.</li><li><strong>Format-string and log injection through <code>NSLog(userString)</code>.</strong> A <code>%@</code>-less user string in the format position reads the stack; log contents also leak PII into the device console and crash reports. Fix: <code>NSLog(@&quot;%@&quot;, userString)</code>, and do not log tokens or personal data in release builds.</li><li><strong>URL/scheme handling without validation.</strong> Opening an arbitrary <code>NSURL</code> from a deep link or web content can invoke another app with attacker-chosen parameters, or read a <code>file://</code> path. Fix: allow-list schemes and hosts, and validate every parameter.</li><li><strong>Sensitive data on the pasteboard.</strong> <code>UIPasteboard</code> is shared across apps on the device; a token or card number copied there is readable by anything running alongside you. Fix: <code>UIPasteboard.general.string</code> only on explicit user action, with <code>expireDate</code> where available.</li><li><strong>Weak crypto (<code>CommonCrypto</code> MD5/SHA-1, ECB mode).</strong> Fix: AES-GCM (<code>CCCryptorGCM</code> in CommonCrypto, or CryptoKit through a thin Swift wrapper) with a fresh random nonce per message, and the keychain for key storage; never roll your own.</li><li><strong><code>__unsafe_unretained</code> in the wrong place.</strong> It is a dangling pointer with no zeroing — the ARC equivalent of a use-after-free. Fix: <code>weak</code> for anything that can outlive its owner; <code>unsafe_unretained</code> only for a non-owning pointer with a proven shorter lifetime.</li></ul>
+<ul><li>Secrets in <code>NSUserDefaults</code> or a plist are readable from an unencrypted backup and from the container. Use the Keychain (<code>kSecClassGenericPassword</code> with <code>kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly</code>), never defaults, never a hardcoded key.</li><li>ATS disabled or <code>NSAllowsArbitraryLoads</code> set: plaintext HTTP, trivially intercepted on a shared network. Keep App Transport Security on; a legacy host gets a per-domain exception with a justification.</li><li>Insecure deserialisation with <code>NSKeyedUnarchiver</code>: untrusted archives can instantiate arbitrary classes. Use <code>setRequiringSecureCoding:YES</code> with an explicit <code>NSSecureCoding</code> allow-list, and never unarchive data from the network or the pasteboard.</li><li>Format-string and log injection through <code>NSLog(userString)</code>: a user string in the format position reads the stack, and logs leak PII into crash reports. Use <code>NSLog(@&quot;%@&quot;, userString)</code> and keep tokens out of release logs.</li><li>Weak crypto (<code>CommonCrypto</code> MD5/SHA-1, ECB mode): use AES-GCM with a fresh random nonce per message and keys in the Keychain, never a hand-rolled construction. <code>__unsafe_unretained</code> in the wrong place is a dangling pointer with no zeroing; use <code>weak</code> for anything that can outlive its owner.</li><li>URL and scheme handling without validation: opening an arbitrary <code>NSURL</code> from a deep link can invoke another app with attacker-chosen parameters or read a <code>file://</code> path. Allow-list schemes and hosts and validate every parameter.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every block that captures <code>self</code> uses a <code>weak</code> reference, and <code>dealloc</code> is observed to run when the screen is dismissed.</li><li>Every delegate and back-reference property is <code>weak</code> (never <code>assign</code> for objects, never <code>strong</code>).</li><li>Value-like properties (<code>NSString</code>, <code>NSArray</code>, <code>NSDictionary</code>, blocks) are declared <code>copy</code>.</li><li>No message whose result matters is sent to a possibly-<code>nil</code> object without a check.</li><li>No collection is mutated while being enumerated; <code>nil</code> never reaches an <code>addObject:</code>/<code>setObject:</code>.</li><li>Every KVO registration and notification observer is removed, and every <code>dispatch_sync</code> is proven not to target the current queue.</li><li>UI is only touched on the main thread, and every background completion hops back explicitly.</li><li>ARC is on for all new files; no manual <code>retain</code>/<code>release</code>/<code>dealloc</code> calls.</li><li>Format strings match their argument types; no user data in a format position; no PII in release logs.</li><li>Public headers carry nullability annotations and lightweight generics; initialisers are marked <code>NS_DESIGNATED_INITIALIZER</code>.</li><li>Category methods are prefixed; no two categories define the same selector.</li><li>Secrets are in the Keychain, ATS is on, and any unarchiving requires secure coding with an allow-list.</li></ol>
+<ol><li>Every block that captures <code>self</code> uses a <code>weak</code> reference, and <code>dealloc</code> is observed to run when the screen is dismissed.</li><li>Every delegate and back-reference property is <code>weak</code>; never <code>assign</code> for objects, never <code>strong</code>.</li><li>Value-like properties (<code>NSString</code>, <code>NSArray</code>, <code>NSDictionary</code>, blocks) are declared <code>copy</code>.</li><li>No message whose result matters is sent to a possibly-<code>nil</code> object without a check.</li><li>No collection is mutated while being enumerated; <code>nil</code> never reaches <code>addObject:</code> or <code>setObject:</code>.</li><li>Every KVO registration and notification observer is removed, and every <code>dispatch_sync</code> is proven not to target the current queue.</li><li>UI is touched only on the main thread, and every background completion hops back explicitly.</li><li>ARC is on for all new files; no manual <code>retain</code>/<code>release</code>/<code>dealloc</code> calls, and no stray <code>-fno-objc-arc</code>.</li><li>Format strings match their argument types; no user data in a format position; no PII in release logs.</li><li>Public headers carry nullability annotations and lightweight generics; initialisers are marked <code>NS_DESIGNATED_INITIALIZER</code>.</li><li>Category methods are prefixed, and no two categories define the same selector.</li><li>Secrets are in the Keychain, ATS is on, any unarchiving requires secure coding with an allow-list, and every CF or C boundary uses the right bridge cast with anything C stores outliving the call.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/">https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html">Programming with Objective-C (Apple archive)</a></li><li><a href="https://developer.apple.com/documentation/objectivec/objective-c-runtime">Objective-C Runtime (Apple Developer Documentation)</a></li><li><a href="https://clang.llvm.org/docs/AutomaticReferenceCounting.html">Objective-C Automatic Reference Counting (Clang)</a></li><li><a href="https://clang.llvm.org/docs/ObjectiveCLiterals.html">Objective-C Literals (Clang)</a></li><li><a href="https://developer.apple.com/documentation/xcode-release-notes">Xcode Release Notes</a></li><li><a href="https://developer.apple.com/documentation/foundation">Foundation (Apple Developer Documentation)</a></li><li><a href="https://clang.llvm.org/docs/ReleaseNotes.html">Clang Release Notes</a></li><li><a href="https://developer.apple.com/documentation/objectivec">Objective-C Runtime Reference (Apple Developer Documentation)</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#arc-in-practice">ARC in practice</a><a href="#life-next-to-swift">Life next to Swift</a><a href="#testing-and-ci">Testing and CI</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="nim.html">← Nim</a><a class="next" href="ocaml.html">OCaml →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="nim.html">← Nim</a><a class="next" href="ocaml.html">OCaml →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

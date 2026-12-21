@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tcl / AWK / sed · Polyglotarium</title>
-<meta name="description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Tcl / AWK / sed · Polyglotarium">
-<meta property="og:description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Tcl / AWK / sed reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,32 +33,168 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Tcl / AWK / sed</span></nav>
   <h1>Tcl / AWK / sed</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/tcl-awk-sed.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/tcl-awk-sed.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">17 sections · <code>references/languages/tcl-awk-sed.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/tcl-awk-sed.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Tcl: command-based, everything is a string, dynamic. AWK: pattern–action over records, dynamic (strnum). sed: line-oriented stream editor, no types and no variables</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p><code>tclsh</code> / <code>wish</code> (Tcl 8.6, 9.0); <code>gawk</code> / <code>mawk</code> / busybox <code>awk</code>; GNU <code>sed</code> — all interpreters, no compile step</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Tcl: <code>pkg_mkIndex</code> generates <code>pkgIndex.tcl</code>, <code>auto_path</code> loads it (tcllib); AWK and sed: the system binary, nothing to build</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Tcl: <code>tcltest</code>; AWK/sed: <code>bats</code> or a shell harness diffing actual against expected output</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Tcl: <code>nagelfar</code>; AWK: <code>gawk --lint</code>; sed: none</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard in any of the three; formatting is a hand-maintained convention</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Tcl: <code>tclsh</code> REPL, <code>info level</code>/<code>info frame</code>, <code>trace</code>. AWK: <code>gawk --profile</code>, <code>--dump-variables</code>. sed: <code>sed -n l</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Tcl <code>time {}</code> and the <code>profiler</code> package; <code>gawk --profile</code> writes <code>awkprof.out</code></p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Tcl: command-based, everything is a string, dynamic, with cached internal representations. AWK: pattern-action rules over records, dynamic, with the strnum rule. sed: line-oriented stream editor, no types and no variables at all</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p><code>tclsh</code>/<code>wish</code> (Tcl 8.6, 8.7, 9.0); <code>gawk</code>, <code>mawk</code>, BSD <code>awk</code>, busybox <code>awk</code>; GNU <code>sed</code> or BSD <code>sed</code> — all interpreters, no compile step</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Tcl: <code>pkg_mkIndex</code> writes <code>pkgIndex.tcl</code>, <code>auto_path</code>/<code>TCLLIBPATH</code> loads it, tcllib for batteries. AWK and sed: the system binary, nothing to build or install</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Tcl: <code>tcltest</code> (<code>test</code>, <code>makeFile</code>, <code>runAllTests</code>). AWK and sed: <code>bats</code>, or a shell harness diffing output against golden files</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Tcl: <code>nagelfar</code> (static, does not execute). AWK: <code>gawk --lint</code> and <code>gawk --posix</code>. sed: none exists</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard in any of the three; layout is a hand-maintained convention</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Tcl: interactive <code>tclsh</code>, <code>info level</code>, <code>info frame</code>, <code>trace</code>, <code>catch ... opts</code>. AWK: <code>--dump-variables</code>, <code>--profile</code>, print <code>NF</code>/<code>NR</code>. sed: <code>sed -n l</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Tcl: <code>time {script} 1000</code> and the <code>profiler</code> package. AWK: <code>gawk --profile</code> writes <code>awkprof.out</code>. sed: none — time the pipeline</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Tcl: major releases years apart (8.6 in 2012, 9.0 in 2024), patch releases as <code>8.6.x</code>. gawk: roughly annual minor releases. GNU sed: infrequent, versioned 4.x. Check each project&#x27;s news file</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Build systems, EDA and chip-design flows, network device scripts (Tcl); log and columnar text aggregation, report generation, one-off data surgery (AWK); config templating, bulk rewrites, in-place edits (sed)</p></strong></div><div class="poster-cell"><span>Portability</span><strong><p>Tcl is byte-identical across platforms given the same version. AWK is not — gawk-only features break on mawk and busybox. sed differs between GNU and BSD in flags, not just dialect</p></strong></div><div class="poster-cell"><span>Data model</span><strong><p>Tcl: values and lists, everything addressable by string name. AWK: string-keyed associative arrays, scalars are numbers or strings. sed: two buffers, pattern space and hold space, no storage</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Tcl has no types: every value is a string, and a command is a list of words separated by whitespace, with substitution performed exactly once before the command runs — integers and lists are strings with a cached internal representation that <code>expr</code> and <code>lindex</code> exploit. AWK is not a general language but a rule set: each input record is split into fields by <code>FS</code>, and each <code>pattern { action }</code> pair runs per record; values are numbers or strings decided per operand, and arrays are string-keyed and unordered. sed is a non-interactive editor with no variables at all — only a pattern space and a hold space — driven by a script of addresses and single-letter commands. All three are interpreted, single-file, single-threaded, shipped with the OS, and used today for log surgery, build glue, config templating and one-liners over a hundred million rows. All three are the wrong tool the moment the data contains quoting, nesting or JSON.</p>
+<p>Tcl has no types: every value is a string, and a command is a list of words separated by whitespace, with substitution performed exactly once before the command runs — integers and lists are strings with a cached internal representation that <code>expr</code> and <code>lindex</code> exploit. AWK is not a general-purpose language but a rule set: each input record is split into fields by <code>FS</code>, and each <code>pattern { action }</code> pair runs per record; values are numbers or strings decided per operand, and arrays are string-keyed and unordered. sed is a non-interactive editor with no variables at all — only a pattern space and a hold space — driven by a script of addresses and single-letter commands.</p>
+<p>All three are interpreted, single-file, single-threaded, shipped with the OS, and used today for log surgery, build glue, config templating and one-liners over a hundred million rows. All three are the wrong tool the moment the data contains quoting, nesting or JSON — that is not a style opinion, it is the point at which you need a parser with a stack.</p>
+<p>The version you get is the version the machine has, which is why <code>tclsh &lt;&lt;&lt;&#x27;puts [info patchlevel]&#x27;</code> and <code>awk --version</code> belong at the top of any script you intend to ship. A gawk-only <code>gensub</code> in a <code>#!/usr/bin/awk</code> script fails on Debian&#x27;s default <code>mawk</code> and on macOS&#x27;s BSD awk; a <code>sed -i</code> with no suffix fails on macOS; <code>\+</code> in a basic regular expression is a literal plus unless you are on GNU.</p>
+<h2 id="choosing-between-the-three">Choosing between the three</h2>
+<p>The decision is almost mechanical, and getting it wrong is why these tools have a reputation for fragility.</p>
+<ul><li><strong>Field extraction, aggregation, filtering by column, joins between two files</strong> — AWK. It is a record loop with an implicit <code>while (getline)</code>, and it holds running totals in arrays without you writing any loop.</li><li><strong>Substitution on a stream or a file, line by line, no memory between lines</strong> — sed. It is the shortest thing that rewrites text, and <code>-i</code> makes it a bulk edit tool.</li><li><strong>Branching, loops over files, argument parsing, calling other programs, building a report from several sources</strong> — Tcl. It is a real language with real data structures; use it as the driver and keep awk and sed as leaf filters.</li><li><strong>Anything with quotes, escapes, embedded newlines or nesting</strong> — none of the three. Use Python, <code>jq</code>, <code>mlr</code> (Miller), or a CSV/JSON parser. This is the one rule that saves the most time.</li></ul>
+<p>The composition rule that keeps pipelines honest: each stage does one transformation, each stage is a file in <code>bin/</code> rather than an inline string, and the pipeline&#x27;s exit status is checked with <code>set -o pipefail</code> — otherwise a failing <code>awk</code> in the middle of a pipe is invisible and the build passes with truncated output.</p>
+<h2 id="tcl-the-language">Tcl: the language</h2>
+<p>A Tcl script is a sequence of commands, each a word list: <code>command arg1 arg2</code>. Substitution happens once, before the command runs — <code>$var</code>, <code>[command]</code>, and backslash escapes inside <code>&quot;...&quot;</code>, and nothing inside <code>{...}</code>. That single rule explains most of Tcl&#x27;s behaviour, including why braces around expressions are mandatory.</p>
+<pre><code>#!/usr/bin/env tclsh
+namespace eval ::logparse {
+    variable total 0
+    namespace export count
+}
+
+proc ::logparse::count {path {needle ERROR}} {
+    variable total
+    set fh [open $path r]
+    try {
+        while {[gets $fh line] &gt;= 0} {
+            if {[string first $needle $line] &gt;= 0} {
+                incr total
+            }
+        }
+    } finally {
+        close $fh
+    }
+    return $total
+}
+
+if {[catch {::logparse::count [lindex $argv 0]} n opts]} then {
+    puts stderr &quot;failed: [dict get $opts -errorinfo]&quot;
+    exit 1
+}
+puts $n</code></pre>
+<p>Points that matter in that snippet. <code>namespace eval</code> gives the procs a qualified name, so two sourced files cannot silently overwrite each other&#x27;s <code>count</code>. <code>{needle ERROR}</code> is a default argument. <code>try</code>/<code>finally</code> is 8.6 and guarantees the channel closes on error. <code>catch</code> returns 1 on error and fills <code>opts</code> with <code>-code</code>, <code>-level</code>, <code>-errorinfo</code>, <code>-errorcode</code> and (8.6+) <code>-errorstack</code> — <code>-errorinfo</code> is the Tcl stack, which is the only stack trace you get.</p>
+<p>Lists and dictionaries are the data structures:</p>
+<pre><code>set row [list alice 42 &quot;two words&quot;]
+lappend row done
+puts [llength $row]                  ;# 4
+puts [lindex $row 2]                 ;# two words
+puts [lrange $row 1 2]               ;# 42 {two words}
+
+set rec [dict create name alice score 42]
+dict set rec score 43
+dict incr rec score
+puts [dict get $rec score]           ;# 44
+dict for {k v} $rec { puts &quot;$k=$v&quot; }</code></pre>
+<p><code>lmap</code> is the functional workhorse, and <code>{*}</code> is the only expansion operator:</p>
+<pre><code>set files [glob -nocomplain data/*.csv]
+set sizes [lmap f $files { file size $f }]
+puts [tcl::mathop::+ {*}$sizes]      ;# sum without a loop</code></pre>
+<p>Objects, when a proc and a dict are not enough: TclOO has been in the core since 8.6.</p>
+<pre><code>oo::class create Counter {
+    variable total
+    constructor {} { set total 0 }
+    method add {line} {
+        if {[string first ERROR $line] &gt;= 0} { incr total }
+    }
+    method total {} { return $total }
+}
+set c [Counter new]
+$c add &quot;ERROR disk full&quot;
+puts [$c total]</code></pre>
+<p>Channels, encodings and <code>exec</code>:</p>
+<pre><code>set fh [open $path r]
+fconfigure $fh -encoding utf-8          ;# chan configure in Tcl 9
+set text [read $fh]
+close $fh
+
+# exec never goes through a shell when given a list; {*} expands it into words
+set out [exec {*}[list git --no-pager log -1 --format=%H]]
+puts [string trim $out]
+
+# a pipeline needs open with a list, not exec with a string
+set p [open [list |gzip -c] r]</code></pre>
+<p>Tcl 9.0 (2024) changed enough to matter: 64-bit integers are the default integer type (<code>expr</code> no longer truncates at 32 bits), channel encoding defaults to UTF-8 rather than the locale, <code>list</code> and <code>string</code> values no longer shimmer into each other as freely, and <code>lseq</code>, <code>lremove</code> and a <code>chan</code> command family were added. Code written for 8.6 mostly runs, but anything relying on platform encoding will change behaviour.</p>
+<h2 id="awk-the-language">AWK: the language</h2>
+<p>An AWK program is a list of <code>pattern { action }</code> pairs plus optional <code>BEGIN</code> and <code>END</code> blocks. For every input record, each pattern is tested in order and its action runs if the pattern is true; a bare pattern prints <code>$0</code>, a bare action runs on every record.</p>
+<pre><code>#!/usr/bin/env awk -f
+BEGIN { FS = OFS = &quot;,&quot; }
+NR == 1 { next }                                  # skip header
+NF &lt; 3  { printf &quot;short record at %s:%d\n&quot;, FILENAME, FNR &gt; &quot;/dev/stderr&quot;; next }
+{
+    bytes[$1] += $3
+    count[$1] += 1
+}
+END {
+    for (key in bytes) {
+        printf &quot;%-12s %8d %8d %6.2f\n&quot;, key, count[key], bytes[key], bytes[key] / count[key]
+    }
+}</code></pre>
+<p>The field model is where the surprises are. <code>FS = &quot; &quot;</code> (the default) is special: runs of whitespace, leading and trailing stripped. <code>FS = &quot;,&quot;</code> on a line with a quoted comma splits inside the quotes. <code>NF</code> is the field count, <code>$NF</code> the last field, <code>$(NF-1)</code> the second to last. Assigning any field rebuilds <code>$0</code> from the fields joined with <code>OFS</code>, so reading <code>$0</code> after a field assignment gives you the rebuilt line, not the input. Assigning <code>NF</code> truncates or extends the record.</p>
+<p>Comparison types are decided per operand. A field or <code>getline</code> value that looks numeric is a strnum and compares numerically; a string constant is not a strnum and always compares as a string. So <code>&quot;10&quot; &lt; &quot;9&quot;</code> is true, and <code>$1 &lt; &quot;9&quot;</code> on a field containing <code>10</code> is <em>also</em> true — the field is converted to a string for the comparison. <code>$1 &lt; 9</code> with a numeric constant gives the opposite answer on the same input. Force the issue with <code>+0</code> when the input is unvalidated.</p>
+<p>Arrays are associative, unordered, and multi-dimensional through <code>SUBSEP</code>:</p>
+<pre><code>{ hits[$1, $2]++ }                     # key is $1 SUBSEP $2
+END {
+    PROCINFO[&quot;sorted_in&quot;] = &quot;@ind_str_asc&quot;      # gawk: makes for-in deterministic
+    for (k in hits) {
+        split(k, parts, SUBSEP)
+        print parts[1], parts[2], hits[k]
+    }
+}</code></pre>
+<p>Functions take locals by declaring extra parameters — the idiomatic trick, because AWK has no <code>local</code> keyword:</p>
+<pre><code>function pct(part, whole,    p) {       # p is a local, by convention after extra space
+    if (whole == 0) return 0
+    p = 100 * part / whole
+    return p
+}</code></pre>
+<p><code>getline</code> has five forms with five different return conventions, and the return value is the thing people ignore:</p>
+<ul><li><code>getline</code> — next record into <code>$0</code>, updates <code>NF</code>, <code>NR</code>, <code>FNR</code>. Returns 1, 0 at EOF, -1 on error.</li><li><code>getline var</code> — next record into <code>var</code>, updates <code>NR</code>/<code>FNR</code> but not <code>NF</code>.</li><li><code>getline &lt; file</code> — next record from a file into <code>$0</code>, does not touch <code>NR</code>.</li><li><code>getline var &lt; file</code> — as above, into <code>var</code>.</li><li><code>cmd | getline var</code> — reads the output of a shell command. <code>close(cmd)</code> is required before re-running it.</li></ul>
+<p>Portability is the real constraint. POSIX awk has <code>split</code>, <code>substr</code>, <code>index</code>, <code>match</code>, <code>sub</code>, <code>gsub</code>, <code>sprintf</code>, <code>close</code>, <code>system</code>, <code>getline</code>, <code>tolower</code>, <code>toupper</code>, <code>length</code>. gawk adds <code>gensub</code>, <code>asort</code>, <code>asorti</code>, <code>strtonum</code>, <code>systime</code>, <code>strftime</code>, <code>mktime</code>, <code>and</code>/<code>or</code>/<code>xor</code>/<code>lshift</code>/<code>rshift</code>, <code>typeof</code>, <code>isarray</code>, <code>PROCINFO</code>, <code>ENVIRON</code>, <code>BEGINFILE</code>/<code>ENDFILE</code>, <code>RT</code>, <code>@include</code>, <code>@load</code>, and — from 5.3 — a <code>--csv</code> mode that parses RFC-4180-style quoting with <code>FS</code> handled for you. If the script must run anywhere, stay inside the POSIX list and test under <code>gawk --posix</code> and <code>mawk</code>.</p>
+<h2 id="sed-the-language">sed: the language</h2>
+<p>sed reads a line into the pattern space, runs your script against it, prints the pattern space unless <code>-n</code>, and repeats. There is no other state except the hold space, which you can swap with <code>x</code>. That is the entire machine.</p>
+<p>An address selects the lines a command applies to: a line number, <code>$</code> for the last line, <code>/re/</code> for a match, <code>first~step</code> for every step-th line from first, <code>addr1,addr2</code> for a range, <code>addr,+N</code> for N lines after a match, <code>0,/re/</code> for from the start through the first match, and <code>!</code> to negate any of them.</p>
+<pre><code># strip trailing whitespace and CR, drop blank lines, rename TODO: to NOTE: outside comments
+s/[[:space:]]*$//
+s/\r$//
+/^$/d
+/^[[:space:]]*#/!s/^TODO:/NOTE:/I</code></pre>
+<p>The commands worth knowing: <code>s</code>, <code>y</code> (character transpose, no regex), <code>d</code>/<code>D</code> (delete / delete to first newline and restart), <code>p</code>/<code>P</code>, <code>n</code>/<code>N</code> (next line into pattern space), <code>h</code>/<code>H</code>/<code>g</code>/<code>G</code>/<code>x</code> (hold space), <code>b</code>/<code>t</code>/<code>T</code>/<code>:label</code> (branch, branch if a substitution succeeded, if it did not), <code>=</code>, <code>l</code>, <code>a</code>/<code>i</code>/<code>c</code> (append, insert, change), <code>r</code>/<code>w</code>, <code>q</code>/<code>Q</code>, <code>z</code> (GNU, clear the pattern space).</p>
+<p>Multi-line records need <code>N</code> and a <code>D</code> loop, which is the one genuinely awkward part of sed:</p>
+<pre><code># join lines ending in a backslash
+:again
+/\\$/ {
+  N
+  s/\\\n//
+  b again
+}</code></pre>
+<p>Substitution details that cause real bugs: <code>s/foo/bar/</code> replaces the first match on each line, not the only line; <code>&amp;</code> in the replacement inserts the whole match, so a literal ampersand must be <code>\&amp;</code>; <code>\1</code> to <code>\9</code> are capture groups, which in a basic regular expression are written <code>\(...\)</code>; the flags are <code>g</code>, a number for the nth match, <code>p</code>, <code>i</code>/<code>I</code> (case-insensitive), <code>m</code>/<code>M</code> (multi-line), <code>x</code> (extended spacing), <code>w file</code>, and <code>e</code> (GNU, execute the result as a command).</p>
+<p>Extended versus basic regular expressions is the other trap: with <code>-E</code> (or <code>-r</code>), <code>+</code>, <code>?</code>, <code>|</code>, <code>(</code> and <code>)</code> are operators; without it they are literal characters and you must write <code>\+</code>, <code>\?</code>, <code>\|</code>, <code>\(</code> <code>\)</code>. GNU sed accepts the escaped forms in basic mode as an extension; BSD sed does not.</p>
+<pre><code>sed -n &#x27;1,10p&#x27; file                  # preview a range
+sed &#x27;s/a/b/g&#x27; file | diff - file     # see the change before making it
+sed -i.bak &#x27;s/a/b/g&#x27; file            # GNU: in place with a backup
+sed -i &#x27;&#x27; &#x27;s/a/b/g&#x27; file             # BSD/macOS: the suffix argument is mandatory
+sed -n l file                        # show \r, tabs and $ at end of line</code></pre>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>tools/
-├── bin/
-│   ├── report.tcl          # entry point; #!/usr/bin/env tclsh; argument parsing only
-│   ├── fields.awk          # one program, one job, no side effects
-│   └── rewrite.sed         # substitution script, idempotent, dry-run by default
-├── lib/
-│   ├── pkgIndex.tcl        # package ifneeded mylib 1.0 [list source [file join $dir ...]]
-│   └── mylib/
-│       └── parse.tcl       # namespace eval mylib { proc ... }
-├── tests/
-│   ├── all.tcl             # package require tcltest; ::tcltest::runAllTests
-│   └── parse.test          # test parse-1.1 {desc} -body {...} -result {...}
-├── fixtures/
-│   ├── sample.csv          # three lines: a quoted comma, a CRLF, no final newline
-│   └── sample.expected     # the golden output every tool is diffed against
-└── Makefile                # pins LC_ALL=C, calls the three tools, runs the tests</code></pre>
-<p>Beginners leave Tcl procs at global scope instead of inside <code>namespace eval</code>, so two sourced files collide on <code>parse</code> and the second one silently wins. They inline awk programs into a Makefile or a shell loop, where the program cannot be tested or versioned on its own. And they bake <code>-i</code> into the sed invocation so the tool has no dry-run mode, which is discovered exactly once.</p>
+  bin/
+    report.tcl              # entry point; #!/usr/bin/env tclsh; argument parsing only
+    fields.awk              # one program, one job, no side effects
+    rewrite.sed             # substitution script, idempotent, dry-run by default
+  lib/
+    pkgIndex.tcl            # package ifneeded mylib 1.0 [list source [file join $dir ...]]
+    mylib/parse.tcl         # namespace eval mylib { proc ... }
+  tests/
+    all.tcl                 # package require tcltest; ::tcltest::runAllTests
+    parse.test              # test parse-1.1 {desc} -body {...} -result {...}
+  fixtures/
+    sample.csv              # three lines: a quoted comma, a CRLF, no final newline
+    sample.expected         # the golden output every tool is diffed against
+  Makefile                  # pins LC_ALL=C, calls the three tools, runs the tests</code></pre>
+<p>Two habits from that layout are worth copying. Every awk and sed program lives in its own file under <code>bin/</code>, invoked with <code>-f</code>, so it can be diffed, reviewed and tested — an inline awk string in a Makefile is untestable and unreadable a month later. And the fixtures include the three inputs that break naive scripts: a quoted comma, a CRLF line, and a last line with no trailing newline.</p>
+<p>The mistakes that recur: Tcl procs left at global scope so two sourced files collide on <code>parse</code> and the second silently wins; <code>-i</code> baked into the sed invocation so there is no dry run; and a <code>while read</code> shell loop calling awk once per line, which spends all its time in <code>fork</code>.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># versions
+<pre><code># versions first — the behaviour depends on which implementation you got
 tclsh &lt;&lt;&lt;&#x27;puts [info patchlevel]&#x27;
 awk -W version 2&gt;/dev/null || awk --version
 sed --version | head -1
@@ -67,75 +204,103 @@ tclsh bin/report.tcl --input data.txt
 awk -f bin/fields.awk data.txt
 sed -f bin/rewrite.sed data.txt
 
-# Tcl tests: all.tcl contains
-#   package require tcltest; namespace import ::tcltest::*; runAllTests
+# Tcl tests (tests/all.tcl contains: package require tcltest; runAllTests)
 tclsh tests/all.tcl -verbose pass
+tclsh tests/all.tcl -match &#x27;parse-*&#x27;
 
-# lint
+# lint and profile
 tclsh nagelfar.tcl bin/report.tcl          # static analysis, does not execute
-gawk --lint -f bin/fields.awk data.txt     # warns on uninitialised use, regex issues
-
-# profile
+gawk --lint -f bin/fields.awk data.txt     # uninitialised use, regex issues
+gawk --posix -f bin/fields.awk data.txt    # would this run on a strict awk?
 gawk --profile -f bin/fields.awk data.txt  # writes awkprof.out with per-rule counts
 # in Tcl: time { myproc $x } 1000
 
 # package a Tcl library: generate the index the loader reads
-# (pkg_mkIndex -verbose &lt;dir&gt; &lt;pattern...&gt;; then put &lt;dir&gt; on auto_path)
 tclsh &lt;&lt;&lt;&#x27;pkg_mkIndex -verbose lib/mylib *.tcl&#x27;
 tclsh &lt;&lt;&lt;&#x27;lappend auto_path lib; puts [package require mylib]&#x27;
 
-# golden-file tests for awk and sed, no framework required
+# golden-file tests for awk and sed, no framework needed
 awk -f bin/fields.awk tests/fixtures/sample.csv | diff - tests/fixtures/sample.expected
 sed -f bin/rewrite.sed tests/fixtures/sample.conf | diff - tests/fixtures/sample.expected
-# run the same program under a second awk to expose implementation-defined behaviour
+
+# the same program under a second awk exposes implementation-defined behaviour
 mawk -f bin/fields.awk data.txt | diff - &lt;(gawk -f bin/fields.awk data.txt)
-set -o pipefail                            # in the caller: a failed awk must fail the build
 
 # prove the edge cases before shipping
-printf &#x27;a,b\r\n1,&quot;x,y&quot;\r\nlast&#x27; &gt; /tmp/edge.csv   # CRLF, a quoted comma, no final newline
-awk -F, &#x27;{ print NR, NF }&#x27; /tmp/edge.csv          # fields per record: the split check
-
-# sed, safely: preview, diff, then write with a backup
-sed -n &#x27;1,10p&#x27; file
-sed &#x27;s/a/b/g&#x27; file | diff - file
-sed -i.bak &#x27;s/a/b/g&#x27; file
-sed -n l file                              # show \r, tabs and a $ at each line end</code></pre>
+printf &#x27;a,b\r\n1,&quot;x,y&quot;\r\nlast&#x27; &gt; /tmp/edge.csv
+awk -F, &#x27;{ print NR, NF }&#x27; /tmp/edge.csv        # fields per record: the split check
+tail -c1 /tmp/edge.csv | od -c                  # is there a trailing newline?</code></pre>
+<p><code>set -o pipefail</code> belongs in the caller: without it, a failed awk in the middle of a pipeline leaves the build green and the output truncated. <code>LC_ALL=C</code> belongs in the Makefile: it makes byte comparison the default, which changes collation order, character classes and the decimal separator, and it is measurably faster on regex-heavy work.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>In Tcl, brace every expression: <code>expr {$a + $b}</code>, <code>if {$x &gt; 0}</code>, <code>while {$i &lt; $n}</code>. Braces pass the expression as one word so it is compiled once and substituted only by <code>expr</code>; unbraced, the value is substituted first and can inject operators or an unset-variable error.</li><li>Build Tcl lists with <code>list</code>, <code>lappend</code>, <code>lindex</code>, <code>llength</code>, <code>lrange</code> — never by string concatenation. A Tcl list is a string with quoting rules, so <code>&quot;$a $b&quot;</code> breaks the moment a value contains a space or a brace.</li><li>Remember <code>{*}</code> is the only expansion operator. An unquoted <code>$x</code> holding <code>a b</code> becomes two arguments to the command; quote it, or <code>{*}</code> it deliberately.</li><li>Always test <code>catch</code>. <code>if {[catch {cmd} msg opts]} { puts stderr [dict get $opts -errorinfo] }</code> gives you the Tcl stack and the failing line; an uncaught error aborts mid-write and leaves a truncated output file.</li><li>In AWK, the comparison type is decided per operand, not per operator. A field or <code>getline</code> value that looks numeric is a <em>strnum</em> and compares numerically, but a string constant always compares as a string, so <code>&quot;10&quot; &lt; &quot;9&quot;</code> is true while <code>$1 &lt; &quot;9&quot;</code> on the field <code>10</code> is false. Force with <code>+0</code>.</li><li>Set <code>FS</code> in <code>BEGIN</code> or with <code>-F</code>, and set <code>OFS</code> if you print with commas. A wrong <code>FS</code> makes every record one field and every <code>$2</code> empty — the silent wrong answer that costs a day.</li><li>Know whether you are touching <code>$0</code> or a field: <code>$0</code> is the whole record, and assigning to any field rebuilds <code>$0</code> using <code>OFS</code>. Reading <code>$0</code> after a field assignment gives you the rebuilt line, not the input.</li><li>AWK arrays are associative and unordered; <code>for (k in a)</code> order is implementation-defined. Pipe through <code>sort</code> whenever the output will be compared or committed.</li><li>AWK numbers are doubles. Integers above 2^53 lose precision, so count money in cents and large ids as strings.</li><li>In sed, use <code>-E</code> for extended regex — in basic regex <code>+</code>, <code>?</code>, <code>|</code> and <code>()</code> are literal characters — and anchor deliberately, because <code>s/foo/bar/</code> replaces the first occurrence per line and matches inside <code>foobar</code> too.</li><li>Pin <code>LC_ALL=C</code> when parsing machine-generated data: the locale changes the decimal separator, collation order and character classes, so a script that works on your machine fails in the container.</li><li>sed is line-oriented. It cannot match across a newline without <code>N</code> or <code>-z</code>, so multi-line records belong in awk or a real parser.</li></ul>
+<ul><li><strong>Brace every Tcl expression.</strong> <code>expr {$a + $b}</code>, <code>if {$x &gt; 0}</code>, <code>while {$i &lt; $n}</code>. Braces pass the expression as one word so it is compiled once and substituted only by <code>expr</code>; unbraced, the value is substituted first and can inject operators or raise an unset-variable error.</li><li><strong>Build Tcl lists with <code>list</code>, <code>lappend</code>, <code>lindex</code>, <code>llength</code>, <code>lrange</code> — never by string concatenation.</strong> A Tcl list is a string with quoting rules, so <code>&quot;$a $b&quot;</code> breaks the moment a value contains a space or a brace.</li><li><strong><code>{*}</code> is the only expansion operator.</strong> An unquoted <code>$x</code> holding <code>a b</code> becomes two arguments; quote it, or <code>{*}</code> it deliberately.</li><li><strong>Always test <code>catch</code>.</strong> <code>if {[catch {cmd} msg opts]} { puts stderr [dict get $opts -errorinfo] }</code> gives you the Tcl stack and the failing command; an uncaught error aborts mid-write and leaves a truncated output file.</li><li><strong>In AWK the comparison type is decided per operand, not per operator.</strong> Force it with <code>+0</code> when the input is unvalidated, and never compare a field to a string constant expecting numeric order.</li><li><strong>Set <code>FS</code> in <code>BEGIN</code> or with <code>-F</code>, and set <code>OFS</code> if you print with commas.</strong> A wrong <code>FS</code> makes every record one field and every <code>$2</code> empty — the silent wrong answer that costs a day.</li><li><strong>Know whether you are touching <code>$0</code> or a field.</strong> Assigning to a field rebuilds <code>$0</code> with <code>OFS</code>; reading <code>$0</code> afterwards gives the rebuilt line.</li><li><strong>AWK arrays are unordered.</strong> <code>for (k in a)</code> order is implementation-defined; pipe through <code>sort</code>, or set <code>PROCINFO[&quot;sorted_in&quot;]</code> in gawk, whenever the output will be compared or committed.</li><li><strong>AWK numbers are doubles.</strong> Integers above 2^53 lose precision, so count money in cents and keep large ids as strings. <code>printf &quot;%d&quot;</code> truncates toward zero.</li><li><strong><code>print $1 &gt; $2</code> creates a file named after <code>$2</code>.</strong> The redirection is not a comparison; parenthesise it as <code>print ($1 &gt; $2)</code>.</li><li><strong>In sed, use <code>-E</code> when you mean extended regex.</strong> In basic regex <code>+</code>, <code>?</code>, <code>|</code> and <code>()</code> are literal, and <code>s/foo/bar/</code> replaces the first occurrence per line and matches inside <code>foobar</code>.</li><li><strong>Pin <code>LC_ALL=C</code> when parsing machine-generated data.</strong> The locale changes the decimal separator, collation order and character classes, so a script that works on your machine fails in the container.</li><li><strong>sed is line-oriented.</strong> It cannot match across a newline without <code>N</code> or <code>-z</code>, so multi-line records belong in awk or a real parser.</li><li><strong>Idempotence is the safety property for a rewrite script.</strong> Running it twice must produce the same file, because it will be run twice.</li></ul>
+<h2 id="pipelines-the-three-together">Pipelines: the three together</h2>
+<p>Each tool has one job in a pipeline, and the shapes below are the ones that keep coming up.</p>
+<pre><code># top error paths from a web log: sed normalises, awk aggregates, sort orders
+sed -E &#x27;s/[[:space:]]+$//&#x27; access.log \
+  | awk &#x27;$9 &gt;= 500 { path[$7]++ } END { for (p in path) printf &quot;%8d %s\n&quot;, path[p], p }&#x27; \
+  | sort -rn | head -20</code></pre>
+<pre><code># two-file join: FNR == NR means &quot;still reading the first file&quot;
+FNR == NR { rate[$1] = $2; next }
+{ printf &quot;%-10s %10.2f\n&quot;, $1, $2 * rate[$1] }</code></pre>
+<pre><code>awk -f rates.awk rates.tsv usage.tsv          # first file loads, second streams</code></pre>
+<p>A Makefile that ties it together and fails loudly:</p>
+<pre><code>SHELL := /bin/bash
+export LC_ALL := C
+
+.PHONY: check
+check:
+	set -o pipefail; \
+	awk -f bin/fields.awk fixtures/sample.csv | diff -u fixtures/sample.expected -
+	set -o pipefail; \
+	sed -f bin/rewrite.sed fixtures/sample.conf | diff -u fixtures/sample.expected -
+	tclsh tests/all.tcl</code></pre>
+<p>And Tcl as the driver, where awk and sed stay as leaf filters and the error handling is real:</p>
+<pre><code>set files [glob -nocomplain data/*.log]
+set total 0
+foreach f $files {
+    if {[catch {
+        set out [exec awk -f bin/fields.awk $f]
+        incr total [llength [split [string trim $out] &quot;\n&quot;]]
+    } msg opts]} then {
+        puts stderr &quot;$f: [dict get $opts -errorinfo]&quot;
+        continue
+    }
+}
+puts &quot;records: $total&quot;</code></pre>
+<p>The one thing not to do: <code>while read line; do echo &quot;$line&quot; | awk ...; done &lt; big.log</code>. That is one process per line, and it is the single largest cause of &quot;awk is slow&quot; reports.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>AWK: wrong <code>FS</code></td><td><code>$2</code> empty for every record; sums are zero</td><td><code>-F,</code> or <code>BEGIN { FS = &quot;,&quot; }</code>, and print <code>NF</code> once to confirm</td></tr><tr><td>sed: <code>-i</code> with no backup, run twice</td><td>Data changed twice, unrecoverable</td><td><code>-i.bak</code>, and make the script idempotent</td></tr><tr><td>AWK: CSV with quoted commas</td><td>Fields split inside quoted values; column count varies</td><td>Not an awk job — use a real CSV parser</td></tr><tr><td>Tcl: unbraced <code>expr</code> or <code>if</code></td><td>Values substituted twice, wrong result or injection</td><td>Braces around every expression</td></tr><tr><td>sed: basic regex where extended was meant</td><td><code>a+</code> matches a literal plus</td><td><code>sed -E</code>, or escape as <code>a\+</code></td></tr><tr><td>AWK: string vs numeric comparison</td><td>A boundary filter silently includes or drops rows</td><td><code>$3 + 0 &gt; 10</code>, never <code>$3 &gt; 10</code> on unvalidated input</td></tr><tr><td>Tcl: list built by string concatenation</td><td>Argument count wrong once a value has a space</td><td><code>lappend</code>, <code>list</code></td></tr><tr><td>AWK: <code>for (k in a)</code> order</td><td>Output differs between runs and between awks</td><td>Pipe through <code>sort</code>, or write the file and sort it</td></tr><tr><td>sed: <code>&amp;</code> in the replacement</td><td>The matched text is re-inserted, giving <code>a[b]c</code></td><td>Escape it: <code>\&amp;</code></td></tr><tr><td>Tcl: <code>exec</code> with a concatenated string</td><td>Shell metacharacters in a filename run as commands</td><td><code>exec {*}[list $cmd {*}$args]</code></td></tr><tr><td>AWK: uninitialised variable</td><td>Silently 0 or <code>&quot;&quot;</code>, so a counter starts wrong</td><td>Initialise in <code>BEGIN</code>; run with <code>gawk --lint</code></td></tr><tr><td>sed: CRLF input</td><td><code>$</code> never matches; the last field keeps a <code>\r</code></td><td><code>tr -d &#x27;\r&#x27;</code> first, or <code>sed &#x27;s/\r$//&#x27;</code></td></tr><tr><td>Tcl: <code>puts</code> to the wrong channel</td><td>Output lost when the caller redirects stdout</td><td><code>puts stderr</code> explicitly for diagnostics</td></tr><tr><td>AWK: giant array from a big file</td><td>Memory climbs until the process is killed</td><td>Stream; use a running total instead of storing records</td></tr><tr><td>sed: greedy <code>.*</code></td><td>The replacement spans far more than intended</td><td>Narrow the pattern, or use <code>[^&quot;]*</code></td></tr><tr><td>AWK: <code>print $1 &gt; $2</code></td><td>Creates a file named after <code>$2</code> instead of comparing</td><td>Parenthesise: <code>print ($1 &gt; $2)</code></td></tr><tr><td>sed: <code>-i</code> on a symlink</td><td>The link is replaced by a regular file</td><td>Edit the target, or write a new file and move it</td></tr><tr><td>AWK: last line without a trailing newline</td><td>The final record is missed or merged</td><td>Check with <code>tail -c1</code>; <code>RS</code> handling differs between awks</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>AWK: wrong <code>FS</code></td><td><code>$2</code> empty for every record; sums are zero</td><td><code>-F,</code> or <code>BEGIN { FS = &quot;,&quot; }</code>, and print <code>NF</code> once to confirm</td></tr><tr><td>sed: <code>-i</code> with no backup, run twice</td><td>Data changed twice, unrecoverable</td><td><code>-i.bak</code>, and make the script idempotent</td></tr><tr><td>AWK: CSV with quoted commas</td><td>Fields split inside quoted values; column count varies</td><td>Not an awk job — use a real parser, or gawk&#x27;s <code>--csv</code></td></tr><tr><td>Tcl: unbraced <code>expr</code> or <code>if</code></td><td>Values substituted twice, wrong result or injection</td><td>Braces around every expression</td></tr><tr><td>sed: basic regex where extended was meant</td><td><code>a+</code> matches a literal plus</td><td><code>sed -E</code>, or escape as <code>a\+</code></td></tr><tr><td>AWK: string versus numeric comparison</td><td>A boundary filter silently includes or drops rows</td><td><code>$3 + 0 &gt; 10</code>, never <code>$3 &gt; 10</code> on unvalidated input</td></tr><tr><td>Tcl: list built by string concatenation</td><td>Argument count wrong once a value has a space</td><td><code>lappend</code>, <code>list</code></td></tr><tr><td>AWK: <code>for (k in a)</code> order</td><td>Output differs between runs and between awks</td><td>Pipe through <code>sort</code>, or <code>PROCINFO[&quot;sorted_in&quot;]</code></td></tr><tr><td>sed: <code>&amp;</code> in the replacement</td><td>The matched text is re-inserted, giving <code>a[b]c</code></td><td>Escape it: <code>\&amp;</code></td></tr><tr><td>Tcl: <code>exec</code> with a concatenated string</td><td>Shell metacharacters in a filename run as commands</td><td><code>exec {*}[list $cmd {*}$args]</code></td></tr><tr><td>AWK: uninitialised variable</td><td>Silently 0 or <code>&quot;&quot;</code>, so a counter starts wrong</td><td>Initialise in <code>BEGIN</code>; run with <code>gawk --lint</code></td></tr><tr><td>sed: CRLF input</td><td><code>$</code> never matches; the last field keeps a <code>\r</code></td><td><code>tr -d &#x27;\r&#x27;</code> first, or <code>s/\r$//</code></td></tr><tr><td>Tcl: <code>puts</code> to the wrong channel</td><td>Output lost when the caller redirects stdout</td><td><code>puts stderr</code> explicitly for diagnostics</td></tr><tr><td>AWK: giant array from a big file</td><td>Memory climbs until the process is killed</td><td>Stream; use a running total instead of storing records</td></tr><tr><td>sed: greedy <code>.*</code></td><td>The replacement spans far more than intended</td><td>Narrow the pattern, or use <code>[^&quot;]*</code></td></tr><tr><td>sed: <code>-i</code> on a symlink</td><td>The link is replaced by a regular file</td><td>Edit the target, or write a new file and move it</td></tr><tr><td>AWK: last line without a trailing newline</td><td>The final record is missed or merged</td><td>Check with <code>tail -c1</code>; <code>RS</code> handling differs between awks</td></tr><tr><td>Tcl: variable in the wrong scope</td><td><code>can&#x27;t read &quot;x&quot;: no such variable</code> from a proc</td><td><code>global</code>, <code>variable</code>, or <code>upvar 1 x x</code></td></tr><tr><td>gawk-only feature in a portable script</td><td><code>gensub</code> is undefined on mawk and busybox</td><td>Stay in POSIX awk, or check <code>awk --version</code> and bail</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>None of the three has a source-level debugger worth using. Tcl has the best substitute: an interactive <code>tclsh</code> where you <code>source</code> the file and call procs by hand, plus <code>info level</code> and <code>info frame</code> to reconstruct the call stack inside <code>catch</code>, and <code>trace add execution proc enter</code> to log every call. For AWK, the program itself is the debugger — print <code>NF</code>, <code>NR</code> and <code>$0</code> for the first few records and read the actual split. For sed, <code>-n l</code> is the only window you get.</p>
-<ul><li><code>awk &#x27;{ print NR&quot;: &quot;NF&quot; [&quot;$0&quot;]&quot; }&#x27; file | head</code> — confirm the field split before writing any logic.</li><li><code>gawk --dump-variables</code> then read <code>awkvars.out</code> for every global&#x27;s final value; it exposes the typo&#x27;d variable instantly.</li><li><code>gawk --profile</code> shows which rules and which statements actually ran, and how many times — the only cheap profiler here.</li><li>In Tcl: <code>catch {myproc $arg} msg opts; puts stderr [dict get $opts -errorinfo]</code> prints the Tcl stack with the failing command.</li><li><code>trace add execution myproc enter {apply {{cmd op args} {puts stderr &quot;$cmd $args&quot;}}}</code> logs every call without editing the proc.</li><li><code>sed -n &#x27;1,20{=;l}&#x27;</code> prints line numbers and the escaped content together, which is how you see a stray <code>\r</code> or tab, and <code>sed -n &#x27;/pat/p&#x27; file | head</code> proves an address matches at all before you build a substitution on it.</li><li><code>strace -f -e trace=openat,execve</code> on a Tcl script tells you which file it actually opened when the path looked right.</li><li><code>tclsh</code> with <code>-encoding utf-8</code> removed from a reproduction, or <code>fconfigure $fh -encoding</code> printed before a read, settles every &quot;the accents are mangled&quot; report in one line.</li></ul>
-<p>Three tells that identify the usual culprit: an awk result that is all zeros or all empty means <code>FS</code>, not the arithmetic. A Tcl error naming a variable that clearly exists means scope — the proc needs <code>global</code> or <code>variable</code>, or the caller&#x27;s <code>upvar</code>. A sed script that changes nothing at all, on data you can see, is a CRLF or a basic-versus-extended regex problem.</p>
+<p>None of the three has a source-level debugger worth using. Tcl has the best substitute: an interactive <code>tclsh</code> where you <code>source</code> the file and call procs by hand, plus <code>info level</code> and <code>info frame</code> to reconstruct the call stack inside <code>catch</code>, and <code>trace add execution</code> to log every call. For AWK, the program itself is the debugger — print <code>NF</code>, <code>NR</code> and <code>$0</code> for the first few records and read the actual split. For sed, <code>-n l</code> is the only window you get.</p>
+<ul><li><code>awk &#x27;{ print NR&quot;: &quot;NF&quot; [&quot;$0&quot;]&quot; }&#x27; file | head</code> — confirm the field split before writing any logic.</li><li><code>gawk --dump-variables</code> then read <code>awkvars.out</code> for every global&#x27;s final value; it exposes the typo&#x27;d variable instantly.</li><li><code>gawk --profile</code> shows which rules and statements actually ran, and how many times — the only cheap profiler here.</li><li>In Tcl: <code>catch {myproc $arg} msg opts; puts stderr [dict get $opts -errorinfo]</code> prints the Tcl stack with the failing command.</li><li><code>trace add execution myproc enter {apply {{cmd op args} {puts stderr &quot;$cmd $args&quot;}}}</code> logs every call without editing the proc.</li><li><code>sed -n &#x27;1,20{=;l}&#x27;</code> prints line numbers and escaped content together, which is how you see a stray <code>\r</code> or tab.</li><li><code>sed -n &#x27;/pat/p&#x27; file | head</code> proves an address matches at all before you build a substitution on it.</li><li><code>strace -f -e trace=openat,execve</code> on a Tcl script tells you which file it actually opened when the path looked right.</li><li><code>tclsh</code> with the encoding printed (<code>fconfigure $fh -encoding</code>) settles every &quot;the accents are mangled&quot; report in one line.</li></ul>
+<p>Three tells identify the usual culprit: an awk result that is all zeros or all empty means <code>FS</code>, not the arithmetic. A Tcl error naming a variable that clearly exists means scope — the proc needs <code>global</code> or <code>variable</code>, or the caller&#x27;s <code>upvar</code>. A sed script that changes nothing at all, on data you can see, is a CRLF or a basic-versus-extended regex problem.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>awk: cmd. line:3: (FILENAME=data.txt FNR=17) fatal: division by zero attempted</code></td><td>The line number is the <em>program</em> line; <code>FNR</code> is the record</td><td>Guard the divisor; add <code>if (d == 0) next</code></td></tr><tr><td><code>awk: cmd. line:1: syntax error</code></td><td>Usually an unbalanced brace or a missing <code>}</code> on the last rule</td><td>Count braces; run <code>gawk --lint</code></td></tr><tr><td><code>awk: warning: escape sequence &#x27;\d&#x27; treated as plain &#x27;d&#x27;</code></td><td>Single backslash in a regex string</td><td>Double it: <code>&quot;\\d&quot;</code>, or use a regex literal <code>/…/</code></td></tr><tr><td><code>awk: fatal: cannot open file &#x27;x&#x27; for reading</code></td><td>Wrong path, or the file is a directory</td><td>Check the path; awk does not recurse</td></tr><tr><td><code>sed: -e expression #1, char 12: unterminated &#x27;s&#x27; command</code></td><td>The delimiter appears unescaped inside the pattern</td><td>Change the delimiter, e.g. <code>s#/usr/local#/opt#</code></td></tr><tr><td><code>sed: couldn&#x27;t open temporary file /etc/sedAb12: Permission denied</code></td><td><code>-i</code> writes a temp file <em>in the target&#x27;s directory</em></td><td>Write where you have permission, then move</td></tr><tr><td><code>sed: can&#x27;t read x: No such file or directory</code></td><td>Path or case is wrong</td><td>Verify before the loop, not inside it</td></tr><tr><td><code>Tcl: invalid command name &quot;parse&quot;</code></td><td>The proc was never sourced, or lives in another namespace</td><td><code>source</code> it, or call it fully qualified <code>mylib::parse</code></td></tr><tr><td><code>Tcl: wrong # args: should be &quot;f a b&quot;</code></td><td>An unquoted value with a space became two arguments</td><td>Quote the substitution, or pass a list</td></tr><tr><td><code>Tcl: can&#x27;t read &quot;x&quot;: no such variable</code></td><td>The variable is in a caller&#x27;s scope</td><td><code>global</code>/<code>variable</code>, or <code>upvar 1 x x</code></td></tr><tr><td><code>Tcl: invalid bareword &quot;abc&quot;</code></td><td>Unbraced <code>expr</code> treated a string as an operator</td><td><code>expr {$s eq &quot;abc&quot;}</code></td></tr><tr><td><code>Tcl: expected integer but got &quot;1.0&quot;</code></td><td>An integer-only command received a float</td><td>Use <code>expr {int($x)}</code>, or the float-aware form</td></tr><tr><td><code>Tcl: out of stack space</code></td><td>Unbounded recursion, often a missing base case in a directory walk</td><td>Convert to an explicit stack, or bound the depth</td></tr><tr><td><code>awk: fatal: attempt to use array &#x27;a&#x27; in a scalar context</code></td><td>The name is an array in one branch and a scalar in another</td><td>Rename one of them; awk has a single namespace per name</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>awk: cmd. line:3: (FILENAME=data.txt FNR=17) fatal: division by zero attempted</code></td><td>The line number is the <em>program</em> line; <code>FNR</code> is the record</td><td>Guard the divisor; <code>if (d == 0) next</code></td></tr><tr><td><code>awk: cmd. line:1: syntax error</code></td><td>Usually an unbalanced brace or a missing <code>}</code> on the last rule</td><td>Count braces; run <code>gawk --lint</code></td></tr><tr><td><code>awk: warning: escape sequence &#x27;\d&#x27; treated as plain &#x27;d&#x27;</code></td><td>Single backslash in a regex string</td><td>Double it, or use a regex literal <code>/.../</code></td></tr><tr><td><code>awk: fatal: cannot open file &#x27;x&#x27; for reading</code></td><td>Wrong path, or the file is a directory</td><td>Check the path; awk does not recurse</td></tr><tr><td><code>awk: fatal: attempt to use array &#x27;a&#x27; in a scalar context</code></td><td>The name is an array in one branch, a scalar in another</td><td>Rename one; awk has one namespace per name</td></tr><tr><td><code>sed: -e expression #1, char 12: unterminated &#x27;s&#x27; command</code></td><td>The delimiter appears unescaped inside the pattern</td><td>Change the delimiter: <code>s#/usr/local#/opt#</code></td></tr><tr><td><code>sed: couldn&#x27;t open temporary file /etc/sedAb12: Permission denied</code></td><td><code>-i</code> writes a temp file in the target&#x27;s directory</td><td>Write where you have permission, then move</td></tr><tr><td><code>sed: can&#x27;t read x: No such file or directory</code></td><td>Path or case is wrong</td><td>Verify before the loop, not inside it</td></tr><tr><td><code>Tcl: invalid command name &quot;parse&quot;</code></td><td>The proc was never sourced, or lives in another namespace</td><td><code>source</code> it, or call it fully qualified <code>mylib::parse</code></td></tr><tr><td><code>Tcl: wrong # args: should be &quot;f a b&quot;</code></td><td>An unquoted value with a space became two arguments</td><td>Quote the substitution, or pass a list</td></tr><tr><td><code>Tcl: can&#x27;t read &quot;x&quot;: no such variable</code></td><td>The variable is in a caller&#x27;s scope</td><td><code>global</code>/<code>variable</code>, or <code>upvar 1 x x</code></td></tr><tr><td><code>Tcl: invalid bareword &quot;abc&quot;</code></td><td>Unbraced <code>expr</code> treated a string as an operator</td><td><code>expr {$s eq &quot;abc&quot;}</code></td></tr><tr><td><code>Tcl: expected integer but got &quot;1.0&quot;</code></td><td>An integer-only command received a float</td><td><code>expr {int($x)}</code>, or the float-aware form</td></tr><tr><td><code>Tcl: out of stack space</code></td><td>Unbounded recursion, often a missing base case in a directory walk</td><td>Convert to an explicit stack, or bound the depth</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>The cost is almost never the language: it is process count, I/O, and one accidentally quadratic string operation. Measure with <code>time</code> on the whole pipeline, then <code>gawk --profile</code> or <code>strace -c</code> to see whether you are spending the time in compute or in syscalls.</p>
-<ol><li>Run one process over the whole file. A <code>while read</code> loop that invokes awk, sed or grep per line spends nearly all its time in <code>fork</code>/<code>exec</code>.</li><li>Set <code>LC_ALL=C</code> for parsing. Byte comparison instead of multibyte collation is often several times faster on regex-heavy work.</li><li>In Tcl, build strings with <code>append</code>, not <code>set s &quot;$s$x&quot;</code> — the latter copies the whole string each time and is quadratic in the number of pieces.</li><li>In Tcl, brace expressions so the bytecode is cached, and prefer <code>foreach</code> over a <code>for</code> loop calling <code>lindex</code> (which walks the list from the front each time).</li><li>In awk, skip early: a cheap <code>$1 != &quot;ERROR&quot; { next }</code> before the expensive body is the single best win on log files.</li><li>In awk, avoid <code>substr</code> and repeated <code>split</code> in a hot loop; work with field references, and split once into an array if you need random access.</li><li>Keep only what you need: a running total instead of an array of every record turns an OOM into a linear pass.</li><li>For pure field extraction on very large files, <code>mawk</code> is usually faster than <code>gawk</code>; use <code>gawk</code> when you need its extensions.</li></ol>
+<p>The cost is almost never the language: it is process count, I/O, and one accidentally quadratic string operation. Measure with <code>time</code> on the whole pipeline, then <code>gawk --profile</code> or <code>strace -c</code> to see whether the time goes into compute or into syscalls.</p>
+<ol><li>Run one process over the whole file. A <code>while read</code> loop invoking awk, sed or grep per line spends nearly all its time in <code>fork</code> and <code>exec</code>.</li><li>Set <code>LC_ALL=C</code> for parsing. Byte comparison instead of multibyte collation is often several times faster on regex-heavy work.</li><li>In Tcl, build strings with <code>append</code>, not <code>set s &quot;$s$x&quot;</code> — the latter copies the whole string each time and is quadratic in the number of pieces.</li><li>In Tcl, brace expressions so the bytecode is cached, and prefer <code>foreach</code> over a <code>for</code> loop calling <code>lindex</code>, which walks the list from the front each time.</li><li>In awk, skip early: a cheap <code>$1 != &quot;ERROR&quot; { next }</code> before the expensive body is the single best win on log files.</li><li>In awk, avoid <code>substr</code> and repeated <code>split</code> in a hot loop; work with field references, and split once into an array for random access.</li><li>Keep only what you need: a running total instead of an array of every record turns an OOM into a linear pass.</li><li>For pure field extraction on very large files, <code>mawk</code> is usually faster than <code>gawk</code>; use <code>gawk</code> when you need its extensions.</li></ol>
 <p>The waste of time is rewriting a working awk program in C, or hand-optimising a regex, before measuring. When these scripts are slow the cause is nearly always one process per line, a shell loop around the tool, or a whole file held in memory. A second category is adding parallelism — splitting the file and running four awks — to a job whose real cost is the <code>sort</code> at the end, which is already the bottleneck.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong><code>exec</code> with concatenated input</strong> is command injection: any <code>;</code>, backtick or <code>$()</code> in a filename becomes shell. Pass a list — <code>exec {*}[list $prog $arg]</code> — which bypasses the shell entirely, and prefer <code>open</code> with a list for pipelines.</li><li><strong><code>system()</code> or <code>print | &quot;cmd&quot;</code> in awk with a field value</strong> does the same thing one layer down. Never pipe data into a shell; validate against an allowlist or keep the work inside awk.</li><li><strong><code>eval</code> on data in Tcl</strong> executes whatever the data says. Use <code>{*}</code> on a list, or <code>uplevel</code> with a list argument, and treat every string from a file or an argument as code until proven otherwise.</li><li><strong>Sourcing from a writable directory</strong> is code execution: <code>auto_path</code>/<code>TCLLIBPATH</code> pointing anywhere a non-root user can write lets them replace your library. Pin the search path to trusted directories.</li><li><strong>Secrets in <code>argv</code> or the environment</strong> are readable by every process through <code>ps</code> and <code>/proc/*/cmdline</code>. Read them from stdin or a mode-0600 file.</li><li><strong>A path built from input and opened for writing</strong> gives arbitrary file overwrite, and in a privileged script a symlink swap gives a TOCTOU write anywhere. Canonicalise, check the prefix, and refuse symlinks.</li><li><strong>Unbounded regex on untrusted input</strong> is a denial of service: nested quantifiers in awk or Tcl <code>regexp</code> backtrack catastrophically. Bound the input size and simplify the pattern.</li><li><strong><code>sed -i</code> in a privileged script</strong> writes a temporary file beside the target, which inherits that directory&#x27;s permissions and any attacker&#x27;s symlink. Run it unprivileged and write to a directory you control.</li></ul>
+<ul><li><strong><code>exec</code> with concatenated input</strong> is command injection: any <code>;</code>, backtick or <code>$()</code> in a filename becomes shell. Pass a list — <code>exec {*}[list $prog $arg]</code> — which bypasses the shell entirely, and prefer <code>open</code> with a list for pipelines.</li><li><strong><code>system()</code> or <code>print | &quot;cmd&quot;</code> in awk with a field value</strong> does the same thing one layer down. Never pipe data into a shell; validate against an allowlist or keep the work inside awk.</li><li><strong><code>eval</code> on data in Tcl</strong> executes whatever the data says. Use <code>{*}</code> on a list, or <code>uplevel</code> with a list argument, and treat every string from a file or an argument as code until proven otherwise.</li><li><strong>Sourcing from a writable directory</strong> is code execution: <code>auto_path</code> or <code>TCLLIBPATH</code> pointing anywhere a non-root user can write lets them replace your library. Pin the search path to trusted directories.</li><li><strong>Secrets in <code>argv</code> or the environment</strong> are readable by every process through <code>ps</code> and <code>/proc/*/cmdline</code>. Read them from stdin or a mode-0600 file.</li><li><strong>A path built from input and opened for writing</strong> gives arbitrary file overwrite, and in a privileged script a symlink swap gives a TOCTOU write anywhere. Canonicalise, check the prefix, refuse symlinks.</li><li><strong>Unbounded regex on untrusted input</strong> is a denial of service: nested quantifiers in awk or Tcl <code>regexp</code> backtrack catastrophically. Bound the input size and simplify the pattern.</li><li><strong><code>sed -i</code> in a privileged script</strong> writes a temporary file beside the target, which inherits that directory&#x27;s permissions and any attacker&#x27;s symlink. Run it unprivileged and write to a directory you control.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every substitution used as an argument is quoted or deliberately <code>{*}</code>-expanded.</li><li>Every Tcl expression is braced; no <code>expr</code> or <code>if</code> takes an unbraced substitution.</li><li>Every <code>exec</code>, <code>open &quot;|&quot;</code> or <code>system()</code> argument comes from a list, never from string concatenation with input.</li><li><code>FS</code>/<code>OFS</code> are explicit; a three-line sample was printed with <code>NF</code> to confirm the split.</li><li>Comparisons are explicitly numeric or explicitly string; no mixed-type comparison on unvalidated input.</li><li>Any <code>for (k in arr)</code> output is sorted, or its order genuinely does not matter.</li><li>sed scripts use <code>-E</code> where extended syntax is intended, and <code>&amp;</code>/<code>\1</code> in replacements are escaped or intended.</li><li>In-place edits keep a backup on the first run and are idempotent on the second.</li><li><code>LC_ALL</code> is pinned where the data format is machine-generated.</li><li>Every <code>catch</code>, <code>getline</code> and file <code>open</code> has its failure path handled and its exit code checked.</li><li>The tool is the right one: awk for fields, sed for substitutions, Tcl for logic — and a real parser the moment the data has quoting, JSON or nesting.</li><li>The script was run against the edge cases: empty file, header-only file, CRLF, and a last line with no trailing newline.</li></ol>
+<ol><li>Every substitution used as an argument is quoted or deliberately <code>{*}</code>-expanded.</li><li>Every Tcl expression is braced; no <code>expr</code> or <code>if</code> takes an unbraced substitution.</li><li>Every <code>exec</code>, <code>open &quot;|&quot;</code> or <code>system()</code> argument comes from a list, never from string concatenation with input.</li><li><code>FS</code>/<code>OFS</code> are explicit, and a three-line sample was printed with <code>NF</code> to confirm the split.</li><li>Comparisons are explicitly numeric or explicitly string; no mixed-type comparison on unvalidated input.</li><li>Any <code>for (k in arr)</code> output is sorted, or its order genuinely does not matter.</li><li>sed scripts use <code>-E</code> where extended syntax is intended, and <code>&amp;</code>/<code>\1</code> in replacements are escaped or intended.</li><li>In-place edits keep a backup on the first run and are idempotent on the second.</li><li><code>LC_ALL</code> is pinned where the data format is machine-generated.</li><li>Every <code>catch</code>, <code>getline</code> and file <code>open</code> has its failure path handled and its exit code checked.</li><li>The tool is the right one: awk for fields, sed for substitutions, Tcl for logic — and a real parser the moment the data has quoting, JSON or nesting.</li><li>The script was run against the edge cases: empty file, header-only file, CRLF, and a last line with no trailing newline.</li><li>The awk program runs under <code>gawk --posix</code> or <code>mawk</code>, or its gawk-only requirements are documented and checked at startup.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://www.tcl-lang.org/man/">https://www.tcl-lang.org/man/</a></li><li><a href="https://www.gnu.org/software/gawk/manual/">https://www.gnu.org/software/gawk/manual/</a></li><li><a href="https://www.gnu.org/software/sed/manual/">https://www.gnu.org/software/sed/manual/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://www.tcl-lang.org/man/">Tcl manual pages</a></li><li><a href="https://www.tcl-lang.org/software/tcltk/download.html">Tcl/Tk releases and downloads</a></li><li><a href="https://www.gnu.org/software/gawk/manual/">GNU Awk user&#x27;s guide</a></li><li><a href="https://www.gnu.org/software/gawk/manual/gawk.html">GNU Awk manual, single page</a></li><li><a href="https://www.gnu.org/software/sed/manual/">GNU sed manual</a></li><li><a href="https://pubs.opengroup.org/onlinepubs/9699919799/utilities/awk.html">POSIX awk specification</a></li><li><a href="https://pubs.opengroup.org/onlinepubs/9699919799/utilities/sed.html">POSIX sed specification</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#choosing-between-the-three">Choosing between the three</a><a href="#tcl-the-language">Tcl: the language</a><a href="#awk-the-language">AWK: the language</a><a href="#sed-the-language">sed: the language</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#pipelines-the-three-together">Pipelines: the three together</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="swift.html">← Swift</a><a class="next" href="vala.html">Vala →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="swift.html">← Swift</a><a class="next" href="vala.html">Vala →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

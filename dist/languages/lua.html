@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lua · Polyglotarium</title>
-<meta name="description" content="Lua reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Lua reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Lua · Polyglotarium">
-<meta property="og:description" content="Lua reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Lua reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,99 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Lua</span></nav>
   <h1>Lua</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/lua.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/lua.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/lua.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/lua.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: procedural, functional, OO through metatables; dynamic, eight types, no static checking</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Register-based bytecode VM in <code>lua</code> (5.5.1 current); LuaJIT 2.1 as a faster Lua 5.1-compatible alternative; Luau is Roblox&#x27;s divergent dialect</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>LuaRocks (<code>luarocks make</code> for a local rockspec, <code>luarocks install</code> for the registry); pure Lua needs no build step</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>busted (luaunit as an alternative)</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>luacheck</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>StyLua</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>debug</code> library plus <code>mobdebug</code> remote debugging (ZeroBrane Studio); <code>luac -p</code> for a parse check</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>luajit -jp</code> (built-in <code>jit.p</code> sampler); <code>debug.sethook</code> samplers on PUC Lua</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: procedural, functional, OO through metatables; dynamic, exactly eight types, no static checking</p></strong></div><div class="poster-cell"><span>Types</span><strong><p>nil, boolean, number, string, function, userdata, thread, table — the table is the only composite, and it is array, map, record and object at once</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Register-based bytecode VM inside <code>lua</code> (5.5.1 is the current release, 2026-08-03); LuaJIT 2.1 is a separate JIT for the 5.1 language; Luau is Roblox&#x27;s divergent dialect</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>LuaRocks (<code>luarocks make</code> for a local rockspec, <code>luarocks install</code> for the registry); pure Lua needs no build step, C modules build through the rockspec&#x27;s <code>build</code> table</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>busted (luaunit, and plain <code>assert</code> in a script, as alternatives)</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>luacheck; LuaLS adds a dynamic type checker on top of EmmyLua annotations</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>StyLua (<code>stylua.toml</code>); LuaLS ships a second, weaker formatter</p></strong></div><div class="poster-cell"><span>Language server</span><strong><p>lua-language-server (<code>luals</code>), which supports 5.1 through 5.5 and LuaJIT and reads <code>.luarc.json</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>debug</code> library plus <code>mobdebug</code> remote debugging (ZeroBrane Studio); <code>luac -p</code> for a parse check; <code>luajit -jv</code> for trace aborts</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>luajit -jp</code> (built-in <code>jit.p</code> sampler); <code>debug.sethook</code> count-hook samplers on PUC Lua; luacov for line coverage</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Infrequent and deliberate: 5.4.0 in 2020, 5.5.0 on 2025-12-22, 5.5.1 on 2026-08-03, with 5.4.x still receiving bug fixes (5.4.9, 2026-08-25)</p></strong></div><div class="poster-cell"><span>ABI stability</span><strong><p>None across versions — precompiled chunks do not load in another version, and embedding C libraries must be recompiled</p></strong></div><div class="poster-cell"><span>Licence</span><strong><p>MIT</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Roblox (Luau), Neovim configuration and plugins, Redis server-side scripts, OpenResty/nginx, Wireshark dissectors, LÖVE and Defold games, nmap NSE, pandoc filters, Adobe Lightroom, MediaWiki Scribunto, LuaTeX, firmware with kilobytes of RAM</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Lua is dynamically typed with exactly eight types — nil, boolean, number, string, function, userdata, thread, table — and tables are the only composite: array, map, record and object at once, indexed from 1. Since 5.3 numbers have integer and float subtypes with distinct arithmetic, and <code>math.type</code> tells them apart; tables are reference values, everything else is copied. Memory is managed by an incremental mark-and-sweep collector, with a generational mode available since 5.4 and major collections made incremental in 5.5, plus weak tables and <code>__gc</code> finalizers for the edges. Concurrency is coroutines: cooperative, non-preemptive, all inside one OS thread — real parallelism means one <code>lua_State</code> per thread over the C API, never shared tables. The reference implementation is portable C built with <code>make</code> and run as <code>lua file.lua</code>, or embedded through the C API (<code>luaL_newstate</code>, <code>luaL_openlibs</code>, <code>lua_pcallk</code>). Today it is game scripting (Roblox Luau, LÖVE, Defold), Neovim configuration and plugins, Redis server-side scripts, OpenResty/nginx, Wireshark dissectors, and firmware on devices with kilobytes of RAM.</p>
+<p>Lua is dynamically typed with exactly eight types, and tables are the only composite: array, map, record and object at once, indexed from 1. Since 5.3 numbers have integer and float subtypes with distinct arithmetic, and <code>math.type</code> tells them apart; tables are reference values, everything else is copied on assignment. Memory is managed by an incremental mark-and-sweep collector, with a generational mode available since 5.4 and major collections made incremental in 5.5, plus weak tables and <code>__gc</code> finalizers for the edges. Concurrency is coroutines: cooperative, non-preemptive, all inside one OS thread — real parallelism means one <code>lua_State</code> per thread over the C API, never shared tables.</p>
+<p>The reference implementation is portable C built with <code>make</code> and run as <code>lua file.lua</code>, or embedded through the C API (<code>luaL_newstate</code>, <code>luaL_openlibs</code>, <code>lua_pcallk</code>). That second mode is the one that matters: most Lua in the world never runs under the <code>lua</code> binary. Neovim, Redis, nginx, Wireshark, Roblox and Lightroom each ship their own interpreter, pin their own version, and expose their own libraries on top of it. &quot;Lua 5.4&quot; in a bug report is therefore a statement about a host application, not about a toolchain you control.</p>
+<p>The 5.1 / 5.3+ split is the single most consequential fact after the table type. 5.1 is the language LuaJIT implements and the language most embedders still ship (Redis 7, older Neovim, countless game engines). 5.2 replaced <code>setfenv</code> with <code>_ENV</code>, added <code>goto</code> and yieldable <code>pcall</code>. 5.3 added the integer subtype, bitwise operators and <code>//</code>. 5.4 added <code>&lt;const&gt;</code>/<code>&lt;close&gt;</code> attributes, a generational collector and a corrected <code>math.random</code>. 5.5 (December 2025) added <code>global</code> declarations, made <code>for</code> control variables read-only, added <code>table.create</code>, and made major collections incremental. Code written against one of those is not code against the others, and <code>_VERSION</code> is the first thing to print when a snippet misbehaves.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete program, no host, no libraries:</p>
+<pre><code>-- wordfreq.lua: count words in a file, most frequent first
+local M = {}
+
+local function tokenize(line)
+  local words = {}
+  for w in line:gmatch(&quot;[%a&#x27;][%a&#x27;-]*&quot;) do
+    words[#words + 1] = w:lower()
+  end
+  return words
+end
+
+function M.count(lines)
+  local freq, order = {}, {}
+  for _, line in ipairs(lines) do
+    for _, w in ipairs(tokenize(line)) do
+      if freq[w] == nil then
+        freq[w] = 0
+        order[#order + 1] = w        -- insertion order, for a stable tie-break
+      end
+      freq[w] = freq[w] + 1
+    end
+  end
+  return freq, order
+end
+
+function M.top(freq, order, n)
+  local ranked = {}
+  for i = 1, #order do ranked[i] = order[i] end
+  table.sort(ranked, function(a, b)
+    if freq[a] ~= freq[b] then return freq[a] &gt; freq[b] end
+    return a &lt; b                     -- strict weak order; never &lt;=
+  end)
+  local out = {}
+  local last = math.min(n or #ranked, #ranked)
+  for i = 1, last do
+    out[i] = { word = ranked[i], count = freq[ranked[i]] }
+  end
+  return out
+end
+
+return M</code></pre>
+<pre><code>-- main.lua: lua main.lua corpus.txt
+local wordfreq = require(&quot;wordfreq&quot;)
+
+local path = assert(arg[1], &quot;usage: lua main.lua &lt;file&gt;&quot;)
+local lines = {}
+for line in io.lines(path) do
+  lines[#lines + 1] = line
+end
+
+local freq, order = wordfreq.count(lines)
+for _, e in ipairs(wordfreq.top(freq, order, 10)) do
+  print(string.format(&quot;%-20s %4d&quot;, e.word, e.count))
+end</code></pre>
+<p>Two things in that program are idiomatic and worth naming: <code>require &quot;wordfreq&quot;</code> resolves through <code>package.path</code> to <code>wordfreq.lua</code> in the working directory, and <code>arg</code> is a table the standalone interpreter creates — inside Neovim or Redis there is no <code>arg</code>, and passing configuration through a global is how host-embedded Lua goes wrong.</p>
+<h3 id="the-5-1-versus-5-3-split-feature-by-feature">The 5.1 versus 5.3+ split, feature by feature</h3>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Feature</th><th>5.1</th><th>5.2</th><th>5.3</th><th>5.4</th><th>5.5</th></tr></thead><tbody><tr><td>Integer subtype, <code>math.type</code></td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Bitwise operators <code>&amp; \| ~ &lt;&lt; &gt;&gt;</code></td><td>no (<code>bit</code> library)</td><td>no (<code>bit32</code>)</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Floor division <code>//</code></td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>goto</code> and labels</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Environment</td><td><code>setfenv</code>/<code>getfenv</code></td><td><code>_ENV</code></td><td><code>_ENV</code></td><td><code>_ENV</code></td><td><code>_ENV</code></td></tr><tr><td><code>unpack</code></td><td>global <code>unpack</code></td><td><code>table.unpack</code></td><td><code>table.unpack</code></td><td><code>table.unpack</code></td><td><code>table.unpack</code></td></tr><tr><td><code>&lt;const&gt;</code> / <code>&lt;close&gt;</code> attributes</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr><tr><td><code>global</code> declaration keyword</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr><tr><td>Read-only <code>for</code> control variable</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr><tr><td><code>table.create</code></td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr></tbody></table></div>
+<p>Practical consequence: a library that must run under LuaJIT and Redis is a 5.1 library, so it cannot use <code>//</code>, bitwise operators, <code>goto</code> is available in LuaJIT but not in Redis&#x27;s 5.1, and <code>table.unpack</code> does not exist. The standard workaround is a compat shim at the top of the module:</p>
+<pre><code>local unpack = table.unpack or unpack   -- 5.2+ or 5.1
+local pack = table.pack or function(...) return { n = select(&quot;#&quot;, ...), ... } end</code></pre>
+<h3 id="embedding-rather-than-running-standalone">Embedding rather than running standalone</h3>
+<p>The C API is the real interface. A minimal host:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;lua.h&gt;
+#include &lt;lauxlib.h&gt;
+#include &lt;lualib.h&gt;
+
+int main(void) {
+    lua_State *L = luaL_newstate();
+    luaL_openlibs(L);
+
+    if (luaL_loadfile(L, &quot;main.lua&quot;) != LUA_OK ||
+        lua_pcall(L, 0, 0, 0) != LUA_OK) {
+        fprintf(stderr, &quot;lua: %s\n&quot;, lua_tostring(L, -1));
+        lua_close(L);
+        return 1;
+    }
+    lua_close(L);
+    return 0;
+}</code></pre>
+<p>Build it against the library you actually ship: <code>cc host.c -I/usr/include/lua5.4 -llua5.4 -lm -o host</code>. Three rules that keep an embedding honest:</p>
+<ul><li>The stack is the only channel. Every function you expose documents how many values it pops and pushes; a mismatch is not an error, it is silent stack corruption that surfaces later.</li><li><code>lua_pcall</code> is the only boundary that converts a Lua error into a status code. Anything called from a host callback must be protected.</li><li>A <code>lua_State</code> is not thread-safe and must not be shared. One state per OS thread, or one state and a lock.</li></ul>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myrock/
 ├── myrock-1.0-1.rockspec   # name-version-revision; source url, dependencies, build modules
@@ -51,13 +139,16 @@
 │   ├── util_spec.lua       # busted: describe / it / assert
 │   └── .busted             # optional per-project busted config
 ├── .luacheckrc             # std, allowed globals, line length
+├── .luarc.json             # LuaLS: runtime version, workspace libraries
 ├── stylua.toml             # formatter config
 └── Makefile                # optional: build the C module, run tests and luacheck</code></pre>
-<p>Module paths must mirror the <code>require</code> name — <code>require &quot;myrock.util&quot;</code> becomes <code>myrock/util.lua</code> found through <code>package.path</code>, so a file in the wrong directory is simply &quot;not found&quot;. Beginners put <code>spec/</code> inside <code>src/</code> so tests ship inside the installed rock, and they mutate <code>package.path</code> at the top of a library file instead of declaring the module in the rockspec. A third trap is having both <code>foo.lua</code> and <code>foo/init.lua</code>: which one wins depends on <code>package.path</code> order.</p>
+<p>Module paths must mirror the <code>require</code> name — <code>require &quot;myrock.util&quot;</code> becomes <code>myrock/util.lua</code> found through <code>package.path</code>, so a file in the wrong directory is simply &quot;not found&quot;. Beginners put <code>spec/</code> inside <code>src/</code> so tests ship inside the installed rock, and they mutate <code>package.path</code> at the top of a library file instead of declaring the module in the rockspec. A third trap is having both <code>foo.lua</code> and <code>foo/init.lua</code>: which one wins depends on <code>package.path</code> order, and the answer differs between a source checkout and an installed rock.</p>
+<p>A rockspec is a Lua file executed at build time: it declares <code>dependencies</code>, and a <code>build</code> table mapping module names to source files with <code>type = &quot;builtin&quot;</code> (or <code>&quot;cmake&quot;</code>/<code>&quot;make&quot;</code> for C sources). Because it runs at install time, it is also a supply-chain surface.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create a project skeleton
 luarocks init myrock                 # rockspec + src/ + bin/ layout
-lua -e &#x27;print(_VERSION)&#x27;
+lua -e &#x27;print(_VERSION)&#x27;             # Lua 5.5 — always the first line of a bug report
+luajit -v                            # LuaJIT 2.1.&lt;commit timestamp&gt;, not a semver
 
 # dependencies
 luarocks install busted
@@ -77,7 +168,6 @@ luajit main.lua                      # JIT, Lua 5.1 semantics
 busted
 busted spec/util_spec.lua
 busted --coverage                    # needs luacov installed
-luacov                               # writes luacov.report.out
 
 # lint and format
 luacheck .
@@ -88,11 +178,8 @@ stylua --check .
 # syntax check (there is no type checker; check parsing and bytecode)
 luac -p main.lua                     # parse only, write no output file
 luac -l -p main.lua                  # disassemble: constants, locals, upvalues
-luajit -bl main.lua                  # LuaJIT bytecode listing
 
 # package and publish
-luarocks pack myrock-1.0-1.rockspec
-luarocks upload myrock-1.0-1.rockspec --api-key=&quot;$LUAROCKS_KEY&quot;
 
 # debug and profile
 lua -e &#x27;local f = assert(loadfile(&quot;main.lua&quot;)); local ok, err = xpcall(f, debug.traceback); print(ok, err)&#x27;
@@ -100,10 +187,115 @@ luajit -jv main.lua                  # trace verbose: what the JIT compiled, and
 luajit -jp main.lua                  # built-in sampling profiler
 luajit -jp=v main.lua                # verbose profile output</code></pre>
 <p><code>luac -p</code> is the fastest sanity check in the language: it catches every syntax error without executing a line. <code>xpcall(f, debug.traceback)</code> is the only way to get a stack trace out of an error in stock Lua — a bare <code>pcall</code> throws the stack away.</p>
+<p>Two toolchain notes that save an afternoon. <code>luacheck --std luajit</code> (or <code>--std lua54</code>) is what stops a linter from flagging <code>goto</code>, <code>bit</code>, or 5.4 attributes as unknown syntax; put <code>std = &quot;lua55&quot;</code> in <code>.luacheckrc</code> instead of on the command line. And LuaLS is configured by <code>.luarc.json</code> with <code>&quot;runtime.version&quot;</code> set to the host&#x27;s version, because a server configured for 5.4 will flag <code>global x = 1</code> and <code>table.create</code> as errors in 5.5 code.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<h3 id="documented-types-without-a-type-system">Documented types without a type system</h3>
+<p>Lua has no annotations the interpreter reads, but LuaLS and luacheck consume EmmyLua comments, which is the closest thing to a signature the ecosystem has: <code>---@param path string</code>, <code>---@return table&lt;string,string&gt;|nil config</code>, <code>---@return string|nil err</code>. That two-value return annotation is what makes a caller check the error; without it LuaLS reports a nil dereference on <code>config.foo</code> only when <code>diagnostics.strict</code> is on. Put them on every public function and let the editor carry the rest.</p>
+<h3 id="objects-once-without-copying-the-metatable">Objects, once, without copying the metatable</h3>
+<pre><code>-- before: a metatable per instance, and a method table per instance
+local function Point(x, y)
+  return setmetatable({ x = x, y = y }, {
+    __index = { norm = function(self) return math.sqrt(self.x^2 + self.y^2) end },
+  })
+end
+
+-- after: one metatable per class, held in a local
+local Point = {}
+Point.__index = Point
+
+function Point.new(x, y)
+  return setmetatable({ x = x, y = y }, Point)
+end
+
+function Point:norm()
+  return math.sqrt(self.x * self.x + self.y * self.y)
+end
+
+function Point:__tostring()
+  return string.format(&quot;Point(%g, %g)&quot;, self.x, self.y)
+end</code></pre>
+<p><code>Point.new</code> is a plain function; <code>Point:norm</code> is sugar for <code>Point.norm = function(self) ... end</code>. The <code>__tostring</code> definition in the second block belongs on the metatable, so it must be <code>Point.__tostring = ...</code> — writing <code>function Point:__tostring()</code> also works because <code>Point</code> <em>is</em> the metatable, which is why this pattern is so compact and why mixing up &quot;class table&quot; and &quot;instance table&quot; is the classic bug.</p>
+<h3 id="a-test">A test</h3>
+<pre><code>-- spec/util_spec.lua
+local wf = require(&quot;wordfreq&quot;)
+
+describe(&quot;wordfreq&quot;, function()
+  it(&quot;counts case-insensitively&quot;, function()
+    local freq = wf.count({ &quot;The cat and the hat&quot; })
+    assert.equal(2, freq[&quot;the&quot;])
+    assert.equal(1, freq[&quot;cat&quot;])
+  end)
+
+  it(&quot;breaks frequency ties alphabetically&quot;, function()
+    local freq, order = wf.count({ &quot;b a b a c&quot; })
+    local top = wf.top(freq, order, 2)
+    assert.equal(&quot;a&quot;, top[1].word)
+    assert.equal(&quot;b&quot;, top[2].word)
+  end)
+
+  it(&quot;returns an empty order for empty input&quot;, function()
+    local _, order = wf.count({})
+    assert.same({}, order)
+  end)
+end)
+    end)
+  end)</code></pre>
+<p><code>assert.same</code> is deep equality; <code>assert.equal</code> is <code>==</code>. That distinction matters for tables, where <code>==</code> is identity.</p>
+<h3 id="calling-into-c-without-writing-a-c-module">Calling into C without writing a C module</h3>
+<p>LuaJIT&#x27;s FFI skips the binding layer entirely:</p>
+<pre><code>local ffi = require(&quot;ffi&quot;)
+
+ffi.cdef[[
+int snprintf(char *str, size_t size, const char *format, ...);
+]]
+
+local buf = ffi.new(&quot;char[64]&quot;)
+ffi.C.snprintf(buf, 64, &quot;%d/%s&quot;, 42, &quot;ok&quot;)
+print(ffi.string(buf))   --&gt; 42/ok</code></pre>
+<p>Under PUC Lua the same call needs a compiled module or <code>package.loadlib</code>. This is the main reason performance-sensitive Lua targets LuaJIT.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Declare every variable <code>local</code>. Globals are hash lookups on the environment table, and a typo in an assignment silently creates a new global instead of failing.</li><li>Cache hot globals into locals: <code>local insert, concat = table.insert, table.concat</code> at the top of a module removes an environment lookup from every iteration.</li><li>Build strings with <code>table.concat</code>. <code>s = s .. chunk</code> in a loop allocates a new string per iteration and is quadratic.</li><li><code>#t</code> is only defined for a sequence — a table with keys 1..n and no holes. Track the count yourself for anything sparse; <code>nil</code> truncates the array part.</li><li>Use numeric <code>for</code> or <code>ipairs</code> for arrays and <code>pairs</code> for maps, and never rely on <code>pairs</code> order — it is unspecified, so output and tests that depend on it are flaky.</li><li>Return <code>nil, &quot;message&quot;</code> for an expected failure and <code>error()</code> for a programmer error; wrap with <code>pcall</code>/<code>xpcall</code> only where you can act on the failure, and always check the returned status.</li><li>Forward varargs explicitly — <code>local function f(...) return g(...) end</code> — and use <code>table.pack</code>/<code>select(&#x27;#&#x27;, ...)</code> when nils in the middle must survive.</li><li>Integers and floats are different types: <code>/</code> always yields a float, <code>//</code> floors, <code>%</code> follows the floor rule. Guard with <code>math.type(x)</code> and <code>math.tointeger(x)</code> when a value crosses a JSON or C boundary.</li><li>OO is <code>setmetatable(instance, {__index = Class})</code> with the metatable created once per class in a local, not per instance; <code>__index</code> may be a table or a function, and recursion through it needs a base case that returns nil.</li><li>Never mutate a table while iterating it with <code>pairs</code>/<code>next</code>; collect the keys, then act.</li><li>Since 5.5 for-loop variables are read-only and globals can be declared; in 5.4-and-earlier code, reassigning a <code>for</code> variable compiles and is almost always a bug.</li><li><code>os.clock()</code> measures CPU time, <code>os.time()</code> wall-clock seconds, and <code>os.time{...}</code> interprets the table as <em>local</em> time — never use it for elapsed timing.</li></ul>
+<ul><li>Declare every variable <code>local</code>. Globals are hash lookups on the environment table, and a typo in an assignment silently creates a new global instead of failing.</li><li>Cache hot globals into locals: <code>local insert, concat = table.insert, table.concat</code> at the top of a module removes an environment lookup from every iteration.</li><li>Build strings with <code>table.concat</code>. <code>s = s .. chunk</code> in a loop allocates a new string per iteration and is quadratic.</li><li><code>#t</code> is only defined for a sequence — a table with keys 1..n and no holes. Track the count yourself for anything sparse; <code>nil</code> truncates the array part.</li><li>Use numeric <code>for</code> or <code>ipairs</code> for arrays and <code>pairs</code> for maps, and never rely on <code>pairs</code> order — it is unspecified, so output and tests that depend on it are flaky.</li><li>Return <code>nil, &quot;message&quot;</code> for an expected failure and <code>error()</code> for a programmer error; wrap with <code>pcall</code>/<code>xpcall</code> only where you can act on the failure, and always check the returned status.</li><li>Forward varargs explicitly — <code>local function f(...) return g(...) end</code> — and use <code>table.pack</code>/<code>select(&#x27;#&#x27;, ...)</code> when nils in the middle must survive.</li><li>Integers and floats are different types: <code>/</code> always yields a float, <code>//</code> floors, <code>%</code> follows the floor rule. Guard with <code>math.type(x)</code> and <code>math.tointeger(x)</code> when a value crosses a JSON or C boundary.</li><li>OO is <code>setmetatable(instance, {__index = Class})</code> with the metatable created once per class in a local, not per instance; <code>__index</code> may be a table or a function, and recursion through it needs a base case that returns nil.</li><li>Never mutate a table while iterating it with <code>pairs</code>/<code>next</code>; collect the keys, then act.</li><li>Since 5.5 <code>for</code> control variables are read-only and globals can be declared with <code>global</code>; in 5.4-and-earlier code, reassigning a <code>for</code> variable compiles and is almost always a bug.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p>There is no style authority, so pick one and pin it in the repository.</p>
+<ul><li>Two-space indent, <code>snake_case</code> for variables and functions, <code>PascalCase</code> for &quot;classes&quot; (a table used as a metatable), <code>M</code> or the module name for the returned table.</li><li>One module per file, <code>local M = {}</code> … <code>return M</code>. Never use the removed <code>module()</code> function; never set globals from a library.</li><li><code>stylua.toml</code> is the enforceable part:</li></ul>
+<pre><code>column_width = 100
+indent_type = &quot;Spaces&quot;
+indent_width = 2
+quote_style = &quot;AutoPreferDouble&quot;
+call_parentheses = &quot;Always&quot;</code></pre>
+<ul><li><code>.luacheckrc</code> is the other half:</li></ul>
+<pre><code>std = &quot;lua55&quot;
+max_line_length = 100
+globals = { &quot;vim&quot; }          -- when the file runs inside Neovim
+ignore = { &quot;212&quot; }           -- unused argument, common in callbacks</code></pre>
+<ul><li>Annotate public functions with <code>---@param</code> and <code>---@return</code>. It is the only type documentation a reader gets.</li></ul>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>busted is the de facto runner: <code>describe</code>/<code>it</code>/<code>before_each</code>, <code>assert.same</code> for deep equality, <code>spy</code> and <code>stub</code> for collaborators, <code>--coverage</code> for luacov. A GitHub Actions matrix that catches the version split:</p>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lua: [&quot;5.1&quot;, &quot;5.4&quot;, &quot;5.5&quot;, &quot;luajit&quot;]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: ${{ matrix.lua }}
+      - uses: leafo/gh-actions-luarocks@v4
+      - run: luarocks install busted
+      - run: luarocks install luacheck
+      - run: luarocks make --local
+      - run: luacheck .
+      - run: busted --verbose</code></pre>
+<p>What to test that people forget: the error paths (<code>assert.has_error</code>), the <code>nil, err</code> returns, table identity where a caller might mutate, and the behaviour of <code>#t</code> on your own data structures rather than on a literal. Coverage from luacov is cheap to add and routinely finds dead branches in error handling.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Four boundaries, in decreasing order of how often you meet them:</p>
+<ol><li><strong>C from Lua (LuaJIT FFI).</strong> <code>ffi.cdef</code> declares the prototype, <code>ffi.load(&quot;lib&quot;)</code> or <code>ffi.C</code> binds it, <code>ffi.new</code> allocates, <code>ffi.cast</code> reinterprets. Structs declared in <code>cdef</code> are laid out by LuaJIT to match the platform ABI, which is the whole trick. Callbacks need <code>ffi.cast(&quot;int (*)(int)&quot;, fn)</code> and the Lua function must be kept alive or it is collected mid-call.</li><li><strong>Lua from C (the C API).</strong> <code>luaL_Reg</code> tables plus <code>luaL_setfuncs</code> register a module; userdata with a <code>__gc</code> metamethod holds a C pointer; <code>luaL_ref</code>/<code>luaL_unref</code> pin a value in the registry. On 5.4+ use <code>lua_pcallk</code> and <code>lua_yieldk</code> if anything can yield across the boundary.</li><li><strong>Lua from another managed language.</strong> <code>mlua</code> (Rust) and <code>sol2</code> (C++) wrap the C API with ownership; <code>gopher-lua</code> (Go) is a reimplementation, not the reference VM, so it lags the language. All of them pin a Lua version — check which before assuming <code>//</code> works.</li><li><strong>Lua inside a host&#x27;s own API.</strong> Neovim&#x27;s <code>vim.*</code>, OpenResty&#x27;s <code>ngx.*</code>, Redis&#x27;s <code>redis.*</code>, Roblox&#x27;s <code>game</code>/<code>Instance</code> model. These are the real standard library for most Lua written today, and none of them is portable.</li></ol>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Missing <code>local</code></td><td>A typo becomes a global, silently nil at read time; <code>attempt to index a nil value (global &#x27;cfg&#x27;)</code></td><td><code>local</code> everywhere; luacheck flags undefined globals</td></tr><tr><td><code>nil</code> hole in a sequence</td><td><code>#t</code> returns a smaller number than expected, <code>ipairs</code> stops early</td><td>No holes; <code>table.remove</code> to delete; a sentinel value if nil is meaningful</td></tr><tr><td>String concatenation in a loop</td><td>Runtime grows quadratically with input size</td><td>Accumulate into a table and <code>table.concat(t)</code> once</td></tr><tr><td><code>pcall</code> result ignored</td><td>Failures disappear; the caller sees <code>nil</code> and a wrong-looking bug far away</td><td>Check the boolean, log the message, propagate as <code>nil, err</code></td></tr><tr><td>1-based indexing against 0-based data</td><td>Off-by-one in every loop over a C array or a JSON list</td><td>Convert once at the boundary and comment the index base</td></tr><tr><td>Numbers arriving as floats</td><td><code>tostring</code> gives <code>5.0</code>, <code>%d</code> formatting errors, IDs compare unequal</td><td><code>math.tointeger</code>, <code>//</code>, and an explicit conversion at the boundary</td></tr><tr><td>Mutating a table during <code>pairs</code>/<code>ipairs</code></td><td>Skipped elements, or a repeated visit</td><td>Collect keys first, or build a new table</td></tr><tr><td>Metatable <code>__index</code> chain without a base case</td><td><code>stack overflow</code> or <code>C stack overflow</code> on a missing field</td><td>Terminate the chain; return nil from the fallback function</td></tr><tr><td>Coroutine resumed after it died</td><td><code>cannot resume dead coroutine</code></td><td>Track status; create a fresh coroutine instead of reusing</td></tr><tr><td><code>error()</code> with a non-string, non-table value</td><td>The message is lost or printed as a bare value</td><td><code>error(&quot;msg&quot;, 2)</code> for position, or a table with a <code>__tostring</code></td></tr><tr><td><code>table.sort</code> with an inconsistent comparator</td><td><code>invalid order function for sorting</code>, or a wrong order</td><td>Comparator must be a strict weak order: return <code>a &lt; b</code>, never <code>a &lt;= b</code></td></tr><tr><td>Too many locals in one function</td><td><code>too many local variables (limit is 200)</code> at load time</td><td>Split the function; move constants to module scope</td></tr><tr><td>Pattern syntax mistaken for regex</td><td><code>string.find</code> returns nothing on <code>a.b</code> because <code>.</code> is a magic character</td><td>Escape magic characters with <code>%</code>; patterns are not PCRE</td></tr><tr><td><code>require</code> name and file path disagree</td><td><code>module &#x27;x.y&#x27; not found</code> though the file exists</td><td>Path mirrors the dotted name; check <code>package.path</code></td></tr><tr><td><code>math.randomseed(os.time())</code> in a library</td><td>Two processes started in the same second produce identical sequences</td><td>Seed once at program start, or use a CSPRNG for anything security-relevant</td></tr><tr><td>Float accumulation in counters</td><td>Totals drift by small amounts; equality tests fail</td><td>Integers for counts, <code>math.floor(x + 0.5)</code> only for display</td></tr><tr><td>A table used as both array and set</td><td><code>#</code> gives a meaningless number</td><td>Two tables, or a set with a separate count field</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Missing <code>local</code></td><td>A typo becomes a global, silently nil at read time; <code>attempt to index a nil value (global &#x27;cfg&#x27;)</code></td><td><code>local</code> everywhere; luacheck flags undefined globals</td></tr><tr><td><code>nil</code> hole in a sequence</td><td><code>#t</code> returns a smaller number than expected, <code>ipairs</code> stops early</td><td>No holes; <code>table.remove</code> to delete; a sentinel value if nil is meaningful</td></tr><tr><td>String concatenation in a loop</td><td>Runtime grows quadratically with input size</td><td>Accumulate into a table and <code>table.concat(t)</code> once</td></tr><tr><td><code>pcall</code> result ignored</td><td>Failures disappear; the caller sees <code>nil</code> and a wrong-looking bug far away</td><td>Check the boolean, log the message, propagate as <code>nil, err</code></td></tr><tr><td>1-based indexing against 0-based data</td><td>Off-by-one in every loop over a C array or a JSON list</td><td>Convert once at the boundary and comment the index base</td></tr><tr><td>Numbers arriving as floats</td><td><code>tostring</code> gives <code>5.0</code>, <code>%d</code> formatting errors, IDs compare unequal</td><td><code>math.tointeger</code>, <code>//</code>, and an explicit conversion at the boundary</td></tr><tr><td>Mutating a table during <code>pairs</code>/<code>ipairs</code></td><td>Skipped elements, or a repeated visit</td><td>Collect keys first, or build a new table</td></tr><tr><td>Metatable <code>__index</code> chain without a base case</td><td><code>stack overflow</code> or <code>C stack overflow</code> on a missing field</td><td>Terminate the chain; return nil from the fallback function</td></tr><tr><td><code>table.sort</code> with an inconsistent comparator</td><td><code>invalid order function for sorting</code>, or a wrong order</td><td>Comparator must be a strict weak order: return <code>a &lt; b</code>, never <code>a &lt;= b</code></td></tr><tr><td>Too many locals in one function</td><td><code>too many local variables (limit is 200)</code> at load time</td><td>Split the function; move constants to module scope</td></tr><tr><td>Pattern syntax mistaken for regex</td><td><code>string.find</code> returns nothing on <code>a.b</code> because <code>.</code> is a magic character</td><td>Escape magic characters with <code>%</code>; patterns are not PCRE</td></tr><tr><td><code>require</code> name and file path disagree</td><td><code>module &#x27;x.y&#x27; not found</code> though the file exists</td><td>Path mirrors the dotted name; check <code>package.path</code></td></tr><tr><td><code>os.time{...}</code> used as a timer</td><td>Zero or negative elapsed time, or DST jumps of an hour</td><td><code>os.clock()</code> for CPU, a host monotonic clock for wall time</td></tr><tr><td>Assuming a <code>for</code> variable is assignable</td><td>A silent no-op bug on 5.4, a load-time error on 5.5</td><td>Declare a local copy inside the loop body</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>Lua has no built-in debugger in the standalone interpreter, so the practical stack is: <code>print</code> to stderr, <code>debug.traceback</code>, and a real remote debugger when that stops scaling.</p>
 <p>Attach one by installing <code>mobdebug</code> (<code>luarocks install mobdebug</code>) and adding <code>require(&quot;mobdebug&quot;).start()</code> at the point you want to break — it connects to ZeroBrane Studio, which then gives you breakpoints, stepping, watches and a stack view. For embedded hosts (Neovim, Redis, nginx) use the host&#x27;s own tooling: <code>:lua print(vim.inspect(x))</code> and <code>:messages</code> in Neovim, <code>redis-cli --ldb</code> for Redis scripts, <code>content_by_lua</code> error logs in OpenResty.</p>
@@ -115,37 +307,55 @@ lua -e &#x27;local f=assert(loadfile(&quot;x.lua&quot;)); print(xpcall(f, debug.
 luajit -jv main.lua                       # &quot;NYI: ...&quot; lines show what defeated the JIT
 luajit -jp main.lua                       # where the time actually goes
 lua -e &#x27;print(collectgarbage(&quot;count&quot;))&#x27;   # live heap in KB, before and after a phase</code></pre>
-<p>Inside a function, <code>debug.getinfo(2, &quot;Sl&quot;)</code> returns the caller&#x27;s <code>short_src</code> and <code>currentline</code> — the cheapest way to build your own trace. <code>debug.sethook(f, &quot;&quot;, 10000)</code> installs a count hook that samples the running line and gives you a poor man&#x27;s profiler on PUC Lua.</p>
+<p>Inside a function, <code>debug.getinfo(2, &quot;Sl&quot;)</code> returns the caller&#x27;s <code>short_src</code> and <code>currentline</code> — the cheapest way to build your own trace. <code>debug.sethook(f, &quot;&quot;, 1000)</code> installs a count hook that fires every thousand VM instructions; tallying <code>debug.getinfo(2, &quot;Sl&quot;)</code> at each hit and sorting the tally at exit gives you a usable profiler on PUC Lua in about a dozen lines.</p>
 <p>Three tells identify the usual culprit. An error naming a <em>global</em> means a missing <code>local</code>. An error inside a deep field chain (<code>field &#x27;x&#x27;</code> on a value that should be a table) usually means an earlier function returned <code>nil</code> because its own error was swallowed by an unchecked <code>pcall</code>. A loop that silently processes fewer items than expected, or a <code>#t</code> that disagrees with reality, means a nil hole or a table mutated during iteration.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>attempt to index a nil value (global &#x27;cfg&#x27;)</code></td><td>A global was read before it was ever assigned</td><td>Missing <code>local</code> on the assignment, or the module was never required</td></tr><tr><td><code>attempt to index a nil value (field &#x27;items&#x27;)</code></td><td>A field you assumed was a table is nil</td><td>Trace the producer; often a <code>pcall</code> that returned nil and hid the error</td></tr><tr><td><code>attempt to call a nil value (method &#x27;close&#x27;)</code></td><td>The method does not exist on that object</td><td>Wrong name, wrong metatable, or a typo in the method table</td></tr><tr><td><code>attempt to concatenate a nil value (local &#x27;name&#x27;)</code></td><td><code>..</code> with nil</td><td>Default it (<code>name or &quot;&quot;</code>) or fix the source of the nil</td></tr><tr><td><code>attempt to compare number with nil</code></td><td><code>&lt;</code>/<code>&lt;=</code> between incompatible types</td><td>Convert or default the operand before comparing</td></tr><tr><td><code>bad argument #1 to &#x27;insert&#x27; (table expected, got nil)</code></td><td>The container itself is nil</td><td>Check the variable, not the argument you were looking at</td></tr><tr><td><code>module &#x27;foo&#x27; not found: no field package.preload[&#x27;foo&#x27;]</code></td><td><code>require</code> searched <code>package.path</code>/<code>cpath</code> and failed</td><td>File path must mirror the dotted name; check <code>package.path</code> and <code>LUA_PATH</code></td></tr><tr><td><code>&#x27;&lt;eof&gt;&#x27; expected near &#x27;end&#x27;</code></td><td>Unbalanced block — one <code>end</code> too many, or a missing <code>then</code>/<code>do</code></td><td>Count <code>function</code>/<code>if</code>/<code>for</code>/<code>while</code> against <code>end</code>; <code>luac -p</code> locates it</td></tr><tr><td><code>stack overflow</code> or <code>C stack overflow</code></td><td>Unbounded recursion, or a metatable <code>__index</code>/<code>__tostring</code> loop</td><td>Add a base case; check for a self-referencing <code>__index</code></td></tr><tr><td><code>cannot resume dead coroutine</code></td><td>The coroutine already returned or errored</td><td>Track status; create a new coroutine per run</td></tr><tr><td><code>invalid order function for sorting</code></td><td>The comparator is not a strict weak order</td><td>Return <code>a &lt; b</code> only; never <code>&lt;=</code>, and never a non-transitive key</td></tr><tr><td><code>number has no integer representation</code></td><td>An integer operation on a float that is not integral (or is inf/nan)</td><td><code>math.tointeger</code>, or keep the value a float and use float ops</td></tr><tr><td><code>table index is nil</code></td><td>Assigning <code>t[nil]</code> — usually a missing key in a loop</td><td>Fix the key computation; assert it before assigning</td></tr><tr><td><code>too many local variables (limit is 200)</code></td><td>One function declared more than 200 locals</td><td>Split it; move constants to module scope</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>attempt to index a nil value (global &#x27;cfg&#x27;)</code></td><td>A global was read before it was ever assigned</td><td>Missing <code>local</code> on the assignment, or the module was never required</td></tr><tr><td><code>attempt to index a nil value (field &#x27;items&#x27;)</code></td><td>A field you assumed was a table is nil</td><td>Trace the producer; often a <code>pcall</code> that returned nil and hid the error</td></tr><tr><td><code>attempt to call a nil value (method &#x27;close&#x27;)</code></td><td>The method does not exist on that object</td><td>Wrong name, wrong metatable, or a typo in the method table</td></tr><tr><td><code>attempt to concatenate a nil value (local &#x27;name&#x27;)</code></td><td><code>..</code> with nil</td><td>Default it (<code>name or &quot;&quot;</code>) or fix the source of the nil</td></tr><tr><td><code>module &#x27;foo&#x27; not found: no field package.preload[&#x27;foo&#x27;]</code></td><td><code>require</code> searched <code>package.path</code>/<code>cpath</code> and failed</td><td>File path must mirror the dotted name; check <code>package.path</code> and <code>LUA_PATH</code></td></tr><tr><td><code>&#x27;&lt;eof&gt;&#x27; expected near &#x27;end&#x27;</code></td><td>Unbalanced block — one <code>end</code> too many, or a missing <code>then</code>/<code>do</code></td><td>Count <code>function</code>/<code>if</code>/<code>for</code>/<code>while</code> against <code>end</code>; <code>luac -p</code> locates it</td></tr><tr><td><code>stack overflow</code> or <code>C stack overflow</code></td><td>Unbounded recursion, or a metatable <code>__index</code>/<code>__tostring</code> loop; C calls nest at roughly 200 deep</td><td>Add a base case; check for a self-referencing <code>__index</code></td></tr><tr><td><code>cannot resume dead coroutine</code></td><td>The coroutine already returned or errored</td><td>Track status; create a new coroutine per run</td></tr><tr><td><code>invalid order function for sorting</code></td><td>The comparator is not a strict weak order</td><td>Return <code>a &lt; b</code> only; never <code>&lt;=</code>, and never a non-transitive key</td></tr><tr><td><code>number has no integer representation</code></td><td>An integer operation on a float that is not integral (or is inf/nan)</td><td><code>math.tointeger</code>, or keep the value a float and use float ops</td></tr><tr><td><code>table index is nil</code></td><td>Assigning <code>t[nil]</code> — usually a missing key in a loop</td><td>Fix the key computation; assert it before assigning</td></tr><tr><td><code>too many local variables (limit is 200)</code></td><td>One function declared more than 200 locals</td><td>Split it; move constants to module scope</td></tr><tr><td><code>attempt to perform bitwise operation on a number value</code></td><td>A float reached a bitwise operator (5.3+)</td><td><code>math.tointeger</code> first; bitwise needs integers</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
 <p>The cost is where the garbage is. Lua is fast at everything except allocation: tables, closures, and intermediate strings dominate real profiles, followed by global lookups and metamethod dispatch on hot paths. In LuaJIT the picture changes — the cost becomes whatever defeats the trace compiler.</p>
 <p>Measure before touching anything. On LuaJIT, <code>luajit -jp</code> gives a sampling profile and <code>luajit -jv</code> prints a <code>NYI:</code> line for every construct the JIT refused to compile, which is often the entire answer. On PUC Lua, use a count hook sampler or <code>os.clock()</code> around phases. Measure with the real workload size — Lua&#x27;s constants are tiny and microbenchmarks mislead badly.</p>
-<ol><li>Make hot variables local. Locals are registers; globals are a hash lookup on the environment table.</li><li>Stop allocating in inner loops: hoist table literals, reuse buffers, avoid closures created per iteration.</li><li>Use <code>table.concat</code> for string building and <code>string.format</code> outside hot paths.</li><li>Cache library functions in locals (<code>local byte = string.byte</code>) when the call is inside a tight loop.</li><li>Reuse tables instead of creating them — clear with <code>for k in pairs(t) do t[k] = nil end</code>, or swap in a pooled table.</li><li>Pre-size where the runtime supports it: <code>table.create</code> on 5.5, <code>require(&quot;table.new&quot;)</code> on LuaJIT.</li><li>On LuaJIT, remove <code>NYI</code> constructs from hot loops — <code>pcall</code> in a tight loop is not compiled, and shows up as a trace abort, not as slow code.</li><li>Keep the collector in mind: <code>collectgarbage(&quot;count&quot;)</code> before and after a phase tells you whether you have a leak or just churn; 5.4+ has <code>collectgarbage(&quot;generational&quot;)</code> for allocation-heavy, short-lived workloads.</li></ol>
-<p>The optimisation that wastes time is micro-tuning PUC Lua — replacing <code>ipairs</code> with a manual counter, or <code>pairs</code> with <code>next</code> — when the same program under LuaJIT would be several times faster with no code change, or when the real cost is allocation you never measured. For anything CPU-bound, the first question is &quot;why is this not running on LuaJIT?&quot;, not &quot;how do I shave a lookup?&quot;.</p>
+<ol><li>Make hot variables local. Locals are registers; globals are a hash lookup on the environment table.</li><li>Stop allocating in inner loops: hoist table literals, reuse buffers, avoid closures created per iteration.</li><li>Use <code>table.concat</code> for string building and <code>string.format</code> outside hot paths.</li><li>Cache library functions in locals (<code>local byte = string.byte</code>) when the call is inside a tight loop.</li><li>Reuse tables instead of creating them — clear with <code>for k in pairs(t) do t[k] = nil end</code>, or swap in a pooled table.</li><li>Pre-size where the runtime supports it: <code>table.create(nseq, nrec)</code> on 5.5, <code>require(&quot;table.new&quot;)(nseq, nrec)</code> on LuaJIT. Both reserve the array and hash parts so the table never rehashes.</li></ol>
+<p>A before/after that shows the shape of the wins:</p>
+<pre><code>-- before: ~quadratic, one global lookup and one allocation per iteration
+local out = &quot;&quot;
+for i = 1, n do
+  out = out .. tostring(i) .. &quot;,&quot;
+end
+
+-- after: linear, one allocation for the table plus one for the result
+local buf = table.create and table.create(n) or {}
+for i = 1, n do
+  buf[i] = tostring(i)
+end
+local out = table.concat(buf, &quot;,&quot;)</code></pre>
+<p>The optimisation that wastes time is micro-tuning PUC Lua — replacing <code>ipairs</code> with a manual counter, or <code>pairs</code> with <code>next</code> — when the same program under LuaJIT would be several times faster with no code change, or when the real cost is allocation you never measured. For anything CPU-bound, the first question is &quot;why is this not running on LuaJIT?&quot;, not &quot;how do I shave a lookup?&quot;. The second question is whether the host will let you change the interpreter at all.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>No types, no interfaces.</strong> Above a few thousand lines the only contract between modules is convention plus EmmyLua comments. Renaming a field in a shared record is a grep, not a refactor, and LuaLS&#x27;s inference is best-effort by design.</li><li><strong>One thread.</strong> A <code>lua_State</code> cannot be shared. Anything CPU-bound and parallel needs either a process per core, a host that gives you a worker pool (OpenResty&#x27;s <code>ngx.thread</code>, luv&#x27;s <code>uv.new_work</code>), or a C module doing the threading.</li><li><strong>Version fragmentation.</strong> The same library has to serve 5.1 (Redis, LuaJIT), 5.3, 5.4 and now 5.5 hosts. Every new language feature is a portability decision, and the CI matrix grows with each host you support.</li><li><strong>Error handling by convention.</strong> There is no <code>throws</code> clause, so a function&#x27;s failure mode is documentation. Large codebases drift between <code>nil, err</code>, <code>error()</code>, and &quot;returns false&quot;; a wrapper that normalises the three is usually worth writing early.</li><li><strong>GC pauses.</strong> Incremental by default, but a program that allocates a few hundred MB of tables per second will still spend visible time in the collector. 5.5&#x27;s incremental major collections reduce the worst-case pause; nothing removes it.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li><code>load</code>/<code>loadstring</code> on untrusted input is arbitrary code execution. Every plugin system, config file and Redis <code>EVAL</code> path is this defect. Fix: do not evaluate untrusted source; if you must, load with <code>load(src, name, &quot;t&quot;, sandbox_env)</code> and never with <code>&quot;b&quot;</code>.</li><li>Sandbox escapes through the environment. Setting <code>_ENV</code> (or <code>setfenv</code> on 5.1) does not remove <code>debug</code>, <code>os</code>, <code>io</code>, <code>require</code> or <code>string.dump</code>, and <code>debug.getregistry</code> reaches everything. Fix: build a fresh environment containing only allowlisted functions, remove <code>debug</code> entirely, and remember <code>string.dump</code> plus <code>load</code> reconstitutes a function outside your environment.</li><li>Loading bytecode from untrusted sources bypasses the compiler and can crash or corrupt the VM — the loader does not verify bytecode. Fix: <code>load(chunk, name, &quot;t&quot;)</code> so only text is accepted, and never ship a <code>.luac</code> you did not produce.</li><li>Shell injection through <code>os.execute</code> and <code>io.popen</code> with concatenated values. Fix: pass arguments as a list where the host allows it, or quote rigorously; on OpenResty prefer <code>ngx.pipe</code> with an argument vector.</li><li><code>package.path</code> containing <code>.</code> or a writable directory lets an attacker drop a file that shadows a real module. Fix: absolute, read-only module paths in production; check <code>package.path</code> in the same review as the dependency list.</li><li><code>math.random</code> is not a CSPRNG and is trivially predictable from a few outputs. Fix: never use it for tokens, session IDs or salts; use the host&#x27;s CSPRNG (<code>luaossl</code>, <code>luasodium</code>, or the FFI to <code>getrandom</code>).</li><li>Unbounded work from untrusted patterns and inputs: <code>string.find</code> with a <code>.-</code> pattern over a large string is quadratic, and a user-supplied regex in <code>ngx.re</code> is a ReDoS. Fix: bound input size, prefer literal <code>find(s, sub, 1, true)</code>, and set regex limits where the host provides them.</li></ul>
+<ul><li><code>load</code>/<code>loadstring</code> on untrusted input is arbitrary code execution. Every plugin system, config file and Redis <code>EVAL</code> path is this defect. Fix: do not evaluate untrusted source; if you must, load with <code>load(src, name, &quot;t&quot;, sandbox_env)</code> and never with <code>&quot;b&quot;</code>.</li><li>Sandbox escapes through the environment. Setting <code>_ENV</code> (or <code>setfenv</code> on 5.1) does not remove <code>debug</code>, <code>os</code>, <code>io</code>, <code>require</code> or <code>string.dump</code>, and <code>debug.getregistry</code> reaches everything. Fix: build a fresh environment containing only allowlisted functions, remove <code>debug</code> entirely, and remember <code>string.dump</code> plus <code>load</code> reconstitutes a function outside your environment.</li><li>Loading bytecode from untrusted sources bypasses the compiler and can crash or corrupt the VM — the loader does not verify bytecode. Fix: <code>load(chunk, name, &quot;t&quot;)</code> so only text is accepted, and never ship a <code>.luac</code> you did not produce.</li><li><code>package.path</code> containing <code>.</code> or a writable directory lets an attacker drop a file that shadows a real module. Fix: absolute, read-only module paths in production; check <code>package.path</code> in the same review as the dependency list.</li><li><code>math.random</code> is not a CSPRNG and is trivially predictable from a few outputs. 5.4 changed the seeding algorithm and 5.5 prints floats differently, but neither makes it cryptographic. Fix: never use it for tokens, session IDs or salts; use the host&#x27;s CSPRNG (<code>luaossl</code>, <code>luasodium</code>, or the FFI to <code>getrandom</code>).</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every variable is <code>local</code> unless a global is deliberate, and <code>luacheck</code> reports no undefined or unused globals.</li><li>No <code>nil</code> holes in any table used as a sequence; <code>#</code> is applied only to dense arrays.</li><li>No <code>..</code> accumulation inside a loop — <code>table.concat</code> or a buffer instead.</li><li>Every <code>pcall</code>/<code>xpcall</code> checks the status and logs or propagates the message.</li><li><code>xpcall(..., debug.traceback)</code> at the top-level entry point, so real crashes produce a trace.</li><li>Index base is consistent and any conversion from 0-based data happens in one place.</li><li>No table is mutated while being iterated; keys are collected first.</li><li>Numbers that cross a boundary (JSON, C, database) are explicitly converted with <code>math.type</code>/<code>math.tointeger</code>.</li><li><code>luac -p</code> passes, <code>luacheck</code> is clean, and <code>stylua --check</code> reports no diff.</li><li>Tests cover the error paths, not only the happy path, and <code>busted</code> passes from a clean checkout.</li><li>No <code>load</code>, <code>os.execute</code>, <code>io.popen</code> or <code>debug</code> usage on data that came from outside the process.</li><li>Any randomness used for a token, ID or salt comes from a CSPRNG, not <code>math.random</code>.</li></ol>
+<ol><li>Every variable is <code>local</code> unless a global is deliberate, and <code>luacheck</code> reports no undefined or unused globals.</li><li>No <code>nil</code> holes in any table used as a sequence; <code>#</code> is applied only to dense arrays.</li><li>No <code>..</code> accumulation inside a loop — <code>table.concat</code> or a buffer instead.</li><li>Every <code>pcall</code>/<code>xpcall</code> checks the status and logs or propagates the message.</li><li><code>xpcall(..., debug.traceback)</code> at the top-level entry point, so real crashes produce a trace.</li><li>Index base is consistent and any conversion from 0-based data happens in one place.</li><li>No table is mutated while being iterated; keys are collected first.</li><li>Numbers that cross a boundary (JSON, C, database) are explicitly converted with <code>math.type</code>/<code>math.tointeger</code>.</li><li><code>luac -p</code> passes, <code>luacheck</code> is clean, and <code>stylua --check</code> reports no diff.</li><li>Tests cover the error paths, not only the happy path, and <code>busted</code> passes from a clean checkout.</li><li>No <code>load</code>, <code>os.execute</code>, <code>io.popen</code> or <code>debug</code> usage on data that came from outside the process.</li><li>Any randomness used for a token, ID or salt comes from a CSPRNG, not <code>math.random</code>.</li><li>The language level is stated (5.1, 5.3, 5.4, 5.5, LuaJIT, Luau) in the README, and the code compiles under every version the CI matrix claims.</li><li>Nothing depends on <code>pairs</code> order, on <code>#t</code> for a sparse table, or on <code>tostring</code> of a float for round-tripping; every public function carries <code>---@param</code>/<code>---@return</code> and LuaLS reports no new diagnostics.</li></ol>
+<h2 id="history-and-versions">History and versions</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Version</th><th>Date</th><th>What it changed for working code</th></tr></thead><tbody><tr><td>5.1</td><td>2006</td><td>Modules, <code>require</code> as we know it, the version embedded in LuaJIT and most hosts — still the widest deployment of any Lua</td></tr><tr><td>5.2</td><td>2011</td><td><code>_ENV</code> replaces <code>setfenv</code>; <code>goto</code>; <code>bit32</code>; yieldable <code>pcall</code>; <code>table.pack</code>; <code>module()</code> deprecated</td></tr><tr><td>5.3</td><td>2015</td><td>Integer subtype; bitwise operators replace <code>bit32</code>; <code>//</code>; <code>utf8</code> library; <code>math.type</code></td></tr><tr><td>5.4</td><td>2020</td><td><code>&lt;const&gt;</code>/<code>&lt;close&gt;</code> attributes; generational GC; new <code>math.random</code> algorithm; <code>lua_resume</code> signature changed; <code>__gc</code> on tables</td></tr><tr><td>5.5</td><td>2025-12-22</td><td><code>global</code> declarations (and <code>global</code> becomes a reserved word); read-only <code>for</code> control variables; <code>table.create</code>; named vararg tables; more compact arrays; incremental major collections; floats print with round-trip digits</td></tr><tr><td>5.5.1</td><td>2026-08-03</td><td>Bug-fix release, same manual and VM as 5.5.0</td></tr><tr><td>5.4.9</td><td>2026-08-25</td><td>Last bug-fix release on the 5.4 line</td></tr><tr><td>LuaJIT 2.0</td><td>2012</td><td>The version most distributions still package; compatibility only now</td></tr><tr><td>LuaJIT 2.1</td><td>rolling</td><td>The recommended branch; version numbers are <code>major.minor.&lt;commit timestamp&gt;</code>, there are no release tarballs</td></tr><tr><td>Luau</td><td>rolling</td><td>Roblox&#x27;s dialect: optional types, <code>continue</code>, string interpolation, generalized iteration, no <code>goto</code>, a different standard library</td></tr></tbody></table></div>
+<p>Lua&#x27;s versioning scheme is not semver and the distinction matters: different <em>releases</em> of the same version (5.4.8 → 5.4.9) are ABI-compatible and share a manual; different <em>versions</em> (5.4 → 5.5) are not ABI-compatible at all, do not load each other&#x27;s precompiled chunks, and require recompiling every C library. LuaJIT&#x27;s rolling-release policy means &quot;latest 2.1&quot; is a git pull, not a download, and distro packages are frequently months behind on fixes that matter.</p>
+<p>The dialect question is now as important as the version: Luau (Roblox) has types and diverges deliberately, and a library targeting both Luau and 5.4 needs a compatibility layer for iteration order, <code>table</code> functions and error objects. Roblox alone is the largest single deployment of any Lua-family language.</p>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://www.lua.org/manual/">https://www.lua.org/manual/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://www.lua.org/manual/5.5/manual.html">Lua 5.5 Reference Manual</a></li><li><a href="https://www.lua.org/manual/5.4/manual.html">Lua 5.4 Reference Manual</a></li><li><a href="https://www.lua.org/versions.html">Lua version history and compatibility rules</a></li><li><a href="https://www.lua.org/news.html">Lua release news and dates</a></li><li><a href="https://www.lua.org/download.html">Lua download page</a></li><li><a href="https://luajit.org/status.html">LuaJIT branch and release policy</a></li><li><a href="https://luajit.org/ext_ffi.html">LuaJIT FFI documentation</a></li><li><a href="https://luajit.org/ext_jit.html">LuaJIT jit.* library and profiler</a></li><li><a href="https://luarocks.org/">LuaRocks package registry</a></li><li><a href="https://luals.github.io/">Lua Language Server documentation</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#style-and-conventions">Style and conventions</a><a href="#testing-and-ci">Testing and CI</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#history-and-versions">History and versions</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="lisp-scheme-racket.html">← Lisp / Scheme / Racket</a><a class="next" href="matlab-octave.html">MATLAB / Octave →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="lisp-scheme-racket.html">← Lisp / Scheme / Racket</a><a class="next" href="matlab-octave.html">MATLAB / Octave →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

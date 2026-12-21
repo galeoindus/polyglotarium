@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swift · Polyglotarium</title>
-<meta name="description" content="Swift reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Swift reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Swift · Polyglotarium">
-<meta property="og:description" content="Swift reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Swift reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,74 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Swift</span></nav>
   <h1>Swift</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/swift.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/swift.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/swift.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/swift.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: OOP, protocol-oriented, functional. Static, nominal, strong; optionals are in the type system; <code>struct</code>/<code>enum</code> are value types, <code>class</code> is a reference type</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None — AOT-compiled to native code through LLVM; ARC for memory; Swift runtime plus Objective-C interop on Apple platforms</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>SwiftPM (<code>Package.swift</code>, <code>swift build</code>) for packages, CLIs, servers; Xcode + <code>xcodebuild</code> for apps</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Swift Testing (<code>@Test</code>, <code>#expect</code>) driven by <code>swift test</code>; XCTest for UI tests and older suites</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>SwiftLint (<code>swiftlint --strict</code>); <code>swift format lint</code> for layout rules</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>swift format</code> — swift-format ships inside the Swift 6+ toolchain</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>LLDB, via Xcode or <code>lldb .build/debug/App</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Instruments through <code>xcrun xctrace</code>: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: OOP, protocol-oriented, functional. Static, nominal, strong; optionals are in the type system; <code>struct</code>/<code>enum</code> are value types, <code>class</code> is a reference type</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None — AOT-compiled to native code through LLVM; ARC for memory; the Swift runtime plus Objective-C interop on Apple platforms</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>SwiftPM (<code>Package.swift</code>, <code>swift build</code>) for packages, CLIs, servers; Xcode + <code>xcodebuild</code> for app bundles and anything needing signing</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Swift Testing (<code>@Test</code>, <code>#expect</code>) and XCTest, both discovered by <code>swift test</code>; XCUITest for UI journeys</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>SwiftLint (<code>swiftlint --strict</code>); <code>swift format lint</code> for layout rules</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>swift format</code> — swift-format ships inside the toolchain from Swift 6.0; <code>swiftlint --fix</code> covers a small subset</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>LLDB, through Xcode or <code>lldb .build/debug/App</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Instruments via <code>xcrun xctrace</code>: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency, Hangs</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.1 in spring, 6.2 in autumn), patch releases between — check the swift.org blog for the current one</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p>Structured concurrency: <code>async</code>/<code>await</code>, <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> isolation, <code>Sendable</code>; data races are compile errors in Swift 6 language mode</p></strong></div><div class="poster-cell"><span>Memory management</span><strong><p>ARC — the compiler inserts retain/release; reference cycles are yours to break, no collector will do it</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>iOS, macOS, watchOS, tvOS, visionOS apps and frameworks; servers (Vapor, Hummingbird); command-line tools; Swift Embedded on microcontrollers</p></strong></div><div class="poster-cell"><span>Stability</span><strong><p>ABI-stable on Apple platforms since Swift 5.0 (2019), module stability via <code>.swiftinterface</code>; Linux links the Swift runtime into the binary</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Swift is statically and nominally typed: protocol conformance is declared, not inferred from shape, and <code>any P</code> boxes a value while <code>some P</code> keeps it concrete. Memory is ARC, not tracing GC — the compiler inserts retain/release, so a strong reference held by a closure or a two-way delegate link is a leak no collector will ever reclaim. Concurrency is checked at compile time in Swift 6 language mode: <code>async</code>/<code>await</code> over structured <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> for isolation, <code>Sendable</code> for values crossing isolation domains, and data races are errors rather than warnings. You build with <code>swift build</code>/<code>swift test</code> for packages or <code>xcodebuild</code> for apps, and ship native binaries — there is no VM or bytecode stage. Today it is the language of iOS, macOS, watchOS and visionOS apps, with a real secondary footprint in servers and CLIs (Vapor, swift-argument-parser) and embedded targets; its centre of gravity is still Apple-platform UI.</p>
+<p>Swift is statically and nominally typed: protocol conformance is declared, not inferred from shape, so <code>any P</code> boxes a value behind a witness table while <code>some P</code> keeps it concrete and inlinable. Memory is ARC, not tracing GC — the compiler inserts retain/release pairs, so a strong reference held by a closure, or a two-way delegate link, is a leak no collector will ever reclaim. Concurrency is checked at compile time in Swift 6 language mode: <code>async</code>/<code>await</code> over structured <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> for isolation, <code>Sendable</code> for values crossing isolation domains, and a data race is an error rather than a warning. You build with <code>swift build</code>/<code>swift test</code> for packages or <code>xcodebuild</code> for apps, and ship native binaries — no VM, no bytecode, no JIT in the shipping path.</p>
+<p>Two settings matter more than the version number: the language <em>mode</em> (<code>-swift-version 5</code> gives warnings for concurrency violations, <code>6</code> gives errors) and the toolchain that compiles it. Most projects in 2025-26 sit in between — a package enables <code>StrictConcurrency</code> as an upcoming feature on Swift 5 mode, migrates target by target, then flips to 6. Know which mode a target compiles in before you blame the compiler for noise.</p>
+<p>The centre of gravity is Apple-platform UI, with a real secondary footprint in servers and CLIs (Vapor, swift-argument-parser, Hummingbird) and embedded targets. <code>FoundationEssentials</code> (Swift 6) is the cross-platform Foundation without ICU; on Linux some full-<code>Foundation</code> APIs are still missing.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<p>Which release introduced a feature tells you the minimum deployment target, which is the real constraint on most code.</p>
+<ul><li>Swift 4.0 (2017): <code>Codable</code>, multi-line strings, one-sided ranges.</li><li>Swift 5.0 (2019): ABI stability on Apple platforms, <code>Result</code>, raw strings.</li><li>Swift 5.5 (2021): <code>async</code>/<code>await</code>, actors, <code>Task</code>, <code>AsyncSequence</code>, <code>TaskLocal</code>. The concurrency runtime back-deploys to iOS 13 / macOS 10.15.</li><li>Swift 5.9 (2023): macros (which is where <code>@Observable</code> comes from), <code>if</code>/<code>switch</code> as expressions, parameter packs, <code>consuming</code>/<code>borrowing</code>.</li><li>Swift 6.0 (2024): Swift 6 language mode with strict concurrency as errors, Swift Testing in the toolchain, <code>swift format</code> in the toolchain, <code>sending</code> results.</li><li>Swift 6.1 / 6.2 (2025): <code>@concurrent</code> for explicitly off-actor async functions, a <code>defaultIsolation</code> / <code>-default-isolation MainActor</code> setting that makes single-threaded app code the default, better <code>InlineArray</code>.</li></ul>
+<p><code>swift --version</code> prints the toolchain; <code>#if swift(&gt;=6.0)</code> is the in-source check. A package manifest starts with <code>// swift-tools-version: 6.0</code>, and that comment — not the compiler — decides which manifest API and which default language mode the package gets.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete program, the shape most CLIs converge on: a value type for state, an explicit error path, no force unwraps.</p>
+<pre><code>// Sources/wordcount/WordCount.swift
+struct WordCount {
+    private(set) var counts: [String: Int] = [:]
+
+    mutating func add(_ text: String) {
+        for word in text.split(whereSeparator: { !$0.isLetter &amp;&amp; !$0.isNumber }) {
+            counts[word.lowercased(), default: 0] += 1
+        }
+    }
+
+    var top: [(word: String, count: Int)] {
+        counts.sorted {
+            if $0.value != $1.value { return $0.value &gt; $1.value }
+            return $0.key &lt; $1.key
+        }
+        .prefix(3)
+        .map { (word: $0.key, count: $0.value) }
+    }
+}</code></pre>
+<pre><code>// Sources/wordcount/main.swift
+import Foundation
+
+var counter = WordCount()
+
+do {
+    for path in CommandLine.arguments.dropFirst() {
+        counter.add(try String(contentsOfFile: path, encoding: .utf8))
+    }
+} catch {
+    FileHandle.standardError.write(Data(&quot;wordcount: \(error)\n&quot;.utf8))
+    exit(1)
+}
+
+for entry in counter.top {
+    print(&quot;\(entry.count)\t\(entry.word)&quot;)
+}</code></pre>
+<p>Four load-bearing details. <code>counts[word, default: 0] += 1</code> is the only ergonomic increment — <code>counts[word]! += 1</code> is a crash waiting for the first occurrence. <code>split(whereSeparator:)</code> takes a closure and returns <code>Substring</code>s with no allocation, unlike <code>components(separatedBy:)</code>. <code>private(set)</code> keeps storage readable outside and writable only inside. And <code>main.swift</code> is special: top-level code is legal only in a file with that exact name, and you cannot also use <code>@main</code> in the same module.</p>
+<p>The type system, in one page — exhaustive <code>switch</code> over associated values is the payoff:</p>
+<pre><code>enum Outcome: Equatable {
+    case ok(bytes: Int)
+    case failed(reason: String, retryable: Bool)
+}
+
+let summary = outcomes.map { outcome -&gt; String in
+    switch outcome {
+    case .ok(let bytes):                  return &quot;ok \(bytes)B&quot;
+    case .failed(let reason, let retry):  return retry ? &quot;retry: \(reason)&quot; : &quot;give up: \(reason)&quot;
+    }
+}
+// Adding a case breaks this build. That is the point.</code></pre>
+<p>Protocols with associated types are the workhorse abstraction, and <code>some</code> versus <code>any</code> decides whether you pay for a witness table: <code>func makeDecoder() -&gt; some Decoder</code> returns one concrete type with static dispatch, <code>[any Decoder]</code> boxes values behind a witness table. An associated type plus a <code>typealias</code> in the conforming type is all it takes.</p>
+<p>Generics are constrained by <code>where</code> clauses and protocol composition rather than inheritance — <code>extension Sequence where Element: Comparable { func isSorted() -&gt; Bool { zip(self, dropFirst()).allSatisfy { $0 &lt;= $1 } } }</code> is the whole idea.</p>
+<p>Property wrappers and result builders are how SwiftUI and <code>@Observable</code> work, so you meet them whether or not you write them: a wrapper is a struct with a <code>wrappedValue</code>, and <code>@Clamped(0...100) var level: Int</code> is sugar for storage plus an <code>init(wrappedValue:)</code>.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>MyApp/                          Xcode app project root
   MyApp.xcodeproj               project file; merge conflicts here are pure pain
@@ -54,105 +117,268 @@
 Packages/MyKit/                 local SPM package for code shared across targets
   Package.swift                 manifest: platforms, products, targets, deps
   Sources/MyKit/                library sources; one type per file
-  Tests/MyKitTests/             tests mirroring Sources/ layout</code></pre>
-<p>Beginners put business logic and networking inside <code>View.body</code> or <code>viewDidLoad</code>, which makes it untestable and re-runs on every redraw. They also flatten everything into one <code>Models/</code> folder, so a feature&#x27;s view, model and service end up three directories apart. And they commit <code>.build/</code>, <code>DerivedData/</code> and <code>*.xcuserstate</code>, then fight <code>project.pbxproj</code> merge conflicts instead of moving reusable code into a local SwiftPM package.</p>
+  Tests/MyKitTests/             tests mirroring the Sources/ layout</code></pre>
+<p>The common mistake is business logic and networking inside <code>View.body</code> or <code>viewDidLoad</code>, which makes it untestable and re-runs it on every redraw. The next is flattening everything into one <code>Models/</code> folder, so a feature&#x27;s view, model and service end up three directories apart. Then committing <code>.build/</code>, <code>DerivedData/</code> and <code>*.xcuserstate</code>, and fighting <code>project.pbxproj</code> merge conflicts instead of moving reusable code into a local package. Minimum <code>.gitignore</code>: <code>.build/</code>, <code>DerivedData/</code>, <code>*.xcuserstate</code>, <code>xcuserdata/</code>, <code>.swiftpm/</code>.</p>
+<p><code>Package.resolved</code> is a judgement call: commit it for apps (reproducible builds of what you ship), leave it out for libraries so consumers resolve their own graph. In Xcode it lives under <code>MyApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved</code>.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># Install and pin a toolchain (macOS/Linux, official installer)
 swiftly install latest
-swiftly use 6.4
+swiftly use latest                    # or the exact version CI pins
+swift --version
 
 # Create projects
-swift package init --type executable --name App     # Sources/App/App.swift + Tests
+swift package init --type executable --name wordcount   # Sources/wordcount + Tests
 swift package init --type library --name MyKit
-swift package init --type tool --name cli           # with swift-argument-parser
-xcodegen generate                                    # optional: project.yml -&gt; .xcodeproj
+swift package init --type tool --name cli               # with swift-argument-parser
+xcodegen generate                                        # optional: project.yml -&gt; .xcodeproj
 
 # Dependencies
-swift package resolve                 # resolve Package.resolved
 swift package update                  # move within declared version ranges
-swift package show-dependencies
 
 # Build, run, test
 swift build
 swift build -c release
-swift build -c release --arch arm64 --arch x86_64   # universal binary
-swift run App --verbose
+swift build --show-bin-path                         # where the product actually landed
+swift run wordcount --verbose
 swift test
-swift test --filter MyTests.ParserTests
+swift test --filter WordCountTests
 swift test --parallel
 swift test --enable-code-coverage
-swift build --sanitize=thread         # data-race detector
-swift test --sanitize=address         # use-after-free / overflow
+swift test --sanitize=thread                        # data-race detector
+swift test --sanitize=address                       # use-after-free, buffer overrun
 
-# Type-check a single file without linking
+# Type-check one file without linking
 swiftc -typecheck Sources/MyKit/Parser.swift
 
 # Lint and format
 swift format --in-place --recursive Sources Tests
 swift format lint --strict --recursive Sources      # non-zero exit on violations
 swiftlint --strict
-swiftlint --fix
 
 # Apps
 xcodebuild -scheme MyApp -showdestinations
-xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=&lt;device from above&gt;&#x27; build
-xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=&lt;device&gt;&#x27; test
+xcrun simctl list devices available
+xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=iPhone 16&#x27; test
 
 # Package for distribution
 xcodebuild -scheme MyApp -configuration Release -archivePath build/MyApp.xcarchive archive
 xcodebuild -exportArchive -archivePath build/MyApp.xcarchive -exportPath build/ipa -exportOptionsPlist Export.plist</code></pre>
+<p>The build path (<code>.build/debug</code>, <code>.build/release</code>) is an implementation detail — read it from <code>--show-bin-path</code> instead of hard-coding it in scripts. <code>swift build -Xswiftc -warnings-as-errors</code> makes CI fail on warnings with no extra config file, and <code>-Xswiftc</code> forwards anything else to the frontend.</p>
+<h2 id="swiftpm-xcode-and-the-command-line">SwiftPM, Xcode, and the command line</h2>
+<p>The one thing to internalise: SwiftPM builds executables and libraries, Xcode builds app bundles. SwiftPM will not produce a signed <code>.app</code> or <code>.ipa</code>, will not process <code>Info.plist</code> with build-setting substitution, will not compile <code>.xcassets</code> into <code>Assets.car</code> for an iOS app, and will not run code signing. So:</p>
+<ul><li>Library, CLI, server, plugin, anything cross-platform: SwiftPM only, no <code>.xcodeproj</code>, CI runs <code>swift build &amp;&amp; swift test</code>.</li><li>App: an Xcode project that <em>depends on</em> local SwiftPM packages for the reusable parts. The package holds the testable code; the app target stays thin.</li></ul>
+<pre><code>// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: &quot;WordKit&quot;,
+    platforms: [.macOS(.v14), .iOS(.v17), .watchOS(.v10)],
+    products: [
+        .library(name: &quot;WordKit&quot;, targets: [&quot;WordKit&quot;]),
+        .executable(name: &quot;wordcount&quot;, targets: [&quot;wordcount&quot;]),
+    ],
+    dependencies: [
+        .package(url: &quot;https://github.com/apple/swift-argument-parser.git&quot;, from: &quot;1.5.0&quot;),
+    ],
+    targets: [
+        .target(name: &quot;WordKit&quot;, swiftSettings: [.enableUpcomingFeature(&quot;ExistentialAny&quot;)]),
+        .executableTarget(
+            name: &quot;wordcount&quot;,
+            dependencies: [&quot;WordKit&quot;, .product(name: &quot;ArgumentParser&quot;, package: &quot;swift-argument-parser&quot;)]
+        ),
+        .testTarget(name: &quot;WordKitTests&quot;, dependencies: [&quot;WordKit&quot;]),
+    ]
+)</code></pre>
+<p><code>platforms:</code> is a floor, not a ceiling — omit a platform you do not test, because listing it claims support. <code>.enableUpcomingFeature</code> adopts a Swift 6 rule one at a time. <code>.unsafeFlags</code> is banned for anything consumed as a dependency, which is why settings that matter belong in <code>swiftSettings</code> or in the Xcode target. Resources go through <code>resources: [.process(&quot;Resources&quot;)]</code> (flattened, transformed) or <code>.copy(&quot;Fixtures&quot;)</code> (byte-for-byte); in code they are reachable only via <code>Bundle.module</code>, which exists only in a target that declares them.</p>
+<p>The two-way bridge, where teams get stuck:</p>
+<pre><code># Xcode project -&gt; local package: drag Packages/MyKit in, or File &gt; Add Package Dependencies
+xcodebuild -resolvePackageDependencies -scheme MyApp
+
+# Build a package inside an Xcode workspace from CI
+# Inspect what Xcode actually did
+xcodebuild -showBuildSettings -scheme MyApp | grep -E &#x27;SWIFT_VERSION|IPHONEOS_DEPLOYMENT_TARGET&#x27;
+xcodebuild -scheme MyApp -derivedDataPath build/DerivedData build</code></pre>
+<p><code>-derivedDataPath</code> inside the workspace is the difference between a CI cache that works and one that silently rebuilds everything. And <code>SWIFT_VERSION</code> in the Xcode target is the language <em>mode</em> (5 or 6), while the toolchain comes from <code>xcode-select -p</code> or <code>TOOLCHAINS</code>. Two different knobs — mismatching them is why &quot;it compiles in Xcode but not in <code>swift build</code>&quot;.</p>
+<h2 id="concurrency">Concurrency</h2>
+<p>Structured concurrency means every child task has a parent that waits for it, so cancellation and error propagation are automatic. Unstructured (<code>Task { }</code>, <code>Task.detached</code>) is the escape hatch, and every unstructured task you forget to store is a task you cannot cancel.</p>
+<pre><code>struct FeedLoader {
+    let client: APIClient
+
+    // async let: concurrent children, joined at scope exit, cancelled together
+    func loadHome() async throws -&gt; Home {
+        async let profile = client.profile()
+        async let items = client.items(page: 1)
+        return try await Home(profile: profile, items: items)
+    }
+}</code></pre>
+<p>An actor protects its state only between suspension points. That is the whole reentrancy story, and it is where the bugs live:</p>
+<pre><code>actor TokenStore {
+    private var cached: String?
+    private var inFlight: Task&lt;String, Error&gt;?
+
+    func token(load: @Sendable @escaping () async throws -&gt; String) async throws -&gt; String {
+        if let cached { return cached }
+        if let inFlight { return try await inFlight.value }   // dedupe, do not start twice
+        let task = Task { try await load() }
+        inFlight = task                                       // set BEFORE the await
+        defer { inFlight = nil }
+        let value = try await task.value
+        cached = value
+        return value
+    }
+}</code></pre>
+<p>The naive version — check <code>cached</code>, <code>await load()</code>, assign <code>cached</code> — passes the check, suspends, and lets a second caller pass the same check. Nothing is corrupted (the actor serialises writes) but you have doubled traffic and defeated the cache. Re-establish state after every <code>await</code>.</p>
+<p>Cancellation is cooperative: nothing stops a task for you, so a loop that never checks keeps running. Call <code>try Task.checkCancellation()</code> at the top of each iteration and <code>await Task.yield()</code> periodically so other work can run.</p>
+<p><code>Task {}</code> inherits the caller&#x27;s actor context and priority; <code>Task.detached</code> inherits neither and drops <code>TaskLocal</code> values. In an app, the <code>.task { }</code> modifier cancels automatically when the view disappears — which is why it beats <code>onAppear { Task { ... } }</code>, where the task outlives the view.</p>
+<p>Swift 6.2 adds <code>@concurrent</code> to mark an <code>async</code> function as running off the caller&#x27;s actor, plus a <code>defaultIsolation</code> setting so a single-threaded app can make <code>MainActor</code> the default and stop annotating every type. Both are migration tools; check the toolchain supports them before writing them into shared code.</p>
+<h2 id="platform-availability">Platform availability</h2>
+<p>Every Apple API has an availability window, and the compiler enforces it against your deployment target.</p>
+<pre><code>@available(iOS 17, macOS 14, *)
+@Observable
+final class Model { var items: [Item] = [] }
+
+func makeView() -&gt; some View {
+    if #available(iOS 18, *) {
+        return NewView()
+    } else {
+        return LegacyView()
+    }
+}</code></pre>
+<p>Two rules people trip over. <code>#available</code> in an <code>if</code> narrows only inside that branch — you cannot hoist it into a <code>let</code> and expect the compiler to track it. And <code>@available</code> on a type does not make its members available: every call site still needs its own guard.</p>
+<p><code>@backDeployed(before:)</code> lets a library inline a copy of a function into the caller so a new stdlib or framework API works below its introduction; it applies to functions only, and only when the library ships the implementation.</p>
+<p>Conditional compilation is the other axis: <code>#if canImport(UIKit)</code> / <code>#elseif canImport(AppKit)</code> picks the platform image type, <code>#if os(Linux)</code> picks a path separator, and <code>#if DEBUG</code> depends on <code>-D DEBUG</code> — which Xcode sets for the Debug configuration and SwiftPM does <em>not</em> set for <code>swift build</code>. That asymmetry has shipped debug logging into release builds more than once: use <code>#if DEBUG</code> in an app, and an explicit <code>swiftSettings: [.define(&quot;DEBUG&quot;)]</code> or a package trait in a package. <code>@_spi(Internal)</code> exposes API to one consumer without documenting it — underscored, unstable, and the right answer only for a framework split you control.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong><code>let</code> by default, <code>var</code> only where mutation is the point.</strong> Mutation sites become greppable and the compiler blocks accidental writes through a shared reference.</li><li><strong>Reach for <code>struct</code>/<code>enum</code>; use <code>class</code> only for identity, shared mutable state, or Objective-C interop.</strong> Value semantics remove aliasing bugs, and copying is cheap because <code>Array</code>, <code>String</code>, <code>Dictionary</code> and <code>Set</code> are copy-on-write.</li><li><strong><code>guard let</code> at the top of a function, not nested <code>if let</code>.</strong> Preconditions read as a contract, the happy path stays at one indent level, and the early return is enforced by the compiler.</li><li><strong>Never <code>!</code> in shipping code.</strong> The crash lands far from the nil, so the stack trace points at the victim rather than the cause; use <code>guard let</code>, <code>??</code>, or change the type so nil is unrepresentable.</li><li><strong>Model state as an <code>enum</code> with associated values, not a bag of booleans.</strong> Illegal states become unrepresentable and <code>switch</code> exhaustiveness turns a missed case into a compile error.</li><li><strong><code>some P</code> on returns, <code>any P</code> only for heterogeneous storage.</strong> <code>some</code> keeps static dispatch and inlining; <code>any</code> boxes the value and dispatches through a witness table on every call.</li><li><strong>An <code>actor</code> protects state only between suspension points.</strong> Any <code>await</code> inside an actor method lets another call interleave, so re-read the state after the await or finish check-and-mutate in one non-suspending step.</li><li><strong><code>Task {}</code> inherits the caller&#x27;s actor and priority; <code>Task.detached</code> inherits neither.</strong> Prefer <code>async let</code> and <code>withTaskGroup</code> so cancellation and errors propagate to the parent instead of leaking.</li><li><strong>Escaping closures that capture <code>self</code> need <code>[weak self]</code>; <code>unowned</code> only when the closure provably cannot outlive the object.</strong> A wrong <code>unowned</code> is a crash under load, not a leak you can measure later.</li><li><strong><code>String</code> is a collection of grapheme clusters, not bytes or UTF-16.</strong> Index with <code>String.Index</code> and <code>index(_:offsetBy:)</code>; convert to <code>[Character]</code> once if you truly need integer offsets, and use <code>unicodeScalars</code>/<code>utf8</code> for protocol work.</li><li><strong>Money in <code>Decimal</code>; dates through an explicit <code>Calendar</code>, <code>TimeZone</code> and <code>Locale</code>.</strong> <code>Double</code> money drifts at the third decimal, and the default locale is whatever the device is set to, so tests pass in one country and fail in another.</li><li><strong><code>try?</code> erases the reason a call failed.</strong> Use <code>try</code> with <code>do/catch</code>, or <code>Result</code> when the caller must branch; <code>fatalError</code>/<code>precondition</code> are for broken invariants, never for input the user controls (<code>assert</code> is compiled out in release).</li></ul>
+<ul><li><strong><code>let</code> by default, <code>var</code> only where mutation is the point.</strong> Mutation sites become greppable and the compiler blocks accidental writes through a shared reference.</li><li><strong>Reach for <code>struct</code>/<code>enum</code>; use <code>class</code> only for identity, shared mutable state, or Objective-C interop.</strong> Value semantics remove aliasing bugs, and copying is cheap because <code>Array</code>, <code>String</code>, <code>Dictionary</code> and <code>Set</code> are copy-on-write.</li><li><strong><code>guard let</code> at the top of a function, not nested <code>if let</code>.</strong> Preconditions read as a contract, the happy path stays at one indent, and the early return is enforced by the compiler.</li><li><strong>Never <code>!</code> in shipping code.</strong> The crash lands far from the nil, so the stack trace points at the victim rather than the cause; use <code>guard let</code>, <code>??</code>, or change the type so nil is unrepresentable.</li><li><strong>Model state as an <code>enum</code> with associated values, not a bag of booleans.</strong> Illegal states become unrepresentable and exhaustive <code>switch</code> turns a missed case into a compile error.</li><li><strong><code>some P</code> on returns, <code>any P</code> only for heterogeneous storage.</strong> <code>some</code> keeps static dispatch and inlining; <code>any</code> boxes the value and dispatches through a witness table per call.</li><li><strong>Escaping closures that capture <code>self</code> need <code>[weak self]</code>; <code>unowned</code> only when the closure provably cannot outlive the object.</strong> A wrong <code>unowned</code> is a crash under load, not a leak you can measure later.</li><li><strong><code>String</code> is a collection of grapheme clusters, not bytes or UTF-16.</strong> Index with <code>String.Index</code> and <code>index(_:offsetBy:)</code>; convert to <code>[Character]</code> once if you truly need integer offsets, and use <code>unicodeScalars</code>/<code>utf8</code> for protocol work.</li><li><strong>Money in <code>Decimal</code>; dates through an explicit <code>Calendar</code>, <code>TimeZone</code> and <code>Locale</code>.</strong> <code>Double</code> money drifts at the third decimal, and the default locale is whatever the device is set to, so tests pass in one country and fail in another.</li><li><strong><code>try?</code> erases the reason a call failed.</strong> Use <code>try</code> with <code>do</code>/<code>catch</code>, or <code>Result</code> when the caller must branch; <code>fatalError</code>/<code>precondition</code> are for broken invariants, never for input the user controls (<code>assert</code> is compiled out in release).</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>Decoding JSON with dates is the most-repeated bug in the language, so here it is correctly:</p>
+<pre><code>struct Order: Decodable {
+    let id: String
+    let total: Decimal
+    let placedAt: Date
+}
+
+func makeDecoder() -&gt; JSONDecoder {
+    let decoder = JSONDecoder()
+    decoder.keyDecodingStrategy = .convertFromSnakeCase
+    // `.iso8601` rejects fractional seconds; most servers send them.
+    let withFraction = ISO8601DateFormatter()
+    withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    let plain = ISO8601DateFormatter()
+    plain.formatOptions = [.withInternetDateTime]
+    decoder.dateDecodingStrategy = .custom { decoder in
+        let text = try decoder.singleValueContainer().decode(String.self)
+        if let date = withFraction.date(from: text) ?? plain.date(from: text) { return date }
+        throw DecodingError.dataCorrupted(
+            .init(codingPath: decoder.codingPath, debugDescription: &quot;bad timestamp: \(text)&quot;))
+    }
+    return decoder
+}</code></pre>
+<p>A network call that fails well returns the status and a prefix of the body rather than a bare <code>URLError</code>, and never trusts <code>(data, response)</code> without casting first:</p>
+<pre><code>func get(_ url: URL, token: String?) async throws -&gt; Data {
+    var request = URLRequest(url: url)
+    request.timeoutInterval = 15
+    if let token { request.setValue(&quot;Bearer \(token)&quot;, forHTTPHeaderField: &quot;Authorization&quot;) }
+    let (data, response) = try await URLSession.shared.data(for: request)
+    guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+    guard (200..&lt;300).contains(http.statusCode) else {
+        throw APIError.status(http.statusCode, body: String(decoding: data, as: UTF8.self))
+    }
+    return data
+}</code></pre>
+<p>Reading a large file without loading it: <code>for try await line in URL(fileURLWithPath: path).lines { ... }</code> is an <code>AsyncSequence</code> over the bytes (iOS 15+/macOS 12+). Credentials belong in the Keychain: <code>SecItemAdd</code> with a <code>ThisDeviceOnly</code> accessibility class (never synced off the device, readable only while it is open), delete-then-add so it is idempotent, and check the <code>OSStatus</code> return instead of ignoring it.</p>
+<p>A list that does not rebuild every row on each keystroke: keep the model in <code>@State</code> as an <code>@Observable</code> class, hand <code>List</code> the filtered array, and let <code>Row(item:)</code> read only its own item, so Observation invalidates only changed rows. <code>.task { await model.load() }</code> cancels on disappear; <code>onAppear { Task { … } }</code> does not.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Force unwrap <code>!</code> or force cast <code>as!</code></td><td><code>Unexpectedly found nil</code>, far from the nil&#x27;s origin</td><td><code>guard let</code> / <code>as?</code> with a handled nil branch</td></tr><tr><td>Closure retains <code>self</code></td><td>Memory grows per screen visit; <code>deinit</code> never runs</td><td><code>[weak self]</code> in escaping closures; break the cycle in <code>deinit</code></td></tr><tr><td>Delegate stored strongly</td><td>Feature screen leaks after dismissal</td><td><code>weak var delegate: (any Delegate)?</code> with an <code>AnyObject</code> protocol</td></tr><tr><td>Actor reentrancy</td><td>Two requests interleave and both pass a &quot;not cached&quot; check</td><td>Re-check state after every <code>await</code>; keep check-and-set in one step</td></tr><tr><td>Heavy work on the main actor</td><td>Beachball, dropped frames, watchdog kill on launch</td><td>Move to <code>@concurrent</code>/a <code>Task</code> off the main actor; <code>await MainActor.run</code> only for UI</td></tr><tr><td>Task not cancelled</td><td>Stale results overwrite newer state after navigation</td><td>Hold the <code>Task</code>, cancel in <code>onDisappear</code>/<code>deinit</code>, check <code>Task.isCancelled</code></td></tr><tr><td><code>String</code> indexed by <code>Int</code></td><td>Compile error, or <code>String.Index</code> arithmetic that crashes on emoji</td><td><code>index(_:offsetBy:)</code>, <code>firstIndex(of:)</code>, or <code>Array(s)</code></td></tr><tr><td>Struct mutated through a copy</td><td>The original never changes; a &quot;bug&quot; that is actually value semantics</td><td>Mutate the <code>inout</code>/returned value; classes only where identity matters</td></tr><tr><td><code>Array</code> subscript out of range</td><td><code>Fatal error: Index out of range</code> on empty or short data</td><td><code>indices</code>, <code>first</code>, <code>dropFirst</code>, or bounds check before subscripting</td></tr><tr><td><code>try?</code> swallowing a decode error</td><td>Silent empty list in the UI, no log</td><td><code>do/catch</code> and surface or log the <code>DecodingError</code> case</td></tr><tr><td><code>JSONDecoder</code> key/date mismatch</td><td>Whole response decodes to <code>nil</code> while the server is healthy</td><td>Explicit <code>CodingKeys</code>, <code>keyDecodingStrategy</code>, <code>dateDecodingStrategy</code></td></tr><tr><td>Floating-point money</td><td>One-cent drift, totals that do not reconcile</td><td><code>Decimal</code>, or integer minor units</td></tr><tr><td>Date formatting without locale/timezone</td><td>Correct on the developer&#x27;s machine, wrong for users</td><td><code>Date.FormatStyle</code> with explicit <code>locale</code>/<code>timeZone</code>, or ISO 8601 for the wire</td></tr><tr><td><code>Sendable</code> violation across a <code>Task</code></td><td>Crash or corrupted state only under load</td><td>Make the type immutable and <code>Sendable</code>, or isolate it to one actor</td></tr><tr><td><code>Hashable</code> inconsistent with <code>==</code></td><td>Element &quot;disappears&quot; from a <code>Set</code> or <code>Dictionary</code></td><td>Hash only immutable fields; never mutate a key after insertion</td></tr><tr><td>SwiftUI state in the wrong place</td><td>State resets, or two views disagree</td><td><code>@State</code> for view-local, <code>@Observable</code> model for shared, stable <code>.id</code> for identity</td></tr><tr><td>Retained images / no cache eviction</td><td>Memory warning, then jetsam kill on older devices</td><td><code>NSCache</code> with a cost limit and downsampled images</td></tr><tr><td>Blocking synchronous I/O in an async function</td><td>UI freezes despite <code>async</code> code</td><td>Bridge with <code>withCheckedContinuation</code> over a background queue, or use an async API</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Force unwrap <code>!</code> or force cast <code>as!</code></td><td><code>Unexpectedly found nil</code>, far from the nil&#x27;s origin</td><td><code>guard let</code> / <code>as?</code> with a handled nil branch</td></tr><tr><td>Closure retains <code>self</code></td><td>Memory grows per screen visit; <code>deinit</code> never runs</td><td><code>[weak self]</code> in escaping closures; break the cycle in <code>deinit</code></td></tr><tr><td>Delegate stored strongly</td><td>Feature screen leaks after dismissal</td><td><code>weak var delegate: (any Delegate)?</code> with an <code>AnyObject</code> protocol</td></tr><tr><td>Actor reentrancy</td><td>Two requests interleave and both pass a &quot;not cached&quot; check</td><td>Re-check state after every <code>await</code>; keep check-and-set in one step</td></tr><tr><td>Heavy work on the main actor</td><td>Beachball, dropped frames, watchdog kill on launch</td><td>Move to <code>@concurrent</code>/a <code>Task</code> off the main actor; <code>MainActor.run</code> only for UI</td></tr><tr><td>Task not cancelled</td><td>Stale results overwrite newer state after navigation</td><td>Hold the <code>Task</code>, cancel in <code>onDisappear</code>/<code>deinit</code>, check <code>Task.isCancelled</code></td></tr><tr><td><code>String</code> indexed by <code>Int</code></td><td>Compile error, or <code>String.Index</code> arithmetic that crashes on emoji</td><td><code>index(_:offsetBy:)</code>, <code>firstIndex(of:)</code>, or <code>Array(s)</code></td></tr><tr><td><code>JSONDecoder</code> key/date mismatch</td><td>Whole response decodes to <code>nil</code> while the server is healthy</td><td>Explicit <code>CodingKeys</code>, <code>keyDecodingStrategy</code>, <code>dateDecodingStrategy</code></td></tr><tr><td>Floating-point money</td><td>One-cent drift, totals that do not reconcile</td><td><code>Decimal</code>, or integer minor units</td></tr><tr><td>SwiftUI state in the wrong place</td><td>State resets, or two views disagree</td><td><code>@State</code> for view-local, <code>@Observable</code> model for shared, stable <code>.id</code> for identity</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach LLDB to a SwiftPM binary (<code>swift build &amp;&amp; lldb .build/debug/App</code>) or use Xcode&#x27;s debugger for an app target; both are the same LLDB underneath.</p>
+<p>Attach LLDB to a SwiftPM binary (<code>swift build &amp;&amp; lldb .build/debug/wordcount</code>) or use Xcode&#x27;s debugger for an app target; both are the same LLDB underneath.</p>
 <pre><code>swift build
-lldb .build/debug/App
+lldb .build/debug/wordcount
 # then, inside lldb:
-#   run                     start the process
-#   b Parser.parse           break by name
-#   br set -E swift_error    break whenever a Swift error is thrown
-#   po viewModel.state       print an object with its description
-#   frame variable           print locals in the current frame
-#   bt                       full backtrace
-#   thread list              every thread, with the crashing one marked</code></pre>
+#   run                       start the process
+#   b WordCount.add           break by name
+#   br set -E swift_error     break whenever a Swift error is thrown
+#   po counter                print an object with its description
+#   bt                        full backtrace
+#   thread list               every thread, with the crashing one marked</code></pre>
 <pre><code>swift test --sanitize=thread                 # actor/Sendable violations
 swift test --sanitize=address                # use-after-free, buffer overrun
 xcrun xctrace list templates                 # what Instruments can record
-xcrun xctrace record --template &#x27;Time Profiler&#x27; --launch -- .build/release/App
-xcrun xctrace record --template &#x27;Leaks&#x27; --launch -- .build/release/App</code></pre>
-<p>A Swift stack trace is symbolicated already in Xcode and reads bottom-up: frames above the crash are your callers, frames below are the runtime. <code>EXC_BREAKPOINT</code>/<code>__pthread_kill</code> in frame 0 with your code just below is a trap — a force unwrap, a failed <code>precondition</code>, an out-of-range subscript, or an <code>unowned</code> that died. <code>EXC_BAD_ACCESS</code> at a low or <code>0xdeadbeef</code>-ish address is a message to a deallocated object, and the frame above it is where the dangling reference was used, not where it was created.</p>
-<p>Three tells that identify the usual culprit: a leak that grows once per screen visit is a closure capturing <code>self</code> or a strong delegate; a crash whose stack passes through a <code>!</code> or <code>as!</code> in a model-mapping file is bad server data meeting optimistic decoding; and a UI hang whose trace shows synchronous work inside a <code>@MainActor</code> function is a concurrency annotation on top of blocking I/O.</p>
+xcrun xctrace record --template &#x27;Time Profiler&#x27; --launch -- .build/release/wordcount</code></pre>
+<p>The Thread Sanitizer is the fastest way to find a race that only appears under load: it needs a test that exercises the concurrent path, and it slows execution by roughly 5-15x, so run it on a small input. Address Sanitizer catches the use-after-free a wrong <code>unowned</code> produces.</p>
+<p>A Swift stack trace reads bottom-up: frames above the crash are your callers, frames below are the runtime. <code>EXC_BREAKPOINT</code>/<code>__pthread_kill</code> in frame 0 with your code just below is a trap — a force unwrap, a failed <code>precondition</code>, an out-of-range subscript, an <code>unowned</code> that died. <code>EXC_BAD_ACCESS</code> at a low or <code>0xdeadbeef</code>-ish address is a message to a deallocated object, and the frame above it is where the dangling reference was used, not where it was created.</p>
+<p>Four tells that identify the usual culprit: a leak that grows once per screen visit is a closure capturing <code>self</code> or a strong delegate; a crash whose stack passes through a <code>!</code> or <code>as!</code> in a model-mapping file is bad server data meeting optimistic decoding; a UI hang whose trace shows synchronous work inside a <code>@MainActor</code> function is a concurrency annotation on top of blocking I/O; and <code>Swift runtime failure: data race detected</code> under <code>-sanitize=thread</code> is a <code>Sendable</code> claim you have not earned.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Unexpectedly found nil while unwrapping an Optional value</code></td><td>A <code>!</code> (or IUO) hit nil</td><td>Replace with <code>guard let</code>/<code>??</code>; log the payload that produced nil</td></tr><tr><td><code>Fatal error: Index out of range</code></td><td>Subscript past <code>count</code></td><td>Use <code>indices</code>, <code>first</code>, or check <code>isEmpty</code> first</td></tr><tr><td><code>Type &#x27;X&#x27; does not conform to protocol &#x27;Y&#x27;</code></td><td>A required member is missing or mis-typed</td><td>Apply the compiler fix-it; check for a typo in the requirement&#x27;s exact signature</td></tr><tr><td><code>Value of optional type &#x27;X?&#x27; must be unwrapped</code></td><td>Using an optional as if it were non-optional</td><td><code>if let</code>, <code>guard let</code>, <code>??</code>, or <code>map</code></td></tr><tr><td><code>Main actor-isolated property &#x27;x&#x27; can not be referenced from a nonisolated context</code></td><td>Reaching UI state off the main actor</td><td><code>await MainActor.run { … }</code>, or mark the caller <code>@MainActor</code></td></tr><tr><td><code>Capture of &#x27;self&#x27; with non-Sendable type … in a @Sendable closure</code></td><td>Shared mutable state crossing an isolation boundary</td><td>Make the type <code>Sendable</code>, isolate it in an actor, or pass a snapshot value</td></tr><tr><td><code>Simultaneous accesses to 0x…, but modification requires exclusive access</code></td><td>Two references to the same value, one mutating</td><td>Copy first, or restructure so the mutation is not re-entrant</td></tr><tr><td><code>Escaping closure captures mutating &#x27;self&#x27;</code></td><td>A struct method escaping its own mutation</td><td>Capture the needed values, or make it a class/actor</td></tr><tr><td><code>Switch must be exhaustive</code></td><td>A new <code>enum</code> case is unhandled</td><td>Add the case; do not reach for <code>default</code> on your own enums</td></tr><tr><td><code>Initializer &#x27;init()&#x27; is inaccessible due to &#x27;internal&#x27; protection level</code></td><td>Cross-module access without <code>public</code></td><td>Mark the type and its <code>init</code> <code>public</code>; <code>@inlinable</code> also needs <code>public</code></td></tr><tr><td><code>Cannot assign to property: &#x27;self&#x27; is immutable</code></td><td>Mutating through a <code>let</code> or a non-<code>mutating</code> method</td><td><code>var</code>, or mark the method <code>mutating</code></td></tr><tr><td><code>Value of type &#x27;X&#x27; has no member &#x27;y&#x27;</code></td><td>Wrong type at the call site, or a missing import</td><td>Read the inferred type; import the module that declares the member</td></tr><tr><td><code>EXC_BAD_ACCESS (code=1, address=0x…)</code></td><td>Message to freed memory</td><td>Enable Zombie Objects, then find who over-released or who held <code>unowned</code></td></tr><tr><td><code>libc++abi: terminating with uncaught exception of type NSException</code></td><td>An Objective-C exception Swift cannot catch</td><td>Add a breakpoint on <code>objc_exception_throw</code>; validate the collection/index that raised it</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Unexpectedly found nil while unwrapping an Optional value</code></td><td>A <code>!</code> (or IUO) hit nil</td><td>Replace with <code>guard let</code>/<code>??</code>; log the payload that produced nil</td></tr><tr><td><code>Fatal error: Index out of range</code></td><td>Subscript past <code>count</code></td><td>Use <code>indices</code>, <code>first</code>, or check <code>isEmpty</code> first</td></tr><tr><td><code>Type &#x27;X&#x27; does not conform to protocol &#x27;Y&#x27;</code></td><td>A required member is missing or mis-typed</td><td>Apply the compiler fix-it; check the exact requirement signature</td></tr><tr><td><code>Main actor-isolated property &#x27;x&#x27; can not be referenced from a nonisolated context</code></td><td>Reaching UI state off the main actor</td><td><code>await MainActor.run { … }</code>, or mark the caller <code>@MainActor</code></td></tr><tr><td><code>Capture of &#x27;self&#x27; with non-Sendable type … in a @Sendable closure</code></td><td>Shared mutable state crossing an isolation boundary</td><td>Make the type <code>Sendable</code>, isolate it in an actor, or pass a snapshot value</td></tr><tr><td><code>Initializer &#x27;init()&#x27; is inaccessible due to &#x27;internal&#x27; protection level</code></td><td>Cross-module access without <code>public</code></td><td>Mark the type and its <code>init</code> <code>public</code>; <code>@inlinable</code> also needs <code>public</code></td></tr><tr><td><code>EXC_BAD_ACCESS (code=1, address=0x…)</code></td><td>Message to freed memory</td><td>Enable Zombie Objects, then find who over-released or who held <code>unowned</code></td></tr><tr><td><code>libc++abi: terminating with uncaught exception of type NSException</code></td><td>An Objective-C exception Swift cannot catch</td><td>Break on <code>objc_exception_throw</code>; validate the collection/index that raised it</td></tr></tbody></table></div>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>swift test</code> discovers Swift Testing suites and XCTest cases in the same run, so a migration can be incremental — new tests in Swift Testing, old ones untouched.</p>
+<pre><code>import Testing
+@testable import WordKit
+
+@Suite(&quot;Word counting&quot;)
+struct WordCountTests {
+    @Test func splitsOnPunctuation() {
+        var counter = WordCount()
+        counter.add(&quot;one, two; two!&quot;)
+        #expect(counter.counts[&quot;two&quot;] == 2)
+        #expect(counter.counts[&quot;one&quot;] == 1)
+    }
+
+    @Test(arguments: [&quot;&quot;, &quot;   &quot;, &quot;\n\n&quot;])
+    func emptyInputYieldsNothing(_ text: String) {
+        var counter = WordCount()
+        counter.add(text)
+        #expect(counter.counts.isEmpty)
+    }
+
+    @Test func missingFileThrows() {
+        #expect(throws: (any Error).self) {
+            _ = try String(contentsOfFile: &quot;/definitely/not/here&quot;, encoding: .utf8)
+        }
+    }
+}</code></pre>
+<p><code>#expect</code> records a failure and continues; <code>#require</code> throws and stops the test, which is what you want before unwrapping a fixture. <code>@Test(arguments:)</code> replaces the loop-inside-a-test pattern and gives one report line per case. <code>withKnownIssue { }</code> marks a known bug without disabling the test. For XCTest-only projects the equivalent is an <code>XCTestCase</code> subclass with <code>setUpWithError</code>; both are fine, but do not mix them in one file.</p>
+<pre><code># .github/workflows/ci.yml
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: &quot;6.1&quot;        # pin to the toolchain you ship with
+      - run: swift build -Xswiftc -warnings-as-errors
+      - run: swift test --parallel
+      - run: swift format lint --strict --recursive Sources Tests
+      - run: swiftlint --strict</code></pre>
+<p>For an app, replace the last three steps with <code>xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=iPhone 16&#x27; test</code> and publish the <code>.xcresult</code> with <code>xcresulttool</code>. Pin Xcode on the runner (<code>sudo xcode-select -s /Applications/Xcode_16.4.app</code> or the current one) — a floating Xcode is a floating SDK and a floating set of warnings.</p>
 <h2 id="performance">Performance</h2>
-<p>The cost is rarely arithmetic. It is work on the main thread, SwiftUI re-evaluating bodies, image decode and downsampling, <code>Codable</code> on large payloads, and Objective-C bridging (<code>NSNumber</code>, <code>NSArray</code>, <code>NSString</code>) inside loops. Measure with Instruments&#x27; Time Profiler on a <strong>release</strong> build first, then the SwiftUI instrument for view-body counts and the Allocations instrument for steady-state growth.</p>
+<p>The cost is rarely arithmetic. It is work on the main thread, SwiftUI re-evaluating bodies, image decode and downsampling, <code>Codable</code> on large payloads, and Objective-C bridging (<code>NSNumber</code>, <code>NSArray</code>, <code>NSString</code>) inside loops. Measure with Instruments&#x27; Time Profiler on a <strong>release</strong> build first, then the SwiftUI instrument for view-body counts and Allocations for steady-state growth.</p>
 <p>Wins in order:</p>
-<ol><li>Get blocking I/O, decoding and image work off the main actor; this is usually the whole problem.</li><li>Reduce SwiftUI invalidation: narrow <code>@Observable</code> reads to the properties a view uses, keep view identity stable, split large bodies, avoid re-creating formatters or dates in <code>body</code>.</li><li>Downsample images at decode time to the display size, cache them in an <code>NSCache</code> with a cost limit, and never decode full-resolution photos into a list.</li><li>Decode JSON off the main thread and into small DTOs; <code>Codable</code> synthesis is fast, but allocating huge intermediate structures is not.</li><li>Kill ObjC bridging in hot loops: stay in Swift collections, avoid <code>NSNumber</code> boxing, avoid <code>NSString</code> round-trips for string work.</li><li>Pre-size collections with <code>reserveCapacity</code>, iterate with <code>for x in array</code> rather than index loops, and prefer <code>ContiguousArray</code> when the buffer must be contiguous.</li><li>Prefer generics/<code>some</code> over <code>any</code> in hot paths to keep static dispatch and specialisation, and enable whole-module optimisation in release.</li><li>Batch and lazy-load: paginate, use <code>LazyVStack</code>, and cancel in-flight work when the user scrolls past.</li></ol>
-<p>The optimisation that wastes time: hand-tuning with <code>@inline(__always)</code>, <code>unowned</code> instead of <code>weak</code>, or replacing <code>map</code> with a manual loop before profiling. ARC traffic and closure syntax almost never show up in a real profile; the main-thread block and the re-render do.</p>
+<ol><li>Get blocking I/O, decoding and image work off the main actor; this is usually the whole problem.</li><li>Reduce SwiftUI invalidation: narrow <code>@Observable</code> reads, keep view identity stable, split large bodies, never create formatters or dates inside <code>body</code>.</li><li>Downsample images at decode time to the display size, cache in an <code>NSCache</code> with a cost limit, never decode full-resolution photos into a list.</li><li>Decode JSON off the main thread into small DTOs; <code>Codable</code> synthesis is fast, allocating huge intermediates is not.</li><li>Kill ObjC bridging in hot loops: stay in Swift collections, avoid <code>NSNumber</code> boxing and <code>NSString</code> round-trips.</li><li><code>reserveCapacity</code> on collections you know the size of; <code>for x in array</code> rather than index loops; <code>ContiguousArray</code> when the buffer must be contiguous.</li></ol>
+<p>The optimisation that wastes time: <code>@inline(__always)</code>, <code>unowned</code> instead of <code>weak</code>, or replacing <code>map</code> with a manual loop before profiling. ARC traffic and closure syntax almost never show up in a real profile; the main-thread block and the re-render do. Similarly, guessing about generic specialisation instead of checking <code>swiftc -O -emit-assembly</code> is how people end up hand-writing <code>_specialize</code> attributes for no gain.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong>Secrets in the app bundle.</strong> API keys in <code>Info.plist</code>, a <code>.swift</code> constant, or <code>UserDefaults</code> are extractable with <code>strings</code> on the IPA. Ship no long-lived secrets in the client; proxy through your backend, and store tokens in the Keychain.</li><li><strong>Weak Keychain accessibility.</strong> The default item class can end up readable after first unlock. Use <code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code> for tokens and <code>SecAccessControl</code> with <code>.biometryCurrentSet</code> when biometrics gate the item.</li><li><strong>Broken TLS trust.</strong> A <code>URLSessionDelegate</code> that calls <code>useCredential</code> with a server-trust derived from <code>SecTrustGetCertificateAtIndex</code> without evaluating the chain, or that returns <code>URLCredential(trust:)</code> blindly, accepts any certificate. Evaluate with <code>SecTrustEvaluateWithError</code>, and if you pin, pin a SPKI hash with a rotation plan and a kill switch.</li><li><strong>ATS disabled globally.</strong> <code>NSAllowsArbitraryLoads</code> in <code>Info.plist</code> turns off transport security app-wide for one legacy endpoint. Use per-domain <code>NSExceptionDomains</code> with the narrowest scope, and prefer fixing the endpoint.</li><li><strong>Unvalidated deep links and URL schemes.</strong> Custom schemes can be claimed by any installed app, so treating a <code>myapp://reset?token=</code> payload as trusted enables token injection. Use Universal Links, validate the host and path, and never act on a token that did not come from your own server flow.</li><li><strong>WebView bridges.</strong> <code>WKScriptMessageHandler</code> plus <code>evaluateJavaScript</code> with interpolated strings gives any page script native powers. Whitelist message names, never interpolate untrusted strings into JS, and disable navigation to non-allowlisted hosts in <code>decidePolicyFor</code>.</li><li><strong>Sensitive data in logs and snapshots.</strong> <code>print</code>/<code>os_log</code> of tokens lands in the device log and in crash reports; the app-switcher snapshot shows the last screen. Use <code>Logger</code> with <code>privacy: .private</code>, and cover or blur sensitive views on <code>sceneWillResignActive</code>.</li><li><strong>Unprotected local files and backups.</strong> Files written without <code>FileProtectionType.complete</code> and databases inside a backed-up container end up in iCloud/iTunes backups in plaintext. Set protection classes explicitly and mark secrets as excluded from backup.</li></ul>
+<ul><li><strong>Secrets in the app bundle.</strong> API keys in <code>Info.plist</code>, a <code>.swift</code> constant, or <code>UserDefaults</code> are extractable with <code>strings</code> on the IPA. Ship no long-lived secrets in the client; proxy through your backend, and store tokens in the Keychain.</li><li><strong>Weak Keychain accessibility.</strong> The default item class can stay readable after the first passcode entry. Use the <code>ThisDeviceOnly</code> accessibility class for tokens and <code>SecAccessControl</code> with <code>.biometryCurrentSet</code> when biometrics gate the item.</li><li><strong>Broken TLS trust.</strong> A <code>URLSessionDelegate</code> that calls <code>useCredential</code> with a server trust derived from <code>SecTrustGetCertificateAtIndex</code> without evaluating the chain, or that returns <code>URLCredential(trust:)</code> blindly, accepts any certificate. Evaluate with <code>SecTrustEvaluateWithError</code>; if you pin, pin an SPKI hash with a rotation plan and a kill switch.</li><li><strong>Unvalidated deep links and URL schemes.</strong> Custom schemes can be claimed by any installed app, so treating a <code>myapp://reset?token=</code> payload as trusted enables token injection. Use Universal Links and validate host and path.</li><li><strong>WebView bridges.</strong> <code>WKScriptMessageHandler</code> plus <code>evaluateJavaScript</code> with interpolated strings gives any page script native powers. Whitelist message names, never interpolate untrusted strings into JS, and block navigation to non-allowlisted hosts in <code>decidePolicyFor</code>.</li><li><strong>Sensitive data in logs and snapshots.</strong> <code>print</code>/<code>os_log</code> of tokens lands in the device log and in crash reports; the app-switcher snapshot shows the last screen. Use <code>Logger</code> with <code>privacy: .private</code>, and cover sensitive views on <code>sceneWillResignActive</code>.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>No <code>!</code>, <code>try!</code> or <code>as!</code> outside tests and provably-safe initialisers.</li><li>Every escaping closure capturing <code>self</code> uses <code>[weak self]</code>; delegates are <code>weak</code> and their protocols are <code>AnyObject</code>-bound.</li><li>Every <code>await</code> inside an actor is followed by a re-check of the state it depends on.</li><li>UI mutations are <code>@MainActor</code>; long work is <code>@concurrent</code> or on a <code>Task</code> that is stored and cancelled.</li><li><code>struct</code>/<code>enum</code> used unless identity or shared mutation is genuinely required.</li><li>Money is <code>Decimal</code> or integer minor units; dates formatted with an explicit locale and timezone.</li><li>Errors are handled, not discarded: no bare <code>try?</code> on network or decode calls without a log or fallback.</li><li>Types crossing isolation boundaries are <code>Sendable</code> and immutable; no shared mutable class in a <code>Task</code>.</li><li><code>swift format lint --strict</code> and <code>swiftlint --strict</code> pass; new public API is documented and tested.</li><li>No <code>fatalError</code>/<code>precondition</code> on data that comes from a server, a file, or the user.</li><li>Tests cover the failure paths (nil payload, malformed JSON, empty list), not just the happy path.</li><li>No secrets, debug endpoints or verbose logging left in the diff.</li></ol>
+<ol><li>No <code>!</code>, <code>try!</code> or <code>as!</code> outside tests and provably-safe initialisers.</li><li>Every escaping closure capturing <code>self</code> uses <code>[weak self]</code>; delegates are <code>weak</code> and their protocols are <code>AnyObject</code>-bound.</li><li>Every <code>await</code> inside an actor is followed by a re-check of the state it depends on.</li><li>UI mutations are <code>@MainActor</code>; long work is <code>@concurrent</code> or on a <code>Task</code> that is stored and cancelled.</li><li><code>struct</code>/<code>enum</code> used unless identity or shared mutation is genuinely required.</li><li>Money is <code>Decimal</code> or integer minor units; dates formatted with an explicit locale and timezone.</li><li>Errors are handled, not discarded: no bare <code>try?</code> on network or decode calls without a log or fallback.</li><li>Types crossing isolation boundaries are <code>Sendable</code> and immutable; no shared mutable class in a <code>Task</code>.</li><li><code>swift format lint --strict</code> and <code>swiftlint --strict</code> pass; new public API is documented and tested.</li><li>No <code>fatalError</code>/<code>precondition</code> on data that comes from a server, a file, or the user.</li><li>Tests cover the failure paths (nil payload, malformed JSON, empty list), and no secrets or verbose logging are left in the diff.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/">https://docs.swift.org/swift-book/documentation/the-swift-programming-language/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/">The Swift Programming Language</a></li><li><a href="https://www.swift.org/documentation/">Swift documentation portal</a></li><li><a href="https://www.swift.org/documentation/package-manager/">Swift package manager documentation</a></li><li><a href="https://github.com/swiftlang/swift/releases">Swift releases on GitHub</a></li><li><a href="https://github.com/swiftlang/swift-evolution">Swift evolution proposals</a></li><li><a href="https://www.swift.org/blog/">Swift.org blog and release announcements</a></li><li><a href="https://developer.apple.com/documentation/xcode">Apple Developer documentation for Xcode</a></li><li><a href="https://developer.apple.com/documentation/swift">Apple Developer documentation for Swift</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#swiftpm-xcode-and-the-command-line">SwiftPM, Xcode, and the command line</a><a href="#concurrency">Concurrency</a><a href="#platform-availability">Platform availability</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="sql.html">← SQL</a><a class="next" href="tcl-awk-sed.html">Tcl / AWK / sed →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="sql.html">← SQL</a><a class="next" href="tcl-awk-sed.html">Tcl / AWK / sed →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

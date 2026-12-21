@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C++ · Polyglotarium</title>
-<meta name="description" content="C++ reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="C++ reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="C++ · Polyglotarium">
-<meta property="og:description" content="C++ reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="C++ reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,75 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>C++</span></nav>
   <h1>C++</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/cpp.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cpp.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/cpp.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cpp.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: procedural, OO, generic and functional; statically typed, with templates checked as they are instantiated (subject to the standard&#x27;s rules)</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native compilation with implementation-provided startup/runtime support and a selected standard library; no mandatory managed VM</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>vcpkg or Conan for dependencies; CMake (+ presets) or Meson for the build; no package manager in the language</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>GoogleTest, Catch2 or doctest, driven by <code>ctest</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>clang-tidy</code> (with <code>cppcoreguidelines-*</code>, <code>bugprone-*</code>), plus <code>-Wall -Wextra -Wconversion</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> with a committed <code>.clang-format</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> / <code>lldb</code>, with ASan, UBSan, TSan and <code>-D_GLIBCXX_DEBUG</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf</code>, Intel VTune, Tracy, Valgrind Callgrind</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: procedural, object-oriented, generic and functional; statically typed, nominally typed classes, templates checked at instantiation</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native compilation to machine code; no managed VM; a startup runtime and a standard library are linked in</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>vcpkg or Conan for dependencies, CMake (with presets) or Meson for the build, FetchContent or CPM for header-only; the language itself ships no package manager</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>GoogleTest, Catch2 or doctest, registered with CTest so <code>ctest</code> drives everything</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>clang-tidy</code> with <code>bugprone-*</code>, <code>cppcoreguidelines-*</code>, <code>performance-*</code>, plus <code>-Wall -Wextra -Wconversion</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> with a committed <code>.clang-format</code>; <code>clang-format --dry-run --Werror</code> as a CI gate</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> or <code>lldb</code>, with ASan, UBSan, TSan and <code>-D_GLIBCXX_DEBUG</code> as the real diagnostic tools</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf</code>, Intel VTune, Tracy, Valgrind Callgrind, Google Benchmark for micro-benchmarks</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>ISO standard every three years: 2011, 2014, 2017, 2020, 2023; the next is C++26, in the final ISO stages at the time of writing</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Games and engines, HFT and low-latency services, embedded and firmware, browsers, databases, ML runtimes, operating-system components, CAD and media pipelines</p></strong></div><div class="poster-cell"><span>Current published standard</span><strong><p>C++23, ISO/IEC 14882:2024</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>C++ is statically typed; class, enumeration and template specializations have distinct type identities. Templates are instantiated according to the language rules when required, and their definitions generally need to be visible at the point of implicit instantiation (with explicit-instantiation and module-based patterns as alternatives). RAII uses object lifetime and destructors to manage resources, but it does not make raw-pointer ownership automatic: express ownership clearly with standard-library types such as <code>unique_ptr</code>, <code>shared_ptr</code> and containers, and treat references/views as non-owning. The standard does not mandate one memory-management strategy; allocators, arenas, reference counting and managed-runtime interop may all be used. The C++ memory model and concurrency library include threads, mutexes and atomics; <code>std::jthread</code> and coroutines were added in C++20. As checked on 2026-12-21, C++23 (ISO/IEC 14882:2024) is the current published ISO C++ standard. C++26 remains in standardization: the first DIS ballot was disapproved and WG21’s 2026-12-15 editors’ report says a revised DIS ballot is planned for later December; do not present C++26 as a published standard. The C++ standard does not define a cross-vendor ABI, so compatibility across compilers, standard libraries, runtime versions and ABI flags must be verified for the actual toolchain; differences may break binary compatibility but do not mean every cross-compiler library will inevitably fail to link.</p>
+<p>C++ is a statically typed language with value semantics by default: a <code>std::vector&lt;int&gt;</code> holds its elements inline, a <code>std::string</code> owns its buffer, and copying one copies the data unless the type says otherwise. Lifetimes are deterministic — a destructor runs at the end of the enclosing scope, on every exit path, including during stack unwinding — and that single property is what makes RAII work and what makes the language usable without a garbage collector.</p>
+<p>The type system is nominal for classes and structural for templates. Templates are checked when instantiated, not when declared, so an error in a template body surfaces at the call site with a diagnostic that names the whole instantiation chain. Concepts (C++20) let you put the requirement in the signature so the error lands there instead.</p>
+<p>The language is not memory-safe and does not pretend to be. The standard defines a large set of behaviours as undefined, and a conforming compiler is allowed to assume undefined behaviour never happens — so a signed overflow in a loop bound can delete the loop entirely. This is not a compiler bug; it is the contract. The practical consequences are covered in the UB section below, and they are the reason sanitizers belong in CI rather than in a debugging session after an incident.</p>
+<p>As of 2026-12-21 the current published ISO standard is C++23 (ISO/IEC 14882:2024). C++26 is in the final stages of ISO balloting — reflection, <code>std::execution</code> and contracts are among the features adopted into the working draft — but it is not a published standard, and you should check WG21 for the current ballot state rather than trust any summary, including this one. The version split is the single most important practical fact about C++ today: a project is on C++17 or C++20 far more often than on C++23, and the library features available differ substantially between them.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<ul><li>1998: C++98, the first ISO standard (ISO/IEC 14882:1998). Templates, exceptions, the STL, <code>iostream</code>.</li><li>2011: C++11. The big one: move semantics, <code>auto</code>, lambdas, <code>nullptr</code>, range-<code>for</code>, <code>std::thread</code>, <code>std::atomic</code>, variadic templates, <code>constexpr</code>, <code>override</code>/<code>final</code>, smart pointers.</li><li>2017: C++17. Structured bindings, <code>if constexpr</code>, <code>std::optional</code>/<code>variant</code>/<code>any</code>, <code>std::string_view</code>, <code>std::filesystem</code>, inline variables, guaranteed copy elision, <code>std::byte</code>.</li><li>2020: C++20. Concepts, ranges, coroutines, modules, <code>std::span</code>, <code>std::format</code>, three-way comparison (<code>&lt;=&gt;</code>), designated initialisers, <code>std::jthread</code>, <code>std::bit_cast</code>, <code>consteval</code>/<code>constinit</code>, <code>std::erase_if</code>.</li><li>2023: C++23, published as ISO/IEC 14882:2024. <code>std::expected</code>, <code>std::print</code>/<code>std::println</code>, <code>std::mdspan</code>, <code>std::flat_map</code>/<code>flat_set</code>, <code>std::stacktrace</code>, <code>if consteval</code>, deducing this, <code>std::to_underlying</code>, <code>std::byteswap</code>, multidimensional subscript.</li><li>2026: C++26, not yet published at the time of writing. Reflection (P2996), <code>std::execution</code> senders/receivers, contracts, <code>#embed</code>, and a batch of library additions. Treat anything you read about it as provisional until ISO publishes the document.</li></ul>
+<p>The practical version split: <strong>C++17</strong> is the safe floor, supported everywhere and enough for most of what people call modern C++. <strong>C++20</strong> is the right default for new code, though concept-and-ranges diagnostics are much better in GCC 12+ and Clang 16+. <strong>C++23</strong> library support is uneven — libstdc++ shipped <code>&lt;format&gt;</code> in GCC 13 and <code>&lt;print&gt;</code> in GCC 14, other standard libraries run on their own schedules — so check the support table for the specific feature. <strong>C++26</strong> is not a target yet.</p>
+<h2 id="language-tour">Language tour</h2>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+#include &lt;vector&gt;
+
+// A value type: members own their data, Rule of Zero applies.
+struct Point {
+    double x = 0.0;
+    double y = 0.0;
+};
+
+// Free function taking a view: no copy, no ownership, no allocation.
+double distance_from_origin(Point p) { return std::hypot(p.x, p.y); }
+
+class Shape {
+public:
+    virtual ~Shape() = default;                  // required for polymorphic delete
+    virtual double area() const = 0;             // const: callable on a const Shape
+    virtual std::string_view name() const = 0;
+};
+
+class Circle final : public Shape {
+public:
+    explicit Circle(double r) : r_(r) {}
+    double area() const override { return 3.141592653589793 * r_ * r_; }
+    std::string_view name() const override { return &quot;circle&quot;; }
+private:
+    double r_;
+};
+
+int main() {
+    // aggregate initialisation, C++20 designated initialisers
+    Point p{.x = 3.0, .y = 4.0};
+    std::cout &lt;&lt; distance_from_origin(p) &lt;&lt; &#x27;\n&#x27;;
+
+    // range-for over a container; by reference to avoid a copy
+    std::vector&lt;Circle&gt; shapes;
+    shapes.reserve(8);                            // no reallocation while filling
+    shapes.emplace_back(1.0);
+    shapes.emplace_back(2.0);
+    for (const Circle&amp; c : shapes) std::cout &lt;&lt; c.name() &lt;&lt; &#x27; &#x27; &lt;&lt; c.area() &lt;&lt; &#x27;\n&#x27;;
+
+}</code></pre>
+<p>Templates and concepts are where the type system earns its keep. Constrain at the signature, not inside the body:</p>
+<pre><code>#include &lt;algorithm&gt;
+#include &lt;concepts&gt;
+#include &lt;ranges&gt;
+#include &lt;string_view&gt;
+
+template &lt;std::ranges::input_range R&gt;
+    requires std::convertible_to&lt;std::ranges::range_reference_t&lt;R&gt;, std::string_view&gt;
+std::size_t count_nonempty(R&amp;&amp; range) {
+    return std::ranges::count_if(range, [](std::string_view s) { return !s.empty(); });
+}</code></pre>
+<p>Call it with a <code>std::vector&lt;std::string&gt;</code> and it compiles; call it with a <code>std::vector&lt;int&gt;</code> and the error names the failed constraint at the call site instead of exploding inside <code>count_if</code>. That difference is worth the concept even when the template is only used in one place.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>project/
   CMakeLists.txt            build; use CMakePresets.json for flag sets
@@ -50,7 +114,12 @@
   bench/                    Google Benchmark targets, not in the default build
   cmake/                    find modules and helper functions
   build/                    out-of-tree, generated, never committed</code></pre>
-<p>Beginners put template and inline function definitions in <code>.cpp</code> files and then hit <code>undefined reference</code> at link time — anything instantiated from another TU must be visible in the header. They also add <code>include_directories</code> globally instead of <code>target_include_directories</code> with <code>PUBLIC</code>/<code>PRIVATE</code>, so every target silently sees every header and the include graph rots. The third common error is committing <code>build/</code> and the generated <code>compile_commands.json</code>, which then disagree with the real build.</p>
+<p>The most expensive structural mistake is putting template or <code>inline</code> function definitions in <code>.cpp</code> files and then hitting <code>undefined reference</code> at link time — anything instantiated from another translation unit must be visible in the header. The second is adding <code>include_directories</code> globally instead of <code>target_include_directories</code> with <code>PUBLIC</code>/<code>PRIVATE</code>, so every target silently sees every header and the include graph rots into a full rebuild on any change. The third is committing <code>build/</code> and the generated <code>compile_commands.json</code>, which then disagree with the real build.</p>
+<p>A header is self-contained when it includes everything it uses and compiles alone. Check that mechanically rather than by review:</p>
+<pre><code>for h in include/project/*.hpp; do
+  echo &quot;#include \&quot;${h#include/}\&quot;&quot; &gt; /tmp/probe.cpp
+  c++ -std=c++20 -Iinclude -fsyntax-only /tmp/probe.cpp || echo &quot;NOT self-contained: $h&quot;
+done</code></pre>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create — CMake is the de facto project file; there is no scaffolder in the language
 # write CMakeLists.txt and CMakePresets.json, then configure from the preset:
@@ -68,19 +137,15 @@ c++ -std=c++20 -O2 -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion \
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
       -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build build -j&quot;$(nproc)&quot;
-cmake --build build --target mylib        # one target only
 
 # run
 ./build/app --config config.toml
 
 # test
 ctest --test-dir build --output-on-failure
-ctest --test-dir build -R Parser -V --repeat until-fail:20   # flake hunt
 
 # lint
 clang-tidy -p build src/*.cpp
-clang-tidy -p build --checks=&#x27;-*,bugprone-*,cppcoreguidelines-*,performance-*&#x27; src/foo.cpp
-cppcheck --enable=warning,performance,portability --std=c++20 -Iinclude src/
 
 # format
 clang-format -i src/*.cpp include/project/*.hpp
@@ -91,8 +156,6 @@ c++ -std=c++20 -fsyntax-only -Iinclude src/foo.cpp
 
 # package
 cmake --install build --prefix /usr/local
-cpack --config build/CPackConfig.cmake
-# ship the exact ABI you tested: same compiler, same standard library, same -D_GLIBCXX_USE_CXX11_ABI
 
 # debug
 c++ -g -O0 -fsanitize=address,undefined -fno-omit-frame-pointer src/*.cpp -o app_san
@@ -100,10 +163,155 @@ c++ -g -O1 -fsanitize=thread src/*.cpp -o app_tsan      # never with ASan
 c++ -g -O0 -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS src/*.cpp -o app_dbg
 valgrind --leak-check=full ./app
 gdb -q ./build/app        # or: lldb ./build/app</code></pre>
+<p><code>compile_commands.json</code> is the hinge of the whole workflow: <code>clang-tidy -p build</code>, <code>clangd</code> for editor completion, and most IDE indexing all read it. Generate it once per configuration and keep it out of git.</p>
+<p>The CMake skeleton that produces the right flags for all of the above:</p>
+<pre><code>cmake_minimum_required(VERSION 3.25)
+project(wordcount LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)          # -std=c++20, not gnu++20
+
+add_library(project_words src/words.cpp)
+target_include_directories(project_words PUBLIC include)
+target_compile_features(project_words PUBLIC cxx_std_20)
+
+if(MSVC)
+  target_compile_options(project_words PRIVATE /W4 /permissive- /EHsc)
+else()
+  target_compile_options(project_words PRIVATE
+    -Wall -Wextra -Wconversion -Wshadow -Wold-style-cast
+    -Wnon-virtual-dtor -Wpedantic -Werror)
+endif()
+
+add_executable(wordcount src/main.cpp)
+target_link_libraries(wordcount PRIVATE project_words)
+
+enable_testing()
+add_subdirectory(tests)</code></pre>
+<p><code>CMAKE_CXX_EXTENSIONS OFF</code> matters more than it looks: with extensions on, GCC and Clang accept <code>gnu++20</code> features such as variable-length arrays and statement expressions, and the code then fails on MSVC or under <code>-pedantic</code>.</p>
+<h2 id="build-abi-and-linking">Build, ABI and linking</h2>
+<p>Nothing in C++ causes more lost days than the binary interface, so keep these facts to hand:</p>
+<ul><li><strong>There is no standard ABI.</strong> Name mangling, vtable layout, RTTI structures, exception unwinding tables and the layout of standard-library classes are all implementation-defined. GCC and Clang on Linux share the Itanium ABI and are usually link-compatible with each other, provided they also share a standard library.</li><li><strong>libstdc++ and libc++ are not interchangeable.</strong> A <code>std::string</code> built by one has a different layout from the other. Mixing them in one process is undefined behaviour that usually presents as a crash inside a destructor.</li><li><strong>The libstdc++ dual ABI.</strong> GCC 5 changed <code>std::string</code> and <code>std::list</code> to a conforming implementation, and <code>_GLIBCXX_USE_CXX11_ABI=1</code> selects it. A library built with <code>=0</code> and a program with <code>=1</code> will not link on string-taking symbols. If you see <code>undefined reference to std::__cxx11::basic_string...</code>, that is the cause.</li><li><strong><code>-D_GLIBCXX_DEBUG</code> changes container layout.</strong> It is not a &quot;just add asserts&quot; flag: containers gain bookkeeping members, so a translation unit compiled with it cannot be linked with one compiled without. Use <code>-D_GLIBCXX_ASSERTIONS</code> when you want checks without the ABI change.</li><li><strong>Debug and release objects do not mix.</strong> <code>-DNDEBUG</code> removes <code>assert</code>, inlining differs, and an inline function defined in a header can end up with two different bodies in one binary — an ODR violation, which is undefined behaviour and not a link error.</li></ul>
+<p>The packaging rule that follows: state the compiler version, standard library, <code>-std=</code> level, and any ABI-affecting defines in the release notes, and build the shipped artefact with the same image you tested. A statically linked binary with <code>-static-libstdc++ -static-libgcc</code> removes one class of problem at the cost of a larger binary and no shared security updates for the standard library.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>RAII for every resource, and Rule of Zero.</strong> If your class declares no destructor, copy or move operations, the members&#x27; own destructors and moves do the right thing. The moment you write a destructor you owe the other four, which is the Rule of Five.</li><li><strong>Express ownership in the type.</strong> <code>unique_ptr&lt;T&gt;</code> for sole ownership, <code>shared_ptr&lt;T&gt;</code> only for genuinely shared lifetime, <code>T&amp;</code>/<code>T*</code> for borrowed, <code>weak_ptr</code> for back edges. A raw pointer in a signature should mean &quot;I do not own this&quot;.</li><li><strong><code>const&amp;</code> for read-only parameters, by value for cheap or sink types.</strong> <code>void f(const Big&amp;)</code>; <code>void f(std::string s)</code> when you will store it and the caller can move into it.</li><li><strong><code>std::string_view</code> and <code>std::span</code> are views, not owners.</strong> They are the right parameter type for read-only access and the wrong return type from anything that builds a temporary — the classic dangling bug.</li><li><strong><code>reserve</code> before a known-size loop; <code>emplace_back</code> when constructing in place.</strong> <code>push_back</code> into a reallocating vector invalidates every iterator and reference to its elements, which is the most common iterator bug in the language.</li><li><strong><code>override</code> on every override, <code>final</code> where derivation is wrong, <code>= delete</code> to forbid copies.</strong> <code>override</code> turns a signature typo from a silent &quot;your virtual is never called&quot; into a compile error.</li><li><strong>Virtual destructors on any polymorphic base.</strong> <code>virtual ~Base() = default;</code>. Without it, <code>delete base_ptr</code> is undefined behaviour and leaks the derived part.</li><li><strong><code>constexpr</code> for compile-time constants, <code>[[nodiscard]]</code> on anything whose result matters.</strong> <code>[[nodiscard]]</code> on <code>empty()</code>, error codes and factory functions catches the ignored-return bug at compile time.</li><li><strong>Constrain templates with concepts.</strong> <code>template &lt;std::integral T&gt;</code> produces one clear error instead of a wall; unconstrained templates fail inside the implementation, far from the mistake.</li><li><strong>Errors: exceptions for the exceptional, <code>std::optional</code> for absence, <code>std::expected</code> for expected failure.</strong> Do not use exceptions for control flow in hot paths, and never let one escape a destructor or a C ABI boundary.</li><li><strong>Prefer algorithms and ranges over hand-written loops.</strong> <code>std::ranges::find_if</code> states intent, is as fast, and removes the off-by-one and the <code>erase</code>-inside-loop bug.</li><li><strong>Never call a virtual function from a constructor or destructor.</strong> The dynamic type is the base during construction, so the base version runs — silently, and only on the path where a derived class exists.</li></ul>
+<ul><li><strong>RAII for every resource, and Rule of Zero.</strong> If your class declares no destructor, copy or move operations, the members&#x27; own destructors and moves do the right thing. The moment you write a destructor you owe the other four, which is the Rule of Five.</li><li><strong>Express ownership in the type.</strong> <code>unique_ptr&lt;T&gt;</code> for sole ownership, <code>shared_ptr&lt;T&gt;</code> only for genuinely shared lifetime, <code>T&amp;</code>/<code>T*</code> for borrowed, <code>weak_ptr</code> for back edges. A raw pointer in a signature should mean &quot;I do not own this&quot;.</li><li><strong><code>const&amp;</code> for read-only parameters, by value for cheap or sink types.</strong> <code>void f(const Big&amp;)</code>; <code>void f(std::string s)</code> when you will store it and the caller can move into it.</li><li><strong><code>std::string_view</code> and <code>std::span</code> are views, not owners.</strong> They are the right parameter type for read-only access and the wrong return type from anything that builds a temporary — the classic dangling bug.</li><li><strong><code>reserve</code> before a known-size loop; <code>emplace_back</code> when constructing in place.</strong> <code>push_back</code> into a reallocating vector invalidates every iterator and reference to its elements, which is the most common iterator bug in the language.</li><li><strong><code>override</code> on every override, <code>final</code> where derivation is wrong, <code>= delete</code> to forbid copies.</strong> <code>override</code> turns a signature typo from a silent &quot;your virtual is never called&quot; into a compile error.</li><li><strong>Virtual destructors on any polymorphic base.</strong> <code>virtual ~Base() = default;</code>. Without it, <code>delete base_ptr</code> is undefined behaviour and leaks the derived part.</li><li><strong>Constrain templates with concepts.</strong> <code>template &lt;std::integral T&gt;</code> produces one clear error instead of a wall; unconstrained templates fail inside the implementation, far from the mistake.</li><li><strong>Errors: exceptions for the exceptional, <code>std::optional</code> for absence, <code>std::expected</code> for expected failure.</strong> Do not use exceptions for control flow in hot paths, and never let one escape a destructor or a C ABI boundary.</li><li><strong>Never call a virtual function from a constructor or destructor.</strong> The dynamic type is the base during construction, so the base version runs — silently, and only on the path where a derived class exists.</li></ul>
+<p>The before/after that captures most of the language&#x27;s advice:</p>
+<pre><code>// before: manual lifetime, manual cleanup on every exit path, exception-unsafe
+Connection* c = new Connection(host);
+if (!c-&gt;open()) {
+    delete c;                       // and this is the path someone will forget
+    return -1;
+}
+auto* rows = new Row[count];
+process(*c, rows, count);
+delete[] rows;
+delete c;
+
+// after: lifetime is a type, every exit path is correct by construction
+auto conn = std::make_unique&lt;Connection&gt;(host);
+if (!conn-&gt;open()) return -1;
+std::vector&lt;Row&gt; rows(static_cast&lt;std::size_t&gt;(count));
+process(*conn, rows);
+// destructors run here, including on the early-return paths</code></pre>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<h3 id="a-complete-small-program">A complete small program</h3>
+<p>A word-frequency filter, C++20, split across a header, a source file and a <code>main</code>. This is the shape a real target takes: one public header, one implementation file, one executable that links the library.</p>
+<pre><code>// include/project/words.hpp
+#pragma once
+
+#include &lt;string_view&gt;
+#include &lt;vector&gt;
+
+namespace project {
+
+// Splits on any non-alphanumeric character. The returned views point into
+// `text`, which must outlive the result.
+std::vector&lt;std::string_view&gt; split_words(std::string_view text);
+
+}  // namespace project</code></pre>
+<pre><code>// src/words.cpp
+#include &quot;project/words.hpp&quot;
+
+#include &lt;cctype&gt;
+
+namespace project {
+
+std::vector&lt;std::string_view&gt; split_words(std::string_view text) {
+    std::vector&lt;std::string_view&gt; words;
+    std::size_t i = 0;
+    while (i &lt; text.size()) {
+        while (i &lt; text.size() &amp;&amp; !std::isalnum(static_cast&lt;unsigned char&gt;(text[i]))) ++i;
+        const std::size_t start = i;
+        while (i &lt; text.size() &amp;&amp; std::isalnum(static_cast&lt;unsigned char&gt;(text[i]))) ++i;
+        if (i &gt; start) words.push_back(text.substr(start, i - start));
+    }
+    return words;
+}
+
+}  // namespace project</code></pre>
+<pre><code>// src/main.cpp
+#include &quot;project/words.hpp&quot;
+
+#include &lt;algorithm&gt;
+#include &lt;format&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;map&gt;
+#include &lt;ranges&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+int main() {
+    const std::string text{std::istreambuf_iterator&lt;char&gt;(std::cin),
+                           std::istreambuf_iterator&lt;char&gt;()};
+
+    std::map&lt;std::string, std::size_t&gt; counts;
+    for (std::string_view w : project::split_words(text)) ++counts[std::string{w}];
+
+    std::vector&lt;std::pair&lt;std::string, std::size_t&gt;&gt; ranked(counts.begin(), counts.end());
+    std::ranges::sort(ranked, [](const auto&amp; a, const auto&amp; b) {
+        return a.second != b.second ? a.second &gt; b.second : a.first &lt; b.first;
+    });
+
+    for (const auto&amp; [word, n] : ranked | std::views::take(20))
+        std::cout &lt;&lt; std::format(&quot;{:&gt;8}  {}\n&quot;, n, word);
+}</code></pre>
+<p>Two things to notice. <code>std::string_view</code> points into <code>text</code>, so the function documents that contract in the header rather than copying every word; and <code>std::isalnum</code> takes an <code>int</code> representable as <code>unsigned char</code>, so passing a plain <code>char</code> with a byte above 127 is undefined behaviour — hence the cast.</p>
+<p><code>std::format</code> needs libstdc++ 13 or newer. On an older toolchain, use <code>fmt::format</code> from the <code>fmt</code> library, or <code>std::printf</code> with <code>%zu</code>; on C++23, <code>std::println(&quot;{}&quot;, word)</code> avoids the temporary string entirely.</p>
+<h3 id="a-test">A test</h3>
+<pre><code>// tests/words_test.cpp
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include &lt;doctest/doctest.h&gt;
+
+#include &quot;project/words.hpp&quot;
+
+TEST_CASE(&quot;split_words keeps only alphanumeric runs&quot;) {
+    const auto words = project::split_words(&quot;the quick, brown fox!&quot;);
+    REQUIRE(words.size() == 4);
+    CHECK(words.front() == &quot;the&quot;);
+    CHECK(words.back() == &quot;fox&quot;);
+}
+
+TEST_CASE(&quot;split_words on punctuation only returns nothing&quot;) {
+    CHECK(project::split_words(&quot;---&quot;).empty());
+}
+
+TEST_CASE(&quot;split_words on empty input returns nothing&quot;) {
+    CHECK(project::split_words(&quot;&quot;).empty());
+}</code></pre>
+<pre><code># tests/CMakeLists.txt
+add_executable(words_test words_test.cpp)
+target_link_libraries(words_test PRIVATE project_words doctest::doctest)
+add_test(NAME words_test COMMAND words_test)</code></pre>
+<p>Registering with <code>add_test</code> rather than running the binary by hand is what lets <code>ctest -R</code>, <code>--repeat</code> and the CI report work. A test binary nobody registered is a test nobody runs.</p>
+<h2 id="undefined-behaviour">Undefined behaviour</h2>
+<p>UB is not &quot;it crashes&quot;; it is &quot;the standard imposes no requirements&quot;, and optimisers use that licence. The list below is the set that shows up in real code review:</p>
+<ul><li><strong>Signed integer overflow.</strong> <code>for (int i = 0; i &lt;= n; ++i)</code> is UB when <code>i</code> overflows, and GCC will happily compile it into an infinite loop. Use <code>std::size_t</code> or <code>std::ssize</code>, or a range-<code>for</code>.</li><li><strong>Out-of-bounds access.</strong> <code>v[i]</code> does not check. <code>v.at(i)</code> throws. <code>v[v.size()]</code> on a <code>std::vector</code> is UB even though <code>capacity()</code> may cover the index.</li><li><strong>Use after free, double free, and delete through a non-virtual base.</strong> ASan catches all three; nothing else does reliably.</li><li><strong>Data races.</strong> Two threads touching the same non-atomic object, at least one writing, is UB — not &quot;the value is stale&quot;. <code>std::atomic</code> or a mutex, and TSan in CI.</li><li><strong>Dereferencing an invalidated iterator.</strong> Any <code>push_back</code>/<code>insert</code>/<code>erase</code> may invalidate everything; <code>reserve</code> before the loop or index instead.</li><li><strong>Reading an uninitialised variable.</strong> <code>-Wuninitialized</code> and MSan catch the easy cases; <code>int x; use(x);</code> is the hard one.</li><li><strong>Strict aliasing violations.</strong> Reinterpreting a <code>float*</code> as <code>int*</code> is UB; <code>std::bit_cast</code> (C++20) or <code>memcpy</code> is the defined way.</li><li><strong>Object lifetime violations.</strong> <code>std::launder</code>, placement new over a <code>const</code> member, and accessing a member of a destroyed object are all in this bucket.</li></ul>
+<p>The operational rule: if a bug disappears when you rebuild with <code>-O0</code>, you found UB, not a compiler bug. Add UBSan, and check the specific claim rather than arguing about it.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Dangling <code>string_view</code>/<code>span</code>/reference to a temporary</td><td>garbage or crash at an unrelated call site</td><td>own the data, or return by value; GCC&#x27;s <code>-Wdangling-reference</code> catches some cases</td></tr><tr><td>Iterator invalidation</td><td>crash after <code>push_back</code>/<code>insert</code>/<code>erase</code> in a loop</td><td><code>reserve</code> up front; index; <code>std::erase_if</code> or erase-remove</td></tr><tr><td>Invalid assumptions about moved-from state</td><td>Code assumes a moved-from container/string is empty or retains particular contents</td><td>Treat its state as valid but unspecified; only use operations whose preconditions you can satisfy, or assign a new value before relying on contents</td></tr><tr><td>Missing virtual destructor</td><td>deleting a derived object through a base pointer with a non-virtual destructor has undefined behavior</td><td><code>virtual ~Base() = default;</code> when deleting polymorphically through the base</td></tr><tr><td>Object slicing</td><td>derived behaviour vanishes on pass-by-value</td><td>take by reference or pointer; make the base abstract</td></tr><tr><td>Raw <code>new</code>/<code>delete</code> mismatch (<code>new[]</code> with <code>delete</code>)</td><td>heap corruption, ASan <code>alloc-dealloc-mismatch</code></td><td><code>make_unique</code>, <code>make_shared</code>, containers</td></tr><tr><td><code>shared_ptr</code> cycle</td><td>memory never freed; <code>weak_ptr</code> fix</td><td><code>weak_ptr</code> for back edges, <code>unique_ptr</code> for trees</td></tr><tr><td>Returning a reference to a local or member of a temporary</td><td>UB, often invisible until inlining changes</td><td>return by value; <code>-Wreturn-local-addr</code></td></tr><tr><td>Signed/unsigned mix in comparisons</td><td><code>size() &lt; -1</code> is always false</td><td><code>-Wsign-compare</code>; index with <code>std::size_t</code> or <code>std::ssize</code></td></tr><tr><td>Out-of-bounds <code>operator[]</code></td><td>silent corruption in release, abort in <code>_GLIBCXX_ASSERTIONS</code></td><td><code>.at()</code> at boundaries, or <code>_GLIBCXX_ASSERTIONS</code> in CI</td></tr><tr><td>Virtual call in a constructor/destructor</td><td>base implementation runs, no warning</td><td>do not; add an <code>init()</code> or use a factory</td></tr><tr><td>Exception escaping a destructor</td><td><code>terminate called</code> — immediate abort</td><td>destructors <code>noexcept</code>; catch and log inside</td></tr><tr><td>ODR violation: a non-<code>inline</code> definition in a header</td><td><code>multiple definition</code> at link, or two behaviours at runtime</td><td><code>inline</code>/<code>constexpr</code>, or move the definition to a <code>.cpp</code></td></tr><tr><td><code>std::endl</code> in a loop</td><td>a flush syscall per line</td><td><code>&#x27;\n&#x27;</code>; flush once at the end</td></tr><tr><td>Accidentally copying a large object</td><td>Avoidable O(n) work or memory traffic on a hot path</td><td>Pass by <code>const&amp;</code> when ownership is not needed; move when transferring ownership, after checking semantics and measurements</td></tr><tr><td><code>auto</code> deducing a copy from a proxy (e.g. <code>vector&lt;bool&gt;</code>)</td><td>dangling reference, or a copy where you expected a ref</td><td><code>auto&amp;</code> / <code>auto&amp;&amp;</code> when binding to a returned reference</td></tr><tr><td>Uncaught template error wall</td><td>200 lines for one wrong argument</td><td>read the first <code>required from</code> line; add a concept</td></tr><tr><td>Static initialisation order fiasco</td><td>crash before <code>main</code>, or a half-built global</td><td>function-local statics (<code>Meyers singleton</code>), not globals</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Dangling <code>string_view</code>/<code>span</code>/reference to a temporary</td><td>garbage or crash at an unrelated call site</td><td>own the data, or return by value; GCC&#x27;s <code>-Wdangling-reference</code> catches some cases</td></tr><tr><td>Iterator invalidation</td><td>crash after <code>push_back</code>/<code>insert</code>/<code>erase</code> in a loop</td><td><code>reserve</code> up front; index; <code>std::erase_if</code> or erase-remove</td></tr><tr><td>Invalid assumptions about moved-from state</td><td>code assumes a moved-from container or string is empty or keeps its contents</td><td>treat its state as valid but unspecified; assign a new value before relying on contents</td></tr><tr><td>Missing virtual destructor</td><td>deleting a derived object through a base pointer is undefined behaviour</td><td><code>virtual ~Base() = default;</code> when deleting polymorphically through the base</td></tr><tr><td>Raw <code>new</code>/<code>delete</code> mismatch (<code>new[]</code> with <code>delete</code>)</td><td>heap corruption, ASan <code>alloc-dealloc-mismatch</code></td><td><code>make_unique</code>, <code>make_shared</code>, containers</td></tr><tr><td>Returning a reference to a local or to a member of a temporary</td><td>UB, often invisible until inlining changes</td><td>return by value; <code>-Wreturn-local-addr</code></td></tr><tr><td>Out-of-bounds <code>operator[]</code></td><td>silent corruption in release, abort in <code>_GLIBCXX_ASSERTIONS</code></td><td><code>.at()</code> at boundaries, or <code>_GLIBCXX_ASSERTIONS</code> in CI</td></tr><tr><td>Virtual call in a constructor/destructor</td><td>base implementation runs, no warning</td><td>do not; add an <code>init()</code> or use a factory</td></tr><tr><td>Exception escaping a destructor</td><td><code>terminate called</code> — immediate abort</td><td>destructors <code>noexcept</code>; catch and log inside</td></tr><tr><td>ODR violation: a non-<code>inline</code> definition in a header</td><td><code>multiple definition</code> at link, or two behaviours at runtime</td><td><code>inline</code>/<code>constexpr</code>, or move the definition to a <code>.cpp</code></td></tr><tr><td>Static initialisation order fiasco</td><td>crash before <code>main</code>, or a half-built global</td><td>function-local statics (Meyers singleton), not globals</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>Build with <code>-g -O0</code> for stepping and <code>-g -O2</code> when the bug only appears optimised. Optimisation-sensitive behaviour can expose undefined behaviour, uninitialised data, data races or invalid assumptions; it is a diagnostic clue, not proof of one specific cause. Use ASan/UBSan/TSan where applicable, and inspect generated code when needed. In <code>gdb</code>, use <code>bt full</code> for locals at every frame, <code>p *ptr</code>, <code>watch -l obj.member</code> for a single field, and <code>catch throw</code> to stop at the <code>throw</code> site rather than the <code>catch</code> — by the time an exception is caught, the stack that caused it is gone.</p>
 <p>A C++ stack trace is read from the caller inward: <code>std::vector::operator[]</code> at frame 0 tells you nothing, and the frame that called it (frame 1, printed directly below) is your bug. A trace that ends in <code>std::terminate</code> means an exception escaped a <code>noexcept</code> context (a destructor, a move constructor, a thread entry point) — the real error message is in <code>what()</code> on the exception, and with <code>catch throw</code> you see it before unwinding.</p>
@@ -111,8 +319,7 @@ gdb -q ./build/app        # or: lldb ./build/app</code></pre>
 gdb -batch -ex run -ex &#x27;bt full&#x27; -ex &#x27;info threads&#x27; --args ./build/app
 catch throw                               # stop at the throw, not the catch
 break Foo::bar if this-&gt;id == 42          # conditional breakpoint on a member
-info vtbl obj                           # which override is actually live
-set print pretty on
+info vtbl obj                             # which override is actually live
 c++ -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer ... -o app_san
 ASAN_OPTIONS=detect_leaks=1:strict_string_checks=1 ./app_san
 c++ -g -O1 -fsanitize=thread ... -o app_tsan &amp;&amp; ./app_tsan
@@ -120,34 +327,73 @@ c++ -g -O0 -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS ... -o app_dbg
 perf record -g ./app &amp;&amp; perf report</code></pre>
 <p>The three tells that identify the usual culprit: <strong><code>AddressSanitizer: heap-use-after-free</code> naming a <code>shared_ptr</code>/<code>unique_ptr</code> destructor</strong> means something kept a non-owning pointer past the owner&#x27;s lifetime; <strong>a crash only inside a range-<code>for</code> or after a <code>push_back</code></strong> is iterator or reference invalidation from a reallocation; <strong>TSan reporting a read/write pair on the same address from two threads</strong> means a missing lock or atomic — and a &quot;works on my machine, fails in CI&quot; flake in C++ is a race far more often than anything else.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>undefined reference to &#x27;Foo::bar()&#x27;</code></td><td>Definition missing, or a template/inline defined in a <code>.cpp</code></td><td>define it, or move it to the header as <code>inline</code>; check static-library link order</td></tr><tr><td><code>multiple definition of &#x27;Foo::bar()&#x27;; first defined here</code></td><td>A non-<code>inline</code> function or variable defined in a header</td><td><code>inline</code>/<code>constexpr</code>/<code>inline constexpr</code> for variables (C++17), or move to one TU</td></tr><tr><td><code>error: no matching function for call to &#x27;f(int)&#x27;</code> + <code>note: candidate:</code></td><td>No viable overload; the notes name why each failed</td><td>read the <code>note:</code> lines — the conversion that failed is the bug</td></tr><tr><td><code>error: passing &#x27;const Foo&#x27; as &#x27;this&#x27; argument discards qualifiers</code></td><td>Calling a non-const member on a const object</td><td>mark the method <code>const</code>, or stop taking the object by const ref</td></tr><tr><td><code>error: use of deleted function &#x27;unique_ptr(const unique_ptr&amp;)&#x27;</code></td><td>Copying something move-only</td><td><code>std::move</code> it, or take by reference</td></tr><tr><td><code>error: cannot convert &#x27;std::string&#x27; to &#x27;const char*&#x27;</code></td><td>Missing <code>.c_str()</code> (or <code>data()</code>)</td><td><code>s.c_str()</code> — and mind the pointer&#x27;s lifetime</td></tr><tr><td><code>error: &#x27;foo&#x27; is not a member of &#x27;std&#x27;</code></td><td>Missing <code>#include</code>, or the feature needs a newer <code>-std=</code></td><td>add the header; raise <code>-std=c++20</code>/<code>c++23</code></td></tr><tr><td><code>error: static assertion failed</code></td><td>A <code>static_assert</code> or a library constraint rejected the type</td><td>the message names the requirement; fix the type or the concept</td></tr><tr><td><code>error: invalid use of incomplete type &#x27;class Foo&#x27;</code></td><td>Only a forward declaration is visible</td><td>include the header that defines it</td></tr><tr><td><code>terminate called after throwing an instance of &#x27;std::runtime_error&#x27;</code> + <code>what():</code></td><td>An exception reached a <code>noexcept</code> boundary or was never caught</td><td><code>catch throw</code> in gdb; add a handler at the thread entry point</td></tr><tr><td><code>pure virtual method called</code> / <code>terminate called without an active exception</code></td><td>A virtual call during construction/destruction, or on a destroyed object</td><td>do not call virtuals in constructors; check lifetime</td></tr><tr><td><code>free(): invalid pointer</code> / <code>double free or corruption</code></td><td>Double delete, or a delete through the wrong base</td><td>virtual destructor; <code>unique_ptr</code>; ASan</td></tr><tr><td><code>Segmentation fault</code> with <code>stack-use-after-scope</code> in ASan</td><td>A reference/view outlived the object it viewed</td><td>return by value, or extend the owner&#x27;s lifetime</td></tr><tr><td><code>std::bad_alloc</code></td><td>Genuinely out of memory, or a huge size from an overflowed computation</td><td>check the size arithmetic before allocating; use <code>.at()</code>/bounds checks</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>undefined reference to &#x27;Foo::bar()&#x27;</code></td><td>definition missing, or a template/inline defined in a <code>.cpp</code></td><td>define it, or move it to the header as <code>inline</code>; check static-library link order</td></tr><tr><td><code>multiple definition of &#x27;Foo::bar()&#x27;; first defined here</code></td><td>a non-<code>inline</code> function or variable defined in a header</td><td><code>inline</code>/<code>constexpr</code>/<code>inline constexpr</code> for variables (C++17), or move to one TU</td></tr><tr><td><code>error: no matching function for call to &#x27;f(int)&#x27;</code> + <code>note: candidate:</code></td><td>no viable overload; the notes name why each failed</td><td>read the <code>note:</code> lines — the conversion that failed is the bug</td></tr><tr><td><code>error: passing &#x27;const Foo&#x27; as &#x27;this&#x27; argument discards qualifiers</code></td><td>calling a non-const member on a const object</td><td>mark the method <code>const</code>, or stop taking the object by const ref</td></tr><tr><td><code>error: cannot convert &#x27;std::string&#x27; to &#x27;const char*&#x27;</code></td><td>missing <code>.c_str()</code> (or <code>data()</code>)</td><td><code>s.c_str()</code> — and mind the pointer&#x27;s lifetime</td></tr><tr><td><code>error: &#x27;foo&#x27; is not a member of &#x27;std&#x27;</code></td><td>missing <code>#include</code>, or the feature needs a newer <code>-std=</code></td><td>add the header; raise <code>-std=c++20</code>/<code>c++23</code></td></tr><tr><td><code>terminate called after throwing an instance of &#x27;std::runtime_error&#x27;</code> + <code>what():</code></td><td>an exception reached a <code>noexcept</code> boundary or was never caught</td><td><code>catch throw</code> in gdb; add a handler at the thread entry point</td></tr><tr><td><code>std::bad_alloc</code></td><td>genuinely out of memory, or a huge size from an overflowed computation</td><td>check the size arithmetic before allocating; use <code>.at()</code>/bounds checks</td></tr><tr><td><code>undefined reference to std::__cxx11::basic_string...</code></td><td>libstdc++ dual-ABI mismatch between objects</td><td>build every dependency with the same <code>_GLIBCXX_USE_CXX11_ABI</code></td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
 <p>Cost in modern C++ is dominated by memory: cache misses from pointer-chasing (a <code>list</code>, a <code>map</code>, a <code>vector&lt;unique_ptr&lt;T&gt;&gt;</code>), allocation traffic, and copies. Virtual dispatch and templates are usually free by comparison — a virtual call is a couple of loads plus an indirect branch, which only matters in a per-element inner loop.</p>
 <p>Measure with <code>perf record -g</code> for the hot function, then <code>perf stat</code> to classify the bottleneck (front-end, LLC misses, branch misses) — the fix for a cache-bound loop is layout, the fix for a branch-bound loop is removing the branch. Use Google Benchmark with <code>DoNotOptimize</code> for micro-benchmarks; a benchmark without it measures the optimiser deleting your code.</p>
-<ol><li><strong>Algorithm and data structure.</strong> <code>unordered_map</code> instead of <code>map</code> when you do not need order; a flat sorted <code>vector</code> plus <code>lower_bound</code> beats both for small N and cache locality.</li><li><strong>Data layout.</strong> <code>vector&lt;T&gt;</code> of values, not <code>vector&lt;unique_ptr&lt;T&gt;&gt;</code>; struct-of-arrays when you scan one field over millions of rows. This is the biggest single win in most C++ code.</li><li><strong>Eliminate copies.</strong> <code>const&amp;</code> parameters, <code>reserve</code>, move into containers, return by value relying on RVO/NRVO, and <code>std::move</code> at the last use.</li><li><strong>Cut allocations.</strong> Arena/<code>std::pmr::monotonic_buffer_resource</code> for a request-scoped graph; a pool for fixed-size nodes; <code>small_vector</code>-style inline storage for the common small case.</li><li><strong>Avoid <code>shared_ptr</code> in hot paths.</strong> Its refcount is atomic; copying one is a locked read-modify-write and a cache-line bounce across cores. <code>unique_ptr</code> or a raw borrowed pointer is free.</li><li><strong><code>-O2</code> with <code>-flto</code>, then PGO.</strong> <code>-O3</code> mainly helps vectorisable loops and can hurt I-cache. <code>-fprofile-use</code> after a representative run often beats <code>-O3</code> on branchy code.</li><li><strong><code>std::string</code> and <code>std::function</code> costs.</strong> SSO covers short strings (about 15 chars on libstdc++, 22 on libc++); a <code>std::function</code> may allocate depending on its target and implementation, and invocation uses type-erased dispatch. A template parameter or function pointer may be faster in a hot path; benchmark the real workload.</li><li><strong>Batch I/O and avoid <code>std::endl</code>.</strong> A single flush at the end; <code>std::ios::sync_with_stdio(false)</code> if you must use iostreams at all.</li></ol>
-<p>The waste of time: rewriting a hot loop with manual <code>SIMD</code> intrinsics, or reaching for <code>-Ofast</code>/<code>-ffast-math</code>, before <code>perf</code> shows the loop is compute-bound. On typical C++ business logic the loop is memory-bound, the intrinsics change nothing, and <code>-ffast-math</code> silently breaks NaN comparisons and reproducibility. Equally wasted: <code>reserve()</code> on a vector that is built once and never grown again.</p>
+<ol><li><strong>Algorithm and data structure.</strong> <code>unordered_map</code> instead of <code>map</code> when you do not need order; a flat sorted <code>vector</code> plus <code>lower_bound</code> beats both for small N and cache locality.</li><li><strong>Data layout.</strong> <code>vector&lt;T&gt;</code> of values, not <code>vector&lt;unique_ptr&lt;T&gt;&gt;</code>; struct-of-arrays when you scan one field over millions of rows. This is the biggest single win in most C++ code.</li><li><strong>Cut allocations.</strong> Arena/<code>std::pmr::monotonic_buffer_resource</code> for a request-scoped graph; a pool for fixed-size nodes; <code>small_vector</code>-style inline storage for the common small case.</li></ol>
+<p>Compile time is the other performance axis, and on a large codebase it is the one people actually feel. <code>-ftime-trace</code> (Clang) writes a JSON profile you can open in <code>chrome://tracing</code> and shows which headers cost the most; precompiled headers, <code>extern template</code>, forward declarations in headers, and a unity build for CI all cut wall time. The waste is turning on <code>-O3</code> everywhere to feel faster: it costs compile time and often slows the binary by increasing code size.</p>
+<p>The waste of time: rewriting a hot loop with manual SIMD intrinsics, or reaching for <code>-Ofast</code>/<code>-ffast-math</code>, before <code>perf</code> shows the loop is compute-bound. On typical C++ business logic the loop is memory-bound, the intrinsics change nothing, and <code>-ffast-math</code> silently breaks NaN comparisons and reproducibility.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong>Use after free through raw or non-owning pointers.</strong> The most exploited C++ memory bug: a freed object reallocated with attacker-controlled data. Fix: <code>unique_ptr</code>/<code>shared_ptr</code> ownership, no borrowed pointer stored past the owner&#x27;s scope, ASan in CI.</li><li><strong>Out-of-bounds writes from unchecked indices.</strong> <code>operator[]</code> does not check. Fix: <code>.at()</code> at any boundary fed by input, <code>_GLIBCXX_ASSERTIONS</code> in test builds, and validate indices against <code>size()</code> before use.</li><li><strong>Integer overflow in size and length computations.</strong> <code>count * sizeof(T)</code> wrapping produces a small allocation and a large write. Fix: check against <code>SIZE_MAX</code>/<code>max_size()</code> before allocating; use <code>std::span</code> with a checked size.</li><li><strong>Iterator invalidation turned into memory corruption.</strong> Erasing while iterating, or holding a reference into a vector across an insert. Fix: <code>std::erase_if</code>, index loops, or a container with stable references (<code>std::list</code>, <code>std::map</code>) when that guarantee is needed.</li><li><strong>Format string and injection through <code>printf</code>-style APIs.</strong> <code>printf(user_input)</code>. Fix: <code>std::format</code>/<code>fmt</code>, or <code>printf(&quot;%s&quot;, user_input)</code>; enable <code>-Wformat-security</code>.</li><li><strong>Untrusted deserialisation.</strong> <code>boost::serialization</code>, raw <code>memcpy</code> of a struct off the wire, or a length-prefixed <code>read</code> into a fixed buffer. Fix: validate every length and tag before use, prefer a schema-checked format, never <code>reinterpret_cast</code> untrusted bytes into a struct.</li><li><strong>Secrets left in memory and in core dumps.</strong> Keys in a <code>std::string</code> are copied on growth and left in freed memory. Fix: a wipe-on-destruct buffer (<code>explicit_bzero</code>/<code>SecureZeroMemory</code>), disable core dumps, never log the buffer.</li><li><strong><code>reinterpret_cast</code> across unrelated types and strict aliasing.</strong> Not just a security bug but an exploitable miscompile. Fix: <code>std::bit_cast</code> (C++20) or <code>memcpy</code> between representations.</li></ul>
+<ul><li><strong>Use after free through raw or non-owning pointers.</strong> The most exploited C++ memory bug: a freed object reallocated with attacker-controlled data. Fix: <code>unique_ptr</code>/<code>shared_ptr</code> ownership, no borrowed pointer stored past the owner&#x27;s scope, ASan in CI.</li><li><strong>Out-of-bounds writes from unchecked indices.</strong> <code>operator[]</code> does not check. Fix: <code>.at()</code> at any boundary fed by input, <code>_GLIBCXX_ASSERTIONS</code> in test builds, and validate indices against <code>size()</code> before use.</li><li><strong>Format string and injection through <code>printf</code>-style APIs.</strong> <code>printf(user_input)</code>. Fix: <code>std::format</code>/<code>fmt</code>, or <code>printf(&quot;%s&quot;, user_input)</code>; enable <code>-Wformat-security</code>.</li><li><strong>Untrusted deserialisation.</strong> <code>boost::serialization</code>, raw <code>memcpy</code> of a struct off the wire, or a length-prefixed <code>read</code> into a fixed buffer. Fix: validate every length and tag before use, prefer a schema-checked format, never <code>reinterpret_cast</code> untrusted bytes into a struct.</li><li><strong><code>reinterpret_cast</code> across unrelated types and strict aliasing.</strong> Not just a security bug but an exploitable miscompile. Fix: <code>std::bit_cast</code> (C++20) or <code>memcpy</code> between representations.</li></ul>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>A test framework is a dependency, not a language feature, so choose on build cost: doctest and Catch2 are header-only and add seconds to a clean build; GoogleTest gives you mocking and death tests and is what most large codebases standardise on. Whichever you pick, register with CTest so one command runs everything and CI does not need to know the binary names.</p>
+<pre><code># tests/CMakeLists.txt — GoogleTest through FetchContent, no submodule
+include(FetchContent)
+FetchContent_Declare(googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG        v1.15.2)          # pin a tag; check the current release
+set(gtest_force_shared_crt ON CACHE BOOL &quot;&quot; FORCE)
+FetchContent_MakeAvailable(googletest)
+
+add_executable(words_gtest words_gtest.cpp)
+target_link_libraries(words_gtest PRIVATE project_words GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(words_gtest)     # registers each TEST() with ctest individually</code></pre>
+<p><code>gtest_discover_tests</code> is worth the extra call over <code>add_test</code>: it enumerates the individual test cases at build time, so <code>ctest -R WordCount.SplitsPunctuation</code> works and a failing case is reported by name rather than as &quot;one test binary failed&quot;.</p>
+<p>The CI matrix that catches the bugs unit tests cannot: two compilers, two standards, and a sanitizer job.</p>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+        std: [17, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update &amp;&amp; sudo apt-get install -y ninja-build
+      - run: &gt;
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DCMAKE_CXX_STANDARD=${{ matrix.std }}
+          -DCMAKE_CXX_FLAGS=&quot;-fsanitize=address,undefined -fno-omit-frame-pointer&quot;
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure</code></pre>
+<h2 id="ecosystem-and-libraries">Ecosystem and libraries</h2>
+<ul><li><strong><code>fmt</code></strong> — the reference implementation <code>std::format</code> was based on. Use it on any toolchain without <code>&lt;format&gt;</code>, and as a faster replacement for iostreams.</li><li><strong><code>spdlog</code></strong> — logging built on <code>fmt</code>. Header-only or compiled.</li><li><strong>Boost</strong> — the largest collection, and the source of much of the standard library: <code>Asio</code> (networking, and the model for <code>std::execution</code>), <code>Beast</code> (HTTP/WebSocket), <code>Filesystem</code>, <code>ProgramOptions</code>, <code>MultiPrecision</code>, <code>Intrusive</code>. Pull individual libraries rather than all of it.</li><li><strong>Abseil</strong> — Google&#x27;s base library: <code>absl::flat_hash_map</code>, <code>StatusOr</code>, string utilities, and the container types <code>std::flat_map</code> was modelled on.</li><li><strong><code>protobuf</code> / <code>flatbuffers</code> / <code>Cap&#x27;n Proto</code></strong> — schema-checked serialisation, which is the answer to most &quot;untrusted deserialisation&quot; defects.</li><li><strong><code>Catch2</code> / <code>doctest</code> / <code>GoogleTest</code> / <code>Google Benchmark</code></strong> — the testing and measurement layer.</li></ul>
+<p>The one dependency decision that ages badly is adopting a framework whose build system is its own world (older Boost.Build setups, some game engines). Every extra build system in a tree is one more thing CI has to reproduce exactly.</p>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>No raw <code>new</code>/<code>delete</code>; every resource&#x27;s lifetime is expressed by a type (<code>unique_ptr</code>, <code>shared_ptr</code>, container, RAII wrapper).</li><li>No function returns a reference, <code>string_view</code> or <code>span</code> to something it does not own.</li><li>Every polymorphic base has a <code>virtual</code> destructor, and every override says <code>override</code>.</li><li>Rule of Zero or Rule of Five applied consistently — no class with a destructor and a defaulted copy.</li><li>Every container is <code>reserve</code>d where the size is known, and no iterator or reference survives a mutation of its container.</li><li>No <code>using namespace std;</code> in a header; headers are self-contained and include what they use.</li><li>All parameters that are only read are <code>const&amp;</code>; all fallible returns are <code>[[nodiscard]]</code>.</li><li>Destructors are <code>noexcept</code> and cannot throw; no exception crosses a C ABI boundary.</li><li>No virtual calls from constructors or destructors.</li><li>Size and index arithmetic is checked before it reaches an allocation, and <code>.at()</code> guards input-derived indices.</li><li>Builds clean under <code>-Wall -Wextra -Wconversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Werror</code>; CI runs ASan+UBSan, plus TSan on the threaded tests.</li><li><code>shared_ptr</code> appears only where ownership is genuinely shared; back edges are <code>weak_ptr</code>.</li></ol>
+<ol><li>No raw <code>new</code>/<code>delete</code>; every resource&#x27;s lifetime is expressed by a type (<code>unique_ptr</code>, <code>shared_ptr</code>, container, RAII wrapper).</li><li>No function returns a reference, <code>string_view</code> or <code>span</code> to something it does not own.</li><li>Every polymorphic base has a <code>virtual</code> destructor, and every override says <code>override</code>.</li><li>Rule of Zero or Rule of Five applied consistently — no class with a destructor and a defaulted copy.</li><li>Every container is <code>reserve</code>d where the size is known, and no iterator or reference survives a mutation of its container.</li><li>No <code>using namespace std;</code> in a header; headers are self-contained and include what they use.</li><li>All parameters that are only read are <code>const&amp;</code>; all fallible returns are <code>[[nodiscard]]</code>.</li><li>Destructors are <code>noexcept</code> and cannot throw; no exception crosses a C ABI boundary.</li><li>No virtual calls from constructors or destructors.</li><li>Size and index arithmetic is checked before it reaches an allocation, and <code>.at()</code> guards input-derived indices.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://isocpp.org/std/the-Standard">ISO C++ standard status — current published standard</a></li><li><a href="https://www9.open-std.org/JTC1/SC22/WG21/docs/papers/2026/n5071.html">WG21 2026-12-15 editors’ report N5071 — C++26 DIS status</a></li><li><a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/">WG21 papers and working drafts</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<p>The release and standard statements in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
+<ul><li><a href="https://isocpp.org/std/the-Standard">ISO C++ — the Standard, and which revision is current</a></li><li><a href="https://eel.is/c++draft/">Working draft of the C++ standard (current sources)</a></li><li><a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/">WG21 papers and meeting index</a></li><li><a href="https://cmake.org/documentation/">CMake documentation — presets, targets and <code>target_*</code> commands</a></li><li><a href="https://clang.llvm.org/docs/">Clang documentation — sanitizers, <code>clang-tidy</code>, <code>clang-format</code></a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#build-abi-and-linking">Build, ABI and linking</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#undefined-behaviour">Undefined behaviour</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="csharp-dotnet.html">← C# / .NET</a><a class="next" href="clojure.html">Clojure →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="csharp-dotnet.html">← C# / .NET</a><a class="next" href="clojure.html">Clojure →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

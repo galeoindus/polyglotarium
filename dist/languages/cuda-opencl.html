@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CUDA / OpenCL · Polyglotarium</title>
-<meta name="description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="CUDA / OpenCL · Polyglotarium">
-<meta property="og:description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,23 +33,38 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>CUDA / OpenCL</span></nav>
   <h1>CUDA / OpenCL</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/cuda-opencl.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cuda-opencl.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">15 sections · <code>references/languages/cuda-opencl.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cuda-opencl.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>SIMT data-parallel; CUDA is C++ with <code>__global__</code>/<code>__device__</code> qualifiers, OpenCL is C99 with address-space qualifiers — both statically typed, no GC</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>CUDA runtime + driver API on the device; OpenCL ICD loader + vendor driver, kernels shipped as PTX/cubin or SPIR-V</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CUDA Toolkit <code>nvcc</code> + CMake (<code>project(x LANGUAGES CUDA)</code>); OpenCL: <code>-lOpenCL</code> and an ICD loader, or SYCL/oneAPI</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None native — GoogleTest + CTest, plus a CPU reference implementation to diff against</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>nvcc -Xptxas -v</code> (registers, spills, shared memory), <code>compute-sanitizer</code>, <code>clang-tidy</code> on host code</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> — no kernel-aware formatter exists</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>cuda-gdb</code> for device code; <code>compute-sanitizer</code>; <code>oclgrind</code> and host <code>gdb</code> for OpenCL</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>ncu</code> (Nsight Compute, per-kernel) and <code>nsys</code> (Nsight Systems, timeline)</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>SIMT data-parallel; CUDA is C++ with <code>__global__</code>/<code>__device__</code>/<code>__shared__</code> qualifiers, OpenCL is C99 with address-space qualifiers (<code>__global</code>, <code>__local</code>, <code>__private</code>); both statically typed, neither has a GC or exceptions on the device</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. CUDA runtime API (or the lower-level driver API) plus the kernel driver; OpenCL is an ICD loader (<code>libOpenCL.so</code>) dispatching to a vendor driver. Kernels ship as PTX (JIT-compiled by the driver), SASS/cubin, or SPIR-V</p></strong></div><div class="poster-cell"><span>Hardware prerequisite</span><strong><p>An actual GPU and a matching driver. CUDA needs an NVIDIA device of the right compute capability; there is no CPU fallback. OpenCL can fall back to POCL or <code>oclgrind</code> on a CPU, which is how most CI runs it</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CUDA Toolkit (<code>nvcc</code>, cuBLAS, CUB, Thrust) driven by CMake with <code>LANGUAGES CUDA</code>; OpenCL needs only headers plus <code>-lOpenCL</code>, or SYCL via oneAPI DPC++ / AdaptiveCpp</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None native — GoogleTest or Catch2 registered with CTest, plus a CPU reference implementation to diff against</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>nvcc -Xptxas -v</code> for register/spill/shared-memory counts, <code>compute-sanitizer</code> for memory and races, <code>clang-tidy</code> on host code only</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> — no kernel-aware formatter exists; <code>.cu</code> files are usually formatted with the C++ style plus <code>KernelDefinition</code> rules</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>cuda-gdb</code> for device code; <code>compute-sanitizer</code> for faults; <code>oclgrind</code> for OpenCL device simulation; host <code>gdb</code> for the API-call sequence</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>ncu</code> (Nsight Compute, per-kernel, one launch at a time) and <code>nsys</code> (Nsight Systems, whole-application timeline)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>CUDA Toolkit ships several minor releases a year with a major roughly annually; the OpenCL spec is at 3.0 (last major revision 2020) with vendor extensions doing the interesting work — check the current release for both</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Dense linear algebra, deep-learning kernels and inference, image and signal processing, molecular dynamics and CFD, ray tracing, video encode/decode, cryptography</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>You are programming a machine with thousands of lanes that execute one instruction stream in groups — a warp of 32 on NVIDIA, a wavefront of 32 or 64 on AMD — so divergence inside the group serialises and costs you the whole group&#x27;s time. Memory is a hierarchy with costs that differ by two orders of magnitude: registers, local memory (which is really spills into DRAM), shared memory per block, L2, global memory, and host memory across PCIe. Nothing is protected: an out-of-bounds write in a kernel corrupts another allocation or faults the context, and kernel launches are asynchronous, so errors surface at a later API call rather than at the launch. There is no stack you can unwind and no exception mechanism in device code — correctness work is bounds checks, barriers, and a CPU reference to diff against. It is used today for dense linear algebra, deep-learning kernels, image and signal processing, simulation, and any inner loop that maps to element-wise or reduction patterns.</p>
+<p>You are programming a machine with thousands of lanes that execute one instruction stream in groups — a warp of 32 on NVIDIA, a wavefront of 32 or 64 on AMD — so divergence inside the group serialises and costs the whole group&#x27;s time. Memory is a hierarchy with costs two orders of magnitude apart: registers, local memory (which is really spills into DRAM), shared memory per block, L2, global memory, and host memory across PCIe. Nothing is protected: an out-of-bounds write in a kernel corrupts another allocation or faults the context, and kernel launches are asynchronous, so errors surface at a later API call rather than at the launch. There is no stack you can unwind and no exception mechanism in device code — correctness work is bounds checks, barriers, and a CPU reference to diff against.</p>
+<p>The part nobody says out loud: <strong>you need a GPU and a driver, and neither is optional.</strong> A CUDA binary without a matching NVIDIA device fails at <code>cudaSetDevice</code> with <code>cudaErrorNoDevice</code> or <code>cudaErrorInsufficientDriver</code>; a kernel built for the wrong compute capability fails at launch with <code>no kernel image is available</code>. OpenCL at least degrades — POCL and <code>oclgrind</code> provide a CPU device, which is what makes OpenCL testable in CI and CUDA mostly not.</p>
+<p>And the other thing nobody says: <strong>the kernel is a small fraction of the code.</strong> A working GPU program is mostly host code — allocate, copy in, launch, synchronise, copy out, free, check every return code — plus build plumbing, a CPU reference path, and a fallback for machines with no device. Budget accordingly: for a first kernel, expect 200 lines of host code around 20 lines of kernel.</p>
+<p>It is used today for dense linear algebra, deep-learning kernels, image and signal processing, simulation, and any inner loop that maps to element-wise or reduction patterns. Reach for it when the arithmetic intensity is high enough to pay for the data movement; if the kernel is a single pass over data with one multiply per byte, you are writing a memcpy and the GPU will not save you.</p>
+<h2 id="what-you-actually-need-installed">What you actually need installed</h2>
+<p>Four separate things, and a version mismatch between any two of them is the most common &quot;it does not work&quot; report:</p>
+<ol><li><strong>A GPU.</strong> NVIDIA compute capability 7.0 (Volta) or newer for anything current; 5.x and 6.x are dropped from recent toolkits. <code>nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv</code> tells you what you have.</li><li><strong>A driver.</strong> <code>nvidia-smi</code> prints a &quot;CUDA Version&quot; in its header — that is the maximum CUDA runtime the <em>driver</em> supports, not the toolkit you installed. A toolkit newer than that ceiling fails at runtime. <code>cuda-compat</code> (the forward-compatibility package) raises the ceiling on datacentre drivers; it is not available for GeForce.</li><li><strong>The toolkit.</strong> <code>nvcc</code>, the headers, <code>cuda-gdb</code>, <code>compute-sanitizer</code>, cuBLAS/cuFFT/cuRAND, CUB and Thrust (the last two are header-only and ship inside the toolkit).</li><li><strong>The host compiler.</strong> <code>nvcc</code> delegates host code to <code>gcc</code>/<code>clang</code>/<code>msvc</code>, and each toolkit supports a specific range. A too-new <code>gcc</code> gives <code>#error -- unsupported GNU version! gcc versions later than 13 are not supported</code>. Pin the compiler or use <code>-allow-unsupported-compiler</code> only as a temporary workaround.</li></ol>
+<p>For OpenCL the stack is thinner but equally real: the ICD loader (<code>ocl-icd-libopencl1</code> on Debian/Ubuntu), one or more vendor ICDs registered in <code>/etc/OpenCL/vendors/*.icd</code>, and headers. <code>clinfo</code> lists what the loader can actually see — if it prints nothing, the loader is installed and no driver is, which is a different failure from &quot;OpenCL is missing&quot;.</p>
+<pre><code>nvidia-smi                                   # driver + CUDA ceiling + running processes
+nvidia-smi topo -m                           # NVLink/PCIe topology, matters for multi-GPU
+nvcc --version                               # toolkit version and the host compiler it uses
+clinfo | head -40                            # OpenCL platforms, devices, versions
+clinfo --list                                # one line per device, fastest sanity check
+ls /etc/OpenCL/vendors/                      # installed ICDs</code></pre>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>CMakeLists.txt              project(x LANGUAGES CXX CUDA), CMAKE_CUDA_ARCHITECTURES
 src/main.cu                 host entry point — .cu is what nvcc compiles
 src/kernels/reduce.cu       kernel definitions
 src/kernels/reduce.cuh      __global__ declarations, shared by host and device code
 src/host/allocator.cpp      plain C++ host code, compiled by the host compiler
+src/host/reference.cpp      CPU implementation used by every test
 include/cuda_check.h        CUDA_CHECK macro wrapping every API call
 tests/reduce_test.cu        GoogleTest, registered with CTest
 bench/                      standalone timing harness, one binary per kernel
 data/                       small fixed inputs, so tests are reproducible</code></pre>
-<p>Beginners put kernels in <code>.cpp</code> files, which the host compiler then rejects with &quot;<code>__global__</code> function cannot be called from host&quot; or a link error — <code>nvcc</code> only treats <code>.cu</code> as device code. Second slip: leaving <code>CMAKE_CUDA_ARCHITECTURES</code> unset, so the binary targets a default architecture and dies at runtime with &quot;no kernel image is available&quot;. Third: declaring a <code>__global__</code> function in a header included from a <code>.cpp</code> without separable compilation (<code>CUDA_SEPARABLE_COMPILATION ON</code>), which links fine on one machine and fails on the next.</p>
+<p>Beginners put kernels in <code>.cpp</code> files, which the host compiler then rejects with &quot;<code>__global__</code> function cannot be called from host&quot; or a link error — <code>nvcc</code> only treats <code>.cu</code> as device code. Second slip: leaving <code>CMAKE_CUDA_ARCHITECTURES</code> unset, so the binary targets a default architecture and dies at runtime with &quot;no kernel image is available&quot;. Third: declaring a <code>__global__</code> function in a header included from a <code>.cpp</code> without separable compilation (<code>CUDA_SEPARABLE_COMPILATION ON</code>), which links fine on one machine and fails on the next. Fourth: no CPU reference path, so the only test is &quot;does it run&quot;, which passes on every race and half the bounds bugs.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create a project (there is no scaffolder; this is the whole setup)
 mkdir -p src/kernels src/host include tests &amp;&amp; touch src/main.cu
@@ -62,10 +78,10 @@ nvcc -g -G -lineinfo -o app_debug src/main.cu src/kernels/reduce.cu
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=80
 cmake --build build -j
 
-# install dependencies: the toolkit itself, plus the maths libraries
-sudo apt install nvidia-cuda-toolkit      # or the runfile / conda cuda-toolkit
+# the toolkit itself; cuBLAS, cuFFT, cuRAND, CUB and Thrust ship with it, CUTLASS is header-only
+sudo apt install nvidia-cuda-toolkit      # distro package, often older than the runfile
+sh cuda_&lt;version&gt;_linux.run --silent --toolkit   # or the official runfile
 nvcc --version &amp;&amp; nvidia-smi
-# cuBLAS, cuFFT, cuRAND, CUB and Thrust ship with the toolkit; CUTLASS is header-only
 
 # run
 ./app --n 1048576
@@ -95,55 +111,226 @@ ncu --set full -k reduce_kernel ./app
 nsys profile -o prof ./app &amp;&amp; nsys stats prof.nsys-rep</code></pre>
 <pre><code>cmake_minimum_required(VERSION 3.24)
 project(app LANGUAGES CXX CUDA)
-set(CMAKE_CUDA_ARCHITECTURES 80)
+set(CMAKE_CUDA_ARCHITECTURES 80)      # or &quot;80;86;89&quot; for a shippable binary
 set(CMAKE_CUDA_STANDARD 17)
+find_package(CUDAToolkit REQUIRED)
+
 add_executable(app src/main.cu src/kernels/reduce.cu)
 set_target_properties(app PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
-find_package(CUDAToolkit REQUIRED)
-target_link_libraries(app PRIVATE CUDA::cudart CUDA::cublas)</code></pre>
+target_link_libraries(app PRIVATE CUDA::cudart CUDA::cublas)
+
+enable_testing()
+add_executable(reduce_test tests/reduce_test.cu)
+target_link_libraries(reduce_test PRIVATE CUDA::cudart GTest::gtest_main)
+add_test(NAME reduce COMMAND reduce_test)</code></pre>
 <pre><code># OpenCL: no build system of its own, the ICD loader is the only link dependency
 clinfo                                        # devices, versions, limits
 gcc -O2 -DCL_TARGET_OPENCL_VERSION=300 -o ocl ocl.c -lOpenCL
 oclgrind ./ocl                                # software device with bounds/race/uninit checks
+pocl                                          # a CPU OpenCL implementation, if you need one
 clpeak                                        # achievable bandwidth and FLOPs</code></pre>
+<h2 id="a-complete-kernel-and-its-host-code">A complete kernel and its host code</h2>
+<p>The whole shape of a GPU program in one file: a grid-stride reduction, checked API calls, and a host main that is longer than the kernel.</p>
+<pre><code>// src/kernels/reduce.cu
+#include &lt;cuda_runtime.h&gt;
+
+__inline__ __device__ float warp_reduce_sum(float v)
+{
+    for (int offset = 16; offset &gt; 0; offset &gt;&gt;= 1)
+        v += __shfl_down_sync(0xffffffffu, v, offset);
+    return v;
+}
+
+__global__ void reduce_kernel(const float* __restrict__ in,
+                              float* __restrict__ out,
+                              int n)
+{
+    float acc = 0.0f;
+    for (int i = blockIdx.x * blockDim.x + threadIdx.x; i &lt; n;
+         i += blockDim.x * gridDim.x)
+        acc += in[i];
+
+    __shared__ float warp_sums[32];
+    acc = warp_reduce_sum(acc);
+
+    const int lane = threadIdx.x &amp; 31;
+    const int warp = threadIdx.x &gt;&gt; 5;
+    if (lane == 0) warp_sums[warp] = acc;
+    __syncthreads();
+
+    const int nwarps = (blockDim.x + 31) &gt;&gt; 5;
+    acc = (threadIdx.x &lt; nwarps) ? warp_sums[threadIdx.x] : 0.0f;
+    if (warp == 0) {
+        acc = warp_reduce_sum(acc);
+        if (threadIdx.x == 0) atomicAdd(out, acc);
+    }
+}</code></pre>
+<pre><code>// src/main.cu
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+#include &lt;cuda_runtime.h&gt;
+
+#define CUDA_CHECK(expr)                                                      \
+    do {                                                                      \
+        cudaError_t err_ = (expr);                                            \
+        if (err_ != cudaSuccess) {                                            \
+            std::fprintf(stderr, &quot;%s:%d  %s -&gt; %s\n&quot;, __FILE__, __LINE__,     \
+                         #expr, cudaGetErrorString(err_));                    \
+            std::exit(EXIT_FAILURE);                                          \
+        }                                                                     \
+    } while (0)
+
+__global__ void reduce_kernel(const float*, float*, int);
+
+int main(int argc, char** argv)
+{
+    const int n = (argc &gt; 1) ? std::atoi(argv[1]) : (1 &lt;&lt; 20);
+    std::vector&lt;float&gt; host(n, 1.0f);
+
+    float* d_in = nullptr;
+    float* d_sum = nullptr;
+    CUDA_CHECK(cudaMalloc(&amp;d_in, (size_t)n * sizeof(float)));
+    CUDA_CHECK(cudaMalloc(&amp;d_sum, sizeof(float)));
+    CUDA_CHECK(cudaMemset(d_sum, 0, sizeof(float)));
+    CUDA_CHECK(cudaMemcpy(d_in, host.data(), (size_t)n * sizeof(float),
+                          cudaMemcpyHostToDevice));
+
+    const int block = 256;
+    int grid = (n + block - 1) / block;
+    if (grid &gt; 1024) grid = 1024;
+
+    reduce_kernel&lt;&lt;&lt;grid, block&gt;&gt;&gt;(d_in, d_sum, n);
+    CUDA_CHECK(cudaGetLastError());          // catches launch-config errors only
+    CUDA_CHECK(cudaDeviceSynchronize());     // catches everything else
+
+    float sum = 0.0f;
+    CUDA_CHECK(cudaMemcpy(&amp;sum, d_sum, sizeof(float), cudaMemcpyDeviceToHost));
+    std::printf(&quot;n=%d sum=%.1f expected=%.1f\n&quot;, n, sum, (double)n);
+
+    CUDA_CHECK(cudaFree(d_sum));
+    CUDA_CHECK(cudaFree(d_in));
+    return 0;
+}</code></pre>
+<p>Two things to notice, because they are the whole discipline: <code>cudaGetLastError()</code> immediately after the launch, and <code>cudaDeviceSynchronize()</code> before reading the result. Drop either and a broken kernel reports success and prints garbage.</p>
+<p>The OpenCL equivalent has the same skeleton with more ceremony — platform, device, context, queue, program, kernel, buffers, NDRange:</p>
+<pre><code>#define CL_TARGET_OPENCL_VERSION 300
+#include &lt;CL/cl.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define CL_CHECK(expr)                                                        \
+    do {                                                                      \
+        cl_int err_ = (expr);                                                 \
+        if (err_ != CL_SUCCESS) {                                             \
+            fprintf(stderr, &quot;%s:%d  %s -&gt; %d\n&quot;, __FILE__, __LINE__, #expr,   \
+                    (int)err_);                                               \
+            exit(EXIT_FAILURE);                                               \
+        }                                                                     \
+    } while (0)
+
+static const char* src =
+    &quot;__kernel void axpy(const float a, __global const float* x,\n&quot;
+    &quot;                   __global float* y, const int n) {\n&quot;
+    &quot;    int i = get_global_id(0);\n&quot;
+    &quot;    if (i &lt; n) y[i] = a * x[i] + y[i];\n&quot;
+    &quot;}\n&quot;;
+
+int main(void)
+{
+    const int n = 1 &lt;&lt; 20;
+    float *hx = malloc((size_t)n * sizeof(float));
+    float *hy = malloc((size_t)n * sizeof(float));
+    for (int i = 0; i &lt; n; ++i) { hx[i] = 1.0f; hy[i] = 2.0f; }
+
+    cl_platform_id plat;
+    cl_device_id dev;
+    CL_CHECK(clGetPlatformIDs(1, &amp;plat, NULL));
+    CL_CHECK(clGetDeviceIDs(plat, CL_DEVICE_TYPE_GPU, 1, &amp;dev, NULL));
+
+    cl_int err;
+    cl_context ctx = clCreateContext(NULL, 1, &amp;dev, NULL, NULL, &amp;err);
+    CL_CHECK(err);
+    cl_command_queue q = clCreateCommandQueueWithProperties(ctx, dev, NULL, &amp;err);
+    CL_CHECK(err);
+
+    cl_program prog = clCreateProgramWithSource(ctx, 1, &amp;src, NULL, &amp;err);
+    CL_CHECK(err);
+    if (clBuildProgram(prog, 1, &amp;dev, &quot;-cl-std=CL3.0&quot;, NULL, NULL) != CL_SUCCESS) {
+        char log[8192];
+        clGetProgramBuildInfo(prog, dev, CL_PROGRAM_BUILD_LOG, sizeof log, log, NULL);
+        fprintf(stderr, &quot;build failed:\n%s\n&quot;, log);
+        return EXIT_FAILURE;
+    }
+
+    cl_kernel k = clCreateKernel(prog, &quot;axpy&quot;, &amp;err);
+    CL_CHECK(err);
+
+    cl_mem dx = clCreateBuffer(ctx, CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR,
+                               (size_t)n * sizeof(float), hx, &amp;err);
+    CL_CHECK(err);
+    cl_mem dy = clCreateBuffer(ctx, CL_MEM_READ_WRITE | CL_MEM_COPY_HOST_PTR,
+                               (size_t)n * sizeof(float), hy, &amp;err);
+    CL_CHECK(err);
+
+    const float a = 3.0f;
+    CL_CHECK(clSetKernelArg(k, 0, sizeof a, &amp;a));
+    CL_CHECK(clSetKernelArg(k, 1, sizeof dx, &amp;dx));
+    CL_CHECK(clSetKernelArg(k, 2, sizeof dy, &amp;dy));
+    CL_CHECK(clSetKernelArg(k, 3, sizeof n, &amp;n));
+
+    const size_t local = 256;
+    size_t global = ((size_t)n + local - 1) / local * local;   // pad up
+    CL_CHECK(clEnqueueNDRangeKernel(q, k, 1, NULL, &amp;global, &amp;local, 0, NULL, NULL));
+    CL_CHECK(clEnqueueReadBuffer(q, dy, CL_TRUE, 0, (size_t)n * sizeof(float), hy,
+                                 0, NULL, NULL));
+
+    printf(&quot;y[0]=%.1f expected=5.0\n&quot;, hy[0]);
+    return EXIT_SUCCESS;
+}</code></pre>
+<p>The <code>if (i &lt; n)</code> guard exists because <code>global</code> is padded up to a multiple of <code>local</code>; without the pad, OpenCL 1.2 rejects the launch outright with <code>CL_INVALID_WORK_GROUP_SIZE</code>.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Write the grid-stride loop, not a fixed launch.</strong> <code>for (int i = blockIdx.x*blockDim.x + threadIdx.x; i &lt; n; i += blockDim.x*gridDim.x)</code> makes the kernel correct for any <code>n</code> and any grid, and lets one binary scale across GPUs.</li><li><strong>Bounds-check <code>i &lt; n</code> even when you launched an exact multiple.</strong> Blocks are not guaranteed to run in any order and a later refactor will change the launch maths; the check is one instruction.</li><li><strong>Mark pointers <code>__restrict__</code> and inputs <code>const</code>.</strong> It is what lets the compiler keep values in registers and issue non-blocking loads instead of reloading after every store.</li><li><strong>Pad shared-memory tiles.</strong> A <code>[32][32]</code> tile has every row starting in the same bank; <code>[32][33]</code> removes the 32-way conflict for a few hundred wasted bytes.</li><li><strong>Reduce to one atomic per block, not one per thread.</strong> Thread-local accumulation, warp shuffle, shared-memory tree, then a single <code>atomicAdd</code> — otherwise the atomic serialises the whole kernel.</li><li><strong>Use <code>__shfl_down_sync</code> for the last five reduction steps.</strong> Warp shuffles need no shared memory and no barrier, which removes two <code>__syncthreads()</code> from every block.</li><li><strong>Wrap every API call in a check macro.</strong> <code>cudaGetLastError()</code> after each launch, <code>CUDA_CHECK(cudaMemcpy(...))</code> for each call — an unchecked return turns a clear error into a wrong number three functions later.</li><li><strong>Keep <code>__syncthreads()</code> at uniform control flow.</strong> A barrier inside a branch that only some threads reach is undefined behaviour on Volta and later, not a benign no-op.</li><li><strong>Choose the block size with <code>cudaOccupancyMaxActiveBlocksPerMultiprocessor</code>.</strong> 128-256 threads is a starting point; the API tells you what your register and shared-memory usage actually allows.</li><li><strong>Cap registers with <code>__launch_bounds__</code> when occupancy matters more than ILP</strong>, and check <code>-Xptxas -v</code> for spill stores afterwards.</li><li><strong>Use vector loads (<code>float4</code>, <code>int4</code>) when the data is 16-byte aligned</strong>, and make sure the alignment is guaranteed by the allocator, not hoped for.</li><li><strong>In OpenCL, size the local workgroup at compile time</strong> with <code>reqd_work_group_size</code> and pad the global size up to a multiple, because OpenCL 1.2 rejects a non-uniform NDRange with <code>CL_INVALID_WORK_GROUP_SIZE</code>.</li></ul>
+<ul><li><strong>Write the grid-stride loop, not a fixed launch.</strong> <code>for (int i = blockIdx.x*blockDim.x + threadIdx.x; i &lt; n; i += blockDim.x*gridDim.x)</code> makes the kernel correct for any <code>n</code> and any grid, and lets one binary scale across GPUs.</li><li><strong>Bounds-check <code>i &lt; n</code> even when you launched an exact multiple.</strong> Blocks are not guaranteed to run in any order and a later refactor will change the launch maths; the check is one instruction.</li><li><strong>Mark pointers <code>__restrict__</code> and inputs <code>const</code>.</strong> It is what lets the compiler keep values in registers and issue non-blocking loads instead of reloading after every store.</li><li><strong>Pad shared-memory tiles.</strong> A <code>[32][32]</code> tile has every row starting in the same bank; <code>[32][33]</code> removes the 32-way conflict for a few hundred wasted bytes.</li><li><strong>Reduce to one atomic per block, not one per thread.</strong> Thread-local accumulation, warp shuffle, shared-memory tree, then a single <code>atomicAdd</code> — otherwise the atomic serialises the whole kernel.</li><li><strong>Use <code>__shfl_down_sync</code> for the last five reduction steps.</strong> Warp shuffles need no shared memory and no barrier, which removes two <code>__syncthreads()</code> from every block. Pass the full mask <code>0xffffffff</code> and make sure the whole warp reaches the call, or the result is undefined rather than wrong-looking.</li><li><strong>Wrap every API call in a check macro.</strong> <code>cudaGetLastError()</code> after each launch, <code>CUDA_CHECK(cudaMemcpy(...))</code> for each call — an unchecked return turns a clear error into a wrong number three functions later.</li><li><strong>Keep <code>__syncthreads()</code> at uniform control flow.</strong> A barrier inside a branch that only some threads reach is undefined behaviour on Volta and later, not a benign no-op.</li><li><strong>Choose the block size with <code>cudaOccupancyMaxActiveBlocksPerMultiprocessor</code>.</strong> 128-256 threads is a starting point; the API tells you what your register and shared-memory usage actually allows.</li><li><strong>Cap registers with <code>__launch_bounds__</code> when occupancy matters more than ILP</strong>, and check <code>-Xptxas -v</code> for spill stores afterwards.</li><li><strong>Use vector loads (<code>float4</code>, <code>int4</code>) when the data is 16-byte aligned</strong>, and make sure the alignment is guaranteed by the allocator, not hoped for.</li><li><strong>Batch transfers and overlap them with streams.</strong> <code>cudaMemcpyAsync</code> on a non-default stream plus <code>cudaHostAlloc</code> pinned memory lets a copy run while the previous kernel computes; without pinned memory the &quot;async&quot; copy is silently synchronous.</li><li><strong>In OpenCL, size the local workgroup at compile time</strong> with <code>reqd_work_group_size</code> and pad the global size up to a multiple, because OpenCL 1.2 rejects a non-uniform NDRange with <code>CL_INVALID_WORK_GROUP_SIZE</code>.</li><li><strong>Keep a CPU reference implementation and test against it on tiny inputs.</strong> It is the only oracle that distinguishes &quot;the GPU is wrong&quot; from &quot;my maths is wrong&quot;, and it runs on a machine with no device.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Missing or wrong bounds check</td><td>Wrong results near <code>n</code>, or an illegal-memory-access abort that kills the context</td><td><code>if (i &lt; n)</code> on every load and store; test with <code>n</code> not a multiple of the block</td></tr><tr><td>Unchecked API return code</td><td>Kernel never ran; results are the uninitialised buffer</td><td>Check every call; <code>cudaGetLastError()</code> after each launch; sync while debugging</td></tr><tr><td>Shared-memory race</td><td>Sums differ run to run; passes on one GPU, fails on another</td><td><code>__syncthreads()</code> between the write and the read; <code>racecheck</code> in CI</td></tr><tr><td><code>__syncthreads()</code> in divergent code</td><td>Hang, or silently wrong results on Volta+</td><td>Restructure so the barrier is reached by every thread in the block</td></tr><tr><td>Uncoalesced global access</td><td>Correct but several times slower; DRAM throughput far below peak</td><td>Consecutive threads read consecutive addresses; transpose the access pattern</td></tr><tr><td>Shared-memory bank conflicts</td><td>Slower shared-memory phase, invisible in the source</td><td>Pad the tile, or change the index mapping</td></tr><tr><td>Shared memory over the limit</td><td>Launch fails with a resource error</td><td>Shrink the tile, or raise the dynamic limit with <code>cudaFuncSetAttribute</code></td></tr><tr><td>Register spilling</td><td>Local-memory traffic appears in <code>ncu</code>; big slowdown</td><td>Reduce live per-thread state, or allow more registers via <code>__launch_bounds__</code></td></tr><tr><td>Host-device copy inside a loop</td><td>Runtime dominated by PCIe, GPU idle</td><td>Batch the transfer, pinned host memory, <code>cudaMemcpyAsync</code> on streams</td></tr><tr><td>Atomic contention</td><td>Throughput collapses as thread count rises</td><td>Per-block reduction then one atomic; restructure so atomics are rare</td></tr><tr><td>Assuming <code>warpSize == 32</code></td><td>Breaks on other hardware or on OpenCL</td><td>Query <code>cudaDeviceProp::warpSize</code> or <code>CL_DEVICE_PREFERRED_WORK_GROUP_SIZE_MULTIPLE</code></td></tr><tr><td>Grid/block maths with integer truncation</td><td>Last partial block silently dropped</td><td><code>(n + block - 1) / block</code>, computed in <code>size_t</code></td></tr><tr><td>Integer overflow in the size calculation</td><td>Undersized allocation, then a heap overwrite on the device</td><td><code>size_t</code>/<code>unsigned long long</code> everywhere; check <code>n * sizeof(T)</code> before allocating</td></tr><tr><td>Reading results before the kernel finishes</td><td>Stale or partially written output</td><td><code>cudaDeviceSynchronize()</code> or a stream sync before the read, and an error check after it</td></tr><tr><td>Divergent branch inside a warp</td><td>Correct, but both paths execute</td><td>Restructure so the branch is uniform per warp where possible</td></tr><tr><td><code>-use_fast_math</code> enabled globally</td><td>Tiny numeric differences that break tests or reproducibility</td><td>Apply per translation unit, and only where the accuracy budget allows</td></tr><tr><td>Non-deterministic float atomics</td><td>Results differ between identical runs</td><td>Fixed-order reduction tree, or accept and document the tolerance</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Missing or wrong bounds check</td><td>Wrong results near <code>n</code>, or an illegal-memory-access abort that kills the context</td><td><code>if (i &lt; n)</code> on every load and store; test with <code>n</code> not a multiple of the block</td></tr><tr><td>Unchecked API return code</td><td>Kernel never ran; results are the uninitialised buffer</td><td>Check every call; <code>cudaGetLastError()</code> after each launch; sync while debugging</td></tr><tr><td>Shared-memory race</td><td>Sums differ run to run; passes on one GPU, fails on another</td><td><code>__syncthreads()</code> between the write and the read; <code>racecheck</code> in CI</td></tr><tr><td><code>__syncthreads()</code> in divergent code</td><td>Hang, or silently wrong results on Volta+</td><td>Restructure so the barrier is reached by every thread in the block</td></tr><tr><td>Uncoalesced global access</td><td>Correct but several times slower; DRAM throughput far below peak</td><td>Consecutive threads read consecutive addresses; transpose the access pattern</td></tr><tr><td>Shared-memory bank conflicts</td><td>Slower shared-memory phase, invisible in the source</td><td>Pad the tile, or change the index mapping</td></tr><tr><td>Shared memory over the limit</td><td>Launch fails with a resource error</td><td>Shrink the tile, or raise the dynamic limit with <code>cudaFuncSetAttribute</code></td></tr><tr><td>Register spilling</td><td>Local-memory traffic appears in <code>ncu</code>; big slowdown</td><td>Reduce live per-thread state, or allow more registers via <code>__launch_bounds__</code></td></tr><tr><td>Host-device copy inside a loop</td><td>Runtime dominated by PCIe, GPU idle</td><td>Batch the transfer, pinned host memory, <code>cudaMemcpyAsync</code> on streams</td></tr><tr><td>Atomic contention</td><td>Throughput collapses as thread count rises</td><td>Per-block reduction then one atomic; restructure so atomics are rare</td></tr><tr><td>Assuming <code>warpSize == 32</code></td><td>Breaks on other hardware or on OpenCL</td><td>Query <code>cudaDeviceProp::warpSize</code> or <code>CL_DEVICE_PREFERRED_WORK_GROUP_SIZE_MULTIPLE</code></td></tr><tr><td>Grid/block maths with integer truncation</td><td>Last partial block silently dropped</td><td><code>(n + block - 1) / block</code>, computed in <code>size_t</code></td></tr><tr><td>Integer overflow in the size calculation</td><td>Undersized allocation, then a heap overwrite on the device</td><td><code>size_t</code>/<code>unsigned long long</code> everywhere; check <code>n * sizeof(T)</code> before allocating</td></tr><tr><td>Reading results before the kernel finishes</td><td>Stale or partially written output</td><td><code>cudaDeviceSynchronize()</code> or a stream sync before the read, and an error check after it</td></tr><tr><td>Divergent branch inside a warp</td><td>Correct, but both paths execute</td><td>Restructure so the branch is uniform per warp where possible</td></tr><tr><td><code>-use_fast_math</code> enabled globally</td><td>Tiny numeric differences that break tests or reproducibility</td><td>Apply per translation unit, and only where the accuracy budget allows</td></tr><tr><td>Non-deterministic float atomics</td><td>Results differ between identical runs</td><td>Fixed-order reduction tree, or accept and document the tolerance</td></tr><tr><td>Kernel that works on the dev box, fails on the target GPU</td><td><code>no kernel image</code>, or a resource-limit failure on a smaller SM</td><td>Pin <code>CMAKE_CUDA_ARCHITECTURES</code> to the oldest supported card and test on it</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach with <code>cuda-gdb ./app</code>, then <code>set cuda break_on_launch application</code> to stop at the first kernel, <code>info cuda kernels</code> to list live launches, and <code>cuda thread</code> / <code>cuda block</code> to switch the focus. For OpenCL there is no device debugger on most drivers: <code>oclgrind</code> simulates the device, and host <code>gdb</code> gets you the API-call sequence.</p>
-<p>A device stack trace is short and tells you the kernel name, the <code>blockIdx</code>/<code>threadIdx</code> of the faulting lane and the source line if you compiled with <code>-lineinfo</code>; a host stack trace almost never shows the failing kernel, only the API call that noticed the error — which is the key asymmetry to internalise. Techniques that actually work, in order:</p>
-<ul><li><code>compute-sanitizer --tool memcheck ./app</code> — names the kernel, the exact address and whether it was a read or a write. Run this before reading any code.</li><li><code>compute-sanitizer --tool racecheck ./app</code> — shared-memory hazards, with both conflicting accesses and their threads.</li><li><code>compute-sanitizer --tool synccheck ./app</code> — divergent-barrier and invalid-usage detection, the one class that produces hangs rather than wrong numbers.</li><li><code>printf</code> inside a kernel, guarded to one block and one thread (<code>if (blockIdx.x==0 &amp;&amp; threadIdx.x&lt;4)</code>); it is buffered and slow but it is always available.</li><li>A CPU reference on a tiny input (<code>n = 1..64</code>) diffed element by element — the first differing index tells you which thread and which term is wrong.</li><li><code>nvcc -g -G -lineinfo</code> for a debuggable build, then <code>cuda-gdb</code> single-step; keep this build separate because <code>-G</code> disables optimisation and changes timing.</li><li><code>ncu --kernel-name reduce_kernel --launch-count 1 --set full</code> for &quot;why is it slow&quot;, never for &quot;why is it wrong&quot;.</li></ul>
+<p>Attach with <code>cuda-gdb ./app</code>, then <code>set cuda break_on_launch application</code> to stop at the first kernel, <code>info cuda kernels</code> to list live launches, and <code>cuda thread</code> / <code>cuda block</code> to switch focus. For OpenCL there is no device debugger on most drivers: <code>oclgrind</code> simulates the device, and host <code>gdb</code> gets you the API-call sequence.</p>
+<p>A device stack trace is short and tells you the kernel name, the <code>blockIdx</code>/<code>threadIdx</code> of the faulting lane and the source line if you compiled with <code>-lineinfo</code>; a host stack trace almost never shows the failing kernel, only the API call that noticed the error — that asymmetry is the thing to internalise. Techniques that actually work, in order:</p>
+<ul><li><code>compute-sanitizer --tool memcheck ./app</code> — names the kernel, the exact address and whether it was a read or a write. Run this before reading any code.</li><li><code>compute-sanitizer --tool racecheck ./app</code> — shared-memory hazards, with both conflicting accesses and their threads.</li><li><code>compute-sanitizer --tool synccheck ./app</code> — divergent-barrier and invalid-usage detection, the class that produces hangs rather than wrong numbers.</li><li><code>printf</code> inside a kernel, guarded to one block and one thread (<code>if (blockIdx.x==0 &amp;&amp; threadIdx.x&lt;4)</code>); it is buffered and slow but always available.</li><li>A CPU reference on a tiny input (<code>n = 1..64</code>) diffed element by element — the first differing index tells you which thread and which term is wrong.</li><li><code>nvcc -g -G -lineinfo</code> for a debuggable build, then <code>cuda-gdb</code> single-step; keep it separate because <code>-G</code> disables optimisation and changes timing.</li><li><code>ncu --kernel-name reduce_kernel --launch-count 1 --set full</code> for &quot;why is it slow&quot;, never for &quot;why is it wrong&quot;.</li></ul>
 <p>The three tells: the error appears at an API call unrelated to the kernel that caused it (an asynchronous fault reported late — add a sync after every launch and it moves to the right place); results are correct for <code>n</code> a multiple of the block size and wrong otherwise (index maths, not logic); results change between runs with no code change (a race, or float atomics whose order is not fixed).</p>
+<p>One more that wastes days: the process dies with <code>the launch timed out and was terminated</code> only when a display is attached. That is the driver watchdog, not your kernel being wrong — split the work, or test on a compute-only device.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>an illegal memory access was encountered</code></td><td>A kernel read or wrote an address it does not own; the context is now poisoned</td><td><code>compute-sanitizer --tool memcheck</code>; check the index maths and every pointer argument</td></tr><tr><td><code>an illegal instruction was encountered</code></td><td>Often a corrupted function pointer, a bad <code>printf</code> format, or an assert in device code</td><td>Rebuild with <code>-lineinfo</code> and run under <code>cuda-gdb</code></td></tr><tr><td><code>misaligned address</code></td><td>A vector load (<code>float4</code>, <code>double</code>) on a pointer that is not 16/8-byte aligned</td><td>Align the base allocation, or drop to scalar loads</td></tr><tr><td><code>too many resources requested for launch</code></td><td>Registers or shared memory per block exceed the limit</td><td>Lower the block size, or cut per-thread state; check <code>-Xptxas -v</code></td></tr><tr><td><code>invalid configuration argument</code></td><td>Zero or oversized block/grid, or a null stream/kernel pointer</td><td>Print <code>grid</code>, <code>block</code> and <code>n</code> before the launch</td></tr><tr><td><code>unspecified launch failure</code></td><td>A prior asynchronous error surfacing now</td><td>Sync and check the return of every launch until it localises</td></tr><tr><td><code>no kernel image is available for execution on the device</code></td><td>The binary was compiled for a different architecture</td><td>Rebuild with <code>-arch=native</code> or the right <code>CMAKE_CUDA_ARCHITECTURES</code></td></tr><tr><td><code>out of memory</code></td><td>Allocation exceeds free device memory</td><td>Free intermediates, chunk the work, or use a memory pool</td></tr><tr><td><code>device-side assert triggered</code></td><td><code>assert()</code> failed inside a kernel</td><td>It poisons the context; run under <code>compute-sanitizer</code> for the location</td></tr><tr><td><code>the launch timed out and was terminated</code></td><td>A watchdog killed a long kernel (display GPUs, WSL)</td><td>Split the work into chunks; do not rely on long single launches</td></tr><tr><td><code>cudaErrorNotReady</code></td><td>You polled a result before the copy finished</td><td>Synchronise the stream, then read</td></tr><tr><td><code>CL_INVALID_WORK_GROUP_SIZE</code> (OpenCL)</td><td>Global size is not a multiple of the local size, or the kernel has <code>reqd_work_group_size</code></td><td>Pad the global size up, and mask out the extra work items</td></tr><tr><td><code>CL_BUILD_PROGRAM_FAILURE</code> (OpenCL)</td><td>The kernel source failed to compile at runtime</td><td>Read <code>clGetProgramBuildInfo(..., CL_PROGRAM_BUILD_LOG, ...)</code> — the message is only there</td></tr><tr><td><code>undefined reference to clCreateBuffer</code></td><td>The ICD loader is not linked</td><td>Add <code>-lOpenCL</code> and install the vendor ICD (<code>clinfo</code> should list a device)</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>an illegal memory access was encountered</code></td><td>A kernel read or wrote an address it does not own; the context is now poisoned</td><td><code>compute-sanitizer --tool memcheck</code>; check the index maths and every pointer argument</td></tr><tr><td><code>an illegal instruction was encountered</code></td><td>Often a corrupted function pointer, a bad <code>printf</code> format, or an assert in device code</td><td>Rebuild with <code>-lineinfo</code> and run under <code>cuda-gdb</code></td></tr><tr><td><code>misaligned address</code></td><td>A vector load (<code>float4</code>, <code>double</code>) on a pointer that is not 16/8-byte aligned</td><td>Align the base allocation, or drop to scalar loads</td></tr><tr><td><code>too many resources requested for launch</code></td><td>Registers or shared memory per block exceed the limit</td><td>Lower the block size, or cut per-thread state; check <code>-Xptxas -v</code></td></tr><tr><td><code>invalid configuration argument</code></td><td>Zero or oversized block/grid, or a null stream/kernel pointer</td><td>Print <code>grid</code>, <code>block</code> and <code>n</code> before the launch</td></tr><tr><td><code>unspecified launch failure</code></td><td>A prior asynchronous error surfacing now</td><td>Sync and check the return of every launch until it localises</td></tr><tr><td><code>no kernel image is available for execution on the device</code></td><td>The binary was compiled for a different architecture</td><td>Rebuild with <code>-arch=native</code> or the right <code>CMAKE_CUDA_ARCHITECTURES</code></td></tr><tr><td><code>cudaErrorInsufficientDriver</code></td><td>The driver is older than the toolkit&#x27;s runtime requires</td><td>Update the driver, or install the <code>cuda-compat</code> package on a datacentre GPU</td></tr><tr><td><code>out of memory</code></td><td>Allocation exceeds free device memory</td><td>Free intermediates, chunk the work, or use a memory pool</td></tr><tr><td><code>device-side assert triggered</code></td><td><code>assert()</code> failed inside a kernel</td><td>It poisons the context; run under <code>compute-sanitizer</code> for the location</td></tr><tr><td><code>the launch timed out and was terminated</code></td><td>A watchdog killed a long kernel (display GPUs, WSL)</td><td>Split the work into chunks; do not rely on long single launches</td></tr><tr><td><code>cudaErrorNotReady</code></td><td>You polled a result before the copy finished</td><td>Synchronise the stream, then read</td></tr><tr><td><code>#error -- unsupported GNU version</code></td><td>The host compiler is newer than the toolkit supports</td><td>Install the supported <code>gcc</code>, or point <code>nvcc</code> at it with <code>-ccbin</code></td></tr><tr><td><code>CL_INVALID_WORK_GROUP_SIZE</code> (OpenCL)</td><td>Global size is not a multiple of the local size, or the kernel has <code>reqd_work_group_size</code></td><td>Pad the global size up, and mask out the extra work items</td></tr><tr><td><code>CL_BUILD_PROGRAM_FAILURE</code> (OpenCL)</td><td>The kernel source failed to compile at runtime</td><td>Read <code>clGetProgramBuildInfo(..., CL_PROGRAM_BUILD_LOG, ...)</code> — the message is only there</td></tr><tr><td><code>undefined reference to clCreateBuffer</code></td><td>The ICD loader is not linked</td><td>Add <code>-lOpenCL</code> and install the vendor ICD (<code>clinfo</code> should list a device)</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>The cost is almost always data movement: a modern datacentre GPU can do far more arithmetic per byte than DRAM can supply, so most kernels are bandwidth-bound and the arithmetic is free. Start with <code>ncu</code>&#x27;s Speed-of-Light section — DRAM throughput and compute throughput as a percentage of peak — because that one number decides whether you are optimising the memory path or the instruction path. Then look at achieved occupancy, warp stall reasons, and the memory chart&#x27;s sector-per-request ratio (a ratio well above 4 means uncoalesced access).</p>
+<p>The cost is almost always data movement: a modern datacentre GPU can do far more arithmetic per byte than DRAM can supply, so most kernels are bandwidth-bound and the arithmetic is free. Start with <code>ncu</code>&#x27;s Speed-of-Light section — DRAM throughput and compute throughput as a percentage of peak — because that one number decides whether you are optimising the memory path or the instruction path. Then look at achieved occupancy, warp stall reasons, and the sector-per-request ratio (well above 4 means uncoalesced access).</p>
 <p>Wins, in order:</p>
 <ol><li><strong>Coalesce.</strong> Every byte fetched should be used by the warp that fetched it; fix the thread-to-data mapping before touching anything else.</li><li><strong>More work per thread.</strong> Grid-stride loops and unrolled element-wise loops amortise launch, index and load latency and cut total blocks.</li><li><strong>Tile through shared memory</strong> for anything with reuse (matmul, stencils, convolution), with padding for banks.</li><li><strong>Vectorise the loads</strong> (<code>float4</code>, 128-bit transactions) once alignment is guaranteed.</li><li><strong>Remove divergence</strong> by sorting or bucketing work so a warp takes one path.</li><li><strong>Tune occupancy deliberately</strong> — <code>__launch_bounds__</code>, register caps, and a block size from the occupancy API; sometimes 50% occupancy with more ILP beats 100% with spills.</li><li><strong>Overlap copy and compute</strong> with streams and pinned host memory, and keep the transfer count small.</li><li><strong>Use the libraries</strong> (cuBLAS, CUB, CUTLASS, Thrust) — a hand-written reduction or GEMM is usually both slower and less correct than the tuned one.</li></ol>
 <p>The common waste of time is chasing 100% occupancy as an end in itself. A bandwidth-bound kernel that already saturates DRAM gains nothing from more resident warps, and pushing occupancy by cutting registers often introduces spills that cost more than the latency hiding buys. Read the stall reasons first: if the stall is &quot;long scoreboard&quot; and DRAM is at 90%, the answer is a better access pattern, not more threads.</p>
+<p>Second waste of time: benchmarking a kernel that includes the H2D copy in a loop. Time the copy and the kernel separately with <code>cudaEventRecord</code> on either side, or <code>nsys</code> will show you a timeline where 80% of the wall clock is PCIe and no kernel change can fix it.</p>
+<h2 id="portability-cuda-opencl-sycl">Portability: CUDA, OpenCL, SYCL</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Question</th><th>CUDA</th><th>OpenCL</th><th>SYCL</th></tr></thead><tbody><tr><td>Vendor</td><td>NVIDIA only</td><td>Any vendor with an ICD</td><td>Any backend (CUDA, HIP, Level Zero, CPU)</td></tr><tr><td>Language</td><td>C++ with qualifiers</td><td>C99 with address-space qualifiers</td><td>C++17 with a single-source kernel model</td></tr><tr><td>Kernel source</td><td>Compiled ahead of time by <code>nvcc</code></td><td>Compiled at runtime by the driver from source, or loaded as SPIR-V</td><td>Compiled ahead or at runtime by the implementation</td></tr><tr><td>Tooling maturity</td><td>Best in class (ncu, nsys, cuda-gdb, compute-sanitizer)</td><td>Thin: <code>clinfo</code>, <code>oclgrind</code>, vendor tools</td><td>Depends entirely on the backend</td></tr><tr><td>CI without a GPU</td><td>Not possible for real kernels</td><td>Yes — POCL or <code>oclgrind</code> as a CPU device</td><td>Yes, with a CPU backend</td></tr><tr><td>Where it wins</td><td>Performance work on NVIDIA, libraries, ML</td><td>Broad hardware reach, embedded GPUs, FPGAs</td><td>One source across vendors, if you can pay the abstraction cost</td></tr></tbody></table></div>
+<p>Porting CUDA to OpenCL is mechanical but tedious: <code>threadIdx.x</code> becomes <code>get_local_id(0)</code>, <code>blockIdx.x</code> becomes <code>get_group_id(0)</code>, <code>__shared__</code> becomes <code>__local</code>, <code>__syncthreads()</code> becomes <code>barrier(CLK_LOCAL_MEM_FENCE)</code>, <code>atomicAdd</code> becomes <code>atomic_add</code>, and vector types become <code>float4</code> with <code>vload4</code>. The concepts map; the ergonomics do not. Porting to SYCL via AdaptiveCpp keeps the C++ and lets you target CUDA, HIP and CPU from one source, at the cost of an extra translation layer in every profiling session.</p>
 <h2 id="security">Security</h2>
 <ul><li><strong>Out-of-bounds device writes.</strong> A wrong index in a kernel writes into whatever allocation follows in device memory, silently corrupting another tenant&#x27;s or another subsystem&#x27;s data; there is no per-allocation protection. Fix: bounds checks on every access, 64-bit size arithmetic, and <code>compute-sanitizer --tool memcheck</code> in CI.</li><li><strong>Secrets left in freed device memory.</strong> <code>cudaFree</code> does not zero, and the driver reuses the allocation, so keys and tensors leak to the next allocation. Fix: <code>cudaMemset</code> before free, or a memory pool with a scrub-on-release policy; isolate tenants with MIG or separate devices.</li><li><strong>Untrusted kernels as code execution.</strong> <code>cuModuleLoad</code> of an attacker-supplied cubin, or <code>clBuildProgram</code> of untrusted OpenCL source, runs arbitrary code with the driver&#x27;s privileges on the host. Fix: never JIT untrusted kernels; ship signed cubins and validate the source if you must compile it.</li><li><strong>Unvalidated launch parameters from untrusted input.</strong> Dimensions, strides and lengths that reach <code>n * sizeof(T)</code> overflow and produce an undersized allocation followed by a device heap overwrite. Fix: validate against device limits and the allocated size before every launch, in 64-bit arithmetic.</li><li><strong>Non-constant-time comparison in a kernel.</strong> Comparing secrets with <code>==</code> or an early-exit loop leaks through timing and, on shared hardware, through cache and power behaviour. Fix: constant-time compare and select, no data-dependent branches or addresses on secret material.</li><li><strong>Reduction and atomic races in security code.</strong> A racy accumulation in a MAC or checksum produces a value that verifies sometimes. Fix: deterministic fixed-order reductions and a race-free test in CI (<code>racecheck</code>), because a passing run proves nothing about a race.</li><li><strong>Weak device isolation.</strong> Containers that expose <code>/dev/nvidia*</code> without a device plugin, or a shared GPU with no MIG partitioning, let one workload read another&#x27;s memory. Fix: proper device cgroups, MIG instances, and never share a device across trust boundaries.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every load and store in every kernel is guarded by a bounds check against the real <code>n</code>, and the guard is tested with an <code>n</code> that is not a multiple of the block size.</li><li>Every CUDA or OpenCL API call&#x27;s return code is checked, and <code>cudaGetLastError()</code> follows every launch.</li><li><code>__syncthreads()</code> sits at uniform control flow and appears between the shared-memory write and the read that depends on it.</li><li>Shared-memory and register usage are within the device limits for the chosen block size, confirmed by <code>-Xptxas -v</code> rather than assumed.</li><li>Block and grid maths are computed in <code>size_t</code> and verified by hand for a partial final block.</li><li>All size arithmetic (<code>n * sizeof(T)</code>, <code>rows * cols</code>) is 64-bit and checked against the allocated buffer before it reaches a launch.</li><li><code>compute-sanitizer --tool memcheck</code> and <code>--tool racecheck</code> are clean for the changed kernels, in CI, not just locally.</li><li>Results are validated against a CPU reference implementation on a small input, with a stated tolerance, and the tolerance is not so loose that it hides the bug.</li><li>Host/device transfers are batched, pinned host memory is used where the transfer matters, and no copy happens inside a loop.</li><li>Architecture list is explicit (<code>CMAKE_CUDA_ARCHITECTURES</code> or <code>-arch</code>), not left to the default, and the build was run on the oldest supported GPU.</li><li><code>-use_fast_math</code> and any <code>--prec-*</code> relaxation are scoped to the files that need them and documented, since they change numerical results.</li><li>Any secret material in device memory is zeroed before free, and untrusted input never reaches <code>cuModuleLoad</code> or <code>clBuildProgram</code>.</li></ol>
+<ol><li>Every load and store in every kernel is guarded by a bounds check against the real <code>n</code>, and the guard is tested with an <code>n</code> that is not a multiple of the block size.</li><li>Every CUDA or OpenCL API call&#x27;s return code is checked, and <code>cudaGetLastError()</code> follows every launch.</li><li><code>__syncthreads()</code> sits at uniform control flow and appears between the shared-memory write and the read that depends on it.</li><li>Shared-memory and register usage are within the device limits for the chosen block size, confirmed by <code>-Xptxas -v</code> rather than assumed.</li><li>Block and grid maths are computed in <code>size_t</code> and verified by hand for a partial final block.</li><li>All size arithmetic (<code>n * sizeof(T)</code>, <code>rows * cols</code>) is 64-bit and checked against the allocated buffer before it reaches a launch.</li><li><code>compute-sanitizer --tool memcheck</code> and <code>--tool racecheck</code> are clean for the changed kernels, in CI on a real device, not just locally.</li><li>Results are validated against a CPU reference implementation on a small input, with a stated tolerance that is not so loose it hides the bug.</li><li>Host/device transfers are batched, pinned host memory is used where the transfer matters, and no copy happens inside a loop.</li><li>The architecture list is explicit (<code>CMAKE_CUDA_ARCHITECTURES</code> or <code>-arch</code>), not left to the default, and the build was run on the oldest supported GPU.</li><li><code>-use_fast_math</code> and any <code>--prec-*</code> relaxation are scoped to the files that need them and documented, since they change numerical results.</li><li>Any secret material in device memory is zeroed before free, and untrusted input never reaches <code>cuModuleLoad</code> or <code>clBuildProgram</code>.</li><li>The build has a documented behaviour when no device is present — a clear error, or a CPU path — rather than a segfault at <code>cudaSetDevice</code>.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.nvidia.com/cuda/">https://docs.nvidia.com/cuda/</a></li><li><a href="https://registry.khronos.org/OpenCL/specs/">https://registry.khronos.org/OpenCL/specs/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/">CUDA C++ Programming Guide</a></li><li><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a></li><li><a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/">CUDA Toolkit release notes</a></li><li><a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/">nvcc compiler driver documentation</a></li><li><a href="https://docs.nvidia.com/cuda/parallel-thread-execution/">PTX ISA reference</a></li><li><a href="https://docs.nvidia.com/compute-sanitizer/">Compute Sanitizer documentation</a></li><li><a href="https://docs.nvidia.com/nsight-compute/">Nsight Compute documentation</a></li><li><a href="https://registry.khronos.org/OpenCL/specs/">OpenCL specification registry</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#what-you-actually-need-installed">What you actually need installed</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#a-complete-kernel-and-its-host-code">A complete kernel and its host code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#portability-cuda-opencl-sycl">Portability: CUDA, OpenCL, SYCL</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="crystal.html">← Crystal</a><a class="next" href="d-lang.html">D →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="crystal.html">← Crystal</a><a class="next" href="d-lang.html">D →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

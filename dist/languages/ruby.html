@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruby · Polyglotarium</title>
-<meta name="description" content="Ruby reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Ruby reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Ruby · Polyglotarium">
-<meta property="og:description" content="Ruby reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Ruby reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,80 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Ruby</span></nav>
   <h1>Ruby</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/ruby.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ruby.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">17 sections · <code>references/languages/ruby.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ruby.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet <code>sig</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>CRuby 3.x: source compiles to YARV bytecode, YJIT JIT on by default since 3.3; JRuby and TruffleRuby as alternatives</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>RubyGems + Bundler (<code>Gemfile</code>, <code>Gemfile.lock</code>, <code>*.gemspec</code>); <code>bundle install</code>, <code>gem build</code>, <code>gem push</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Minitest (stdlib) or RSpec; <code>bin/rails test</code>, <code>bundle exec rspec</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>RuboCop, with rubocop-rails and rubocop-performance</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>rubocop -a</code> (Layout cops), <code>standardrb --fix</code>, or <code>stree write</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>debug</code> gem, a default gem since 3.1: <code>binding.break</code>, <code>rdbg</code>, attach with <code>rdbg -A</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>stackprof</code> (CPU, flamegraphs), <code>Vernier</code>, <code>rack-mini-profiler</code> plus <code>bullet</code> in Rails</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet <code>sig</code> blocks</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>CRuby: source is parsed (Prism since 3.4) into YARV bytecode and interpreted; YJIT compiles hot bytecode to native code and is on by default since 3.3; JRuby and TruffleRuby are alternative runtimes</p></strong></div><div class="poster-cell"><span>Current release</span><strong><p>Ruby 3.5 is the current stable series (the feature release each December); patch releases (<code>3.5.1</code>, ...) follow through the year — check ruby-lang.org for the exact version</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>RubyGems + Bundler (<code>Gemfile</code>, <code>Gemfile.lock</code>, <code>*.gemspec</code>); <code>bundle install</code>, <code>gem build</code>, <code>gem push</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Minitest (stdlib) or RSpec; <code>bin/rails test</code>, <code>bundle exec rspec</code>; <code>simplecov</code> for coverage</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>RuboCop with <code>rubocop-rails</code> and <code>rubocop-performance</code>, or the <code>standard</code> gem (RuboCop with opinions baked in)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>rubocop -a</code> for the Layout cops, <code>standardrb --fix</code>, or <code>stree write</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>the <code>debug</code> gem, a default gem since 3.1: <code>binding.break</code>, <code>rdbg</code>, attach with <code>rdbg -A</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>stackprof</code> (CPU, flamegraphs), <code>Vernier</code> (sampling, thread-aware), <code>memory_profiler</code>, <code>rack-mini-profiler</code> plus <code>bullet</code> in Rails</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>One feature release each December; two stable branches get security fixes; Rails follows with its own minor releases roughly twice a year</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Rails web applications, Sidekiq background processing, internal tooling, DevOps and provisioning scripts, static site generators (Jekyll), Chef/Homebrew-style CLIs</p></strong></div><div class="poster-cell"><span>Interop</span><strong><p>Fiddle and the C extension API for C, <code>ffi</code> for a friendlier binding, <code>rutie</code>/<code>magnus</code> for Rust, <code>jruby</code> for the JVM ecosystem</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Ruby is dynamically typed and completely object-oriented: every value is an object, every class is open, and method lookup happens at call time, so a misspelled method is a <code>NoMethodError</code> in production rather than a compile error. Static typing exists only as an add-on - RBS signatures checked by Steep, or Sorbet&#x27;s <code>sig</code> blocks - and either is worth the setup past a few thousand lines, because it is the only way to check a call site without running it. Memory is managed by a generational mark-and-sweep GC; the GVL means only one thread executes Ruby bytecode at a time, so CPU parallelism comes from processes (Puma workers, Sidekiq processes) or from C extensions that release the GVL, not from <code>Thread.new</code>. Fibers give cooperative concurrency and, with a <code>Fiber.scheduler</code>, non-blocking I/O in a single thread; Ractors give real parallelism but are still experimental and restrict what can be shared. Code is compiled to bytecode on load and interpreted; YJIT compiles hot bytecode to native code and has been on by default since 3.3, which narrowed the gap with the JVM enough that &quot;Ruby is slow&quot; is usually a database problem, not a VM problem. Today Ruby means Rails for web applications, Sidekiq for background work, and a long tail of CLI and DevOps tooling; it is rarely chosen for new numerical or systems work.</p>
+<p>Ruby is dynamically typed and completely object-oriented: every value is an object, every class is open, and method lookup happens at call time. <code>nil</code> is an object, <code>1.upto(3)</code> is a method call, and <code>class Foo; end</code> reopens <code>Foo</code> rather than declaring it. A misspelled method is a <code>NoMethodError</code> in production, not a compile error — which is why the test suite carries the weight a compiler carries elsewhere.</p>
+<p>Everything is late-bound: method resolution walks the singleton class, then the class, then included modules in reverse include order, then the superclass, and finally <code>method_missing</code>. <code>Module#prepend</code> inserts ahead of the class itself, which is how Rails and many gems wrap behaviour without aliasing method chains. Constant lookup is different again — lexical scope first, then ancestors — and the two rules are the source of most &quot;why is this method not found&quot; puzzles.</p>
+<p>Static typing exists only as an add-on: RBS signatures checked by Steep, or Sorbet&#x27;s <code>sig</code> blocks checked by <code>srb tc</code>. Either is worth the setup past a few thousand lines, because it is the only way to check a call site without running it. RBS ships with Ruby, so a library can publish signatures in <code>sig/</code> without adding a runtime dependency.</p>
+<p>Memory is managed by a generational mark-and-sweep-compact GC. The GVL means only one thread executes Ruby bytecode at a time, so <code>Thread.new</code> helps with I/O wait and nothing else; CPU parallelism comes from processes (Puma workers, Sidekiq processes, <code>fork</code>) or from C extensions that release the GVL. Ractors give real parallelism but are still experimental and restrict what can be shared — treat them as research, not a design choice. Fibers give cooperative concurrency and, with a <code>Fiber.scheduler</code>, non-blocking I/O in a single thread; that is the mechanism behind <code>async</code> gems.</p>
+<p>Code is compiled to bytecode on load and interpreted; YJIT compiles hot paths to native code and has been on by default since 3.3, which narrowed the gap with the JVM enough that &quot;Ruby is slow&quot; is usually a database problem, an N+1, or a missing index rather than a VM problem. Cold start (Bundler + <code>require</code> graph) is the real performance tax, and <code>bootsnap</code> exists for it.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>One file, stdlib only: an immutable value object via <code>Data.define</code>, a module namespace with <code>module_function</code>, <code>fetch</code> instead of <code>[]</code> so a missing key raises instead of yielding <code>nil</code>, and a <code>rescue</code> that names the exception class it can actually handle.</p>
+<pre><code>#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require &quot;json&quot;
+
+module Inventory
+  Error = Class.new(StandardError)
+
+  Item = Data.define(:sku, :on_hand, :reorder_point, :unit_cost_paise) do
+    def shortfall
+      [reorder_point - on_hand, 0].max
+    end
+
+    def value_paise
+      shortfall * unit_cost_paise
+    end
+  end
+
+  module_function
+
+  def load(path)
+    JSON.parse(File.read(path, encoding: &quot;UTF-8&quot;)).map do |row|
+      Item.new(
+        sku: row.fetch(&quot;sku&quot;),
+        on_hand: Integer(row.fetch(&quot;on_hand&quot;)),
+        reorder_point: Integer(row.fetch(&quot;reorder_point&quot;)),
+        unit_cost_paise: Integer(row.fetch(&quot;unit_cost_paise&quot;))
+      )
+    end
+  rescue KeyError, ArgumentError, TypeError =&gt; e
+    raise Error, &quot;bad inventory row: #{e.message}&quot;
+  end
+
+  def report(items)
+    items
+      .select { |item| item.shortfall.positive? }
+      .sort_by { |item| [-item.shortfall, item.sku] }
+      .map { |item| [item.sku, item.shortfall, item.value_paise] }
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  input = ARGV.fetch(0) { abort &quot;usage: reorder.rb &lt;inventory.json&gt; [report.csv]&quot; }
+  output = ARGV.fetch(1, &quot;reorder.csv&quot;)
+  begin
+    rows = Inventory.report(Inventory.load(input))
+    File.write(output, ([&quot;sku,shortfall,value_paise&quot;] + rows.map { |r| r.join(&quot;,&quot;) }).join(&quot;\n&quot;) + &quot;\n&quot;)
+    warn &quot;wrote #{rows.size} rows to #{output}&quot;
+  rescue Inventory::Error =&gt; e
+    warn &quot;failed: #{e.message}&quot;
+    exit 2
+  end
+end</code></pre>
+<p>Why each line is there:</p>
+<ul><li><code>Data.define</code> (3.2+) gives an immutable value object with <code>==</code>, <code>hash</code>, <code>deconstruct</code> and keyword init, without the <code>Struct</code> footguns (<code>Struct#[]</code> by index, mutable members). <code>Struct</code> is still right when you want mutation.</li><li><code>fetch</code> raises <code>KeyError</code> on a missing key; <code>row[&quot;sku&quot;]</code> would return <code>nil</code> and produce an <code>Item</code> with a <code>nil</code> SKU that fails three layers away.</li><li>The <code>rescue</code> is attached to the method body and names three specific classes. <code>rescue =&gt; e</code> would also be <code>StandardError</code>, but naming them documents what can go wrong; <code>rescue Exception</code> would swallow <code>Interrupt</code> and <code>NoMemoryError</code>.</li><li><code>$PROGRAM_NAME == __FILE__</code> is the guard that makes the file testable: <code>require</code>-ing it defines the module and runs nothing.</li></ul>
+<p>Block semantics in five lines, because they are the language&#x27;s whole idiom:</p>
+<pre><code>[1, 2, 3].map { |n| n * 2 }              # =&gt; [2, 4, 6]
+[1, 2, 3].each_slice(2).to_a             # =&gt; [[1, 2], [3]]
+%w[a b a].tally                          # =&gt; {&quot;a&quot; =&gt; 2, &quot;b&quot; =&gt; 1}
+[1, nil, 2].filter_map { |n| n&amp;.succ }   # =&gt; [2, 3]
+{ a: 1, b: 2 }.each_with_object([]) { |(k, v), acc| acc &lt;&lt; &quot;#{k}=#{v}&quot; }  # =&gt; [&quot;a=1&quot;, &quot;b=2&quot;]</code></pre>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myapp/                          a Rails application (the common case)
 ├── Gemfile                     direct dependencies, with version constraints
@@ -71,13 +140,15 @@ mygem/                          a library or gem, no Rails
 ├── spec/ or test/              the suite
 ├── exe/                        CLI entry point, if any
 └── Rakefile                    default task runs the tests</code></pre>
-<p>Two misplacements cause most of the pain. Domain logic that is not a model, controller, job or view gets stuffed into <code>app/models</code> because <code>app/</code> is autoloaded and <code>lib/</code> is not - put it in <code>app/services</code>, or opt <code>lib</code> in with <code>config.autoload_lib(ignore: %w[assets tasks])</code> on Rails 7.1+. Second, Zeitwerk maps path to constant exactly: <code>app/services/user_signup.rb</code> must define <code>UserSignup</code>, and <code>HTTPSClient</code> must live in <code>h_t_t_p_s_client.rb</code>. A wrongly cased filename is not an error until the constant is first touched, which is usually in a request.</p>
+<p>Two misplacements cause most of the pain. Domain logic that is not a model, controller, job or view gets stuffed into <code>app/models</code> because <code>app/</code> is autoloaded and <code>lib/</code> is not — put it in <code>app/services</code>, or opt <code>lib</code> in with <code>config.autoload_lib(ignore: %w[assets tasks])</code> on Rails 7.1+.</p>
+<p>Second, Zeitwerk maps path to constant exactly: <code>app/services/user_signup.rb</code> must define <code>UserSignup</code>, and <code>HTTPSClient</code> must live in <code>h_t_t_p_s_client.rb</code>. A wrongly cased filename is not an error until the constant is first touched, which is usually in a request. <code>bin/rails zeitwerk:check</code> validates the whole tree in one command — run it in CI.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create
 gem install bundler
 bundle init                                       # writes a Gemfile here
 bundle gem mygem --test=rspec --linter=rubocop     # gem skeleton
 rails new myapp --database=postgresql --skip-test  # Rails, Minitest off
+rails new api --api --database=postgresql          # API-only Rails
 bundle add rspec-rails --group=development,test
 bin/rails generate rspec:install
 
@@ -86,7 +157,9 @@ bundle install
 bundle update --conservative rails                # move one gem, not the graph
 bundle outdated
 bundle lock --add-platform x86_64-linux           # keeps CI and prod in sync
+bundle config set --local path vendor/bundle      # keep gems inside the project
 bundle exec &lt;cmd&gt;                                 # always, so the lockfile is honoured
+BUNDLE_FROZEN=true bundle install                 # CI: fail if Gemfile.lock would change
 
 # build and package
 gem build mygem.gemspec
@@ -97,10 +170,9 @@ bin/rails assets:precompile                       # before a container build
 # run
 bin/rails server -p 3000
 bin/rails console -e production                   # read-only unless you ask for a session
-bin/rails db:prepare                              # create, migrate, seed if empty
 bin/rails runner &#x27;puts User.count&#x27;
+bin/rails zeitwerk:check                          # every file maps to its constant
 ruby -w script.rb                                 # warnings on, no Rails
-ruby -c app/models/user.rb                        # syntax check only
 
 # test
 bundle exec rspec
@@ -112,7 +184,6 @@ bin/rails test test/models/user_test.rb -n /valid/
 # lint, format, types
 bundle exec rubocop                               # report only
 bundle exec rubocop -a                            # safe autocorrect
-bundle exec rubocop -A --only Layout              # unsafe autocorrect, scoped
 bundle exec standardrb --fix
 bundle exec rbs collection install
 bundle exec steep check
@@ -124,17 +195,130 @@ bundle exec bundler-audit check --update          # known CVEs in gems
 RUBY_DEBUG_OPEN=true bin/rails server             # process waits for a debugger
 bundle exec rdbg -A                               # attach to the waiting process
 bundle exec rdbg script.rb                        # debug a plain script
-bundle exec rdbg -c -- bundle exec rspec spec/x_spec.rb   # command mode under a debugger
-RUBYOPT=&quot;--yjit-stats&quot; bin/rails runner &#x27;nil&#x27;     # YJIT counters</code></pre>
+bundle exec rdbg -c -- bundle exec rspec spec/x_spec.rb   # command mode under a debugger</code></pre>
 <pre><code># in bin/rails console: profile a block, then read the dump
 StackProf.run(mode: :cpu, out: &quot;tmp/sp.dump&quot;, raw: true) { slow_method }
 # then: stackprof --flamegraph tmp/sp.dump &gt; tmp/flamegraph.html</code></pre>
+<p>Bundler is the part of the toolchain that bites hardest. <code>bundle exec</code> sets <code>RUBYOPT</code> to load the exact locked versions, so a command run without it can pick up a different gem version from the system and behave differently. <code>Gemfile.lock</code> is committed for applications and not for libraries; a library ships only the <code>.gemspec</code> constraints, and CI should resolve fresh to catch a constraint that no longer holds. When the resolution fails with <code>Bundler could not find compatible versions for gem &quot;x&quot;</code>, read the two conflicting requirements it prints — the fix is almost always to relax the tighter pin, not to delete the lockfile.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>The last expression is the return value; write <code>def name = user.name</code> style one-liners where they read better, and use explicit <code>return</code> only for early exits.</li><li><code>!</code> marks the mutating variant and the raising variant: <code>sort!</code> mutates, <code>sort</code> copies; <code>save</code> returns false, <code>save!</code> raises. Pick by what you intend to handle.</li><li>Use the raising form (<code>save!</code>, <code>update!</code>, <code>create!</code>) unless a <code>false</code> return has a real branch - silently ignored failures are the most common Rails bug.</li><li>Symbols for identifiers (hash keys, method names), strings for data. Never build symbols from user input (<code>to_sym</code> on a param is a slow memory leak, and pre-3.0 a DoS).</li><li><code>&amp;.</code> is for nil that is legitimately expected, not for hiding a nil you should have prevented. If <code>a&amp;.b&amp;.c</code> appears, find where <code>a</code> should have been guaranteed.</li><li><code>||=</code> memoises, and is wrong for <code>false</code> and <code>nil</code> results - use <code>defined?(@x) ? @x : (@x = ...)</code> or a plain guard.</li><li>Prefer <code>each_with_object</code>, <code>filter_map</code>, <code>sum</code>, <code>group_by</code>, <code>tally</code>, <code>each_slice</code> over hand-written accumulator loops; they allocate less and read faster.</li><li>Keyword arguments for anything past two positional parameters; they are also the only way to add an option without breaking every caller.</li><li><code>Data.define</code> (3.2+) or <code>Struct</code> with <code>keyword_init: true</code> for value objects; a <code>Hash</code> with string keys as a record is a bug waiting for a typo.</li><li>Put <code># frozen_string_literal: true</code> at the top of every file: it stops accidental shared mutation and cuts string allocations. Ruby 3.4 warns when a literal is mutated (&quot;chilled string&quot;), so this is now a migration path, not just style.</li><li><code>Time.current</code>/<code>Time.zone.now</code>, never <code>Time.now</code>; store UTC, render in the zone.</li><li><code>rescue StandardError</code> and below, never <code>Exception</code> - <code>Exception</code> catches <code>SignalException</code>, <code>NoMemoryError</code> and <code>SystemExit</code>, so a <code>Ctrl-C</code> becomes a swallowed error.</li></ul>
+<ul><li>The last expression is the return value; write <code>def name = user.name</code> one-liners where they read better, and use explicit <code>return</code> only for early exits.</li><li><code>!</code> marks the mutating variant and the raising variant: <code>sort!</code> mutates, <code>sort</code> copies; <code>save</code> returns false, <code>save!</code> raises. Pick by what you intend to handle.</li><li>Use the raising form (<code>save!</code>, <code>update!</code>, <code>create!</code>, <code>fetch</code>) unless a <code>false</code> return has a real branch — silently ignored failures are the most common Rails bug.</li><li>Symbols for identifiers (hash keys, method names), strings for data. Never build symbols from user input: <code>to_sym</code> on a param leaks memory in a long-lived process, and before 2.2 it was a denial-of-service.</li><li><code>&amp;.</code> is for nil that is legitimately expected, not for hiding a nil you should have prevented. If <code>a&amp;.b&amp;.c</code> appears, find where <code>a</code> should have been guaranteed.</li><li><code>||=</code> memoises, and is wrong for <code>false</code> and <code>nil</code> results — use <code>defined?(@x) ? @x : (@x = ...)</code> or a plain guard.</li><li>Prefer <code>each_with_object</code>, <code>filter_map</code>, <code>sum</code>, <code>group_by</code>, <code>tally</code>, <code>each_slice</code>, <code>each_cons</code>, <code>partition</code> over hand-written accumulator loops; they allocate less and read faster.</li><li>Keyword arguments for anything past two positional parameters; they are also the only way to add an option without breaking every caller. Since 3.0 a hash is not implicitly converted, so <code>def f(a, b = {})</code> and <code>f(a, x: 1)</code> behave differently — be explicit.</li><li><code>Data.define</code> (3.2+) or <code>Struct</code> with <code>keyword_init: true</code> for value objects; a <code>Hash</code> with string keys as a record is a bug waiting for a typo. If you define <code>==</code>, define <code>eql?</code> and <code>hash</code> too, or the object breaks as a Hash key.</li><li>Put <code># frozen_string_literal: true</code> at the top of every file: it stops accidental shared mutation and cuts string allocations. Ruby 3.4 warns when a literal is mutated (&quot;chilled string&quot;), so this is now a migration path, not just style.</li><li><code>Time.current</code> / <code>Time.zone.now</code> in Rails, never <code>Time.now</code>; store UTC, render in the zone.</li><li><code>rescue StandardError</code> and below, never <code>Exception</code> — <code>Exception</code> catches <code>SignalException</code>, <code>NoMemoryError</code> and <code>SystemExit</code>, so a Ctrl-C becomes a swallowed error.</li><li><code>ensure</code> over a trailing statement for cleanup, and <code>$stdout.sync = true</code> in scripts that pipe their output.</li><li><code>dup</code> copies without the singleton class and without frozen state; <code>clone</code> keeps both. <code>freeze</code> your constants, and remember <code>freeze</code> is shallow.</li></ul>
+<h2 id="blocks-procs-and-lambdas">Blocks, procs and lambdas</h2>
+<p>The block is the reason Ruby reads the way it does, and the differences between its three callable forms are exam-question material that also causes real bugs.</p>
+<p>A block is not an object: it is passed implicitly to a method and invoked with <code>yield</code>, or captured explicitly with <code>&amp;block</code>. <code>block_given?</code> tests for it, and returning an <code>Enumerator</code> when it is missing is what makes <code>each</code> chainable.</p>
+<pre><code>def each_row(rows)
+  return enum_for(:each_row, rows) unless block_given?
+
+  rows.each { |row| yield row }
+end
+
+each_row([[1, 2], [3, 4]]).map(&amp;:sum)   # =&gt; [3, 7]</code></pre>
+<p><code>Proc</code> and <code>lambda</code> are both <code>Proc</code> objects, and they differ in two ways that matter:</p>
+<pre><code>l = lambda { |a, b| a + b }
+p = proc   { |a, b| a + b }
+
+l.call(1, 2)     # =&gt; 3
+l.call(1)        # ArgumentError: wrong number of arguments
+p.call(1)        # =&gt; TypeError at the body: nil can&#x27;t be coerced into Integer
+p.call(1, 2, 3)  # =&gt; 3, extra argument dropped
+
+def returns_from_proc
+  p = proc { return :from_proc }
+  p.call
+  :after        # never reached: the proc&#x27;s return leaves the enclosing method
+end
+
+def returns_from_lambda
+  l = lambda { return :from_lambda }
+  l.call
+  :after        # =&gt; :after: the lambda&#x27;s return only leaves the lambda
+end</code></pre>
+<p>Rules that follow: use <code>lambda</code> (or the <code>-&gt;(x) { }</code> literal) for anything stored, passed or called later, because arity checking and <code>return</code> both behave the way the reader expects. Use <code>proc</code>/<code>Proc.new</code> only when you deliberately want block semantics. <code>break</code> inside a block passed to a method returns from that method with the block&#x27;s value; <code>break</code> inside a stored proc raises <code>LocalJumpError</code>.</p>
+<p><code>Symbol#to_proc</code> (<code>&amp;:name</code>) and <code>Method#to_proc</code> (<code>method(:save).to_proc</code>) are the two shorthands worth knowing. <code>&amp;:name</code> calls <code>name</code> on the element with no arguments; it cannot pass an argument, so <code>map(&amp;:round)</code> works and <code>map { |x| x.round(2) }</code> needs the block.</p>
+<h2 id="where-rails-fits">Where Rails fits</h2>
+<p>Rails is a framework, not the language, and the fastest way to learn Ruby badly is to learn only Rails. Still, most Ruby jobs are Rails jobs, so the mapping is worth stating plainly.</p>
+<p>Rails is an MVC framework built on a fixed set of default decisions: convention over configuration for file layout, ActiveRecord for persistence, Action Pack for HTTP, ActiveJob for background work, Action Mailer, Action Cable, Active Storage. Zeitwerk autoloads <code>app/</code> by path-to-constant convention, <code>config/routes.rb</code> maps URLs to controller actions, and <code>db/migrate</code> holds timestamped schema changes applied by <code>bin/rails db:migrate</code>.</p>
+<p>What the framework gives you and what it costs:</p>
+<ul><li><strong>Conventions replace wiring.</strong> <code>app/models/user.rb</code> defining <code>User</code> is loaded with no <code>require</code> anywhere. The cost is that a name/path mismatch fails at first touch, in a request, and nothing tells you until then.</li><li><strong>ActiveRecord makes the easy query trivial and the N+1 invisible.</strong> <code>User.all.each { |u| u.orders.count }</code> is one query plus N; the fix is <code>User.includes(:orders)</code>, and <code>strict_loading</code> turns a lazy load into an exception so the regression cannot come back.</li><li><strong>Migrations are one-way doors in production.</strong> <code>change</code> with reversible helpers is fine until you drop a column the old code still reads; a deploy that must be reversible needs explicit <code>up</code>/<code>down</code> and a two-phase column removal.</li><li><strong>The upgrade cadence is real.</strong> Rails 8.x ships minor releases roughly twice a year and security patches outside that; <code>bin/rails app:update</code> diffs the framework config into your app, and every diff is a decision you have to read.</li></ul>
+<p>Where Rails does not fit: a single-endpoint JSON service (Sinatra or Roda is a page of code), a CLI (a plain gem with <code>OptionParser</code> or Thor), a background-only worker with no HTTP surface, or anything that needs to start in 20 ms. Rails 8 also ships <code>--api</code>, Solid Queue, Solid Cache, Kamal and Propshaft, so the &quot;we need a separate framework for that&quot; list is shorter than it was — but a Rails app is still a monolith by default, and the exit cost is real.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>Read a JSON file defensively, and write one atomically:</p>
+<pre><code>require &quot;json&quot;
+require &quot;tempfile&quot;
+
+def load_json(path)
+  JSON.parse(File.read(path, encoding: &quot;UTF-8&quot;))
+rescue Errno::ENOENT =&gt; e
+  raise ArgumentError, &quot;missing config: #{path}&quot; if e.message.include?(path)
+  raise
+end
+
+def write_json(path, payload)
+  dir = File.dirname(File.expand_path(path))
+  tmp = Tempfile.new([&quot;payload&quot;, &quot;.json&quot;], dir)
+  begin
+    tmp.write(JSON.pretty_generate(payload))
+    tmp.flush
+    tmp.fsync
+    File.rename(tmp.path, path)     # atomic within one filesystem
+  ensure
+    tmp.close
+    tmp.unlink                      # no-op after a successful rename on POSIX
+  end
+end</code></pre>
+<p>A class with a block-taking API and a working <code>Enumerator</code>, which is the shape most Ruby library code takes:</p>
+<pre><code>class CsvReader
+  include Enumerable
+
+  def initialize(path)
+    @path = path
+  end
+
+  def each
+    return enum_for(:each) unless block_given?
+
+    File.foreach(@path, chomp: true).with_index do |line, index|
+      next if index.zero? || line.empty?
+
+      yield line.split(&quot;,&quot;).map(&amp;:strip)
+    end
+  end
+end
+
+CsvReader.new(&quot;report.csv&quot;).select { |row| row[1].to_i &gt; 0 }.first(3)</code></pre>
+<p>A Minitest file, and the same test in RSpec, because both are in use:</p>
+<pre><code># test/inventory_test.rb
+require &quot;minitest/autorun&quot;
+require_relative &quot;../lib/inventory&quot;
+
+class InventoryTest &lt; Minitest::Test
+  def test_shortfall_is_zero_when_stock_exceeds_point
+    item = Inventory::Item.new(sku: &quot;A-1&quot;, on_hand: 10, reorder_point: 4, unit_cost_paise: 250)
+    assert_equal 0, item.shortfall
+  end
+
+  def test_report_omits_items_with_no_shortfall
+    rows = Inventory.report([Inventory::Item.new(sku: &quot;A-1&quot;, on_hand: 10, reorder_point: 4, unit_cost_paise: 250)])
+    assert_empty rows
+  end
+end</code></pre>
+<pre><code># spec/inventory_spec.rb
+RSpec.describe Inventory do
+  subject(:item) { Inventory::Item.new(sku: &quot;A-1&quot;, on_hand: 2, reorder_point: 10, unit_cost_paise: 15_000) }
+
+  it &quot;computes the shortfall and its value&quot; do
+    expect(item.shortfall).to eq(8)
+    expect(item.value_paise).to eq(120_000)
+  end
+
+  it &quot;treats stock above the reorder point as no shortfall&quot; do
+    expect(described_class.report([item.with(on_hand: 99)])).to be_empty
+  end
+end</code></pre>
+<p><code>item.with(on_hand: 99)</code> is <code>Data#with</code> (3.2+), the immutable copy — it is the reason <code>Data.define</code> beats a hand-written value object for test setup.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>NoMethodError</code> on <code>nil</code></td><td>A chain where one link returned nil: <code>find_by</code> miss, absent param key, unloaded association</td><td>Guard or <code>raise</code> where the nil is produced; <code>&amp;.</code> only for genuinely optional values</td></tr><tr><td>N+1 queries</td><td>Index page is slow, log shows one query per row, fine in dev with 3 rows</td><td><code>includes(:assoc)</code> on the scope, <code>pluck</code> for single columns, <code>find_each</code> for batches; <code>bullet</code> in dev, <code>strict_loading</code> to stop regressions</td></tr><tr><td>Mass assignment</td><td><code>ForbiddenAttributesError</code>, or a field set from a crafted request body</td><td><code>params.require(:user).permit(:name, :email)</code>; never <code>permit!</code>; prefer a form object</td></tr><tr><td><code>find</code> where <code>find_by</code> was meant</td><td><code>ActiveRecord::RecordNotFound</code> as a 500 instead of a 404, or nil where a crash was correct</td><td><code>find_by</code> plus an explicit nil branch, <code>find_by!</code> when absence is a bug</td></tr><tr><td>Callback chains</td><td><code>after_save</code> sends mail, syncs a CRM and busts a cache; saving from console has side effects</td><td>Move side effects into an explicit service or job call from the controller</td></tr><tr><td>Frozen or chilled string mutation</td><td><code>FrozenError: can&#x27;t modify frozen String</code>, or a 3.4 warning about a literal</td><td><code>+str</code>, <code>dup</code>, <code>String.new</code>, or build with interpolation instead of <code>&lt;&lt;</code></td></tr><tr><td>Timezone drift</td><td>Times off by the offset, &quot;yesterday&quot; reports that disagree</td><td><code>Time.zone.now</code>, <code>config.time_zone</code>, <code>config.active_record.default_timezone = :utc</code>, <code>Time.zone.parse</code> at the boundary</td></tr><tr><td>Float money</td><td>Cents lost in rounding, totals that do not reconcile</td><td>Integer paise/cents or <code>BigDecimal</code>, round once at the boundary</td></tr><tr><td>Unscoped <code>update_all</code>/<code>delete_all</code></td><td>A rake task changes every row; no callbacks, no audit trail</td><td>Always scope, wrap in a transaction, print <code>count</code> before writing</td></tr><tr><td>Broad or empty <code>rescue</code></td><td>A bug becomes a silent nil; a 500 becomes a wrong 200</td><td>Rescue named <code>StandardError</code> subclasses, log with context, re-raise</td></tr><tr><td>Missing foreign-key index</td><td>Slow joins and slow <code>dependent: :destroy</code> cascades</td><td><code>add_reference :orders, :user, foreign_key: true, index: true</code></td></tr><tr><td>Non-reversible migration</td><td><code>db:rollback</code> fails on staging and blocks the release</td><td><code>change</code> with reversible helpers, or explicit <code>up</code>/<code>down</code> with a real reverse</td></tr><tr><td><code>method_missing</code> without <code>respond_to_missing?</code></td><td><code>respond_to?</code> lies; duck-typing checks and <code>&amp;.</code> misbehave</td><td>Implement both, or prefer <code>define_method</code></td></tr><tr><td>Class-level mutable state</td><td>Tests bleed into each other; values persist across requests in a forked server</td><td>Instance state, a <code>Concurrent::Map</code> with an explicit reset, or request-scoped objects</td></tr><tr><td><code>return</code> inside a proc</td><td><code>LocalJumpError: unexpected return</code></td><td><code>return</code> only in lambdas; <code>next</code> to exit a block early</td></tr><tr><td><code>puts</code> debugging left in</td><td>Noisy logs, PII in production logs, log volume cost</td><td><code>Rails.logger.debug</code> with <code>config.filter_parameters</code> covering the fields</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>NoMethodError</code> on <code>nil</code></td><td>A chain where one link returned nil: <code>find_by</code> miss, absent param key, unloaded association</td><td>Guard or <code>raise</code> where the nil is produced; <code>&amp;.</code> only for genuinely optional values</td></tr><tr><td>N+1 queries</td><td>Index page is slow, the log shows one query per row, fine in dev with 3 rows</td><td><code>includes(:assoc)</code> on the scope, <code>pluck</code> for single columns, <code>find_each</code> for batches; <code>bullet</code> in dev, <code>strict_loading</code> to stop regressions</td></tr><tr><td>Mass assignment</td><td><code>ForbiddenAttributesError</code>, or a field set from a crafted request body</td><td><code>params.require(:user).permit(:name, :email)</code>; never <code>permit!</code>; prefer a form object</td></tr><tr><td><code>find</code> where <code>find_by</code> was meant</td><td><code>ActiveRecord::RecordNotFound</code> as a 500 instead of a 404, or nil where a crash was correct</td><td><code>find_by</code> plus an explicit nil branch, <code>find_by!</code> when absence is a bug</td></tr><tr><td>Callback chains</td><td><code>after_save</code> sends mail, syncs a CRM and busts a cache; saving from console has side effects</td><td>Move side effects into an explicit service or job call from the controller</td></tr><tr><td>Frozen or chilled string mutation</td><td><code>FrozenError: can&#x27;t modify frozen String</code>, or a 3.4 warning about a literal</td><td><code>+str</code>, <code>dup</code>, <code>String.new</code>, or interpolation instead of <code>&lt;&lt;</code></td></tr><tr><td>Timezone drift</td><td>Times off by the offset, &quot;yesterday&quot; reports that disagree</td><td><code>Time.zone.now</code>, <code>config.time_zone</code>, <code>config.active_record.default_timezone = :utc</code>, <code>Time.zone.parse</code> at the boundary</td></tr><tr><td>Unscoped <code>update_all</code>/<code>delete_all</code></td><td>A rake task changes every row; no callbacks, no audit trail</td><td>Always scope, wrap in a transaction, print <code>count</code> before writing</td></tr><tr><td>Broad or empty <code>rescue</code></td><td>A bug becomes a silent nil; a 500 becomes a wrong 200</td><td>Rescue named <code>StandardError</code> subclasses, log with context, re-raise</td></tr><tr><td>Class-level mutable state</td><td>Tests bleed into each other; values persist across requests in a forked server</td><td>Instance state, a <code>Concurrent::Map</code> with an explicit reset, or request-scoped objects</td></tr><tr><td><code>return</code> inside a proc</td><td><code>LocalJumpError: unexpected return</code></td><td><code>return</code> only in lambdas; <code>next</code> to exit a block early</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>The <code>debug</code> gem is a default gem since 3.1, so there is no install step. Drop <code>binding.break</code> (or <code>debugger</code>) into the code and run the test - execution stops there with the frame&#x27;s locals available. For a running server, start it with <code>RUBY_DEBUG_OPEN=true bin/rails server</code> and attach from another terminal with <code>bundle exec rdbg -A</code>; IDE integrations drive the same protocol. <code>binding.irb</code> gives a plain IRB console at that line, which is enough for data questions.</p>
+<p>The <code>debug</code> gem is a default gem since 3.1, so there is no install step. Drop <code>binding.break</code> (or <code>debugger</code>) into the code and run the test — execution stops there with the frame&#x27;s locals available. For a running server, start it with <code>RUBY_DEBUG_OPEN=true bin/rails server</code> and attach from another terminal with <code>bundle exec rdbg -A</code>; IDE integrations drive the same protocol. <code>binding.irb</code> gives a plain IRB console at that line, which is enough for data questions.</p>
 <pre><code>n            next line, stepping over calls
 s            step into
 c            continue
@@ -144,7 +328,7 @@ p expr       print with inspect;  pp for nested structures
 bt           backtrace of the current frame
 catch ActiveRecord::RecordNotFound   stop when it is raised
 th           list threads;  finish to run out the current frame</code></pre>
-<p>A Ruby stack trace is innermost-frame-first. Skip the frames under <code>gems/</code> and <code>ruby/3.x.0/</code>; the first frame under <code>app/</code> or <code>lib/</code> is your code and is where to read. Exception causes are chained - <code>e.cause</code> and <code>e.full_message</code> print the whole chain, which matters when a <code>rescue</code> wrapped the original error.</p>
+<p>A Ruby stack trace is innermost-frame-first. Skip the frames under <code>gems/</code> and <code>ruby/3.x.0/</code>; the first frame under <code>app/</code> or <code>lib/</code> is your code and is where to read. Exception causes are chained — <code>e.cause</code> and <code>e.full_message</code> print the whole chain, which matters when a <code>rescue</code> wrapped the original error.</p>
 <p>Techniques, in the order they pay off:</p>
 <pre><code>binding.irb                                     # console at that exact line
 ActiveRecord::Base.logger = Logger.new($stdout) # every query, in console
@@ -155,36 +339,52 @@ caller                                          # who called me
 require &quot;objspace&quot;; ObjectSpace.each_object(String).count   # allocation count
 GC.stat[:major_gc_count]                        # is GC the problem?</code></pre>
 <p>Three tells that identify the usual culprit:</p>
-<ol><li><code>NoMethodError ... for nil</code> with a long <code>&amp;.</code>-free chain means something upstream returned nil - almost always <code>find_by</code>, a params key that was not there, or an association that was never eager-loaded.</li><li>A request is slow but every individual query is fast: count the queries for one request in the log. If the count grows with the number of rows, it is N+1, not the database, and no index will help.</li><li><code>NameError: uninitialized constant X</code> at boot or first touch is a Zeitwerk mapping problem - filename and constant disagree, or the directory is not on an autoload path. It is never fixed by adding a <code>require</code>.</li></ol>
+<ol><li><code>NoMethodError ... for nil</code> with a long <code>&amp;.</code>-free chain means something upstream returned nil — almost always <code>find_by</code>, a params key that was not there, or an association that was never eager-loaded.</li><li>A request is slow but every individual query is fast: count the queries for one request in the log. If the count grows with the number of rows, it is N+1, not the database, and no index will help.</li><li><code>NameError: uninitialized constant X</code> at boot or first touch is a Zeitwerk mapping problem — filename and constant disagree, or the directory is not on an autoload path. It is never fixed by adding a <code>require</code>.</li></ol>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>NoMethodError: undefined method &#x27;x&#x27; for nil</code> (3.4 prints <code>for an instance of Foo</code> for real objects)</td><td>The receiver is nil</td><td>Find where nil came from; <code>find_by</code> plus a guard, or <code>raise</code> at the boundary</td></tr><tr><td><code>NameError: uninitialized constant Foo</code></td><td>Not loaded, or filename and constant disagree</td><td>Check the path against the constant, then autoload paths; adding <code>require</code> is a symptom fix</td></tr><tr><td><code>ActiveRecord::PendingMigrationError</code></td><td>The schema is behind the code</td><td><code>bin/rails db:migrate</code> locally; <code>db:prepare</code> on deploy</td></tr><tr><td><code>ActiveRecord::RecordNotFound: Couldn&#x27;t find User with &#x27;id&#x27;=42</code></td><td><code>find</code> on a missing id</td><td><code>find_by</code> plus a 404, or <code>rescue_from</code> in the controller</td></tr><tr><td><code>ActionController::ParameterMissing: param is missing or the value is empty: user</code></td><td>The body has no root key</td><td>Send <code>{&quot;user&quot;: {...}}</code>, or <code>params.permit</code> directly for a flat payload</td></tr><tr><td><code>FrozenError: can&#x27;t modify frozen String</code></td><td>Mutating a literal or a frozen constant</td><td><code>+str</code>, <code>dup</code>, <code>String.new</code>, or non-mutating methods</td></tr><tr><td><code>LoadError: cannot load such file -- foo</code></td><td>Gem absent, or the require name differs from the gem name</td><td><code>bundle add foo</code>, then check what the gem&#x27;s README says to require</td></tr><tr><td><code>Bundler could not find compatible versions for gem &quot;x&quot;</code></td><td>Constraint conflict across the graph</td><td><code>bundle update x</code> alone, or relax the tightest pin; read both sides of the conflict it prints</td></tr><tr><td><code>ActiveRecord::ConnectionTimeoutError</code></td><td>The pool is exhausted: threads exceed <code>pool:</code></td><td>Raise <code>pool</code> in <code>database.yml</code> and stop leaking connections in threads</td></tr><tr><td><code>SystemStackError: stack level too deep</code></td><td>Unbounded recursion, often a callback or <code>method_missing</code> cycle</td><td>Find the cycle with <code>caller</code>; add a depth guard</td></tr><tr><td><code>PG::ConnectionBad</code> or <code>Mysql2::Error: Too many connections</code></td><td>Clients exceed the server&#x27;s <code>max_connections</code></td><td>Compute <code>pool x Puma workers x threads</code> against the server limit</td></tr><tr><td><code>SyntaxError: unexpected end-of-input, expecting &#x27;end&#x27;</code></td><td>Unbalanced <code>do</code>/<code>if</code>/<code>def</code>, usually from a merge</td><td><code>ruby -c file.rb</code> on the file the trace names</td></tr><tr><td><code>warning: already initialized constant Foo</code></td><td>The file loaded twice: a manual <code>require</code> of an autoloaded file</td><td>Delete the <code>require</code>; let Zeitwerk own the load</td></tr><tr><td><code>JSON::ParserError: unexpected token at ...</code></td><td>An HTML error page or an empty body where JSON was expected</td><td>Log the raw body and the upstream status before parsing</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>NoMethodError: undefined method &#x27;x&#x27; for nil</code> (3.4 prints <code>for an instance of Foo</code> for real objects)</td><td>The receiver is nil</td><td>Find where nil came from; <code>find_by</code> plus a guard, or <code>raise</code> at the boundary</td></tr><tr><td><code>NameError: uninitialized constant Foo</code></td><td>Not loaded, or filename and constant disagree</td><td>Check the path against the constant, then autoload paths; <code>bin/rails zeitwerk:check</code></td></tr><tr><td><code>ActiveRecord::PendingMigrationError</code></td><td>The schema is behind the code</td><td><code>bin/rails db:migrate</code> locally; <code>db:prepare</code> on deploy</td></tr><tr><td><code>ActiveRecord::RecordNotFound: Couldn&#x27;t find User with &#x27;id&#x27;=42</code></td><td><code>find</code> on a missing id</td><td><code>find_by</code> plus a 404, or <code>rescue_from</code> in the controller</td></tr><tr><td><code>ActionController::ParameterMissing: param is missing or the value is empty: user</code></td><td>The body has no root key</td><td>Send <code>{&quot;user&quot;: {...}}</code>, or <code>params.permit</code> directly for a flat payload</td></tr><tr><td><code>FrozenError: can&#x27;t modify frozen String</code></td><td>Mutating a literal or a frozen constant</td><td><code>+str</code>, <code>dup</code>, <code>String.new</code>, or non-mutating methods</td></tr><tr><td><code>LoadError: cannot load such file -- foo</code></td><td>Gem absent, or the require name differs from the gem name</td><td><code>bundle add foo</code>, then check the gem&#x27;s README for what to require</td></tr><tr><td><code>Bundler could not find compatible versions for gem &quot;x&quot;</code></td><td>Constraint conflict across the graph</td><td><code>bundle update x</code> alone, or relax the tightest pin; read both sides of the conflict it prints</td></tr><tr><td><code>ActiveRecord::ConnectionTimeoutError</code></td><td>The pool is exhausted: threads exceed <code>pool:</code></td><td>Raise <code>pool</code> in <code>database.yml</code> and stop leaking connections in threads</td></tr><tr><td><code>PG::ConnectionBad</code> or <code>Mysql2::Error: Too many connections</code></td><td>Clients exceed the server&#x27;s <code>max_connections</code></td><td>Compute <code>pool x Puma workers x threads</code> against the server limit</td></tr><tr><td><code>SyntaxError: unexpected end-of-input, expecting &#x27;end&#x27;</code></td><td>Unbalanced <code>do</code>/<code>if</code>/<code>def</code>, usually from a merge</td><td><code>ruby -c file.rb</code> on the file the trace names</td></tr><tr><td><code>JSON::ParserError: unexpected token at ...</code></td><td>An HTML error page or an empty body where JSON was expected</td><td>Log the raw body and the upstream status before parsing</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
 <p>Cost concentrates in database round trips (N+1, missing indexes, unbounded selects), then in view and serializer allocation, then in GC pressure from short-lived objects, then in outbound HTTP without timeouts. Ruby-level instruction count is last; YJIT already handles most of that.</p>
-<p>Measure first, in this order: query count and time per request (<code>ActiveSupport::Notifications.subscribe(&quot;sql.active_record&quot;)</code>, or <code>rack-mini-profiler</code>), then <code>bullet</code> for N+1, then <code>stackprof</code> for CPU, then <code>ObjectSpace</code>/<code>memory_profiler</code> for allocation. Never tune from intuition - <code>--yjit-stats</code> and <code>GC.stat</code> exist so you do not have to guess.</p>
-<ol><li>Kill N+1: <code>includes</code>/<code>preload</code>/<code>eager_load</code> on the scope, <code>strict_loading</code> on models that must not lazy-load, <code>bullet</code> in CI.</li><li>Add the indexes the queries actually use; read <code>EXPLAIN ANALYZE</code> first, and create them <code>algorithm: :concurrently</code> in production.</li><li>Select fewer columns: <code>select(:id, :name)</code> and <code>pluck</code> when no model behaviour is needed; <code>find_each</code>/<code>in_batches</code> for large writes.</li><li>Cache with a correct key: <code>Rails.cache.fetch</code>, fragment caching keyed by <code>cache_key_with_version</code>, HTTP <code>fresh_when</code>/ETag. A wrong key is worse than no cache.</li><li>Move work out of the request: mail, exports, third-party calls into ActiveJob/Sidekiq; add timeouts to every outbound call.</li><li>Bound everything: pagination on every list, <code>limit</code> on every &quot;top N&quot;, a hard cap on bulk operations.</li><li>Reduce allocations in hot loops: interpolate once instead of chaining <code>&lt;&lt;</code> on a copy, <code>filter_map</code> instead of <code>map { }.compact</code>, avoid <code>sort</code> inside a loop.</li><li>For forking servers, call <code>GC.compact</code> before fork so Puma workers share more pages copy-on-write.</li></ol>
-<p>The waste: rewriting idiomatic Ruby into indexed <code>while</code> loops, or tuning <code>RUBY_GC_*</code> variables, before the query count is fixed. Without <code>GC.stat</code> numbers in front of you, GC tuning is guesswork, and the database is almost always an order of magnitude.</p>
+<p>Measure first, in this order: query count and time per request (<code>ActiveSupport::Notifications.subscribe(&quot;sql.active_record&quot;)</code>, or <code>rack-mini-profiler</code>), then <code>bullet</code> for N+1, then <code>stackprof</code> for CPU, then <code>ObjectSpace</code>/<code>memory_profiler</code> for allocation. Never tune from intuition — <code>--yjit-stats</code> and <code>GC.stat</code> exist so you do not have to guess.</p>
+<p>Wins in order:</p>
+<ol><li>Kill N+1 and add the missing indexes. <code>includes</code>, <code>preload</code>, <code>eager_load</code>, <code>pluck</code>, <code>find_each</code> — this is almost always the whole answer.</li><li>Select fewer columns and rows: <code>select(:id, :name)</code> and pagination instead of <code>.all</code>, which loads the table into memory and then serialises it.</li><li>Cache the expensive stable thing (<code>Rails.cache.fetch</code> with an explicit key and expiry) rather than optimising the code that computes it.</li><li>Move work out of the request: <code>perform_later</code> for mail, exports, webhooks; the user does not need to wait for them.</li><li>Reduce allocations in hot paths: <code># frozen_string_literal: true</code>, avoid building intermediate arrays in loops, prefer <code>each_with_object</code> over repeated <code>&lt;&lt;</code>.</li><li>Fix the process model before the code: Puma <code>workers</code> (processes, real parallelism) and <code>threads</code> (I/O concurrency), <code>MALLOC_ARENA_MAX=2</code> or jemalloc in containers, <code>preload_app!</code> in Puma.</li></ol>
+<p>The optimisation that is a waste of time: micro-benchmarking string concatenation or rewriting <code>map { }.compact</code> as <code>filter_map</code> in a method that runs once per request. Equally wasteful is adding a cache in front of a query that is already indexed and fast — it adds an invalidation bug and saves nothing.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong>Mass assignment.</strong> <code>User.new(params[:user])</code> or <code>permit!</code> lets a request set <code>admin</code>. Fix: explicit <code>permit</code> lists, or a form/DTO object that names every assignable field.</li><li><strong>SQL injection through interpolation.</strong> <code>where(&quot;name = &#x27;#{q}&#x27;&quot;)</code>, <code>order(params[:sort])</code>, <code>pluck(params[:col])</code>. Fix: bind parameters (<code>where(name: q)</code>, <code>where(&quot;name = ?&quot;, q)</code>), and allow-list anything that must be a column or direction.</li><li><strong>XSS through <code>raw</code>, <code>html_safe</code> and <code>sanitize</code>.</strong> Marking user content safe, or sanitising with the default permissive allow list. Fix: escape by default; <code>sanitize</code> with an explicit tag and attribute allow list; never <code>html_safe</code> on interpolated user data.</li><li><strong>Unsafe deserialisation.</strong> <code>Marshal.load</code> on cache or cookie data, <code>YAML.unsafe_load</code>, <code>JSON.parse(..., create_additions: true)</code>. Fix: <code>YAML.safe_load(permitted_classes: [])</code>, plain <code>JSON.parse</code>, never <code>Marshal</code> on anything a client can influence.</li><li><strong>Dynamic dispatch on user input.</strong> <code>params[:type].constantize</code>, <code>send(params[:action])</code>. Fix: a hash map from a fixed key to a class or symbol; never <code>constantize</code> or <code>send</code> with a request value.</li><li><strong>Open redirect and path traversal.</strong> <code>redirect_to params[:return_to]</code>, <code>send_file params[:file]</code>. Fix: <code>url_from</code> to validate the target, and <code>File.expand_path</code> checked against <code>Rails.root</code> before serving.</li><li><strong>ReDoS.</strong> A catastrophic regex, or a user-supplied pattern in a validator. Fix: cap input length, set <code>Regexp.timeout = 1.0</code> (3.2+), avoid nested quantifiers.</li><li><strong>Session and cookie handling.</strong> <code>secret_key_base</code> shared between environments, cookies without <code>secure</code>/<code>httponly</code>/<code>samesite</code>. Fix: per-environment secrets, <code>config.force_ssl = true</code>, <code>cookies.encrypted</code> for anything sensitive.</li></ul>
+<ul><li><strong>SQL built by interpolation.</strong> <code>where(&quot;name = &#x27;#{params[:name]}&#x27;&quot;)</code> is injectable; <code>where(name: params[:name])</code> and <code>where(&quot;name = ?&quot;, params[:name])</code> are parameterised. <code>order(params[:sort])</code> and <code>pluck(params[:col])</code> are injection too — allow-list the column names.</li><li><strong><code>send</code>, <code>public_send</code>, <code>constantize</code> and <code>eval</code> on user input.</strong> <code>send(params[:action])</code> calls any public method; <code>params[:model].constantize</code> instantiates arbitrary classes. Fix: a whitelist, <code>public_send</code> with a validated name, and no <code>eval</code> outside a DSL you control.</li><li><strong>Mass assignment.</strong> <code>permit!</code> and <code>params.to_h</code> pass every submitted field into <code>create</code>. Fix: an explicit <code>permit</code> list, or a form object that names its inputs.</li><li><strong>Unsafe deserialisation.</strong> <code>Marshal.load</code> on untrusted bytes and <code>YAML.load</code> (before Psych 4; <code>YAML.unsafe_load</code> after) are remote code execution. Fix: <code>JSON.parse</code>, <code>YAML.safe_load(permitted_classes: [Date, Time])</code>.</li><li><strong>XSS in views.</strong> <code>&lt;%= raw user.bio %&gt;</code>, <code>html_safe</code> on interpolated data, and <code>sanitize</code> with an over-broad allow-list. ERB escapes by default; every call that opts out is a review item.</li><li><strong>Command injection.</strong> <code>system(&quot;convert #{path}&quot;)</code>, backticks, and <code>%x[]</code> all go through a shell. Fix: <code>system(&quot;convert&quot;, path)</code> or <code>Open3.capture3(&quot;convert&quot;, path)</code> — array form, never a string.</li><li><strong>Path traversal and unsafe uploads.</strong> <code>send_file(params[:path])</code>, <code>File.read(File.join(dir, name))</code> with <code>../</code>, and storing uploads under a user-controlled name. Fix: <code>basename</code>, expand and verify the prefix, generate your own filename, and serve through a controller that authorises.</li></ul>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>RSpec or Minitest is a team decision; the rules that matter are the same. Test behaviour through public interfaces, keep one factory per model with the minimum attributes required, and never let a test depend on another test&#x27;s side effects — <code>--seed</code> and <code>--order random</code> exist because order dependence is the default failure mode.</p>
+<pre><code># local loop
+bundle exec rspec --format progress
+bundle exec rspec spec/models/user_spec.rb:42      # one example
+bundle exec rspec --only-failures                  # after a full run
+bundle exec rspec --seed 1234                      # reproduce an order-dependent failure
+bin/rails test                                     # Minitest
+
+# CI
+bundle exec rubocop --format simple
+bundle exec brakeman -q --no-pager
+bundle exec bundler-audit check --update
+bin/rails zeitwerk:check
+bin/rails db:test:prepare test</code></pre>
+<p>Two habits that pay: a <code>spec/support</code> helper that fails the suite on an unexpected query count (<code>ActiveSupport::Notifications</code> around the block), and <code>strict_loading</code> enabled per-association in development so an N+1 fails loudly instead of being discovered in production. <code>bin/rails test</code> runs in the test environment with <code>RAILS_ENV=test</code>; a <code>rails runner</code> in CI without it will happily touch the development database.</p>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every new <code>find_by</code>/association chain has an explicit nil branch, or a <code>raise</code> where nil is impossible.</li><li>Strong params cover every writable field; no <code>permit!</code>, no <code>params</code> reaching a model.</li><li>List endpoints use <code>includes</code>/<code>preload</code>; the query count does not grow with rows.</li><li>Every <code>rescue</code> names a specific class, logs with context, and re-raises or returns a deliberate value.</li><li>New migrations are reversible and add an index for each foreign key and each column used in a <code>where</code>.</li><li>Times use <code>Time.current</code>/<code>Time.zone</code>; money is integer minor units or <code>BigDecimal</code>.</li><li>No <code>raw</code>/<code>html_safe</code> on data that came from a request; all SQL is parameterised.</li><li><code>rubocop</code>, <code>brakeman</code> and <code>bundler-audit</code> are clean, and the lockfile change is intentional and reviewed.</li><li>Tests cover the authorisation boundary and one failure branch, not only the happy path.</li><li>No <code>binding.break</code>, <code>binding.irb</code>, <code>puts</code> or <code>byebug</code> left in the diff.</li><li>Any new gem is justified, pinned loosely enough to patch, and appears in the lockfile.</li><li><code># frozen_string_literal: true</code> present in new files; no literal is mutated.</li></ol>
+<ol><li>No <code>rescue</code> without a class, no <code>rescue Exception</code>, no empty <code>rescue</code> body; failures re-raise or are logged with context.</li><li><code>params.require(...).permit(...)</code> with an explicit field list; no <code>permit!</code>, no <code>send</code>/<code>constantize</code> on a param.</li><li>No query built by string interpolation, and every column used in a <code>where</code> is indexed.</li><li>Associations used in a loop are eager-loaded (<code>includes</code>/<code>preload</code>), and the query count is asserted in a test.</li><li>Times use <code>Time.current</code>/<code>Time.zone</code>; money is integer minor units or <code>BigDecimal</code>.</li><li>No <code>raw</code>/<code>html_safe</code> on data that came from a request; all SQL is parameterised.</li><li><code>rubocop</code>, <code>brakeman</code> and <code>bundler-audit</code> are clean, and the lockfile change is intentional and reviewed.</li><li>Tests cover the authorisation boundary and one failure branch, not only the happy path.</li><li>No <code>binding.break</code>, <code>binding.irb</code>, <code>puts</code> or <code>byebug</code> left in the diff.</li><li>Any new gem is justified, pinned loosely enough to patch, and appears in the lockfile.</li><li><code># frozen_string_literal: true</code> present in new files; no literal is mutated.</li><li>Custom value objects define <code>==</code>/<code>eql?</code>/<code>hash</code> together, or use <code>Data.define</code>.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.ruby-lang.org/en/">https://docs.ruby-lang.org/en/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.ruby-lang.org/en/">Ruby documentation (official API docs)</a></li><li><a href="https://www.ruby-lang.org/en/news/">Ruby release announcements and NEWS</a></li><li><a href="https://www.ruby-lang.org/en/downloads/">Ruby downloads and current stable version</a></li><li><a href="https://guides.rubygems.org/">RubyGems guides</a></li><li><a href="https://www.ruby-lang.org/en/documentation/">Ruby documentation index (core, stdlib, syntax)</a></li><li><a href="https://www.ruby-lang.org/en/documentation/installation/">Installing Ruby (official)</a></li><li><a href="https://bundler.io/">Bundler</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#blocks-procs-and-lambdas">Blocks, procs and lambdas</a><a href="#where-rails-fits">Where Rails fits</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="r.html">← R</a><a class="next" href="rust.html">Rust →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="r.html">← R</a><a class="next" href="rust.html">Rust →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

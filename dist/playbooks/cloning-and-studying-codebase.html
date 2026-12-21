@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studying and Cloning a Codebase · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
 <meta property="og:title" content="Studying and Cloning a Codebase · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/" class="on">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -33,39 +34,71 @@
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>Studying and Cloning a Codebase</span></nav>
   <h1>Studying and Cloning a Codebase</h1>
   <p class="lede">Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same way — reading files at random — so both use a map first.</p>
-  <p class="muted"><code>references/core/cloning-and-studying-codebase.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/cloning-and-studying-codebase.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px"><code>references/core/cloning-and-studying-codebase.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/core/cloning-and-studying-codebase.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
-  <div class="doc-body"><p>Two jobs that look alike and are not: <strong>understanding</strong> someone&#x27;s project, and <strong>cloning</strong> its behaviour in new code. Both fail the same way — reading files at random — so both use a map first.</p>
+  <div class="doc-body"><p>The distinction matters because they have different definitions of done. Understanding is done when you can predict what a change will break. Cloning is done when a differential test suite agrees on a corpus you did not tune the new code against. Neither is &quot;I have read most of it&quot;.</p>
+<h2 id="before-you-read-anything-get-it-running">Before you read anything: get it running</h2>
+<p>An hour spent getting the thing to build and run saves four hours of reading. The running program answers questions the source cannot: what the output actually looks like, what the default config is, which code path the common case takes.</p>
+<pre><code># 1. What is this, at all?
+ls -a                                  # .git, CI config, editor config, container files
+cat README* 2&gt;/dev/null | head -60     # what it claims to be
+ls .github/workflows .gitlab-ci.yml 2&gt;/dev/null   # the real build+test recipe
+cat Makefile justfile Taskfile.yml 2&gt;/dev/null | head -60
+
+# 2. Language census
+tokei .                                # or: scc . / cloc .
+# Output: a table of language, files, lines, comments, blanks. The first two
+# languages are what this project actually is; a 4% &quot;Shell&quot; is glue.
+
+# 3. Run it
+make dev || npm run dev || cargo run || go run ./cmd/app || ./gradlew bootRun</code></pre>
+<p>If it does not build, that is itself information: an unbuildable repo tells you the maintainers do not run it, which changes how much you trust the tests. <code>../core/build-systems-and-toolchains.md</code> is the ladder for that.</p>
 <h2 id="part-1-understand-in-the-right-order">Part 1 — Understand, in the right order</h2>
 <h3 id="the-90-minute-map">The 90-minute map</h3>
 <p>Work outside-in. Each step is cheaper than the next and eliminates work.</p>
-<p><strong>0–10 min · Shape.</strong> Inventory (<code>zip-and-repo-forensics.md</code>, Part 2): languages, kind, entry point, build/run, tests, dependencies. <code>cm_scan.py</code> prints this.</p>
-<p><strong>10–25 min · Boundaries.</strong> Find the edges of the system: HTTP routes / CLI commands / message consumers / exported public API. This is what the program <em>promises</em>. Grep for the framework&#x27;s registration idiom.</p>
-<pre><code>rg -n &#x27;@(app|router|bp)\.(get|post|put|delete)|app\.(get|post)\(|#\[(get|post)|func .*Handler|public function &#x27; .
-rg -n &#x27;route|endpoint|handler|controller&#x27; --type-add &#x27;src:*.{py,js,ts,go,rs,java,kt,rb,php}&#x27; -tsrc -l | head -30</code></pre>
-<p><strong>25–40 min · Data.</strong> The schema or the domain types are the spine of the program. Read the models, migrations, or <code>struct</code>/<code>class</code>/<code>interface</code> definitions. Then find where they are read and written.</p>
-<p><strong>40–60 min · The main path.</strong> Follow one real request or command end to end, writing the call chain on paper: route → handler → service → repository → DB → response. One complete path teaches more than twenty files read in isolation.</p>
-<p><strong>60–75 min · Tests as specification.</strong> Tests name the behaviour and the edge cases. Read the test names first (<code>rg -n &#x27;def test_|it\(|describe\(|func Test&#x27; .</code>), then the assertions of the ones that touch your path. This is the fastest way to learn the intended semantics, including the ones the docs forgot.</p>
-<p><strong>75–90 min · History and hot spots.</strong> <code>git log --oneline -20</code>, then <code>git log --format=%s | sort | uniq -c | sort -rn | head</code> (what gets changed most = where the risk lives), and <code>git log --all --oneline -- &lt;file&gt;</code> for the file you will touch.</p>
-<p>Write the map down as you go. A map you keep in your head is a map you lose.</p>
+<p><strong>0–10 min · Shape.</strong> Inventory (<code>zip-and-repo-forensics.md</code>, Part 2): languages, kind, entry point, build/run, tests, dependencies. <code>cm_scan.py</code> prints this. Look for the entry point specifically: <code>main.go</code>, <code>if __name__ == &quot;__main__&quot;</code>, <code>func main</code>, <code>int main(</code>, <code>@SpringBootApplication</code>, <code>bin/</code> in <code>package.json</code>, the <code>[project.scripts]</code> table, the <code>console_scripts</code> entry point, the Dockerfile <code>ENTRYPOINT</code>.</p>
+<p><strong>10–25 min · Boundaries.</strong> Find the edges of the system: HTTP routes / CLI commands / message consumers / exported public API. This is what the program <em>promises</em>, and it is the smallest surface that explains the most behaviour. Grep for the framework&#x27;s registration idiom.</p>
+<pre><code>rg -n &#x27;@(app|router|bp|api)\.(get|post|put|patch|delete)|app\.(get|post|use)\(|#\[(get|post)|func \w+Handler|public function |@(Get|Post)Mapping&#x27; .
+rg -n &#x27;route|endpoint|handler|controller|subscribe|consumer|queue&#x27; \
+   --type-add &#x27;src:*.{py,js,ts,go,rs,java,kt,rb,php}&#x27; -tsrc -l | head -30</code></pre>
+<p>For a CLI, the boundaries are the subcommands: <code>rg -n &#x27;add_argument|@click.command|\.command\(|cobra\.Command|clap::|subcommand&#x27;</code>.</p>
+<p><strong>25–40 min · Data.</strong> The schema or the domain types are the spine of the program. Read the models, migrations, or <code>struct</code>/<code>class</code>/<code>interface</code> definitions. Then find where they are read and written. Migrations are the best documentation of intent that survives: <code>ls migrations/ | tail -20</code> shows what changed recently in the data model, which is usually where the bugs are.</p>
+<pre><code>rg -n &#x27;CREATE TABLE|ALTER TABLE&#x27; --type sql . | head -40
+rg -n &#x27;class .*(Base|Model|Schema)|@dataclass|struct \w+ \{|type \w+ struct|interface \w+ \{&#x27; . | head -40</code></pre>
+<p><strong>40–60 min · The main path.</strong> Follow one real request or command end to end, writing the call chain on paper: route → handler → service → repository → DB → response. One complete path teaches more than twenty files read in isolation, because it shows you the conventions the codebase actually follows, which files are ceremony and which are logic.</p>
+<p><strong>60–75 min · Tests as specification.</strong> Tests name the behaviour and the edge cases. Read the test names first (<code>rg -n &#x27;def test_|it\(|describe\(|func Test|#\[test\]&#x27; .</code>), then the assertions of the ones that touch your path. This is the fastest way to learn the intended semantics, including the ones the docs forgot. A directory with no tests is a directory whose behaviour nobody knows, which is worth knowing before you change it.</p>
+<p><strong>75–90 min · History and hot spots.</strong> <code>git log --oneline -20</code> for the recent shape of change, then churn per file, then the file you will touch.</p>
+<pre><code>git log --format=%s | sort | uniq -c | sort -rn | head     # what kinds of change happen
+git log --numstat --format=&#x27;&#x27; | awk &#x27;{a[$3]+=$1+$2} END {for (f in a) print a[f], f}&#x27; | sort -rn | head -20
+git log --all --oneline -- path/to/file      # every change to this file
+git blame -w -C -C -L 40,80 path/to/file     # who, when, and in which commit
+git log -L 40,80:path/to/file                # how those lines evolved
+git shortlog -sn --no-merges                 # who knows this code</code></pre>
+<p>Files that are both large and frequently changed are the risk surface. A file changed 300 times is either central or contested; either way, read its history before its code.</p>
+<p>Write the map down as you go. A map you keep in your head is a map you lose, and the act of writing it exposes the gaps.</p>
 <h3 id="reading-techniques-that-pay">Reading techniques that pay</h3>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Technique</th><th>Use it for</th></tr></thead><tbody><tr><td>Call chain from the entry point</td><td>understanding flow</td></tr><tr><td>Callers of a function (<code>rg -n &#x27;func_name\(&#x27;</code>)</td><td>understanding <em>why</em> it exists</td></tr><tr><td>Tests of a module</td><td>understanding the contract</td></tr><tr><td>Git blame on a suspicious line</td><td>understanding intent and constraints</td></tr><tr><td>The type definitions / schema</td><td>understanding what the data really is</td></tr><tr><td>Configuration and env defaults</td><td>understanding real behaviour in production</td></tr><tr><td>Error strings (<code>rg -n &#x27;throw\|raise\|Error\(&#x27;</code>)</td><td>understanding what can go wrong</td></tr><tr><td>Log statements</td><td>understanding what the author was debugging</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Technique</th><th>Use it for</th></tr></thead><tbody><tr><td>Call chain from the entry point</td><td>understanding flow</td></tr><tr><td>Callers of a function (<code>rg -n &#x27;func_name\(&#x27;</code>)</td><td>understanding <em>why</em> it exists — one caller means it is not an abstraction, many means it is a contract</td></tr><tr><td>Tests of a module</td><td>understanding the contract</td></tr><tr><td><code>git blame</code> on a suspicious line</td><td>understanding intent and constraints; the commit message often names the incident</td></tr><tr><td>The type definitions / schema</td><td>understanding what the data really is</td></tr><tr><td>Configuration and env defaults</td><td>understanding real behaviour in production, which is defaults plus env, not the code</td></tr><tr><td>Error strings (<code>rg -n &#x27;throw|raise|Error\(&#x27;</code>)</td><td>understanding what can go wrong, and in whose vocabulary</td></tr><tr><td>Log statements</td><td>understanding what the author was debugging</td></tr><tr><td><code>git log --diff-filter=A -- &lt;path&gt;</code></td><td>when a file appeared, and what it replaced</td></tr><tr><td><code>git log -S &#x27;identifier&#x27;</code> (pickaxe)</td><td>when a symbol was added or removed, and why</td></tr></tbody></table></div>
+<p>Two of these are underused. The pickaxe (<code>git log -S</code>) finds the commit that introduced a string, which is often the commit that explains it. And reading the config schema — <code>rg -n &#x27;getenv|process\.env|os\.environ|config\.&#x27;</code> — tells you what the code actually varies on, which is the real parameter list of the program.</p>
 <h3 id="questions-to-answer-before-you-change-anything">Questions to answer before you change anything</h3>
 <ol><li>What breaks if this function is wrong — who calls it?</li><li>What is the contract: inputs, outputs, errors, side effects, idempotency?</li><li>Where is the state, and who owns it?</li><li>What is tested, and what is not?</li><li>What conventions does this file follow (naming, error style, logging, DI)?</li><li>What would the author have done — is there a sibling implementation to copy?</li></ol>
+<p>If you cannot answer 1 and 2, you are not ready to change the code. Question 6 is the one that keeps a change reviewable: matching the surrounding idiom is worth more than a better idea applied locally.</p>
 <h2 id="part-2-cloning-behaviour-not-syntax">Part 2 — Cloning: behaviour, not syntax</h2>
 <p>&quot;Clone this project&quot; almost always means one of three things. Ask which, because they are different jobs.</p>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Reading</th><th>What you produce</th><th>How you prove it</th></tr></thead><tbody><tr><td><strong>Fork</strong> — take over the code</td><td>the same repo, changed</td><td>the existing tests still pass</td></tr><tr><td><strong>Reimplement</strong> — same behaviour, new code</td><td>a new project that behaves identically</td><td>a differential test suite: same inputs, same outputs</td></tr><tr><td><strong>Rebuild</strong> — same idea, modern stack</td><td>a new project with the same purpose</td><td>the user&#x27;s acceptance list</td></tr></tbody></table></div>
-<p>Only the second and third are &quot;cloning&quot; in the sense of rewriting. Both need a behavioural specification first.</p>
+<p>Only the second and third are &quot;cloning&quot; in the sense of rewriting. Both need a behavioural specification first. A fork needs none of this file — fork it and read Part 1.</p>
+<p>A fourth case that people forget to name: <strong>extract one feature</strong> out of a large system into a small one. That is a reimplementation with a scope cut, and the scope cut is the hard part: the feature&#x27;s real behaviour includes the parts of the host system it silently depends on (a retry policy in the HTTP client, a normalisation step in the ORM, a clock abstraction).</p>
 <h3 id="the-behavioural-specification">The behavioural specification</h3>
 <p>Before writing new code, extract the old behaviour into a list you can test:</p>
 <pre><code>## Behaviour inventory — `project`
 | # | Operation | Input | Expected output | Edge cases observed | Source |
 |---|-----------|-------|-----------------|---------------------|--------|
-| 1 | parse_price(&quot;₹1,23,456.78&quot;) | Indian grouping | 123456.78 | empty → 0? tested: raises | price.py:44 |
-| 2 | login(bad pw) | wrong password | 401 + generic message | 3 tries → 429 | auth.py:88 |</code></pre>
+| 1 | parse_price(&quot;₹1,23,456.78&quot;) | Indian grouping | 123456.78 | empty → raises ValueError, not 0 | price.py:44 |
+| 2 | login(bad pw) | wrong password | 401 + generic message | 3 tries → 429 for 60s | auth.py:88 |
+| 3 | export(csv) | 0 rows | header row only, trailing newline | 1 row → no BOM | export.py:12 |</code></pre>
+<p>The value of the table is not documentation. It is that each row is a test case you can execute against both implementations, and that writing it forces you to notice the edge cases you would otherwise guess at.</p>
 <p>Sources for this table, in order of trust:</p>
-<ol><li><strong>Tests</strong> — they are executable truth. Run them; they define the contract.</li><li><strong>The running program</strong> — feed it inputs, record outputs. This is the gold standard, and it is how you catch behaviour nobody documented.</li><li><strong>The schema and types</strong> — what shapes are possible.</li><li><strong>The code</strong> — the implementation, read last, because it also contains bugs you may not want to clone.</li><li><strong>The docs</strong> — often stale; treat as hints.</li></ol>
+<ol><li><strong>Tests</strong> — they are executable truth. Run them; they define the contract as the authors understood it.</li><li><strong>The running program</strong> — feed it inputs, record outputs. This is the gold standard, and it is how you catch behaviour nobody documented. It is also the only way to catch behaviour that lives in a dependency.</li><li><strong>The schema and types</strong> — what shapes are possible.</li><li><strong>The code</strong> — the implementation, read last, because it also contains bugs you may not want to clone.</li><li><strong>The docs</strong> — often stale; treat as hints.</li></ol>
 <h3 id="differential-testing-the-proof-that-a-clone-is-a-clone">Differential testing — the proof that a clone is a clone</h3>
 <p>Run old and new side by side on the same corpus and diff the outputs. Automate it.</p>
 <pre><code>import json, subprocess
@@ -77,29 +110,61 @@ for c in cases:
     if (old.stdout, old.returncode) != (new.stdout, new.returncode):
         diffs.append((c, old.stdout, new.stdout))
 print(f&quot;{len(diffs)}/{len(cases)} differ&quot;)</code></pre>
-<p>Rules: generate the corpus from real usage plus the boundary cases; compare exit codes and stderr too, not just stdout; decide explicitly which differences are <em>intended</em> (and record them); keep the harness in the repo so future changes are checked against the original.</p>
+<p>Rules that make the harness trustworthy:</p>
+<ul><li><strong>Generate the corpus from real usage plus the boundary cases.</strong> Real inputs from logs or fixtures find the odd shapes; boundaries (empty, one, max, duplicate, unicode, negative, null) find the crashes. A corpus of fifty hand-written happy paths proves almost nothing.</li><li><strong>Compare exit codes and stderr too, not just stdout.</strong> A clone that produces the right output and the wrong exit code breaks every shell script that consumes it.</li><li><strong>Compare normalised output</strong> where the original is nondeterministic: sort lines if order is not part of the contract, strip timestamps and durations, replace absolute paths. Decide the normalisation explicitly and write it down, because each normalisation is a behaviour you have decided not to clone.</li><li><strong>Decide explicitly which differences are <em>intended</em>, and record them</strong> in a file next to the harness. An unexplained difference becomes an unexplained bug three months later.</li><li><strong>Keep the harness in the repo</strong> so future changes are checked against the original. The original binary or a frozen container image is part of the test fixture; commit the corpus and a way to build the reference.</li><li><strong>Run it in CI.</strong> A differential suite that runs once, manually, on the day of the port, is a one-off experiment, not a proof.</li></ul>
+<p>For services, the harness is HTTP: capture real requests (a proxy log, a fixture file), replay them against both, diff the responses. For CLIs, it is argv plus stdin. For libraries, it is the unit tests themselves, ported.</p>
 <h3 id="porting-order">Porting order</h3>
-<ol><li>Data model and schema first — everything else follows the shape of the data.</li><li>The pure core (parsers, calculations, validators) — easiest to test in isolation, highest defect density.</li><li>The I/O boundary (HTTP, DB, files) — the part that must adapt to the new ecosystem&#x27;s idioms.</li><li>The orchestration and configuration last.</li><li>Never port dead code. If nothing calls it, it does not exist.</li></ol>
-<p>Details of semantic differences between languages: <code>porting-between-languages.md</code>.</p>
+<ol><li>Data model and schema first — everything else follows the shape of the data. Getting this wrong is the only mistake that is expensive to reverse.</li><li>The pure core (parsers, calculations, validators) — easiest to test in isolation, highest defect density.</li><li>The I/O boundary (HTTP, DB, files) — the part that must adapt to the new ecosystem&#x27;s idioms, and the part where a &quot;faithful&quot; port produces unidiomatic code.</li><li>The orchestration and configuration last.</li><li>Never port dead code. If nothing calls it, it does not exist. Check with a reachability grep before spending a day on a module.</li></ol>
+<p>Details of semantic differences between languages: <code>porting-between-languages.md</code>. The three that bite hardest are integer division (Python floors, C truncates), string indexing (code points vs UTF-16 units), and truthiness (<code>&quot;&quot;</code>, <code>[]</code>, <code>0</code> are false in Python and JS but not in Go or Rust).</p>
+<h2 id="legal-and-licensing-before-you-clone">Legal and licensing before you clone</h2>
+<p>Check the licence before you write a line, because the answer changes the shape of the work:</p>
+<ul><li><strong>Permissive</strong> (MIT, BSD, Apache-2.0): reimplementing is fine; keep the notice if you copy any code, and Apache-2.0 adds a patent grant and a <code>NOTICE</code> file requirement.</li><li><strong>Copyleft</strong> (GPL-2.0/3.0, AGPL): a derivative work inherits the licence. A clean-room reimplementation of <em>behaviour</em> is generally not a derivative, but a line-by-line translation of the source is, and so is copying the tests. AGPL extends to network use, which matters for a hosted service.</li><li><strong>No licence file</strong>: all rights reserved. You may read it for understanding; you may not copy it. Say so and let the user decide.</li><li><strong>Source-available but restricted</strong> (BUSL, SSPL, &quot;Commons Clause&quot;): read the terms; several forbid exactly the thing a clone is for.</li></ul>
+<p>Two habits that keep this clean:</p>
+<ul><li>Work from the behaviour, not the source. If you have read a function closely, you cannot un-read it — which is why &quot;clean room&quot; means one person writes the specification and a different person implements from it. For a solo job, at minimum write the specification first and implement from that.</li><li>Record where each non-obvious behaviour came from. &quot;Matches <code>parse_price</code> in the original, including the Indian digit grouping&quot; is provenance; &quot;written from scratch&quot; is a claim.</li></ul>
+<h2 id="a-worked-example">A worked example</h2>
+<p>Task: reimplement a 2019 Python CLI that converts bank statement CSVs, because the original&#x27;s only dependency no longer installs on Python 3.12.</p>
+<pre><code>0-10   shape     3,400 lines Python; entry point [project.scripts] stmt = &quot;stmt.cli:main&quot;;
+                 tests/ has 41 test functions, 6 skipped; deps: click, pandas, pytz
+10-25  boundary  `rg -n &#x27;@click&#x27;` gives 4 commands: convert, validate, merge, inspect.
+                 The whole public surface is 4 functions plus their options.
+25-40  data      stmt/models.py: Row(ts: datetime, amount: Decimal, currency: str,
+                 ref: str|None). migrations/ is absent; the CSV schema is implicit
+                 in stmt/schema.py, which is 30 lines of column mapping.
+40-60  main path convert -&gt; read_csv -&gt; normalise -&gt; validate_rows -&gt; write_csv.
+                 Normalise does three things: strip currency symbols, parse Indian
+                 grouping, and coerce timestamps with pytz to Asia/Kolkata.
+60-75  tests     test_names read like a spec: test_indian_grouping, test_crlf_input,
+                 test_negative_in_parens, test_empty_amount_is_null, test_bom.
+                 Two skips are marked &quot;windows only&quot; — those are unverified.
+75-90  history   `git log --numstat` shows normalise.py changed 140 times in 6 years,
+                 more than everything else combined. That is where the behaviour is.</code></pre>
+<p>The behaviour inventory ends up with 34 rows, of which 11 came from running the original with odd inputs rather than from reading it — including that it accepts <code>(1,234.00)</code> as negative, which appears nowhere in the docs or the code comments, only in a regex.</p>
+<p>The differential corpus is 2,000 rows of real statements plus 300 synthetic boundary rows. The first run gives 41 differences. Of those, 38 are the new implementation&#x27;s bugs, 2 are timestamp formatting the user explicitly asked to change, and 1 is a genuine bug in the original (a <code>-0.00</code> that should be <code>0.00</code>), which is cloned deliberately and recorded.</p>
+<p>That is the whole shape of the job: 90 minutes of mapping, then the specification table, then code, then the harness as the definition of done.</p>
 <h2 id="part-3-reimplementing-well">Part 3 — Reimplementing well</h2>
-<ul><li><strong>Keep the old version runnable</strong> until the new one passes the differential suite. A rewrite that deletes the reference cannot prove anything.</li><li><strong>Port the tests too</strong>, adapted to the new framework. Tests are the part of the old project that is most valuable and least fun to write.</li><li><strong>Do not fix bugs silently.</strong> If the old code has a defect, either clone it deliberately (and record why) or fix it deliberately (and record the behaviour change). Silent improvements break compatibility for whoever depended on the quirk.</li><li><strong>Match observable behaviour exactly</strong>: output format, ordering, error codes, exit codes, rounding, timezone, whitespace, log format if anything parses it.</li><li><strong>Say what you could not verify.</strong> &quot;Behaviour verified for the 340 cases in the corpus; concurrency, timezone handling and the SMS gateway path were not exercised&quot; is an honest, useful sentence.</li></ul>
+<ul><li><strong>Keep the old version runnable</strong> until the new one passes the differential suite. A rewrite that deletes the reference cannot prove anything. Containerise it if the toolchain no longer installs.</li><li><strong>Port the tests too</strong>, adapted to the new framework. Tests are the part of the old project that is most valuable and least fun to write. Port the assertions, not the mocking style.</li><li><strong>Do not fix bugs silently.</strong> If the old code has a defect, either clone it deliberately (and record why) or fix it deliberately (and record the behaviour change). Silent improvements break compatibility for whoever depended on the quirk, and there is always someone.</li><li><strong>Match observable behaviour exactly</strong>: output format, ordering, error codes, exit codes, rounding, timezone, whitespace, log format if anything parses it, HTTP header casing, and the exact wording of error messages that users grep for.</li><li><strong>Do not clone the architecture with the behaviour.</strong> The old layering exists because of a constraint that may no longer apply (a 2011 ORM, a synchronous driver, a 32-bit limit). Keep the behaviour, choose the architecture.</li><li><strong>Say what you could not verify.</strong> &quot;Behaviour verified for the 2,340 cases in the corpus; concurrency, timezone handling and the SMS gateway path were not exercised&quot; is an honest, useful sentence.</li><li><strong>Write the migration note.</strong> Anyone switching from the old tool needs the list of intended differences, in one place, before they upgrade.</li></ul>
 <h2 id="part-4-anti-patterns">Part 4 — Anti-patterns</h2>
-<ul><li>Reading the whole codebase before running anything. Run it first; the behaviour teaches faster than the source.</li><li>Rewriting from the README. The README is a wish; the tests are the contract.</li><li>&quot;Cleaning up&quot; while cloning. Two changes at once and you cannot tell which broke compatibility.</li><li>Assuming the old behaviour was correct because it shipped.</li><li>Cloning the architecture along with the behaviour. Keep the behaviour, choose the architecture.</li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#part-1-understand-in-the-right-order">Part 1 — Understand, in the right order</a><a href="#part-2-cloning-behaviour-not-syntax">Part 2 — Cloning: behaviour, not syntax</a><a href="#part-3-reimplementing-well">Part 3 — Reimplementing well</a><a href="#part-4-anti-patterns">Part 4 — Anti-patterns</a></aside>
+<ul><li>Reading the whole codebase before running anything. Run it first; the behaviour teaches faster than the source.</li><li>Rewriting from the README. The README is a wish; the tests are the contract.</li><li>&quot;Cleaning up&quot; while cloning. Two changes at once and you cannot tell which broke compatibility. Land the faithful port, then improve it as a second change with the harness still green.</li><li>Assuming the old behaviour was correct because it shipped. It shipped with the bugs too, and users have built workarounds around them.</li><li>Cloning the architecture along with the behaviour.</li><li>Trusting the docs over the tests. When they disagree, the tests run.</li><li>Building the corpus from the cases you already understand. The corpus is only as good as its coverage of what you did not think of.</li><li>Declaring done when the tests pass on the cases you wrote. Done is when the harness covers the behaviour inventory and the differences are all explained.</li></ul>
+<h2 id="what-to-record">What to record</h2>
+<p>Leave behind, in the repo:</p>
+<ul><li><strong>The map</strong> — entry point, boundaries, data model, main path, hot files — as a <code>NOTES.md</code> or a <code>docs/architecture.md</code>. The next person&#x27;s 90 minutes become 20.</li><li><strong>The behaviour inventory table</strong>, as a real file. It is the specification, and it outlives the port.</li><li><strong>The differential harness and its corpus</strong>, runnable with one command, with the intended differences listed.</li><li><strong>The licence finding</strong>: what the original is licensed under, and what that permitted. One line, in the notes.</li><li><strong>The unverified list</strong>: what the harness does not cover, so nobody reads a green run as a full proof.</li></ul>
+<h2 id="when-to-stop">When to stop</h2>
+<ul><li><strong>Studying</strong>: stop when you can predict the blast radius of a change without reading further. More reading past that point is procrastination with a good reputation. The test is concrete: name the callers of the function you are about to change and what each does with the result.</li><li><strong>Cloning</strong>: stop when the differential suite is green on a corpus you did not tune against, and every remaining difference is written down as intended. Chasing the last unexplainable case is worth it only if a user can reach it.</li><li><strong>Both</strong>: stop and ask when the answer is a product decision — whether a quirk is a feature, whether an undocumented endpoint is supported, whether the licence permits the intended use. Those are not answerable from the code.</li></ul></div>
+  <aside class="toc"><p class="toc-title">On this page</p><a href="#before-you-read-anything-get-it-running">Before you read anything: get it running</a><a href="#part-1-understand-in-the-right-order">Part 1 — Understand, in the right order</a><a href="#part-2-cloning-behaviour-not-syntax">Part 2 — Cloning: behaviour, not syntax</a><a href="#legal-and-licensing-before-you-clone">Legal and licensing before you clone</a><a href="#a-worked-example">A worked example</a><a href="#part-3-reimplementing-well">Part 3 — Reimplementing well</a><a href="#part-4-anti-patterns">Part 4 — Anti-patterns</a><a href="#what-to-record">What to record</a><a href="#when-to-stop">When to stop</a></aside>
 </section>
 <section class="wrap block"><nav class="pager"><a class="prev" href="build-systems-and-toolchains.html">← Build Systems and Toolchains</a><a class="next" href="concurrency-and-memory.html">Concurrency and Memory →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

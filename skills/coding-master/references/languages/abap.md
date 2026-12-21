@@ -4,22 +4,77 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Procedural (reports, function modules, subroutines) plus object-oriented ABAP Objects; statically typed, everything declared, but with pervasive implicit conversion |
-| Runtime or VM | SAP NetWeaver AS ABAP — kernel-based ABAP VM; sources are generated into loads; ABAP Cloud on BTP runs on the same stack |
-| Package and build tool | abapGit for source control; transport requests (SE10) or gCTS for deployment; a package (development class) is the unit of grouping |
-| Test runner | ABAP Unit with `cl_abap_unit_assert`; run from ADT (Run As → ABAP Unit Test) or the editor's unit test function, properties set in `SAUNIT_CLIENT_SETUP` |
-| Linter | abaplint (Node CLI, offline) plus the system's own syntax check in SE38/ADT |
-| Formatter | ABAP cleaner (SAP/abap-cleaner standalone CLI and ADT plugin); the editor's Pretty Printer |
-| Debugger | Classic and New ABAP Debugger, entered with `/h`; external debugger from ADT |
-| Profiler | `SAT` (runtime analysis), `ST05` (SQL trace), `ST12` (combined trace) |
+| Paradigm / type system | Procedural (reports, function modules, subroutines) plus object-oriented ABAP Objects; statically typed and fully declared, but with pervasive implicit conversion between character, packed and numeric types |
+| Runtime or VM | SAP NetWeaver AS ABAP — a kernel-based VM that generates activated source into loads; S/4HANA and ABAP Cloud on BTP run the same stack with different language versions |
+| Package and build tool | No binary artefact: `abapGit` for source control, transport requests (`SE10`) or gCTS for deployment; a package (development class) is the unit of grouping and transport |
+| Test runner | ABAP Unit with `cl_abap_unit_assert`, run from ADT (Run As → ABAP Unit Test) or configured system-wide in `SAUNIT_CLIENT_SETUP` |
+| Linter | `abaplint` (Node CLI, works offline against an abapGit clone), the syntax check in `SE38`/ADT, and the in-system ATC check framework |
+| Formatter | ABAP cleaner (SAP/abap-cleaner CLI and ADT plugin); the editor's Pretty Printer for legacy files |
+| Debugger | Classic and New ABAP Debugger, entered with `/h`; external debugger and breakpoint management from ADT |
+| Profiler | `SAT` (runtime analysis), `ST05` (SQL trace), `ST12` (combined trace), `STAD` (historical records) |
+| Release cadence | S/4HANA on-premise and private cloud ship a yearly release; ABAP Platform follows the same cycle under a 7.5x kernel number — check the current release for the exact mapping |
+| Where it is used | S/4HANA and ECC extensions, RAP business objects, CDS views, IDoc and RFC interfaces, classic ALV reports, and decades of finance and logistics customisation |
+| Memory model | Internal-session stack plus heap; locals die with their procedure, objects die with their last reference, no collector to tune and no way to free an object a static attribute still points at |
+| Concurrency model | One program in one work process; a dialog step is single-threaded. Parallelism via `CALL FUNCTION ... STARTING NEW TASK`, bgPF or `SUBMIT ... VIA JOB`; consistency via the SAP LUW closed by `COMMIT WORK` |
+| Language versions | Standard ABAP, ABAP for Cloud Development (released APIs only), ABAP for Key Users; the version is set per object and a cloud-version object cannot depend on a standard-ABAP one |
 
 ## Snapshot
 
-ABAP is statically typed and fully declared — `TYPES`, `DATA`, typed parameters — but the runtime converts implicitly between character, packed and integer types, so a value can change shape without a compiler complaint. Memory is the internal session's stack and heap: procedure-local data dies when the procedure ends and an object dies with its last reference, so there is no garbage collector to tune but also no way to free something a static attribute still points at. There are no threads: one program runs in one work process (dialog, background, update, spool or enqueue) and a dialog step is single-threaded; parallelism comes from `CALL FUNCTION ... STARTING NEW TASK`, bgPF, or `SUBMIT ... VIA JOB`, and consistency across programs comes from the SAP LUW closed by `COMMIT WORK`. Code is developed in a system, activated there, generated into a load and executed by the kernel — it is never "built" into an artefact you can ship; the transport request is the artefact. Today it carries S/4HANA extensions (RAP business objects, CDS views, AMDP), interfaces and IDocs, classic reports, and twenty years of enhancements that nobody dares delete, while ABAP Cloud restricts new work to released APIs and the RESTful model.
+ABAP is statically typed and fully declared — `TYPES`, `DATA`, typed parameters — but the runtime converts implicitly between character, packed and integer types, so a value can change shape without a compiler complaint. That single decision explains most of the language's defects: a field declared `c LENGTH 10` accepts a number, a packed value rounds silently into a shorter target, and nothing is said. The type system catches wrong *types* reliably and wrong *values* almost never.
+
+Memory is the internal session's stack and heap: locals die with their procedure, objects die with their last reference, so there is no collector to tune but also no way to free what a static attribute still points at. There are no threads. One program runs in one work process — dialog, background, update, spool or enqueue — and a dialog step is single-threaded; parallelism comes from `CALL FUNCTION ... STARTING NEW TASK`, bgPF or `SUBMIT ... VIA JOB`, and cross-program consistency comes from the SAP LUW closed by `COMMIT WORK`.
+
+Code is developed in a system, activated there, generated into a load and executed by the kernel — never "built" into a shippable artefact. The transport request is the artefact. Three consequences a maintainer feels daily: there is no local build to fail, so a broken change is discovered at activation or at first execution; there is no dependency lock file, so "which version is in production" is answered by transport history; and nothing forces a test, because the framework exists but the platform never demands it.
+
+## Language tour
+
+The built-in types are the vocabulary of every legacy program, and their sizes are fixed by the platform rather than the hardware:
+
+| Type | Meaning | What bites |
+|---|---|---|
+| `i` | 4-byte integer | range ±2,147,483,647; overflow raises `COMPUTE_INT_PLUS_OVERFLOW` |
+| `p LENGTH n DECIMALS m` | packed BCD decimal | `LENGTH` counts bytes, so `LENGTH 15 DECIMALS 2` holds 27 digits; the classic money type |
+| `decfloat16` / `decfloat34` | IEEE 754-2008 decimal float | exact decimal arithmetic, no BCD rounding surprises; preferred for new maths |
+| `c LENGTH n` | character, blank-padded right | `'A' = 'A '` is true, and that is usually the bug |
+| `string` | variable-length character, heap-allocated | not usable as a key of a hashed table in older releases |
+
+ABAP Objects is single-inheritance with many interfaces. The constructor is `CONSTRUCTOR`, the static one `CLASS_CONSTRUCTOR`, and there is no overload by signature. Visibility sections are `PUBLIC SECTION`, `PROTECTED SECTION`, `PRIVATE SECTION`; `FINAL` on the class or method blocks inheritance and redefinition; `CREATE PUBLIC` controls who may call `NEW`.
+
+```abap
+CLASS zcl_order_service DEFINITION PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    TYPES: BEGIN OF ty_item,
+             id     TYPE i,
+             amount TYPE p LENGTH 15 DECIMALS 2,
+             status TYPE c LENGTH 1,
+           END OF ty_item.
+    TYPES tt_items TYPE STANDARD TABLE OF ty_item WITH EMPTY KEY.
+    METHODS total
+      IMPORTING it_items        TYPE tt_items
+      RETURNING VALUE(rv_total) TYPE p LENGTH 15 DECIMALS 2.
+  PRIVATE SECTION.
+    CONSTANTS c_cancelled TYPE c LENGTH 1 VALUE 'C'.
+ENDCLASS.
+
+CLASS zcl_order_service IMPLEMENTATION.
+  METHOD total.
+    rv_total = REDUCE #( INIT sum TYPE p LENGTH 15 DECIMALS 2
+                         FOR ls IN it_items
+                         WHERE ( status <> c_cancelled )
+                         NEXT sum = sum + ls-amount ).
+  ENDMETHOD.
+ENDCLASS.
+```
+
+Reporting is three layers and you should not mix them: the selection screen collects input, a class does the work, `cl_salv_table` or a RAP service emits it. A report that does all three in `START-OF-SELECTION` cannot be tested, cannot back an OData service, and cannot be migrated.
+
+The report itself is four statements: a `SELECTION-SCREEN` block for input, an `AUTHORITY-CHECK OBJECT 'Z_ORDER' ID 'ACTVT' FIELD '03'` with an immediate `IF sy-subrc <> 0`, one `SELECT id, amount, status ... INTO TABLE @DATA(lt_items)`, and `DATA(lo_service) = NEW zcl_order_service( )` followed by `lo_service->total( lt_items )`. Output is `cl_demo_output=>display( )` or `cl_salv_table=>factory( )`. Nothing else belongs in `START-OF-SELECTION`.
+
+The S/4HANA model is different in kind. CDS views define the data model with pushdown to the column store; RAP defines behaviour (create/update/delete, draft, authorisation, ETag) and generates the OData service. In that world a `SELECT` in a loop is not merely slow, it is architecturally wrong — the calculation belongs in the view or in an AMDP method.
 
 ## Project structure
 
-```
+```text
 zorder_app/                                  " repo root == one abapGit repository
   .abapgit.xml                               " start folder, folder logic, repo metadata
   package.devc.xml                           " root package (development class) definition
@@ -28,16 +83,14 @@ zorder_app/                                  " repo root == one abapGit reposito
     zcl_order_service.clas.abap              " global class implementation
     zcl_order_service.clas.xml               " class metadata: visibility, friends, description
     zcl_order_service.clas.testclasses.abap  " local test class, FOR TESTING
-    zif_order_service.intf.abap              " interface; .intf.xml holds its metadata
     zcx_order_error.clas.abap                " exception class, CX_ prefix by convention
     zorder_item.tabl.xml                     " DDIC table definition
-    zorder_items_t.ttyp.xml                  " table type, so signatures name a type not a literal
     zr_order_report.prog.abap                " executable report; .prog.xml holds its attributes
-    zorder_msgs.msag.xml                     " message class
-    zorder_items.ddls.asddls                 " CDS view source
 ```
 
-The two misplacements that cost the most: business logic written into the report (`zr_order_report.prog.abap`) or into a `FORM`/`INCLUDE`, where it cannot be unit-tested or reused — it belongs in a `ZCL_` class with the report reduced to selection screen plus one call. Second, objects created in `$TMP` or in the wrong package because the "New Object" dialog defaulted, which makes them untransportable and invisible to the next system.
+The file name is load-bearing: abapGit maps `<name>.<type>.<extension>` back to a repository object, so `zcl_order_service.clas.abap` is a class implementation and renaming it to `.prog.abap` creates a report that will not compile. Do not tidy these names.
+
+The two misplacements that cost the most: business logic written into the report or into a `FORM`/`INCLUDE`, where it cannot be unit-tested or reused — it belongs in a `ZCL_` class with the report reduced to selection screen plus one call. Second, objects created in `$TMP` or the wrong package because the "New Object" dialog defaulted, which makes them untransportable and invisible to the next system; `$TMP` objects simply do not exist in QA, and the error appears as a dump in the test client. A subtler third: putting a class in the same package as its caller so the package interface is never defined, which is invisible until someone reuses it and hits a package cycle. That decision lives in `package.devc.xml` and deserves review attention.
 
 ## Toolchain
 
@@ -47,6 +100,7 @@ npm install -g @abaplint/cli
 abaplint -d > abaplint.json        # write the default config, then trim the rules you keep
 abaplint                           # lint the current folder
 abaplint --fix                     # apply the fixes abaplint knows how to make
+abaplint --format junit > out.xml  # machine-readable output for CI
 
 # Format with the ABAP cleaner CLI (needs a saved profile)
 abap-cleaner --sourcefile src/zcl_order_service.clas.abap --profile team.cfj
@@ -57,22 +111,18 @@ npm install --save-dev @abaplint/transpiler-cli @abaplint/runtime
 ```
 
 ```abap
-" In-system toolchain. There is no build step to run; activate, test, release.
+" In-system toolchain. No build step: activate, test, release.
 " SE80 / ADT           object navigator and editor; syntax check on activation
 " SE11                DDIC: tables, data elements, domains, search helps
-" SE24                class builder; SE37 function module test
-" SE16N               table contents;  ST05 SQL trace;  SAT runtime analysis
-" SAUNIT_CLIENT_SETUP ABAP Unit run properties (duration, risk level, coverage)
+" SE24 / SE37         class builder; function module test
 " SAAB                checkpoint groups used by BREAK-POINT ID / LOG-POINT ID
 " SE10                transport organizer: release the request to move the code
-" ST22                dumps;  SM12 lock entries;  SM13 update records;  SLG1 logs
-
-" Pull / push through abapGit: run the standalone report (installed once from the
-" abapGit repo) or use the abapGit perspective in ADT, then Pull or Create Online Repo.
+" ATC                 ABAP Test Cockpit: run the check variant, release with findings
+" ST22                dumps;  SM12 locks;  SM13 update records;  SLG1 logs
 ```
 
 ```abap
-" A unit test lives in the same file as the class, in a local test class
+" A unit test lives in the same include as the class, in a local test class
 CLASS ltc_order_service DEFINITION FOR TESTING
   DURATION SHORT RISK LEVEL HARMLESS.
   PRIVATE SECTION.
@@ -94,109 +144,239 @@ CLASS ltc_order_service IMPLEMENTATION.
 ENDCLASS.
 ```
 
+`DURATION SHORT` and `RISK LEVEL HARMLESS` are not decoration: ATC and the transport-release check can be configured to run only short, harmless tests, so a test marked `RISK LEVEL DANGEROUS` that writes to the database is excluded from the gate that matters.
+
+## Common tasks, with code
+
+**Read a server file.** Use `OPEN DATASET` only for server paths you control; user uploads go through `cl_gui_frontend_services=>gui_upload`.
+
+```abap
+DATA lv_line TYPE string.
+OPEN DATASET '/tmp/orders.csv' FOR INPUT IN TEXT MODE ENCODING UTF-8.
+IF sy-subrc <> 0.
+  RETURN.
+ENDIF.
+DO.
+  READ DATASET '/tmp/orders.csv' INTO lv_line.
+  IF sy-subrc <> 0.
+    EXIT.
+  ENDIF.
+  SPLIT lv_line AT ',' INTO DATA(lv_id) DATA(lv_amount) DATA(lv_status).
+  " validate before converting; a dirty row must not dump the job
+ENDDO.
+CLOSE DATASET '/tmp/orders.csv'.
+```
+
+**Call an HTTP service.** In ABAP Cloud this is the only sanctioned route and needs a communication arrangement; on-premise it works without one. The pre-7.53 equivalent is `cl_http_client=>create_by_url( )` plus `send( )`/`receive( )`, and a certificate problem surfaces as `ICM_HTTP_SSL_ERROR`, not as a plain network error.
+
+```abap
+DATA(lo_client) = cl_web_http_client_manager=>create_by_http_destination(
+                    cl_http_destination_provider=>create_by_url( 'https://api.example.com/rates' ) ).
+DATA(lo_req) = lo_client->get_http_request( ).
+lo_req->set_header_field( i_name = 'Accept' i_value = 'application/json' ).
+
+DATA(lo_resp) = lo_client->execute( if_web_http_client=>get ).
+IF lo_resp->get_status( ) <> 200.
+  RAISE EXCEPTION NEW zcx_order_error( textid = zcx_order_error=>http_failed ).
+ENDIF.
+DATA(lv_body) = lo_resp->get_text( ).
+lo_client->close( ).
+```
+
+**Display an internal table.** `cl_salv_table` is the short path; `REUSE_ALV_GRID_DISPLAY` is the 1999 path and should not appear in new code.
+
+```abap
+cl_salv_table=>factory(
+  IMPORTING r_salv_table = DATA(lo_alv)
+  CHANGING  t_table      = lt_items ).
+lo_alv->get_functions( )->set_all( abap_true ).
+lo_alv->get_columns( )->set_optimize( abap_true ).
+lo_alv->display( ).
+```
+
+**Run the report in the background.** `JOB_OPEN` returns a job count, `SUBMIT ... VIA JOB <name> NUMBER <count> AND RETURN` schedules it, `JOB_CLOSE` with `strtimmed = abap_true` starts it immediately. **Fan out in parallel** with `CALL FUNCTION 'Z_ORDER_CALC' STARTING NEW TASK lv_task PERFORMING handle_result ON END OF TASK`; the callback runs in the same internal session and must `RECEIVE RESULTS FROM FUNCTION` and delete the task from your pending list, or the trailing `WAIT UNTIL lines( lt_tasks ) = 0 UP TO 60 SECONDS` always times out and the program continues with no results.
+
 ## Idioms that matter
 
 - Declare inline: `DATA(lv_sum) = ...`, `FINAL(lt_rows) = ...`. It removes the header-line era declaration block, and `FINAL` makes the "who reassigned this" question disappear.
 - `LOOP AT itab ASSIGNING FIELD-SYMBOL(<ls_row>)` and modify through the field symbol. `INTO` copies every row; `ASSIGNING` does not, which matters as soon as the table is large.
 - Use `VALUE #( )`, `NEW #( )`, `CONV #( )`, `REDUCE`, `FOR`, `COND`, `SWITCH`. These replaced dozens of lines of `APPEND`/`CLEAR`/`MOVE` and make intent visible in one expression.
-- Never write `TABLES` or `WITH HEADER LINE`. Both create an implicit global work area that shadows your local variable and is a classic source of "the value is stale" bugs.
-- Check `sy-subrc` after every statement that sets it — `SELECT SINGLE`, `READ TABLE`, `AUTHORITY-CHECK`, `CALL FUNCTION`. `sy-subrc` is a single global that the next statement overwrites, so check it immediately, never after another call.
-- Use `sy-tabix` only inside the loop iteration that produced it; `SORT` and `DELETE` renumber. Prefer `ASSIGNING`/`REFERENCE INTO` and stop tracking indices at all.
+- Check `sy-subrc` after every statement that sets it — `SELECT SINGLE`, `READ TABLE`, `AUTHORITY-CHECK`, `CALL FUNCTION`. It is one global that the next statement overwrites, so check it immediately.
 - Raise typed exceptions: `RAISE EXCEPTION NEW zcx_order_error( )`. A `MESSAGE ... TYPE 'E'` inside a function module cannot be caught, cannot be asserted on in a unit test, and ends the caller's LUW.
-- `AUTHORITY-CHECK OBJECT 'Z_ORDER' ID 'ACTVT' FIELD '03'` then `IF sy-subrc <> 0.` — and treat any non-zero as "no", including 12 (object not found) and 24 (field not found in object).
-- Select with host expressions and an explicit column list: `SELECT id, amount FROM zorder_item WHERE status = @lv_status INTO TABLE @DATA(lt)`. `SELECT *` pulls LRAW and STRING columns you will never read.
+- `AUTHORITY-CHECK OBJECT 'Z_ORDER' ID 'ACTVT' FIELD '03'` then `IF sy-subrc <> 0.` — treat any non-zero as "no", including 12 (object not found) and 24 (field not found in object).
+- Select with host expressions and an explicit column list. `SELECT *` pulls LRAW and STRING columns you will never read.
 - Prefer a hashed or sorted table for lookups: `DATA lt_by_id TYPE HASHED TABLE OF zorder_item WITH UNIQUE KEY id.` Then `READ TABLE` is O(1) and no `BINARY SEARCH` line can be wrong.
-- Keep the report dumb: selection screen, `AUTHORITY-CHECK`, one call into a class, one `cl_salv_table` or ALV output. Everything else is testable only if it is in a class.
-- Use CDS views for read-only reporting and RAP for transactional UIs; hand-written `SELECT` loops reimplement what the code pushdown already does, and they cannot be reused by a Fiori app.
+- Use CDS views for read-only reporting and RAP for transactional UIs; hand-written `SELECT` loops reimplement what pushdown already does and cannot be reused by a Fiori app.
+- `UNASSIGN` a field symbol before `SORT`, `INSERT` or `DELETE` on the table it points into, and re-`ASSIGN` after; otherwise it silently points at a different row or at nothing.
 
 ## Top defects
 
 | Defect | How it shows up | Fix |
 |---|---|---|
-| `SELECT` inside `LOOP` | runtime grows linearly with row count; ST05 shows thousands of identical statements | select everything into one internal table first, then loop in memory |
-| `FOR ALL ENTRIES` with an empty or duplicate-filled driver table | empty driver silently drops the `WHERE` and returns the whole table; duplicates duplicate the result | `IF lt_keys IS NOT INITIAL.` before the select, and `SORT` + `DELETE ADJACENT DUPLICATES` on the driver |
-| `sy-subrc` not checked | stale work area used as if the read succeeded; wrong amounts in the output | check immediately, `CONTINUE`/`RAISE` on failure |
+| `SELECT` inside `LOOP` | runtime grows linearly with rows; ST05 shows thousands of identical statements | select everything into one internal table first, then loop in memory |
+| `FOR ALL ENTRIES` with an empty or duplicate-filled driver | empty driver drops the `WHERE` and returns the whole table; duplicates duplicate the result | `IF lt_keys IS NOT INITIAL.` first, and `SORT` + `DELETE ADJACENT DUPLICATES` on the driver |
+| `sy-subrc` not checked | stale work area used as if the read succeeded; wrong amounts in output | check on the next statement, `CONTINUE`/`RAISE` on failure |
 | Nested loops over two large internal tables | O(n²); a report that takes minutes for 20k rows | hashed/sorted table plus `READ TABLE`, or `REDUCE`/grouping |
 | `READ TABLE ... INTO` without checking, then using the structure | previous iteration's data reused silently | `ASSIGNING` + `IF sy-subrc <> 0. CONTINUE. ENDIF.` |
-| `COMMIT WORK` inside a loop, or inside a function module called by a larger LUW | partial commits; caller cannot roll back; update-task errors surface after the fact | one `COMMIT WORK AND WAIT` at the top-level end, and never inside a reusable function module |
-| `CALL FUNCTION ... IN UPDATE TASK` then assuming it worked | the error happens later, in SM13, with no caller to report to | log the outcome, or use a class with explicit error collection |
+| `COMMIT WORK` inside a loop or a reusable function module | partial commits; caller cannot roll back; update errors surface later | one `COMMIT WORK AND WAIT` at the top-level end, never inside a reusable module |
 | Arithmetic overflow on packed types | dump `COMPUTE_BCD_OVERFLOW` on a field declared too small | widen the target (`P LENGTH 15 DECIMALS 2`), or compute in `DECFLOAT` |
 | Division without a zero guard | dump `CX_SY_ZERODIVIDE` | `IF lv_divisor <> 0.` or `TRY ... CATCH cx_sy_zerodivide` |
-| Character-to-number conversion of dirty data | dump `CX_SY_CONVERSION_NO_NUMBER` | validate with `cl_abap_matcher` or `IF lv_char CO ' 0123456789'.` before converting |
+| Character-to-number conversion of dirty data | dump `CX_SY_CONVERSION_NO_NUMBER` | validate with `cl_abap_matcher` or `IF lv_char CO ' 0123456789'.` first |
 | Unbound object reference | dump `OBJECTS_OBJREF_NOT_ASSIGNED` on a method call | `IF lo_obj IS BOUND.`, or initialise in the constructor |
-| Large internal table never cleared between iterations | dump `TSV_TNEW_PAGE_ALLOC_FAILED` or `SYSTEM_NO_ROLL`; the job dies at row 400k | `FREE lt_buffer` / `CLEAR lt_buffer` per package; select with `PACKAGE SIZE` |
+| Buffer table never cleared between iterations | `TSV_TNEW_PAGE_ALLOC_FAILED` or `SYSTEM_NO_ROLL`; the job dies at row 400k | `FREE`/`CLEAR` per package, and `SELECT ... PACKAGE SIZE` |
 | `MOVE-CORRESPONDING` across structures with renamed fields | half the fields stay initial, no error | explicit assignments, or `CORRESPONDING #( ... MAPPING a = b )` |
-| Comparing type `C` fields | trailing blanks make `'A' = 'A '` true, and case matters in some comparisons | `CONDENSE`, or compare `to_upper( )` / `to_lower( )` explicitly |
-| Missing `AUTHORITY-CHECK` on the report or RFC | works in DEV, is a finding in every audit | `AUTHORITY-CHECK` at entry, and restrict `SA38`/`SE38` |
-| Hard-coded client, language, date format or decimal separator | correct in DEV (client 100), wrong in production; dates break on a US-locale user | `sy-mandt`, `sy-langu`, and `|{ lv_date DATE = USER }|` or `cl_abap_datfm` |
+| Missing `AUTHORITY-CHECK` on a report or RFC | works in DEV, is a finding in every audit | `AUTHORITY-CHECK` at entry, and restrict `SA38`/`SE38` |
 | `sy-datum`/`sy-uzeit` used for timestamps | off by hours across time zones; DST duplicates | `sy-datlo`/`sy-timlo` for user time, `utclong_current( )` for absolute time |
-| `LOOP ... WHERE` over a `STANDARD TABLE` | linear scan per iteration | sorted table with the key, or `LOOP AT ... USING KEY` |
 
 ## Debugging
 
-Attach the debugger by typing `/h` in the command field and pressing Enter, then running the transaction or report; execution stops at the next statement. From ADT, use the Debug perspective and set external breakpoints, which survive across sessions and can be set before the code is even called. `BREAK-POINT` hard-codes a stop; `BREAK-POINT ID zorder_group` and `LOG-POINT ID zorder_group` only fire when the checkpoint group is active in `SAAB`, which is how you leave instrumentation in production code.
+Attach by typing `/h` in the command field and pressing Enter, then running the transaction; execution stops at the next statement. From ADT, use the Debug perspective and external breakpoints, which survive sessions and can be set before the code is called — the only practical way to debug a background job, an RFC call or a Web Dynpro round trip. `BREAK-POINT` hard-codes a stop; `BREAK-POINT ID zorder_group` and `LOG-POINT ID zorder_group` fire only when the checkpoint group is active in `SAAB`, which is how you leave instrumentation in production code.
 
-A short dump in `ST22` is the most informative artefact in the system: the "Error analysis" section names the exact statement and the exception class, and "Source code extract" shows the offending line with the values of the participating variables. A runtime error name is a diagnosis, not a symptom — `COMPUTE_BCD_OVERFLOW` says the target field was too small, not that the arithmetic was wrong.
-
-Techniques, in the order that solves most problems:
+A short dump in `ST22` is the most informative artefact in the system: "Error analysis" names the exact statement and exception class, "Source code extract" shows the offending line with the participating variables, and "Active calls" is the call chain with actual parameter values per frame. A runtime error name is a diagnosis, not a symptom — `COMPUTE_BCD_OVERFLOW` says the target field was too small, not that the arithmetic was wrong.
 
 ```abap
-" 1. Prove whether the database or the ABAP is slow: ST05 SQL trace around the run
-" 2. Then SAT / ST12 for the ABAP hotspot list with gross and net times
+" 1. ST05 SQL trace around the run: is it the database or the ABAP?
+" 2. SAT / ST12 for the ABAP hotspot list with gross and net times
 " 3. Watchpoint on a variable in the New Debugger: breaks on change, not on line
-" 4. /h then F5/F6/F7/F8 — step, execute, return, continue; the call stack shows the LUW
-" 5. In the debugger, "Goto statement" jumps to the statement index you typed
-" 6. ST22 for dumps, SM13 for failed updates, SM12 for locks blocking you
-" 7. In ADT: Debug As → ABAP Application, with variable and exception breakpoints
+" 4. /h then F5/F6/F7/F8 — step, execute, return, continue; the stack shows the LUW
+" 5. "Goto statement" jumps to the statement index you typed
+" 6. ST22 dumps, SM13 failed updates, SM12 locks blocking you
+" 7. SU53 after an authority failure: names the object, field and value refused
+" 8. SM50/SM66 for a job that is "running": the process state says DB, CPU, or waiting
 ```
 
-The three tells: a report that is fast for one user and slow for another is a missing index or a client-dependent `WHERE`; a dump that only happens in production is an unguarded conversion on real data; a "value is wrong but the code looks right" is almost always an unchecked `sy-subrc` leaving the previous work area in place.
+The three tells: a report fast for one user and slow for another is a missing index or a client-dependent `WHERE`; a dump that only happens in production is an unguarded conversion on real data; a value that is wrong while the code looks right is an unchecked `sy-subrc` leaving the previous work area in place.
 
 ## Error decoder
 
 | Message | What it means | What to do |
 |---|---|---|
 | `CX_SY_ZERODIVIDE` / "Division by zero" | a divisor was 0 or initial | guard the divisor; initial numeric fields are 0, not null |
-| `COMPUTE_BCD_OVERFLOW` | packed arithmetic exceeded the target's length/decimals | widen the target type; do not rely on the runtime rounding for you |
+| `COMPUTE_BCD_OVERFLOW` | packed arithmetic exceeded the target's length/decimals | widen the target type; do not rely on runtime rounding |
 | `CX_SY_CONVERSION_NO_NUMBER` | a character field held something non-numeric | validate before `CONV`/assignment; strip blanks and separators |
-| `CX_SY_ITAB_LINE_NOT_FOUND` | `itab[ n ]` with a missing row, or `INDEX 0` | check `lines( )` first, or use `READ TABLE ... ASSIGNING` with `sy-subrc` |
+| `CX_SY_ITAB_LINE_NOT_FOUND` | `itab[ n ]` with a missing row, or `INDEX 0` | check `lines( )` first, or `READ TABLE ... ASSIGNING` with `sy-subrc` |
 | `OBJECTS_OBJREF_NOT_ASSIGNED` | method or attribute called on an initial reference | `IS BOUND` check; initialise in the constructor |
 | `CX_SY_REF_IS_INITIAL` | same cause, caught as a class-based exception | as above |
-| `DBIF_RSQL_INVALID_RSQL` | the statement was rejected before it reached the DB — malformed or disallowed Open SQL | read the "Error analysis" line; usually a missing `INTO`, a bad `WHERE`, or a forbidden construct |
-| `DBSQL_DUPLICATE_KEY_ERROR` | unique-key violation on `INSERT`/`UPDATE` | `INSERT ... ACCEPTING DUPLICATE KEYS` with `sy-subrc` handling, or `MODIFY` |
-| `DBIF_RSQL_SQL_ERROR` | the database rejected the statement (constraint, lock, invalid column) | check the SQL trace in ST05 and the table's secondary keys |
-| `TSV_TNEW_PAGE_ALLOC_FAILED` | internal table grew past the available memory | `PACKAGE SIZE`, `FREE`, and stop copying rows with `INTO` |
-| `CALL_FUNCTION_NOT_FOUND` | function module name wrong or not active | check the name, activate it, check the destination for remote calls |
-| `MESSAGE_TYPE_X` | an unhandled `MESSAGE ... TYPE 'X'` or an authority failure raised as X | find the `MESSAGE` statement in the dump's call stack; add error handling above it |
-| "Field ... is unknown" / "The data object ... is not declared" | syntax error: typo, missing `TYPES`, or a structure field that does not exist | check spelling against SE11; activation order matters for DDIC changes |
+| `DBIF_RSQL_INVALID_RSQL` | the statement was rejected before reaching the DB — malformed or disallowed Open SQL | read the "Error analysis" line; usually a missing `INTO`, a bad `WHERE`, a forbidden construct |
+| `TSV_TNEW_PAGE_ALLOC_FAILED` | an internal table grew past available memory | `PACKAGE SIZE`, `FREE`, and stop copying rows with `INTO` |
+| "Field ... is unknown" / "The data object ... is not declared" | typo, missing `TYPES`, or a structure field that does not exist | check spelling against SE11; activation order matters for DDIC changes |
+| "Statement ... is not allowed in ABAP for Cloud Development" | a standard-ABAP construct in a cloud-version object | replace with the released API, or move the object to a standard-ABAP package |
 | `RFC_ERROR_SYSTEM_FAILURE` / `COMMUNICATION_FAILURE` | the remote system raised, or could not be reached | SM59 connection test, then ST22 on the remote system |
 
 ## Performance
 
-The cost is almost never ABAP statements — it is database round trips, unindexed `WHERE` clauses, and internal-table scans that grow quadratically. Measure first with `ST05` for the SQL statements and their durations, then `SAT`/`ST12` for the ABAP hotspot list; without one of those, you are guessing.
+The cost is almost never ABAP statements — it is database round trips, unindexed `WHERE` clauses, and internal-table scans that grow quadratically. Measure with `ST05` for statements and durations, then `SAT`/`ST12` for the ABAP hotspots; without one of those you are guessing. `ST05` shows executions and total database time per statement, so a 20,000-execution `SELECT SINGLE` at 0.4 ms is eight seconds of pure latency that no ABAP tuning touches.
 
 Wins, in the order that pays:
 
-1. Move the work into one statement: a `SELECT` with a join or `FOR ALL ENTRIES` instead of one `SELECT SINGLE` per row. This is usually a 10x–100x change on its own.
+1. Move the work into one statement: a join or `FOR ALL ENTRIES` instead of one `SELECT SINGLE` per row. Usually a 10x–100x change on its own.
 2. Select only the columns you use. `SELECT *` on a table with `STRING` or `LRAW` columns drags megabytes across the interface.
-3. Choose the table type for the access pattern — hashed for key lookups, sorted for range and `BINARY SEARCH` — instead of a standard table scanned per iteration.
-4. Push heavy calculation down to the database with CDS views or AMDP instead of transferring rows and looping in ABAP.
-5. Use `PACKAGE SIZE` for genuinely large result sets, and `FREE` the buffer each round so memory stays flat.
+3. Choose the table type for the access pattern — hashed for key lookups, sorted for ranges — instead of a standard table scanned per iteration.
+4. Push calculation down with CDS views or AMDP. On a column store this is not micro-optimisation; it is the difference between 200 ms and 200 s.
+5. Use `PACKAGE SIZE` for genuinely large result sets and `FREE` each round so memory stays flat.
 6. Avoid `INTO` copies in hot loops; `ASSIGNING` / `REFERENCE INTO` and modify in place.
-7. Run long jobs in background with `SUBMIT ... VIA JOB` or parallelise with bgPF/`STARTING NEW TASK`, and keep the dialog work process free.
+7. Run long work in background with `SUBMIT ... VIA JOB` or bgPF/`STARTING NEW TASK`, keeping the dialog work process free.
 
-The optimisation that is usually a waste of time: rewriting statement syntax inside a loop that already runs a query per iteration, or adding `BINARY SEARCH` to a standard table that is never sorted — the first leaves the real cost untouched, the second is a bug that sometimes looks like a speed-up. Also wasted: chasing `SELECT SINGLE` on a fully buffered customising table; the buffer already handles it.
+The optimisation that is usually wasted: rewriting statement syntax inside a loop that still runs a query per iteration, or adding `BINARY SEARCH` to a standard table that is never sorted — the first leaves the real cost untouched, the second is a bug that sometimes looks like a speed-up.
+
+## Testing and CI
+
+ABAP Unit is a real xUnit framework and it is under-used because nothing in the platform demands it. The mechanics: a local test class with `FOR TESTING` in the class's own include, `cl_abap_unit_assert=>assert_equals/assert_true/assert_initial/fail`, and `setup`/`teardown`. There is no mocking framework in the kernel, so test doubles are hand-written implementations of the interface you depend on — a strong argument for depending on `zif_` interfaces rather than classes in the first place.
+
+```abap
+CLASS ltc_total DEFINITION FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+  PRIVATE SECTION.
+    DATA cut TYPE REF TO zcl_order_service.
+    METHODS setup.
+    METHODS negative_amount_rejected FOR TESTING.
+ENDCLASS.
+
+CLASS ltc_total IMPLEMENTATION.
+  METHOD setup.
+    cut = NEW #( ).
+  ENDMETHOD.
+  METHOD negative_amount_rejected.
+    TRY.
+        cut->total( VALUE #( ( id = 1 amount = -1 status = 'O' ) ) ).
+        cl_abap_unit_assert=>fail( 'negative amount was accepted' ).
+      CATCH zcx_order_error INTO DATA(lx).
+        cl_abap_unit_assert=>assert_equals( act = lx->error_code exp = 'NEG_AMOUNT' ).
+    ENDTRY.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+The CI shape for an ABAP repository, in the order that catches most for least:
+
+1. `abaplint` on every pull request against the abapGit clone — syntax errors, forbidden statements, unused variables, naming violations, in seconds, with no system. It is the only check a developer can run offline, so it is the first gate.
+2. `abaplint --format junit` feeding the CI test report, so a broken rule blocks the merge instead of scrolling past in a log.
+3. ATC in the development system with the team's own check variant, run at transport release. Findings rank 1–2 should block; rank 3 should be a reviewed allowance.
+
+## Interop and FFI
+
+ABAP's foreign-function surface is broad, and each route has its own lifecycle and security model.
+
+- **RFC** is the oldest: `CALL FUNCTION 'Z_X' DESTINATION 'SAP_QA'`. Modules marked remote-enabled in `SE37` are callable by anyone holding `S_RFC` for the function group; non-ABAP callers use the RFC SDK or JCo/NCo. It is still the backbone of SAP-to-SAP integration and of most audit findings.
+- **OData / REST** through RAP or the older SEGW gateway builder — the route Fiori and every modern client uses, carrying authorisation through `@AccessControl.authorizationCheck` on the CDS entity.
+- **IDoc** for asynchronous document exchange: an IDoc type, message type, partner profile in `WE20`, and a process code dispatching to a function module. Its failure mode is a status-51 IDoc sitting in `WE02` with nobody watching.
+- **AMDP** for SQLScript in the database: a class method marked `BY DATABASE PROCEDURE FOR HDB`. Database-specific, so it is a HANA-only tool by construction.
+- **Proxies** generated from a WSDL or an SAP PI/PO interface, producing a class with a typed `execute_synchronous` method. Preferable to hand-built SOAP when the WSDL is stable.
+- **`SXPG_*`** to run an OS command and `OPEN DATASET` for server files — the two places ABAP reaches outside the sandbox, and both need a whitelist.
+
+The reverse direction is almost always RFC, OData or a queued IDoc, and the caller must understand the LUW: an RFC call returns when the function module returns, not when the update task commits. If the remote caller needs to know the update succeeded, the module must `COMMIT WORK AND WAIT` before returning — and that decision must be documented, because it removes the caller's ability to roll back.
 
 ## Security
 
-- SQL injection through dynamic `WHERE`: a `WHERE (lv_where)` clause built by concatenation executes whatever the user typed. Fix: pass values as host variables, and if the clause must be dynamic, sanitise with `cl_abap_dyn_prg=>escape_quotes( )` or validate against `cl_abap_dyn_prg=>check_whitelist( )`.
-- Missing `AUTHORITY-CHECK` on a report, RFC-enabled function module, or OData service. Users with `SA38` can execute any report and bypass the transaction's `S_TCODE` check entirely. Fix: an explicit `AUTHORITY-CHECK` at entry, plus restrict `SA38`/`SE38` to developers.
-- RFC-enabled function modules as an open door: any user who can log on and call RFC can invoke them, and many were written assuming a trusted caller. Fix: authority checks inside the module, restrict `S_RFC` by function group, and never expose a module that trusts its input.
-- OS command injection via `SXPG_CALL_SYSTEM` / `SXPG_COMMAND_EXECUTE`, or file access via `OPEN DATASET`/`GUI_DOWNLOAD` with a user-supplied path. Fix: whitelisted commands only, no user strings in the command or path, and a fixed server directory.
-- Cross-site scripting in BSP, Web Dynpro or any HTML you emit: unescaped output. Fix: `ESCAPE( val = lv_text format = cl_abap_format=>e_html_text )` at every output boundary, never in the database.
-- Secrets and personal data in the source or in logs: hard-coded passwords, `WRITE` of bank details into a spool, `trace` files with payloads. Fix: secure storage for credentials, field-level masking in output, and treat the spool as public.
-- Debug-and-replace privilege: a user with change authorization in the debugger can alter code at runtime and is effectively a developer. Fix: keep `S_DEVELOP` debug-change rights with the development team only, and review who holds them.
-- Over-broad cross-client or `BYPASSING BUFFER` access on client-dependent tables returns another client's data. Fix: never omit `MANDT` deliberately, and treat `BYPASSING BUFFER` as a code-review trigger.
+- SQL injection through dynamic `WHERE`: a `WHERE (lv_where)` clause built by concatenation executes whatever the user typed. Pass values as host variables; if the clause must be dynamic, sanitise with `cl_abap_dyn_prg=>escape_quotes( )` or validate with `cl_abap_dyn_prg=>check_whitelist( )`.
+- Missing `AUTHORITY-CHECK` on a report, RFC module or OData service. Anyone with `SA38` can run any report and bypass the transaction's `S_TCODE` check. Add an explicit check at entry and restrict `SA38`/`SE38` to developers.
+- RFC-enabled modules as an open door: any user who can log on and call RFC can invoke them, and many were written assuming a trusted caller. Check authority inside the module, restrict `S_RFC` by function group, never expose a module that trusts its input.
+- Cross-site scripting in BSP, Web Dynpro or any HTML you emit. Use `ESCAPE( val = lv_text format = cl_abap_format=>e_html_text )` at every output boundary, never in the database.
+- Secrets and personal data in source or logs: hard-coded passwords, bank details written to a spool, traces with payloads. Use `SECSTORE` or a destination that holds credentials, mask fields on output, and treat the spool as public.
+- Debug-and-replace privilege: a user with debugger change authorisation can alter code at runtime and is effectively a developer. Keep `S_DEVELOP` debug-change rights with the development team and review who holds them.
+- Over-broad cross-client access or `BYPASSING BUFFER` on client-dependent tables returns another client's data. Never omit `MANDT` deliberately, and treat `BYPASSING BUFFER` as a review trigger.
+
+## Style and conventions
+
+The prefixes are not decoration — they are how a reader knows what a name is without opening it.
+
+| Prefix | Object | Example |
+|---|---|---|
+| `Z` / `Y` | customer namespace, everything you write | `ZCL_ORDER_SERVICE` |
+| `ZCL_` / `ZIF_` / `ZCX_` | class, interface, exception class | `ZCX_ORDER_ERROR` |
+| `LT_` / `LS_` / `LV_` / `LO_` / `LR_` | local table, structure, variable, object ref, data ref | `LT_ITEMS`, `LO_SERVICE` |
+| `IT_` / `IV_` / `ET_` / `EV_` / `RT_` / `RV_` | parameter direction | `IV_CURRENCY`, `RT_RESULT` |
+| `MT_` / `MS_` / `MV_` | class member table, structure, variable | `MV_CURRENCY` |
+| `C_` | constant | `C_CANCELLED` |
+| `GT_` / `GS_` | global (obsolete but everywhere in old code) | `GT_DATA` |
+
+Formatting should be enforced by a machine. ABAP cleaner applies a profile (`*.cfj`) encoding indentation, alignment, blank-line policy and transformation of old constructs (`MOVE` → `=`, `CONCATENATE` → `&&`). Run it in `--simulate` first: on a 20-year-old package the first pass touches every line and destroys the diff history. A workable policy is to format only the files you are already changing, so each commit stays small.
+
+Two conventions worth arguing for in review: message texts in a message class (`SE91`) rather than literals, so translation and consistency are possible; and no comments that restate the statement. `" increment counter` above `lv_count = lv_count + 1.` is noise, while `" ECC allowed negative amounts; S/4 rejects them at the BAdI` above the same line is the reason the code exists.
+
+## Where it hurts at scale
+
+ABAP is not a language in decline; it is a large, actively developed language with a shrinking supply of people who know it. Every S/4HANA conversion drags a decade of custom code through a remediation project, and that work is exactly what this file describes: find the `SELECT` in the loop, find the unchecked `sy-subrc`, find the modification the upgrade will overwrite.
+
+- **Modifications versus enhancements.** Code changed inside a SAP namespace object (SMOD user exits, implicit enhancements, BAdIs) survives upgrades only if re-applied and the note re-implemented. A 1999-vintage user exit in a SAP include is the most expensive thing to carry forward, because the include itself changes between releases.
+- **Coverage is near zero and stays there.** Nobody writes a test for a 3,000-line report they are about to change. The practical substitute is characterisation by comparing output before and after on a production-like client — which needs a client you are allowed to break.
+- **The database changed underneath the code.** Logic tuned for a row store with indexes behaves differently on a column store. A `SELECT * ... WHERE` that used an index on ECC may scan on HANA, and the fix is a CDS view, not an index.
+- **The LUW is invisible until it fails.** A `COMMIT WORK` three call levels down, or an update-task error that lands in `SM13` hours later, only appears under load and only in production.
+
+Where it does not hurt: the type system, built-in decimal arithmetic, the debugger, and `ST22`. For all its implicit conversions ABAP will not let you walk off the end of an array, and a dump with the exact line and variable values beats most modern stacks' debugging story.
+
+## History and versions
+
+- **1979–1983**: ABAP/4 developed at SAP for R/2 — the 4 means fourth-generation language, not version 4. Reports with `TABLES`, `SELECT`, `LOOP`, `WRITE`.
+- **R/3 era, 1992 onwards**: the report/function-module/dynpro model that still dominates installed code. `CALL FUNCTION`, `IN UPDATE TASK`, the SAP LUW, and the internal table as the primary data structure.
+- **ECC 5.0 / 6.0, 2004–2005**: ABAP Objects becomes usable in practice — `CLASS ... DEFINITION`, interfaces, class-based exceptions, the ALV object model.
+- **7.40, 2012–2013**: the biggest language change since objects. Inline declarations, constructor expressions (`VALUE`, `NEW`, `CONV`, `REDUCE`, `FOR`, `COND`, `SWITCH`, `CORRESPONDING`), `SELECT` with a comma-separated column list and host expressions, `@DATA( )`. If you learn one version's features, learn these.
+- **7.50, 2015**: ABAP Channels, AMC, the Daemon Framework, `GROUP BY` and `UNION` in Open SQL, CDS improvements.
+- **7.52, 2017**: gCTS, `WITH` common table expressions in Open SQL, dynamic `FROM @( )`, further CDS annotations.
+- **7.53–7.55, 2018–2019**: ABAP SQL refinements, the RAP precursors and behaviour framework, and `FINAL( )` for inline immutable declarations.
+- **ABAP Platform 2019–2023 (S/4HANA 1909–2023)**: RAP as the supported transactional model, CDS view entities, ABAP for Cloud Development as a language version with restricted released APIs, and the ATC cloud-readiness check that lists which objects cannot run in a cloud-version package.
+- **ABAP Cloud on BTP**: the same kernel as a service, no `SE80`, development through ADT and gCTS only. The language-version restriction is the entire point.
+
+Check the version before using any feature above: `System → Status` in the GUI gives the kernel release and SAP_BASIS level, and `cl_abap_context_info=>get_system_release( )` gives it in code. A 7.40 feature will not activate on 7.31 no matter how modern the editor is.
 
 ## Review checklist
 
@@ -205,16 +385,18 @@ The optimisation that is usually a waste of time: rewriting statement syntax ins
 3. `COMMIT WORK` appears once, at the top of the call stack, after all updates — never inside a reusable function module.
 4. Internal tables are typed for their access pattern, and no `WITH HEADER LINE` or `TABLES` survived the diff.
 5. Dynamic SQL, dynamic `WHERE`, `OPEN DATASET` and `SXPG_*` calls are whitelisted and escaped, not concatenated.
-6. Large result sets use `PACKAGE SIZE`, and buffers are `FREE`d; no unbounded growth between loop iterations.
-7. `sy-datum`/`sy-uzeit` are not used for cross-time-zone timestamps; no hard-coded client, language or date format.
+6. Large result sets use `PACKAGE SIZE`, buffers are freed, and nothing grows unbounded between iterations.
+7. No `sy-datum`/`sy-uzeit` for cross-time-zone timestamps; no hard-coded client, language or date format.
 8. Arithmetic on packed fields cannot overflow, and no divisor can be zero.
-9. The report contains selection screen and one call; logic sits in a `ZCL_` class with a `FOR TESTING` local class covering the calculation paths.
-10. `abaplint` is clean on the change, and the object is in a transportable package, not `$TMP`.
-11. Field names and messages come from a message class, not from string literals duplicated across programs.
+9. The report is selection screen plus one call; logic sits in a `ZCL_` class with a `FOR TESTING` local class covering the calculation paths.
+10. `abaplint` is clean on the change, and every object is in a transportable package, not `$TMP`.
+11. Messages come from a message class, not string literals duplicated across programs.
 12. No `BREAK-POINT` without an `ID` checkpoint group left in the code.
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
-
-- [https://help.sap.com/docs/abap-cloud](https://help.sap.com/docs/abap-cloud)
+- [ABAP Cloud documentation on the SAP Help Portal](https://help.sap.com/docs/abap-cloud)
+- [abapGit on GitHub](https://github.com/abapGit/abapGit)
+- [abaplint on GitHub](https://github.com/abaplint/abaplint)
+- [ABAP cleaner on GitHub](https://github.com/SAP/abap-cleaner)
+- [SAP Community — ABAP topic page](https://community.sap.com/topics/abap)

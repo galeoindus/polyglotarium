@@ -168,10 +168,7 @@ NAV = [
     ("/languages/", "Languages"),
     ("/playbooks/", "Playbooks"),
     ("/sutra/", "Sutra"),
-    ("/playground/", "Playground"),
-    ("/agent/", "Agent"),
     ("/tools/", "Tools"),
-    ("/evals/", "Evals"),
     ("/docs/", "Docs"),
 ]
 
@@ -181,7 +178,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
         f'<a href="{root}{href}"{" class=\"on\"" if href == section else ""}>{esc(label)}</a>'
         for href, label in NAV
     )
-    desc = esc(description or f"{SITE} v{VERSION} — {TAGLINE}. Language references, playbooks, defect rules and tooling for any coding turn.")
+    desc = esc(description or f"{SITE} — {TAGLINE}. Language references, playbooks, defect rules and tooling for people who write and fix software.")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -191,39 +188,40 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{esc(title)} · {SITE}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="{root}/assets/style.css">
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
 <link rel="manifest" href="{root}/manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="{root}/">
-      <img src="{root}/assets/mark.svg" alt="" width="30" height="30">
+      <img src="{root}/assets/mark.svg" alt="" width="24" height="24">
       <span>{SITE}<em>{TAGLINE}</em></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
 <main id="main">{body}</main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>{SITE}</strong> v{VERSION} · {esc(TAGLINE)}. Coding Master skill v{SKILL_VERSION} — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="{REPO}">the repository</a>.</p>
-    <p class="foot-links"><a href="{root}/docs/">Docs</a> · <a href="{root}/about.html">About</a> · <a href="{root}/languages/">All languages</a></p>
+    <p><strong>{SITE}</strong> — {esc(TAGLINE)}. Version {VERSION}. Written and checked by hand; source in <a href="{REPO}">the repository</a>.</p>
+    <p class="foot-links"><a href="{root}/docs/">Docs</a><a href="{root}/about.html">About</a><a href="{root}/languages/">All languages</a><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>
@@ -408,46 +406,76 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
     )
     play_cards = "".join(
         f'<a class="doc-card" href="playbooks/{esc(p["key"])}.html"><strong>{esc(p["title"])}</strong>'
-        f'<p>{esc(p["lede"][:120])}{"…" if len(p["lede"]) > 120 else ""}</p></a>'
-        for p in playbooks
-    )
-    pill_langs = ["python", "javascript-typescript", "rust", "java", "go", "c", "cpp", "csharp-dotnet"]
-    lang_pills = "".join(
-        f'<button class="pill" type="button" data-lang="/languages/{esc(k)}.html" aria-pressed="false">{esc(t)}</button>'
-        for k, t in [(k, next((x["title"] for x in langs if x["key"] == k), k)) for k in pill_langs]
+        f'<p>{esc(p["lede"][:130])}{"…" if len(p["lede"]) > 130 else ""}</p></a>'
+        for p in playbooks[:6]
     )
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Coding Master · skill v{SKILL_VERSION}</p>
-    <h1>A practical reference for<br>building and fixing software.</h1>
-    <p class="lede"><strong>Coding Master</strong> brings language references, debugging guides, review checklists and code-analysis tools into one place. Find the details for your stack, understand the failure, then verify the fix with the project's own tests and commands.</p>
+    <p class="eyebrow">Sixty languages, fourteen playbooks, one habit: check before you change.</p>
+    <h1>A working reference for people who fix software.</h1>
+    <p class="lede">Polyglotarium keeps what you look up in the middle of a task in one place: what a language really does, the commands its toolchain wants, the defects it keeps producing, and a short path from a symptom to the line that causes it. It is static text. No account, no tracking, nothing sent to a server.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="languages/">Browse {len(langs)} languages</a>
-      <a class="btn" href="docs/skill.html">Read the skill</a>
-      <a class="btn" href="{REPO}">Get the repository</a>
+      <a class="btn primary" href="languages/">Open the language references</a>
+      <a class="btn" href="playbooks/">Playbooks</a>
+      <a class="btn" href="{REPO}">Source</a>
     </div>
     <div class="stats">
       {stat(len(langs), "language references")}
-      {stat(len(playbooks), "cross-cutting playbooks")}
+      {stat(len(playbooks), "playbooks")}
       {stat(sutra["total"], "defect rules")}
-      {stat(len(tools["py"]) + len(tools["rust"]), "tools and scripts")}
+      {stat(len(tools["py"]) + len(tools["rust"]), "scripts and binaries")}
     </div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Find the next useful step</h2></div>
-  <p class="block-lede">Describe the error or task. The router suggests a relevant guide and language reference. Your text stays in this browser; it is not sent to a server.</p>
+  <h2>What is in the library</h2>
+  <div class="table-wrap"><table class="grid route">
+    <thead><tr><th>Section</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td><a href="languages/">Languages</a> · {len(langs)}</td><td>One page per language: a poster of the facts you need first, then snapshot, project layout, toolchain commands, the idioms that matter, the defects that language keeps producing, how to debug it, and a review checklist. Every page ends with the primary sources it was checked against.</td></tr>
+      <tr><td><a href="playbooks/">Playbooks</a> · {len(playbooks)}</td><td>The failures that are not about one language: debugging, defect classes, testing, profiling, concurrency, secrets, review, archives, porting, build systems, APK analysis.</td></tr>
+      <tr><td><a href="sutra/">Sutra</a> · {sutra["total"]} rules</td><td>A small declarative language for defects. Each rule states the shape of the problem, how bad it is, and the change that removes it.</td></tr>
+      <tr><td><a href="tools/">Tools</a></td><td>The Python scripts and Rust binaries that scan a repository, unpack an archive safely, triage findings and check the rule grammar. Standard library only.</td></tr>
+      <tr><td><a href="evals/">Evals</a> · {len(evals)}</td><td>Worked cases: a prompt, the evidence a good answer needs, and the checks it should pass. Useful when you want to see the expected standard rather than read about it.</td></tr>
+      <tr><td><a href="docs/">Docs</a></td><td>How the library is built and checked, the trust model, the language-reference policy, and the release notes.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wrap block">
+  <h2>Start from what landed on you</h2>
+  <p class="block-lede">The first useful move depends on what arrived. This is the same routing the pages themselves assume.</p>
+  <div class="table-wrap"><table class="grid route">
+    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td>New feature, or code to write</td><td>The <a href="languages/">language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
+      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a>, then <a href="playbooks/error-message-decoder.html">error-message-decoder</a> for the exact wording.</td></tr>
+      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a> — read the failure before you touch the code.</td></tr>
+      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> and <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a>.</td></tr>
+      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a>, then <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a>.</td></tr>
+      <tr><td>A security question or a leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a>. Rotate first, investigate second.</td></tr>
+      <tr><td>An unknown repository or archive</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a>, then <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a>.</td></tr>
+      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> and <code>scripts/py/cm_apk.py</code>.</td></tr>
+      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a> — port behaviour, not syntax.</td></tr>
+      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wrap block">
+  <h2>Not sure where to start</h2>
+  <p class="block-lede">Describe the error or the task in your own words. The router suggests a guide and a language reference. Your text stays in this browser.</p>
   <div class="router">
-    <label class="skip" for="routerInput">Describe the problem</label>
+    <label class="sr-only" for="routerInput">Describe the problem or coding task</label>
     <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
     <div class="router-row">
       <button class="btn primary" id="routerGo" type="button">Find the route</button>
       <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
     </div>
     <div class="router-row">
-      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Symptom</span>
+      <span class="muted" style="font-size:12px">Symptom</span>
       <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
       <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
       <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
@@ -455,85 +483,58 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
       <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
       <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
     </div>
-    <div class="router-row">
-      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Language</span>
-      {lang_pills}
-    </div>
-    <div class="router-out" id="routerOut"><p>Paste an error, a task, or a file name above — or pick a symptom.</p></div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task or a file name above, or pick a symptom.</p></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Start with the problem</h2></div>
-  <p class="block-lede">Choose the closest match to what you are working on.</p>
-  <div class="table-wrap"><table class="grid route">
-    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
-    <tbody>
-      <tr><td>New feature, or code to write</td><td><a href="languages/">The language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
-      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a> + <a href="playbooks/error-message-decoder.html">error-message-decoder</a></td></tr>
-      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a></td></tr>
-      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> + <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a></td></tr>
-      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a> · <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a></td></tr>
-      <tr><td>Security question or leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a></td></tr>
-      <tr><td>An unknown repo or ZIP</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a> · <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a></td></tr>
-      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> + <code>scripts/py/cm_apk.py</code></td></tr>
-      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a></td></tr>
-      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a></td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section class="wrap block">
   <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All {len(langs)} →</a></div>
-  <p class="block-lede">Every reference carries the same six sections: snapshot · layout and commands · idioms that matter · top defects · debugging · review checklist.</p>
+  <p class="block-lede">Every reference carries the same parts in the same order, so you can jump to the one you need: poster · snapshot · project structure · toolchain · idioms · top defects · debugging · review checklist · sources.</p>
   <div class="lang-grid">{lang_cards}</div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All {len(playbooks)} →</a></div>
+  <p class="block-lede">When the problem is not the language, it is usually one of these.</p>
   <div class="doc-grid">{play_cards}</div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Defect rules</h2><a class="more" href="sutra/">Open Sutra →</a></div>
-  <p class="block-lede">{sutra["total"]} rules in Sutra, a small declarative language for defects. Each finding carries what is wrong, where, and the exact fix — so the reader can fix it themselves.</p>
+  <p class="block-lede">{sutra["total"]} rules, each with the shape of the defect and the change that removes it. A finding nobody can act on is noise, so no rule ships without a fix.</p>
   <div class="cols">
-    <article class="card"><h3>Conditions and negation</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regex — a rule states the shape of the defect, not a substring guess.</p></article>
-    <article class="card"><h3>A fix for every finding</h3><p>No rule ships without the change that removes it. A finding nobody can act on is noise.</p></article>
-    <article class="card"><h3>Checked by grammar</h3><p><code>sutra_check</code> parses the rule files, so a broken rule fails loudly instead of silently matching nothing.</p></article>
+    <article class="card"><h3>Conditions, not substrings</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regular expressions. A rule describes the shape of the defect.</p></article>
+    <article class="card"><h3>A fix for every finding</h3><p>The rule carries the change that removes the problem, so the reader can fix it without asking.</p></article>
+    <article class="card"><h3>Checked by a grammar</h3><p><code>sutra_check</code> parses every rule file. A broken rule fails loudly instead of quietly matching nothing.</p></article>
   </div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Tooling</h2><a class="more" href="tools/">Open →</a></div>
   <div class="cols">
-    <article class="card"><h3>{len(tools["py"])} Python scripts</h3><p>APK analysis, repo census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
+    <article class="card"><h3>{len(tools["py"])} Python scripts</h3><p>APK analysis, repository census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
     <article class="card"><h3>{len(tools["rust"])} Rust binaries</h3><p><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code> and <code>sutra-check</code>, built with no external crates.</p></article>
-    <article class="card"><h3>{tools["defect_rules"]} pattern rules</h3><p>A plain TSV of defect patterns for the scanner, so the rules can be read and edited without rebuilding anything.</p></article>
+    <article class="card"><h3>{tools["defect_rules"]} pattern rules</h3><p>A plain TSV of defect patterns for the scanner, readable and editable without rebuilding anything.</p></article>
   </div>
 </section>
-
-<section class="wrap block">
-  <div class="block-head"><h2>Evaluation cases</h2><a class="more" href="evals/">View test cases →</a></div>
-  <p class="block-lede">{len(evals)} evaluation prompts ship with the skill. Each case lists the evidence and checks expected from a useful result.</p>
-</section>
 """
-    return layout("Home", body, root=".", section="/")
+    return layout("Home", body, root=".", section="/",
+                  description="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.")
 
 
 def page_languages(langs) -> str:
     cards = "".join(
         f'<a class="lang-card" href="{esc(l["key"])}.html">'
         f'<strong>{esc(l["title"])}</strong>'
-        f'<span class="lang-meta">{esc(len(l["sections"]))} sections</span>'
-        f'<span class="lang-meta">{esc(", ".join(l["sections"][:3]))}</span></a>'
+        f'<span class="lang-meta">{esc(", ".join(l["sections"][1:4]))}</span></a>'
         for l in langs
     )
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Reference library</p>
-  <h1>Languages</h1>
-  <p class="lede">{len(langs)} programming languages, each with the toolchain commands, the idioms that matter, the top defects for that language and its own error decoder. Read one before you touch the code — it costs less than a wrong fix.</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Languages</span></nav>
+  <h1>Language references</h1>
+  <p class="lede">{len(langs)} languages, each with the same parts in the same order: the toolchain commands, the idioms that matter, the defects that language keeps producing, and its own debugging and review sections. Read the one for your stack before you touch the code — it costs less than a wrong fix.</p>
+  <label class="sr-only" for="langFilter">Filter language references</label>
   <input class="filter" id="langFilter" type="search" aria-label="Filter language references" placeholder="Filter by language or section…" autocomplete="off">
 </section>
 <section class="wrap block">
@@ -541,7 +542,8 @@ def page_languages(langs) -> str:
   <p class="empty" id="langEmpty" hidden>No language matches that filter.</p>
 </section>
 """
-    return layout("Languages", body, root="..", section="/languages/")
+    return layout("Languages", body, root="..", section="/languages/",
+                  description=f"{len(langs)} programming-language references: toolchain, idioms, top defects, debugging and review checklist.")
 
 
 def page_language(lang, langs) -> str:
@@ -550,7 +552,7 @@ def page_language(lang, langs) -> str:
     next_l = langs[idx + 1] if idx + 1 < len(langs) else None
     poster_rows, body_text = split_poster(strip_lead_heading(lang["text"]))
     if poster_rows:
-        poster = ('<section class="wrap block poster-wrap"><div class="poster">' + "".join(
+        poster = ('<section class="wrap poster-wrap"><div class="poster">' + "".join(
             f'<div class="poster-cell"><span>{esc(k)}</span><strong>{markdown(v, heading_ids=False)}</strong></div>'
             for k, v in poster_rows) + "</div></section>")
     else:
@@ -558,7 +560,7 @@ def page_language(lang, langs) -> str:
     toc = "".join(f'<a href="#{esc(slug(sec))}">{esc(sec)}</a>' for sec in lang["sections"] if sec.lower() != "poster")
     nav = ""
     if prev_l or next_l:
-        nav = '<nav class="pager">' + (
+        nav = '<nav class="pager" aria-label="Previous and next language">' + (
             f'<a class="prev" href="{esc(prev_l["key"])}.html">← {esc(prev_l["title"])}</a>' if prev_l else "<span></span>"
         ) + (
             f'<a class="next" href="{esc(next_l["key"])}.html">{esc(next_l["title"])} →</a>' if next_l else "<span></span>"
@@ -567,29 +569,39 @@ def page_language(lang, langs) -> str:
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>{esc(lang['title'])}</span></nav>
   <h1>{esc(lang['title'])}</h1>
-  <p class="muted">Reference · {esc(len(lang['sections']))} sections · <code>references/languages/{esc(lang['key'])}.md</code> · <a href="{REPO}/blob/main/skills/coding-master/references/languages/{esc(lang['key'])}.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">{esc(len(lang['sections']))} sections · <code>references/languages/{esc(lang['key'])}.md</code> · <a href="{REPO}/blob/main/skills/coding-master/references/languages/{esc(lang['key'])}.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
 {poster}
 <section class="wrap block two-col">
   <div class="doc-body">{markdown(body_text)}</div>
-  <aside class="toc"><p class="toc-title">On this page</p>{toc or '<span class="muted">—</span>'}</aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p>{toc or '<span class="muted">—</span>'}</aside>
 </section>
-<section class="wrap block">{nav}</section>
+<section class="wrap">{nav}</section>
 """
     return layout(lang["title"], body, root="..", section="/languages/",
-                  description=f"{lang['title']} reference: toolchain, idioms, top defects, debugging and review checklist.")
+                  description=f"{lang['title']} reference: toolchain, idioms, top defects, debugging and a review checklist.")
+
+
+def clip(text: str, limit: int) -> str:
+    """Trim to a word boundary so a card never ends mid-word."""
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:.-")
+    return cut + "…"
 
 
 def page_playbooks(playbooks) -> str:
     cards = "".join(
         f'<a class="doc-card" href="{esc(p["key"])}.html"><strong>{esc(p["title"])}</strong>'
         f'<span>{esc(len(p["sections"]))} sections</span>'
-        f'<p>{esc(p["lede"][:150])}{"…" if len(p["lede"]) > 150 else ""}</p></a>'
+        f'<p>{esc(clip(p["lede"], 150))}</p></a>'
         for p in playbooks
     )
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Cross-cutting</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Playbooks</span></nav>
   <h1>Playbooks</h1>
   <p class="lede">{len(playbooks)} playbooks for the failures that are not about one language: debugging, defect classes, testing, profiling, concurrency, security, review, archives, porting, build systems and APK analysis.</p>
 </section>
@@ -610,15 +622,20 @@ def page_playbook(pb, playbooks) -> str:
         ) + (
             f'<a class="next" href="{esc(next_p["key"])}.html">{esc(next_p["title"])} →</a>' if next_p else "<span></span>"
         ) + "</nav>"
+    body_text = strip_lead_heading(pb["text"])
+    # The opening paragraph is shown as the lede, so drop it from the body.
+    first_break = body_text.find("\n\n")
+    if first_break != -1 and body_text[:first_break].strip() and not body_text[:first_break].lstrip().startswith(("#", "|", "```")):
+        body_text = body_text[first_break + 2:]
     body = f"""
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../playbooks/">Playbooks</a> / <span>{esc(pb['title'])}</span></nav>
   <h1>{esc(pb['title'])}</h1>
   <p class="lede">{esc(pb['lede'])}</p>
-  <p class="muted"><code>references/core/{esc(pb['key'])}.md</code> · <a href="{REPO}/blob/main/skills/coding-master/references/core/{esc(pb['key'])}.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px"><code>references/core/{esc(pb['key'])}.md</code> · <a href="{REPO}/blob/main/skills/coding-master/references/core/{esc(pb['key'])}.md">edit on GitHub</a></p>
 </section>
 <section class="wrap block two-col">
-  <div class="doc-body">{markdown(strip_lead_heading(pb['text']))}</div>
+  <div class="doc-body">{markdown(body_text)}</div>
   <aside class="toc"><p class="toc-title">On this page</p>{toc or '<span class="muted">—</span>'}</aside>
 </section>
 <section class="wrap block">{nav}</section>
@@ -648,7 +665,7 @@ def page_sutra(sutra, diffs) -> str:
 </article>""")
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Rule language</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Sutra</span></nav>
   <h1>Sutra</h1>
   <p class="lede">A small declarative language for defects: conditions, negation, thresholds and a fix for every finding. {sutra["total"]} rules across {len(sutra["groups"])} files, checked by a grammar so a broken rule fails loudly instead of silently matching nothing.</p>
   <div class="stats stats-tight">
@@ -709,7 +726,6 @@ def page_diffs(diffs) -> str:
     body = f"""
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../sutra/">Sutra</a> / <span>Before and after</span></nav>
-  <p class="eyebrow">Diff cards</p>
   <h1>Before and after</h1>
   <p class="lede">{len(diffs)} defects from the rule set, each with the code that causes it and the code that removes it. Every card names the rule that catches it, so you can run the scanner and see the same finding.</p>
 </section>
@@ -724,7 +740,7 @@ def page_playground(langs) -> str:
     lang_opts = "".join(f'<option value="{esc(l["key"])}">{esc(l["title"])}</option>' for l in langs)
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Playground</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Playground</span></nav>
   <h1>Try a rule on your own code</h1>
   <p class="lede">Paste code, pick a rule, edit the rule, watch the findings change. The engine runs in this page — no server, no upload, nothing leaves your machine.</p>
 </section>
@@ -781,7 +797,7 @@ def page_tools(tools, sutra) -> str:
     )
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Tooling</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Tools</span></nav>
   <h1>Tools</h1>
   <p class="lede">The skill ships its own instruments so a claim can be checked instead of believed: a scanner, a triage report, a repo map, an APK analyser and a grammar checker for the rule language.</p>
 </section>
@@ -800,6 +816,15 @@ def page_tools(tools, sutra) -> str:
   </table></div>
   <h2>Pattern rules</h2>
   <p class="block-lede">{tools["defect_rules"]} defect patterns in <code>tools/rust/rules/defects.tsv</code> — a plain table, editable without rebuilding anything. The {sutra["total"]} Sutra rules are the richer form of the same idea.</p>
+</section>
+<section class="wrap block">
+  <h2>Also in the toolkit</h2>
+  <div class="doc-grid">
+    <a class="doc-card" href="../playground/"><strong>Playground</strong><p>Paste code, pick a rule, edit the rule, watch the findings change. It runs in the page — nothing is uploaded.</p></a>
+    <a class="doc-card" href="../evals/"><strong>Evals</strong><p>Worked cases with the evidence and checks a good answer should carry.</p></a>
+    <a class="doc-card" href="../agent/"><strong>Agent context</strong><p>How the library is meant to be handed to a coding agent, and what it must not assume.</p></a>
+    <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><p>Build a rules file for the languages you actually use, and copy it out.</p></a>
+  </div>
 </section>
 <section class="wrap block doc-body">
   <h2>Rust tooling notes</h2>
@@ -824,7 +849,7 @@ def page_evals(evals, notes) -> str:
 </article>""")
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Evaluation</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Evals</span></nav>
   <h1>Evals</h1>
   <p class="lede">{notes or 'Test prompts that ship with the skill.'}</p>
   <div class="stats stats-tight">{stat(len(evals), "prompts")}</div>
@@ -837,25 +862,25 @@ def page_evals(evals, notes) -> str:
 def page_docs_index(skill_md, readme_md, manifest) -> str:
     cards = f"""
 <a class="doc-card" href="skill.html"><strong>SKILL.md</strong><span>The entry point</span><p>Routing, the fix loop and the sweep — what the skill tells an agent to do, in order.</p></a>
-<a class="doc-card" href="readme.html"><strong>README.md</strong><span>What changed in 2.0</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
+<a class="doc-card" href="readme.html"><strong>The skill README</strong><span>How the pack is laid out</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
 <a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
-<a class="doc-card" href="scanner-triage-7.10.0.html"><strong>Scanner finding review</strong><span>7.10.0 · 300 records</span><p>Individual IDs, severity, source locations and contextual dispositions across all source roots.</p></a>
+<a class="doc-card" href="scanner-triage-7.10.0.html"><strong>Scanner finding review</strong><span>7.10.0 · individual records</span><p>Individual IDs, severity, source locations and contextual dispositions across all source roots.</p></a>
 <a class="doc-card" href="seven-language-claim-audit-7.10.0.html"><strong>Seven-language claim audit</strong><span>Official sources · 2026-12-21</span><p>Claim-level evidence for the seven principal language references, with scope boundaries.</p></a>
 <a class="doc-card" href="manual-accessibility-visual-qa-7.10.0.html"><strong>Manual accessibility and visual QA</strong><span>Static pass · manual NOT RUN</span><p>Static checks passed; device/browser and assistive-technology test matrix is recorded as outstanding.</p></a>
 <a class="doc-card" href="language-reference-policy.html"><strong>Language reference policy</strong><span>Evidence and version checks</span><p>How language claims, official sources, examples and editorial review are verified.</p></a>
 <a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
 <a class="doc-card" href="security-audit.html"><strong>Security review record</strong><span>What was checked</span><p>Scope, method, measured scan results, triaged findings and the checks that were not run.</p></a>
 <a class="doc-card" href="independent-design-notes.html"><strong>Independent design notes</strong><span>Architecture research</span><p>High-level engineering principles considered from public projects, implemented independently here.</p></a>
-<a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
+<a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The reference contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Documentation</p>
+  <nav class="crumbs"><a href="../">Home</a> / <span>Docs</span></nav>
   <h1>Docs</h1>
   <p class="lede">The skill's own documents, rendered.</p>
 </section>
@@ -867,6 +892,10 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 def page_doc(title, text, root="..", section="/docs/", crumb=None, strip_h1=False) -> str:
     trail = crumb if crumb is not None else f'<a href="index.html">Docs</a> / '
     body_text = strip_lead_heading(text) if strip_h1 else strip_front_matter(text)
+    # A repository file links to its siblings as docs/foo.md, which is correct on
+    # GitHub and wrong once the file is rendered inside /docs/. Point those links
+    # at the rendered page instead of the markdown source.
+    body_text = re.sub(r"\]\((?:\.\./)?docs/([A-Za-z0-9._-]+)\.md\)", r"](\1.html)", body_text)
     body = f"""
 <section class="wrap page-head">
   <nav class="crumbs">{trail}<span>{esc(title)}</span></nav>
@@ -954,7 +983,7 @@ python3 -m http.server 8000 --directory dist</code></pre>
 def page_about(langs, playbooks, sutra) -> str:
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">About</p>
+  <nav class="crumbs"><a href="./">Home</a> / <span>About</span></nav>
   <h1>What this is</h1>
   <p class="lede">{SITE} publishes <strong>Coding Master</strong>, a skill pack for coding work. This site is that pack in a readable form — the same files, rendered.</p>
 </section>
@@ -986,7 +1015,7 @@ def page_agent_rules(langs) -> str:
     )
     body = f"""
 <section class="wrap page-head">
-  <p class="eyebrow">Agent context</p>
+  <nav class="crumbs"><a href="./">Home</a> / <span>Agent rules</span></nav>
   <h1>Export agent rules</h1>
   <p class="lede">Pick your stack and get one markdown file you can drop into a repository as <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It is built in the browser — nothing is uploaded.</p>
 </section>
@@ -1028,382 +1057,7 @@ def page_404() -> str:
 
 # ------------------------------------------------------------------- assets
 
-CSS = """
-:root{
-  --bg:#fbfbfd;--panel:#ffffff;--ink:#12141f;--muted:#5b6178;--line:#e5e7f0;
-  --indigo:#4f46e5;--teal:#0f766e;--coral:#c2410c;
-  --good:#0f766e;--mid:#b45309;--low:#5b6178;--hi:#b91c1c;
-  --radius:16px;--shadow:0 1px 2px rgba(16,18,32,.04),0 8px 24px -12px rgba(16,18,32,.18);
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0b0d16;--panel:#131727;--ink:#eceef8;--muted:#98a0bb;--line:#242942;
-  --indigo:#8f8bff;--teal:#2dd4bf;--coral:#fb923c;--good:#2dd4bf;--mid:#fbbf24;--low:#98a0bb;--hi:#f87171;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.8);
-}}
-:root[data-theme="dark"]{--bg:#0b0d16;--panel:#131727;--ink:#eceef8;--muted:#98a0bb;--line:#242942;--indigo:#8f8bff;--teal:#2dd4bf;--coral:#fb923c;--good:#2dd4bf;--mid:#fbbf24;--low:#98a0bb;--hi:#f87171}
-:root[data-theme="light"]{--bg:#fbfbfd;--panel:#fff;--ink:#12141f;--muted:#5b6178;--line:#e5e7f0;--indigo:#4f46e5;--teal:#0f766e;--coral:#c2410c;--good:#0f766e;--mid:#b45309;--low:#5b6178;--hi:#b91c1c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.68 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--indigo);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px}
-.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:99}
-
-/* header */
-.site-head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
-.head-inner{display:flex;align-items:center;gap:22px;height:66px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;letter-spacing:-.02em;font-size:17px}
-.brand em{display:block;font:400 11px/1.25 ui-sans-serif,system-ui;color:var(--muted);font-style:normal;letter-spacing:.03em}
-.brand img{border-radius:9px}
-.site-nav{display:flex;gap:4px;margin-left:auto;font-size:14px}
-.site-nav a{color:var(--muted);padding:7px 11px;border-radius:9px}
-.site-nav a:hover{background:color-mix(in srgb,var(--line) 45%,transparent);text-decoration:none}
-.site-nav a.on{color:var(--ink);background:color-mix(in srgb,var(--line) 55%,transparent);font-weight:600}
-.head-tools{display:flex;gap:8px;align-items:center}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px}
-button:hover{border-color:color-mix(in srgb,var(--indigo) 40%,var(--line))}
-kbd{border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
-
-/* hero */
-.hero{padding:84px 0 52px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
-  background:
-    radial-gradient(820px 320px at 8% -12%,color-mix(in srgb,var(--indigo) 18%,transparent),transparent 70%),
-    radial-gradient(640px 300px at 92% -4%,color-mix(in srgb,var(--teal) 16%,transparent),transparent 70%)}
-.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:700}
-h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px;font-weight:750}
-h2{font-size:23px;letter-spacing:-.02em;margin:40px 0 14px;font-weight:700}
-h3{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
-.lede{font-size:17.5px;color:var(--muted);max-width:74ch;margin:0 0 24px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 34px}
-.btn{display:inline-block;border:1px solid var(--line);border-radius:11px;padding:11px 17px;background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;transition:.15s}
-.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
-.btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow)}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stats-tight{grid-template-columns:repeat(auto-fit,minmax(130px,210px));margin-top:22px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-.stat strong{display:block;font-size:26px;letter-spacing:-.03em;font-weight:750}
-.stat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-
-/* blocks */
-.block{padding-top:48px;padding-bottom:48px}
-.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.block-head h2{margin:0 0 16px}
-.block-lede{color:var(--muted);margin:0 0 20px;max-width:74ch}
-.more{font-size:14px;white-space:nowrap}
-
-/* cards */
-.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
-.lang-card{display:flex;flex-direction:column;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--ink);transition:.16s}
-.lang-card:hover{text-decoration:none;border-color:color-mix(in srgb,var(--indigo) 45%,var(--line));transform:translateY(-2px);box-shadow:var(--shadow)}
-.lang-card strong{font-size:16.5px;letter-spacing:-.01em}
-.lang-meta{font-size:12px;color:var(--muted);line-height:1.5}
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
-.doc-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);display:flex;flex-direction:column;gap:5px;transition:.16s}
-.doc-card:hover{text-decoration:none;border-color:color-mix(in srgb,var(--indigo) 45%,var(--line));transform:translateY(-2px);box-shadow:var(--shadow)}
-.doc-card strong{font-size:16px;letter-spacing:-.01em}
-.doc-card span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
-.doc-card p{font-size:13.5px;color:var(--muted);margin:4px 0 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.card p{margin:0;color:var(--muted);font-size:14px}
-
-/* chips */
-.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--low);background:color-mix(in srgb,var(--low) 7%,transparent)}
-.chip-high{color:var(--hi);border-color:color-mix(in srgb,var(--hi) 35%,var(--line));background:color-mix(in srgb,var(--hi) 9%,transparent)}
-.chip-mid{color:var(--mid);border-color:color-mix(in srgb,var(--mid) 35%,var(--line));background:color-mix(in srgb,var(--mid) 9%,transparent)}
-.chip-link{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;color:var(--ink);margin:0 6px 6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-
-/* poster strip */
-.poster-wrap{padding-top:34px}
-.poster{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.poster-cell{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:12px;padding:12px 14px}
-.poster-cell span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.poster-cell strong{font-size:14px;font-weight:650;line-height:1.45}
-.poster-cell code{background:none;padding:0;font-size:13px}
-
-/* page furniture */
-.page-head{padding-top:46px;padding-bottom:8px}
-.crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}
-.two-col{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:48px;align-items:start}
-.toc{position:sticky;top:92px;border-left:1px solid var(--line);padding-left:16px;font-size:13px;max-height:72vh;overflow:auto}
-.toc-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin:0 0 8px}
-.toc a{display:block;padding:3px 0;color:var(--muted)}
-.toc a:hover{color:var(--ink);text-decoration:none}
-.pager{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:1px solid var(--line);padding-top:20px}
-.muted{color:var(--muted)}
-.filter{width:100%;max-width:470px;padding:11px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
-.filter:focus{outline:2px solid color-mix(in srgb,var(--indigo) 40%,transparent);outline-offset:1px}
-.empty{color:var(--muted);padding:20px 0}
-
-/* tables */
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:13px;background:var(--panel);margin:0 0 16px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child th,tr:last-child td{border-bottom:0}
-tbody tr:hover{background:color-mix(in srgb,var(--line) 28%,transparent)}
-table.grid thead th{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700;background:color-mix(in srgb,var(--line) 25%,transparent)}
-table.route td:first-child{font-weight:600;width:34%}
-table.rules td:nth-child(3){min-width:220px}
-table.rules td:nth-child(4){min-width:260px;color:var(--muted)}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-
-/* module blocks */
-.modules{display:grid;gap:14px}
-.module{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.module-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.module-head h3{margin:0}
-.module-cat{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
-.module-purpose{color:var(--muted);margin:0 0 12px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.flag{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--mid);margin:10px 0 4px;font-weight:700}
-.prose{max-width:78ch}
-
-/* article body */
-.doc-body{max-width:82ch}
-.doc-body > *{max-width:82ch}
-.doc-body h1{font-size:34px;margin:0 0 16px}
-.doc-body h2{font-size:21px;margin:38px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
-.doc-body h3{font-size:16.5px;margin:24px 0 8px}
-.doc-body p{margin:0 0 14px}
-.doc-body ul,.doc-body ol{margin:0 0 16px;padding-left:22px}
-.doc-body li{margin:5px 0}
-.doc-body li > ul,.doc-body li > ol{margin:5px 0 5px}
-.doc-body pre{background:#0e1220;color:#e7eaf6;border:1px solid #1e2438;border-radius:12px;padding:15px 17px;overflow:auto;font-size:13px;line-height:1.55;margin:0 0 16px}
-:root[data-theme="light"] .doc-body pre{background:#0e1220}
-.doc-body code{background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 5px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.doc-body pre code{background:none;padding:0;color:inherit;font-size:13px}
-.doc-body blockquote{border-left:3px solid var(--indigo);margin:16px 0;padding:4px 18px;color:var(--muted)}
-.doc-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
-
-/* command palette */
-.palette{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);padding:9vh 20px}
-.palette-box{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(16,18,32,.45);overflow:hidden}
-.palette-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:16px 18px;outline:none}
-.palette-hint{font-size:11.5px;color:var(--muted);padding:8px 18px;border-bottom:1px solid var(--line);letter-spacing:.02em}
-.palette-results{list-style:none;margin:0;padding:6px;max-height:58vh;overflow:auto}
-.palette-results li{padding:0}
-.palette-results a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink)}
-.palette-results a:hover,.palette-results li.is-active a{background:color-mix(in srgb,var(--indigo) 10%,transparent);text-decoration:none}
-.palette-results .p-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:66px}
-.palette-results .p-title{font-weight:600;font-size:14.5px}
-.palette-results .p-sub{color:var(--muted);font-size:12px;margin-left:auto}
-.palette-empty{padding:18px;color:var(--muted);font-size:14px}
-
-/* copy button on code blocks */
-.code-block{position:relative}
-.code-block .copy{position:absolute;top:8px;right:8px;font-size:11px;padding:4px 9px;border-radius:7px;border:1px solid #2b3350;background:#161c2e;color:#c7cbe0;opacity:0;transition:opacity .15s}
-.code-block:hover .copy,.code-block:focus-within .copy{opacity:1}
-.code-block .copy.done{color:#5eead4;border-color:#2dd4bf}
-@media (hover:none){.code-block .copy{opacity:1}}
-
-/* router */
-.router{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.router textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:12px 14px;outline:none}
-.router textarea:focus{border-color:color-mix(in srgb,var(--indigo) 55%,var(--line))}
-.router-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.router-out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-.router-out h3{margin:0 0 6px;font-size:16px}
-.router-out p{margin:0 0 8px;color:var(--muted);font-size:14px}
-.pill{display:inline-block;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:0 6px 6px 0}
-.pill:hover{border-color:color-mix(in srgb,var(--indigo) 50%,var(--line))}
-.pill[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
-
-/* playground */
-.play-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;align-items:start}
-.play-pane{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;min-height:460px;overflow:hidden}
-.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
-.pane-head select{text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px;max-width:60%}
-.pane-foot{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);margin:0}
-.play-pane textarea{flex:1;border:0;outline:none;resize:none;background:transparent;color:var(--ink);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 14px;min-height:220px}
-.play-findings{padding:10px;overflow:auto;max-height:560px}
-.play-finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
-.play-finding-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
-.play-finding p{margin:6px 0 0;font-size:13px}
-.play-fix{color:var(--muted)}
-.play-finding pre{margin:8px 0 0;background:#0e1220;color:#e7eaf6;border-radius:8px;padding:8px 10px;font-size:12px;overflow:auto}
-@media (max-width:1040px){.play-grid{grid-template-columns:1fr}}
-
-/* before and after */
-.diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.diff-side{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.diff-label{margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line)}
-.diff-side.bad .diff-label{color:#b91c1c;background:color-mix(in srgb,#b91c1c 8%,transparent)}
-.diff-side.good .diff-label{color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent)}
-.diff-side pre{margin:0;border:0;border-radius:0;background:#0e1220;color:#e7eaf6;padding:14px;font-size:12.5px;line-height:1.55;overflow:auto}
-.diff-side.bad pre{box-shadow:inset 3px 0 0 #b91c1c}
-.diff-side.good pre{box-shadow:inset 3px 0 0 #0f766e}
-@media (max-width:760px){.diff-cols{grid-template-columns:1fr}}
-
-/* agent exporter */
-.lang-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin:0 0 20px;max-height:340px;overflow:auto;padding:4px 2px}
-.lang-check{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
-.lang-check input{accent-color:var(--indigo)}
-.export-out{background:#0e1220;color:#e7eaf6;border:1px solid #1e2438;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.55;overflow:auto;max-height:60vh;white-space:pre-wrap}
-
-/* footer + search */
-.site-foot{border-top:1px solid var(--line);margin-top:48px;padding-top:30px;padding-bottom:30px;font-size:13px;color:var(--muted)}
-.foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.foot-inner p{max-width:64ch;margin:0}
-.search-panel{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);z-index:60;padding:9vh 24px}
-.search-box{display:flex;gap:8px;max-width:680px;margin:0 auto}
-.search-box input{flex:1;padding:15px 17px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
-.search-results{list-style:none;max-width:680px;margin:12px auto;padding:0;max-height:64vh;overflow:auto}
-.search-results li a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 15px;margin-bottom:6px;color:var(--ink)}
-.search-results li a:hover{text-decoration:none;border-color:color-mix(in srgb,var(--indigo) 45%,var(--line))}
-.search-results small{color:var(--muted);display:block;font-size:12px}
-
-/* ---- colour and motion ---- */
-.hero{position:relative;isolation:isolate}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.32;pointer-events:none}
-.hero::before{width:520px;height:520px;left:-120px;top:-220px;background:radial-gradient(circle at 30% 30%,#6366f1,transparent 70%);animation:drift 18s ease-in-out infinite}
-.hero::after{width:460px;height:460px;right:-140px;top:-160px;background:radial-gradient(circle at 60% 40%,#14b8a6,transparent 70%);animation:drift 22s ease-in-out infinite reverse}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40px,30px,0) scale(1.12)}}
-
-.eyebrow{background:linear-gradient(90deg,#f97316,#ec4899,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:slide 6s linear infinite}
-@keyframes slide{to{background-position:200% 0}}
-
-.btn.primary{background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#0d9488);background-size:160% 100%;transition:background-position .5s,transform .18s,box-shadow .18s}
-.btn.primary:hover{background-position:100% 0;box-shadow:0 10px 28px -10px rgba(79,70,229,.7)}
-
-.lang-card,.doc-card,.card,.module,.stat{position:relative;overflow:hidden}
-.lang-card::before,.doc-card::before,.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#6366f1,#14b8a6,#f97316);opacity:0;transition:opacity .25s}
-.lang-card:hover::before,.doc-card:hover::before,.card:hover::before{opacity:1}
-.lang-card:nth-child(3n+2)::before,.doc-card:nth-child(3n+2)::before{background:linear-gradient(90deg,#14b8a6,#6366f1)}
-.lang-card:nth-child(3n+3)::before,.doc-card:nth-child(3n+3)::before{background:linear-gradient(90deg,#f97316,#ec4899)}
-
-.poster-cell{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.poster-cell:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-left-color:var(--teal)}
-
-.site-nav a{position:relative}
-.site-nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#6366f1,#14b8a6);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
-.site-nav a:hover::after,.site-nav a.on::after{transform:scaleX(1)}
-
-.toc a{transition:color .18s,transform .18s}
-.toc a:hover{transform:translateX(3px)}
-
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.22,.7,.3,1),transform .45s cubic-bezier(.22,.7,.3,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .hero::before,.hero::after,.eyebrow{animation:none}
-  .js .rv{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
-
-@media print{
-  .site-head,.site-foot,.palette,.search-open,.theme-toggle,.toc,.pager,.hero::before,.hero::after,.copy{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap{max-width:none;padding:0}
-  .doc-body h2{page-break-after:avoid}
-  .doc-body pre{background:#f4f4f4;color:#111;border:1px solid #ddd;white-space:pre-wrap}
-  a{color:#000;text-decoration:underline}
-  .two-col{display:block}
-}
-@media (max-width:980px){
-  .head-inner{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px}
-  .brand{order:1}
-  .head-tools{order:2;margin-left:auto}
-  .site-nav{order:3;width:100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .site-nav::-webkit-scrollbar{display:none}
-  .site-nav a{white-space:nowrap;padding:6px 10px;font-size:13px}
-  .stats-tight{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats{gap:10px}
-  .stat{padding:13px 14px}
-  .stat strong{font-size:22px}
-}
-@media (max-width:860px){.two-col{grid-template-columns:1fr}.toc{display:none}.hero{padding:60px 0 40px}}
-
-/* ---- quiet polish, accessibility and touch ergonomics ---- */
-:root{color-scheme:light dark;scroll-padding-top:88px}
-html{scrollbar-gutter:stable}
-body{background-image:radial-gradient(900px 520px at 50% -260px,color-mix(in srgb,var(--indigo) 6%,transparent),transparent 72%)}
-.wrap{max-width:1220px}
-.hero{padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(44px,6vw,72px)}
-.hero h1{max-width:19ch;text-wrap:balance}
-.lede{line-height:1.72;text-wrap:pretty}
-.block{padding-top:clamp(38px,5vw,60px);padding-bottom:clamp(38px,5vw,60px)}
-.lang-card,.doc-card,.card,.module,.stat,.router,.play-pane,.diff-side{border-radius:18px}
-.lang-card,.doc-card,.card,.module,.stat{box-shadow:0 1px 1px color-mix(in srgb,var(--ink) 3%,transparent),0 10px 26px -22px color-mix(in srgb,var(--ink) 35%,transparent)}
-.lang-card:hover,.doc-card:hover,.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--indigo) 34%,var(--line));box-shadow:0 14px 30px -22px color-mix(in srgb,var(--indigo) 40%,transparent)}
-button,.btn,.pill,.site-nav a,.palette-results a{min-height:40px}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--indigo) 72%,white);outline-offset:3px}
-.skip:focus{left:16px;top:12px;border-radius:8px;box-shadow:var(--shadow)}
-.site-nav a{padding:8px 11px}
-.btn{padding:12px 18px}
-.btn.primary{box-shadow:0 8px 20px -14px var(--indigo)}
-.router{padding:clamp(18px,3vw,28px)}
-.router textarea,.play-pane textarea,.palette-box input{border-radius:0}
-.router textarea:focus{outline:3px solid color-mix(in srgb,var(--indigo) 35%,transparent);outline-offset:1px}
-.palette{display:grid;place-items:start center;padding:clamp(16px,9vh,92px) 16px 16px}
-/* The palette and other overlays set display in author CSS, which beats the UA
-   rule for [hidden]; without this the dialog is visible on load. */
-[hidden]{display:none!important}
-.palette-box{width:min(100%,720px);border-radius:20px}
-.palette-box input{padding:19px 20px;font-size:16px}
-.palette-results a{min-height:44px}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.site-foot{line-height:1.8}
-@media (max-width:640px){
-  .wrap{padding-left:18px;padding-right:18px}
-  .head-inner{gap:6px}
-  .brand{font-size:15px}
-  .head-tools{gap:6px}
-  .head-tools button{min-height:38px;padding:6px 9px}
-  .hero{padding-top:52px}
-  h1{font-size:clamp(30px,10vw,44px)}
-  .lede{font-size:16px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats-tight{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .block-head{display:block}
-  .block-head .more{display:inline-block;margin-bottom:12px}
-  .palette{padding-top:12px}
-  .palette-results .p-sub{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-
-/* 7.7 — editorial interface refresh: quiet surfaces, stronger hierarchy, less chrome. */
-:root{
-  color-scheme:light;
-  --bg:#f5f6f8;--panel:#fff;--ink:#171a22;--muted:#667080;--line:#e2e6eb;
-  --indigo:#3159d9;--teal:#087f78;--coral:#c65b35;--good:#087f78;--mid:#a65a12;--low:#667080;--hi:#b42318;
-  --radius:12px;--shadow:0 1px 2px rgba(18,27,43,.04),0 10px 28px -20px rgba(18,27,43,.24);
-}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#101419;--panel:#171e25;--ink:#edf1f5;--muted:#a1acb8;--line:#2a3540;--indigo:#91aaff;--teal:#5dd5c6;--coral:#ff9c78;--good:#5dd5c6;--mid:#f3bd70;--low:#a1acb8;--hi:#ff9389;--shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -22px rgba(0,0,0,.7)}
-:root[data-theme="light"]{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#171a22;--muted:#667080;--line:#e2e6eb;--indigo:#3159d9;--teal:#087f78;--coral:#c65b35;--good:#087f78;--mid:#a65a12;--low:#667080;--hi:#b42318}
-html{scroll-padding-top:88px}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.65;letter-spacing:-.008em}
-.wrap{max-width:1240px;padding-inline:clamp(18px,4vw,48px)}
-.site-head{background:color-mix(in srgb,var(--panel) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.head-inner{min-height:72px;gap:24px}.brand{font-size:17px;letter-spacing:-.035em}.brand img{width:34px;height:34px}.brand em{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal}
-.site-nav{gap:4px}.site-nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}.site-nav a:hover,.site-nav a.on{background:color-mix(in srgb,var(--indigo) 9%,var(--panel));color:var(--ink);text-decoration:none}
-.head-tools button{border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:600;color:var(--ink)}
-.hero{position:relative;overflow:hidden;padding:clamp(66px,9vw,112px) 0 clamp(52px,7vw,82px);background:linear-gradient(180deg,color-mix(in srgb,var(--indigo) 5%,var(--bg)),var(--bg) 82%);border-bottom:1px solid var(--line)}
-.hero:before{content:"";position:absolute;width:440px;height:440px;right:-180px;top:-230px;border:1px solid color-mix(in srgb,var(--indigo) 22%,transparent);border-radius:50%;box-shadow:0 0 0 42px color-mix(in srgb,var(--indigo) 3%,transparent),0 0 0 84px color-mix(in srgb,var(--indigo) 2%,transparent);pointer-events:none}
-.hero .wrap{position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:2px;background:currentColor;border-radius:3px}
-h1,h2,h3{letter-spacing:-.045em;line-height:1.13}h1{font-size:clamp(40px,6.2vw,76px);max-width:900px;font-weight:760;line-height:1.03;margin:18px 0 22px}h2{font-size:clamp(24px,3vw,34px);font-weight:720}h3{font-size:19px;font-weight:700}
-.hero .lede{max-width:760px;font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--muted)}.hero .lede strong{color:var(--ink)}
-.hero-actions{margin-top:30px;gap:10px}.btn{border-radius:9px;min-height:44px;padding:10px 16px;font-weight:650;box-shadow:none}.btn.primary{background:var(--indigo);border-color:var(--indigo);color:white}.btn:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 6px 18px -12px var(--indigo)}
-.stats{max-width:900px;margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}.stat{padding:19px 22px;border-right:1px solid var(--line);background:transparent}.stat:last-child{border:0}.stat strong{font-size:30px;line-height:1.1;letter-spacing:-.05em}.stat span{font-size:12px;color:var(--muted);font-weight:600}
-.block{padding-top:clamp(42px,6vw,72px);padding-bottom:clamp(8px,2vw,18px)}.block-head{align-items:end;margin-bottom:12px}.block-head h2{margin:0}.block-lede{max-width:760px;color:var(--muted);font-size:15px;margin:8px 0 24px}.more{font-size:13px;font-weight:700}
-.router,.card,.lang-card,.doc-card,.module,.poster-cell{border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}.router{padding:clamp(16px,3vw,26px)}.router textarea,.filter,.palette input{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);outline:none}.router textarea:focus,.filter:focus,.palette input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px color-mix(in srgb,var(--indigo) 16%,transparent)}
-.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-weight:600;color:var(--muted)}.pill[aria-pressed="true"],.pill:hover{background:color-mix(in srgb,var(--indigo) 9%,var(--panel));border-color:color-mix(in srgb,var(--indigo) 40%,var(--line));color:var(--ink)}
-.lang-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.lang-card{padding:16px 17px;min-height:94px;display:flex;flex-direction:column;gap:5px;transition:border-color .16s,transform .16s,box-shadow .16s}.lang-card strong,.doc-card strong{font-size:15px;letter-spacing:-.02em}.lang-card:hover,.doc-card:hover{border-color:color-mix(in srgb,var(--indigo) 45%,var(--line));transform:translateY(-2px);box-shadow:0 10px 24px -18px var(--indigo);text-decoration:none}.lang-meta{font-size:11px;color:var(--muted);line-height:1.45}.doc-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.doc-card{padding:18px 19px;transition:border-color .16s,transform .16s,box-shadow .16s}.doc-card p{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0 0}.cols{gap:12px}.card{padding:20px}.card p{color:var(--muted);font-size:14px}
-.page-head{padding-top:58px;padding-bottom:28px}.page-head h1{font-size:clamp(36px,5vw,56px);margin:12px 0}.page-head .lede{max-width:780px;color:var(--muted);font-size:16px}.filter{width:min(100%,560px);padding:12px 14px}
-.doc-body{max-width:850px;font-size:15px;line-height:1.78}.doc-body h2{margin-top:2.1em;padding-bottom:9px;border-bottom:1px solid var(--line)}.doc-body h3{margin-top:1.7em}.doc-body p,.doc-body li{color:var(--ink)}.doc-body blockquote{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 6%,var(--panel));border-radius:0 9px 9px 0;padding:12px 16px;color:var(--muted)}
-pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}pre{font-size:12.5px;line-height:1.65;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 72%,var(--panel));padding:18px;max-width:100%;overflow:auto}.code-block{position:relative}.copy{border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:700;padding:5px 9px}.copy:hover,.copy.done{color:var(--teal);border-color:var(--teal)}
-table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}th{background:color-mix(in srgb,var(--bg) 80%,var(--panel));font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}td,th{padding:11px 13px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td{font-size:13px}tbody tr:hover{background:color-mix(in srgb,var(--indigo) 3%,var(--panel))}
-.palette{background:rgba(9,14,22,.64);backdrop-filter:blur(8px)}.palette-box{border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 90px rgba(0,0,0,.25);background:var(--panel)}.palette input{font-size:15px;padding:15px}.palette-results li a{border-radius:8px}.palette-results li.is-active a{background:color-mix(in srgb,var(--indigo) 10%,var(--panel))}
-.site-foot{margin-top:70px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 75%,var(--bg));color:var(--muted)}.site-foot strong{color:var(--ink)}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--indigo) 75%,white);outline-offset:3px}
-@media(max-width:850px){.site-nav{display:flex;order:3;width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.site-nav::-webkit-scrollbar{display:none}.head-inner{min-height:64px;flex-wrap:wrap}.stats{margin-top:34px}}
-@media(max-width:600px){.hero{padding-top:54px}.hero:before{right:-300px}.hero-actions{align-items:stretch}.hero-actions .btn{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}.stat{padding:15px 16px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat strong{font-size:25px}.block{padding-top:42px}.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lang-card{padding:13px;min-height:84px}.doc-grid{grid-template-columns:1fr}.page-head{padding-top:38px}}
-"""
+CSS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"))
 
 JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
 

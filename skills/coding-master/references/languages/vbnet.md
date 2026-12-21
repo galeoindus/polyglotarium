@@ -4,42 +4,127 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Static, nominally typed, class-based OO; case-insensitive identifiers, `Option Strict` decides how much compile-time safety you get |
-| Runtime or VM | CLR — .NET Framework 4.8 (Windows only) or .NET 10 (cross-platform) |
-| Package and build tool | NuGet + MSBuild; `dotnet build` for SDK-style projects, `msbuild` from VS Build Tools for legacy `.vbproj` |
-| Test runner | MSTest, NUnit or xUnit through `dotnet test` (VSTest) |
-| Linter | Roslyn VB analyzers — `BCxxxx` compiler warnings plus `CAxxxx`; surfaced by `dotnet build` |
-| Formatter | `dotnet format` (whitespace + analyzer fixes); the VS editor is the practical formatter |
-| Debugger | Visual Studio with Edit and Continue; VS Code via C# Dev Kit |
-| Profiler | `dotnet-counters`/`dotnet-trace` on .NET; VS Diagnostic Tools and PerfView on .NET Framework |
+| Paradigm / type system | Static, nominally typed, class-based OO on the CLR; case-insensitive identifiers; `Option Strict` decides how much of the type system you actually use |
+| Runtime or VM | CLR. .NET Framework 4.8 (Windows only, ships with the OS) or modern .NET (cross-platform, side-by-side) |
+| Current runtime versions (Dec 2026) | .NET 10 LTS (10.0.16) and .NET 11 STS (11.0.1); .NET 9 left support on 10 November 2026 |
+| Package and build tool | NuGet + MSBuild; `dotnet build` for SDK-style `.vbproj`, `msbuild` from VS Build Tools for legacy non-SDK projects |
+| Test runner | MSTest, NUnit or xUnit through `dotnet test` (VSTest, or Microsoft.Testing.Platform on newer SDKs) |
+| Linter | Roslyn analyzers: `BCxxxx` compiler diagnostics, `CAxxxx` code-quality rules, `IDExxxx` style rules; `dotnet build` surfaces all three |
+| Formatter | `dotnet format` (whitespace and analyzer fixes); the Visual Studio editor is what most teams actually use |
+| Debugger | Visual Studio with Edit and Continue; `vsdbg` in VS Code, which has no VB language service of its own |
+| Profiler | `dotnet-counters` and `dotnet-trace` on modern .NET; VS Diagnostic Tools and PerfView on .NET Framework |
+| Release cadence | A .NET major every November: even numbers LTS (3 years), odd numbers STS (2 years). The VB **language** has been frozen since March 2020 |
+| Where it is used | WinForms and WPF line-of-business desktop, ASP.NET Web Forms and older Web API services, Office and COM automation, SSRS/SSIS script tasks, VBA-adjacent internal tooling |
+| Source files | `.vb`, `.vbproj` (SDK-style or legacy); `Option` statements at the top of each file |
 
 ## Snapshot
 
-VB.NET is a statically typed .NET language whose type system is C#'s — the same CLR types, the same generics, the same BCL — wrapped in a verbose, English-like syntax. What differs is the default posture: identifiers are case-insensitive, the compiler's default for `Option Strict` is Off, so narrowing conversions and late binding are allowed unless a project turns them on, and `Option Compare` decides whether `=` is ordinal or case-insensitive. Memory is GC-managed exactly as in C#: `Class` instances on the heap behind references, `Structure` values inline and copied on assignment, `String` immutable. Concurrency uses `Async`/`Await` over `Task`, `SyncLock` for monitors and `Using` for deterministic disposal; VB has no `ref` returns, no pointers, no `unsafe`, and only partial support for `Span(Of T)` and ref structs, so allocation-sensitive code usually belongs in C# or F#. It builds through MSBuild like any .NET project; the practical split is legacy `.vbproj` on .NET Framework (needs `msbuild` on Windows) versus SDK-style `.vbproj` on modern .NET (`dotnet build` works anywhere). Today it is almost entirely maintenance work: ASP.NET Web Forms and WinForms line-of-business apps, Office and COM automation, SSRS/SSIS scripting, and ports of those systems that keep the language while moving the runtime.
+VB.NET is C# wearing a different grammar. Both are Roslyn front ends, both emit IL against the same CLR, both see the same BCL, generics, `Task` and `Span(Of T)` overloads. What differs is the default posture and the surface area.
+
+Three defaults matter more than anything else:
+
+- `Option Strict` is **Off** in the compiler by default, so narrowing conversions and late binding are legal unless a project turns them on. The type checker is only as strong as the project file.
+- `Option Compare` is **Binary** by default, but legacy ports routinely set `Text`, at which point `=` on strings is case-insensitive and `"Admin" = "admin"` is `True`.
+- Identifiers are **case-insensitive**. `orderId` and `OrderID` are one variable. Wire names come from attributes (`<JsonProperty("order_id")>`), never from identifier casing.
+
+The language stopped growing in March 2020, when Microsoft published a strategy that keeps VB "straightforward and approachable" and gives new runtime features a *consumption-only* treatment: VB can call APIs built on newer runtime features, but will not add syntax to define types that use them. No records, no nullable reference types, no `ref struct` declarations, no `init` accessors, no pattern-matching expressions, no top-level statements, no `unsafe`, no `stackalloc`, and source generators must be authored in C#. VB is a maintenance language for a large installed base of working systems; the interesting question is almost never "which feature" but "which project property is still Off".
+
+Memory is GC-managed exactly as in C#: `Class` on the heap behind a reference, `Structure` inline and copied on assignment, `String` immutable. Concurrency is `Async`/`Await` over `Task`, `SyncLock` for monitors, `Using` for disposal. With no `ref` returns and no `unsafe`, allocation-sensitive inner loops are the one place where a small C# assembly in the same solution is the right answer rather than a compromise.
+
+## History and versions
+
+- **VB6 (1998)** was COM, 1-based, `On Error GoTo`, `Variant`. VB.NET kept the vocabulary (`Mid`, `InStr`, `Len`, `Nothing`, `On Error`) and moved the semantics onto the CLR — that is where the 1-based/0-based mixture comes from.
+- **VB 14 / VS 2015**, the last feature-rich release: `NameOf`, interpolated strings, `?.`, multiline literals, `#Disable Warning`, property initializers. **VB 15.3** added tuples with named elements.
+- **March 2020**: Microsoft commits VB on .NET 5 to Class Library, Console, Windows Forms, WPF, Worker Service and ASP.NET Core Web API, and states the language will not evolve.
+
+Two runtime branches are in production and are not interchangeable. **.NET Framework 4.8** is a Windows component, supported as long as its OS, with `System.Web` (Web Forms, `HttpContext.Current`), `AppDomain`, `BinaryFormatter`, WCF server-side and full COM/`My` support. **.NET 10/11** is side-by-side, cross-platform and container-friendly, and missing exactly those things. The migration that matters is therefore not "VB to C#" but ".NET Framework to modern .NET, keeping VB" — a real option, with the cost in the framework-shaped parts rather than the syntax.
+
+## Language tour
+
+```vb
+Option Strict On
+Option Explicit On
+Option Infer On
+Option Compare Binary
+
+Imports System
+Imports System.Collections.Generic
+Imports System.Globalization
+
+Namespace Billing
+    Public Enum InvoiceState
+        Draft = 0
+        Issued = 1
+        Paid = 2
+    End Enum
+
+    Public MustInherit Class Document
+        Public Property Id As Guid = Guid.NewGuid()
+        Public ReadOnly Property CreatedAt As DateTimeOffset = DateTimeOffset.UtcNow
+        Public MustOverride Function Describe() As String
+    End Class
+
+    Public NotInheritable Class Invoice
+        Inherits Document
+
+        Private ReadOnly _lines As New List(Of LineItem)()
+
+        Public Sub Add(line As LineItem)
+            If line Is Nothing Then Throw New ArgumentNullException(NameOf(line))
+            _lines.Add(line)
+        End Sub
+
+        Public ReadOnly Property Total As Decimal
+            Get
+                Dim sum As Decimal = 0D
+                For Each line In _lines
+                    sum += line.Amount
+                Next
+                Return sum
+            End Get
+        End Property
+
+        Public Overrides Function Describe() As String
+            Return String.Format(CultureInfo.InvariantCulture, "invoice {0}: {1} line(s), total {2:N2}",
+                                 Id, _lines.Count, Total)
+        End Function
+    End Class
+End Namespace
+```
+
+What a C# reader trips on, all of it load-bearing:
+
+- **Properties** have a verbose `Get`/`Set` form, an auto-implemented form, and a declaration-time initialiser. There is no `init` accessor; `ReadOnly` plus a constructor is the closest thing.
+- **`Structure` versus `Class`** is value versus reference, and `Structure` cannot inherit. Every `Structure` gets a parameterless constructor you cannot remove, so all fields start zeroed.
+- **`Module`** is a sealed class of `Shared` members the compiler imports project-wide. `Module Program` with `Sub Main` is the console entry point; there are no top-level statements.
+- **`Select Case`** is the one construct VB does better than C# for readability — value lists, ranges, comparisons and type tests:
+
+- **`If()` is an operator, `IIf()` is a function.** `If(a, b)` is generic, short-circuits and returns a typed value. `Interaction.IIf(cond, a, b)` returns `Object`, evaluates *both* branches and boxes. Every `IIf` in a hot path is a cost and often a bug.
+- **XML literals are VB-only**: `Dim doc = <order id=<%= id %>><line sku="A-1"/></order>`, read back with `doc.@id` (attribute axis) and `doc.<line>` (child axis).
+- **`Like`** is a pattern operator (`*`, `?`, `#`, `[abc]`, `[!abc]`) whose case sensitivity follows `Option Compare`.
+- **`Handles` and `WithEvents`** wire events declaratively; `AddHandler` is the imperative form and the only one that works for objects created at runtime.
+- **`Nothing` is `default(T)`**: `0` for `Integer`, `False` for `Boolean`, a null reference otherwise. `IsNothing(someInteger)` is always `False`, and `If someDate = Nothing` never fires — use `Nullable(Of Date)` and `HasValue`.
+- **Type characters** (`Dim s$`, `Dim i%`) still parse and still mean `String`, `Integer`. Legacy; delete on sight.
 
 ## Project structure
 
-```
-Legacy.sln                     solution
-Legacy.vbproj                  legacy project: <TargetFrameworkVersion>, explicit <Compile Include> per file
-Legacy.Tool/
-  Legacy.Tool.vbproj           SDK-style: <TargetFramework>net10.0</TargetFramework>, <OptionStrict>On</OptionStrict>
+```text
+Legacy.sln                        solution
+Legacy.vbproj                     legacy project: <TargetFrameworkVersion>, <Compile Include> per file
+src/Legacy.Tool/
+  Legacy.Tool.vbproj              SDK-style: <TargetFramework>net10.0</TargetFramework>, <OptionStrict>On</OptionStrict>
   My Project/
-    AssemblyInfo.vb            assembly attributes
-    Settings.settings          My.Settings store — Windows-only, do not use in new code
-    Resources.resx             designer resources
-  Program.vb                   Module Program with Sub Main
-  Data/
-    OrderRepository.vb         Class with a Using block per connection
-  Forms/
-    MainForm.vb                partial Class; the designer file is generated
-    MainForm.Designer.vb       generated — never hand-edit, it is regenerated and your edit is lost
-tests/
-  Legacy.Tool.Tests/           MSTest or xUnit; <IsTestProject>true</IsTestProject>
-Directory.Build.props          Option Strict/Explicit/Compare/Infer for every project at once
+    AssemblyInfo.vb               legacy only; SDK-style generates it
+    Settings.settings             My.Settings store, Windows only, not for new code
+  Program.vb                      Module Program with Sub Main
+  Data/OrderRepository.vb         Class, one Using per connection, typed readers
+  Forms/MainForm.vb               partial Class; layout and behaviour live here
+  Forms/MainForm.Designer.vb      generated, never hand-edited
+tests/Legacy.Tool.Tests/          <IsTestProject>true</IsTestProject>
+Directory.Build.props             Option Strict/Explicit/Compare/Infer and analyzer severity, repo-wide
 ```
 
-Beginners hand-edit `.Designer.vb` files and lose the change at the next designer save; put layout code in the `.vb` partial and keep the designer file generated. They put `Option Strict On` at the top of one file and assume the project is safe, when the setting is a project property and every other file is still permissive. And they leave `My.Settings` and `My.Computer` calls in a library that is later ported to .NET 6+, where the `My` namespace does not exist.
+Four mistakes recur. Hand-editing `.Designer.vb` — the designer regenerates it on the next save and the edit vanishes. Putting `Option Strict On` at the top of one file and assuming the project is safe — it is a per-file statement *and* a project property, and the property is what new files inherit. Leaving `My.Settings`/`My.Computer` in a class library — the `My` namespace is generated for executables, is Windows-shaped and is largely absent on modern .NET.
 
 ## Toolchain
 
@@ -53,12 +138,13 @@ dotnet new sln -n Legacy && dotnet sln add src/Legacy.Tool/Legacy.Tool.vbproj
 dotnet add src/Legacy.Tool reference src/Legacy.Core
 dotnet add src/Legacy.Tool package Newtonsoft.Json
 
-# build — the safety switches, applied at the project level
+# build: the safety switches, applied at the project level
 dotnet build -c Release -warnaserror
 dotnet build -c Release /p:OptionStrict=On /p:OptionExplicit=On /p:OptionInfer=On /p:OptionCompare=Binary
-dotnet build -c Release -p:RemoveIntegerChecks=false      # keep overflow checks on (the default)
+dotnet build -c Release -p:RemoveIntegerChecks=false        # overflow checks stay on (the default)
+dotnet build -c Release -p:AnalysisLevel=latest-recommended -p:EnforceCodeStyleInBuild=true
 
-# legacy .NET Framework solution: use MSBuild from VS Build Tools on Windows
+# legacy .NET Framework solution: MSBuild from VS Build Tools on Windows
 dotnet msbuild Legacy.sln /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU"
 nuget restore Legacy.sln
 
@@ -66,22 +152,21 @@ nuget restore Legacy.sln
 dotnet run --project src/Legacy.Tool
 dotnet test -c Release --logger "console;verbosity=normal"
 dotnet test --filter "FullyQualifiedName~OrderRepositoryTests"
-dotnet test --collect:"XPlat Code Coverage"
+dotnet test --collect:"XPlat Code Coverage" --blame-hang-timeout 5m
 
-# lint / format / type-check (vbc runs inside dotnet build; it is the type checker)
+# lint, format, type-check: vbc runs inside dotnet build and is the type checker
 dotnet format
 dotnet format --verify-no-changes
 dotnet format analyzers --severity warn
-dotnet build -warnaserror -p:AnalysisLevel=latest-recommended
 dotnet list package --vulnerable --include-transitive
 dotnet list package --outdated
 
-# package / publish
+# package and publish
 dotnet pack src/Legacy.Core -c Release -o artifacts/nupkg
 dotnet publish src/Legacy.Tool -c Release -o artifacts/publish
 dotnet publish src/Legacy.Tool -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
 
-# debug / diagnose
+# diagnose
 dotnet tool install -g dotnet-counters dotnet-trace dotnet-dump dotnet-stack
 dotnet-counters monitor -p <pid> --counters System.Runtime
 dotnet-trace collect -p <pid> --profile cpu-sampling
@@ -89,128 +174,312 @@ dotnet-dump collect -p <pid>
 dotnet build-server shutdown
 ```
 
+The project file is where the language is configured:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+</Project>
+```
+
+Put those five properties in `Directory.Build.props` as well, so a file created tomorrow cannot be born permissive.
+
+## Common tasks, with code
+
+### A complete console program
+
+`Module Program`, `Function Main(args() As String) As Integer`, an explicit culture on every parse, `Using` on the reader, `ex.ToString()` in the handler.
+
+```vb
+Option Strict On
+Option Compare Binary
+Imports System
+Imports System.Globalization
+Imports System.IO
+Imports System.Text
+
+Module Program
+    Private Const MaxRows As Integer = 100000
+
+    Function Main(args() As String) As Integer
+        If args.Length <> 1 Then
+            Console.Error.WriteLine("usage: Legacy.Tool <file.csv>")
+            Return 2
+        End If
+
+        Dim path As String = Path.GetFullPath(args(0))
+        Dim total As Decimal = 0D
+        Dim rows As Integer = 0
+        Dim problems As New StringBuilder()
+
+        Try
+            Using reader As New StreamReader(path, Encoding.UTF8, detectEncodingFromByteOrderMarks:=True)
+                Dim line As String
+                Do While (line = reader.ReadLine()) IsNot Nothing
+                    rows += 1
+                    If rows > MaxRows Then Throw New InvalidDataException($"over {MaxRows} rows")
+                    Dim parts() As String = line.Split(","c)
+                    If parts.Length < 2 Then Continue Do
+                    Dim amount As Decimal
+                    If Not Decimal.TryParse(parts(1), NumberStyles.Number,
+                                            CultureInfo.InvariantCulture, amount) Then
+                        problems.AppendLine($"line {rows}: bad amount '{parts(1)}'")
+                        Continue Do
+                    End If
+                    total += amount
+                Loop
+            End Using
+        Catch ex As IOException
+            Console.Error.WriteLine(ex.ToString())
+            Return 1
+        End Try
+
+        Console.Out.WriteLine($"rows={rows} total={total.ToString("N2", CultureInfo.InvariantCulture)}")
+        If problems.Length > 0 Then Console.Error.Write(problems.ToString())
+        Return 0
+    End Function
+End Module
+```
+
+That listing is the review in miniature: `Decimal` for money, `TryParse` with an explicit culture instead of `CInt`/`CDbl`, and `ex.ToString()` rather than `ex.Message`.
+
+### An idiom, before and after
+
+```vb
+' before: compiles only under Option Strict Off; late-binds, boxes, and is off by one
+Function AverageOfTopRows(dt As DataTable, count As Integer) As Double
+    Dim total
+    For i = 0 To count
+        total = total + dt.Rows(i)("Amount")
+    Next
+    Return total / count
+End Function
+
+' after: typed, bounds-checked, null-safe, and Decimal
+Function AverageOfTopRows(dt As DataTable, count As Integer) As Decimal
+    If dt Is Nothing Then Throw New ArgumentNullException(NameOf(dt))
+    If count <= 0 OrElse count > dt.Rows.Count Then Throw New ArgumentOutOfRangeException(NameOf(count))
+    Dim total As Decimal = 0D
+    For i As Integer = 0 To count - 1
+        Dim row As DataRow = dt.Rows(i)
+        If row.IsNull("Amount") Then Continue For
+        total += row.Field(Of Decimal)("Amount")
+    Next
+    Return total / count
+End Function
+```
+
+`Field(Of T)` is the typed `DataRow` accessor: null-safe per column, no boxing, and a compile error when the column name is wrong. Parameterised SQL follows the same shape — `SqlParameter` with an explicit `SqlDbType`, typed getters (`reader.GetDecimal(1)`) rather than `CInt(reader("Total"))`, the reader closed inside a `Using` before the connection returns to the pool, and never a `DataReader` returned from a method.
+
+### A test
+
+```vb
+Imports Xunit
+
+Public Class OrderRepositoryTests
+    <Fact>
+    Public Sub LoadOrders_returns_empty_for_unknown_customer()
+        Assert.Empty(New FakeOrderRepository().LoadOrders(12345))
+    End Sub
+
+    <Theory>
+    <InlineData("1,000.00", 1000D)>
+    <InlineData("  12.5 ", 12.5D)>
+    Public Sub ParseAmount_accepts_invariant_number(input As String, expected As Decimal)
+        Dim actual As Decimal
+        Assert.True(Decimal.TryParse(input, Globalization.NumberStyles.Number,
+                                     Globalization.CultureInfo.InvariantCulture, actual))
+        Assert.Equal(expected, actual)
+    End Sub
+
+    <Fact>
+    Public Sub LoadOrders_wraps_sql_errors()
+        Dim repo = New FakeOrderRepository(failWith:=New DataException("boom"))
+        Dim ex = Assert.Throws(Of OrderLoadException)(Sub() repo.LoadOrders(1))
+        Assert.IsType(Of DataException)(ex.InnerException)
+    End Sub
+End Class
+```
+
 ## Idioms that matter
 
-- Set `Option Strict On`, `Option Explicit On`, `Option Infer On` and `Option Compare Binary` in `Directory.Build.props` (`<OptionStrict>On</OptionStrict>` etc.). The compiler default for `Option Strict` is Off, so an unconfigured project silently narrowing-converts and late-binds — the two largest defect sources in VB.
-- `Option Compare Binary`, never `Text`. `Text` makes `=` case-insensitive, which turns `If userName = storedUser Then` into an authentication bypass and makes `"a" = "A"` True.
-- `AndAlso`/`OrElse` for Boolean logic, `And`/`Or` only for bitwise integer work. `And` evaluates both operands, so the null-guard idiom `If x IsNot Nothing And x.Foo` dereferences `x` anyway.
-- `Is`/`IsNot` for reference identity, `Equals`/`=` for value equality. Under `Option Strict Off`, `=` on two `Object` variables compiles and quietly does reference comparison, which is almost never what was meant.
-- `CInt` rounds to even (banker's rounding): `CInt(2.5)` is 2 and `CInt(3.5)` is 4. `Int`/`Fix` truncate toward negative/zero. `Math.Round(x, MidpointRounding.AwayFromZero)` when you want schoolbook rounding. Pick deliberately and say which in the code.
-- Know the operators that are not what a C-family reader expects: `\` is integer division, `/` is floating division, `Mod` is remainder, and `^` is exponentiation — XOR is `Xor`. `2 ^ 10` is 1024, not 8.
-- `Nothing` means `default(T)`: `null` for a reference type but `0`/`False`/the zeroed struct for a value type. `IsNothing(someInteger)` is always `False`; use `= 0` or a `Nullable(Of Integer)`.
-- Strings: use the .NET `Substring`/`IndexOf` (0-based). The VB runtime `Mid`/`InStr`/`Len`/`Right` helpers mix 1-based start positions with 0-based .NET semantics, and `Mid(s, i, n) = "xy"` is a statement that mutates in place — a construct with no C# equivalent and a reliable source of off-by-one bugs.
-- `Using` for every `IDisposable`, `SyncLock` on a private object field for monitors, `Try`/`Catch`/`Finally` with `Catch ex As SqlException When ex.Number = 2627` filters. Never `On Error Resume Next` in new code.
-- Value semantics bite in two places: `ByVal` is the default and is what you want, while `ByRef` lets the callee reassign the caller's variable; and a `Structure` is copied on assignment, so mutating one obtained from a `List(Of T)` indexer mutates a copy. Keep `ByRef` only where the original contract needs it, make small structs `ReadOnly`, and prefer `Class` for anything with mutable state.
-- `Select Case` supports ranges (`Case 1 To 10`) and comparisons (`Case Is > 5`), has no fallthrough, and needs `Case Else` to be exhaustive. Use it instead of long `ElseIf` chains on one variable.
-- Identifier case does not matter: `orderId` and `OrderID` are the same variable, and you cannot declare two locals differing only in case. Wire names (JSON, XML) are controlled by attributes, not by identifier casing — always set them explicitly.
+- **`Option Strict On`, `Option Explicit On`, `Option Infer On`, `Option Compare Binary` in `Directory.Build.props`.** Not for codegen — the IL barely changes — but because every late-bound call site and silent narrowing conversion becomes a compile error visible in a diff.
+- **`AndAlso`/`OrElse` for Boolean logic; `And`/`Or` only for bitwise integer work.** `And` evaluates both operands, so `If x IsNot Nothing And x.Foo` dereferences `x` anyway. This is the most common `NullReferenceException` in VB.
+- **`Is`/`IsNot` for reference identity, `Equals`/`=` for value equality.** Under `Option Strict Off`, `=` on two `Object` variables compiles and quietly does reference comparison.
+- **`CInt` rounds to even.** `CInt(2.5)` is 2 and `CInt(3.5)` is 4. `Int()` truncates toward negative infinity, `Fix()` toward zero. For schoolbook rounding say `Math.Round(x, MidpointRounding.AwayFromZero)`; for truncation say `Math.Truncate`.
+- **The operators are not the C-family ones.** `\` is integer division, `/` is floating division even on two `Integer`s (`10 / 4` is 2.5), `Mod` is remainder, `^` is exponentiation, `Xor` is XOR. `2 ^ 10` is 1024.
+- **Culture is explicit or it is a bug.** `CInt("1,234")`, `CDbl("1.5")` and `CStr(1.5)` all go through `CurrentCulture`: `1234` under en-US, `1.234` under de-DE, and `CStr` produces `"1,5"`. Parse with `TryParse(..., CultureInfo.InvariantCulture, ...)`, format with an explicit culture.
+- **Strings: `Substring`/`IndexOf` (0-based) or `Mid`/`InStr` (1-based) — one per file.** Mixing them is an off-by-one generator. `Mid(s, 1, 2) = "xy"` is a *statement* that mutates `s`; it has no C# equivalent and no place in new code.
+- **`Using` for every `IDisposable`, `SyncLock` on a private object field, `Catch ex As SqlException When ex.Number = 2627` filters.** `On Error Resume Next` is error concealment: the next statement runs on garbage state and `Err` is cleared by the next success.
+- **`ByVal` is the default and is what you want.** `ByRef` lets the callee reassign the caller's variable. And a `Structure` is copied on assignment, so `list(0).Field = x` does not compile and `Dim s = list(0) : s.Field = x` mutates the copy. Use `Class` for mutable state.
+- **Arrays are `0 To n-1`, but `Dim a(10)` declares eleven elements.** The declaration takes the upper bound. `ReDim` without `Preserve` zeroes the array, and `Preserve` only works on the last dimension.
+- **`Select Case` for anything dispatching on one variable.** Ranges, comparisons, lists and `Case TypeOf o Is String` turn a 40-line `ElseIf` chain into a table a reviewer can check. No fallthrough; `Case Else` is what makes it exhaustive.
+- **Identifier case does not matter, wire names do.** Set `<JsonProperty("order_id")>`, `<XmlElement("order-id")>`, `Field(Of T)("AMOUNT")` explicitly; never rely on a serialiser's default casing.
+- **`If(x, fallback)` and `?.` for null handling.** `If(value, 0)` is typed and short-circuits; `value?.Trim()?.Length` chains safely.
+- **`Debug.Assert` for invariants, `Throw` for contracts — never both for the same condition.** `Debug.Assert` disappears in Release, so anything that must hold in production has to be a real check.
+
+## Testing and CI
+
+xUnit, NUnit and MSTest all have VB templates and near-identical assertion APIs; pick what the org already uses. xUnit is the default for new code: class isolation, no `[SetUp]` inheritance trap, and `Assert.Throws(Of T)` reads cleanly in VB lambdas.
+
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest        # ubuntu-latest works for SDK-style projects only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release -warnaserror --no-restore
+      - run: dotnet format --verify-no-changes --no-restore
+      - run: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx"
+      - run: dotnet list package --vulnerable --include-transitive
+```
+
+Notes that save an afternoon each. `--locked-mode` needs a committed `packages.lock.json` (`<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>`), otherwise a floating version changes the build between runs. `dotnet format --verify-no-changes` fails on day one in a legacy solution with hundreds of whitespace diffs — run it once, commit whitespace-only, add the SHA to `.git-blame-ignore-revs`, then gate on it. A test project referencing WinForms needs `net10.0-windows` and will not run on Linux, so put testable logic in a `net10.0` class library.
 
 ## Top defects
 
 | Defect | How it shows up | Fix |
 |---|---|---|
-| `Option Strict Off` implicit narrowing conversion | `Double` silently truncated to `Integer`, an `Object` converted at runtime, wrong totals with no error | `<OptionStrict>On</OptionStrict>` project-wide; convert with `CInt`/`Convert.ToInt32` explicitly |
-| `Option Compare Text` | `"Admin" = "admin"` is True; a username, role or path comparison is case-insensitive | `Option Compare Binary`; `String.Equals(a, b, StringComparison.Ordinal)` |
-| Late binding on an `Object` variable | `MissingMemberException`/`InvalidCastException` only in production, on one code path | Type the variable; `DirectCast`/`TryCast` with an explicit `Is Nothing` check |
-| `On Error Resume Next` | The next statement runs on garbage state; `Err` cleared by the next success, so the failure never surfaces | `Try`/`Catch` with logging; remove `On Error` entirely |
+| `Option Strict Off` implicit narrowing | A `Double` silently truncated to `Integer`, an `Object` converted at runtime, wrong totals with no error | `<OptionStrict>On</OptionStrict>` project-wide; convert with `CInt`/`Convert.ToInt32` explicitly |
+| `Option Compare Text` | `"Admin" = "admin"` is `True`; a role, username or path comparison is case-insensitive | `Option Compare Binary`; `String.Equals(a, b, StringComparison.Ordinal)` |
+| Late binding on an `Object` | `MissingMemberException`/`InvalidCastException` only in production, on one code path | Type the variable; `DirectCast`/`TryCast` plus a `Nothing` check |
+| `On Error Resume Next` | The next statement runs on garbage state; `Err` is cleared by the next success | `Try`/`Catch` with logging; delete `On Error` |
 | `And`/`Or` on Booleans | `NullReferenceException` on `If x IsNot Nothing And x.Foo` | `AndAlso`/`OrElse` |
-| `Nothing` vs `DBNull` | `InvalidCastException`/`NullReferenceException` reading an empty column; `IsNothing` on a `DBNull` is False | `IsDBNull(value)` first, then `IsNothing`; use `Nullable(Of T)` or `DBNull.Value` explicitly |
-| `CInt` banker's rounding where truncation was meant | Amounts round the "wrong" way at .5, off-by-one in pagination and tax | `Math.Truncate`, `Int()`, or `Math.Round(x, MidpointRounding.AwayFromZero)` |
-| `^` assumed to be XOR | A bitmask or hash computed as an exponent — huge numbers or overflow | `Xor` for bitwise, `Math.Pow` for exponentiation |
-| `ReDim` without `Preserve` | Array contents silently zeroed | `ReDim Preserve` (last dimension only) or use `List(Of T)` |
-| `ByRef` parameter reassigned in the callee | Caller's variable changes after a call that looked like a pure function | `ByVal` by default; return a value instead |
-| `Structure` mutated through a copy | `list(0).Field = x` fails to compile, or a local copy is changed and the original is not | `ReadOnly Structure`, or use a `Class` |
-| `Return` inside `Finally` | The exception is swallowed and the method returns normally | Never `Return`/`Exit Sub` from `Finally`; put cleanup only there |
-| `Date.Now` / `Now` for instants | Timezone drift, DST bugs, tests that fail after 23:00 | `DateTimeOffset.UtcNow`; inject a clock for testability |
-| `Double`/`Single` for money | Cent-level drift, failed reconciliation against the ledger | `Decimal` with an explicit rounding mode |
-| `&` concatenation in a loop | Quadratic time and gen-0 GC pressure on large exports | `StringBuilder`, or `String.Join` |
-| `My.Settings` / `My.Computer` / `Interaction.MsgBox` in a library | Cannot port to .NET 6+; blocks in a service; secrets in a user-profile file | Configuration + `ILogger`; keep `My` in the WinForms UI project only |
-| Unclosed `SqlConnection`/`DataReader` | Connection-pool exhaustion, `Timeout expired ... pool` under load | `Using` for both, and never return a `DataReader` from a method |
-
-## Debugging
-
-Attach with Visual Studio (Debug > Attach to Process) — Edit and Continue works for VB on .NET Framework and is the fastest loop for a form or a business rule; on modern .NET it is limited, so expect to restart. VS Code attaches through C# Dev Kit with `"type": "coreclr"`. Because VB's `Debug`/`Trace` classes are the idiomatic logging of the ecosystem, `Debug.WriteLine` and `Trace.WriteLine` output goes to the Output window and to any configured `TraceListener`, which is often the only instrumentation a legacy app has.
-
-What a stack trace tells you: read the innermost frame in your assembly, not the outermost. VB reports exceptions with `ex.ToString()`, which concatenates the message, the stack and every `InnerException` — always log `ex.ToString()`, never `ex.Message`, or you lose the cause. A `TargetInvocationException` or `RuntimeBinderException` means the failure is one frame down in reflection or late binding, so unwrap `InnerException` first.
-
-```bash
-dotnet run --project src/Legacy.Tool        # then attach, or start with F5 under the debugger
-dotnet build -warnaserror -p:OptionStrict=On -p:AnalysisLevel=latest-recommended
-dotnet-stack report -p <pid>                # every managed thread's stack, no dump needed
-dotnet-dump collect -p <pid>                # then: clrstack, dumpheap -stat, pe -nested
-dotnet-counters monitor -p <pid> --counters System.Runtime
-dotnet-trace collect -p <pid> --profile cpu-sampling
-```
-
-Three tells that identify the usual culprit:
-
-1. The exception is `InvalidCastException` or `MissingMemberException` and there is no cast in the source line — it is late binding or an implicit conversion on a `Object`/`DataRow`/COM value, and `Option Strict On` will point at the exact line.
-2. A value is "sometimes wrong, never an error" — narrowing conversion, `CInt` rounding, or `Option Compare Text` matching something it should not. No stack trace exists because nothing failed; audit conversions and comparisons, not control flow.
-3. `System.Runtime.InteropServices.COMException` or `TargetInvocationException` in the stack — the failure is in the COM server or the reflected call, so check the bitness (x86 vs x64) and the registration, not your VB code.
+| `Nothing` versus `DBNull` | `InvalidCastException` reading an empty column; `IsNothing(reader("x"))` is `False` for `DBNull` | `IsDBNull` first, then `IsNothing`; `Field(Of T)` or `Nullable(Of T)` |
+| Culture-dependent conversion | Parses on the developer's machine, fails in a German locale; `"1,5"` versus `"1.5"` | `TryParse` with `InvariantCulture`; explicit format strings |
+| `CInt` banker's rounding | Money rounds the "wrong" way at .5; off-by-one in pagination and tax | `Math.Truncate`, `Int()`, or `Math.Round` with `AwayFromZero` |
+| `ByRef` parameter reassigned in the callee | The caller's variable changes after a call that looked pure | `ByVal` by default; return a value |
+| `Structure` mutated through a copy | `list(0).Field = x` does not compile; a local copy changes and the original does not | `Class` for mutable state; keep `Structure` immutable |
+| `Double`/`Single` for money | Cent-level drift; failed reconciliation against the ledger | `Decimal` with an explicit rounding mode |
+| `My.Settings`/`My.Computer` in a library | Cannot port to modern .NET; blocks in a service; secrets in a user-profile file | Configuration + `ILogger`; keep `My` in the WinForms project |
+| Unclosed `SqlConnection`/`DataReader` | Pool exhaustion: `Timeout expired ... obtaining a connection from the pool` | `Using` for both; never return a reader |
 
 ## Error decoder
 
 | Message | What it means | What to do |
 |---|---|---|
 | `BC30512: Option Strict On disallows implicit conversions from 'Double' to 'Integer'.` | A narrowing conversion with no explicit cast | `CInt`/`Convert.ToInt32`/`Math.Round`, and decide the rounding mode |
-| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast` then call it |
-| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check the `Imports`, then the access modifier; VB is case-insensitive, so it is not a casing problem |
-| `BC30311: Value of type 'X' cannot be converted to 'Y'.` | No conversion exists at all (not merely narrowing) | Convert explicitly, or fix the declared type |
-| `BC30002: Type 'X' is not defined.` | Missing reference/`Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
-| `BC42104: Variable 'x' is used before it has been assigned a value. A null reference exception could result at runtime.` | A local read on a path where it was never assigned | Assign at declaration; this is a warning, so it survives `-warnaserror` only if you promote it |
-| `BC30616: Variable 'x' hides a variable in an enclosing block.` | Shadowing, common after a merge | Rename; `Shadows` is for members, not locals |
-| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check the package version actually restored |
-| `BC30516: Overload resolution failed because no accessible 'X' accepts this number of arguments.` | Wrong arity, or `Optional`/`ParamArray` mismatch | Check the signature; use named arguments to disambiguate |
-| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed (implicit conversion or `CInt`) | `Integer.TryParse` and handle the failure |
-| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.` and `If(x, fallback)`; enable `Option Strict` |
-| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable; the compiler then catches it |
-| `System.InvalidOperationException: Timeout expired. The timeout period elapsed ... obtaining a connection from the pool` | Connections or readers leaked | `Using` for `SqlConnection` and `SqlDataReader`; check for a returned open reader |
-| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | COM component not registered, or bitness mismatch (x86 vs x64) | Register the component, or set `<PlatformTarget>` to match it |
+| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast`, then call it |
+| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check `Imports`, then the access modifier. VB is case-insensitive, so it is never casing |
+| `BC30002: Type 'X' is not defined.` | Missing reference or `Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
+| `BC42104: Variable 'x' is used before it has been assigned a value.` | A local read on a path where it was never assigned | Assign at declaration; it is a warning, so it only fails the build if promoted |
+| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check which package version restored |
+| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed, implicit or `CInt` | `Integer.TryParse` and handle the failure |
+| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.`; `If(x, fallback)`; `Option Strict On` |
+| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable so the compiler catches it |
+| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | A COM component is unregistered, or the bitness is wrong | Register it, or set `<PlatformTarget>` to match |
+
+## Debugging
+
+Attach with Visual Studio (Debug > Attach to Process). Edit and Continue works for VB on .NET Framework and is the fastest loop for a form or a business rule; on modern .NET it is more limited, so expect to restart. VS Code attaches through `vsdbg` with `"type": "coreclr"`, but there is no VB language service, so you get debugging and no IntelliSense.
+
+Read the innermost frame that is in your assembly, not the outermost. `ex.ToString()` concatenates the message, the stack and every `InnerException`, which is why you log it and never `ex.Message`. A `TargetInvocationException` or `RuntimeBinderException` means the failure is one frame down in reflection or late binding — unwrap `InnerException` first.
+
+```bash
+dotnet run --project src/Legacy.Tool
+dotnet-stack report -p <pid>          # every managed thread's stack, no dump needed
+dotnet-dump collect -p <pid>          # then: clrstack -a, dumpheap -stat, pe, dumpasync
+dotnet-counters monitor -p <pid> --counters System.Runtime
+dotnet-trace collect -p <pid> --profile cpu-sampling
+```
+
+Three tells:
+
+1. **`InvalidCastException`/`MissingMemberException` with no cast on the source line** — late binding or an implicit conversion on an `Object`, `DataRow` or COM value. Turn on `Option Strict On` and the compiler points at the line.
+2. **A value that is "sometimes wrong, never an error"** — nothing threw, so there is no stack trace. Audit conversions, comparisons and cultures, not control flow.
+3. **`COMException`/`TargetInvocationException` in the stack** — the failure is in the COM server or the reflected call. Check bitness (x86 versus x64), registration and the interop assembly version.
 
 ## Performance
 
-Cost concentrates in four places in VB code: late binding and reflection on hot paths (every `Object` member call goes through the binder), `&` string concatenation in loops, `ArrayList`/untyped `DataTable` access instead of `List(Of T)` and typed readers, and leaked connections or `DataReader`s that serialise the whole request behind pool waits. Measure first with `dotnet-counters monitor` for CPU, GC and thread-pool queue length, then `dotnet-trace --profile cpu-sampling`; on .NET Framework use PerfView and VS Diagnostic Tools instead.
+Cost concentrates in five places: late binding and reflection on hot paths (every `Object` member call goes through the binder), `&` concatenation in loops, untyped `ArrayList`/`DataTable` access instead of `List(Of T)` and typed readers, leaked connections or readers that serialise requests behind pool waits, and the `Microsoft.VisualBasic` runtime helpers (`Strings.*`, `Like`, `IIf`, `My.*`) which appear as `Microsoft.VisualBasic.CompilerServices` frames.
 
-Wins in the order they usually pay:
+Measure first: `dotnet-counters monitor -p <pid> --counters System.Runtime` for CPU, GC heap and thread-pool queue length, then `dotnet-trace collect --profile cpu-sampling` and open the `.nettrace` in Visual Studio or convert it with `--format speedscope`. On .NET Framework, use PerfView.
 
-1. Turn on `Option Strict On`. Not for codegen — it does not meaningfully change the IL — but because it forces the late-binding call sites into the open, and those are the actual cost.
-2. Remove late binding and reflection from hot paths: type the variables, cache `PropertyInfo`/`MethodInfo` lookups, avoid `CallByName` and `Object`-typed collections.
-3. Fix connection and reader lifetime with `Using`. A leaked `DataReader` blocks the connection for the pool timeout, which looks like a slow query and is not one.
-4. Replace `&` concatenation in loops with `StringBuilder` or `String.Join`; large exports and report builders are where this bites.
-5. Move `ArrayList`/`Hashtable`/untyped `DataSet` access to `List(Of T)`, `Dictionary(Of TKey, TValue)` and typed readers — unboxing and `DirectCast` per element add up over 100k rows.
-6. Batch database work: one set-based query instead of a query per row, and `CommandBehavior.SequentialAccess` for large blobs.
-7. On .NET, use `Span(Of T)`/`ReadOnlySpan(Of Char)` only where VB supports it, and push genuinely allocation-critical code into a small C# library — VB cannot express ref returns or `stackalloc`.
-8. Enable Server GC for multi-core services on modern .NET, and `gcServer` in `app.config` for .NET Framework.
+Wins, in the order they usually pay:
 
-The optimisation that is a waste of time: rewriting hot loops to "avoid function calls" or converting `List(Of T)` to arrays for speed. The JIT inlines small VB methods regardless of language, and the measured difference on real workloads is inside the noise — while the rewrite costs readability in a codebase that is already hard to change. Fix the late binding and the connection lifetime first; they are worth orders of magnitude more.
+1. **Turn on `Option Strict On`** — not for codegen but to force late-binding call sites into the open, which is where the cost is.
+2. **Remove late binding and reflection from hot paths**: type the variables, cache `PropertyInfo`/`MethodInfo`, drop `CallByName` and `Object`-typed collections.
+3. **Fix connection and reader lifetime with `Using`.** A leaked `DataReader` blocks the connection for the pool timeout and presents as a slow query.
+4. **Replace `&` in loops with `StringBuilder` or `String.Join`.** Report builders and CSV exports are where this bites.
+5. **Move `ArrayList`/`Hashtable`/untyped `DataSet` to `List(Of T)` and typed readers.** Unboxing adds up over 100k rows.
+6. **Use `Span(Of T)` only where VB supports it**, and push allocation-critical code into a small C# library. VB cannot express `ref` returns, `stackalloc` or `ref struct`.
+
+The optimisation that is a waste of time: rewriting hot loops to "avoid function calls", or converting `List(Of T)` to arrays. The JIT inlines small VB methods regardless of language and the difference is inside the noise. The one genuine exception is `IIf` in a million-iteration loop: it boxes and evaluates both branches, and `If()` is worth the diff.
 
 ## Security
 
-- **`Option Compare Text` as an authentication primitive.** Case-insensitive `=` on a username, role or token check means `"Admin"` matches `"admin"` and a token comparison ignores case, shrinking the search space. Fix: `Option Compare Binary` project-wide and `String.Equals(a, b, StringComparison.Ordinal)` for credentials and tokens, `OrdinalIgnoreCase` only where case truly does not matter.
-- **SQL injection by concatenation.** `"SELECT * FROM Users WHERE Name = '" & txtName.Text & "'"` is the default shape of VB data code and is directly injectable. Fix: `SqlParameter`/`OleDbParameter` with typed parameters, or a stored procedure with parameters; never build a command from a string.
-- **`On Error Resume Next` swallowing authorization failures.** An error in a permission check leaves the code path continuing with whatever state it had. Fix: delete `On Error` entirely; let exceptions propagate to a handler that logs and fails closed.
-- **Secrets in `My.Settings` and `app.config`.** Connection strings and API keys end up plaintext in the user profile or in the repo. Fix: Windows Credential Manager or a vault for the secret, environment variables/configuration providers for the connection string, and `aspnet_regiis`/protected configuration only as a legacy stopgap.
-- **Weak crypto inherited from VB6-era code.** `DES`, `RC2`, `MD5`, `Rnd()`/`Randomize` for tokens or salts. `Rnd` is a global, time-seeded PRNG shared process-wide. Fix: `Aes`, `SHA256`, `RandomNumberGenerator.GetBytes`, and `Rfc2898DeriveBytes.Pbkdf2` for password hashing.
-- **`Shell`/`Interaction.Shell`/`Process.Start` with user input.** Command injection, and with `UseShellExecute = True` an arbitrary file association executes. Fix: `ProcessStartInfo` with `UseShellExecute = False`, an argument list, and a validated absolute executable path.
-- **COM and late-bound automation.** `CreateObject("...")` instantiates whatever the registry maps that ProgID to, and runs with the app's identity. Fix: reference the interop assembly, use `DirectCast`, and never build a ProgID from input.
-- **XXE through `XmlDocument.Load`/`DataSet.ReadXml`.** Both resolve external entities by default in older configurations. Fix: `XmlReaderSettings` with `DtdProcessing = DtdProcessing.Prohibit` and `XmlResolver = Nothing`, and do not use `DataSet.ReadXml` on untrusted input.
+- **`Option Compare Text` as an authentication primitive.** Case-insensitive `=` on a username, role or token check means `"Admin"` matches `"admin"` and a hex token comparison ignores case, halving the search space per character. Fix: `Option Compare Binary` plus `String.Equals(a, b, StringComparison.Ordinal)` for credentials and tokens.
+- **SQL injection by concatenation.** `"SELECT * FROM Users WHERE Name = '" & txtName.Text & "'"` is the default shape of VB data code. Fix: `SqlParameter` with typed parameters. Never build a command from a string, including a `CommandText` assigned at startup from config.
+- **`On Error Resume Next` swallowing authorisation failures.** An error in a permission check leaves execution continuing with whatever state it had. Fix: delete `On Error`; let exceptions reach a handler that logs and fails closed.
+- **Secrets in `My.Settings` and `app.config`.** Connection strings and keys end up plaintext in the user profile or committed. Fix: Credential Manager or a vault for the secret, a configuration provider for the connection string, protected configuration only as a legacy stopgap.
+- **Weak crypto inherited from VB6-era code.** `DES`, `RC2`, `MD5`, `Rnd()`/`Randomize` for tokens or salts — `Rnd` is a process-wide, time-seeded PRNG shared by every caller. Fix: `Aes`, `SHA256`, `RandomNumberGenerator.GetBytes`, `Rfc2898DeriveBytes.Pbkdf2` or a vetted Argon2/bcrypt package for passwords.
+- **`Shell`, `Interaction.Shell`, `Process.Start` with user input.** Command injection; with `UseShellExecute = True` an arbitrary file association executes. Fix: `ProcessStartInfo` with `UseShellExecute = False`, an argument list, and a validated absolute path.
+- **COM and late-bound automation.** `CreateObject("...")` instantiates whatever the registry maps that ProgID to, with the app's identity. Fix: reference the interop assembly, use `DirectCast`, never build a ProgID from input.
+- **XXE through `XmlDocument.Load` and `DataSet.ReadXml`.** Both resolve external entities in older configurations. Fix: `XmlReaderSettings` with `DtdProcessing = DtdProcessing.Prohibit` and `XmlResolver = Nothing`; do not call `DataSet.ReadXml` on untrusted input.
+
+## Interop and FFI
+
+**Same-runtime C#.** Both languages emit IL into the same assembly set, so a mixed solution needs no marshalling. Practical rules: keep the public surface in C# if outsiders will read it (docs and samples are C#-only); use `<assembly: InternalsVisibleTo("Legacy.Tool.Tests")>` for test access; a custom C# indexer is the property `Item` in VB.
+
+**P/Invoke.** VB has the classic `Declare` statement and the attribute form:
+
+```vb
+Imports System.Runtime.InteropServices
+
+Public Module NativeMethods
+    <DllImport("kernel32.dll", CharSet:=CharSet.Unicode, SetLastError:=True)>
+    Friend Function GetComputerNameW(<Out> buffer As StringBuilder, ByRef size As Integer) As Boolean
+    End Function
+
+    <DllImport("libc", EntryPoint:="getpid", SetLastError:=True)>
+    Friend Function GetPid() As Integer
+    End Function
+End Module
+```
+
+Rules that prevent the usual crashes: declare the exact width (`Integer` for `int`, `Long` for `long`/pointer-sized, `IntPtr` for handles); mark output buffers `<Out>`; use `StringBuilder` for `wchar_t*` out-buffers and `String` for `const wchar_t*` in-parameters; set `SetLastError:=True` and read `Marshal.GetLastWin32Error()` immediately; and pin any buffer passed as a raw pointer with `GCHandle.Alloc(buf, GCHandleType.Pinned)` inside a `Try`/`Finally`. `<MarshalAs(UnmanagedType.U1)>` is required when the native side has a one-byte `bool`, because VB `Boolean` marshals as a 4-byte `BOOL`.
+
+**COM.** Three levels, ascending pain: a generated interop assembly (`<ComImport>`, `DirectCast`, no late binding); `CreateObject`/`GetObject` late binding (needs `Option Strict Off`, fails at runtime, unverifiable); and `IDispatch` by hand with `Type.GetTypeFromProgID`. Office automation belongs at level one and in a separate process at all times — an out-of-process `Excel.Application` that hangs takes your service with it.
 
 ## Review checklist
 
-1. Does the project file (or `Directory.Build.props`) set `OptionStrict`, `OptionExplicit`, `OptionInfer` and `OptionCompare` — and does the build pass with `-warnaserror`?
+1. Does the project file or `Directory.Build.props` set `OptionStrict`, `OptionExplicit`, `OptionInfer` and `OptionCompare`, and does the build pass with `-warnaserror`?
 2. Any `On Error` statement, or a `Catch` block that neither logs nor rethrows?
-3. `AndAlso`/`OrElse` throughout, with `And`/`Or` only where operands are integers?
-4. Every narrowing conversion explicit, with a stated rounding mode; no `CInt` on a computed amount?
-5. Every `IDisposable` in a `Using`, including `SqlDataReader`, and no reader returned from a method?
-6. `Decimal` for money, `DateTimeOffset.UtcNow` for time, and no `Date.Now`/`Now`?
-7. No new late binding: every variable is typed and every `Object` is `DirectCast`/`TryCast`-ed with a `Nothing` check?
-8. String indexing consistent — `Substring`/`IndexOf`, no mixing in `Mid`/`InStr`, and no `Mid(...) = ...` assignment statements?
-9. `Is`/`IsNot` for reference comparison, `Equals`/`=` for values, and `IsDBNull` before reading any column?
-10. No `Return`/`Exit Sub` inside a `Finally`, and no assignment to a `ByRef` parameter that the caller did not expect?
-11. No `My.Settings`/`My.Computer`/`Interaction.*` in anything outside the WinForms project?
-12. `dotnet list package --vulnerable --include-transitive` clean, and no new package that only a legacy `packages.config` pins?
+3. `AndAlso`/`OrElse` throughout, with `And`/`Or` only on integers?
+4. Every narrowing conversion explicit with a stated rounding mode; no `CInt` on a computed amount?
+5. Every parse and format call names a culture, and money is `Decimal`?
+6. Every `IDisposable` in a `Using`, including `SqlDataReader`, and no reader returned from a method?
+7. `DateTimeOffset.UtcNow` for instants, no `Date.Now`/`Now`, and time injected for testability?
+8. No new late binding: every variable typed, every `Object` cast with `DirectCast`/`TryCast` and checked for `Nothing`?
+9. String indexing consistent — `Substring`/`IndexOf`, no `Mid`/`InStr` mixing, no `Mid(...) = ...` statements?
+10. `Is`/`IsNot` for reference comparison, `Equals`/`=` for values, and `IsDBNull`/`Field(Of T)` before reading a column?
+11. No `Return`/`Exit Sub` inside a `Finally`; no assignment to a `ByRef` parameter the caller did not expect?
+12. No `My.Settings`/`My.Computer`/`Interaction.*` outside the WinForms project?
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
-
-- [https://learn.microsoft.com/en-us/dotnet/visual-basic/](https://learn.microsoft.com/en-us/dotnet/visual-basic/)
+- [Visual Basic documentation](https://learn.microsoft.com/en-us/dotnet/visual-basic/)
+- [Annotated Visual Basic language strategy](https://learn.microsoft.com/en-us/dotnet/visual-basic/getting-started/strategy)
+- [Visual Basic language reference](https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/)
+- [Visual Basic command-line compiler options](https://learn.microsoft.com/en-us/dotnet/visual-basic/reference/command-line-compiler/)
+- [Overview of .NET source code analysis](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/overview)
+- [.NET releases, patches and support](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)

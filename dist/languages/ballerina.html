@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ballerina · Polyglotarium</title>
-<meta name="description" content="Ballerina reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Ballerina reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Ballerina · Polyglotarium">
-<meta property="og:description" content="Ballerina reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Ballerina reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,78 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Ballerina</span></nav>
   <h1>Ballerina</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/ballerina.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ballerina.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">16 sections · <code>references/languages/ballerina.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ballerina.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Statically typed, structural for records and nominal for objects; network-first (services, resource methods, workers, strands); <code>error</code> is a value, not an exception</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JVM — <code>bal build</code> emits an uber-JAR in <code>target/bin/</code>; <code>bal build --graalvm</code> emits a native image</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>bal</code> CLI + Ballerina Central; identity and versions in <code>Ballerina.toml</code>, resolved graph locked in <code>Dependencies.toml</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>bal test</code> (Testerina); <code>@test:Config {}</code> functions under a module&#x27;s <code>tests/</code> directory</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>bal scan</code> — experimental static analyser installed with <code>bal tool pull scan</code>, configured by <code>Scan.toml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>bal format</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>bal run --debug &lt;port&gt;</code> (JDWP) attached from the Ballerina VS Code extension, or any JDWP client</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>bal profile</code> — experimental; writes a flame graph to <code>target/bin/ProfilerOutput.html</code></p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Statically typed; structural for records, nominal for objects; network-first (services, resource methods, workers, strands); <code>error</code> is a value, not an exception</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JVM — <code>bal build</code> emits an uber-JAR in <code>target/bin/</code>; <code>bal build --graalvm</code> emits a native image</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>bal</code> CLI plus Ballerina Central; identity and versions in <code>Ballerina.toml</code>, resolved graph locked in <code>Dependencies.toml</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>bal test</code> (Testerina); <code>@test:Config {}</code> functions under a module&#x27;s <code>tests/</code> directory</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>bal scan</code> — experimental static analyser installed with <code>bal tool pull scan</code>, configured by <code>Scan.toml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>bal format</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>bal run --debug 5005</code> (JDWP), attached from the Ballerina VS Code extension or any JDWP client</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>bal profile</code> — experimental; writes a flame graph to <code>target/bin/ProfilerOutput.html</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Swan Lake update releases roughly twice a year (2201.13 announced 11 November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18)</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Integration and iPaaS work: HTTP/REST and GraphQL services, connectors to SaaS and legacy systems, EDI and FHIR healthcare interfaces, event-driven glue, API gateways</p></strong></div><div class="poster-cell"><span>Memory model</span><strong><p>JVM-managed heap, no user-visible pointers; <code>readonly</code> marks a value deeply immutable and the compiler enforces it</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Strands, cooperatively multitasked onto a thread pool; <code>start</code>/<code>wait</code>, named <code>worker</code>s, <code>isolated</code> + <code>lock</code> for shared state</p></strong></div><div class="poster-cell"><span>Error model</span><strong><p>Typed returns: fallible functions return <code>T\|error</code>, <code>check</code> propagates, <code>panic</code> is for bugs only — there is no <code>try</code>/<code>catch</code></p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Ballerina is a statically typed language whose type system is structural for records and nominal for objects, with <code>json</code>, <code>xml</code>, <code>table</code> and <code>map&lt;&gt;</code> as first-class types and a closed/open record distinction that decides whether unknown fields are rejected or tolerated. Memory is JVM-managed: values are ordinary heap objects with no user-visible pointers, and <code>readonly</code> marks a value as deeply immutable with the compiler enforcing it. Concurrency is built into the language: code runs on strands, strands are cooperatively multitasked on threads, <code>start</code>/<code>wait</code> and named <code>worker</code>s create them, and the <code>isolated</code> qualifier is what lets the compiler prove a function touches no shared mutable state — a resource method it cannot prove safe is serialized rather than parallelised, so missing isolation costs throughput, not correctness. Failure is modelled as a typed return: a fallible function returns <code>error?</code>, <code>check</code> propagates, and there is no <code>try</code>/<code>catch</code>. It is compiled by <code>bal</code> to a JVM JAR (or a GraalVM native image) and today is used mostly for integration work — HTTP/REST and GraphQL services, connectors, EDI and FHIR health integrations, and event-driven glue between systems, where the hard part is the network contract rather than the syntax.</p>
+<p>Ballerina is a statically typed language whose type system is structural for records and nominal for objects, with <code>json</code>, <code>xml</code>, <code>table</code> and <code>map&lt;&gt;</code> as first-class types and a closed/open record distinction that decides whether unknown fields are rejected or tolerated. Memory is JVM-managed: values are ordinary heap objects with no user-visible pointers, and <code>readonly</code> marks a value as deeply immutable with the compiler enforcing it.</p>
+<p>Concurrency is built into the language rather than bolted on. Code runs on strands, strands are cooperatively multitasked onto threads, <code>start</code>/<code>wait</code> and named <code>worker</code>s create them, and the <code>isolated</code> qualifier is what lets the compiler prove a function touches no shared mutable state — a resource method it cannot prove safe is serialized rather than parallelised, so missing isolation costs throughput, not correctness.</p>
+<p>Failure is modelled as a typed return: a fallible function returns <code>error?</code> or <code>T|error</code>, <code>check</code> propagates, and there is no <code>try</code>/<code>catch</code>. That single design decision explains most of the idioms in this file, because it makes every fallible call visible in a signature instead of in a <code>throws</code> clause or a stack unwind.</p>
+<p>It compiles with <code>bal</code> to a JVM JAR (or a GraalVM native image) and is used mostly for integration work — HTTP/REST and GraphQL services, connectors, EDI and FHIR health integrations, and event-driven glue between systems — where the hard part is the network contract rather than the syntax.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<p>Ballerina started at WSO2 as a language for integration rather than for general-purpose programming, and its design constraint is unusual: every construct for concurrency and network interaction is meant to map onto a sequence diagram, so a function&#x27;s textual form and its graphical form show the same behaviour. The specification states this directly, along with the structural type system and the intent that any JSON value has a natural Ballerina representation.</p>
+<p>Two version schemes coexist and are easy to confuse:</p>
+<ul><li><strong>The language specification</strong> is versioned per year as <code>20XYRn</code>: 2019R3, 2022R4, 2024R1. 2024R1 was released 2024-07-18 and is the basis for Swan Lake Update 9 and upwards. Its listed changes from 2023R1 include isolated inference for object constructor expressions, <code>on fail</code> clauses on <code>retry</code>/<code>transaction</code> and named worker declarations, and a ban on sync-send or receive actions inside a <code>lock</code> statement.</li><li><strong>The distribution</strong> is <code>Swan Lake</code> with an update number: <code>2201.9.x</code>, <code>2201.12.x</code>, <code>2201.13.x</code>. Swan Lake Update 13 (2201.13.0) was announced 11 November 2025 and added experimental natural expressions with <code>natural(model) { }</code> blocks, multi-package workspaces, OpenShift artifact generation, decoupled CLI tools, and build caching that reports unchanged projects as <code>UP-TO-DATE</code> for 24 hours. Patch releases land frequently — <code>2201.13.7</code> and <code>2201.14.2</code> both shipped in late 2025 — so pin a full <code>2201.x.y</code> in CI rather than a floating <code>2201</code>.</li></ul>
+<p><code>bal version</code> prints the distribution you have; <code>bal dist update</code> moves it. Because update releases have shipped breaking changes in the standard library (Update 12 changed <code>crypto</code> post-quantum OIDs, breaking previously generated key pairs), a <code>Dependencies.toml</code> committed to the repository is the only reliable way to keep a build reproducible.</p>
+<h2 id="language-tour">Language tour</h2>
+<p><strong>Values and types.</strong> <code>int</code> is 64-bit signed, <code>float</code> is IEEE 754 double, <code>decimal</code> is a 128-bit exact decimal, <code>byte</code> is 0–255, <code>string</code> is a sequence of Unicode code points, <code>()</code> is nil. On top of those sit <code>json</code>, <code>xml</code>, <code>table&lt;&gt;</code>, <code>map&lt;&gt;</code>, arrays, tuples, records, objects, unions, intersections, <code>readonly</code>, <code>anydata</code>, <code>never</code> and <code>error</code>.</p>
+<p><strong>Structural versus nominal.</strong> Records are structural: a value matches a record type if it has the required fields with compatible types, no declaration needed. Objects are nominal: an object satisfies an object type only through <code>*T</code> inclusion or an explicit type reference. That asymmetry is deliberate — records describe data crossing a network boundary, objects describe behaviour.</p>
+<p><strong>Open versus closed records.</strong> <code>record {| string id; decimal amount; |}</code> is closed: it rejects unknown fields and requires every listed one. <code>record { string id; }</code> is open: it tolerates unknown fields and treats missing ones as nil. For anything coming off the wire, closed is what you want.</p>
+<p><strong>Errors are values.</strong> <code>error</code> is a type; <code>T|error</code> is a union. <code>check expr</code> returns the error from the enclosing function if <code>expr</code> is an error, otherwise unwraps the value. <code>checkpanic</code> panics instead, <code>trap</code> converts a panic into an error value, <code>fail</code> returns an error from a function returning <code>error?</code>, and <code>panic</code> is for genuine bugs.</p>
+<p><strong>Isolation.</strong> <code>isolated</code> on a function, object or variable is a promise the compiler verifies: no access to shared mutable state. Mutable module-level state must be <code>isolated</code> and touched only inside <code>lock { }</code>. <code>readonly</code> values are exempt because they cannot be mutated at all.</p>
+<p>A service, end to end:</p>
+<pre><code>import ballerina/http;
+
+type Order record {|
+    readonly string id;
+    decimal amount;
+    string currency;
+|};
+
+map&lt;Order&gt; orders = {};
+
+service /orders on new http:Listener(9090) {
+    resource function get [string id]() returns Order|http:NotFound {
+        Order? found = orders[id];
+        return found ?: http:NOT_FOUND;
+    }
+
+    resource function post .(Order order) returns Order {
+        orders[order.id] = order;
+        return order;
+    }
+}</code></pre>
+<p>Three things to notice. The resource path <code>[string id]</code> binds a path segment to a typed parameter — the routing and the type conversion are the listener&#x27;s job, and the signature <em>is</em> the API contract. The closed record means a client sending <code>{&quot;id&quot;: &quot;A-1&quot;, &quot;amount&quot;: 10, &quot;extra&quot;: 1}</code> gets a 400 rather than a silently dropped field. And <code>found ?: http:NOT_FOUND</code> works because <code>http:NotFound</code> is in the return type.</p>
+<p>Failures as returns, with propagation:</p>
+<pre><code>import ballerina/file;
+import ballerina/lang.value;
+
+function loadSettings(string path) returns json|error {
+    string text = check file:readText(path);
+    return check value:fromJsonString(text);
+}
+
+function portOf(json settings) returns int|error {
+    json p = check settings.port;
+    return check p.ensureType(int);
+}</code></pre>
+<p>Neither function has a <code>try</code>, and neither caller can forget that these calls fail — the union type forces a decision at the call site.</p>
+<p>Concurrency, without a thread in sight:</p>
+<pre><code>function fetchBoth() returns [json, json]|error {
+    future&lt;json|error&gt; a = start getJson(&quot;https://a.example.com&quot;);
+    future&lt;json|error&gt; b = start getJson(&quot;https://b.example.com&quot;);
+    json|error ra = wait a;
+    json|error rb = wait b;
+    return [check ra, check rb];
+}</code></pre>
+<p><code>start</code> creates a strand; <code>wait</code> collects it. A <code>start</code> whose future is never waited leaves an orphaned strand whose error nobody sees, which is why the review checklist treats it as a defect rather than a style issue.</p>
+<p>Queries read like SQL over in-memory values:</p>
+<pre><code>Order[] large = from Order o in orders
+                where o.amount &gt; 1000d
+                order by o.amount descending
+                select o;</code></pre>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myapp/
 ├── Ballerina.toml          # package identity (org, name, version), build options, dependency overrides
@@ -54,8 +121,22 @@
 │   └── main_test.bal       # tests for the default module
 ├── Config.toml             # values for `configurable` variables — never commit secrets
 ├── Cloud.toml              # optional container/k8s metadata used by `bal build --cloud=...`
-└── target/                 # build output: target/bin/&lt;name&gt;.jar — never commit</code></pre>
+└── target/                 # build output: target/bin/myapp.jar — never commit</code></pre>
 <p>Beginners put sources in a <code>src/</code> directory, which Ballerina does not have: <code>.bal</code> files at the package root <em>are</em> the default module, and anything in <code>src/</code> is simply invisible to the build. The second mistake is one <code>tests/</code> folder at the root — each module needs its own, so a sub-module&#x27;s tests belong in <code>modules/orders/tests/</code>, not in the package-level <code>tests/</code>. The third is hand-editing <code>Dependencies.toml</code> or committing <code>target/</code>: the lock file is generated by <code>bal build</code> and must be committed as-is, while <code>target/</code> must not be.</p>
+<p>The two TOML files that decide behaviour at build time and at startup:</p>
+<pre><code># Ballerina.toml — package identity and build switches
+[package]
+org = &quot;acme&quot;                  # the organisation you publish under, not your username
+name = &quot;myapp&quot;
+version = &quot;0.1.0&quot;
+distribution = &quot;2201.13.0&quot;    # the Swan Lake release the package is built with
+
+[build-options]
+observabilityIncluded = true  # metrics and traces at runtime</code></pre>
+<pre><code># Config.toml — supplies values for `configurable` variables
+port = 9090                   # one-part key: a variable in the root module
+[myapp]                       # two-part key: a variable in the module `myapp`
+baseUrl = &quot;https://api.example.com&quot;</code></pre>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create a package
 bal new myapp                     # Ballerina.toml + main.bal
@@ -66,7 +147,7 @@ bal add orders                    # add a module under modules/
 
 # dependencies: import the module in code, then build resolves and locks it
 bal search http                   # search Ballerina Central
-bal pull wso2/gmail               # pull a package explicitly
+bal pull ballerinax/kafka         # pull a package explicitly
 # a non-Central package needs a [[dependency]] entry in Ballerina.toml first
 
 # build and run
@@ -99,26 +180,106 @@ bal doc
 bal run --debug 5005              # then attach: &quot;Listening for transport dt_socket at address: 5005&quot;
 bal test --debug 5005
 bal profile                       # flame graph -&gt; target/bin/ProfilerOutput.html</code></pre>
-<p>The two TOML files that decide behaviour at build time and at startup:</p>
-<pre><code># Ballerina.toml — package identity and build switches
-[package]
-org = &quot;acme&quot;                  # the organisation you publish under, not your username
-name = &quot;myapp&quot;
-version = &quot;0.1.0&quot;
-distribution = &quot;2201.13.0&quot;    # the Swan Lake release the package is built with
-
-[build-options]
-observabilityIncluded = true  # metrics and traces at runtime</code></pre>
-<pre><code># Config.toml — supplies values for `configurable` variables
-port = 9090                   # one-part key: a variable in the root module
-[myapp]                       # two-part key: a variable in the module `myapp`
-baseUrl = &quot;https://api.example.com&quot;</code></pre>
+<p>Two CLI behaviours cost people an afternoon each. Arguments after <code>--</code> are not passed to your <code>main</code> as <code>argv</code> — they are parsed as Ballerina runtime options, so <code>-Ckey=value</code> overrides a <code>configurable</code> and a bare <code>--foo</code> is an error rather than an argument. And <code>bal build</code> caching in the 2201.13 line means an unchanged project prints <code>UP-TO-DATE</code> and skips compilation; if a build result looks stale, <code>bal clean</code> before concluding that the compiler is wrong.</p>
+<p><code>bal</code> also runs code generators as tools: <code>bal openapi</code>, <code>bal graphql</code>, <code>bal grpc</code> and <code>bal persist</code> are pulled with <code>bal tool pull</code> followed by the tool name and invoked as <code>bal</code> plus that name. From the 2201.13 line those tools update independently of the distribution, so pin the tool version in CI as well as the distribution.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><code>check</code> every call that can fail, and make the enclosing function <code>returns error?</code> — Ballerina has no exceptions, so the signature is the only place a caller learns it can fail.</li><li>Close every record that comes off the wire: <code>record {| string id; decimal amount; |}</code> rejects unknown and missing fields instead of silently defaulting them to <code>()</code>.</li><li>Mark functions <code>isolated</code> when they should run concurrently. The compiler then proves they touch no shared mutable state, and a listener will actually parallelise the resource method; unproven methods are serialized with a build warning.</li><li>Share cross-strand data as <code>readonly &amp;</code> types. Immutability is deep and checked, so no <code>lock</code> is needed — whereas a <code>final</code> variable holding a mutable array still counts as shared mutable state and is rejected.</li><li>Keep <code>lock { }</code> around the smallest mutation of <code>isolated</code> state, never across a remote call: the lock is a strand mutex and holding it through I/O serialises the whole service.</li><li>Create one <code>http:Client</code> per endpoint at module level as <code>final</code> and reuse it; each client owns a connection pool and a per-request client leaks sockets.</li><li>Type money as <code>decimal</code>, not <code>float</code>; <code>decimal</code> is exact for currency arithmetic and is the only type that reconciles.</li><li>Prefer <code>resource function get orders/[string id]</code> over hand-parsing the path — the listener does routing and typed binding, and the resource signature becomes the API contract.</li><li>Convert JSON to a typed record once, at the edge, with <code>cloneWithType</code>; carrying <code>json</code> through business logic moves every type error away from its cause.</li><li>Use <code>start f()</code> to get a <code>future</code> and <code>wait</code> to collect it; a <code>start</code> that is never waited leaves an orphaned strand whose error nobody sees.</li><li>Use <code>fail</code> for domain errors inside functions returning <code>error?</code>, and reserve <code>panic</code>/<code>checkpanic</code> for genuine bugs — a panic kills the strand and surfaces to the caller as a 500.</li><li>Make every environment-specific value <code>configurable</code>, with a default or a <code>?</code> to mark it mandatory; there is no legitimate hardcoded host or credential.</li></ul>
+<ul><li><code>check</code> every call that can fail, and make the enclosing function <code>returns error?</code> — Ballerina has no exceptions, so the signature is the only place a caller learns it can fail.</li><li>Close every record that comes off the wire: <code>record {| string id; decimal amount; |}</code> rejects unknown and missing fields instead of silently defaulting them to <code>()</code>.</li><li>Mark functions <code>isolated</code> when they should run concurrently. The compiler then proves they touch no shared mutable state, and a listener will actually parallelise the resource method; unproven methods are serialized with a build warning.</li><li>Share cross-strand data as <code>readonly &amp;</code> types. Immutability is deep and checked, so no <code>lock</code> is needed — whereas a <code>final</code> variable holding a mutable array still counts as shared mutable state and is rejected.</li><li>Keep <code>lock { }</code> around the smallest mutation of <code>isolated</code> state, never across a remote call: the lock is a strand mutex and holding it through I/O serialises the whole service.</li><li>Create one <code>http:Client</code> per endpoint at module level as <code>final</code> and reuse it; each client owns a connection pool and a per-request client leaks sockets.</li><li>Type money as <code>decimal</code>, not <code>float</code>; <code>decimal</code> is exact for currency arithmetic and is the only type that reconciles.</li><li>Prefer <code>resource function get orders/[string id]</code> over hand-parsing the path — the listener does routing and typed binding, and the resource signature becomes the API contract.</li><li>Convert JSON to a typed record once, at the edge, with <code>cloneWithType</code>; carrying <code>json</code> through business logic moves every type error away from its cause.</li><li>Use <code>start f()</code> to get a <code>future</code> and <code>wait</code> to collect it; a <code>start</code> that is never waited leaves an orphaned strand whose error nobody sees.</li><li>Use <code>fail</code> for domain errors inside functions returning <code>error?</code>, and reserve <code>panic</code>/<code>checkpanic</code> for genuine bugs — a panic kills the strand and surfaces to the caller as a 500.</li><li>Make every environment-specific value <code>configurable</code>, with a default or a <code>?</code> to mark it mandatory; there is no legitimate hardcoded host or credential.</li><li>Reach for <code>match</code> and query expressions before a chain of <code>if</code>/<code>is</code> checks. Both are expressions, both narrow types in their clauses, and both read like the shape of the data.</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p><strong>Read configuration at startup.</strong> Defaults for local work, mandatory for anything that matters:</p>
+<pre><code>configurable int port = 9090;
+configurable string inventoryUrl = ?;</code></pre>
+<p><code>configurable ... = ?</code> with no value supplied fails the process at startup with <code>Value not provided for required configurable variable</code>, which is the behaviour you want — a missing production endpoint should not silently default.</p>
+<p><strong>Convert a payload once, at the boundary.</strong> The type of the whole program follows from this one line:</p>
+<pre><code>import ballerina/http;
+
+function createOrder(http:Request req) returns http:Created|http:BadRequest|error {
+    json body = check req.getJsonPayload();
+    Order order = check body.cloneWithType(Order);
+    check store(order);          // function store(Order o) returns error?
+    return http:CREATED;
+}</code></pre>
+<p><code>cloneWithType</code> returns <code>Order|error</code> and reports the field path that failed, which is what a client needs in the 400. Carrying <code>json</code> deeper means every later type error points at the wrong line.</p>
+<p><strong>Share state between strands.</strong> <code>isolated</code> variable, <code>lock</code> around the mutation, nothing held across I/O:</p>
+<pre><code>isolated int inFlight = 0;
+
+function enter() returns int {
+    int now;
+    lock {
+        inFlight += 1;
+        now = inFlight;
+    }
+    return now;
+}
+
+function leave() {
+    lock {
+        inFlight -= 1;
+    }
+}</code></pre>
+<p><strong>Retry a flaky remote call</strong> instead of hand-rolling a loop:</p>
+<pre><code>import ballerina/http;
+
+final http:Client api = check new (&quot;https://api.example.com&quot;, timeout = 5);
+
+function fetch(string path) returns json|error {
+    return api-&gt;get(path);
+}
+
+function fetchWithRetry(string path) returns json|error {
+    int attempts = 0;
+    while attempts &lt; 3 {
+        json|error result = fetch(path);
+        if result is json {
+            return result;
+        }
+        attempts += 1;
+    }
+    return error(&quot;giving up after 3 attempts&quot;, path = path);
+}</code></pre>
+<p>The explicit <code>while</code> is deliberate here: <code>retry</code> and <code>transaction</code> statements exist and are the right tool inside a resource method, but an explicit loop makes the attempt count and the final error visible in one place.</p>
+<p><strong>Test it.</strong> Testerina, one file per module, in that module&#x27;s <code>tests/</code> directory:</p>
+<pre><code>import ballerina/test;
+
+function normalise(string s) returns string =&gt; s.trim().toLowerAscii();
+
+@test:Config {}
+function testNormalise() {
+    test:assertEquals(normalise(&quot;  IN &quot;), &quot;in&quot;);
+}
+
+@test:Config {
+    groups: [&quot;slow&quot;]
+}
+function testFailurePath() returns error? {
+    json payload = {&quot;amount&quot;: &quot;not-a-number&quot;};
+    Order|error result = payload.cloneWithType(Order);
+    test:assertTrue(result is error, &quot;expected a type error&quot;);
+}</code></pre>
+<p><code>test:assertEquals</code> is deep for structural values, which is what you want on records. Failures in a test function that <code>returns error?</code> are reported with the error value, so <code>check</code> inside a test is safe.</p>
+<p><strong>Call Java when the standard library does not have it.</strong> Interop is explicit, not automatic:</p>
+<pre><code>import ballerina/java;
+
+function uuid() returns handle = @java:Method {
+    &#x27;class: &quot;java.util.UUID&quot;,
+    name: &quot;randomUUID&quot;
+} external;</code></pre>
+<p><code>handle</code> is an opaque reference to a Java object; anything beyond passing it around needs another <code>@java:Method</code> binding. This is the honest boundary of the ecosystem: a connector that is not in Central is usually written in Ballerina against <code>http</code>, not in Java.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>bal test</code> runs every module&#x27;s <code>tests/</code> directory and reports per-module. The pieces worth knowing:</p>
+<ul><li><code>@test:Config {}</code> marks a test; <code>beforeSuite</code>/<code>afterSuite</code> and <code>beforeEach</code>/<code>afterEach</code> are separate annotated functions for setup.</li><li><code>@test:Config { dataProvider: &quot;cases&quot; }</code> runs one test over many inputs; the provider returns an array of arrays.</li><li><code>@test:Config { dependsOn: [&quot;testA&quot;] }</code> orders tests; <code>groups: [&quot;unit&quot;]</code> lets <code>bal test --groups unit</code> select a subset.</li><li><code>--parallel</code> runs tests concurrently, which is only safe if the tests are <code>isolated</code>.</li><li>Mocking is a function-pointer swap, not a framework: declare the dependency as a <code>function</code> type parameter or a module-level variable of function type, and reassign it in the test.</li></ul>
+<p>A CI sequence that fails the build on the things that matter:</p>
+<pre><code>bal format                  # rewrite in place
+git diff --exit-code        # CI fails if formatting changed anything
+bal build                   # compile before testing, so compile errors come first
+bal test --code-coverage --min-coverage=80 --test-report
+bal scan                    # experimental; treat findings as review input, not gospel
+git diff --exit-code Dependencies.toml   # the lock file must not change during the build</code></pre>
+<p>That last line is the one people skip. If <code>Dependencies.toml</code> changes during a build, the build resolved a different graph than the developer did, and the artefact is not reproducible. Tests that call live endpoints are the other common CI defect: they fail for reasons unrelated to the diff. Stub the listener with <code>http:Listener</code> on an ephemeral port, or inject the client as a function value.</p>
 <h2 id="top-defects">Top defects</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>http:Client</code> constructed inside a resource or remote function</td><td>socket and connection-pool exhaustion; <code>ConnectionError</code> after a few hundred requests</td><td>one module-level <code>final</code> client per endpoint, reused</td></tr><tr><td>Fallible call discarded with <code>_ =</code></td><td>the failure is invisible until a later step fails with a misleading error</td><td><code>check</code> it, or log at the call site with context</td></tr><tr><td><code>check</code> in a resource method with no error mapping</td><td>every failure becomes HTTP 500 with an internal message</td><td>return typed errors and map them to status codes at the resource or in an interceptor</td></tr><tr><td>Open record <code>record {}</code> for an inbound payload</td><td>renamed fields silently dropped, absent fields become <code>()</code> and explode later</td><td>a closed record type instead of <code>record {}</code>, plus <code>cloneWithType</code></td></tr><tr><td>Blocking JDBC or SDK call inside a resource</td><td>throughput collapses under load while threads sit in native I/O</td><td>async client, or move the blocking work to its own strand</td></tr><tr><td>Module-level mutable state without <code>lock</code></td><td>build warning about non-isolated access, then serialized methods or a real race under <code>start</code></td><td><code>isolated</code> variable plus <code>lock</code>, or per-request state</td></tr><tr><td><code>lock</code> held across a network call</td><td>latency spikes, strand starvation, occasional deadlock</td><td>shrink the locked region to the mutation only</td></tr><tr><td><code>float</code> for money</td><td>rounding drift in totals and reconciliation reports</td><td><code>decimal</code> end to end</td></tr><tr><td><code>panic</code> used for input validation</td><td>one bad request kills the strand and returns 500</td><td>return <code>error</code> and let the caller decide</td></tr><tr><td><code>trap</code> around a panic, then continue</td><td>corrupted in-memory state and nonsense output later</td><td><code>trap</code> only at a request boundary, then fail that request</td></tr><tr><td><code>configurable</code> with no supplied value</td><td>process fails at startup with a missing-configuration error</td><td>give a default, or supply it via <code>Config.toml</code> / <code>BAL_CONFIG_FILES</code> / <code>-C</code> arguments</td></tr><tr><td>Hardcoded base URL or credential</td><td>works locally, breaks in staging; secret lands in git</td><td><code>configurable string baseUrl = ?;</code></td></tr><tr><td><code>start</code> without <code>wait</code></td><td>orphaned strands, lost errors, abandoned work at shutdown</td><td>keep the <code>future</code> and <code>wait</code> on it</td></tr><tr><td><code>json</code> threaded through business logic</td><td>type errors surface far from the boundary that introduced them</td><td>convert once with <code>cloneWithType</code></td></tr><tr><td>Client with no timeout</td><td>requests hang forever and hold strands</td><td>set <code>timeout</code> in the client configuration</td></tr><tr><td>Tests calling live endpoints</td><td>flaky, slow CI that fails for reasons unrelated to the diff</td><td>test against a stub listener or inject a mock function</td></tr><tr><td><code>Dependencies.toml</code> not committed</td><td>CI resolves a different dependency graph than the developer</td><td>commit the generated lock file</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach with <code>bal run --debug 5005</code> (or <code>bal test --debug 5005</code>, <code>bal build --debug 5005</code>) and connect from the Ballerina VS Code extension using the &quot;Ballerina Remote&quot; configuration, which defaults to <code>127.0.0.1:5005</code>; the process prints <code>Listening for transport dt_socket at address: 5005</code> when it is waiting, and breakpoints, stepping and variable inspection then work as usual. A Ballerina stack trace is read from the top: frames look like <code>at org/package:version:function(file.bal:12)</code>, so the first frame naming a <code>.bal</code> file is your line, and everything below it is the listener, the runtime or the JVM.</p>
+<p>Attach with <code>bal run --debug 5005</code> (or <code>bal test --debug 5005</code>) and connect from the Ballerina VS Code extension using the &quot;Ballerina Remote&quot; configuration, which defaults to <code>127.0.0.1:5005</code>; the process prints <code>Listening for transport dt_socket at address: 5005</code> when it is waiting, and breakpoints, stepping and variable inspection then work as usual. Any JDWP client works too, which matters in a container where the extension is not available.</p>
+<p>A Ballerina stack trace is read from the top: frames look like <code>at org/package:version:function(file.bal:12)</code>, so the first frame naming a <code>.bal</code> file is your line, and everything below it is the listener, the runtime or the JVM.</p>
 <pre><code>bal run --debug 5005                  # start under the debugger
 bal test --debug 5005                 # debug tests
 bal profile                           # flame graph of where time goes
@@ -128,34 +289,37 @@ BAL_CONFIG_FILES=Config.toml bal run --observability-included   # metrics and tr
 bal test --test-report --code-coverage --tests testName         # isolate one failing test</code></pre>
 <p>Errors are values, so <code>io:println(err)</code> prints the message but <code>err.detail()</code> prints the cause record — print both before deciding anything. For a service, run it with observability included and read the trace instead of adding prints: the span that is long is almost always the resource you were about to blame.</p>
 <p>Three tells that identify the usual culprit: an error whose message names <code>ballerina/http</code> or <code>ballerina/sql</code> with no line in your own code means the failure is inside a client or connection you created per request; a resource that is fast alone and times out under load means a <code>lock</code> held across I/O or a blocking call sitting on a strand; and a compile error about <code>error?</code> being incompatible with the declared type means you dropped a <code>check</code> somewhere upstream.</p>
+<p>When a test passes locally and fails in CI, check the three environment inputs before the code: <code>Config.toml</code> values (CI supplies them through <code>BAL_CONFIG_FILES</code>, so a missing file means defaults), the distribution (<code>bal version</code> on both sides), and <code>Dependencies.toml</code> (a regenerated lock file changes behaviour without changing a line of source).</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>incompatible types: expected &#x27;string&#x27;, found &#x27;(string\|ballerina/io:1.8.1:Error)&#x27;</code></td><td>the call can fail and its error was never handled</td><td><code>check</code> it, or handle the error branch explicitly</td></tr><tr><td><code>incompatible types: expected &#x27;int&#x27;, found &#x27;string&#x27;</code></td><td>a payload or config value arrived as text</td><td>convert at the boundary (<code>check x.ensureType(int)</code>, <code>int:fromString</code>)</td></tr><tr><td><code>invalid access of mutable storage in an &#x27;isolated&#x27; function</code></td><td>an isolated function touched non-isolated mutable state</td><td>wrap the access in <code>lock</code> and declare the variable <code>isolated</code></td></tr><tr><td><code>cannot update &#x27;readonly&#x27; value of type &#x27;(int[] &amp; readonly)&#x27;</code></td><td>mutation of a deeply immutable value</td><td>copy first (<code>x.clone()</code>), or stop typing it <code>readonly</code></td></tr><tr><td><code>invalid non-private mutable field in an &#x27;isolated&#x27; object</code></td><td>an isolated object exposed mutable state without a lock</td><td>make the field <code>private</code> and mutate only inside <code>lock</code></td></tr><tr><td><code>invalid access of a mutable field of an &#x27;isolated&#x27; object outside a &#x27;lock&#x27; statement</code></td><td>same rule, inside the object</td><td>put the mutation in <code>lock { }</code></td></tr><tr><td><code>undefined module &#x27;io&#x27;</code></td><td>the import is missing, so the prefix does not exist — the paired <code>undefined function &#x27;println&#x27;</code> error is a knock-on of the same cause</td><td>add <code>import ballerina/io;</code></td></tr><tr><td><code>missing semicolon token</code></td><td>a syntax error earlier in the statement, often an unclosed bracket</td><td>look at the previous line, not the reported one</td></tr><tr><td><code>unreachable code</code> (error) plus <code>unused variable &#x27;x&#x27;</code> (warning)</td><td>statements after a <code>return</code>, or a variable nothing reads</td><td>delete the dead branch; Ballerina treats unreachable code as an error</td></tr><tr><td><code>variable &#x27;x&#x27; is not initialized</code></td><td>read before assignment on some path</td><td>initialise at declaration, or use a nullable type</td></tr><tr><td><code>Value not provided for required configurable variable</code></td><td>a <code>configurable ... = ?</code> variable has no value at startup</td><td>supply it in <code>Config.toml</code>, <code>BAL_CONFIG_FILES</code>, or <code>bal run -- -Cname=value</code></td></tr><tr><td><code>cannot resolve module &#x27;foo&#x27;</code></td><td>the dependency is not in <code>Dependencies.toml</code></td><td><code>bal pull</code> it, add the <code>[[dependency]]</code> entry, then <code>bal build</code></td></tr><tr><td><code>unused module prefix &#x27;foo&#x27;</code></td><td>an import exists that nothing uses</td><td>delete the import; Ballerina treats an unused prefix as an error</td></tr><tr><td><code>cyclic module imports detected</code></td><td>two modules import each other</td><td>move the shared types into a third module both can import</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>incompatible types: expected &#x27;string&#x27;, found &#x27;(string\|ballerina/io:1.8.1:Error)&#x27;</code></td><td>the call can fail and its error was never handled</td><td><code>check</code> it, or handle the error branch explicitly</td></tr><tr><td><code>incompatible types: expected &#x27;int&#x27;, found &#x27;string&#x27;</code></td><td>a payload or config value arrived as text</td><td>convert at the boundary (<code>check x.ensureType(int)</code>, <code>int:fromString</code>)</td></tr><tr><td><code>invalid access of mutable storage in an &#x27;isolated&#x27; function</code></td><td>an isolated function touched non-isolated mutable state</td><td>wrap the access in <code>lock</code> and declare the variable <code>isolated</code></td></tr><tr><td><code>cannot update &#x27;readonly&#x27; value of type &#x27;(int[] &amp; readonly)&#x27;</code></td><td>mutation of a deeply immutable value</td><td>copy first (<code>x.clone()</code>), or stop typing it <code>readonly</code></td></tr><tr><td><code>invalid access of a mutable field of an &#x27;isolated&#x27; object outside a &#x27;lock&#x27; statement</code></td><td>an isolated object exposed mutable state without a lock</td><td>put the mutation in <code>lock { }</code>, or make the field <code>readonly</code></td></tr><tr><td><code>undefined module &#x27;io&#x27;</code></td><td>the import is missing, so the prefix does not exist — the paired <code>undefined function &#x27;println&#x27;</code> error is a knock-on of the same cause</td><td>add <code>import ballerina/io;</code></td></tr><tr><td><code>missing semicolon token</code></td><td>a syntax error earlier in the statement, often an unclosed bracket</td><td>look at the previous line, not the reported one</td></tr><tr><td><code>unreachable code</code> (error) plus <code>unused variable &#x27;x&#x27;</code> (warning)</td><td>statements after a <code>return</code>, or a variable nothing reads</td><td>delete the dead branch; Ballerina treats unreachable code as an error</td></tr><tr><td><code>variable &#x27;x&#x27; is not initialized</code></td><td>read before assignment on some path</td><td>initialise at declaration, or use a nullable type</td></tr><tr><td><code>Value not provided for required configurable variable</code></td><td>a <code>configurable ... = ?</code> variable has no value at startup</td><td>supply it in <code>Config.toml</code>, <code>BAL_CONFIG_FILES</code>, or <code>bal run -- -Cname=value</code></td></tr><tr><td><code>cannot resolve module &#x27;foo&#x27;</code></td><td>the dependency is not in <code>Dependencies.toml</code></td><td><code>bal pull</code> it, add the <code>[[dependency]]</code> entry, then <code>bal build</code></td></tr><tr><td><code>unused module prefix &#x27;foo&#x27;</code></td><td>an import exists that nothing uses</td><td>delete the import; Ballerina treats an unused prefix as an error</td></tr><tr><td><code>cyclic module imports detected</code></td><td>two modules import each other</td><td>move the shared types into a third module both can import</td></tr></tbody></table></div>
+<p>Two of these are errors rather than warnings by design — unreachable code and unused module prefixes — which surprises people coming from languages that treat both as lint noise. They are cheap to fix and they catch real leftovers, so do not suppress them.</p>
 <h2 id="performance">Performance</h2>
 <p>The cost in a Ballerina service is rarely arithmetic. It sits in JVM startup and class loading, in payload conversion and immutable cloning, in per-request object creation (clients, listeners, connection pools), and above all in strands blocked on I/O while other strands wait for a thread. Measure first with <code>bal profile</code> for a local flame graph, or with <code>--observability-included</code> and the resulting traces when the problem only appears under real traffic; both tell you which function is slow rather than which one looks slow.</p>
-<p>Wins, in the order they usually pay: reuse one <code>http:Client</code>/JDBC pool per endpoint instead of constructing them per request; convert payloads once at the edge with <code>cloneWithType</code> and keep typed records afterwards; shrink <code>lock</code> regions and move blocking calls off strands; set timeouts and size connection pools to the real concurrency; avoid <code>clone</code>/<code>cloneReadOnly</code> on large payloads by keeping shared data <code>readonly</code> from the start; batch N+1 remote calls into one; and only then consider <code>bal build --graalvm</code> to cut startup time and memory footprint.</p>
+<p>Wins, in the order they usually pay:</p>
+<ol><li>Reuse one <code>http:Client</code>/JDBC pool per endpoint instead of constructing them per request.</li><li>Convert payloads once at the edge with <code>cloneWithType</code> and keep typed records afterwards.</li><li>Shrink <code>lock</code> regions and move blocking calls off strands.</li><li>Set timeouts and size connection pools to the real concurrency.</li><li>Avoid <code>clone</code>/<code>cloneReadOnly</code> on large payloads by keeping shared data <code>readonly</code> from the start.</li><li>Batch N+1 remote calls into one.</li><li>Only then consider <code>bal build --graalvm</code> to cut startup time and memory footprint.</li></ol>
 <p>A common waste of time is switching to a GraalVM native image to fix slow request handling. Native images improve startup and steady memory, not the steady-state cost of your JSON conversion or your blocking JDBC call — profile first, and expect the native build itself to take minutes.</p>
+<p>The second waste is raising <code>--parallel</code> on tests and thread counts on the listener when the real problem is one resource method that is not <code>isolated</code> and therefore serialized. The build warning is the signal; fix the isolation, and the throughput returns without touching a JVM flag.</p>
 <h2 id="security">Security</h2>
 <ul><li><strong>SQL injection through string concatenation.</strong> Building a query with <code>+</code> and passing it where a <code>sql:ParameterizedQuery</code> is expected is rejected by the compiler, which is the point — but the escape hatch is an explicit <code>sql:ParameterizedQuery</code> cast. Never cast; interpolate with parameters.</li><li><strong>Secrets in a committed <code>Config.toml</code>.</strong> Configuration files travel with the repo. Keep <code>Config.toml</code> out of version control and inject values through <code>BAL_CONFIG_FILES</code>/<code>BAL_CONFIG_DATA</code> from the platform&#x27;s secret store.</li><li><strong>TLS verification switched off.</strong> Copy-pasted client configs that disable certificate validation defeat the whole transport. Leave verification on and configure the trust store instead.</li><li><strong>No authentication on a resource.</strong> A <code>service</code> on an <code>http:Listener</code> is public by default; attach an auth handler and declare the scopes per resource rather than filtering inside the method body.</li><li><strong>Unvalidated payloads.</strong> Closed records stop unknown fields, but not bad values; add <code>ballerina/constraint</code> validation on the record fields so bounds are checked at the boundary.</li><li><strong>PII and tokens in logs.</strong> Logging the whole payload or the <code>Authorization</code> header is the most common leak in integration code. Log identifiers and status codes.</li><li><strong>Unpinned dependencies.</strong> Resolving a connector from Central at build time without a committed <code>Dependencies.toml</code> lets a compromised or broken release into production silently.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every fallible call is <code>check</code>ed or handled with context; no <code>_ =</code> on a call that returns <code>error?</code>.</li><li>Records that model external payloads are closed (<code>record {| ... |}</code>), and conversion happens once at the boundary.</li><li><code>http:Client</code>/connection pools are module-level and reused; timeouts are set.</li><li>Nothing blocking sits inside a resource method or a <code>lock</code> block.</li><li>Shared mutable state is <code>isolated</code> + <code>lock</code>, or absent; resource methods intended to run concurrently are <code>isolated</code> (and the build has no isolation warning).</li><li><code>start</code> is always paired with a <code>wait</code>, and future errors are handled.</li><li>Money is <code>decimal</code>; timestamps are UTC and explicitly typed.</li><li>Every environment-specific value is <code>configurable</code>; no literal hosts, ports or credentials.</li><li>Error responses map to correct HTTP status codes rather than defaulting to 500.</li><li>Tests cover the failure path of each remote call, not just the happy path, and do not call live endpoints.</li><li><code>bal format</code> is clean and <code>Dependencies.toml</code> is committed and unchanged by the build.</li><li><code>bal scan</code> has been run on the package (or the diff is small enough that its findings were considered).</li></ol>
+<ol><li>Every fallible call is <code>check</code>ed or handled with context; no <code>_ =</code> on a call that returns <code>error?</code>.</li><li>Records that model external payloads are closed (<code>record {| ... |}</code>), and conversion happens once at the boundary.</li><li><code>http:Client</code>/connection pools are module-level and reused; timeouts are set.</li><li>Nothing blocking sits inside a resource method or a <code>lock</code> block.</li><li>Shared mutable state is <code>isolated</code> + <code>lock</code>, or absent; resource methods intended to run concurrently are <code>isolated</code> (and the build has no isolation warning).</li><li><code>start</code> is always paired with a <code>wait</code>, and future errors are handled.</li><li>Money is <code>decimal</code>; timestamps are UTC and explicitly typed.</li><li>Every environment-specific value is <code>configurable</code>; no literal hosts, ports or credentials.</li><li>Error responses map to correct HTTP status codes rather than defaulting to 500.</li><li>Tests cover the failure path of each remote call, not just the happy path, and do not call live endpoints.</li><li><code>bal format</code> leaves no diff and <code>Dependencies.toml</code> is committed and unchanged by the build.</li><li><code>bal scan</code> has been run on the package, or the diff is small enough that its findings were considered.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://ballerina.io/learn/">https://ballerina.io/learn/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://ballerina.io/spec/lang/2024R1/">Ballerina language specification 2024R1</a></li><li><a href="https://ballerina.io/learn/ballerina-specifications/">Ballerina specifications index</a></li><li><a href="https://ballerina.io/learn/">Ballerina learn (guides and CLI reference)</a></li><li><a href="https://central.ballerina.io/">Ballerina Central (package registry)</a></li><li><a href="https://ballerina.io/downloads/">Ballerina downloads and release notes</a></li><li><a href="https://github.com/ballerina-platform/ballerina-lang/releases">Ballerina language releases (GitHub)</a></li><li><a href="https://github.com/ballerina-platform/ballerina-spec">Ballerina specification repository</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="assembly-x86-64.html">← Assembly (x86-64)</a><a class="next" href="bash-shell.html">Bash / Shell →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="assembly-x86-64.html">← Assembly (x86-64)</a><a class="next" href="bash-shell.html">Bash / Shell →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

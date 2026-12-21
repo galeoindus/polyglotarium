@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Julia · Polyglotarium</title>
-<meta name="description" content="Julia reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Julia reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Julia · Polyglotarium">
-<meta property="og:description" content="Julia reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Julia reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,117 +33,348 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Julia</span></nav>
   <h1>Julia</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/julia.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/julia.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">17 sections · <code>references/languages/julia.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/julia.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multiple dispatch as the core abstraction, functional and array-oriented in style. Dynamically typed with optional annotations; annotations drive dispatch and performance, not enforcement</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JIT to native code through LLVM, compiled per method signature on first call; non-moving mark-sweep GC; no bytecode VM at run time</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Pkg with <code>Project.toml</code> + <code>Manifest.toml</code>; precompiled method caches (<code>.ji</code>); <code>juliaup</code> for toolchains; <code>JuliaC.jl</code> for trimmed binaries</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>Test</code> standard library (<code>@testset</code>, <code>@test</code>) executed by <code>Pkg.test()</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No official linter: JET.jl for static errors and <code>@report_opt</code>, Aqua.jl for package QA, <code>--depwarn=error</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>JuliaFormatter.jl (<code>format(&quot;.&quot;)</code>); not bundled with Julia</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Debugger.jl (<code>@enter</code>, <code>@run</code>) and Infiltrator.jl (<code>@infiltrate</code>)</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>Profile</code> standard library + ProfileView.jl/PProf.jl; BenchmarkTools <code>@btime</code>; <code>@code_warntype</code> for the compiler&#x27;s view</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multiple dispatch as the organising abstraction; imperative, functional and array-oriented styles are all idiomatic. Dynamically typed, with optional annotations that select methods and drive code generation rather than enforce anything</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No bytecode VM. Each method is JIT-compiled through LLVM to native code for the concrete argument types it is first called with. Non-moving mark-sweep GC; tasks over a thread pool sized by <code>-t</code></p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Pkg: <code>Project.toml</code> (direct deps, compat bounds) plus <code>Manifest.toml</code> (exact resolution). Precompiled <code>.ji</code> caches and, since 1.11, native <code>pkgimage</code> caches. <code>juliaup</code> for toolchains, <code>JuliaC.jl</code> for trimmed apps</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>Test</code> stdlib: <code>@testset</code>, <code>@test</code>, <code>@test_throws</code>, <code>@test_broken</code>, <code>@inferred</code>. Run with <code>Pkg.test()</code>, which builds a throwaway env from <code>test/Project.toml</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official. JET.jl for inference errors, Aqua.jl for package QA (ambiguities, unbound type params, stale deps), plus <code>--depwarn=error</code> and <code>--check-bounds=yes</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>JuliaFormatter.jl, configured by <code>.JuliaFormatter.toml</code>. Not bundled, and not the only style in circulation (Blue, SciML, YASGuide)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Debugger.jl (<code>@enter</code>, <code>@run</code>) and Infiltrator.jl (<code>@infiltrate</code>). In practice <code>@code_warntype</code> finds more bugs than the stepper</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>Profile</code> stdlib plus ProfileView.jl or PProf.jl; <code>Profile.Allocs</code> for allocation records; BenchmarkTools.jl <code>@btime</code> for timing</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly every 4-6 months, with designated LTS versions supported for about three years; patch releases as needed. Check the current release before pinning</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Scientific computing, differential equations (SciML), optimisation and energy modelling (JuMP), ML research (Flux, Lux), bioinformatics (BioJulia), geospatial (ArchGDAL), actuarial work</p></strong></div><div class="poster-cell"><span>File and entry point</span><strong><p><code>.jl</code> everywhere. A script runs top to bottom; a package is <code>src/MyPkg.jl</code> containing <code>module MyPkg ... end</code></p></strong></div><div class="poster-cell"><span>Loaded-by-default stdlibs</span><strong><p><code>Base</code>, <code>Core</code>, <code>LinearAlgebra</code>, <code>SparseArrays</code>, <code>Random</code>, <code>Statistics</code>, <code>Dates</code>, <code>Printf</code>, <code>Pkg</code>, <code>Test</code>, <code>Profile</code>, <code>Distributed</code>, <code>Serialization</code>, <code>Logging</code>, <code>TOML</code></p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Julia is dynamically typed, and its type annotations exist to select methods and to let the compiler generate specialised code — a function is compiled separately for each concrete argument signature it is called with. Memory is managed by a non-moving mark-sweep GC, so arrays do not move and <code>unsafe</code> pointers into them stay valid; arrays are column-major and indexing is 1-based. Concurrency is task-based (<code>Task</code>, <code>@spawn</code>, <code>@sync</code>) over a thread pool sized by <code>-t</code>, with <code>Distributed</code> for multi-process work; there is no shared-memory race checker, so discipline and <code>@threads</code> over independent indices are the rule. Code is compiled at run time on first call, which is why time-to-first-result and type stability dominate both perceived speed and real speed. Today it is used for numerical and scientific computing, differential equations, optimisation, ML research, bioinformatics and geospatial work — anywhere a Python prototype needed a C or Fortran rewrite.</p>
+<p>Julia&#x27;s type system is a lattice of abstract and concrete types, and a function is a generic function with many methods attached to it. <code>f(1)</code> and <code>f(1.0)</code> do not run one function with a branch — they run two different compiled methods, chosen by the concrete types of every argument. That single mechanism replaces overloading, templates, and most uses of a visitor or strategy pattern. Annotations are not checks on values; they are predicates on which method applies, and the compiler infers the rest.</p>
+<p>Code is compiled at run time, per signature, on first call. Your code is never compiled ahead of time — only stdlib and package code that an author precompiled into a <code>.ji</code> or pkgimage. So the first call to <code>solve(data)</code> may take two seconds and the second forty microseconds, and both numbers are real. Time-to-first-result and type stability dominate perceived speed and actual speed respectively; confusing the two is the most common way people optimise the wrong thing.</p>
+<p>Memory comes from a non-moving mark-sweep collector with generational behaviour since 1.10. Non-moving matters: arrays never relocate, so a <code>Ptr</code> into a <code>Vector</code> stays valid for the object&#x27;s lifetime, which is why <code>ccall</code> and <code>unsafe_wrap</code> are usable in production. Arrays are column-major and 1-based by default; <code>OffsetArrays</code> changes the base, never the memory order.</p>
+<p>Concurrency is task-based: <code>@spawn</code> creates a <code>Task</code>, <code>@sync</code> waits for children, <code>Threads.@threads</code> splits a loop, <code>-t N</code> sets the thread count. Nothing checks for data races, so the discipline is: partition indices, give each task its own output buffer, use <code>Threads.Atomic</code> or a lock only where a partition is impossible. <code>Distributed</code> is a separate model — multi-process, serialising arguments, failing differently.</p>
+<p>Where it sits today: the language you reach for when a Python prototype needs a C or Fortran rewrite and you would rather not maintain three languages.</p>
+<h2 id="language-tour">Language tour</h2>
+<p><strong>Structs are concrete and typed.</strong> No inheritance for data; fields are declared with types, and a struct cannot gain fields later.</p>
+<pre><code>abstract type Shape end
+struct Circle &lt;: Shape; r::Float64; end
+struct Rect &lt;: Shape; w::Float64; h::Float64; end
+
+area(c::Circle) = π * c.r^2
+area(r::Rect) = r.w * r.h
+area.((Circle(1.0), Rect(2.0, 3.0)))     # broadcast over a tuple</code></pre>
+<p><strong>Parametric structs keep element types concrete.</strong> <code>struct Sample{T&lt;:Real}</code> with <code>values::Vector{T}</code> and <code>label::Symbol</code> makes <code>Sample{Float64}</code> hold an unboxed <code>Vector{Float64}</code>, while bare <code>Sample</code> is an abstract <code>UnionAll</code> you cannot instantiate.</p>
+<p><strong>Methods accumulate on the generic function</strong>, from any file or package, newest definition winning for matching signatures — which is what makes both extension and accidental breakage easy.</p>
+<pre><code>describe(x::Integer) = &quot;integer $(x)&quot;
+describe(x::AbstractFloat) = &quot;float $(x)&quot;
+describe(x) = &quot;something else: $(typeof(x))&quot;</code></pre>
+<p><strong>Interfaces are duck-typed conventions, not declarations.</strong> Subtype <code>AbstractArray</code> and implement <code>size</code>, <code>getindex</code>, optionally <code>axes</code>/<code>IndexStyle</code>. Iteration needs <code>iterate</code>; printing needs <code>show</code>. A missing method surfaces as a <code>MethodError</code> at the call site, not at the type definition.</p>
+<p><strong>Multiple return values are tuples</strong>, destructured by assignment: <code>lo, hi = extrema(xs)</code>, <code>return lo, hi, mean</code>.</p>
+<p><strong>Broadcast is the vectorised layer, and it is not a macro.</strong> The dot syntax fuses elementwise operations into one loop with no temporaries:</p>
+<pre><code>x = collect(1.0:1.0e6)
+y = @. sin(x) + 2 * cos(x)      # one fused loop, no intermediates
+z = similar(x); @. z = sin(x) + 2 * cos(x)    # into preallocated output</code></pre>
+<p><strong>Exceptions are typed.</strong> <code>struct ConfigError &lt;: Exception; msg::String; end</code> with <code>Base.showerror(io, e) = print(io, &quot;ConfigError: &quot;, e.msg)</code>. <code>catch e</code> catches interrupts too, so narrow: <code>catch e; e isa ConfigError || rethrow(); ...</code>.</p>
+<p><strong>Macros are functions from expressions to expressions</strong>, expanded before lowering. Write one when you must control evaluation (a block, a symbol, a short circuit); write a function when you need a value.</p>
+<pre><code>macro timed(ex)
+    quote
+        local t0 = time_ns()
+        local val = $(esc(ex))
+        (val, (time_ns() - t0) / 1e9)
+    end
+end</code></pre>
+<p><strong>Strings are UTF-8 and indexed by byte.</strong> <code>length(s)</code> counts characters, <code>ncodeunits(s)</code> counts bytes, <code>eachindex(s)</code> yields valid offsets. Use <code>eachindex</code>, <code>nextind</code> or <code>collect(s)</code> when iterating; <code>s[2]</code> on <code>&quot;αβ&quot;</code> throws <code>StringIndexError</code>.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>MyPkg/
-  Project.toml              name, uuid, version, [deps], [compat], [weakdeps]
-  Manifest.toml             exact resolved versions; commit for apps, not libraries
-  src/MyPkg.jl              module MyPkg ... include(...) ... end
-  src/types.jl              concrete structs, one concern per file
-  src/solve.jl              implementation, docstring above every public method
+  Project.toml              name, uuid, version, [deps], [compat], [weakdeps], [extensions]
+  Manifest.toml             exact resolved versions; commit for apps, not for libraries
+  LocalPreferences.toml     per-machine overrides for preference-driven packages
+  src/MyPkg.jl              module MyPkg ... include(&quot;types.jl&quot;) ... end
+  src/solve.jl              implementation; docstring above every public method
   ext/MyPkgPlotsExt.jl      package extension, loaded only when a weak dep is present
   test/runtests.jl          top-level @testset; this is what Pkg.test() runs
   test/Project.toml         test-only deps: Test, Aqua, JET, BenchmarkTools
   bench/benchmarks.jl       BenchmarkTools group, run manually or in CI
   docs/make.jl              Documenter build
   .JuliaFormatter.toml      formatter configuration</code></pre>
-<p>Beginners <code>Pkg.add</code> into the default global environment instead of the project, so the code runs on their machine and cannot be reproduced on CI. They forget the <code>uuid</code> in <code>Project.toml</code>, or put <code>using</code> statements inside functions where they are both slow and invisible to precompilation. They also skip <code>test/Project.toml</code>, which silently promotes test-only packages into the library&#x27;s real dependencies, and commit <code>Manifest.toml</code> for a library where downstream resolution should stay free.</p>
-<h2 id="toolchain">Toolchain</h2>
-<pre><code># Toolchains
-juliaup add 1.13 &amp;&amp; juliaup default 1.13
-juliaup status
-julia +1.13 --version
+<p>A <code>Project.toml</code> that will actually resolve downstream:</p>
+<pre><code>name = &quot;MyPkg&quot;
+uuid = &quot;6b1f3a2e-0c4d-4a1e-9f6c-2f7b8d1e5a30&quot;
+version = &quot;0.3.1&quot;
 
-# Create a package (Project.toml + src/ + test/ skeleton)
+[deps]
+LinearAlgebra = &quot;37e2e46d-f89d-539d-b4ee-838fcccc9c8e&quot;
+
+[weakdeps]
+Plots = &quot;91a5bcdd-55d7-5caf-9e0b-520d859cae80&quot;
+
+[extensions]
+MyPkgPlotsExt = &quot;Plots&quot;
+
+[compat]
+Plots = &quot;1.38&quot;
+julia = &quot;1.10&quot;</code></pre>
+<p>Three things make it correct: the <code>uuid</code> is present and never changes (it is the identity downstream resolution uses), <code>[compat]</code> bounds every dependency and <code>julia</code> itself, and <code>[weakdeps]</code>/<code>[extensions]</code> put optional integrations in <code>ext/</code> instead of forcing <code>Plots</code> on everyone.</p>
+<p>Where beginners go wrong, in order of frequency:</p>
+<ul><li><code>Pkg.add</code> into the default global environment instead of the project. It runs on their machine and cannot be reproduced on CI. Fix: <code>Pkg.activate(&quot;.&quot;)</code> first, or always launch with <code>--project=.</code>.</li><li>No <code>uuid</code>, so the package cannot be <code>dev</code>ed or depended on and <code>Pkg</code> reports <code>expected package MyPkg to exist at path ...</code> in confusing ways.</li><li><code>using</code> statements inside function bodies: a lookup per call, invisible to precompilation, and order-dependent <code>UndefVarError</code> on a cold load.</li><li>No <code>test/Project.toml</code>, so <code>Pkg.add(&quot;Aqua&quot;)</code> in the REPL promotes a test tool into the library&#x27;s real dependencies and every user installs it.</li><li>Committing <code>Manifest.toml</code> for a library — downstream resolution must stay free. For an application or an analysis repository, commit it; that is the reproducibility argument.</li><li>Hand-editing <code>Manifest.toml</code>. Use <code>Pkg.pin</code>, <code>Pkg.free</code>, <code>Pkg.update(names=[...])</code>.</li></ul>
+<h2 id="toolchain">Toolchain</h2>
+<pre><code> # Toolchains
+juliaup add 1.11 &amp;&amp; juliaup default 1.11     # check the current release before pinning
+juliaup status &amp;&amp; julia +1.11 --version
+
+ # Create a package skeleton (Project.toml, src/, test/)
 julia -e &#x27;using Pkg; Pkg.generate(&quot;MyPkg&quot;)&#x27;
 
-# Dependencies, inside the project environment
+ # Dependencies, inside the project environment
 julia --project=. -e &#x27;using Pkg; Pkg.instantiate()&#x27;
 julia --project=. -e &#x27;using Pkg; Pkg.add(&quot;JSON3&quot;)&#x27;
-julia --project=. -e &#x27;using Pkg; Pkg.add([&quot;Aqua&quot;, &quot;JET&quot;]); Pkg.status()&#x27;
-julia --project=. -e &#x27;using Pkg; Pkg.update(); Pkg.resolve()&#x27;
-julia --project=. -e &#x27;using Pkg; Pkg.precompile()&#x27;
+julia --project=. -e &#x27;using Pkg; Pkg.status(; outdated=true)&#x27;
+julia --project=. -e &#x27;using Pkg; Pkg.pin(name=&quot;JSON3&quot;, version=&quot;1.14.0&quot;)&#x27;
+julia --project=. -e &#x27;using Pkg; Pkg.develop(path=&quot;../MyPkg&quot;)&#x27;
+julia --project=. -e &#x27;using Pkg; Pkg.precompile(strict=true)&#x27;
 
-# Run
-julia --project=. src/MyPkg.jl
+ # Run
 julia --project=. --startup-file=no script.jl
-julia --project=. -t auto script.jl            # threads = all cores
-julia --project=. --heap-size-hint=8G script.jl
+julia --project=. -t auto script.jl                  # threads = all cores
+julia --project=. -t 8 --heap-size-hint=8G script.jl
+julia --project=. --pkgimages=no script.jl           # disable native code cache (1.11+)
+julia --project=. -O0 script.jl                      # fast compile, slow code: edit loop
+julia --project=. --compile=min --trace-compile=stderr script.jl
 
-# Test
+ # Test
 julia --project=. -e &#x27;using Pkg; Pkg.test()&#x27;
-julia --project=. --check-bounds=yes test/runtests.jl
+julia --project=. -e &#x27;using Pkg; Pkg.test(&quot;MyPkg&quot;; julia_args=[&quot;--check-bounds=yes&quot;])&#x27;
 julia --project=. --depwarn=error test/runtests.jl
-julia --project=. --code-coverage=user test/runtests.jl   # then Coverage.jl
+julia --project=. --code-coverage=user test/runtests.jl     # then Coverage.jl
 julia --project=. -e &#x27;using Aqua, MyPkg; Aqua.test_all(MyPkg)&#x27;
 
-# Static analysis
+ # Static analysis
 julia --project=. -e &#x27;using JET; JET.report_package(&quot;MyPkg&quot;)&#x27;
 julia --project=. -e &#x27;using JET, MyPkg; JET.@report_opt MyPkg.solve(1.0)&#x27;
 
-# Format (JuliaFormatter is not in the stdlib)
+ # Format (JuliaFormatter is not in the stdlib)
 julia --project=@. -e &#x27;using JuliaFormatter; format(&quot;.&quot;)&#x27;
-julia --project=@. -e &#x27;using JuliaFormatter; format(&quot;src&quot;; verbose=true)&#x27;
+julia --project=@. -e &#x27;using JuliaFormatter; format(&quot;.&quot;, overwrite=false)&#x27;   # CI: fail, do not rewrite
 
-# Profile and benchmark
+ # Profile and benchmark
 julia --project=. -e &#x27;using Profile; @profile MyPkg.solve(x); Profile.print()&#x27;
 julia --project=. -e &#x27;using BenchmarkTools; @btime MyPkg.solve($x)&#x27;
 julia --project=. -e &#x27;using Profile, ProfileView; @profview MyPkg.solve(x)&#x27;
+julia --project=. -e &#x27;using Profile; Profile.Allocs.@profile sample_rate=0.01 MyPkg.solve(x)&#x27;
 
-# Interactive debugging
+ # Interactive debugging
 julia --project=. -i -e &#x27;using Debugger, MyPkg; @run MyPkg.solve(1.0)&#x27;
-julia --project=. --trace-eval test/runtests.jl           # watch top-level evaluation</code></pre>
+julia --project=. --trace-eval test/runtests.jl      # watch top-level evaluation</code></pre>
+<p>Two flags worth internalising. <code>--startup-file=no</code> removes <code>~/.julia/config/startup.jl</code> from the picture, which is where half the &quot;works for me&quot; differences come from. <code>-O0</code> with <code>--compile=min</code> is right while editing logic in a slow-starting package; switch back before measuring.</p>
+<p><code>Pkg.test()</code> does more than run <code>test/runtests.jl</code>: it builds a temporary environment from <code>test/Project.toml</code> (or <code>[extras]</code>/<code>[targets]</code>), instantiates it in isolation, and runs the tests with the package <code>dev</code>ed in. That isolation is why a test can pass under <code>julia test/runtests.jl</code> and fail under <code>Pkg.test()</code> — the standalone run sees your global environment.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Dispatch instead of branching on type.</strong> <code>f(x::AbstractVector)</code>, <code>f(x::AbstractMatrix)</code> compiles a specialised method per signature; <code>if x isa Vector</code> inside one method defeats the compiler and slows every call.</li><li><strong>Every method should return one concrete type.</strong> A function returning <code>Float64</code> on one branch and <code>Nothing</code> on another forces boxing at every call site; that is the single largest performance defect in Julia code.</li><li><strong>Type every struct field concretely, and parametrise the struct.</strong> <code>struct S; x; end</code> stores <code>x::Any</code> and boxes it; <code>struct S{T}; x::T; end</code> lets the compiler keep it in registers.</li><li><strong>Never use non-<code>const</code> globals inside functions.</strong> A global&#x27;s type can change at any time, so the compiler must re-resolve it on every access; pass it as an argument or mark it <code>const</code>.</li><li><strong>Containers should have concrete element types.</strong> <code>Vector{Real}</code> or <code>Vector{Any}</code> boxes each element and dispatches dynamically; use <code>Vector{Float64}</code>, or parametrise the function on <code>T</code> and let it specialise.</li><li><strong>Respect column-major order.</strong> The first index is contiguous, so <code>for j in axes(A,2), i in axes(A,1)</code> walks memory in order and is several times faster than the transposed loop on large arrays.</li><li><strong><code>@views</code> for slices, <code>.=</code> for in-place broadcast.</strong> <code>A[1:10, :]</code> allocates a copy per call; <code>@views A[1:10, :]</code> and <code>A[1:10, :] .= 0</code> do not.</li><li><strong>Iterate with <code>eachindex</code>/<code>axes</code>, not <code>1:length(x)</code>.</strong> Offset arrays and non-1-based axes make the hardcoded range wrong; <code>eachindex</code> is also what the compiler can best optimise.</li><li><strong>The trailing <code>!</code> marks mutation.</strong> <code>sort!</code> vs <code>sort</code>, <code>push!</code> vs <code>vcat</code>: callers rely on that convention, and a function that mutates an argument without the <code>!</code> is a latent aliasing bug.</li><li><strong>Compare floats with <code>isapprox</code>, never <code>==</code>.</strong> Binary floating point makes <code>0.1 + 0.2 == 0.3</code> false; <code>isapprox(a, b)</code> with an explicit <code>rtol</code> is the honest comparison.</li><li><strong>Handle <code>missing</code> explicitly.</strong> <code>missing</code> propagates through arithmetic and throws <code>TypeError</code> in a boolean context, so use <code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code> or <code>passmissing</code> at the boundary rather than deep inside the algorithm.</li><li><strong>Assign arrays knowingly.</strong> <code>b = a</code> aliases; <code>b = copy(a)</code> does not. Aliasing is the most common source of &quot;my function corrupted the caller&#x27;s data&quot; and of silently shared buffers across threads.</li></ul>
+<ul><li><strong>Dispatch instead of branching on type.</strong> <code>f(x::AbstractVector)</code> and <code>f(x::AbstractMatrix)</code> compile a specialised method each; <code>if x isa Vector</code> inside one method defeats the compiler. If you are writing <code>typeof(x) === ...</code>, the method table should be doing that work.</li><li><strong>Every method should return one concrete type.</strong> Returning <code>Float64</code> on one branch and <code>Nothing</code> on another forces boxing at every call site — the single largest performance defect in Julia code. Return a sentinel, or a <code>Union</code> of two or three members the compiler can still split on.</li><li><strong>Type every struct field concretely, and parametrise.</strong> <code>struct S; x; end</code> stores <code>x::Any</code> and boxes it; <code>struct S{T}; x::T; end</code> lets the compiler keep it in registers.</li><li><strong>Never use non-<code>const</code> globals inside functions.</strong> A global&#x27;s type can change at any time, so the compiler re-resolves it on every access. Pass it in, or declare <code>const CACHE = Dict{String,Int}()</code> — <code>const</code> binds the binding, not the contents, so the dict stays mutable.</li><li><strong>Containers should have concrete element types.</strong> <code>Vector{Real}</code> boxes each element and dispatches dynamically. Use <code>Vector{Float64}</code>, or parametrise the function on <code>T</code> and let it specialise.</li><li><strong>Respect column-major order.</strong> The first index is contiguous, so <code>for j in axes(A,2), i in axes(A,1)</code> walks memory in order and is several times faster than the transposed loop.</li><li><strong><code>@views</code> for slices, <code>.=</code> for in-place broadcast.</strong> <code>A[1:10, :]</code> allocates a copy per call; <code>@views A[1:10, :]</code> and <code>A[1:10, :] .= 0</code> do not.</li><li><strong>Iterate with <code>eachindex</code>/<code>axes</code>, not <code>1:length(x)</code>.</strong> Offset axes make the hardcoded range wrong, and <code>eachindex</code> is what the compiler optimises best.</li><li><strong>The trailing <code>!</code> marks mutation.</strong> <code>sort!</code> versus <code>sort</code>, <code>push!</code> versus <code>vcat</code>. A function that mutates an argument without the <code>!</code> is a latent aliasing bug.</li><li><strong>Compare floats with <code>isapprox</code>, never <code>==</code>.</strong> <code>0.1 + 0.2 == 0.3</code> is false. In tests, <code>@test a ≈ b</code> with a deliberate tolerance.</li><li><strong>Handle <code>missing</code> at boundaries.</strong> <code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code>, <code>passmissing</code> — not in the middle of arithmetic.</li><li><strong>Assign arrays knowingly.</strong> <code>b = a</code> aliases, <code>b = copy(a)</code> does not. Aliasing is the usual cause of &quot;my function corrupted the caller&#x27;s data&quot; and of shared buffers across threads.</li><li><strong>Docstrings above the definition, in signature order.</strong> <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code> immediately before it becomes <code>?name</code> output and Documenter input; separated by a blank line it is a free-floating string that does nothing.</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<h3 id="a-complete-small-program">A complete small program</h3>
+<p>Reads meter readings from a CSV and writes a report, dispatching on output format. Run with <code>julia --project=. -t auto meter_report.jl readings.csv json</code>.</p>
+<pre><code> # meter_report.jl
+using Dates, Printf, Statistics
+
+struct Reading
+    ts::DateTime
+    kwh::Float64
+end
+
+struct Meter
+    id::String
+    readings::Vector{Reading}
+end
+
+struct Anomaly
+    at::DateTime
+    kwh::Float64
+end
+
+const FMT = dateformat&quot;yyyy-mm-dd HH:MM:SS&quot;
+
+function load_meters(path::AbstractString)::Vector{Meter}
+    meters = Dict{String,Meter}()
+    for line in eachline(path)
+        (isempty(strip(line)) || startswith(line, &quot;id,&quot;)) &amp;&amp; continue
+        parts = split(line, &#x27;,&#x27;)
+        length(parts) == 3 || throw(ArgumentError(&quot;bad row: $(repr(line))&quot;))
+        id, ts, kwh = strip.(parts)
+        r = Reading(DateTime(ts, FMT), parse(Float64, kwh))
+        if haskey(meters, id)
+            push!(meters[id].readings, r)
+        else
+            meters[id] = Meter(id, [r])
+        end
+    end
+    return sort!(collect(values(meters)); by = m -&gt; m.id)
+end
+
+total_kwh(m::Meter) = sum(r -&gt; r.kwh, m.readings)
+peak_kwh(m::Meter) = maximum(r -&gt; r.kwh, m.readings)
+
+function anomalies(m::Meter; z::Float64 = 3.0)::Vector{Anomaly}
+    length(m.readings) &lt; 8 &amp;&amp; return Anomaly[]
+    ks = [r.kwh for r in m.readings]
+    μ, σ = mean(ks), std(ks)
+    σ == 0 &amp;&amp; return Anomaly[]
+    return [Anomaly(r.ts, r.kwh) for r in m.readings if abs(r.kwh - μ) &gt; z * σ]
+end
+
+abstract type OutputFormat end
+struct TextFormat &lt;: OutputFormat end
+struct JsonFormat &lt;: OutputFormat end
+
+function emit(io::IO, m::Meter, ::TextFormat)
+    @printf(io, &quot;%-6s %10.2f kWh  peak %7.2f  anomalies %d\n&quot;,
+            m.id, total_kwh(m), peak_kwh(m), length(anomalies(m)))
+end
+
+function emit(io::IO, m::Meter, ::JsonFormat)
+    @printf(io, &quot;{\&quot;id\&quot;:\&quot;%s\&quot;,\&quot;total\&quot;:%.3f,\&quot;peak\&quot;:%.3f,\&quot;anomalies\&quot;:%d}\n&quot;,
+            m.id, total_kwh(m), peak_kwh(m), length(anomalies(m)))
+end
+
+pick_format(::Nothing) = TextFormat()
+pick_format(s) = lowercase(s) == &quot;json&quot; ? JsonFormat() : TextFormat()
+
+function main(args::Vector{String} = ARGS)
+    isempty(args) &amp;&amp; (println(stderr, &quot;usage: meter_report.jl &lt;csv&gt; [text|json]&quot;); return 1)
+    meters = load_meters(args[1])
+    fmt = pick_format(length(args) &gt; 1 ? args[2] : nothing)
+    open(&quot;report.out&quot;, &quot;w&quot;) do io
+        for m in meters
+            emit(io, m, fmt)
+        end
+    end
+    @printf(stderr, &quot;wrote %d meters to report.out\n&quot;, length(meters))
+    return 0
+end
+
+exit(main())</code></pre>
+<p>What makes this Julia rather than Python with different syntax: <code>emit</code> has methods instead of a format switch, <code>total_kwh</code> returns <code>Float64</code> on every path so the loop stays monomorphic, <code>load_meters</code> declares its return type so the element type is provable, and <code>Anomaly</code> is concrete so the comprehension produces <code>Vector{Anomaly}</code> and not <code>Vector{Any}</code>.</p>
+<h3 id="parallel-map-over-independent-work">Parallel map over independent work</h3>
+<pre><code>using Base.Threads
+
+function parallel_total(meters::Vector{Meter})::Float64
+    partial = zeros(Float64, nthreads())
+    @threads for i in eachindex(meters)      # each task writes its own slot
+        partial[threadid()] += total_kwh(meters[i])
+    end
+    return sum(partial)
+end</code></pre>
+<p><code>threadid()</code> is the only shared write and it targets a distinct slot, which is why no lock is needed. A <code>+=</code> into one shared accumulator is a data race that silently loses counts.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<pre><code> # test/runtests.jl
+using Test
+using MyPkg
+
+@testset &quot;MyPkg&quot; begin
+    @testset &quot;total_kwh&quot; begin
+        m = Meter(&quot;m1&quot;, [Reading(DateTime(2026, 1, 1), 1.5),
+                         Reading(DateTime(2026, 1, 2), 2.5)])
+        @test total_kwh(m) == 4.0
+        @test total_kwh(m) isa Float64
+        @test_throws MethodError total_kwh(&quot;not a meter&quot;)
+        @test @inferred(total_kwh(m)) == 4.0    # fails if the return type goes unstable
+    end
+
+    @testset &quot;anomalies&quot; begin
+        flat = Meter(&quot;flat&quot;, [Reading(DateTime(2026, 1, i), 1.0) for i in 1:20])
+        @test isempty(anomalies(flat))          # σ == 0 short circuit
+        spiky = Meter(&quot;spiky&quot;, vcat(flat.readings, [Reading(DateTime(2026, 1, 21), 99.0)]))
+        @test length(anomalies(spiky)) == 1
+    end
+
+    @testset &quot;float comparisons&quot; begin
+        m = Meter(&quot;f&quot;, [Reading(DateTime(2026,1,1), 0.1), Reading(DateTime(2026,1,2), 0.2)])
+        @test total_kwh(m) ≈ 0.3
+    end
+end</code></pre>
+<p><code>@inferred</code> is the cheapest type-stability regression test in the language: it asserts that inference produces one concrete type and fails the day someone adds a <code>return nothing</code> branch.</p>
+<pre><code> # .github/workflows/ci.yml
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        julia-version: [&#x27;1.10&#x27;, &#x27;1&#x27;]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia-version }}
+      - uses: julia-actions/cache@v2
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+      - uses: julia-actions/julia-processcoverage@v1</code></pre>
+<p>Test the LTS and the current stable in the matrix; testing only <code>1</code> hides the day the code starts requiring a new feature. Add a job that runs <code>Aqua.test_all</code> and <code>JET.report_package</code> and fails on their output — they catch ambiguities, unbound type parameters, stale deps and inference errors that no unit test will.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Type instability</td><td>10-100x slowdown, allocations per call</td><td>Annotate the return, <code>@code_warntype</code>, split into methods with concrete returns</td></tr><tr><td>Non-<code>const</code> global in a function</td><td>Slow and unpredictable, worse as the session grows</td><td>Pass as an argument; <code>const</code> at module level</td></tr><tr><td><code>Any</code>/abstract struct fields</td><td>Boxing on every access, dynamic dispatch</td><td>Parametrise the struct: <code>struct S{T}; x::T; end</code></td></tr><tr><td><code>Vector{Any}</code> or <code>Vector{Real}</code></td><td>Element access allocates, iteration is slow</td><td>Concrete element type, or a function parametrised on the eltype</td></tr><tr><td>Growing an array in a loop</td><td>Superlinear time, GC pressure</td><td><code>sizehint!</code>, preallocate with <code>similar</code>, or <code>push!</code> with a known bound</td></tr><tr><td>Wrong iteration order</td><td>Large arrays much slower than expected</td><td>Loop so the first index varies fastest</td></tr><tr><td>Slicing in a hot loop</td><td>Massive allocation counts</td><td><code>@views</code>, <code>view</code>, or <code>.=</code> into a preallocated destination</td></tr><tr><td><code>@time</code> on a first call</td><td>Includes compilation; conclusions are wrong</td><td><code>@btime</code> from BenchmarkTools, after a warm-up call</td></tr><tr><td><code>==</code> on floats</td><td>Tests fail intermittently</td><td><code>isapprox</code> with an explicit tolerance</td></tr><tr><td><code>1:length(x)</code> with offset axes</td><td><code>BoundsError</code> or a silently skipped element</td><td><code>eachindex(x)</code>, <code>axes(x, 1)</code></td></tr><tr><td><code>@inbounds</code> without proven bounds</td><td>Segfault or silent memory corruption</td><td>Remove it; use <code>--check-bounds=yes</code> when debugging</td></tr><tr><td>Integer index into a <code>String</code></td><td><code>StringIndexError</code> on non-ASCII text</td><td><code>eachindex(str)</code>, <code>nextind</code>, <code>collect(str)</code>, <code>graphemes</code></td></tr><tr><td>Soft scope at top level</td><td>A <code>for</code> loop at global scope does not update the outer variable</td><td>Wrap in a function or a <code>let</code> block</td></tr><tr><td><code>missing</code> in an <code>if</code></td><td><code>TypeError: non-boolean (Missing) used in boolean context</code></td><td><code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code></td></tr><tr><td><code>Dict()</code> without parameters</td><td><code>Dict{Any,Any}</code>: slow, boxes keys and values</td><td><code>Dict{String,Int}()</code></td></tr><tr><td>Integer division expectation</td><td><code>1/2</code> gives <code>0.5</code>, then <code>InexactError</code> later</td><td><code>div</code>, <code>÷</code>, <code>fld</code>, <code>cld</code> where integers are meant</td></tr><tr><td>World-age surprise</td><td><code>MethodError</code> for a method defined at run time</td><td><code>Base.invokelatest</code>, or restructure to avoid <code>eval</code></td></tr><tr><td>Package added to the global env</td><td>Works locally, fails on CI</td><td><code>Pkg.activate(project)</code> then <code>Pkg.add</code>; commit <code>Project.toml</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Type instability</td><td>10-100x slowdown, allocations per call</td><td>Annotate the return, read <code>@code_warntype</code>, split into methods with concrete returns</td></tr><tr><td>Non-<code>const</code> global in a function</td><td>Slow and unpredictable, worse as the session grows</td><td>Pass as an argument; <code>const</code> at module level</td></tr><tr><td><code>Any</code>/abstract struct fields</td><td>Boxing on every access, dynamic dispatch</td><td>Parametrise the struct: <code>struct S{T}; x::T; end</code></td></tr><tr><td><code>Vector{Any}</code> or <code>Vector{Real}</code></td><td>Element access allocates, iteration is slow</td><td>Concrete element type, or a function parametrised on the eltype</td></tr><tr><td>Growing an array in a loop</td><td>Superlinear time, GC pressure</td><td><code>sizehint!</code>, preallocate with <code>similar</code>, or <code>push!</code> with a known bound</td></tr><tr><td>Wrong iteration order</td><td>Large arrays much slower than expected</td><td>Loop so the first index varies fastest</td></tr><tr><td>Slicing in a hot loop</td><td>Massive allocation counts</td><td><code>@views</code>, <code>view</code>, or <code>.=</code> into a preallocated destination</td></tr><tr><td><code>@time</code> on a first call</td><td>Includes compilation; conclusions are wrong</td><td><code>@btime</code> from BenchmarkTools, after a warm-up call</td></tr><tr><td><code>==</code> on floats</td><td>Tests fail intermittently</td><td><code>isapprox</code> with an explicit tolerance</td></tr><tr><td><code>1:length(x)</code> with offset axes</td><td><code>BoundsError</code> or a silently skipped element</td><td><code>eachindex(x)</code>, <code>axes(x, 1)</code></td></tr><tr><td><code>@inbounds</code> without proven bounds</td><td>Segfault or silent memory corruption</td><td>Remove it; use <code>--check-bounds=yes</code> when debugging</td></tr><tr><td>Integer index into a <code>String</code></td><td><code>StringIndexError</code> on non-ASCII text</td><td><code>eachindex(str)</code>, <code>nextind</code>, <code>collect(str)</code></td></tr><tr><td>Soft scope at top level</td><td>A <code>for</code> loop at global scope does not update the outer variable</td><td>Wrap in a function or a <code>let</code> block</td></tr><tr><td><code>missing</code> in an <code>if</code></td><td><code>TypeError: non-boolean (Missing) used in boolean context</code></td><td><code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code></td></tr><tr><td>Package added to the global env</td><td>Works locally, fails on CI</td><td><code>Pkg.activate(project)</code> then <code>Pkg.add</code>; commit <code>Project.toml</code></td></tr><tr><td>Method ambiguity</td><td><code>MethodError: ambiguous</code> on the one combination you did not test</td><td><code>Aqua.test_all</code> in CI; add a disambiguating method</td></tr><tr><td><code>push!</code> from several threads into one vector</td><td>Lost elements, corrupt internal state, no error</td><td>Per-task buffers then <code>append!</code>; or a <code>Channel</code></td></tr><tr><td>Stale precompile cache</td><td>Edits not taking effect after changing a dependency</td><td><code>Pkg.precompile()</code>, or delete <code>~/.julia/compiled/v1.11/MyPkg</code></td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p><code>@code_warntype</code> is the first tool, not the debugger: it prints inferred types for every variable and flags non-concrete ones in red. <code>@code_typed</code> shows the optimised IR with concrete types, <code>@code_llvm</code>/<code>@code_native</code> the generated code, and <code>@which f(x)</code> names the exact method that will be called.</p>
+<p><code>@code_warntype</code> is the first tool, not the debugger: it prints the inferred type of every variable and flags non-concrete ones in red (as <code>Any</code> or a <code>Union</code> when colour is off). <code>@code_typed</code> shows optimised IR after inference, <code>@code_llvm</code>/<code>@code_native</code> the generated code, <code>@which f(x)</code> the exact method that will run — which settles &quot;why is it taking the generic path&quot; in one line.</p>
 <pre><code>julia --project=. -e &#x27;using MyPkg; @code_warntype MyPkg.solve(1.0)&#x27;
 julia --project=. -e &#x27;using MyPkg; @code_typed MyPkg.solve(1.0)&#x27;
 julia --project=. -e &#x27;using MyPkg; @which MyPkg.solve(1.0)&#x27;
 julia --project=. -e &#x27;using JET; JET.@report_opt MyPkg.solve(1.0)&#x27;
-julia --project=. -i -e &#x27;using Debugger, MyPkg; @enter MyPkg.solve(1.0)&#x27;   # step with `n`, `s`, `fr`, `@locals`
-julia --project=. -e &#x27;using Infiltrator; @infiltrate&#x27;                     # drop-in breakpoint inside a function
-julia --project=. --trace-eval test/runtests.jl                           # locate a hang or slow precompile
-julia --project=. --check-bounds=yes script.jl                            # force bounds checks while hunting corruption</code></pre>
-<p>A Julia stack trace is numbered and read from the bottom up: the last frame is the throw site, and each frame carries the argument types, which is the important part. A <code>MethodError</code> is a type mismatch, not a missing function — the &quot;closest candidates&quot; list shows what signatures exist and which argument failed to match. <code>LoadError</code> wrapping another error during precompilation means the package failed to load, not that your script is wrong; run with <code>--startup-file=no</code> and the error&#x27;s real cause appears.</p>
-<p>Three tells that identify the usual culprit: a function that is slow the first time and fast the second is compilation latency, not an algorithm; a <code>MethodError</code> naming <code>::Missing</code> means missing data flowed into numeric code; and a 50x slowdown that appeared after adding one field to a struct is type instability, confirmed in seconds with <code>@code_warntype</code>.</p>
+julia --project=. -i -e &#x27;using Debugger, MyPkg; @enter MyPkg.solve(1.0)&#x27;   # n, s, fr, @locals
+julia --project=. --trace-eval test/runtests.jl                            # locate a hang
+julia --project=. --check-bounds=yes script.jl                             # hunting corruption
+julia --project=. --startup-file=no script.jl                              # rule out startup.jl</code></pre>
+<p>A Julia stack trace is numbered and read from the bottom up: the last frame is the throw site, and each frame carries argument types, which is the part that matters. A <code>MethodError</code> is a type mismatch, not a missing function — the &quot;closest candidates&quot; list shows which signatures exist and which argument failed to match. <code>LoadError</code> wrapping another error during precompilation means the package failed to load, not that your script is wrong.</p>
+<p>Four tells that identify the usual culprit:</p>
+<ul><li>Slow the first time and fast the second is compilation latency, not an algorithm. Confirm with <code>@time</code> on the second call.</li><li>A <code>MethodError</code> naming <code>::Missing</code> means missing data flowed into numeric code; fix the boundary, not the method table.</li><li>A 50x slowdown that appeared after adding one field to a struct is type instability; <code>@code_warntype</code> confirms in seconds.</li><li><code>MethodError: ambiguous</code> means two methods tie on the argument types; <code>Aqua.test_all</code> finds every one before a user does.</li></ul>
+<p>For a hang, <code>Ctrl-C</code> prints where the interpreter was; <code>JULIA_DEBUG=loading julia --project=. -e &#x27;using MyPkg&#x27;</code> prints the loading sequence when a package hangs during precompilation; <code>@info</code>/<code>@debug</code> from <code>Logging</code> beats print statements because it carries module and line.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>MethodError: no method matching f(::Int64, ::String)</code></td><td>No method accepts those types</td><td>Read &quot;closest candidates&quot;; convert the argument or add a method</td></tr><tr><td><code>UndefVarError: x not defined</code></td><td>Typo, wrong scope, or a missing <code>using</code></td><td>Check the module scope; <code>import</code> the name explicitly</td></tr><tr><td><code>BoundsError: attempt to access 3-element Vector{Int64} at index [4]</code></td><td>Index out of range (1-based)</td><td><code>eachindex</code>, <code>axes</code>, or fix the off-by-one</td></tr><tr><td><code>DimensionMismatch: A has dimensions (3,4) but B has dimensions (3,3)</code></td><td>Shapes do not align for the operation</td><td>Check <code>size</code>, transpose with <code>&#x27;</code> or <code>permutedims</code></td></tr><tr><td><code>InexactError: Int64(3.5)</code></td><td>Assigning a float into an integer container</td><td><code>round</code>/<code>floor</code>/<code>trunc</code> explicitly, or use a float container</td></tr><tr><td><code>StringIndexError: invalid index [2] for string</code></td><td>Index into the middle of a UTF-8 character</td><td><code>eachindex</code>, <code>nextind</code>, or <code>collect(str)</code></td></tr><tr><td><code>TypeError: non-boolean (Missing) used in boolean context</code></td><td><code>missing</code> reached an <code>if</code>/<code>&amp;&amp;</code></td><td><code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code></td></tr><tr><td><code>ArgumentError: Package Foo not found in current path</code></td><td>Dependency not added to this environment</td><td><code>julia --project=. -e &#x27;using Pkg; Pkg.add(&quot;Foo&quot;)&#x27;</code></td></tr><tr><td><code>KeyError: key &quot;x&quot; not found</code></td><td><code>Dict</code> lookup without a default</td><td><code>get(d, k, default)</code>, <code>haskey</code>, or <code>get!</code></td></tr><tr><td><code>StackOverflowError</code></td><td>Unbounded recursion, or a method calling itself through a conversion</td><td>Add a base case; check for an accidental <code>f(x::T) = f(convert(T, x))</code> loop</td></tr><tr><td><code>ERROR: LoadError: …</code> during precompilation</td><td>The package failed while loading</td><td>Read the innermost error; test with <code>--startup-file=no</code></td></tr><tr><td><code>SingularException(3)</code> / <code>PosDefException</code></td><td>Matrix is singular or not positive definite</td><td>Regularise, use <code>\</code> with a factorisation, or check the data</td></tr><tr><td><code>OutOfMemoryError</code></td><td>Materialising a huge broadcast or slice</td><td>Use <code>@views</code>, chunk the work, or <code>--heap-size-hint</code></td></tr><tr><td><code>Test.FallbackTestSetException: Some tests did not pass</code></td><td><code>Pkg.test()</code> had failures</td><td>Read the per-<code>@testset</code> breakdown above the summary line</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>MethodError: no method matching f(::Int64, ::String)</code></td><td>No method accepts those types</td><td>Read &quot;closest candidates&quot;; convert the argument or add a method</td></tr><tr><td><code>MethodError: ambiguous ...</code></td><td>Two methods tie for the same signature</td><td>Add an explicit method for the ambiguous combination</td></tr><tr><td><code>UndefVarError: x not defined</code></td><td>Typo, wrong scope, or a missing <code>using</code></td><td>Check module scope; <code>import</code> the name explicitly</td></tr><tr><td><code>BoundsError: attempt to access 3-element Vector{Int64} at index [4]</code></td><td>Index out of range (1-based)</td><td><code>eachindex</code>, <code>axes</code>, or fix the off-by-one</td></tr><tr><td><code>DimensionMismatch: A has dimensions (3,4) but B has dimensions (3,3)</code></td><td>Shapes do not align</td><td>Check <code>size</code>, transpose with <code>&#x27;</code> or <code>permutedims</code></td></tr><tr><td><code>StringIndexError: invalid index [2] for string</code></td><td>Index into the middle of a UTF-8 character</td><td><code>eachindex</code>, <code>nextind</code>, or <code>collect(str)</code></td></tr><tr><td><code>TypeError: non-boolean (Missing) used in boolean context</code></td><td><code>missing</code> reached an <code>if</code>/<code>&amp;&amp;</code></td><td><code>ismissing</code>, <code>coalesce</code>, <code>skipmissing</code></td></tr><tr><td><code>ArgumentError: Package Foo not found in current path</code></td><td>Dependency not added to this environment</td><td><code>julia --project=. -e &#x27;using Pkg; Pkg.add(&quot;Foo&quot;)&#x27;</code></td></tr><tr><td><code>StackOverflowError</code></td><td>Unbounded recursion, or a method calling itself through a conversion</td><td>Add a base case; look for <code>f(x::T) = f(convert(T, x))</code></td></tr><tr><td><code>ERROR: LoadError: ...</code> during precompilation</td><td>The package failed while loading</td><td>Read the innermost error; test with <code>--startup-file=no</code></td></tr><tr><td><code>OutOfMemoryError</code></td><td>Materialising a huge broadcast or slice</td><td><code>@views</code>, chunk the work, or <code>--heap-size-hint</code></td></tr><tr><td><code>Test.FallbackTestSetException: Some tests did not pass</code></td><td><code>Pkg.test()</code> had failures</td><td>Read the per-<code>@testset</code> breakdown above the summary</td></tr><tr><td><code>ConcurrencyViolationError</code> (1.11+)</td><td>A mutable container used from two tasks at once</td><td>Give each task its own container; lock only where unavoidable</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>Cost lives in three places: dynamic dispatch and boxing from type instability, allocation (slices, temporaries, growing arrays), and cache misses from wrong iteration order. Compilation latency is the fourth, and it is the one users feel first.</p>
-<p>Measure in this order: <code>@time</code> once to see allocations, <code>@btime</code> from BenchmarkTools for a real timing after warm-up, <code>@code_warntype</code> for the inferred types, then <code>Profile</code>/<code>ProfileView</code> for where the time actually goes. <code>@allocated</code> and <code>Profile.Allocs</code> answer &quot;what is allocating&quot;, which is usually the same question as &quot;why is this slow&quot;.</p>
+<p>Cost lives in four places: dispatch and boxing from type instability, allocation (slices, temporaries, growing arrays), cache misses from wrong iteration order, and compilation latency. The first three are algorithmic in effect; the fourth is what users feel first and most often mistake for the other three.</p>
+<p>Measure in this order: <code>@time</code> once to see allocations, <code>@btime</code> for a real timing after warm-up, <code>@code_warntype</code> for inferred types, then <code>Profile</code>/<code>ProfileView</code> for where the time goes. <code>@allocated</code> and <code>Profile.Allocs</code> answer &quot;what is allocating&quot;, usually the same question as &quot;why is this slow&quot;.</p>
+<pre><code>using BenchmarkTools
+x = rand(1000)
+
+@time  solve(x)            # first call: includes compilation. Read the allocations, not the time
+@time  solve(x)            # second call: the real timing
+@btime solve($x)           # interpolate the variable, or you are measuring a global
+@ballocated solve($x)      # bytes per call: the number that predicts GC pressure</code></pre>
 <p>Wins in order:</p>
-<ol><li>Remove non-<code>const</code> globals and type the struct fields; this alone often gives 10-100x.</li><li>Fix type instability at the source: one concrete return type per method, no <code>Union</code> of hot-path types.</li><li>Stop allocating: <code>@views</code> on slices, <code>.=</code> into preallocated output, <code>similar</code> instead of <code>vcat</code> in a loop, <code>sizehint!</code> before <code>push!</code>.</li><li>Iterate in memory order, first index innermost, and use <code>eachindex</code>/<code>axes</code> so the compiler can prove bounds.</li><li>Make dispatch static where it matters: parametrise on the element type, avoid <code>Vector{AbstractType}</code>, and keep <code>Function</code> arguments concrete or use <code>FunctionWrappers</code> sparingly.</li><li>Multithread independent work with <code>Threads.@threads</code> or <code>@sync</code>/<code>@spawn</code>, sized with <code>-t</code>; keep per-task state separate rather than locking.</li><li>For small fixed-size data, <code>StaticArrays</code> removes heap allocation entirely; for tight numeric loops, <code>@simd</code> and <code>LoopVectorization</code> pay off only after 1-5.</li><li>Reduce time-to-first-result with <code>PrecompileTools.@compile_workload</code> around the real entry points, and check TTFX as a metric rather than guessing.</li></ol>
-<p>The optimisation that wastes time: sprinkling <code>@inbounds</code>, <code>@simd</code> and <code>--compile=all</code> before the function is type-stable. On an unstable function they change nothing measurable and <code>@inbounds</code> on unproven bounds turns a <code>BoundsError</code> into memory corruption. The second waste is benchmarking with <code>@time</code> on a cold call and optimising the compiler&#x27;s first-call latency as if it were the algorithm.</p>
+<ol><li>Remove non-<code>const</code> globals and type the struct fields; often 10-100x on its own.</li><li>Fix type instability at the source: one concrete return type per method, no <code>Union</code> of hot-path types.</li><li>Stop allocating: <code>@views</code>, <code>.=</code> into preallocated output, <code>similar</code> instead of <code>vcat</code> in a loop, <code>sizehint!</code> before <code>push!</code>.</li><li>Iterate in memory order, first index innermost, with <code>eachindex</code>/<code>axes</code> so bounds become provable.</li><li>Make dispatch static where it matters: parametrise on the element type, avoid <code>Vector{AbstractType}</code>, keep <code>Function</code> arguments concrete.</li><li>Multithread independent work with <code>Threads.@threads</code> or <code>@sync</code>/<code>@spawn</code>; keep per-task state separate rather than locking.</li><li>Reduce time-to-first-result with <code>PrecompileTools.@compile_workload</code> around the real entry points.</li></ol>
+<h3 id="the-compile-time-problem">The compile-time problem</h3>
+<p>Two latencies get conflated. Package load time is the cost of <code>using MyPkg</code>: deserialising precompiled code, fixed per package. First-call latency (TTFX) is compiling the specific method for your argument types, and it scales with how many distinct signatures the workload touches — which is why a plotting script hitting forty methods feels worse than a solver hitting three.</p>
+<pre><code> # src/precompile.jl, included at the end of the module
+using PrecompileTools: @compile_workload, @setup_workload
+
+@setup_workload begin
+    path = joinpath(@__DIR__, &quot;..&quot;, &quot;test&quot;, &quot;sample.csv&quot;)
+    isfile(path) || return
+    meters = load_meters(path)
+    @compile_workload begin
+        for m in meters
+            total_kwh(m); peak_kwh(m); anomalies(m)
+            emit(devnull, m, TextFormat())
+        end
+    end
+end</code></pre>
+<p><code>@compile_workload</code> runs the block during precompilation and records native code so the first real call is already compiled; <code>@setup_workload</code> keeps fixture construction out of the recorded cost. Keep the workload small and representative — one that touches everything doubles precompile time and helps nobody. Since 1.11 the recorded code lives in <code>pkgimage</code> files under <code>~/.julia/compiled/v1.11/MyPkg/</code>, and <code>--pkgimages=no</code> turns it off when a stale cache is lying to you.</p>
+<p>The other half is invalidation: editing one method can invalidate precompiled code for many downstream packages, which recompile on the next load with no warning beyond a slow <code>using</code>. <code>SnoopCompile.jl</code> reports what invalidated what; reach for it when <code>using</code> a big stack takes 30 seconds after a small edit.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>Deployment.</strong> Shipping Julia means shipping a runtime. <code>PackageCompiler.jl</code> builds a sysimage and app bundle; <code>JuliaC.jl</code> is the newer trimmed-binary route. Either way the artefact is tens to hundreds of megabytes and does not start like a Go binary. Plan for a container, not a 20 MB static executable.</li><li><strong>Precompilation in CI.</strong> A cold <code>Pkg.instantiate(); Pkg.precompile()</code> on a large SciML stack takes minutes to tens of minutes. Cache <code>~/.julia</code> between runs and pin the manifest so the cache hits.</li><li><strong>Invalidation cascades.</strong> A small edit to a widely used internal method can invalidate the downstream graph. Keep core generic functions narrow, and track <code>using</code> time as a regression metric.</li><li><strong>Threads.</strong> <code>-t</code> defaults to 1 in many launchers, so threaded code silently runs serially — correct but slow, the good failure. The bad failure is a shared mutable container touched from two tasks; since 1.11 some paths raise <code>ConcurrencyViolationError</code>, which is a diagnosis rather than a guarantee.</li><li><strong>Distributed.</strong> Every worker needs the same environment and package versions, and closures are serialised — a closure capturing a large array sends the whole array. <code>@everywhere</code> at scale becomes a startup storm; precompile before spawning.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p>The official style guide is short and mostly about naming; Blue, SciML and YASGuide add formatting rules JuliaFormatter can enforce. Pick one, put it in <code>.JuliaFormatter.toml</code>, stop discussing it.</p>
+<ul><li><strong>Names.</strong> <code>snake_case</code> for functions and variables, <code>CamelCase</code> for types and modules, <code>SCREAMING_SNAKE_CASE</code> only for true constants. <code>!</code> suffix for mutation, nothing otherwise. Predicates start with <code>is</code>/<code>has</code> and return <code>Bool</code>.</li><li><strong>Argument order.</strong> Mutated argument first (<code>sort!(v)</code>), then the object of the verb, then options as keywords. Keyword arguments for anything a caller would vary; positional for the data the function is about.</li><li><strong>Docstrings.</strong> Every exported name gets one, with a signature block, a description, and a <code># Examples</code> section that Documenter executes as a doctest. Executed examples are the only documentation that cannot rot.</li><li><strong><code>export</code> sparingly.</strong> An exported name is API. Export what a user types at the REPL daily; use <code>using MyPkg: thing</code> otherwise.</li><li><strong>Comments explain why.</strong> The code says what. A comment naming the paper, the tolerance choice, or the reason for an <code>@inbounds</code> earns its line.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li><strong><code>eval</code> and <code>Meta.parse</code> on untrusted input.</strong> <code>eval(Meta.parse(user_string))</code> executes arbitrary code with your process&#x27;s privileges — this is the Julia equivalent of <code>eval</code> in a scripting language and it has no sandbox. Parse into a restricted data format (JSON, TOML) and dispatch on values instead.</li><li><strong><code>Serialization.deserialize</code> on untrusted bytes.</strong> The documented contract is that deserialising untrusted data can execute arbitrary code; it is for trusted caches and inter-process handoff only, never for files a user uploads or bytes from the network.</li><li><strong>Shell interpolation.</strong> Backticks do not invoke a shell, so <code>run(</code>ls $userarg<code>)</code> passes the argument literally; but <code>run(</code>sh -c $userarg<code>)</code> and any <code>Cmd([&quot;sh&quot;,&quot;-c&quot;,s])</code> reintroduce full shell injection. Never route user text through a shell; build <code>Cmd</code> vectors with separate arguments.</li><li><strong>Package supply chain.</strong> <code>Pkg.add</code> from a URL or an unregistered repo runs <code>deps/build.jl</code> at install time, so adding a dependency is executing code. Prefer registered packages, pin versions in <code>Manifest.toml</code> for applications, and review what a new dependency&#x27;s build script does.</li><li><strong>HTTP without verification.</strong> Disabling TLS checks (<code>sslconfig = false</code>, custom <code>verify_mode</code>) or following redirects to unexpected schemes in <code>Downloads.download</code>/<code>HTTP.jl</code> removes transport security. Leave verification on, cap redirects, and validate the final URL before writing to disk.</li><li><strong>Archive extraction path traversal.</strong> Extracting an untrusted tarball or zip with entry names containing <code>../</code> writes outside the destination. Resolve each entry path against the destination root and reject anything that escapes it.</li><li><strong>Non-cryptographic randomness.</strong> <code>rand()</code> and <code>hash()</code> are fast, seeded and predictable; tokens, salts and session identifiers must come from <code>RandomDevice()</code> or the OS entropy source.</li><li><strong>SQL built by string interpolation.</strong> <code>DBInterface.execute(conn, &quot;SELECT * FROM t WHERE id = &#x27;$id&#x27;&quot;)</code> is injectable exactly as in any other language. Use the driver&#x27;s parameter binding, or <code>DBInterface.executemany</code> with placeholders.</li></ul>
+<ul><li><strong><code>Serialization.deserialize</code> on untrusted bytes.</strong> The documented contract is that it can execute arbitrary code; it is for trusted caches and inter-process handoff only.</li><li><strong>Shell interpolation.</strong> Backticks do not invoke a shell, so `<code>run(</code>ls $userarg<code>)</code><code> passes the argument literally; </code><code>run(</code>sh -c $userarg<code>)</code><code> and </code>Cmd([&quot;sh&quot;,&quot;-c&quot;,s])<code> reintroduce full injection. Build </code>Cmd` vectors with separate arguments.</li><li><strong>Package supply chain.</strong> <code>Pkg.add</code> from a URL or an unregistered repo runs <code>deps/build.jl</code> at install time, so adding a dependency executes code. Prefer registered packages and read a new dependency&#x27;s build script.</li><li><strong>HTTP without verification.</strong> <code>sslconfig = false</code> or a permissive <code>verify_mode</code> in <code>HTTP.jl</code>/<code>Downloads</code> removes transport security. Leave verification on, cap redirects, validate the final URL before writing to disk.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>No non-<code>const</code> globals read or written inside hot functions.</li><li>Every struct field has a concrete type or is a type parameter; no <code>Any</code> fields in data structures on the hot path.</li><li><code>@code_warntype</code> on the main entry points shows no red <code>Any</code>/<code>Union</code> on hot variables.</li><li>Containers have concrete element types; no <code>Vector{Any}</code> or <code>Dict{Any,Any}</code> in a loop.</li><li>Mutation is marked with <code>!</code> and does not silently alias a caller&#x27;s array.</li><li>Slices in loops use <code>@views</code>/<code>view</code>; broadcast uses <code>.=</code> where the destination is preallocated.</li><li>Iteration uses <code>eachindex</code>/<code>axes</code> and respects column-major order.</li><li>Float comparisons use <code>isapprox</code>; <code>missing</code> is handled at boundaries, not in the middle of arithmetic.</li><li><code>Project.toml</code> has a <code>uuid</code>, <code>[compat]</code> bounds, and a <code>test/Project.toml</code> for test-only deps.</li><li><code>Pkg.test()</code> is green, and Aqua&#x27;s ambiguities/unbound-type-parameters checks pass.</li><li>No <code>eval</code>, <code>Meta.parse</code> or <code>deserialize</code> on data that came from a user, a file or the network.</li><li>Benchmarks exist for the performance-critical path and are run with <code>@btime</code>, not <code>@time</code> on a cold call.</li></ol>
+<ol><li>No non-<code>const</code> globals read or written inside hot functions.</li><li>Every struct field has a concrete type or is a type parameter; no <code>Any</code> fields on the hot path.</li><li><code>@code_warntype</code> on the main entry points shows no red <code>Any</code>/<code>Union</code>, and <code>@inferred</code> covers the critical ones in tests.</li><li>Containers have concrete element types; no <code>Vector{Any}</code> or <code>Dict{Any,Any}</code> in a loop.</li><li>Mutation is marked with <code>!</code> and does not silently alias a caller&#x27;s array.</li><li>Slices in loops use <code>@views</code>/<code>view</code>; broadcast uses <code>.=</code> into preallocated destinations.</li><li>Iteration uses <code>eachindex</code>/<code>axes</code> and respects column-major order.</li><li>Float comparisons use <code>isapprox</code>; <code>missing</code> is handled at boundaries.</li><li><code>Project.toml</code> has a <code>uuid</code>, <code>[compat]</code> bounds for every dep and for <code>julia</code>, and <code>test/Project.toml</code> exists.</li><li><code>Pkg.test()</code> is green and Aqua&#x27;s ambiguity and unbound-type-parameter checks pass.</li><li>Shared mutable state across threads is absent, or behind a lock with a comment saying why a partition is impossible.</li><li>No <code>eval</code>, <code>Meta.parse</code> or <code>deserialize</code> on data from a user, a file or the network.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.julialang.org/">https://docs.julialang.org/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.julialang.org/">Julia language documentation</a></li><li><a href="https://docs.julialang.org/en/v1/manual/performance-tips/">Julia manual: performance tips</a></li><li><a href="https://docs.julialang.org/en/v1/manual/multi-threading/">Julia manual: multi-threading</a></li><li><a href="https://docs.julialang.org/en/v1/NEWS/">Julia NEWS: release notes per version</a></li><li><a href="https://pkgdocs.julialang.org/">Pkg documentation: environments, manifests, extensions</a></li><li><a href="https://github.com/JuliaLang/julia/releases">Julia releases on GitHub</a></li><li><a href="https://julialang.org/downloads/">Julia downloads and platform support</a></li><li><a href="https://docs.julialang.org/en/v1/manual/style-guide/">Julia manual: style guide</a></li><li><a href="https://docs.julialang.org/en/v1/stdlib/Test/">Test standard library reference</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#style-and-conventions">Style and conventions</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="javascript-typescript.html">← JavaScript / TypeScript</a><a class="next" href="kotlin.html">Kotlin →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="javascript-typescript.html">← JavaScript / TypeScript</a><a class="next" href="kotlin.html">Kotlin →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

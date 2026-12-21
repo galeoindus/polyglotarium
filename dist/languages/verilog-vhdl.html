@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verilog / VHDL · Polyglotarium</title>
-<meta name="description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Verilog / VHDL · Polyglotarium">
-<meta property="og:description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Verilog / VHDL reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,116 +33,340 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Verilog / VHDL</span></nav>
   <h1>Verilog / VHDL</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/verilog-vhdl.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/verilog-vhdl.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/verilog-vhdl.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/verilog-vhdl.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Concurrent hardware description; 4-state logic (<code>0</code>, <code>1</code>, <code>X</code>, <code>Z</code>); Verilog/SystemVerilog is loosely typed and implicitly sized, VHDL is strongly typed (<code>std_logic</code>, <code>numeric_std</code>)</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM — an event-driven simulator with delta cycles during design, a clocked circuit in hardware</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>iverilog</code>/<code>verilator</code> + Makefile and a filelist; VHDL <code>ghdl</code> or <code>nvc</code>; synthesis <code>yosys</code>, Vivado, Quartus</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>A testbench run by <code>vvp</code>, <code>ghdl -r</code> or <code>nvc -r</code>; <code>cocotb</code> for Python-driven testbenches</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>verilator --lint-only -Wall</code>; <code>verible-verilog-lint</code>; GHDL/NVC elaboration warnings</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>verible-verilog-format</code> (Verilog/SV); <code>vsg</code> (VHDL Style Guide)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Waveform viewer (<code>gtkwave</code>, <code>surfer</code>) over a VCD/FST dump; <code>verilator --gdb</code> on the C++ model</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Synthesis and static timing reports — Fmax, LUT/FF/BRAM/DSP counts, power</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Concurrent hardware description; 4-state logic (<code>0</code>, <code>1</code>, <code>X</code>, <code>Z</code>). Verilog/SystemVerilog is loosely typed and implicitly sized; VHDL is strongly typed and resolved (<code>std_logic</code>, <code>numeric_std</code>)</p></strong></div><div class="poster-cell"><span>Standards</span><strong><p>Verilog-2005 (IEEE 1364-2005), SystemVerilog (IEEE 1800-2023), VHDL-2008 (IEEE 1076-2008), VHDL-2019 (IEEE 1076-2019)</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. An event-driven simulator with delta cycles during design; a clocked circuit in hardware</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>iverilog</code>/<code>verilator</code> plus a Makefile and a filelist; VHDL <code>ghdl</code> or <code>nvc</code>; synthesis <code>yosys</code>, Vivado, Quartus</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>A testbench run by <code>vvp</code>, <code>ghdl -r</code> or <code>nvc -r</code>; <code>cocotb</code> for Python-driven testbenches</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>verilator --lint-only -Wall</code>; <code>verible-verilog-lint</code>; GHDL/NVC elaboration warnings</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>verible-verilog-format</code> for Verilog/SV; <code>vsg</code> (VHDL Style Guide)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Waveform viewer (<code>gtkwave</code>, <code>surfer</code>) over VCD/FST; <code>verilator --gdb</code> on the generated C++ model</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Synthesis and static timing reports — Fmax, WNS, LUT/FF/BRAM/DSP counts, power</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>No release train. Tool versions matter: Verilator 5.x, GHDL 6.x, NVC 1.23.x, Icarus 13.x as of late 2026</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>FPGA acceleration and prototyping, ASIC RTL, high-speed interfaces (PCIe, Ethernet, DDR), DSP pipelines, and the verification models around all of those</p></strong></div><div class="poster-cell"><span>Source files</span><strong><p><code>.v</code> (Verilog), <code>.sv</code>/<code>.svh</code> (SystemVerilog), <code>.vhd</code>/<code>.vhdl</code> (VHDL); one module or entity-architecture pair per file</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>You are describing a circuit, not writing a program: every <code>assign</code> and every <code>always</code> block is a piece of hardware that exists simultaneously, and the only sequencing is what a clock imposes. Values carry four states, and <code>X</code> (unknown) and <code>Z</code> (high-impedance) are meaningful — a design that works in simulation because <code>X</code> happened to behave like a <code>0</code> will fail in silicon. There are three distinct phases and beginners conflate them: elaboration (parameters resolved, <code>generate</code> expanded, loops unrolled), simulation (event-driven, delta cycles, your testbench), and synthesis (the tool infers gates, flops, memories and DSPs from a synthesizable subset). Concurrency is real and total — two <code>always</code> blocks driving one signal is contention, not a race you can win — and clock domain crossings are the one place where correctness cannot be proven by simulation alone. It is used today for FPGA-based acceleration, ASIC RTL, high-speed interfaces, DSP pipelines, and the verification models around all of those.</p>
+<p>You are describing a circuit, not writing a program. Every <code>assign</code> and every <code>always</code> block is a piece of hardware that exists simultaneously, and the only sequencing is what a clock imposes. Values carry four states, and <code>X</code> (unknown) and <code>Z</code> (high impedance) are meaningful: a design that &quot;works&quot; in simulation because <code>X</code> happened to behave like <code>0</code> fails in silicon.</p>
+<p>Three phases are routinely conflated:</p>
+<ul><li><strong>Elaboration</strong> — parameters resolved, <code>generate</code> expanded, <code>for</code> loops unrolled, instances bound. This is where a width or a port mismatch is caught.</li><li><strong>Simulation</strong> — event-driven, delta-cycled, driven by your testbench. Time is a number you choose; ordering is defined by the scheduler.</li><li><strong>Synthesis</strong> — the tool infers gates, flops, memories and DSP slices from a <em>subset</em> of the language. A construct that simulates perfectly can synthesise into something else entirely, or nothing.</li></ul>
+<p>Concurrency is total. Two <code>always</code> blocks driving one signal is contention, not a race you can win. Clock-domain crossings are the one place where correctness cannot be established by simulation alone, no matter how long you run it.</p>
+<p>The two languages are not dialects of each other. SystemVerilog won the verification market (UVM, constrained-random, assertions) and is now where most new RTL is written. VHDL retains strong support in European defence, aerospace and telecom programmes, where its type system and explicit port maps are treated as a safety property rather than a nuisance. Mixed-language projects are normal, through a simulator that supports both.</p>
+<h2 id="the-two-languages-side-by-side">The two languages, side by side</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Concern</th><th>Verilog / SystemVerilog</th><th>VHDL</th></tr></thead><tbody><tr><td>Top-level unit</td><td><code>module</code> with a port list</td><td><code>entity</code> (interface) plus <code>architecture</code> (body)</td></tr><tr><td>Types</td><td><code>wire</code>, <code>logic</code>, <code>reg</code>, <code>bit</code>, packed/unpacked arrays, <code>struct</code> (SV)</td><td><code>std_logic</code>, <code>std_logic_vector</code>, <code>unsigned</code>/<code>signed</code>, records, arrays</td></tr><tr><td>Arithmetic</td><td>built-in operators on any width; signedness by <code>$signed</code>/<code>$unsigned</code></td><td>only via <code>ieee.numeric_std</code> (<code>to_unsigned</code>, <code>resize</code>, <code>+</code>, <code>*</code>)</td></tr><tr><td>Assignment</td><td><code>=</code> blocking, <code>&lt;=</code> non-blocking, <code>assign</code> continuous</td><td><code>&lt;=</code> signal (scheduled), <code>:=</code> variable (immediate), concurrent <code>&lt;=</code> outside a process</td></tr><tr><td>Combinational block</td><td><code>always_comb</code> / <code>always @(*)</code></td><td><code>process(all)</code></td></tr><tr><td>Sequential block</td><td><code>always_ff @(posedge clk)</code></td><td><code>process(clk)</code> with <code>if rising_edge(clk)</code></td></tr><tr><td>Parameterisation</td><td><code>parameter</code> / <code>localparam</code>, <code>#(...)</code></td><td><code>generic</code>, <code>generic map</code></td></tr><tr><td>Generate</td><td><code>generate</code>/<code>endgenerate</code>, <code>for</code>, <code>if</code></td><td><code>for ... generate</code>, <code>if ... generate</code></td></tr><tr><td>Verification</td><td>classes, <code>rand</code>, constraints, SVA, UVM, DPI</td><td>PSL or VHDL-2008 assertions, OSVVM, UVVM, VUnit</td></tr><tr><td>Failure mode</td><td>silent width truncation, implicit nets, latch inference</td><td>type mismatch at elaboration, range reversal, ambiguous operator</td></tr><tr><td>Strength</td><td>terseness, ecosystem, verification power</td><td>strong typing, explicit interfaces, tool longevity</td></tr></tbody></table></div>
+<p>Choose by what the team will maintain for a decade, not by taste: SystemVerilog if you need UVM or constrained-random verification; VHDL if the programme&#x27;s reviewers, tooling and safety case already speak it. Writing new RTL in Verilog-2005 in 2026 is a choice to forgo <code>always_ff</code>, <code>logic</code> and interfaces for no benefit.</p>
+<h2 id="verilog-and-systemverilog">Verilog and SystemVerilog</h2>
+<p>What actually matters in the language, in the order it bites:</p>
+<ul><li><strong><code>wire</code> is a net, <code>reg</code> is a variable, <code>logic</code> is either.</strong> In SystemVerilog, declare everything <code>logic</code> and let the tool complain if a signal is driven from two places. Never declare a <code>reg</code> and assign it with <code>assign</code>.</li><li><strong>Widths are explicit and implicit truncation is silent.</strong> <code>logic [7:0] a; logic [15:0] b; assign a = b;</code> truncates the top eight bits without a word of complaint unless lint is on.</li><li><strong>Signedness is a property of the expression, not the variable.</strong> <code>logic signed [7:0] x;</code> plus <code>x &lt; 0</code> works, but <code>x &lt; 8&#x27;d0</code> is an unsigned comparison because the literal is unsigned. <code>$signed()</code> and <code>$unsigned()</code> are casts you will need.</li><li><strong>Part-selects and indexed parts</strong>: <code>bus[7:0]</code>, <code>bus[i +: 8]</code> (ascending), <code>bus[i -: 8]</code> (descending). The <code>+:</code> form is the one that survives a parameterised base.</li><li><strong><code>generate</code> is elaboration, not runtime.</strong> <code>for (genvar i = 0; i &lt; N; i++)</code> unrolls at elaboration; a <code>for</code> inside <code>always_comb</code> is a runtime loop that the synthesiser unrolls into parallel hardware.</li><li><strong>Interfaces and <code>modport</code></strong> (SV) group a bundle of signals with directions; they remove the twenty-port module header and the port-map mistakes that come with it.</li><li><strong><code>$clog2</code>, <code>$bits</code>, <code>$size</code></strong> are elaboration-time functions; use them instead of hand-computed constants.</li><li><strong>Packages</strong> (<code>package bus_pkg; ... endpackage</code>) hold typedefs, enums and <code>localparam</code>s, imported with <code>import bus_pkg::*;</code>. Compile order matters: the package must be compiled before anything that imports it, which is what a filelist is for.</li><li><strong><code>typedef enum logic [1:0] {IDLE, RUN, DONE} state_t;</code></strong> gives you a state type the waveform viewer and the linter both understand, instead of bare <code>2&#x27;b01</code>.</li></ul>
+<h2 id="vhdl">VHDL</h2>
+<ul><li><strong>Entity is the interface, architecture is the implementation</strong>, and one entity can have several architectures (<code>rtl</code>, <code>behavioural</code>, <code>sim</code>) selected at elaboration. That separation is the reason large VHDL codebases age well.</li><li><strong><code>std_logic</code> is a resolved type with nine values</strong> (<code>&#x27;U&#x27;</code>, <code>&#x27;X&#x27;</code>, <code>&#x27;0&#x27;</code>, <code>&#x27;1&#x27;</code>, <code>&#x27;Z&#x27;</code>, <code>&#x27;W&#x27;</code>, <code>&#x27;L&#x27;</code>, <code>&#x27;H&#x27;</code>, <code>&#x27;-&#x27;</code>); two drivers on one signal resolve by the resolution function rather than by contention. <code>&#x27;U&#x27;</code> (uninitialised) is distinct from <code>&#x27;X&#x27;</code> and appears at time zero — a useful diagnostic.</li><li><strong>Use <code>ieee.numeric_std</code> and nothing else.</strong> <code>std_logic_arith</code>, <code>std_logic_unsigned</code> and <code>std_logic_signed</code> are non-standard vendor libraries whose operators disagree with each other and with synthesis. <code>numeric_std</code> gives <code>unsigned</code>, <code>signed</code>, <code>to_unsigned</code>, <code>to_signed</code>, <code>resize</code>, and the arithmetic operators.</li><li><strong><code>rising_edge(clk)</code></strong>, not <code>clk&#x27;event and clk = &#x27;1&#x27;</code>. The latter also fires on an <code>X</code> or <code>Z</code> to <code>1</code> transition, so a glitchy or uninitialised clock produces extra edges.</li><li><strong><code>process(all)</code></strong> (VHDL-2008) derives the sensitivity list; a hand-written list that misses a signal desynchronises simulation from synthesis.</li><li><strong>Ranges are explicit and directional</strong>: <code>(7 downto 0)</code> for a bus, <code>(0 to 7)</code> for an array. Mixing them in a port map produces a null range or a reversed bus, and it is silent.</li><li><strong>Aggregates need <code>others</code></strong>: <code>(others =&gt; &#x27;0&#x27;)</code>, and named association <code>(clk =&gt; clk, rst =&gt; rst_n)</code> in port maps — positional maps break the day someone inserts a port.</li><li><strong><code>generic</code> is the parameter mechanism</strong>; <code>generic map (WIDTH =&gt; 32, DEPTH =&gt; 16)</code> at instantiation. VHDL-2008 allows generics of type <code>integer</code>, <code>boolean</code>, <code>string</code>, <code>real</code> and <code>time</code>, plus package generics.</li><li><strong><code>severity</code> levels on <code>assert</code></strong> (<code>note</code>, <code>warning</code>, <code>error</code>, <code>failure</code>) let a testbench fail the run instead of printing a line; <code>--assert-level=error</code> makes them fatal in GHDL.</li></ul>
+<h2 id="simulation-versus-synthesis">Simulation versus synthesis</h2>
+<p>The synthesizable subset is smaller than the language, and the gap is where careers are made.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Construct</th><th>Simulates</th><th>Synthesizes</th></tr></thead><tbody><tr><td><code>always_ff</code>/<code>always_comb</code>, <code>assign</code>, <code>generate</code></td><td>yes</td><td>yes, to flops, LUTs, muxes</td></tr><tr><td><code>initial</code> block</td><td>yes</td><td>FPGA: often sets power-on register values; ASIC: no</td></tr><tr><td><code>#10</code> delay, <code>wait for</code></td><td>yes</td><td>no — ignored or rejected</td></tr><tr><td><code>$display</code>, <code>$fatal</code>, <code>$random</code></td><td>yes</td><td>no</td></tr><tr><td><code>real</code>, <code>time</code>, unbounded <code>while</code></td><td>yes</td><td>no</td></tr><tr><td><code>force</code>/<code>release</code>, hierarchical references</td><td>yes</td><td>no</td></tr><tr><td><code>casex</code></td><td>yes</td><td>yes, but masks <code>X</code> and hides bugs</td></tr><tr><td>File I/O (<code>$fopen</code>, <code>textio</code>)</td><td>yes</td><td>no</td></tr><tr><td>Assertions (SVA/PSL)</td><td>yes</td><td>no — stripped, or bound in formal only</td></tr></tbody></table></div>
+<p>Two consequences worth internalising. First, a testbench and the RTL it tests must be in different directories with different filelists, because nothing in <code>tb/</code> is allowed near a synthesis run. Second, &quot;it simulates&quot; proves nothing about hardware: an inferred latch, an uninitialised register or a <code>casex</code> that swallowed an <code>X</code> all simulate cleanly.</p>
+<p>Verilator adds a wrinkle: it is a <strong>2-state</strong> simulator by default. <code>X</code> does not exist unless you ask for it, so a design that depends on <code>X</code> propagation to expose an uninitialised state will look fine. <code>--x-assign</code> and <code>--x-initial</code> control the behaviour, and <code>-Wno-fatal</code> is not the answer; read the warnings.</p>
+<h2 id="testbenches">Testbenches</h2>
+<p>A testbench is a module with no ports that instantiates the DUT, generates a clock, applies stimulus and <em>checks</em>. The difference between a testbench and a demo is the checking: a self-checking bench fails the run with <code>$fatal</code>, so a regression is an exit code rather than a waveform somebody must read.</p>
+<p>Rules that remove whole classes of flakiness:</p>
+<ul><li><strong>Drive on one clock edge, sample on the other.</strong> Drive stimulus at <code>negedge</code>, sample at <code>posedge</code>, or the reverse — but never both in the same task, and never <code>#1</code> after a clock edge as a &quot;fix&quot;.</li><li><strong>Always have a clock, a reset and a watchdog.</strong> <code>initial begin #(CLK_PERIOD*10000); $fatal(1, &quot;timeout&quot;); end</code> turns a hang into a failure.</li><li><strong>Reset for a few cycles before anything else</strong>, and check the reset state explicitly rather than assuming it.</li><li><strong>Compare against a behavioural model, not against constants</strong>, for anything with state (a FIFO, a cache, a CRC).</li><li><strong>Print a single <code>PASS</code> line and <code>$finish</code></strong>; a bench that ends by running out of stimulus is a bench that silently passed.</li><li><strong>Use <code>cocotb</code> when the checking logic is easier in Python</strong> — a queue, a randomiser, a reference model from a library. It drives any of the simulators above through VPI.</li></ul>
+<h2 id="timing-and-constraints">Timing and constraints</h2>
+<p>Timing is a budget, not a feeling. Four numbers decide whether a design works:</p>
+<ul><li><strong>Setup slack</strong> — data arrives before the next clock edge by more than the setup time plus clock uncertainty. Negative slack means the path is too slow.</li><li><strong>Hold slack</strong> — data does not change too soon after the edge. Negative hold slack is worse than setup: it cannot be fixed by slowing the clock.</li><li><strong>Fmax</strong> — the frequency at which the worst setup path closes. <code>1000 / (period - WNS)</code> gives the achievable number.</li><li><strong>WNS/TNS</strong> — worst negative slack and total negative slack across all paths; a design with WNS 0 and TNS 0 closes.</li></ul>
+<p>Without constraints there is no timing analysis at all, and a synthesis report that says nothing is not a pass.</p>
+<pre><code># Vivado XDC: one clock, I/O timing, and a declared asynchronous crossing
+create_clock -name clk -period 10.000 [get_ports clk]
+set_clock_uncertainty 0.150 [get_clocks clk]
+set_input_delay  -clock clk 2.000 [get_ports {din[*]}]
+set_output_delay -clock clk 2.000 [get_ports {dout[*]}]
+set_clock_groups -asynchronous -group [get_clocks clk] -group [get_clocks clk_axi]
+set_max_delay -datapath_only -from [get_cells cdc_sync_reg*] -to [get_cells cdc_meta_reg*] 2.000</code></pre>
+<pre><code># SDC equivalent for a generic flow (yosys/OpenSTA, Quartus)
+create_clock -name clk -period 10.000 [get_ports clk]
+set_false_path -from [get_ports rst_n]
+set_max_delay 2.0 -datapath_only -from [get_pins cdc_sync_reg*/C] -to [get_pins cdc_meta_reg*/D]</code></pre>
+<p>Rules: constrain every clock including generated ones (<code>create_generated_clock</code>), never use <code>set_false_path</code> to silence a real path, and declare each CDC with <code>set_clock_groups -asynchronous</code> <em>plus</em> <code>set_max_delay -datapath_only</code>. Asynchronous reset deassert must be synchronised per clock domain, or flops leave reset on different cycles.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>rtl/
   top.sv                    synthesizable design only, one module per file
   fifo.sv
   pkg/bus_pkg.sv            SystemVerilog packages: typedefs, enums, localparams
-  vhdl/top.vhd              VHDL sources kept in their own tree, own library
+  vhdl/top.vhd              VHDL sources in their own tree with their own library
 tb/
-  tb_top.sv                 testbench — never synthesized, never in rtl/
+  tb_sync_fifo.sv           testbench — never synthesized, never in rtl/
   models/                   behavioural models: RAM, PHY, external device
   assertions/               SVA bind files
 constraints/
   top.xdc                   clocks, I/O delays, false paths — one per target
 synth/
   build.tcl                 Vivado/Quartus batch script
-  filelist.f                source order for tools that care (iverilog)
+  filelist.f                source order for tools that care (iverilog, yosys)
 sim/
   Makefile                  one target per testbench, VCD/FST output
-scripts/
-  lint.sh
-docs/
-  block diagram, register map</code></pre>
-<p>Beginners put the testbench in <code>rtl/</code>, and it then gets synthesized (or silently breaks the build because of <code>$display</code> and <code>initial</code>). Second slip: no <code>filelist.f</code>, so source order is baked into a shell command and packages are compiled after the files that import them. Third: one flat directory mixing VHDL and Verilog, which forces <code>ghdl</code> and <code>iverilog</code> to share a working library they cannot share — keep them in separate trees with separate library directories.</p>
+scripts/lint.sh
+docs/                       block diagram, register map</code></pre>
+<p>Three structural mistakes. The testbench in <code>rtl/</code>, where it gets synthesised or breaks the build with <code>$display</code> and <code>initial</code>. No <code>filelist.f</code>, so compile order lives in a shell command and packages compile after the files that import them. And one flat directory mixing VHDL and Verilog, which forces <code>ghdl</code> and <code>iverilog</code> to share a working library they cannot share — separate trees, separate library directories.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create a project: no scaffolder, just directories and a filelist
-mkdir -p rtl tb sim constraints synth &amp;&amp; printf &#x27;rtl/pkg/bus_pkg.sv\nrtl/fifo.sv\nrtl/top.sv\n&#x27; &gt; synth/filelist.f
+<pre><code># create: no scaffolder, just directories and a filelist
+mkdir -p rtl tb sim constraints synth
+printf &#x27;rtl/pkg/bus_pkg.sv\nrtl/sync_fifo.sv\nrtl/top.sv\n&#x27; &gt; synth/filelist.f
 
 # install the open-source toolchain
 sudo apt install iverilog verilator ghdl gtkwave
-pip install cocotb                       # Python-driven testbenches
+pip install cocotb
 
-# build / elaborate (compile is not a separate step from elaboration)
-iverilog -g2012 -o sim/top.vvp -s tb_top tb/tb_top.sv -f synth/filelist.f
-verilator --binary --timing -j 4 --top-module tb_top -o sim/top_sim \
-  tb/tb_top.sv -f synth/filelist.f
+# elaborate / compile
+iverilog -g2012 -o sim/tb.vvp -s tb_sync_fifo tb/tb_sync_fifo.sv -f synth/filelist.f
+verilator --binary --timing -j 4 --top-module tb_sync_fifo -o sim/tb_sim \
+  tb/tb_sync_fifo.sv -f synth/filelist.f
 ghdl -a --std=08 rtl/vhdl/*.vhd tb/tb_top.vhd &amp;&amp; ghdl -e --std=08 tb_top
 nvc --std=2008 -a rtl/vhdl/*.vhd tb/tb_top.vhd &amp;&amp; nvc -e tb_top
 
 # run
-vvp sim/top.vvp
-./sim/top_sim
+vvp sim/tb.vvp
+./sim/tb_sim
 ghdl -r --std=08 tb_top --vcd=sim/wave.vcd --stop-time=100us
 nvc -r --wave=sim/wave.fst tb_top
-gtkwave sim/wave.vcd
-
-# test (self-checking testbenches plus cocotb)
-make -C sim test
-cocotb-config --version &amp;&amp; make SIM=icarus          # with a cocotb Makefile
+gtkwave sim/wave.vcd &amp;
 
 # lint / type-check: lint IS the type check in this domain
 verilator --lint-only -Wall -Wno-fatal --top-module top rtl/*.sv
 verible-verilog-lint rtl/*.sv
-ghdl -a --std=08 rtl/vhdl/top.vhd                   # elaboration warnings
+ghdl -a --std=08 rtl/vhdl/top.vhd
 
 # format
 verible-verilog-format --inplace rtl/top.sv
 vsg -f rtl/vhdl/top.vhd --fix
 
-# package: synthesize, then place and route
-yosys -p &quot;read_verilog -sv rtl/fifo.sv rtl/top.sv; synth -top top; stat&quot;
+# synthesize, then place and route
+yosys -p &quot;read_verilog -sv rtl/sync_fifo.sv rtl/top.sv; synth -top top; stat&quot;
 vivado -mode batch -source synth/build.tcl -nojournal -log synth/build.log
 quartus_sh --flow compile top
 
-# debug
-verilator --binary --timing --trace-fst --gdbbt -o sim/dbg tb/tb_top.sv -f synth/filelist.f
-verilator --gdb --binary --timing -o sim/dbg2 tb/tb_top.sv -f synth/filelist.f
-# formal, for the properties simulation will not reach
+# debug and formal
+verilator --binary --timing --trace-fst --gdbbt -o sim/dbg tb/tb_sync_fifo.sv -f synth/filelist.f
 sby -f prop.sby</code></pre>
+<p>GHDL 6.0 (March 2026) added initial VHDL-2019 support behind <code>--std=19</code>; <code>--std=08</code> remains the safe default for RTL. NVC 1.23.1 implements almost all of IEEE 1076-2008 and is faster on large designs; GHDL has the better synthesis story through <code>ghdl --synth</code>.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<h3 id="a-synthesizable-fifo">A synthesizable FIFO</h3>
+<pre><code>`default_nettype none
+
+module sync_fifo #(
+  parameter int unsigned WIDTH = 8,
+  parameter int unsigned DEPTH = 16
+) (
+  input  logic             clk,
+  input  logic             rst_n,
+  input  logic             wr_en,
+  input  logic [WIDTH-1:0] wr_data,
+  output logic             full,
+  input  logic             rd_en,
+  output logic [WIDTH-1:0] rd_data,
+  output logic             empty
+);
+
+  localparam int unsigned  PTRW    = $clog2(DEPTH);
+  localparam logic [PTRW:0] DEPTH_C = (PTRW + 1)&#x27;(DEPTH);
+
+  logic [WIDTH-1:0] mem [DEPTH];
+  logic [PTRW-1:0]  wr_ptr, rd_ptr;
+  logic [PTRW:0]    count;
+
+  assign full    = (count == DEPTH_C);
+  assign empty   = (count == &#x27;0);
+  assign rd_data = mem[rd_ptr];      // asynchronous read: distributed RAM, not BRAM
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      wr_ptr &lt;= &#x27;0;
+      rd_ptr &lt;= &#x27;0;
+      count  &lt;= &#x27;0;
+    end else begin
+      if (wr_en &amp;&amp; !full) begin
+        mem[wr_ptr] &lt;= wr_data;
+        wr_ptr      &lt;= wr_ptr + 1&#x27;b1;
+      end
+      if (rd_en &amp;&amp; !empty) begin
+        rd_ptr &lt;= rd_ptr + 1&#x27;b1;
+      end
+      case ({wr_en &amp;&amp; !full, rd_en &amp;&amp; !empty})
+        2&#x27;b10:   count &lt;= count + 1&#x27;b1;
+        2&#x27;b01:   count &lt;= count - 1&#x27;b1;
+        default: count &lt;= count;
+      endcase
+    end
+  end
+
+endmodule
+
+`default_nettype wire</code></pre>
+<p>Note what makes it correct: one <code>always_ff</code> driving all three registers (so no <code>MULTIDRIVEN</code>), <code>count</code> widened to <code>PTRW+1</code> so <code>full</code> is representable, every branch assigned (so no latch), widths from <code>localparam</code>, and an asynchronous assert with synchronous deassert through the reset synchroniser outside this module.</p>
+<h3 id="a-self-checking-testbench">A self-checking testbench</h3>
+<pre><code>`timescale 1ns/1ps
+module tb_sync_fifo;
+
+  localparam int unsigned WIDTH = 8;
+  localparam int unsigned DEPTH = 16;
+  localparam time CLK_PERIOD = 10ns;
+
+  logic clk = 1&#x27;b0;
+  logic rst_n = 1&#x27;b0;
+  logic wr_en = 1&#x27;b0;
+  logic [WIDTH-1:0] wr_data = &#x27;0;
+  logic full, empty, rd_en = 1&#x27;b0;
+  logic [WIDTH-1:0] rd_data;
+
+  sync_fifo #(.WIDTH(WIDTH), .DEPTH(DEPTH)) dut (.*);
+
+  always #(CLK_PERIOD/2) clk = ~clk;
+
+  initial begin
+    $dumpfile(&quot;sim/tb_sync_fifo.vcd&quot;);
+    $dumpvars(0, tb_sync_fifo);
+  end
+
+  initial begin                       // watchdog
+    #(CLK_PERIOD * 2000);
+    $fatal(1, &quot;timeout: test did not finish&quot;);
+  end
+
+  task automatic push(input logic [WIDTH-1:0] d);
+    @(negedge clk); wr_en = 1&#x27;b1; wr_data = d;
+    @(negedge clk); wr_en = 1&#x27;b0;
+  endtask
+
+  task automatic pop(output logic [WIDTH-1:0] d);
+    @(negedge clk); rd_en = 1&#x27;b1; d = rd_data;
+    @(negedge clk); rd_en = 1&#x27;b0;
+  endtask
+
+  initial begin : main
+    logic [WIDTH-1:0] got;
+    repeat (3) @(negedge clk);
+    rst_n = 1&#x27;b1;
+    @(negedge clk);
+    if (!empty) $fatal(1, &quot;empty not asserted after reset&quot;);
+
+    for (int i = 0; i &lt; DEPTH; i++) push(i[WIDTH-1:0]);
+    @(negedge clk);
+    if (!full) $fatal(1, &quot;full not asserted after %0d writes&quot;, DEPTH);
+
+    for (int i = 0; i &lt; DEPTH; i++) begin
+      pop(got);
+      if (got !== i[WIDTH-1:0]) $fatal(1, &quot;data mismatch: expected %0d got %0d&quot;, i, got);
+    end
+    @(negedge clk);
+    if (!empty) $fatal(1, &quot;empty not asserted after drain&quot;);
+
+    $display(&quot;PASS: %0d words in order&quot;, DEPTH);
+    $finish;
+  end
+
+endmodule</code></pre>
+<p><code>!==</code> rather than <code>!=</code> so an <code>X</code> on the bus is a failure and not a pass. Stimulus changes at <code>negedge</code>, the DUT samples at <code>posedge</code>, and <code>pop</code> reads <code>rd_data</code> while <code>rd_en</code> is high but before <code>rd_ptr</code> advances — the standard race-free pattern.</p>
+<h3 id="the-same-block-in-vhdl">The same block in VHDL</h3>
+<pre><code>library ieee;
+  use ieee.std_logic_1164.all;
+  use ieee.numeric_std.all;
+
+entity pulse_stretch is
+  generic (
+    CLKS : positive := 8
+  );
+  port (
+    clk    : in  std_logic;
+    rst    : in  std_logic;
+    tick_i : in  std_logic;
+    busy_o : out std_logic
+  );
+end entity pulse_stretch;
+
+architecture rtl of pulse_stretch is
+  signal count : unsigned(15 downto 0) := (others =&gt; &#x27;0&#x27;);
+  signal busy  : std_logic := &#x27;0&#x27;;
+begin
+
+  busy_o &lt;= busy;
+
+  process (clk) is
+  begin
+    if rising_edge(clk) then
+      if rst = &#x27;1&#x27; then
+        count &lt;= (others =&gt; &#x27;0&#x27;);
+        busy  &lt;= &#x27;0&#x27;;
+      elsif count /= 0 then
+        count &lt;= count - 1;
+        if count = 1 then
+          busy &lt;= &#x27;0&#x27;;
+        end if;
+      elsif tick_i = &#x27;1&#x27; then
+        count &lt;= to_unsigned(CLKS - 1, count&#x27;length);
+        busy  &lt;= &#x27;1&#x27;;
+      end if;
+    end if;
+  end process;
+
+end architecture rtl;</code></pre>
+<p>Every signal assigned on every path inside the clocked process, <code>to_unsigned</code> with an explicit length, and no <code>std_logic_arith</code> anywhere. A VHDL testbench drives it with a clock process and <code>wait for</code>:</p>
+<pre><code>  stimulus : process is
+  begin
+    rst &lt;= &#x27;1&#x27;; tick_i &lt;= &#x27;0&#x27;;
+    wait for 100 ns;
+    rst &lt;= &#x27;0&#x27;;
+    wait until rising_edge(clk);
+    tick_i &lt;= &#x27;1&#x27;;
+    wait until rising_edge(clk);
+    tick_i &lt;= &#x27;0&#x27;;
+    for i in 1 to 3 loop
+      wait until rising_edge(clk);
+    end loop;
+    assert busy_o = &#x27;1&#x27; report &quot;busy dropped early&quot; severity failure;
+    wait for 200 ns;
+    assert busy_o = &#x27;0&#x27; report &quot;busy stuck high&quot; severity failure;
+    report &quot;PASS&quot; severity note;
+    std.env.stop;
+  end process;</code></pre>
+<h3 id="an-assertion-that-belongs-in-the-rtl">An assertion that belongs in the RTL</h3>
+<pre><code>  property p_req_acked;
+    @(posedge clk) disable iff (!rst_n) req |-&gt; ##[0:4] ack;
+  endproperty
+  assert property (p_req_acked) else $error(&quot;req without ack within 5 cycles&quot;);</code></pre>
+<p>A protocol assertion fires on the cycle the protocol broke, which is worth a thousand waveform scrolls. Bind it to the DUT with <code>bind</code> so it lives in <code>tb/assertions/</code> and never reaches synthesis.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Put `<code> </code>default_nettype none `` at the top of every Verilog file.</strong> It turns a typo&#x27;d signal name from a silent 1-bit wire into a compile error, which is the single highest-value line in the language.</li><li><strong><code>&lt;=</code> in clocked blocks, <code>=</code> in combinational blocks, never mixed in one block.</strong> Non-blocking assignment models a flop&#x27;s simultaneous update; blocking assignment in a clocked block creates an order-dependent simulation that will not match synthesis.</li><li><strong>Use <code>always_comb</code>/<code>always_ff</code> (SystemVerilog) or <code>process(all)</code> (VHDL-2008).</strong> The tool derives the sensitivity list, so a forgotten signal cannot silently desynchronise simulation from hardware.</li><li><strong>One driver per signal, from one block.</strong> Two <code>always</code> blocks writing one register is a <code>MULTIDRIVEN</code> error in lint and contention in silicon; resolve with a mux inside a single block.</li><li><strong><code>localparam</code> for every width, never a literal.</strong> <code>localparam int W = 32;</code> makes a width change one edit instead of a hunt, and lint stops flagging truncation.</li><li><strong><code>unique case</code> when the cases are truly exclusive, <code>casez</code>/<code>casex</code> only with a written reason.</strong> <code>casex</code> treats <code>X</code> as don&#x27;t-care, which hides the exact bugs you need simulation to find.</li><li><strong>VHDL: use <code>ieee.numeric_std</code> and nothing else.</strong> <code>std_logic_arith</code> and <code>std_logic_unsigned</code> are non-standard vendor libraries whose operators disagree with each other and with synthesis.</li><li><strong>VHDL: <code>rising_edge(clk)</code>, not <code>clk&#x27;event and clk = &#x27;1&#x27;</code>.</strong> The latter also fires on an <code>X</code> or <code>Z</code> to <code>1</code> transition, so a glitchy or uninitialised clock produces extra edges.</li><li><strong>Synchronise every crossing with two flops, and never pass a multi-bit bus through them.</strong> Bits arrive on different cycles, so multi-bit values need gray coding or an async FIFO with a handshake.</li><li><strong>One reset style for the whole design: asynchronous assert, synchronous deassert.</strong> Mixed styles produce <code>SYNCASYNCNET</code> warnings and flops that leave reset on different cycles.</li><li><strong>Assertions belong in the RTL, not only the testbench.</strong> An SVA property on a handshake fires at the cycle the protocol was violated, which is worth a thousand waveform scrolls.</li><li><strong>Keep <code>initial</code>, <code>#delay</code>, <code>real</code> and unbounded <code>while</code> out of RTL.</strong> They simulate and do not synthesize (with the FPGA exception that <code>initial</code> sets power-on register values on some vendors, and nothing on ASIC).</li></ul>
+<ul><li>**`<code> </code>default_nettype none `<code> at the top of every Verilog file.** It turns a typo&#x27;d signal name from a silent 1-bit wire into a compile error — the highest-value line in the language. Restore with </code><code> </code>default_nettype wire `` at the end for the tools that need it.</li><li><strong><code>&lt;=</code> in clocked blocks, <code>=</code> in combinational blocks, never both in one block.</strong> Non-blocking assignment models a flop&#x27;s simultaneous update; blocking assignment in a clocked block produces an order-dependent simulation that will not match synthesis.</li><li><strong><code>always_comb</code>/<code>always_ff</code> (SV) or <code>process(all)</code> (VHDL-2008).</strong> The tool derives the sensitivity list, so a forgotten signal cannot desynchronise simulation from hardware.</li><li><strong>One driver per signal, from one block.</strong> Two <code>always</code> blocks writing one register is <code>MULTIDRIVEN</code> in lint and contention in silicon; resolve with a mux inside a single block.</li><li><strong><code>localparam</code> for every width, never a literal.</strong> <code>localparam int unsigned W = 32;</code> makes a width change one edit and stops lint flagging truncation.</li><li><strong><code>unique case</code> when the cases are truly exclusive; <code>casez</code>/<code>casex</code> only with a written reason.</strong> <code>casex</code> treats <code>X</code> as don&#x27;t-care, which hides exactly the bugs simulation exists to find.</li><li><strong>VHDL: <code>numeric_std</code> only, <code>rising_edge(clk)</code>, <code>others =&gt;</code> in every aggregate, named port maps.</strong> Four rules that eliminate most VHDL elaboration failures.</li><li><strong>Synchronise every crossing with two flops, and never pass a multi-bit bus through them.</strong> Bits arrive on different cycles; multi-bit values need gray coding or an async FIFO with a handshake.</li><li><strong>One reset style for the whole design: asynchronous assert, synchronous deassert.</strong> Mixed styles produce <code>SYNCASYNCNET</code> warnings and flops that leave reset on different cycles.</li><li><strong>Keep <code>initial</code>, <code>#delay</code>, <code>real</code> and unbounded <code>while</code> out of RTL.</strong> They simulate and do not synthesise, with the FPGA exception that <code>initial</code> sets power-on register values on some vendors and nothing at all on ASIC.</li><li><strong>Register module outputs.</strong> A module whose outputs come straight from LUTs exports its critical path across the hierarchy, where retiming and floorplanning cannot help.</li><li><strong>Use a clock enable, not a gated clock.</strong> <code>if (en) q &lt;= d;</code> maps to the flop&#x27;s enable input for free; gating the clock through logic creates glitches and unroutable clock nets.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Inferred latch</td><td>Works in simulation, fails or glitches in hardware; synthesis warns &quot;inferring latch&quot;</td><td>Assign every output on every path: <code>default:</code> in <code>case</code>, complete <code>if/else</code>, default values at the top of the block</td></tr><tr><td>Blocking assignment in a clocked block</td><td>Simulation/synthesis mismatch, or a shift register that shifts in one cycle</td><td><code>&lt;=</code> in <code>always_ff</code>; run lint with <code>BLKSEQ</code> enabled</td></tr><tr><td>Non-blocking assignment in a combinational block</td><td>A one-delta-delayed value; simulation-only behaviour</td><td><code>=</code> in <code>always_comb</code>; lint <code>COMBDLY</code></td></tr><tr><td>Missing sensitivity list</td><td>Simulation disagrees with synthesis after an edit</td><td><code>always_comb</code> / <code>process(all)</code></td></tr><tr><td>Multiple drivers on one signal</td><td><code>X</code> in simulation, contention in hardware</td><td>One driver; move the mux inside that block</td></tr><tr><td>Implicit width truncation</td><td>A counter that wraps at 16 instead of 1024</td><td>Explicit widths everywhere, <code>verilator -Wall</code> (<code>WIDTH</code>), <code>localparam</code> for sizes</td></tr><tr><td>Signed/unsigned mix</td><td>A comparison that is false for negative values</td><td><code>$signed()</code> in Verilog, <code>signed</code>/<code>unsigned</code> casts in <code>numeric_std</code></td></tr><tr><td>Unsynchronised CDC</td><td>Rare field failures, metastability, no simulation symptom</td><td>Two-flop synchroniser per bit; gray code or async FIFO for buses</td></tr><tr><td>Multi-bit bus through a 2FF synchroniser</td><td>Torn values that appear once in a million cycles</td><td>Gray coding, handshake, or an async FIFO</td></tr><tr><td>Combinational loop</td><td>Simulator hangs or settles on an arbitrary value; <code>UNOPTFLAT</code></td><td>Break the loop with a register</td></tr><tr><td><code>initial</code> block in synthesizable RTL</td><td>Simulates; the ASIC comes up in an unknown state</td><td>Reset-driven initialisation; <code>initial</code> in testbenches only</td></tr><tr><td>Non-synthesizable construct</td><td>Simulates perfectly, synthesis errors or drops it</td><td><code>#delay</code>, <code>real</code>, <code>$random</code>, unbounded loops out of RTL</td></tr><tr><td>Testbench with no clock or no timeout</td><td>The run hangs and nobody notices</td><td>Explicit clock generator plus a watchdog <code>$fatal</code> after N cycles</td></tr><tr><td>Testbench sampling race</td><td>Checks fail or pass depending on simulator</td><td>Sample with <code>@(posedge clk)</code> then read, and drive with non-blocking assignments</td></tr><tr><td>Wrong <code>downto</code>/<code>to</code> range</td><td>A null range or a reversed bus, silently</td><td>Match the port&#x27;s direction exactly; lint the range</td></tr><tr><td>Asynchronous reset deasserted asynchronously</td><td>Flops leave reset on different cycles, first-cycle corruption</td><td>Async assert, synchronous deassert</td></tr><tr><td>Mixing <code>std_logic_arith</code> and <code>numeric_std</code></td><td>Ambiguous operator errors, or silently different results</td><td><code>numeric_std</code> only, everywhere</td></tr><tr><td>Unregistered block RAM read</td><td>Distributed RAM instead of BRAM, huge LUT blowup</td><td>Register the read data (synchronous read) to infer BRAM</td></tr></tbody></table></div>
-<h2 id="debugging">Debugging</h2>
-<p>There is no stack trace. The &quot;debugger&quot; is a waveform and a cycle number, and the closest thing to a breakpoint is <code>verilator --gdb</code>, which puts gdb on the generated C++ model so you can break where a signal is assigned.</p>
-<ul><li><code>$dumpfile(&quot;wave.vcd&quot;); $dumpvars(0, tb_top);</code> in the testbench, or <code>--trace-fst</code> for Verilator, <code>--vcd=</code>/<code>--wave=</code> for GHDL/NVC; then <code>gtkwave</code> or <code>surfer</code>. Look at the cycle where the symptom appears and walk backwards.</li><li><code>$display(&quot;%0t: state=%b cnt=%0d&quot;, $time, state, cnt)</code> with <code>$time</code> — the timestamps are what let you align a log with a waveform; <code>$fatal</code>, <code>$error</code> and <code>$warning</code> carry severity and stop or continue the run.</li><li><code>verilator --lint-only -Wall -Wno-fatal</code> first, always: <code>LATCH</code>, <code>WIDTH</code>, <code>MULTIDRIVEN</code>, <code>BLKSEQ</code>, <code>UNOPTFLAT</code> and <code>CASEINCOMPLETE</code> catch the majority of defects statically, before a single cycle runs.</li><li><code>ghdl -r --std=08 tb_top --stop-time=100us</code> bounds a hanging run; <code>--assert-level=error</code> makes assertions fatal.</li><li>Self-checking testbenches: compare against a behavioural model and <code>$fatal</code> on mismatch, so a regression is a failing exit code rather than a waveform someone must read.</li><li><code>sby -f prop.sby</code> for formal proof of a small property — the only way to establish &quot;this FIFO never overflows&quot; rather than &quot;it did not overflow in these thousand cycles&quot;.</li><li>Bisect by `<code> </code>ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.</li><li>Synthesis the design and read the resource and timing report — a design that simulates correctly and misses timing is not correct.</li></ul>
-<p>The three tells: it simulates but fails in hardware (an inferred latch, an <code>initial</code> block, or a <code>X</code> that simulation treated as <code>0</code>); <code>X</code> appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it only fails for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Inferred latch</td><td>Works in simulation, glitches in hardware; synthesis warns &quot;inferring latch&quot;</td><td>Assign every output on every path: <code>default:</code> in <code>case</code>, complete <code>if/else</code>, defaults at the top of the block</td></tr><tr><td>Blocking assignment in a clocked block</td><td>Simulation/synthesis mismatch, or a shift register that shifts in one cycle</td><td><code>&lt;=</code> in <code>always_ff</code>; lint with <code>BLKSEQ</code> enabled</td></tr><tr><td>Non-blocking assignment in a combinational block</td><td>A one-delta-delayed value; simulation-only behaviour</td><td><code>=</code> in <code>always_comb</code>; lint <code>COMBDLY</code></td></tr><tr><td>Missing sensitivity list</td><td>Simulation disagrees with synthesis after an edit</td><td><code>always_comb</code> / <code>process(all)</code></td></tr><tr><td>Multiple drivers on one signal</td><td><code>X</code> in simulation, contention in hardware</td><td>One driver; move the mux inside that block</td></tr><tr><td>Implicit width truncation</td><td>A counter that wraps at 16 instead of 1024</td><td>Explicit widths everywhere, <code>verilator -Wall</code> (<code>WIDTH</code>), <code>localparam</code> for sizes</td></tr><tr><td>Signed/unsigned mix</td><td>A comparison that is false for negative values</td><td><code>$signed()</code> in Verilog, <code>signed</code>/<code>unsigned</code> casts in <code>numeric_std</code></td></tr><tr><td>Unsynchronised CDC</td><td>Rare field failures, metastability, no simulation symptom</td><td>Two-flop synchroniser per bit; gray code or async FIFO for buses</td></tr><tr><td>Multi-bit bus through a 2FF synchroniser</td><td>Torn values that appear once in a million cycles</td><td>Gray coding, handshake, or an async FIFO</td></tr><tr><td>Combinational loop</td><td>Simulator hangs or settles on an arbitrary value; <code>UNOPTFLAT</code></td><td>Break the loop with a register</td></tr><tr><td><code>initial</code> block in synthesizable RTL</td><td>Simulates; the ASIC comes up in an unknown state</td><td>Reset-driven initialisation; <code>initial</code> in testbenches only</td></tr><tr><td>Testbench with no clock or no timeout</td><td>The run hangs and nobody notices</td><td>Explicit clock generator plus a watchdog <code>$fatal</code> after N cycles</td></tr><tr><td>Testbench sampling race</td><td>Checks pass or fail depending on the simulator</td><td>Sample after <code>@(posedge clk)</code> and drive with non-blocking assignments, or drive at <code>negedge</code></td></tr><tr><td>Wrong <code>downto</code>/<code>to</code> range</td><td>A null range or a reversed bus, silently</td><td>Match the port&#x27;s direction exactly; lint the range</td></tr><tr><td>Asynchronous reset deasserted asynchronously</td><td>Flops leave reset on different cycles; first-cycle corruption</td><td>Async assert, synchronous deassert</td></tr><tr><td>Mixing <code>std_logic_arith</code> and <code>numeric_std</code></td><td>Ambiguous operator errors, or silently different results</td><td><code>numeric_std</code> only, everywhere</td></tr><tr><td>Unregistered block RAM read</td><td>Distributed RAM instead of BRAM; huge LUT blowup</td><td>Register the read data (synchronous read) to infer BRAM</td></tr></tbody></table></div>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>%Warning-LATCH: Latch inferred for signal</code></td><td>A combinational block does not assign an output on every path</td><td>Add <code>default:</code>/<code>else</code>, and assign a default at the top of the block</td></tr><tr><td><code>%Warning-WIDTH: Operator ASSIGNW expects 8 bits ... but 16 bits</code></td><td>A silent truncation or extension</td><td>Size both sides explicitly; use <code>localparam</code> widths</td></tr><tr><td><code>%Warning-MULTIDRIVEN: Signal has multiple drivers</code></td><td>Two blocks assign the same signal</td><td>Merge into one block with a mux</td></tr><tr><td><code>%Warning-BLKSEQ: Blocking assignment in sequential block</code></td><td><code>=</code> inside a clocked <code>always</code></td><td>Change to <code>&lt;=</code></td></tr><tr><td><code>%Warning-UNOPTFLAT: Signal unoptimizable: circular combinational logic</code></td><td>A combinational loop</td><td>Insert a register, or check the feedback path</td></tr><tr><td><code>%Warning-CASEINCOMPLETE: Case values incompletely covered</code></td><td>A <code>case</code> with no default and missing states</td><td>Add <code>default:</code>, or use <code>unique case</code> deliberately</td></tr><tr><td><code>%Warning-SYNCASYNCNET: Signal is used as both async set/clear and clocked</code></td><td>Reset style mixed between blocks</td><td>One reset strategy, applied consistently</td></tr><tr><td><code>%Error: Exiting due to N warning(s)</code></td><td><code>-Wall</code> with fatal warnings</td><td>Fix them; do not reach for <code>-Wno-fatal</code> in CI</td></tr><tr><td><code>error: Unable to bind wire/reg/memory &#x27;x&#x27; in &#x27;tb&#x27;</code> (iverilog)</td><td>A signal that does not exist — usually a typo, or a file missing from the filelist</td><td>Check the filelist and the port name</td></tr><tr><td><code>[Synth 8-327] inferring latch for variable</code> (Vivado)</td><td>Same latch problem, at synthesis</td><td>Complete the assignment paths</td></tr><tr><td><code>bound check failure</code> / <code>overflow detected</code> (GHDL runtime)</td><td>An out-of-range index or arithmetic overflow in simulation</td><td>It is a real defect; fix the range, do not disable checks</td></tr><tr><td><code>signal &#x27;x&#x27; has multiple drivers</code> (VHDL elaboration)</td><td>An unresolved type driven from two places</td><td>One driver, or use a resolved type with a real resolution function</td></tr><tr><td><code>ERROR: Module &#x27;x&#x27; referenced in module &#x27;y&#x27; is not part of the design</code> (Yosys)</td><td>A missing source file or wrong <code>-top</code></td><td>Add it to the filelist; check <code>hierarchy -check</code></td></tr><tr><td><code>Warning: Wire &#x27;x&#x27; is used but has no driver</code> (Yosys)</td><td>A signal read but never assigned</td><td>It will be tied to <code>X</code>/<code>0</code>; fix the driver</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>%Warning-LATCH: Latch inferred for signal</code></td><td>A combinational block does not assign an output on every path</td><td>Add <code>default:</code>/<code>else</code>, and assign a default at the top of the block</td></tr><tr><td><code>%Warning-WIDTH: Operator ASSIGNW expects 8 bits ... but 16 bits</code></td><td>A silent truncation or extension</td><td>Size both sides explicitly; use <code>localparam</code> widths</td></tr><tr><td><code>%Warning-MULTIDRIVEN: Signal has multiple drivers</code></td><td>Two blocks assign the same signal</td><td>Merge into one block with a mux</td></tr><tr><td><code>%Warning-BLKSEQ: Blocking assignment in sequential block</code></td><td><code>=</code> inside a clocked <code>always</code></td><td>Change to <code>&lt;=</code></td></tr><tr><td><code>%Warning-UNOPTFLAT: Signal unoptimizable: circular combinational logic</code></td><td>A combinational loop</td><td>Insert a register, or check the feedback path</td></tr><tr><td><code>%Warning-CASEINCOMPLETE: Case values incompletely covered</code></td><td>A <code>case</code> with no default and missing states</td><td>Add <code>default:</code>, or use <code>unique case</code> deliberately</td></tr><tr><td><code>%Error: Exiting due to N warning(s)</code></td><td><code>-Wall</code> with fatal warnings</td><td>Fix them; do not reach for <code>-Wno-fatal</code> in CI</td></tr><tr><td><code>error: Unable to bind wire/reg/memory &#x27;x&#x27; in &#x27;tb&#x27;</code> (iverilog)</td><td>A signal that does not exist — usually a typo, or a file missing from the filelist</td><td>Check the filelist and the port name</td></tr><tr><td><code>[Synth 8-327] inferring latch for variable</code> (Vivado)</td><td>The same latch problem, at synthesis</td><td>Complete the assignment paths</td></tr><tr><td><code>bound check failure</code> / <code>overflow detected</code> (GHDL runtime)</td><td>An out-of-range index or arithmetic overflow in simulation</td><td>It is a real defect; fix the range, do not disable checks</td></tr><tr><td><code>signal &#x27;x&#x27; has multiple drivers</code> (VHDL elaboration)</td><td>An unresolved type driven from two places</td><td>One driver, or a resolved type with a real resolution function</td></tr><tr><td><code>ERROR: Module &#x27;x&#x27; referenced in module &#x27;y&#x27; is not part of the design</code> (Yosys)</td><td>A missing source file or wrong <code>-top</code></td><td>Add it to the filelist; check <code>hierarchy -check</code></td></tr></tbody></table></div>
+<h2 id="debugging">Debugging</h2>
+<p>There is no stack trace. The debugger is a waveform and a cycle number, and the closest thing to a breakpoint is <code>verilator --gdb</code>, which puts gdb on the generated C++ model so you can break where a signal is assigned.</p>
+<ul><li><code>$dumpfile(&quot;wave.vcd&quot;); $dumpvars(0, tb_top);</code> in the testbench, or <code>--trace-fst</code> for Verilator, <code>--vcd=</code>/<code>--wave=</code> for GHDL/NVC; then <code>gtkwave</code> or <code>surfer</code>. Find the cycle where the symptom appears and walk backwards.</li><li><code>$display(&quot;%0t: state=%b cnt=%0d&quot;, $time, state, cnt)</code> — the timestamp is what aligns a log with a waveform. <code>$fatal</code>, <code>$error</code> and <code>$warning</code> carry severity and stop or continue the run.</li><li><code>verilator --lint-only -Wall -Wno-fatal</code> first, always: <code>LATCH</code>, <code>WIDTH</code>, <code>MULTIDRIVEN</code>, <code>BLKSEQ</code>, <code>UNOPTFLAT</code> and <code>CASEINCOMPLETE</code> catch most defects statically, before a single cycle runs.</li><li><code>ghdl -r --std=08 tb_top --stop-time=100us</code> bounds a hanging run; <code>--assert-level=error</code> makes assertions fatal.</li><li><code>sby -f prop.sby</code> for a formal proof of a small property — the only way to establish &quot;this FIFO never overflows&quot; rather than &quot;it did not overflow in these thousand cycles&quot;.</li><li>Bisect with `<code> </code>ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.</li><li>Synthesise and read the resource and timing report. A design that simulates correctly and misses timing is not correct.</li></ul>
+<p>Three tells: it simulates but fails in hardware (an inferred latch, an <code>initial</code> block, or an <code>X</code> that simulation treated as <code>0</code>); <code>X</code> appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it fails only for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).</p>
 <h2 id="performance">Performance</h2>
-<p>In RTL, &quot;performance&quot; means three separate budgets: timing (does the critical path close at the target clock), area (LUTs, flip-flops, block RAM, DSP slices), and power. The cost is almost always the critical path, and it is almost always in wide arithmetic, deep comparator chains, large fan-out nets, or an unregistered path between two modules. Measure with static timing analysis first — <code>report_timing_summary</code> in Vivado, <code>report_timing</code> in Quartus, <code>sta</code> over a Yosys netlist — because a design with no constraints has no measurable performance at all. Then read the utilization report, since a design that is 95% LUTs has a very different problem from one that is 40% LUTs and missing timing.</p>
+<p>In RTL, performance means three separate budgets: timing (does the critical path close at the target clock), area (LUTs, flip-flops, block RAM, DSP slices) and power. The cost is almost always the critical path, and it is almost always in wide arithmetic, deep comparator chains, large fan-out nets, or an unregistered path between two modules. Measure with static timing analysis first — <code>report_timing_summary</code> in Vivado, <code>report_timing</code> in Quartus, <code>sta</code> over a Yosys netlist — because a design with no constraints has no measurable performance at all. Then read utilisation: a design at 95% LUTs has a very different problem from one at 40% LUTs that misses timing.</p>
 <p>Wins, in order:</p>
-<ol><li><strong>Write the constraints before optimising.</strong> <code>create_clock -period 10.000 [get_ports clk]</code> plus input/output delays turns an opinion into a number; without it nothing you do can be evaluated.</li><li><strong>Pipeline the critical path.</strong> Inserting one register stage in the longest path is usually worth more than any RTL micro-edit; retiming moves existing registers automatically if the tool supports it.</li><li><strong>Register every module boundary.</strong> Inputs and outputs of a module should come from and go to flops, which cuts the paths crossing between blocks.</li><li><strong>Map arithmetic onto DSP slices with pipeline registers.</strong> A multiply followed by an adder with no registers in between will not reach the slice&#x27;s rated frequency.</li><li><strong>Infer block RAM with a synchronous read.</strong> A registered read data output is what makes the tool choose BRAM over a LUT-based memory that consumes thousands of LUTs.</li><li><strong>Replace priority <code>if/else</code> chains with a parallel <code>case</code></strong> when the conditions are mutually exclusive — a priority chain is a cascade of LUTs, a parallel case is one level.</li><li><strong>Reduce high fan-out.</strong> A reset or enable driving every flop in the design needs a dedicated buffer tree; replicate the driver rather than letting the router stretch it.</li><li><strong>Use a clock enable, not a gated clock.</strong> Gating a clock through logic creates glitches and unroutable clock nets; <code>if (en) q &lt;= d;</code> maps to the flop&#x27;s enable input for free.</li></ol>
-<p>The common waste of time is hand-tuning LUT counts and sprinkling <code>(* keep *)</code> or <code>max_fanout</code> attributes to chase area, when the design is actually failing timing or BRAM-bound. Read the report first: if the block RAM count is the limit, LUT-level tricks change nothing, and if timing fails on one path, area work on the other 90% of the design changes nothing either.</p>
-<h2 id="security">Security</h2>
-<ul><li><strong>Debug interfaces left enabled in production.</strong> JTAG and the vendor debug bridge can read back internal state, including keys held in registers or BRAM. Fix: disable or permanently fuse off debug in the production bitstream, and verify it on a real device, not in the project settings.</li><li><strong>Keys in RTL or in the bitstream.</strong> A <code>localparam</code> key is extractable from the bitstream, and an unencrypted bitstream is readable off the flash. Fix: key storage in BBRAM or eFuse, encrypted bitstreams with authenticated boot, and no secrets in source.</li><li><strong>No readback or rollback protection.</strong> An attacker clones the design or loads an older, vulnerable image. Fix: bitstream encryption with authentication and a monotonic version counter enforced by the boot logic.</li><li><strong>Non-constant-time comparison in hardware.</strong> Comparing a MAC or password with <code>==</code> produces a combinational path whose delay depends on the matching prefix, leaking through timing and power. Fix: constant-time comparison, or accumulate the XOR difference and test it once at the end.</li><li><strong>Glitch and fault injection on security state machines.</strong> A voltage or clock glitch skips a check state because the encoding allows it. Fix: one-hot or otherwise redundant state encoding, explicit illegal-state recovery, and duplicated checks on the critical decision.</li><li><strong>Unprotected CDC on a security signal.</strong> A lock bit or privilege flag crossing domains without a synchroniser can be sampled in an inconsistent state. Fix: synchronise every crossing, and treat security state as a single handshaked word, never as separate bits.</li><li><strong>Unvalidated bus master.</strong> A DMA-capable peripheral or an external debug master can write kernel memory. Fix: an IOMMU/MPU in front of every untrusted master, and address-range checks in the interconnect.</li><li><strong>Unconstrained timing on a security path.</strong> A path that &quot;works&quot; because the router was fast today fails at a different voltage or temperature. Fix: constrain and review the timing of every security-critical path, and do not let <code>set_false_path</code> cover one.</li></ul>
+<ol><li><strong>Write the constraints before optimising.</strong> <code>create_clock -period 10.000 [get_ports clk]</code> plus I/O delays turns an opinion into a number; without it nothing you do can be evaluated.</li><li><strong>Pipeline the critical path.</strong> One register stage in the longest path is usually worth more than any RTL micro-edit; retiming moves existing registers automatically if the tool supports it.</li><li><strong>Register every module boundary.</strong> Inputs and outputs should come from and go to flops, which cuts the paths crossing between blocks.</li><li><strong>Map arithmetic onto DSP slices with pipeline registers.</strong> A multiply followed immediately by an adder will not reach the slice&#x27;s rated frequency.</li><li><strong>Infer block RAM with a synchronous read.</strong> A registered read data output is what makes the tool choose BRAM over a LUT-based memory that consumes thousands of LUTs.</li><li><strong>Replace priority <code>if/else</code> chains with a parallel <code>case</code></strong> when conditions are mutually exclusive — a priority chain is a LUT cascade, a parallel case is one level.</li><li><strong>Reduce high fan-out.</strong> A reset or enable driving every flop needs a buffer tree; replicate the driver rather than letting the router stretch it.</li></ol>
+<p>The common waste of time is hand-tuning LUT counts and sprinkling <code>(* keep *)</code> or <code>max_fanout</code> attributes to chase area while the design actually fails timing or is BRAM-bound. Read the report first: if block RAM is the limit, LUT tricks change nothing.</p>
+<h2 id="verification-and-ci">Verification and CI</h2>
+<p>A regression that nobody runs is a regression that does not exist. The minimum useful CI for an RTL repo:</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+verilator --lint-only -Wall --top-module top rtl/*.sv        # static, seconds
+verible-verilog-lint rtl/*.sv
+make -C sim test                                             # all testbenches, exit code decides
+yosys -q -p &quot;read_verilog -sv rtl/*.sv; hierarchy -check -top top; synth -top top; stat&quot;
+sby -f prop.sby                                              # bounded proof of the key property</code></pre>
+<p>Layers worth having, cheapest first: lint on every push; every self-checking testbench on every push with a timeout; coverage collection (<code>verilator --coverage</code>, <code>--coverage-line</code>, <code>--coverage-toggle</code>) so you know what the tests do not touch; formal proofs for FIFO depth, handshake liveness and state-machine reachability; and a synthesis run on every push so a non-synthesizable construct fails in CI rather than in the lab. <code>cocotb</code> testbenches plug into the same <code>make test</code> through <code>SIM=verilator</code> or <code>SIM=ghdl</code>, which keeps one entry point for everything.</p>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every combinational block assigns every output on every path — no latch, confirmed by <code>verilator --lint-only -Wall</code> (<code>LATCH</code>, <code>CASEINCOMPLETE</code>).</li><li><code>&lt;=</code> in every clocked block, <code>=</code> in every combinational block, never both in one block (<code>BLKSEQ</code>, <code>COMBDLY</code> clean).</li><li>One driver per signal; every mux lives inside a single block (<code>MULTIDRIVEN</code> clean).</li><li>All widths come from <code>localparam</code>, both sides of every assignment match, and signedness is explicit (<code>WIDTH</code>, <code>WIDTHCONCAT</code> clean).</li><li>`<code> </code>default_nettype none `` at the top of every Verilog file; no implicit nets.</li><li>Every clock domain crossing goes through a synchroniser, multi-bit buses use gray code or an async FIFO, and the constraints declare those paths.</li><li>Reset is consistent across the design (async assert, sync deassert) and every flop that needs a defined power-on value is reset.</li><li>No <code>initial</code>, <code>#delay</code>, <code>real</code>, <code>$random</code> or unbounded loop in synthesizable code; those live in <code>tb/</code> only.</li><li>Testbench has a clock, a reset, a watchdog timeout, and self-checking assertions that fail the run rather than print a warning.</li><li>VHDL uses <code>numeric_std</code> only, <code>rising_edge(clk)</code>, <code>others =&gt;</code> in every aggregate, and matching <code>to</code>/<code>downto</code> ranges on every port map.</li><li>Both simulation and synthesis have been run on this diff, and the resource and timing reports were read — not just &quot;it compiles&quot;.</li><li>Constraints were updated for any new clock, port or crossing introduced by the change.</li></ol>
+<ol><li>Every combinational block assigns every output on every path — no latch, confirmed by <code>verilator --lint-only -Wall</code> (<code>LATCH</code>, <code>CASEINCOMPLETE</code> clean).</li><li><code>&lt;=</code> in every clocked block, <code>=</code> in every combinational block, never both in one block (<code>BLKSEQ</code>, <code>COMBDLY</code> clean).</li><li>One driver per signal; every mux lives inside a single block (<code>MULTIDRIVEN</code> clean).</li><li>All widths come from <code>localparam</code>, both sides of every assignment match, and signedness is explicit (<code>WIDTH</code> clean).</li><li>`<code> </code>default_nettype none `` at the top of every Verilog file; no implicit nets.</li><li>Every clock-domain crossing goes through a synchroniser, multi-bit buses use gray code or an async FIFO, and the constraints declare those paths.</li><li>Reset is consistent across the design (async assert, sync deassert) and every flop that needs a defined power-on value is reset.</li><li>No <code>initial</code>, <code>#delay</code>, <code>real</code>, <code>$random</code> or unbounded loop in synthesizable code; those live in <code>tb/</code> only.</li><li>Testbench has a clock, a reset, a watchdog timeout, and self-checking assertions that fail the run rather than print a warning.</li><li>VHDL uses <code>numeric_std</code> only, <code>rising_edge(clk)</code>, <code>others =&gt;</code> in every aggregate, and matching <code>to</code>/<code>downto</code> ranges on every port map.</li><li>Both simulation and synthesis have been run on this diff, and the resource and timing reports were read — not just &quot;it compiles&quot;.</li><li>Constraints were updated for any new clock, port or crossing introduced by the change.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://standards.ieee.org/standard/1800-2023.html">https://standards.ieee.org/standard/1800-2023.html</a></li><li><a href="https://standards.ieee.org/standard/1076-2019.html">https://standards.ieee.org/standard/1076-2019.html</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://verilator.org/guide/latest/">Verilator User&#x27;s Guide</a></li><li><a href="https://ghdl.github.io/ghdl/">GHDL documentation</a></li><li><a href="https://steveicarus.github.io/iverilog/">Icarus Verilog documentation</a></li><li><a href="https://www.nickg.me.uk/nvc/">NVC VHDL compiler and simulator</a></li><li><a href="https://yosyshq.readthedocs.io/">YosysHQ documentation (Yosys, SBY, MCY)</a></li><li><a href="https://chipsalliance.github.io/verible/">Verible SystemVerilog tools</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#the-two-languages-side-by-side">The two languages, side by side</a><a href="#verilog-and-systemverilog">Verilog and SystemVerilog</a><a href="#vhdl">VHDL</a><a href="#simulation-versus-synthesis">Simulation versus synthesis</a><a href="#testbenches">Testbenches</a><a href="#timing-and-constraints">Timing and constraints</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#error-decoder">Error decoder</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#verification-and-ci">Verification and CI</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="vbnet.html">← VB.NET</a><a class="next" href="zig.html">Zig →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="vbnet.html">← VB.NET</a><a class="next" href="zig.html">Zig →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

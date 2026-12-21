@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lisp / Scheme / Racket · Polyglotarium</title>
-<meta name="description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Lisp / Scheme / Racket · Polyglotarium">
-<meta property="og:description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,19 +33,94 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Lisp / Scheme / Racket</span></nav>
   <h1>Lisp / Scheme / Racket</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/lisp-scheme-racket.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/lisp-scheme-racket.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/lisp-scheme-racket.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/lisp-scheme-racket.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, homoiconic, macro-extensible; dynamically typed, with gradual typing available as <code>#lang typed/racket</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dialect-specific: Racket CS (Chez Scheme based), SBCL native compiler, Guile 3 JIT, Chez, Chicken (compiles to C)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Racket: <code>raco pkg</code> plus <code>info.rkt</code>. Common Lisp: Quicklisp plus ASDF. Scheme: implementation-specific</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Racket <code>raco test</code>; CL <code>asdf:test-system</code> with FiveAM or Rove; Scheme SRFI-64</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No standard one: <code>raco make</code> plus compiler warnings, and SBCL warnings at high safety, are what you get</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Racket <code>raco fmt</code> (package <code>fmt</code>); elsewhere structural editing with paredit or parinfer</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>DrRacket&#x27;s stepper; the SBCL debugger with numbered restarts; <code>(trace f)</code>; SLIME/SLY inspector</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Racket <code>(require profile)</code>; SBCL <code>sb-sprof</code>; Guile <code>(statprof)</code></p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, homoiconic, macro-extensible. Dynamically typed; Racket offers gradual typing as <code>#lang typed/racket</code>, and Common Lisp ships optional <code>declaim</code> type declarations the compiler may use</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dialect-specific. Racket CS is Chez Scheme underneath (since Racket 8.0); SBCL is a native compiler with no interpreter in the default path; Guile 3 has a JIT; Chicken compiles through C; MIT Scheme is a bytecode interpreter</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Racket: <code>raco pkg</code> plus <code>info.rkt</code>, with <code>raco make</code> for compilation. Common Lisp: Quicklisp plus ASDF (<code>asdf:load-system</code>). Scheme: implementation-specific, often nothing at all</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Racket <code>raco test</code> with <code>rackunit</code>; Common Lisp <code>asdf:test-system</code> with FiveAM or Rove; Scheme SRFI-64 (<code>test-begin</code>/<code>test-equal</code>)</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No standard one anywhere. <code>raco make</code> plus compiler warnings, SBCL&#x27;s warnings at high safety, and <code>syntax-parse</code> at compile time are what you get</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Racket <code>raco fmt</code> (package <code>fmt</code>); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>DrRacket&#x27;s stepper and <code>raco expand</code>; the SBCL debugger with numbered restarts; <code>(trace f)</code>; SLIME/SLY inspector; Guile&#x27;s <code>(debug)</code> REPL</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Racket <code>(require profile)</code> and <code>raco profile</code>; SBCL <code>sb-sprof</code>; Guile <code>(statprof)</code>; Chicken <code>-profile</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Racket ships roughly twice a year on the 8.x line; SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs as the ongoing extension channel. Check the current release of whichever implementation you target</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix&#x27;s extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken)</p></strong></div><div class="poster-cell"><span>Reading the code samples</span><strong><p>Every sample names its dialect in the fence tag: <code>racket</code>, <code>lisp</code> (SBCL/Common Lisp), or <code>scheme</code> (R7RS). Where a construct is dialect-specific the prose says so</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Every dialect here is built on the same idea: a program is a list, so <code>read</code> produces data, <code>eval</code> consumes it, and a macro is an ordinary function from forms to forms that runs at compile time. That makes the language extensible without a parser generator — <code>syntax-rules</code>/<code>syntax-case</code> in Scheme and Racket, <code>defmacro</code> with quasiquote in Common Lisp — at the price that every abstraction you build is invisible to the next reader unless it is documented. Memory is a tracing garbage collector: precise in Racket CS and Chez, precise on the heap in SBCL with a conservative stack scan in places, conservative in several older Schemes.</p>
-<p>The dialects diverge on what they guarantee. Scheme is minimal and specifies proper tail calls (R7RS), so a tail-recursive loop runs in constant space by standard, and it has first-class continuations via <code>call/cc</code> with <code>dynamic-wind</code> for unwinding. Common Lisp is large and standardised (ANSI X3.226-1994): CLOS with multiple dispatch, conditions and restarts as a separate mechanism from exceptions, <code>setf</code> places, and a full numeric tower with rationals and complex numbers. Racket is a Scheme with a real module system, contracts, <code>#lang</code> as a first-class concept, and libraries for everything from web servers to a typed sister language.</p>
-<p>You run these as a compiled image or a script: <code>racket main.rkt</code> (compiling to <code>.zo</code> with <code>raco make</code> first), <code>sbcl --script</code> or a saved core, <code>guile main.scm</code>, <code>csc</code> for Chicken. Today SBCL carries symbolic AI, planning and heavy numeric-symbolic work; Racket is the standard teaching language for HtDP-style courses and the tool of choice for language-oriented programming and DSLs; Guile is the extension language of Guix and much GNU software; Clojure, Emacs Lisp and Fennel are separate dialects with their own idioms.</p>
+<p>Every dialect here rests on one idea: a program is a list. <code>read</code> produces data, <code>eval</code> consumes it, and a macro is an ordinary function from forms to forms that runs at compile time. That makes the language extensible without a parser generator — <code>syntax-rules</code>/<code>syntax-case</code>/<code>syntax-parse</code> in Scheme and Racket, <code>defmacro</code> with quasiquote in Common Lisp — at the price that every abstraction you build is invisible to the next reader unless it is documented.</p>
+<p>The dialects diverge on what they guarantee, and the divergence is what matters in practice.</p>
+<p><strong>Scheme is small and specifies proper tail calls.</strong> R7RS says a call in tail position must run in constant space, so a tail-recursive loop is a loop by standard, not by compiler kindness. First-class continuations via <code>call/cc</code> with <code>dynamic-wind</code> for unwinding are also required. The standard is deliberately minimal; the SRFI process fills the gaps, and implementations differ on libraries, on numeric tower completeness, and on how much of <code>call/cc</code> is actually cheap.</p>
+<p><strong>Common Lisp is large and standardised</strong> (ANSI X3.226-1994, unchanged since). CLOS with multiple dispatch and method combination, conditions and restarts as a mechanism separate from exceptions, <code>setf</code> places, a full numeric tower with rationals and complex numbers, and a condition system designed so that a handler can run <em>before</em> the stack unwinds. It is the only language here with a standardised, portable, interactive debugger protocol in practice.</p>
+<p><strong>Racket is a Scheme with engineering added</strong>: a real module system, contracts, <code>#lang</code> as a first-class concept, immutable pairs by default, a package manager, and libraries from web servers to a typed sister language. Racket CS (the default runtime since 8.0) is Chez Scheme with Racket&#x27;s libraries, which is why startup and numeric performance improved markedly at that release.</p>
+<p>You run these as a compiled artefact or a script. <code>racket main.rkt</code> after <code>raco make main.rkt</code> (which produces <code>.zo</code>), <code>sbcl --script</code> or a saved core image, <code>guile main.scm</code>, <code>csc</code> for Chicken. In Common Lisp and in Chez the normal workflow is to build an image once and dump it, which is why startup can be milliseconds in deployment even though the source is huge.</p>
+<h2 id="dialect-map">Dialect map</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Question</th><th>R7RS Scheme</th><th>Racket</th><th>Common Lisp</th></tr></thead><tbody><tr><td>Tail calls</td><td>Required in tail position</td><td>Required, including through <code>let</code>/<code>when</code> bodies</td><td>Not required by the standard; SBCL does it with <code>(declaim (optimize (debug 0)))</code> in practice, but do not rely on it</td></tr><tr><td>Macros</td><td><code>syntax-rules</code> (hygienic, pattern-based)</td><td><code>syntax-rules</code>, <code>syntax-case</code>, <code>syntax-parse</code></td><td><code>defmacro</code> (unhygienic, arbitrary code at expansion time)</td></tr><tr><td>Module system</td><td>Libraries via <code>define-library</code>; implementations vary</td><td><code>module</code>, <code>provide</code>/<code>require</code>, <code>#lang</code></td><td>Packages with <code>defpackage</code>, symbol-based, no file mapping</td></tr><tr><td>Namespaces</td><td>One</td><td>One</td><td>Two: value and function cells, plus separate keyword and class namespaces</td></tr><tr><td>Boolean and empty list</td><td><code>#t</code>/<code>#f</code>, <code>&#x27;()</code> distinct from <code>#f</code></td><td><code>#t</code>/<code>#f</code>, <code>&#x27;()</code> distinct from <code>#f</code></td><td><code>t</code>/<code>nil</code>, and <code>nil</code> is also the empty list</td></tr><tr><td>Continuations</td><td>Full, via <code>call/cc</code></td><td>Full, via <code>call/cc</code> and delimited <code>call-with-composable-continuation</code></td><td>Not first-class; use <code>block</code>/<code>return-from</code> or conditions</td></tr><tr><td>Numeric tower</td><td>Optional beyond integers and reals</td><td>Rationals and complex numbers supported</td><td>Required by the standard, including rationals and complex</td></tr><tr><td>Concurrency</td><td>Not specified</td><td>Places, futures, threads</td><td>Implementation-specific (SBCL threads, Bordeaux Threads as a portability layer)</td></tr></tbody></table></div>
+<p>Read every section below with that table in mind: a claim about tail calls is a claim about Scheme and Racket, not about Common Lisp; a claim about <code>provide</code> is Racket-only.</p>
+<h2 id="language-tour">Language tour</h2>
+<p><strong>Definitions and bodies.</strong> <code>define</code> at module level; <code>let</code>/<code>let*</code>/<code>letrec</code> for local bindings. A function body is a sequence of expressions; the last one&#x27;s value is the result.</p>
+<pre><code>#lang racket/base
+(require racket/list)
+
+(define (mean xs)
+  (define n (length xs))
+  (if (zero? n)
+      +nan.0
+      (/ (for/sum ([x (in-list xs)]) x) n)))
+
+(mean &#x27;(1 2 3 4))    ; 2.5</code></pre>
+<p><strong>Structs.</strong> <code>struct</code> gives a constructor, predicate, accessors and (with <code>#:transparent</code>) printable equality — in Racket, structural equality on opaque structs is identity.</p>
+<pre><code>(struct point (x y) #:transparent #:mutable)
+(define p (point 1 2))
+(point-x p)              ; 1
+(set-point-x! p 10)      ; requires #:mutable</code></pre>
+<p>In Common Lisp the equivalent is <code>defstruct</code> (single inheritance, <code>:conc-name</code>, <code>:include</code>) or <code>defclass</code> when you want CLOS dispatch.</p>
+<p><strong>Pattern matching is the idiom, not the exception.</strong> Racket&#x27;s <code>match</code> replaces most <code>cond</code> chains over structs and lists.</p>
+<pre><code>(define (shape-area s)
+  (match s
+    [(list &#x27;circle r)         (* pi r r)]
+    [(list &#x27;rect w h)         (* w h)]
+    [(point x y)              (sqrt (+ (* x x) (* y y)))]
+    [_                        (error &#x27;shape-area &quot;unknown shape: ~a&quot; s)]))</code></pre>
+<p><strong>Iteration is <code>for</code> comprehensions with sequence types</strong>, and they compose with <code>#:when</code>, <code>#:unless</code>, and multiple clauses.</p>
+<pre><code>(for/list ([x (in-range 10)] #:when (even? x)) (* x x))    ; &#x27;(0 4 16 36 64)
+(for/fold ([acc 0]) ([x (in-vector #(1 2 3))]) (+ acc x))  ; 6</code></pre>
+<p><strong>Equality has five levels and picking wrong is a real bug.</strong> <code>eq?</code> is identity, <code>eqv?</code> identity for numbers and characters, <code>equal?</code> structural, <code>=</code> numeric value, <code>string=?</code> text. In Racket, <code>equal?</code> on immutable structures is structural and hashable, which is why <code>#:transparent</code> matters for <code>hash</code> keys.</p>
+<p><strong>Errors and conditions are different things.</strong> Racket raises exceptions (<code>raise</code>, <code>error</code>, <code>raise-user-error</code>) with <code>with-handlers</code>; Common Lisp <em>signals conditions</em>, and handlers may run before unwinding, which is what makes restarts possible.</p>
+<pre><code>;; Common Lisp: retry a parse with a restart, no unwinding of the caller&#x27;s stack
+(define-condition bad-record (error)
+  ((line :initarg :line :reader bad-record-line)))
+
+(defun parse-line (line)
+  (handler-bind ((bad-record
+                   (lambda (c)
+                     (declare (ignore c))
+                     (invoke-restart &#x27;skip-line))))
+    (restart-case (really-parse line)
+      (skip-line () nil))))</code></pre>
+<p><strong>Modules and namespaces differ.</strong> Racket: <code>provide</code>/<code>require</code> at module level, and a module path is a file path. Common Lisp: <code>defpackage</code> with <code>:use</code>/<code>:export</code>/<code>:import-from</code>, and symbol identity is global and permanent.</p>
+<p><strong>Macros are the extension mechanism</strong>, covered separately below.</p>
+<h2 id="macros">Macros</h2>
+<p>A macro is a function from syntax to syntax, run between reading and compiling. Racket and Scheme make it hygienic by default: identifiers a macro introduces are renamed so they cannot capture the caller&#x27;s bindings. Common Lisp&#x27;s <code>defmacro</code> is unhygienic and hands you the raw forms.</p>
+<pre><code>;; Pattern-based, hygienic, no runtime cost. `tmp` cannot clash with the caller&#x27;s `tmp`.
+(define-syntax-rule (swap! a b)
+  (let ([tmp a])
+    (set! a b)
+    (set! b tmp)))</code></pre>
+<pre><code>;; When the pattern is not enough, syntax-parse gives errors at the call site.
+(require syntax/parse/define)
+
+(define-syntax-parse-rule (with-timing label body ...)
+  #:with (t0) (generate-temporaries #&#x27;(label))
+  (let ([t0 (current-inexact-milliseconds)])
+    (begin0 (begin body ...)
+            (eprintf &quot;~a: ~ams\n&quot; label (- (current-inexact-milliseconds) t0)))))</code></pre>
+<p><code>generate-temporaries</code> is the escape hatch when you need a name that is guaranteed fresh; in plain <code>syntax-rules</code> you get that automatically, and <code>syntax-case</code> gives you <code>with-syntax</code> for the same purpose.</p>
+<pre><code>;; Common Lisp: unhygienic, so every introduced name must be gensym&#x27;d
+(defmacro with-retry ((times) &amp;body body)
+  (let ((attempt (gensym &quot;ATTEMPT&quot;)))
+    `(loop for ,attempt from 1 to ,times
+           do (handler-case (progn ,@body)
+                (error (e)
+                  (when (= ,attempt ,times) (error e)))))))</code></pre>
+<p>Four rules that keep macros from becoming the problem:</p>
+<ul><li><strong>Expand once and read it.</strong> <code>raco expand file.rkt</code> prints the fully expanded program; if you cannot read the expansion, the macro is too clever. In Common Lisp, <code>(macroexpand-1 &#x27;(form))</code> and <code>(macroexpand &#x27;(form))</code>.</li><li><strong>Never expand to a bare <code>define</code> in an expression position.</strong> Racket will reject it with <code>define: bad syntax</code>, and the fix is a <code>define-syntax</code> that produces a definition context (<code>begin</code> at module level, or <code>define-syntaxes</code>).</li><li><strong>Keep the expansion small.</strong> A macro that expands to forty lines per call site multiplies compile time and makes the debugger&#x27;s frames meaningless.</li></ul>
 <h2 id="project-structure">Project structure</h2>
 <p>Racket, the layout <code>raco pkg</code> expects:</p>
 <pre><code>my-pkg/
   info.rkt                package metadata: deps, build deps, test-command, scribblings
-  main.rkt                #lang racket, provides the public API
+  main.rkt                #lang racket/base, provides the public API
   private/
     parse.rkt             internal module, never exported
   tests/
@@ -52,14 +128,33 @@
   scribblings/
     my-pkg.scrbl          docs, built by `raco setup`
   compiled/               .zo output - gitignore this</code></pre>
+<pre><code>;; info.rkt
+#lang info
+(define collection &#x27;multi)
+(define deps &#x27;(&quot;base&quot; &quot;rackunit-lib&quot;))
+(define build-deps &#x27;(&quot;scribble-lib&quot; &quot;racket-doc&quot;))
+(define test-command &#x27;(&quot;raco&quot; &quot;test&quot; &quot;tests&quot;))
+(define scribblings &#x27;((&quot;scribblings/my-pkg.scrbl&quot; ())))</code></pre>
 <p>Common Lisp with ASDF:</p>
 <pre><code>my-system.asd             system definition: components, dependencies, test-op
 src/package.lisp          defpackage forms, loaded first
 src/main.lisp
 t/main.lisp               test system, or a :test-op on the main system</code></pre>
-<p>Beginners load <code>package.lisp</code> after the file that uses its symbols, which fails at read time with an unbound symbol before any of the code runs. In Racket they put tests in <code>(module+ test ...)</code> inside files that <code>raco test</code> never reaches — it only walks the paths you give it — or they write a <code>main.rkt</code> with top-level side effects so <code>raco test</code> executes it as a script. And they commit <code>compiled/</code> and <code>*.fasl</code>.</p>
+<pre><code>;; my-system.asd
+(asdf:defsystem &quot;my-system&quot;
+  :version &quot;0.1.0&quot;
+  :depends-on (&quot;alexandria&quot; &quot;cl-ppcre&quot;)
+  :serial t
+  :components ((:file &quot;src/package&quot;) (:file &quot;src/main&quot;))
+  :in-order-to ((test-op (test-op &quot;my-system/tests&quot;))))
+
+(asdf:defsystem &quot;my-system/tests&quot;
+  :depends-on (&quot;my-system&quot; &quot;fiveam&quot;)
+  :components ((:file &quot;t/main&quot;))
+  :perform (test-op (o c) (symbol-call :fiveam :run! :my-system)))</code></pre>
+<p>Beginners get these wrong in a reliable order. They load <code>package.lisp</code> after the file that uses its symbols, which fails at read time with an unbound symbol before any code runs. They put tests in <code>(module+ test ...)</code> inside files that <code>raco test</code> never reaches — it only walks the paths you give it. They write a <code>main.rkt</code> with top-level side effects, so <code>raco test</code> executes it as a script. They commit <code>compiled/</code> and <code>*.fasl</code>. And in ASDF, they put <code>:serial t</code> nowhere and then wonder why <code>defpackage</code> runs after its first use.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># Racket
+<pre><code> # Racket
 raco pkg install --auto --link .     # register the current directory as a package (dev loop)
 raco pkg install --auto my-pkg       # from the package catalog
 raco pkg show
@@ -67,37 +162,145 @@ raco make main.rkt                   # compile to .zo - the single biggest speed
 racket main.rkt
 raco test .                          # run every (module+ test ...) under .
 raco test -x .                       # only files that really have a test submodule
+raco test -t .                       # summary table with pass and fail counts
 raco expand main.rkt                 # see what your macros actually produce
 raco setup --check-pkg-deps --pkgs my-pkg
 raco fmt -i main.rkt                 # package `fmt`
-raco docs
+raco exe -o my-pkg main.rkt          # standalone executable
+raco distribute dist my-pkg          # bundle it with its shared libraries
 raco pkg remove my-pkg</code></pre>
-<pre><code># Common Lisp (SBCL). Quicklisp is loaded from ~/.sbclrc.
+<pre><code> # Common Lisp (SBCL). Quicklisp is loaded from ~/.sbclrc.
 sbcl --script run.lisp
 sbcl --non-interactive \
      --eval &#x27;(asdf:load-system :my-system)&#x27; \
      --eval &#x27;(asdf:test-system :my-system)&#x27;
-sbcl --load my-system.asd --eval &#x27;(asdf:load-system :my-system)&#x27;</code></pre>
+sbcl --load my-system.asd --eval &#x27;(asdf:load-system :my-system)&#x27;
+sbcl --eval &#x27;(sb-ext:save-lisp-and-die &quot;app&quot; :toplevel #&#x27;&quot;&#x27;&quot;&#x27;main :executable t)&#x27;</code></pre>
 <pre><code>;; in the REPL
 (ql:quickload &quot;my-system&quot;)            ; fetch if missing, then load
 (asdf:load-asd &quot;my-system.asd&quot;)       ; register a system from a path
 (asdf:test-system :my-system)
-(compile-file &quot;src/main.lisp&quot;)        ; compile one file, warnings on the terminal</code></pre>
-<pre><code># other Schemes
+(compile-file &quot;src/main.lisp&quot;)        ; compile one file, warnings on the terminal
+(load &quot;src/main.fasl&quot;)</code></pre>
+<pre><code> # other Schemes
 guile -L . main.scm
 guild compile main.scm                # Guile bytecode
 csc -O2 main.scm                      # Chicken, compiles through C
 chicken-install my-egg
-chez --script main.scm</code></pre>
+chez --script main.scm
+mit-scheme --load main.scm</code></pre>
 <pre><code>;; Racket debug and profile, from the REPL
 (require racket/trace) (trace my-fn)
 (require profile) (profile (work))</code></pre>
+<p>Two flags carry most of the operational weight. <code>raco make</code> before running anything you will run twice: an interpreted <code>.rkt</code> re-expands every macro on every start, and the difference on a large module graph is seconds. <code>--script</code> (SBCL, Chez) skips the interactive debugger, which is what you want in CI and never what you want at the REPL.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Tail position is a guarantee in Scheme, not a hint. A loop written as a tail-recursive accumulator with <code>recur</code>-style self-calls runs in constant space; the same loop with a <code>cons</code> after the recursive call grows, and in SBCL it exhausts the control stack.</li><li>Pick the right equality. <code>eq?</code> is identity, <code>eqv?</code> numbers and characters, <code>equal?</code> structure, <code>=</code> numeric value, <code>string=?</code> text. <code>(eq? &quot;abc&quot; &quot;abc&quot;)</code> is allowed to be false, so a string compared with <code>eq?</code> fails intermittently.</li><li>Quasiquote for templates. `<code> </code>(if ,test ,then ,else) `<code> states the shape of the form you are building; </code>list<code>/</code>cons` chains state it in reverse and are unreadable at four levels.</li><li>Macros must be hygienic. <code>syntax-rules</code>, <code>syntax-case</code> and <code>syntax-parse</code> rename the bindings a macro introduces, which is why the bug &quot;it broke when the caller had a variable called <code>tmp</code>&quot; never happens with them and always happens with hand-rolled <code>gensym</code>.</li><li><code>defvar</code> versus <code>defparameter</code> in Common Lisp. <code>defvar</code> does not rebind a variable that already has a value, so re-evaluating the form after editing it changes nothing; <code>defparameter</code> always does. Choosing the wrong one makes the REPL lie to you.</li><li>Know your binding form. <code>let</code> bindings cannot see each other, <code>let*</code> see the previous ones, <code>letrec</code>/<code>letrec*</code> see all of them and must not be used before initialisation. Most &quot;unbound identifier&quot; reports are a <code>let</code> that should have been a <code>let*</code>.</li><li><code>set!</code> only for real state. Accumulator arguments put the loop&#x27;s state in its signature, where a reviewer can see it; a <code>set!</code> buried three forms deep hides the same state from everyone.</li><li>In Common Lisp, <code>sort</code> is destructive. <code>(sort xs #&#x27;&lt;)</code> may reorder the caller&#x27;s list in place; <code>(sort (copy-list xs) #&#x27;&lt;)</code> is the version you want unless you own the list. <code>nreverse</code> versus <code>reverse</code> is the same distinction.</li><li>In Common Lisp, <code>(car nil)</code> is <code>nil</code>, not an error. <code>nil</code> is the empty list and false at once, so a missing element looks like a legitimate <code>nil</code>; check with <code>null</code>/<code>endp</code> before you trust the shape.</li><li>Contracts at module boundaries in Racket, not inside loops. A <code>provide/contract</code> on the exported function costs one check per call; the same contract applied per element inside a loop is the usual reason contracted Racket underperforms.</li><li>Multiple values instead of tuples. <code>values</code> with <code>let-values</code>/<code>call-with-values</code> avoids consing a pair that is immediately destructured, and it makes the number of results part of the interface.</li><li><code>eval</code> is a compiler invocation. Inside a loop it recompiles every iteration, and over data from a request it is remote code execution. Compile once into a closure, or interpret the data yourself.</li></ul>
+<ul><li><strong>Tail position is a guarantee in Scheme and Racket, not a hint.</strong> A loop written as a tail-recursive accumulator runs in constant space; the same loop with a <code>cons</code> after the recursive call grows, and in SBCL it exhausts the control stack.</li><li><strong>Pick the right equality.</strong> <code>eq?</code> identity, <code>eqv?</code> numbers and characters, <code>equal?</code> structure, <code>=</code> numeric value, <code>string=?</code> text. <code>(eq? &quot;abc&quot; &quot;abc&quot;)</code> is allowed to be false, so a string compared with <code>eq?</code> fails intermittently.</li><li><strong>Macros must be hygienic.</strong> <code>syntax-rules</code>, <code>syntax-case</code> and <code>syntax-parse</code> rename what a macro introduces, which is why &quot;it broke when the caller had a variable called <code>tmp</code>&quot; never happens with them and always happens with hand-rolled <code>gensym</code>.</li><li><strong><code>defvar</code> versus <code>defparameter</code> in Common Lisp.</strong> <code>defvar</code> does not rebind a variable that already has a value, so re-evaluating the form after editing it changes nothing; <code>defparameter</code> always does. Choosing wrong makes the REPL lie to you.</li><li><strong>Know your binding form.</strong> <code>let</code> bindings cannot see each other, <code>let*</code> see the previous ones, <code>letrec</code>/<code>letrec*</code> see all of them and must not be used before initialisation. Most &quot;unbound identifier&quot; reports are a <code>let</code> that should have been a <code>let*</code>.</li><li><strong>In Common Lisp, <code>sort</code> is destructive.</strong> <code>(sort xs #&#x27;&lt;)</code> may reorder the caller&#x27;s list; <code>(sort (copy-list xs) #&#x27;&lt;)</code> is what you want unless you own the list. <code>nreverse</code> versus <code>reverse</code> is the same distinction.</li><li><strong>In Common Lisp, <code>(car nil)</code> is <code>nil</code>, not an error.</strong> <code>nil</code> is the empty list and false at once, so a missing element looks like a legitimate <code>nil</code>; check with <code>null</code>/<code>endp</code> before trusting the shape.</li><li><strong>Contracts at module boundaries in Racket, not inside loops.</strong> A <code>provide/contract</code> on the exported function costs one check per call; the same contract applied per element inside a loop is the usual reason contracted Racket underperforms.</li><li><strong><code>eval</code> is a compiler invocation.</strong> Inside a loop it recompiles every iteration, and over data from a request it is remote code execution. Compile once into a closure, or interpret the data yourself.</li><li><strong>Prefer <code>match</code> over nested <code>car</code>/<code>cdr</code> tests.</strong> It states the shape once, reports a failed match as one error, and the compiler generates the same tests you would have written.</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<h3 id="a-complete-racket-program">A complete Racket program</h3>
+<p>Reads <code>id,kwh</code> lines, aggregates per meter, and prints a report. Run with <code>racket meter.rkt readings.csv</code>.</p>
+<pre><code>#lang racket/base
+(require racket/list racket/string racket/format racket/file)
+
+(struct reading (id kwh) #:transparent)
+
+(define (parse-line line)
+  (match (string-split line &quot;,&quot;)
+    [(list id kwh) (reading (string-trim id) (string-&gt;number (string-trim kwh)))]
+    [_ (error &#x27;parse-line &quot;bad row: ~a&quot; line)]))
+
+(define (load-readings path)
+  (define lines (file-&gt;lines path))
+  (for/list ([line (in-list (rest lines))]          ; drop the header
+             #:unless (string=? &quot;&quot; (string-trim line)))
+    (parse-line line)))
+
+(define (by-meter rs)
+  (for/fold ([acc (hash)]) ([r (in-list rs)])
+    (hash-update acc (reading-id r)
+                 (lambda (ks) (cons (reading-kwh r) ks))
+                 &#x27;())))
+
+(define (summarise path)
+  (for/list ([(id ks) (in-hash (by-meter (load-readings path)))])
+    (define total (for/sum ([k (in-list ks)]) k))
+    (format &quot;~a ~a kWh across ~a readings&quot; id (~r total #:precision 2) (length ks))))
+
+(define (main args)
+  (cond
+    [(empty? args) (eprintf &quot;usage: racket meter.rkt &lt;csv&gt;\n&quot;) 1]
+    [else (for ([line (in-list (summarise (car args)))]) (displayln line)) 0]))
+
+(main (vector-&gt;list (current-command-line-arguments)))</code></pre>
+<p>What is Racket rather than Scheme-with-libraries: <code>match</code> for the row shape, <code>for/fold</code> with a hash accumulator instead of a <code>set!</code> loop, <code>#:transparent</code> so structs compare structurally in tests, and <code>~r</code> for formatting. Note the explicit <code>(rest lines)</code> rather than <code>cdr</code>, which fails loudly on an empty file instead of silently returning <code>&#x27;()</code>.</p>
+<h3 id="the-same-shape-in-common-lisp">The same shape in Common Lisp</h3>
+<pre><code>(defstruct reading id kwh)
+
+(defun parse-line (line)
+  (destructuring-bind (id kwh) (uiop:split-string line :separator &quot;,&quot;)
+    (make-reading :id (string-trim &quot; &quot; id)
+                  :kwh (or (parse-number:parse-number kwh)
+                           (error &quot;bad row: ~a&quot; line)))))
+
+(defun summarise (path)
+  (let ((totals (make-hash-table :test #&#x27;equal)))
+    (with-open-file (s path :direction :input)
+      (read-line s nil)                          ; header
+      (loop for line = (read-line s nil)
+            while line
+            for r = (parse-line line)
+            do (incf (gethash (reading-id r) totals 0) (reading-kwh r))))
+    (loop for id being the hash-keys of totals using (hash-value total)
+          do (format t &quot;~a ~,2f kWh~%&quot; id total))))</code></pre>
+<p><code>loop</code> is the Common Lisp iteration idiom and reads as English once you know the keywords; <code>with-open-file</code> closes on unwind, including on a signal. <code>parse-number</code> is a Quicklisp library — the standard&#x27;s <code>read-from-string</code> would accept arbitrary Lisp syntax and is not a number parser.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<pre><code>;; tests/main.rkt
+#lang racket/base
+(require rackunit &quot;../main.rkt&quot;)
+
+(define (check-mean)
+  (check-equal? (mean &#x27;(1 2 3)) 2)
+  (check-= (mean &#x27;(1 2)) 1.5 1e-9)
+  (check-exn exn:fail? (lambda () (parse-line &quot;junk&quot;))))
+
+(check-mean)</code></pre>
+<p><code>raco test .</code> finds <code>(module+ test ...)</code> submodules and, for a <code>#lang racket</code> test file, runs the module itself. <code>check-=</code> with an explicit epsilon is the numeric comparison to use; <code>check-equal?</code> on floats is the same mistake as <code>==</code> anywhere else.</p>
+<pre><code>;; FiveAM, wired through asdf:test-system
+(def-suite my-system :description &quot;core&quot;)
+(in-suite my-system)
+
+(test mean-basics
+  (is (= 2 (mean &#x27;(1 2 3))))
+  (signals error (parse-line &quot;junk&quot;)))</code></pre>
+<pre><code> # .github/workflows/ci.yml
+name: CI
+on: [push, pull_request]
+jobs:
+  racket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Bogdanp/setup-racket@v1.11
+        with:
+          distribution: &#x27;full&#x27;
+          version: &#x27;stable&#x27;
+      - run: raco pkg install --auto --batch
+      - run: raco make main.rkt tests/main.rkt
+      - run: raco test -x .
+  sbcl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y sbcl
+      - run: |
+          sbcl --non-interactive \
+            --eval &#x27;(require :asdf)&#x27; \
+            --eval &#x27;(asdf:load-asd (truename &quot;my-system.asd&quot;))&#x27; \
+            --eval &#x27;(asdf:test-system :my-system)&#x27;</code></pre>
+<p>Compile before testing in CI (<code>raco make</code>). A green test run against interpreted code tells you nothing about whether the compiled artefacts build, and the two failure modes are different.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>One pair of parentheses too many</td><td><code>application: not a procedure; expected a procedure that can be applied to arguments, given: 1</code></td><td>Reindent the form; the extra <code>(</code> is visible once the arguments line up</td></tr><tr><td><code>car</code>/<code>first</code> of an empty list</td><td>Racket: <code>car: contract violation, expected: pair?, given: &#x27;()</code>; CL: silently <code>nil</code></td><td>Check <code>null?</code>/<code>empty?</code>/<code>endp</code> before, or use <code>(if (null? xs) ...)</code> at the top of the loop</td></tr><tr><td>Non-tail recursion on growing input</td><td>SBCL: <code>Control stack exhausted</code>; Racket: heap growth and GC thrash rather than a crash</td><td>Accumulator argument and a self-call in tail position, or <code>foldl</code>/<code>for/fold</code></td></tr><tr><td><code>eq?</code> used for value comparison</td><td>Comparison returns <code>#f</code> for values that print the same</td><td><code>equal?</code> for structure, <code>string=?</code>/<code>=</code> for text and numbers</td></tr><tr><td>Unbalanced parentheses</td><td><code>read-syntax: expected a &quot;)&quot; to close &quot;(&quot;</code>, reported at the end of the file rather than at the bug</td><td>Structural editing (paredit/parinfer); run <code>raco expand</code> to find the unclosed form</td></tr><tr><td><code>let</code> binding referring to a sibling</td><td><code>unbound identifier; also, no #%top syntax transformer is bound</code></td><td><code>let*</code> when a binding depends on an earlier one</td></tr><tr><td>Shadowing a builtin</td><td>Contract violations or wrong results far from the <code>define</code> that caused it</td><td>Rename; do not rebind <code>list</code>, <code>map</code>, <code>length</code>, <code>count</code></td></tr><tr><td>Mutating a literal or shared list</td><td>Works, then silently corrupts a caller&#x27;s data or crashes the GC</td><td>Copy first (<code>copy-list</code>, <code>list-copy</code>), and treat quoted data as read-only</td></tr><tr><td><code>hash-ref</code> on a missing key</td><td><code>hash-ref: no value found for key</code></td><td>Pass a failure thunk <code>(hash-ref h k (lambda () #f))</code>, or guard with <code>hash-has-key?</code></td></tr><tr><td>Improper list from <code>cons</code> chains</td><td><code>map</code>/<code>length</code>/<code>sort</code> fail deep inside the library</td><td>Build with <code>list</code>/<code>append</code>; only <code>cons</code> onto a list</td></tr><tr><td>Re-defining a function in a running image</td><td>Old closures keep the old code; two call sites behave differently</td><td>Re-<code>load</code> the file, or restart the image; keep redefinition to the REPL</td></tr><tr><td><code>set!</code> on a never-defined variable</td><td>Silently creates a global in some implementations, errors in others</td><td><code>define</code> first; keep mutable state in one place</td></tr><tr><td>Unhygienic macro</td><td>Breaks only when the caller happens to use the same name</td><td><code>syntax-rules</code>/<code>syntax-parse</code>, or <code>gensym</code> for every introduced binding</td></tr><tr><td><code>sort</code> with a non-strict comparator</td><td>Elements vanish or order is arbitrary with <code>&lt;=</code> or a predicate that returns non-booleans</td><td>Use a strict <code>&lt;</code>-style predicate that never returns true for equal elements</td></tr><tr><td>Exact versus inexact arithmetic</td><td><code>(/ 1 3)</code> is a rational, <code>(= 1 1.0)</code> is true, <code>(eqv? 1 1.0)</code> is false</td><td>Use <code>=</code> for numeric comparison; convert with <code>exact-&gt;inexact</code> deliberately</td></tr><tr><td><code>require</code>/<code>load</code> inside a function body</td><td>Slow first call, or a compile-time error in Racket</td><td>Top-of-module <code>require</code>; <code>dynamic-require</code> only when it is genuinely optional</td></tr><tr><td>Two packages defining the same symbol name</td><td><code>unbound variable</code> or the wrong function silently</td><td>Qualify with the package, or <code>:import-from</code> the exact symbol</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>One pair of parentheses too many</td><td><code>application: not a procedure; expected a procedure that can be applied to arguments, given: 1</code></td><td>Reindent the form; the extra <code>(</code> is visible once the arguments line up</td></tr><tr><td><code>car</code>/<code>first</code> of an empty list</td><td>Racket: <code>car: contract violation, expected: pair?, given: &#x27;()</code>; CL: silently <code>nil</code></td><td>Check <code>null?</code>/<code>empty?</code>/<code>endp</code> first, or use <code>match</code></td></tr><tr><td>Non-tail recursion on growing input</td><td>SBCL: <code>Control stack exhausted</code>; Racket: heap growth and GC thrash rather than a crash</td><td>Accumulator argument and a self-call in tail position, or <code>for/fold</code></td></tr><tr><td><code>let</code> binding referring to a sibling</td><td><code>unbound identifier; also, no #%top syntax transformer is bound</code></td><td><code>let*</code> when a binding depends on an earlier one</td></tr><tr><td>Shadowing a builtin</td><td>Contract violations or wrong results far from the <code>define</code> that caused it</td><td>Rename; do not rebind <code>list</code>, <code>map</code>, <code>length</code>, <code>count</code></td></tr><tr><td>Mutating a literal or shared list</td><td>Works, then silently corrupts a caller&#x27;s data or crashes the GC</td><td>Copy first (<code>copy-list</code>, <code>list-copy</code>); treat quoted data as read-only</td></tr><tr><td><code>hash-ref</code> on a missing key</td><td><code>hash-ref: no value found for key</code></td><td>A failure thunk <code>(hash-ref h k (lambda () #f))</code>, or <code>hash-has-key?</code></td></tr><tr><td>Unhygienic macro</td><td>Breaks only when the caller happens to use the same name</td><td><code>syntax-rules</code>/<code>syntax-parse</code>, or <code>gensym</code> for every introduced binding</td></tr><tr><td>Exact versus inexact arithmetic</td><td><code>(/ 1 3)</code> is a rational, <code>(= 1 1.0)</code> is true, <code>(eqv? 1 1.0)</code> is false</td><td>Use <code>=</code> for numeric comparison; convert with <code>exact-&gt;inexact</code> deliberately</td></tr><tr><td><code>require</code>/<code>load</code> inside a function body</td><td>Slow first call, or a compile-time error in Racket</td><td>Top-of-module <code>require</code>; <code>dynamic-require</code> only when genuinely optional</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>The image is the debugger. Get the system into the failing state once, then evaluate subforms of the failing expression in place, from the innermost outward — in every dialect the error names a form and a value, and the innermost form that evaluates to something unexpected is the bug. Racket adds two things worth knowing: DrRacket&#x27;s stepper shows the reduction sequence one step at a time (the fastest way to teach or to debug a macro), and <code>raco expand</code> prints the fully expanded program, which is the only honest way to see what a macro did.</p>
+<p>The image is the debugger. Get the system into the failing state once, then evaluate subforms of the failing expression in place, from the innermost outward — in every dialect the error names a form and a value, and the innermost form that evaluates to something unexpected is the bug. Racket adds two things worth knowing: DrRacket&#x27;s stepper shows the reduction sequence one step at a time, and <code>raco expand</code> prints the fully expanded program, which is the only honest way to see what a macro did.</p>
 <pre><code>(require racket/trace) (trace my-fn)     ; print every call and result
 (require profile) (profile (work))       ; flat profile with call counts
 raco expand main.rkt                     ; the expanded program
@@ -105,37 +308,41 @@ raco test -t .                           ; summary table: pass and fail counts</
 <pre><code>(sb-debug:print-backtrace)               ; at the debugger, or after a condition
 (trace my-fn)                            ; CL trace: entry and return values
 (describe &#x27;my-fn)                        ; what is bound, and to what
-(sb-sprof:with-profiling (:max-samples 1000 :report :flat) (work))</code></pre>
-<p>SBCL&#x27;s debugger is the reason people stay: a condition signals <em>before</em> the stack unwinds, offers numbered <code>restart</code>s — <code>ABORT</code>, <code>CONTINUE</code>, <code>RETRY</code>, or your own from <code>restart-case</code> — and you pick one by number. That turns &quot;reproduce it again&quot; into &quot;fix it where it broke&quot;; <code>(invoke-restart &#x27;retry)</code> does the same from code. A backtrace there lists frames from innermost out, with argument values when the frame is still live, which is more than most debuggers give you.</p>
-<p>The three tells: <code>application: not a procedure</code> is almost always a stray pair of parentheses, so reindent before reading logic; <code>unbound identifier</code> or <code>The variable X is unbound</code> is a scope or spelling problem, not a value problem, so look at the enclosing <code>let</code>/<code>define</code> rather than the value; <code>contract violation</code> names the boundary that was crossed, so the caller is passing the wrong type and the callee is innocent.</p>
+(sb-sprof:with-profiling (:max-samples 1000 :report :flat) (work))
+(macroexpand-1 &#x27;(with-retry (3) (work))) ; one step of expansion</code></pre>
+<p>SBCL&#x27;s debugger is the reason people stay: a condition signals <em>before</em> the stack unwinds, offers numbered <code>restart</code>s — <code>ABORT</code>, <code>CONTINUE</code>, <code>RETRY</code>, or your own from <code>restart-case</code> — and you pick one by number. That turns &quot;reproduce it again&quot; into &quot;fix it where it broke&quot;; <code>(invoke-restart &#x27;retry)</code> does the same from code. A backtrace there lists frames from innermost out, with argument values while the frame is live, which is more than most debuggers give you. Racket has no equivalent restart protocol, so the substitute is <code>with-handlers</code> plus a re-raise that preserves the original exception as the cause.</p>
+<p>The three tells: <code>application: not a procedure</code> is almost always a stray pair of parentheses, so reindent before reading logic; <code>unbound identifier</code> (Racket) or <code>The variable X is unbound</code> (SBCL) is a scope or spelling problem, not a value problem, so look at the enclosing <code>let</code>/<code>define</code>; <code>contract violation</code> names the boundary that was crossed, so the caller is passing the wrong type and the callee is innocent.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>application: not a procedure ... given: 1</code> (Racket)</td><td>A non-function is in call position: extra parens, or a value where a function was expected</td><td>Reindent; check the operator of the form</td></tr><tr><td><code>car: contract violation, expected: pair?, given: &#x27;()</code></td><td>You took the head of an empty list</td><td>Guard with <code>null?</code>/<code>empty?</code>, or restructure with <code>match</code></td></tr><tr><td><code>unbound identifier; also, no #%top syntax transformer is bound</code> (Racket)</td><td>A name is not in scope: typo, missing <code>require</code>, or wrong <code>let</code></td><td><code>let*</code> for dependent bindings; check the module&#x27;s <code>require</code>s</td></tr><tr><td><code>The variable X is unbound</code> (CL)</td><td>Same, with the CL reader having interned the symbol</td><td><code>defvar</code>/<code>defparameter</code>/<code>let</code> it, or fix the package</td></tr><tr><td><code>read-syntax: expected a &quot;)&quot; to close &quot;(&quot;</code> (Racket) / <code>end of file while reading</code> (CL)</td><td>Unbalanced parentheses</td><td>Structural editing; <code>raco expand</code> to locate the open form</td></tr><tr><td><code>hash-ref: no value found for key</code></td><td>Missing key with no failure thunk</td><td><code>hash-has-key?</code> or a failure thunk</td></tr><tr><td><code>Control stack exhausted</code> (SBCL)</td><td>Non-tail recursion too deep, or a runaway recursion</td><td>Accumulator and tail call; check the base case</td></tr><tr><td><code>The value NIL is not of type ...</code> (SBCL)</td><td>A <code>nil</code> reached a typed or <code>the</code>-declared position</td><td>Find the function that returned <code>nil</code>; check <code>car</code>/<code>gethash</code> results</td></tr><tr><td><code>no #%module-begin binding in the module&#x27;s language</code></td><td><code>#lang</code> missing or wrong at the top of the file</td><td>Add the <code>#lang</code> line the project uses</td></tr><tr><td><code>define: bad syntax</code> / <code>bad syntax in: ...</code></td><td>A <code>define</code> in a position where definitions are not allowed, or a macro misuse</td><td>Move it to a body position; read the reported form</td></tr><tr><td><code>send: no applicable method</code> (CLOS)</td><td>No method matches the argument classes</td><td><code>(describe obj)</code>; check the generic function&#x27;s methods</td></tr><tr><td><code>Cannot find package</code> / <code>raco pkg install</code> failure</td><td>The collection is not installed or not linked</td><td><code>raco pkg install --auto --link .</code> in the package root</td></tr><tr><td><code>LOAD: file does not exist</code> / <code>cannot open</code></td><td>Wrong path, or a relative path resolved against the wrong directory</td><td>Use <code>(build-path (current-directory) ...)</code> or an absolute path</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>application: not a procedure ... given: 1</code> (Racket)</td><td>A non-function is in call position: extra parens, or a value where a function was expected</td><td>Reindent; check the operator of the form</td></tr><tr><td><code>car: contract violation, expected: pair?, given: &#x27;()</code></td><td>You took the head of an empty list</td><td>Guard with <code>null?</code>/<code>empty?</code>, or restructure with <code>match</code></td></tr><tr><td><code>unbound identifier; also, no #%top syntax transformer is bound</code> (Racket)</td><td>A name is not in scope: typo, missing <code>require</code>, or the wrong <code>let</code></td><td><code>let*</code> for dependent bindings; check the module&#x27;s <code>require</code>s</td></tr><tr><td><code>The variable X is unbound</code> (CL)</td><td>Same, with the CL reader having interned the symbol</td><td><code>defvar</code>/<code>defparameter</code>/<code>let</code> it, or fix the package</td></tr><tr><td><code>read-syntax: expected a &quot;)&quot; to close &quot;(&quot;</code> (Racket)</td><td>Unbalanced parentheses</td><td>Structural editing; <code>raco expand</code> to locate the open form</td></tr><tr><td><code>hash-ref: no value found for key</code></td><td>Missing key with no failure thunk</td><td><code>hash-has-key?</code> or a failure thunk</td></tr><tr><td><code>Control stack exhausted</code> (SBCL)</td><td>Non-tail recursion too deep, or runaway recursion</td><td>Accumulator and tail call; check the base case</td></tr><tr><td><code>The value NIL is not of type ...</code> (SBCL)</td><td>A <code>nil</code> reached a typed or <code>the</code>-declared position</td><td>Find the function that returned <code>nil</code>; check <code>car</code>/<code>gethash</code> results</td></tr><tr><td><code>no #%module-begin binding in the module&#x27;s language</code></td><td><code>#lang</code> missing or wrong at the top of the file</td><td>Add the <code>#lang</code> line the project uses</td></tr><tr><td><code>define: bad syntax</code></td><td>A <code>define</code> where definitions are not allowed, or a macro misuse</td><td>Move it to a body position; read the reported form</td></tr><tr><td><code>Cannot find package</code> on <code>raco pkg install</code></td><td>The collection is not installed or not linked</td><td><code>raco pkg install --auto --link .</code> in the package root</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>Cost lives in three places: compilation that never happened (an interpreted <code>.rkt</code> re-expands macros on every run), allocation of list cells in loops that should use vectors or accumulators, and generic arithmetic that boxes numbers. Measure with the dialect&#x27;s own profiler before touching anything — <code>(require profile)</code> reports call counts and cumulative time per function in Racket, <code>sb-sprof</code> is a statistical sampler that costs little enough to run on a real workload.</p>
-<ol><li>Compile. <code>raco make</code> produces <code>.zo</code> files; without them every <code>racket file.rkt</code> run pays macro expansion again. For a script, <code>raco make</code> once and ship the compiled form.</li><li>Use <code>#lang racket/base</code> rather than <code>#lang racket</code> in library modules: it loads a much smaller initial environment, which is most of the startup time.</li><li>Replace <code>list-ref</code>/<code>car</code>-<code>cdr</code> walks with vectors and <code>for</code> loops over <code>in-vector</code>, or with <code>for/fold</code> over the right sequence type. <code>list-ref</code> is O(n) per access, so a naive index loop is quadratic.</li><li>Make the loop tail-recursive with an accumulator, or use <code>foldl</code>/<code>for/fold</code>. In SBCL this is also what keeps you off the control stack.</li><li>Type the hot module only: <code>#lang typed/racket</code> removes boxing and adds static checks inside it, while the boundary keeps contracts. In SBCL, <code>(declaim (optimize (speed 3) (safety 1)))</code> with <code>(the fixnum ...)</code> declarations and <code>(declare (dynamic-extent ...))</code> for rest lists does the same job.</li><li>Stop consing per element. Avoid <code>&amp;rest</code>/<code>apply</code> in hot CL loops, prefer <code>aref</code> on specialised arrays over generic <code>elt</code>, and build output into a string port rather than appending strings.</li><li>Use <code>eval</code> zero times in hot code: compile the form once into a function and call that.</li></ol>
+<p>Cost lives in three places: compilation that never happened (an interpreted <code>.rkt</code> re-expands macros on every run), allocation of list cells in loops that should use vectors or accumulators, and generic arithmetic that boxes numbers. Measure with the dialect&#x27;s own profiler before touching anything — <code>(require profile)</code> reports call counts and cumulative time per function in Racket, and <code>sb-sprof</code> is a statistical sampler cheap enough to run on a real workload.</p>
+<ol><li>Compile. <code>raco make</code> produces <code>.zo</code> files; without them every <code>racket file.rkt</code> run pays macro expansion again. For a script, <code>raco make</code> once and ship the compiled form.</li><li>Use <code>#lang racket/base</code> rather than <code>#lang racket</code> in library modules: it loads a much smaller initial environment, which is most of the startup time.</li><li>Replace <code>list-ref</code>/<code>car</code>-<code>cdr</code> walks with vectors and <code>for</code> loops over <code>in-vector</code>, or with <code>for/fold</code> over the right sequence type. <code>list-ref</code> is O(n) per access, so a naive index loop is quadratic.</li><li>Make the loop tail-recursive with an accumulator, or use <code>foldl</code>/<code>for/fold</code>. In SBCL this is also what keeps you off the control stack.</li><li>Type the hot module only: <code>#lang typed/racket</code> removes boxing and adds static checks inside it, while the boundary keeps contracts. In SBCL, <code>(declaim (optimize (speed 3) (safety 1)))</code> with <code>(the fixnum ...)</code> declarations and <code>(declare (dynamic-extent ...))</code> for rest lists does the same job.</li><li>Stop consing per element. Avoid <code>&amp;rest</code>/<code>apply</code> in hot CL loops, prefer <code>aref</code> on specialised arrays over generic <code>elt</code>, and build output into a string port rather than appending strings.</li></ol>
 <p>The wasted effort is converting an entire Racket program to <code>#lang typed/racket</code> to speed up one numeric loop. Every boundary crossing gains a contract check, the untyped/typed split forces wrappers, and the measured gain is often negative; type the hot module and leave the rest alone.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>Hiring and handover.</strong> The dialects are rare, and the cost of a codebase nobody else can read is real. Mitigate with documentation of the macro surface, not with a style crusade.</li><li><strong>Long-running images.</strong> A Common Lisp deployment is usually a saved image, so state accumulates: caches, interned symbols, redefined functions, old closures. Restart on a schedule, and keep <code>*package*</code> and the readtable out of application code.</li><li><strong><code>intern</code> and the symbol table.</strong> Interned symbols are permanent. Parsing millions of distinct user-supplied strings into symbols is a memory leak that never recovers; keep them as strings.</li><li><strong>Racket startup.</strong> A <code>#lang racket</code> script can take a few hundred milliseconds before your code runs, which matters for CLI tools. <code>#lang racket/base</code>, <code>raco make</code>, and <code>raco exe</code> are the three levers.</li><li><strong>Concurrency.</strong> Racket&#x27;s places are separate processes with message passing; futures help only for numeric code; SBCL threads share everything. None of these is a story for a CPU-bound service with shared state, so design around message passing or independent workers.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<ul><li><strong>Indentation is the syntax.</strong> Two spaces for a body, arguments aligned under the first argument when the form is a call whose first element is a known function. Editors do this with paredit; a diff that reindents a whole file is a review failure, not a style choice.</li><li><strong>Names.</strong> <code>kebab-case</code> in Scheme and Racket, <code>lisp-case</code> with <code>*earmuffs*</code> for special variables and <code>+plus+</code> for constants in Common Lisp. Predicates end in <code>?</code> (Racket) or <code>-p</code> (CL); mutators end in <code>!</code> (Racket) or are named <code>set-</code>/<code>n</code>-prefixed (CL).</li><li><strong>One module, one purpose.</strong> <code>provide</code> only what the module&#x27;s name promises; <code>(provide (all-defined-out))</code> in a library is how internal helpers become accidental API.</li><li><strong>Contracts or <code>:type</code> at every public boundary</strong>, and nowhere else. A contract inside a loop is a performance decision disguised as documentation.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li><code>read</code> with <code>*read-eval*</code> enabled in Common Lisp. <code>#.(...)</code> is evaluated at read time, so parsing an untrusted config or network payload is arbitrary code execution. Bind <code>*read-eval*</code> to <code>nil</code> around every <code>read</code> of external data.</li><li><code>eval</code> of data that came from a request, in any dialect. There is no safe way to do this in-process; either interpret the data with your own functions or run untrusted code in <code>racket/sandbox</code>, which enforces memory and time limits.</li><li>Shell interpolation. <code>(system &quot;convert ...&quot;)</code> runs <code>/bin/sh</code> and any request value containing <code>;</code> or <code>$()</code> executes. Use <code>system*</code> with separate argument strings, or <code>subprocess</code> with an argument list.</li><li><code>intern</code> on user-supplied strings in Common Lisp. Interned symbols live for the life of the image and are not collected, so a few million distinct inputs is a memory-exhaustion denial of service. Keep them as strings.</li><li>TLS that does not verify. Racket&#x27;s <code>net/http-client</code> sends without checking the peer unless you pass a verifying SSL context; the same is true of hand-rolled <code>openssl</code> connections. Pass a context built from the system trust store.</li><li>Loading code from a directory you do not control. ASDF will load an <code>.asd</code> from the current directory, <code>guile -l</code> and <code>load</code> take relative paths, and <code>~/.sbclrc</code> runs at startup — a hostile working directory or home file is code execution.</li><li><code>dynamic-require</code> on a path derived from input, which compiles and runs whatever it finds. Resolve module paths from a fixed allowlist.</li><li>Secrets in <code>info.rkt</code> and in <code>*features*</code>-guarded debug branches that ship with the package. Keep credentials in the environment and read them at the edge.</li></ul>
+<ul><li><strong><code>read</code> with <code>*read-eval*</code> enabled in Common Lisp.</strong> <code>#.(...)</code> is evaluated at read time, so parsing an untrusted config or network payload is arbitrary code execution. Bind <code>*read-eval*</code> to <code>nil</code> around every <code>read</code> of external data.</li><li><strong><code>eval</code> of data from a request, in any dialect.</strong> There is no safe way to do this in-process; interpret the data with your own functions, or run untrusted code in <code>racket/sandbox</code>, which enforces memory and time limits.</li><li><strong>Shell interpolation.</strong> <code>(system &quot;convert ...&quot;)</code> runs <code>/bin/sh</code> and any request value containing <code>;</code> or <code>$(...)</code> executes. Use <code>system*</code> with separate argument strings, or <code>subprocess</code> with an argument list.</li><li><strong><code>intern</code> on user-supplied strings in Common Lisp.</strong> Interned symbols live for the life of the image and are never collected, so a few million distinct inputs is a memory-exhaustion denial of service. Keep them as strings.</li><li><strong>Loading code from a directory you do not control.</strong> ASDF loads an <code>.asd</code> from the current directory, <code>guile -l</code> and <code>load</code> take relative paths, and <code>~/.sbclrc</code> runs at startup — a hostile working directory or home file is code execution.</li><li><strong>Secrets in <code>info.rkt</code>, or in <code>*features*</code>-guarded debug branches that ship with the package.</strong> Keep credentials in the environment and read them at the edge.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every loop whose depth depends on input is tail-recursive with an accumulator, or uses <code>foldl</code>/<code>for/fold</code>.</li><li>No <code>car</code>/<code>first</code>/<code>cadr</code> on a list that could be empty without a <code>null?</code>/<code>empty?</code> guard or a <code>match</code> pattern.</li><li><code>equal?</code>/<code>string=?</code>/<code>=</code> are used for value comparison; <code>eq?</code> appears only where identity is genuinely meant.</li><li>Every macro is <code>syntax-rules</code>/<code>syntax-parse</code> (or fully <code>gensym</code>ed), and its expansion has been read once with <code>raco expand</code>.</li><li>Mutable state is confined: <code>set!</code>/<code>setf</code> appears in one module, and the mutation is visible in the function&#x27;s signature or docstring.</li><li>Nothing destructive (<code>sort</code>, <code>nreverse</code>, <code>set-car!</code>) is applied to a list the function did not create.</li><li>CL packages are defined before use, exported symbols are deliberate, and no two <code>:use</code>d packages collide.</li><li>Racket modules declare <code>provide</code> explicitly, and the public surface has contracts where the boundary is a trust boundary.</li><li>No <code>eval</code>, <code>read</code> of untrusted text, <code>intern</code> of user strings, or <code>system</code> with interpolation anywhere on a request path.</li><li>Tests live where the runner finds them: <code>raco test</code> reaches them, or <code>asdf:test-system</code> is wired to a real test system.</li><li><code>compiled/</code> and <code>*.fasl</code> are ignored, and the build compiles (<code>raco make</code>) rather than interpreting on every run.</li><li>Formatting is stable under the project&#x27;s tool, and parentheses were never the thing under review.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://racket-lang.org/documentation/">https://racket-lang.org/documentation/</a></li><li><a href="https://www.gnu.org/software/mit-scheme/documentation/">https://www.gnu.org/software/mit-scheme/documentation/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.racket-lang.org/reference/">Racket reference manual</a></li><li><a href="https://docs.racket-lang.org/guide/">Racket guide</a></li><li><a href="https://docs.racket-lang.org/raco/">raco: the Racket command-line tool</a></li><li><a href="https://racket-lang.org/">Racket language site and release announcements</a></li><li><a href="https://download.racket-lang.org/">Racket downloads and release notes</a></li><li><a href="https://www.sbcl.org/manual/">SBCL manual</a></li><li><a href="https://www.gnu.org/software/guile/manual/">GNU Guile reference manual</a></li><li><a href="https://small.r7rs.org/">R7RS-small standard</a></li><li><a href="https://asdf.common-lisp.dev/">ASDF manual</a></li><li><a href="https://www.gnu.org/software/mit-scheme/documentation/">MIT/GNU Scheme documentation</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#dialect-map">Dialect map</a><a href="#language-tour">Language tour</a><a href="#macros">Macros</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#style-and-conventions">Style and conventions</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="kotlin.html">← Kotlin</a><a class="next" href="lua.html">Lua →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="kotlin.html">← Kotlin</a><a class="next" href="lua.html">Lua →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

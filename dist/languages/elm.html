@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elm · Polyglotarium</title>
-<meta name="description" content="Elm reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Elm reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Elm · Polyglotarium">
-<meta property="og:description" content="Elm reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Elm reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,38 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Elm</span></nav>
   <h1>Elm</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/elm.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/elm.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/elm.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/elm.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Pure functional; Hindley-Milner inference; no typeclasses, no higher-kinded types, no <code>null</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JavaScript only; a small JS runtime emitted by the compiler (<code>_Platform_export</code>)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>elm</code> binary with <code>elm.json</code>; packages from <code>package.elm-lang.org</code>, immutable once published</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>elm-test</code> CLI running <code>elm-explorations/test</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>elm-review</code> (community); the compiler has warnings only</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>elm-format</code> (no options; one canonical style)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Elm Debugger, the time-travel debugger in <code>elm reactor</code> / <code>elm-live --debug</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None in the toolchain; Chrome/Firefox performance panel on the compiled JS</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Pure functional; Hindley-Milner inference with annotations optional; algebraic data types and exhaustive pattern matching. No typeclasses, no higher-kinded types, no <code>null</code>, no exceptions, no user-defined operators</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JavaScript only. The compiler emits one JS file plus a small runtime, booted by <code>Elm.Main.init</code>. No server-side or native target</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>The <code>elm</code> binary with <code>elm.json</code>; packages come from <code>package.elm-lang.org</code> and are immutable once published, so a version can never be republished with different code</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>elm-test</code> (Node CLI) running <code>elm-explorations/test</code>; property tests via <code>Fuzz</code>, reproducible with <code>--seed</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>elm-review</code> (community, separate <code>review/elm.json</code>); the compiler itself emits warnings for unused imports, shadowing and redundant patterns</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>elm-format</code>, no options and no configuration — one canonical style for every Elm project in existence</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>The time-travel debugger in <code>--debug</code> builds (<code>elm reactor</code>, <code>elm-live --debug</code>); it replays every message against the model</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None in the toolchain. Use the browser performance panel on the <code>--optimize</code> build and read the generated JS</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Elm 0.19.1 (June 2019) is the last release that changed the language; the tooling around it (elm-test, elm-review, elm-format, the language server) is community-maintained. Check elm-lang.org for anything newer before assuming a version</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Internal dashboards, embedded widgets inside a larger page, long-lived front ends where the compiler&#x27;s guarantees matter more than ecosystem breadth</p></strong></div><div class="poster-cell"><span>Language / extension</span><strong><p>Elm, <code>.elm</code>. Compiles to JavaScript; <code>elm make</code> produces one JS or HTML file</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Elm is a pure functional language for the browser whose entire type system is inferred: annotations are optional, and the compiler rejects programs rather than let them fail at run time. There is no <code>null</code>, no <code>undefined</code>, no exceptions and no implicit effects — absence is <code>Maybe</code>, failure is <code>Result</code>, and an effect is a value (<code>Cmd msg</code>, <code>Sub msg</code>) that the runtime executes for you. Values are immutable and persistent (structural sharing in <code>Dict</code>, <code>Set</code>, <code>Array</code>), running on the JavaScript garbage collector; nothing is shared mutably between the model and the DOM. Concurrency is a single-threaded event loop: <code>update</code> is a synchronous pure function, and every async source — HTTP, ports, timers, DOM events — arrives as a message on that loop, so there are no races and no locks. <code>elm make</code> compiles to one JS file (or one HTML file), <code>--optimize</code> dead-code-eliminates and minifies for release, and the app boots through <code>Elm.Main.init</code>. It is used today for internal dashboards, embedded widgets and long-lived front ends where the compiler&#x27;s guarantees matter more than the ecosystem; the language has had no syntax change since 0.19.1 in 2019 — 0.19.2 and 0.19.3 were compiler speed and infrastructure releases, and 0.19.4 is in beta at the time of writing.</p>
+<p>Elm is a pure functional language for the browser whose entire type system is inferred: annotations are optional, and the compiler rejects programs rather than let them fail at run time. There is no <code>null</code>, no <code>undefined</code>, no exceptions and no implicit effects — absence is <code>Maybe</code>, failure is <code>Result</code>, and an effect is a value (<code>Cmd msg</code>, <code>Sub msg</code>) that the runtime executes for you.</p>
+<p>Values are immutable and persistent, with structural sharing in <code>Dict</code>, <code>Set</code> and <code>Array</code>, running on the JavaScript garbage collector. Nothing is shared mutably between the model and the DOM. Concurrency is a single-threaded event loop: <code>update</code> is a synchronous pure function, and every async source — HTTP, ports, timers, DOM events — arrives as a message on that loop, so there are no races and no locks.</p>
+<p><code>elm make</code> compiles to one JS file (or one self-contained HTML file), <code>--optimize</code> dead-code-eliminates and minifies for release, and the app boots through <code>Elm.Main.init</code>.</p>
+<p>The honest framing: Elm is deliberately small, and that is both the product and the limit. What it does well is state machines, decoding untrusted JSON into typed values, and refactors that the compiler carries for you. What it does not do is a large ecosystem, generic abstraction, synchronous interop, or a fast release cadence. It is also not a way to incrementally adopt types inside a React app — an Elm app owns its DOM subtree and talks to the outside world through flags and ports only.</p>
+<h2 id="language-tour">Language tour</h2>
+<p><strong>Everything is a function value, and application is by juxtaposition.</strong> <code>add 1 2</code> calls <code>add</code> with two arguments. Functions are curried, so <code>add 1</code> is a function waiting for the second argument — which is why partial application is free and why <code>|&gt;</code> reads so well.</p>
+<p><strong>Pipelines</strong> pass a value into the last position: <code>x |&gt; f a</code> is <code>f a x</code>. <code>&lt;|</code> goes the other way and is mainly for avoiding parentheses around a large final argument.</p>
+<pre><code>init : Model
+init =
+    { name = &quot;&quot;
+    , tags = []
+    }
+        |&gt; withDefaultTags
+        |&gt; withTimestamp</code></pre>
+<p><strong>Custom types</strong> are tagged unions with payloads, and they are the primary modelling tool.</p>
+<pre><code>type Status
+    = Idle
+    | Loading
+    | Failed String
+    | Loaded (List Repo)</code></pre>
+<p><strong>Records</strong> are structural, with named fields. <code>{ model | count = 0 }</code> updates and copies. Extensible records (<code>{ a | name : String } -&gt; String</code>) give you row polymorphism, which is the closest Elm gets to a typeclass constraint.</p>
+<p><strong><code>type alias</code> is not nominal.</strong> Two aliases with the same shape are interchangeable, so <code>type alias Email = String</code> gives you no protection at all. The only real encapsulation is an opaque type: a module that exposes <code>Email</code> but not the <code>Email</code> constructor, with smart constructors in the same module returning <code>Result</code>.</p>
+<p><strong>Pattern matching is total.</strong> <code>case</code> over a custom type must list every variant; the compiler enforces it and tells you which ones are missing. Destructuring works in function arguments, <code>let</code> bindings and <code>case</code> arms. A <code>describe</code> over the status type above is a compile error until all four variants are handled.</p>
+<p><strong><code>let ... in</code></strong> is the only local binding form, and it is an expression.</p>
+<p><strong><code>Maybe</code> and <code>Result</code></strong> are ordinary custom types in <code>elm/core</code> with <code>map</code>, <code>andThen</code>, <code>withDefault</code> and <code>map2</code> through <code>map8</code>; <code>List.head : List a -&gt; Maybe a</code> rather than an exception. <strong>No loops, only recursion and folds</strong> — self-recursion in tail position is optimised, mutual recursion is not.</p>
+<p><strong>Modules</strong> are files, with <code>exposing</code> controlling the public surface; an unused import is a compiler warning.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>my-app/
 ├── elm.json                  # application manifest: elm-version, source-directories, deps
@@ -61,7 +88,8 @@
 ├── elm-stuff/                # compiler cache and downloaded packages (gitignored)
 ├── index.html                # loads dist/elm.js and calls Elm.Main.init
 └── .gitignore                # elm-stuff/, dist/, node_modules/</code></pre>
-<p>Beginners most often put tests inside <code>src/</code> — <code>elm-test</code> only compiles <code>tests/</code>, so those files silently never run. The second usual mistake is adding a folder to <code>source-directories</code> without adding it to <code>tests</code> discovery, or dropping plain <code>.js</code> files into <code>src/</code> (only <code>.elm</code> modules are compiled; JS belongs in <code>index.html</code> or a bundler). The third is creating <code>review/</code> without its own <code>elm.json</code>, which makes <code>elm-review</code> fail with a manifest error rather than a rule error.</p>
+<p>Three misplacements that bite. Tests inside <code>src/</code> — <code>elm-test</code> only compiles <code>tests/</code>, so those files silently never run. A folder added to <code>source-directories</code> but not to the test discovery, or plain <code>.js</code> files dropped into <code>src/</code> (only <code>.elm</code> modules are compiled; JS belongs in <code>index.html</code> or a bundler). And a <code>review/</code> directory without its own <code>elm.json</code>, which makes <code>elm-review</code> fail with a manifest error rather than a rule error.</p>
+<p>A fourth, less obvious: <code>elm.json</code> hand-edited. The <code>dependencies</code> block has <code>direct</code> and <code>indirect</code> sections that must agree; <code>elm install</code> maintains both, and editing by hand produces version errors that are hard to unpick.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># install per project so every contributor and CI uses the same versions
 npm install --save-dev elm elm-test elm-format elm-review
@@ -112,12 +140,198 @@ npx elm-review --fix-all
 # publish a package: bump by the change in the public API, then publish
 elm bump
 elm publish</code></pre>
+<p>Two toolchain notes. <code>elm make --output=/dev/null</code> is the fastest feedback loop in the language — the compiler is the type checker and the test suite you actually rely on, and a full check of a mid-size app takes seconds. And pin the <code>elm</code> binary version in <code>package.json</code>: the compiler downloads itself on first run and a version mismatch produces <code>elm.json</code> errors that read like project problems.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p><strong>A complete program.</strong> <code>Browser.sandbox</code> is the simplest program shape: no effects, so <code>update</code> returns a bare model.</p>
+<pre><code>module Main exposing (main)
+
+import Browser
+import Html exposing (Html, button, div, text)
+import Html.Attributes exposing (style)
+import Html.Events exposing (onClick)
+
+type alias Model =
+    { count : Int }
+
+type Msg
+    = Increment
+    | Decrement
+    | Reset
+
+init : Model
+init =
+    { count = 0 }
+
+update : Msg -&gt; Model -&gt; Model
+update msg model =
+    case msg of
+        Increment -&gt;
+            { model | count = model.count + 1 }
+
+        Decrement -&gt;
+            { model | count = model.count - 1 }
+
+        Reset -&gt;
+            { model | count = 0 }
+
+view : Model -&gt; Html Msg
+view model =
+    div [ style &quot;font-family&quot; &quot;sans-serif&quot; ]
+        [ button [ onClick Decrement ] [ text &quot;-&quot; ]
+        , text (String.fromInt model.count)
+        , button [ onClick Increment ] [ text &quot;+&quot; ]
+        , button [ onClick Reset ] [ text &quot;reset&quot; ]
+        ]
+
+main : Program () Model Msg
+main =
+    Browser.sandbox { init = init, update = update, view = view }</code></pre>
+<p><strong>A program with an effect.</strong> <code>Browser.element</code> takes flags and returns <code>( Model, Cmd Msg )</code> from <code>init</code> and <code>update</code>. Note that the failure branch is a value in the model, not an exception.</p>
+<pre><code>module Main exposing (main)
+
+import Browser
+import Html exposing (Html, div, text)
+import Http
+import Json.Decode as Decode exposing (Decoder)
+
+type alias Repo =
+    { name : String
+    , stars : Int
+    }
+
+type Status
+    = Loading
+    | Failed String
+    | Loaded (List Repo)
+
+type alias Model =
+    { status : Status }
+
+type Msg
+    = GotRepos (Result Http.Error (List Repo))
+
+init : () -&gt; ( Model, Cmd Msg )
+init _ =
+    ( { status = Loading }, fetchRepos )
+
+fetchRepos : Cmd Msg
+fetchRepos =
+    Http.get
+        { url = &quot;https://api.github.com/users/octocat/repos&quot;
+        , expect = Http.expectJson GotRepos (Decode.list repoDecoder)
+        }
+
+repoDecoder : Decoder Repo
+repoDecoder =
+    Decode.map2 Repo
+        (Decode.field &quot;name&quot; Decode.string)
+        (Decode.field &quot;stargazers_count&quot; Decode.int)
+
+update : Msg -&gt; Model -&gt; ( Model, Cmd Msg )
+update msg model =
+    case msg of
+        GotRepos (Ok repos) -&gt;
+            ( { model | status = Loaded repos }, Cmd.none )
+
+        GotRepos (Err err) -&gt;
+            ( { model | status = Failed (explain err) }, Cmd.none )
+
+explain : Http.Error -&gt; String
+explain err =
+    case err of
+        Http.BadUrl url -&gt;
+            &quot;bad url: &quot; ++ url
+
+        Http.Timeout -&gt;
+            &quot;timed out&quot;
+
+        Http.NetworkError -&gt;
+            &quot;network error&quot;
+
+        Http.BadStatus code -&gt;
+            &quot;http &quot; ++ String.fromInt code
+
+        Http.BadBody body -&gt;
+            &quot;bad body: &quot; ++ body
+
+view : Model -&gt; Html Msg
+view model =
+    case model.status of
+        Loading -&gt;
+            text &quot;loading&quot;
+
+        Failed reason -&gt;
+            text (&quot;failed: &quot; ++ reason)
+
+        Loaded repos -&gt;
+            div [] (List.map (\repo -&gt; div [] [ text repo.name ]) repos)
+
+main : Program () Model Msg
+main =
+    Browser.element
+        { init = init
+        , update = update
+        , subscriptions = \_ -&gt; Sub.none
+        , view = view
+        }</code></pre>
+<p><strong>A fuzzed test.</strong> The property is a round-trip; the fuzzer generates the inputs and shrinks failures to a minimal counterexample.</p>
+<pre><code>module CodecTest exposing (suite)
+
+import Expect
+import Fuzz
+import Json.Decode as Decode
+import Json.Encode as Encode
+import Test exposing (Test, describe, fuzz, test)
+
+type alias Point =
+    { x : Int, y : Int }
+
+encode : Point -&gt; Encode.Value
+encode point =
+    Encode.object
+        [ ( &quot;x&quot;, Encode.int point.x )
+        , ( &quot;y&quot;, Encode.int point.y )
+        ]
+
+decode : Decode.Decoder Point
+decode =
+    Decode.map2 Point
+        (Decode.field &quot;x&quot; Decode.int)
+        (Decode.field &quot;y&quot; Decode.int)
+
+suite : Test
+suite =
+    describe &quot;Point codec&quot;
+        [ test &quot;a missing field is an error&quot; &lt;|
+            \_ -&gt;
+                Decode.decodeString decode &quot;{\&quot;x\&quot;:1}&quot;
+                    |&gt; Expect.err
+        , fuzz (Fuzz.map2 Point Fuzz.int Fuzz.int) &quot;round-trips&quot; &lt;|
+            \point -&gt;
+                Decode.decodeValue decode (encode point)
+                    |&gt; Expect.equal (Ok point)
+        ]</code></pre>
+<p><strong>An idiom, before and after: a bag of booleans becomes a custom type.</strong> The left version lets impossible states exist and forces defensive branches in <code>view</code>; the right one makes them unrepresentable.</p>
+<pre><code>-- before: four fields, sixteen states, twelve of them meaningless
+type alias Model =
+    { loading : Bool
+    , repos : List Repo
+    , error : Maybe String
+    }
+
+-- after: four states, and `case` forces every one to be handled
+type alias Model =
+    { status : Status }</code></pre>
+<p><strong>A CI job</strong> that checks formatting, lint, tests and an optimised build, cheapest failure first: <code>elm-format --validate</code>, <code>elm-review</code>, <code>elm-test</code>, <code>elm make --optimize</code>. Pin <code>elm</code>, <code>elm-test</code>, <code>elm-format</code> and <code>elm-review</code> in <code>package.json</code> and install with <code>npm ci</code> — the compiler downloads itself at install time, so an unpinned version is a build that can change without a commit.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Effects are values, not calls.</strong> <code>update</code> returns <code>( Model, Cmd msg )</code>; nothing happens until the runtime runs the <code>Cmd</code>. This is what keeps <code>update</code> pure, testable, and free of &quot;did the request fire?&quot; bugs.</li><li><strong>Model states as one custom type, not a bag of <code>Bool</code>s.</strong> <code>type Status = Idle | Loading | Failed Http.Error | Loaded User</code> makes illegal states unrepresentable and removes the need for defensive branches in <code>view</code>.</li><li><strong>Never write <code>_ -&gt;</code> in a <code>case</code> on a type you own.</strong> The compiler can only report missing variants while the branches are exhaustive; one wildcard converts every future variant into a silent default.</li><li><strong>Keep <code>Maybe</code>/<code>Result</code> in the model.</strong> <code>Maybe.withDefault &quot;&quot;</code> at render time erases the difference between &quot;empty&quot; and &quot;not loaded yet&quot;, which is exactly the difference the user sees.</li><li><strong>Decode at the boundary, exactly once.</strong> JSON becomes a typed value in an <code>Api.Decoders</code> module and is never passed around as a raw <code>Value</code>; a <code>Value</code> in the model is an untyped hole the compiler cannot help with.</li><li><strong>Opaque types are Elm&#x27;s only encapsulation.</strong> <code>module Email exposing (Email)</code> plus <code>type Email = Email String</code> hides the constructor; expose it with <code>(..)</code> and the invariant is decoration.</li><li><strong>Route in <code>update</code>, decide in pure helpers.</strong> Keep <code>update</code> a thin <code>case</code> over <code>Msg</code> and put branching logic in <code>Model -&gt; Model</code> functions, which unit-test without the runtime.</li><li><strong><code>Html.Lazy.lazy</code> needs arguments that compare equal.</strong> It skips the subtree only when the argument is <code>==</code> to last time; building a fresh record on each render defeats it and adds overhead.</li><li><strong>Subscriptions are a function of the model.</strong> Return <code>Sub.none</code> when nothing is active; a subscription that stays alive after its widget closes leaks listeners and timers.</li><li><strong>There are no typeclasses — pass a record of functions.</strong> <code>type alias Codec a = { encode : a -&gt; Value, decode : Decoder a }</code> gives you ad-hoc polymorphism the compiler can check.</li><li><strong><code>Task</code> composes, <code>Cmd</code> runs.</strong> Keep <code>Task</code> values and <code>Task.andThen</code> inside a module, and <code>Task.attempt</code>/<code>Task.perform</code> only at the edge where a message is produced.</li><li><strong>Test <code>update</code> and decoders, not <code>view</code>.</strong> The compiler already checks the view&#x27;s shape; the defects live in state transitions and in payloads that changed shape.</li></ul>
+<ul><li><strong>Effects are values, not calls.</strong> <code>update</code> returns <code>( Model, Cmd msg )</code>; nothing happens until the runtime runs the <code>Cmd</code>. This is what keeps <code>update</code> pure, testable, and free of &quot;did the request fire?&quot; bugs.</li><li><strong>Model states as one custom type, not a bag of <code>Bool</code>s.</strong> <code>type Status = Idle | Loading | Failed Http.Error | Loaded User</code> makes illegal states unrepresentable and removes the defensive branches in <code>view</code>.</li><li><strong>Never write <code>_ -&gt;</code> in a <code>case</code> on a type you own.</strong> The compiler can only report missing variants while the branches are exhaustive; one wildcard converts every future variant into a silent default.</li><li><strong>Keep <code>Maybe</code>/<code>Result</code> in the model.</strong> <code>Maybe.withDefault &quot;&quot;</code> at render time erases the difference between &quot;empty&quot; and &quot;not loaded yet&quot;, which is exactly the difference the user sees.</li><li><strong>Decode at the boundary, exactly once.</strong> JSON becomes a typed value in a decoders module and is never passed around as a raw <code>Value</code>; a <code>Value</code> in the model is an untyped hole the compiler cannot help with.</li><li><strong>Opaque types are the only encapsulation.</strong> <code>module Email exposing (Email)</code> plus <code>type Email = Email String</code> hides the constructor; expose it with <code>(..)</code> and the invariant is decoration.</li><li><strong>Route in <code>update</code>, decide in pure helpers.</strong> Keep <code>update</code> a thin <code>case</code> over <code>Msg</code> and put branching logic in <code>Model -&gt; Model</code> functions, which unit-test without the runtime.</li><li><strong><code>Html.Lazy.lazy</code> needs arguments that compare equal.</strong> It skips the subtree only when the argument is <code>==</code> to last time; building a fresh record on each render defeats it and adds overhead.</li><li><strong>Subscriptions are a function of the model.</strong> Return <code>Sub.none</code> when nothing is active; a subscription that stays alive after its widget closes leaks listeners and timers.</li><li><strong>There are no typeclasses — pass a record of functions.</strong> <code>type alias Codec a = { encode : a -&gt; Value, decode : Decoder a }</code> gives you ad-hoc polymorphism the compiler can check.</li><li><strong><code>Task</code> composes, <code>Cmd</code> runs.</strong> Keep <code>Task</code> values and <code>Task.andThen</code> inside a module, and <code>Task.attempt</code>/<code>Task.perform</code> only at the edge where a message is produced.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p><code>elm-format</code> settles every layout question, and the language has no linter configuration to argue about, so the conventions left are about naming and shape.</p>
+<ul><li><strong>Naming:</strong> <code>UpperCamelCase</code> for modules, types and constructors; <code>lowerCamelCase</code> for functions and record fields. Module names match file paths (<code>Api.Decoders</code> in <code>src/Api/Decoders.elm</code>).</li><li><strong><code>Msg</code> constructors are verb phrases:</strong> <code>ClickedSave</code>, <code>GotRepos</code>, <code>TypedSearch</code>. The past tense is the convention and it reads as an event log.</li><li><strong>Type annotations on every top-level value.</strong> Inference makes them optional; they are documentation, they catch a wrong-but-plausible implementation, and they are what the compiler prints in errors.</li><li><strong>One <code>Msg</code> type per module</strong>, not one per feature branch. When a module&#x27;s <code>Msg</code> grows past a dozen constructors, that is a sign the module should be split.</li><li><strong>No comments that restate the code.</strong> Elm&#x27;s types carry most of the intent; a comment earns its place by explaining a decision or a protocol quirk.</li><li><strong><code>exposing (..)</code> in <code>Main</code> only.</strong> Everywhere else, list what you export — an explicit list is the module&#x27;s API.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>Maybe.withDefault</code> / <code>Result.withDefault</code> where absence matters</td><td>Renders <code>0</code>, <code>&quot;&quot;</code> or <code>[]</code> as if it were data; the empty state is indistinguishable from a real zero</td><td>Keep the <code>Maybe</code>/<code>Result</code> in the model and render an explicit empty/error branch</td></tr><tr><td>Wildcard <code>_ -&gt;</code> in a <code>case</code> on a custom type</td><td>A new variant compiles clean and silently takes the default branch</td><td>List every variant; add the wildcard only when the compiler forces it</td></tr><tr><td><code>Cmd</code> built but not returned from <code>update</code></td><td>Click does nothing, no network request, no console error</td><td>Return <code>( model, cmd )</code>, and <code>Cmd.batch</code> when several effects must run</td></tr><tr><td>Flags not decoded, or decoded against the wrong shape</td><td>Blank page; console shows <code>Problem with the given value while decoding JSON</code></td><td>Decode flags with an explicit <code>Decoder</code>; use <code>Decode.succeed</code> defaults only for genuinely optional flags</td></tr><tr><td>Decoder too strict on optional or renamed fields</td><td>The whole page fails because one field moved</td><td><code>Decode.maybe</code>, <code>Decode.oneOf</code>, <code>Decode.andThen</code>; version the payload instead of tightening it</td></tr><tr><td><code>Html.map</code> / <code>Cmd.map</code> / <code>Sub.map</code> mismatch in a child</td><td>The child&#x27;s effect runs in the parent&#x27;s context, or vanishes</td><td>Map <code>view</code> with <code>Html.map</code>, the child&#x27;s <code>Cmd</code> with <code>Cmd.map</code>, its subscriptions with <code>Sub.map</code></td></tr><tr><td>Subscriptions derived from stale state</td><td>A listener duplicates on every mount, or a timer keeps firing after the widget closes</td><td>Derive subscriptions from the current model each cycle; return <code>Sub.none</code> when inactive</td></tr><tr><td>Opaque type constructor exposed via <code>exposing (..)</code></td><td>Invariants (<code>Email</code>, <code>NonEmpty</code>, <code>Positive</code>) bypassed everywhere with no compile error</td><td>Expose the type name only; provide smart constructors returning <code>Result</code></td></tr><tr><td><code>Dict</code>/<code>Set</code> keyed by a record or custom type</td><td>Compile error: the key must be <code>comparable</code></td><td>Key on <code>String</code>/<code>Int</code>, or derive a canonical string key and keep a lookup table</td></tr><tr><td><code>Task</code> created and never performed</td><td>Async work silently never runs; the model never updates</td><td>A <code>Task</code> is inert until <code>Task.perform</code> or wrapped in a <code>Cmd</code> returned from <code>update</code></td></tr><tr><td>Model rebuilt by hand instead of a record update</td><td>Fields the view needs go stale or <code>Nothing</code> after one action</td><td><code>{ model | field = x }</code> always; never construct the whole model literal in <code>update</code></td></tr><tr><td><code>Debug.log</code> / <code>Debug.todo</code> left in</td><td><code>--optimize</code> build fails outright; unoptimized builds leak values to the console</td><td>Remove them; add the <code>NoDebug</code> rule to <code>review/</code> so CI catches them</td></tr><tr><td>Derived data recomputed inside <code>view</code></td><td>Janky typing on large tables; the diff runs slower than the change</td><td>Compute in <code>update</code>, store in the model, <code>Html.Lazy.lazy</code> the expensive subtrees</td></tr><tr><td><code>==</code> on large records inside <code>update</code>/<code>view</code></td><td>Every message costs a deep structural comparison</td><td>Compare ids or small keys; keep <code>lazy</code> arguments small and stable</td></tr><tr><td><code>List.length</code> or <code>List.filter</code> in a row&#x27;s <code>view</code></td><td>O(n) per row turns the render into O(n²)</td><td>Precompute counts in the model, or pass the length down</td></tr><tr><td>Ports declared in a plain module, or used from a package</td><td>Compile error; packages cannot use ports at all</td><td><code>port module</code> in the application only; libraries take flags and a JS shim</td></tr><tr><td>A <code>String</code>/<code>Int</code> field standing in for a state machine</td><td>Wildcards appear, impossible combinations reach <code>view</code></td><td>Promote the field to a custom type and let exhaustiveness do the work</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>Maybe.withDefault</code> / <code>Result.withDefault</code> where absence matters</td><td>Renders <code>0</code>, <code>&quot;&quot;</code> or <code>[]</code> as if it were data; the empty state is indistinguishable from a real zero</td><td>Keep the <code>Maybe</code>/<code>Result</code> in the model and render an explicit empty or error branch</td></tr><tr><td>Wildcard <code>_ -&gt;</code> in a <code>case</code> on a custom type</td><td>A new variant compiles clean and silently takes the default branch</td><td>List every variant; add the wildcard only when the compiler forces it</td></tr><tr><td><code>Cmd</code> built but not returned from <code>update</code></td><td>Click does nothing, no network request, no console error</td><td>Return <code>( model, cmd )</code>, and <code>Cmd.batch</code> when several effects must run</td></tr><tr><td>Flags not decoded, or decoded against the wrong shape</td><td>Blank page; console shows <code>Problem with the given value while decoding JSON</code></td><td>Decode flags with an explicit <code>Decoder</code>; use <code>Decode.succeed</code> defaults only for genuinely optional flags</td></tr><tr><td>Decoder too strict on optional or renamed fields</td><td>The whole page fails because one field moved</td><td><code>Decode.maybe</code>, <code>Decode.oneOf</code>, <code>Decode.andThen</code>; version the payload instead of tightening it</td></tr><tr><td><code>Html.map</code> / <code>Cmd.map</code> / <code>Sub.map</code> mismatch in a child</td><td>The child&#x27;s effect runs in the parent&#x27;s context, or vanishes</td><td>Map <code>view</code> with <code>Html.map</code>, the child&#x27;s <code>Cmd</code> with <code>Cmd.map</code>, its subscriptions with <code>Sub.map</code></td></tr><tr><td>Subscriptions derived from stale state</td><td>A listener duplicates on every mount, or a timer keeps firing after the widget closes</td><td>Derive subscriptions from the current model each cycle; return <code>Sub.none</code> when inactive</td></tr><tr><td>Opaque type constructor exposed via <code>exposing (..)</code></td><td>Invariants (<code>Email</code>, <code>NonEmpty</code>, <code>Positive</code>) bypassed everywhere with no compile error</td><td>Expose the type name only; provide smart constructors returning <code>Result</code></td></tr><tr><td><code>Dict</code>/<code>Set</code> keyed by a record or custom type</td><td>Compile error: the key must be <code>comparable</code></td><td>Key on <code>String</code>/<code>Int</code>, or derive a canonical string key</td></tr><tr><td><code>Task</code> created and never performed</td><td>Async work silently never runs; the model never updates</td><td>A <code>Task</code> is inert until <code>Task.perform</code> or wrapped in a <code>Cmd</code> returned from <code>update</code></td></tr><tr><td>Model rebuilt by hand instead of a record update</td><td>Fields the view needs go stale or <code>Nothing</code> after one action</td><td>Record update syntax always; never construct the whole model literal in <code>update</code></td></tr><tr><td>Derived data recomputed inside <code>view</code></td><td>Janky typing on large tables; the diff runs slower than the change</td><td>Compute in <code>update</code>, store in the model, <code>Html.Lazy.lazy</code> the expensive subtrees</td></tr><tr><td><code>List.length</code> or <code>List.filter</code> in a row&#x27;s <code>view</code></td><td>O(n) per row turns the render into O(n²)</td><td>Precompute counts in the model, or pass the length down</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>The compiler is the first debugger and usually the last one you need: read the error top-down, fix the innermost annotation it names, and re-run rather than guessing at the call site. For runtime questions, <code>Debug.log</code> on the value <em>before</em> it is decoded, <code>elm repl</code> for pure expressions, and the time-travel debugger for anything that depends on message ordering.</p>
+<p>The compiler is the first debugger and usually the last one you need: read the error top-down, fix the innermost annotation it names, and re-run rather than guessing at the call site. For runtime questions, <code>Debug.log</code> on the value before it is decoded, <code>elm repl</code> for pure expressions, and the time-travel debugger for anything that depends on message ordering.</p>
 <pre><code># type-check without producing output — the fastest feedback loop
 elm make src/Main.elm --output=/dev/null
 
@@ -130,47 +344,85 @@ npx elm-live src/Main.elm -- --output=dist/elm.js --debug
 # evaluate a pure expression against installed packages
 elm repl
 
-# run one test file, or one named test
-npx elm-test tests/UpdateTest.elm
-npx elm-test --report json | head -50
-
 # reproduce a fuzz failure with the printed seed
 npx elm-test --seed 336948560956134 --fuzz 500
 
 # a corrupted package cache produces impossible errors; clear it first
 rm -rf elm-stuff</code></pre>
-<p>What a stack trace tells you: an Elm stack trace is JavaScript, not Elm. The frames name mangled functions (<code>$author$project$Main$update</code>) and the useful information is <em>which</em> Elm function threw and what the JS-side value looked like. A frame ending in <code>_Json_wrap</code> or <code>_Json_unwrap</code> means a <code>Value</code> crossed the port boundary in the wrong shape; a frame in <code>_VirtualDom_</code> means a <code>Html</code> value was constructed outside the runtime, usually by a port or a custom element.</p>
+<p>An Elm stack trace is JavaScript, not Elm. The frames name mangled functions (<code>$author$project$Main$update</code>), and the useful information is which Elm function threw and what the JS-side value looked like. A frame ending in <code>_Json_wrap</code> or <code>_Json_unwrap</code> means a <code>Value</code> crossed a port boundary in the wrong shape.</p>
 <p>Three tells:</p>
-<ol><li><strong>Blank page plus <code>Problem with the given value while decoding JSON</code> in the console</strong> — the flags decoder disagrees with what <code>index.html</code> passes. Log the raw flag value in JS and compare field by field.</li><li><strong>A click produces no console error, no network request and no state change</strong> — the <code>Msg</code> is constructed but the <code>Cmd</code> is not returned from <code>update</code>, or the child&#x27;s <code>Cmd</code> was never <code>Cmd.map</code>ped.</li><li><strong>Correct on first paint, stale after one interaction</strong> — the model was rebuilt by hand (dropping fields) or a subscription is still keyed to the old model, so the update never reaches <code>view</code>.</li></ol>
+<ol><li><strong>Blank page plus <code>Problem with the given value while decoding JSON</code> in the console</strong> — the flags decoder disagrees with what <code>index.html</code> passes. Log the raw flag object in JS and compare field by field.</li><li><strong>A click produces no console error, no network request and no state change</strong> — the <code>Msg</code> is constructed but the <code>Cmd</code> is not returned from <code>update</code>, or the child&#x27;s <code>Cmd</code> was never <code>Cmd.map</code>ped.</li><li><strong>Correct on first paint, stale after one interaction</strong> — the model was rebuilt by hand (dropping fields) or a subscription is still keyed to the old model, so the update never reaches <code>view</code>.</li></ol>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>-- TYPE MISMATCH</code></td><td>Two types that must agree do not; the report names both and the region</td><td>Fix the innermost function it points at, not the caller; an annotation there usually resolves it</td></tr><tr><td><code>-- NAMING ERROR</code></td><td>An identifier or module member is unknown</td><td>Check spelling, the <code>exposing</code> list, and the <code>import</code>; a missing <code>exposing</code> is the usual cause</td></tr><tr><td><code>-- MISSING PATTERNS</code></td><td>A <code>case</code> does not cover every variant</td><td>Add the branches the compiler lists; resist adding <code>_ -&gt;</code></td></tr><tr><td><code>-- MODULE NOT FOUND</code></td><td>The module is outside <code>source-directories</code>, or the file path does not match the module name</td><td>Path must mirror the module (<code>Api/Http.elm</code> for <code>Api.Http</code>); add the folder to <code>source-directories</code></td></tr><tr><td><code>I cannot find a package named author/package</code></td><td>The dependency is not in <code>elm.json</code>, or the name is wrong</td><td><code>elm install author/package</code>; package names are always <code>author/name</code></td></tr><tr><td><code>Your elm.json says this application needs a different version of X</code></td><td>Version constraints are unsatisfiable, or the direct/indirect entries disagree</td><td>Let <code>elm install</code> re-resolve; hand-editing <code>elm.json</code> is what breaks this</td></tr><tr><td><code>-- BAD JSON</code></td><td><code>elm.json</code> is malformed or in an old format</td><td>Regenerate with <code>elm init</code> and re-add dependencies rather than patching it</td></tr><tr><td><code>-- PORT PROBLEM</code></td><td>Ports used in a module that is not a <code>port module</code>, or in a package</td><td>Declare <code>port module Main exposing (..)</code>; libraries cannot use ports</td></tr><tr><td><code>-- CORRUPT CACHE</code></td><td><code>elm-stuff/</code> holds artefacts from another compiler version</td><td><code>rm -rf elm-stuff</code> and rebuild</td></tr><tr><td><code>Problem with the given value while decoding JSON</code></td><td>The flags decoder rejected the value passed to <code>Elm.Main.init</code></td><td>Log the flag object in JS; align the decoder or make the field optional</td></tr><tr><td><code>TEST RUN INCOMPLETE</code></td><td>A test threw instead of failing — <code>Debug.todo</code>, an infinite loop, a port</td><td>Run that file alone, then bisect with <code>--fuzz 1</code> to isolate the input</td></tr><tr><td><code>Cannot read property &#x27;x&#x27; of undefined</code> in the console</td><td>A port handler or JS shim read a field Elm never sent</td><td>Log the outgoing value in the port subscription; Elm&#x27;s <code>Cmd</code> payload shape is authoritative</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>-- TYPE MISMATCH</code></td><td>Two types that must agree do not; the report names both and the region</td><td>Fix the innermost function it points at, not the caller; an annotation there usually resolves it</td></tr><tr><td><code>-- NAMING ERROR</code></td><td>An identifier or module member is unknown</td><td>Check spelling, the <code>exposing</code> list, and the <code>import</code>; a missing <code>exposing</code> is the usual cause</td></tr><tr><td><code>-- MISSING PATTERNS</code></td><td>A <code>case</code> does not cover every variant</td><td>Add the branches the compiler lists; resist adding <code>_ -&gt;</code></td></tr><tr><td><code>-- MODULE NOT FOUND</code></td><td>The module is outside <code>source-directories</code>, or the file path does not match the module name</td><td>Path must mirror the module (<code>Api/Http.elm</code> for <code>Api.Http</code>); add the folder to <code>source-directories</code></td></tr><tr><td><code>-- BAD JSON</code></td><td><code>elm.json</code> is malformed or in an old format</td><td>Regenerate with <code>elm init</code> and re-add dependencies rather than patching it</td></tr><tr><td><code>-- PORT PROBLEM</code></td><td>Ports used in a module that is not a <code>port module</code>, or in a package</td><td>Declare <code>port module Main exposing (..)</code>; libraries cannot use ports</td></tr><tr><td><code>-- CORRUPT CACHE</code></td><td><code>elm-stuff/</code> holds artefacts from another compiler version</td><td><code>rm -rf elm-stuff</code> and rebuild</td></tr><tr><td><code>-- DEBUG REMNANTS</code></td><td><code>Debug.log</code> or <code>Debug.todo</code> is still present in an <code>--optimize</code> build</td><td>Remove them; <code>--optimize</code> refuses to ship a build that can log or crash</td></tr><tr><td><code>-- UNFINISHED</code></td><td><code>Debug.todo</code> reached at runtime in a dev build</td><td>Implement the branch; the placeholder is a valid program until it is executed</td></tr><tr><td><code>I cannot find a package named author/package</code></td><td>The dependency is not in <code>elm.json</code>, or the name is wrong</td><td><code>elm install author/package</code>; package names are always <code>author/name</code></td></tr><tr><td><code>Your elm.json says this application needs a different version of X</code></td><td>Version constraints are unsatisfiable, or the direct/indirect entries disagree</td><td>Let <code>elm install</code> re-resolve; hand-editing <code>elm.json</code> is what breaks this</td></tr><tr><td><code>Problem with the given value while decoding JSON</code></td><td>The flags decoder rejected the value passed to <code>Elm.Main.init</code></td><td>Log the flag object in JS; align the decoder or make the field optional</td></tr><tr><td><code>TEST RUN INCOMPLETE</code></td><td>A test threw instead of failing — <code>Debug.todo</code>, an infinite loop, a port</td><td>Run that file alone, then bisect with <code>--fuzz 1</code> to isolate the input</td></tr></tbody></table></div>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>Elm tests are unusually cheap to write because the things worth testing — <code>update</code> and decoders — are pure functions with no runtime to set up.</p>
+<ul><li><strong><code>update</code> transitions</strong> are the highest-value tests: feed a model and a message, assert the new model and, where it matters, the <code>Cmd</code> (by comparing the <code>Cmd</code> you built against the one you expected, or by factoring the request builder so the test asserts on the request record instead).</li><li><strong>Decoders</strong> deserve a test per field you do not control. One malformed payload, one renamed field, one optional field absent. <code>Decode.decodeString</code> plus <code>Expect.err</code> is the whole pattern.</li><li><strong><code>Fuzz</code></strong> for anything with an invariant: round-trips, normalisers, sorting, parsers. A failing fuzz prints a seed, and <code>--seed</code> replays it exactly.</li><li><strong><code>elm-test --fuzz 500</code></strong> in CI raises the sample size; the default is 100, which is fine locally and thin for a money-related decoder.</li></ul>
+<p>The CI order that catches the most for the least: <code>elm-format --validate</code>, <code>elm-review</code>, <code>elm-test</code>, <code>elm make --optimize</code> — the slowest last, and it catches <code>Debug.*</code> plus dead code.</p>
 <h2 id="performance">Performance</h2>
-<p>The cost in an Elm app is almost never arithmetic — it is virtual-DOM diffing, allocation of <code>Html</code> values on every render, and decoding. Measure with the browser performance panel on the release build (<code>--optimize</code>), and profile the <em>message</em> that feels slow, because a slow keystroke is usually a full re-render of a large tree rather than one expensive function.</p>
+<p>The cost in an Elm app is almost never arithmetic — it is virtual-DOM diffing, allocation of <code>Html</code> values on every render, and decoding. Measure with the browser performance panel on the release build, and profile the message that feels slow, because a slow keystroke is usually a full re-render of a large tree rather than one expensive function.</p>
 <p>Wins, in order:</p>
-<ol><li>Ship <code>--optimize</code>. Dead-code elimination plus minification changes both load time and steady-state cost, and it removes <code>Debug.*</code> entirely.</li><li>Stop recomputing derived data in <code>view</code>. Sort, filter and total in <code>update</code>, store the result in the model; a <code>List.filter</code> inside a row is O(n) per row.</li><li><code>Html.Lazy.lazy</code> the expensive subtrees — big tables, charts, editors — with arguments that are stable across renders (the record you already have, not a rebuilt one).</li><li>Use <code>Keyed.node</code> for long or reordered lists so the diff matches nodes by key instead of position.</li><li>Render fewer nodes: paginate or virtualise. Ten thousand <code>Html</code> values cost more to build than to diff.</li><li>Decode once and cache the decoded value in the model; re-decoding the same payload on every message is pure waste.</li><li>Prefer <code>Array</code> over <code>List</code> for indexed access in hot paths, and keep <code>Dict</code> lookups out of per-row <code>view</code> code.</li></ol>
+<ol><li>Ship <code>--optimize</code>. Dead-code elimination plus minification changes both load time and steady-state cost, and it removes <code>Debug.*</code> entirely.</li><li>Stop recomputing derived data in <code>view</code>. Sort, filter and total in <code>update</code>, store the result in the model; a <code>List.filter</code> inside a row is O(n) per row.</li><li><code>Html.Lazy.lazy</code> the expensive subtrees — big tables, charts, editors — with arguments that are stable across renders (the record you already have, not a rebuilt one).</li><li>Use <code>Keyed.node</code> for long or reordered lists so the diff matches nodes by key instead of position.</li><li>Render fewer nodes: paginate or virtualise. Ten thousand <code>Html</code> values cost more to build than to diff.</li><li>Decode once and cache the decoded value in the model; re-decoding the same payload on every message is pure waste.</li></ol>
 <p>The common waste of time: rewriting pure list functions or hand-optimising <code>foldl</code> versus <code>foldr</code>. The JS engine handles those; the diff, the allocation and the DOM write dominate by an order of magnitude.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<p><strong>No typeclasses means no generic abstraction.</strong> There is no <code>Functor</code>, no <code>Monad</code>, no <code>toString</code> for everything, no <code>compare</code> for everything. The workaround is a record of functions passed explicitly, which is fine for one or two operations and becomes verbose when you want a generic pipeline over three different types.</p>
+<p><strong>No higher-kinded types</strong> rules out the abstractions the Haskell ecosystem is built on: no free monads, no generic transformers. Elm&#x27;s answer is to keep effects at the edges and the middle pure, which works until you want a library that abstracts over an effect.</p>
+<p><strong>Ports are the only FFI and they are asynchronous.</strong> There is no way to call a JS function synchronously and get a value back. Reading <code>localStorage</code> at startup, for example, is a flag passed at init or a port round-trip that lands a message later — so &quot;initialise from synchronous storage&quot; becomes a state with a <code>Loading</code> variant.</p>
+<p><strong>The compiler is one person&#x27;s project.</strong> Releases are rare, and the last language change was 0.19.1 in 2019. The tooling that makes Elm pleasant — <code>elm-test</code>, <code>elm-review</code>, <code>elm-format</code>, <code>elm-language-server</code> — is community-maintained, which means the ecosystem&#x27;s health depends on a handful of people.</p>
+<p><strong>Build times on large codebases.</strong> <code>elm make</code> is single-threaded and does not do the cross-module incremental work a modern build system does. A hundred-thousand-line app re-checks in tens of seconds, which is usable and noticeably slower than a well-tuned TypeScript project.</p>
+<p><strong>No server-side rendering story in the core.</strong> Static pre-rendering exists through community tools; an Elm app is otherwise client-side. If SEO or first-paint HTML is a requirement, that is a decision made before choosing Elm.</p>
+<p><strong>Ecosystem size.</strong> <code>package.elm-lang.org</code> holds roughly 1500 packages, many unmaintained. There is no official WebSocket package, no official CSS-in-Elm (community <code>elm-css</code> and <code>elm-ui</code> cover it), and no charting library that is both maintained and good.</p>
+<h2 id="ecosystem-and-libraries">Ecosystem and libraries</h2>
+<ul><li><strong>Core:</strong> <code>elm/core</code> (basics, <code>Maybe</code>, <code>Result</code>, <code>List</code>, <code>Dict</code>, <code>Set</code>, <code>Array</code>, <code>String</code>), <code>elm/html</code>, <code>elm/virtual-dom</code>, <code>elm/browser</code> (<code>Browser.element</code>, <code>Browser.document</code>, <code>Browser.application</code>, <code>Browser.Navigation</code>), <code>elm/url</code> for parsing and building URLs.</li><li><strong>Data:</strong> <code>elm/json</code> for encode and decode, <code>elm/http</code> for requests, <code>elm/bytes</code> for binary, <code>elm/file</code> for downloads and file selects.</li><li><strong>Time and randomness:</strong> <code>elm/time</code>, <code>elm/random</code>, <code>elm/task</code>. Anything time-dependent is a subscription or a task, never a direct call.</li><li><strong>Testing:</strong> <code>elm-explorations/test</code> with <code>elm-test</code>. <code>elm-explorations/test</code> is the only blessed test package.</li><li><strong>UI:</strong> <code>mdgriffith/elm-ui</code> for a layout-DSL approach, <code>rtfeldman/elm-css</code> for typed CSS, <code>elm/svg</code> for SVG.</li><li><strong>Quality:</strong> <code>elm-review</code> with rule packages (<code>jfmengels/elm-review-common</code>, <code>NoUnused</code>, <code>NoDebug</code>), <code>elm-format</code>, <code>elm-language-server</code>.</li></ul>
+<p>Two facts about the package site: publishing is open, versions are immutable, and semantic versioning is enforced by <code>elm bump</code> against the actual public API diff — so an author cannot accidentally ship a breaking change in a patch. And an unmaintained package is not necessarily broken: because the language has not changed since 2019, a five-year-old package often still compiles, which is the one real benefit of a frozen language.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Three mechanisms, all one-directional in some way.</p>
+<p><strong>Flags</strong> pass data in at startup. The <code>Program</code> declares a flags type, the JS side passes an object, and Elm decodes it — so an invalid flag shape is a decode failure at boot, not a silent <code>undefined</code>.</p>
+<pre><code>type alias Flags =
+    { apiBase : String
+    , token : Maybe String
+    }
+
+init : Flags -&gt; ( Model, Cmd Msg )
+init flags =
+    ( { apiBase = flags.apiBase, token = flags.token }, Cmd.none )</code></pre>
+<pre><code>const app = Elm.Main.init({
+  node: document.getElementById(&quot;root&quot;),
+  flags: { apiBase: &quot;/api&quot;, token: null },
+});</code></pre>
+<p><strong>Ports</strong> are the ongoing channel. An outgoing port is a <code>Cmd</code>; an incoming port is a <code>Sub</code>. Both carry <code>Json.Encode.Value</code>, so both sides must agree on a shape that the compiler cannot check.</p>
+<pre><code>port module Main exposing (main)
+
+port saveToken : String -&gt; Cmd msg
+
+port tokenReceived : (String -&gt; msg) -&gt; Sub msg</code></pre>
+<pre><code>app.ports.saveToken.subscribe((token) =&gt; {
+  sessionStorage.setItem(&quot;token&quot;, token);
+});
+
+app.ports.tokenReceived.send(sessionStorage.getItem(&quot;token&quot;) ?? &quot;&quot;);</code></pre>
+<p><strong>Custom elements</strong> are the escape hatch for embedding a third-party widget: define a JS custom element, then use it from Elm through <code>Html.node</code> with attributes and properties. It keeps the DOM inside Elm&#x27;s tree, which ports do not.</p>
+<p>The rules that keep this safe: only the application may declare ports (a package cannot), each port carries one message type, and the JS side never writes to the DOM directly if Elm owns that subtree. A port that feeds <code>innerHTML</code> reintroduces every XSS the compiler was protecting you from.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong><code>href</code> built from user data.</strong> Elm escapes text, not URLs: <code>a [ href userValue ] []</code> with a <code>javascript:</code> URL runs script on click. Allowlist the scheme (<code>http</code>, <code>https</code>, <code>mailto</code>) before building the attribute.</li><li><strong>Ports that hand data to unsafe DOM code.</strong> Elm escapes what it renders; a port that feeds <code>innerHTML</code> or <code>document.write</code> on the JS side reintroduces XSS. Keep JS-side writes to <code>textContent</code> and sanitise anything that must be markup.</li><li><strong>Authorization implemented only in the UI.</strong> Hiding a button is not access control; every Elm <code>Cmd</code> is a plain HTTP request that anyone can replay. Enforce permissions on the server and treat the app as untrusted.</li><li><strong><code>Debug.log</code> of tokens or PII in a non-optimized build.</strong> Values logged during development ship to production if the build is not <code>--optimize</code>. Enforce the <code>NoDebug</code> review rule and build release artefacts in CI only.</li><li><strong>Session tokens in <code>localStorage</code>.</strong> Any script on the page — including a third-party widget loaded next to the app — can read them. Prefer <code>HttpOnly</code> cookies for the session and keep access tokens in memory.</li><li><strong><code>target=&quot;_blank&quot;</code> without <code>rel</code>.</strong> The opened page gets <code>window.opener</code> and can navigate the app away. Always pair with <code>rel &quot;noopener noreferrer&quot;</code>.</li><li><strong>Unbounded payloads decoded on the main thread.</strong> A large array from an untrusted endpoint freezes the UI. Paginate server-side and cap the decoded size before it reaches the model.</li></ul>
+<ul><li><strong><code>href</code> built from user data.</strong> Elm escapes text, not URLs: <code>a [ href userValue ] []</code> with a <code>javascript:</code> URL runs script on click. Allowlist the scheme (<code>http</code>, <code>https</code>, <code>mailto</code>) before building the attribute.</li><li><strong>Ports that hand data to unsafe DOM code.</strong> Elm escapes what it renders; a port that feeds <code>innerHTML</code> or <code>document.write</code> on the JS side reintroduces XSS. Keep JS-side writes to <code>textContent</code> and sanitise anything that must be markup.</li><li><strong>Authorization implemented only in the UI.</strong> Hiding a button is not access control; every Elm <code>Cmd</code> is a plain HTTP request that anyone can replay. Enforce permissions on the server and treat the app as untrusted.</li><li><strong><code>Debug.log</code> of tokens or PII in a non-optimized build.</strong> Values logged during development ship to production if the build is not <code>--optimize</code>. Enforce the <code>NoDebug</code> review rule and build release artefacts in CI only.</li><li><strong>Session tokens in <code>localStorage</code>.</strong> Any script on the page — including a third-party widget loaded next to the app — can read them. Prefer <code>HttpOnly</code> cookies for the session and keep access tokens in memory.</li><li><strong>Unbounded payloads decoded on the main thread.</strong> A large array from an untrusted endpoint freezes the UI. Paginate server-side and cap the decoded size before it reaches the model.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every <code>Maybe</code>/<code>Result</code> in the diff is handled, not defaulted away where absence is meaningful.</li><li>No <code>_ -&gt;</code> added to a <code>case</code> over a type the project owns.</li><li>Every new <code>Msg</code> variant is handled in <code>update</code>, and every <code>Cmd</code> it produces is returned.</li><li>New subscriptions are derived from the model and return <code>Sub.none</code> when inactive.</li><li>New decoders live in the decoders module and surface failures as <code>Result</code>/<code>Maybe</code>, never as a silent default.</li><li>Opaque types still hide their constructors; new smart constructors validate and return <code>Result</code>.</li><li><code>update</code> stays a router; new branching logic sits in a pure helper that a test can call.</li><li>Model changes use record update syntax, so untouched fields cannot go stale.</li><li>No <code>Debug.*</code>, no <code>TODO</code>, no dead <code>import</code>.</li><li><code>elm-format --validate</code> and <code>elm-review</code> are clean, and <code>elm make --optimize</code> builds.</li><li>Tests cover the new <code>update</code> transitions and at least one malformed payload per new decoder.</li><li>Nothing new renders user-controlled URLs or raw HTML.</li></ol>
+<ol><li>Every <code>Maybe</code>/<code>Result</code> in the diff is handled, not defaulted away where absence is meaningful.</li><li>No <code>_ -&gt;</code> added to a <code>case</code> over a type the project owns.</li><li>Every new <code>Msg</code> variant is handled in <code>update</code>, and every <code>Cmd</code> it produces is returned.</li><li>New subscriptions are derived from the model and return <code>Sub.none</code> when inactive.</li><li>New decoders live in the decoders module and surface failures as <code>Result</code>/<code>Maybe</code>, never as a silent default.</li><li>Opaque types still hide their constructors; new smart constructors validate and return <code>Result</code>.</li><li><code>update</code> stays a router; new branching logic sits in a pure helper that a test can call.</li><li>Model changes use record update syntax, so untouched fields cannot go stale.</li><li>No <code>Debug.*</code>, no <code>Debug.todo</code>, no dead <code>import</code>.</li><li><code>elm-format --validate</code> and <code>elm-review</code> are clean, and <code>elm make --optimize</code> builds.</li><li>Tests cover the new <code>update</code> transitions and at least one malformed payload per new decoder.</li><li>Nothing new renders user-controlled URLs or raw HTML.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://guide.elm-lang.org/">https://guide.elm-lang.org/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://guide.elm-lang.org/">Elm official guide</a></li><li><a href="https://package.elm-lang.org/">Elm package site</a></li><li><a href="https://github.com/elm/compiler/releases">Elm compiler releases</a></li><li><a href="https://package.elm-lang.org/packages/elm/core/latest/">elm/core documentation</a></li><li><a href="https://package.elm-lang.org/packages/elm/json/latest/">elm/json documentation</a></li><li><a href="https://package.elm-lang.org/packages/elm/browser/latest/">elm/browser documentation</a></li><li><a href="https://github.com/elm-explorations/test">elm-explorations/test</a></li><li><a href="https://github.com/jfmengels/elm-review">elm-review</a></li><li><a href="https://github.com/avh4/elm-format">elm-format</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#style-and-conventions">Style and conventions</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="elixir.html">← Elixir</a><a class="next" href="erlang.html">Erlang →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="elixir.html">← Elixir</a><a class="next" href="erlang.html">Erlang →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

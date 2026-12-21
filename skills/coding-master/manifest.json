@@ -95,7 +95,7 @@
     "languages": 60,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 420959
+    "words": 688889
   },
   "tools": {
     "python": [
@@ -205,73 +205,73 @@
     },
     {
       "path": "references/core/ai-era-code-review.md",
-      "bytes": 6843,
-      "sha256": "6a7bff057529e33c"
+      "bytes": 22080,
+      "sha256": "d0fff38afd7e8b0b"
     },
     {
       "path": "references/core/apk-analysis.md",
-      "bytes": 6079,
-      "sha256": "30f3c09595667710"
+      "bytes": 21527,
+      "sha256": "2b7d9cb35156112e"
     },
     {
       "path": "references/core/build-systems-and-toolchains.md",
-      "bytes": 7878,
-      "sha256": "fd706c4fca964219"
+      "bytes": 22566,
+      "sha256": "34266328cbf96e86"
     },
     {
       "path": "references/core/cloning-and-studying-codebase.md",
-      "bytes": 7585,
-      "sha256": "6c931034d3923b7f"
+      "bytes": 20187,
+      "sha256": "424b68e780e474a3"
     },
     {
       "path": "references/core/concurrency-and-memory.md",
-      "bytes": 8735,
-      "sha256": "06ad6283efefda92"
+      "bytes": 22451,
+      "sha256": "f67325e739c6a6f4"
     },
     {
       "path": "references/core/debugging-playbook.md",
-      "bytes": 9182,
-      "sha256": "ed94fb5e15a29250"
+      "bytes": 20006,
+      "sha256": "981d6322ba873a78"
     },
     {
       "path": "references/core/defect-taxonomy.md",
-      "bytes": 17385,
-      "sha256": "6194892fa029b650"
+      "bytes": 25901,
+      "sha256": "e279aea710cc0a62"
     },
     {
       "path": "references/core/error-message-decoder.md",
-      "bytes": 13459,
-      "sha256": "5841c777f321e020"
+      "bytes": 26387,
+      "sha256": "2127f5080702cca7"
     },
     {
       "path": "references/core/performance-profiling.md",
-      "bytes": 6549,
-      "sha256": "21ab5fa64d5ef306"
+      "bytes": 20934,
+      "sha256": "b33105fc93fbaa0e"
     },
     {
       "path": "references/core/porting-between-languages.md",
-      "bytes": 7679,
-      "sha256": "16da0cc0a8241f53"
+      "bytes": 21183,
+      "sha256": "dc2b95ce66297cf0"
     },
     {
       "path": "references/core/security-and-secrets.md",
-      "bytes": 7717,
-      "sha256": "af8f158e9f59eaba"
+      "bytes": 19302,
+      "sha256": "5be928c8dc44962a"
     },
     {
       "path": "references/core/static-analysis-and-linting.md",
-      "bytes": 6832,
-      "sha256": "486c534ee874bfb1"
+      "bytes": 18592,
+      "sha256": "9e2ed3bac6c5bf5d"
     },
     {
       "path": "references/core/testing-strategy.md",
-      "bytes": 9235,
-      "sha256": "c5426f3cc813fec0"
+      "bytes": 23350,
+      "sha256": "153596c00529ce09"
     },
     {
       "path": "references/core/zip-and-repo-forensics.md",
-      "bytes": 7441,
-      "sha256": "7a39cc55aecf8e86"
+      "bytes": 20666,
+      "sha256": "58bbcb3f4c9d100e"
     },
     {
       "path": "references/languages/00-language-index.md",
@@ -280,308 +280,308 @@
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 1287129,
-      "sha256": "bc9f9557fc994c83"
+      "bytes": 2125938,
+      "sha256": "f108c1d1a7300829"
     },
     {
       "path": "references/languages/abap.md",
-      "bytes": 21528,
-      "sha256": "f432c756cb3cb6cc"
+      "bytes": 35396,
+      "sha256": "4c0ac13b6542bb2e"
     },
     {
       "path": "references/languages/actionscript.md",
-      "bytes": 20691,
-      "sha256": "79712db7cec1ec8b"
+      "bytes": 34643,
+      "sha256": "494d964808eebb67"
     },
     {
       "path": "references/languages/ada.md",
-      "bytes": 22408,
-      "sha256": "11cba8bb586bea38"
+      "bytes": 35385,
+      "sha256": "bb4adff58e62dbc6"
     },
     {
       "path": "references/languages/assembly-x86-64.md",
-      "bytes": 20311,
-      "sha256": "7e1dbad10e904e67"
+      "bytes": 35521,
+      "sha256": "5fcd20fb74ec576f"
     },
     {
       "path": "references/languages/ballerina.md",
-      "bytes": 20380,
-      "sha256": "6004fd444272eb50"
+      "bytes": 34219,
+      "sha256": "de4a0b25cebb29c5"
     },
     {
       "path": "references/languages/bash-shell.md",
-      "bytes": 19191,
-      "sha256": "310a03e1c8d4243e"
+      "bytes": 35426,
+      "sha256": "a17784424bf1adf0"
     },
     {
       "path": "references/languages/c.md",
-      "bytes": 21980,
-      "sha256": "578697110bbaf80e"
+      "bytes": 35900,
+      "sha256": "df096b14b27b67e1"
     },
     {
       "path": "references/languages/clojure.md",
-      "bytes": 19807,
-      "sha256": "5c21e612dc54d079"
+      "bytes": 35516,
+      "sha256": "c6e67768a82613ca"
     },
     {
       "path": "references/languages/cobol.md",
-      "bytes": 22472,
-      "sha256": "40622295f7d492ce"
+      "bytes": 35250,
+      "sha256": "9cf038f29c8a971c"
     },
     {
       "path": "references/languages/coffeescript.md",
-      "bytes": 20942,
-      "sha256": "42835f9a71d97133"
+      "bytes": 34820,
+      "sha256": "206dc4f45ab76d08"
     },
     {
       "path": "references/languages/cpp.md",
-      "bytes": 22645,
-      "sha256": "a80801eb1ad48d2e"
+      "bytes": 35790,
+      "sha256": "fbc8caae855fd159"
     },
     {
       "path": "references/languages/crystal.md",
-      "bytes": 19667,
-      "sha256": "b180e8ca45c87664"
+      "bytes": 35309,
+      "sha256": "840e6ce7a76b33e5"
     },
     {
       "path": "references/languages/csharp-dotnet.md",
-      "bytes": 25369,
-      "sha256": "37fd5ee35fc73af5"
+      "bytes": 36760,
+      "sha256": "ba83f49d119a7ffd"
     },
     {
       "path": "references/languages/cuda-opencl.md",
-      "bytes": 21353,
-      "sha256": "c3dcb370d50d195e"
+      "bytes": 35997,
+      "sha256": "89c56c33371fe816"
     },
     {
       "path": "references/languages/d-lang.md",
-      "bytes": 20549,
-      "sha256": "146383ced61fc2e4"
+      "bytes": 33370,
+      "sha256": "74772eb6627a68c2"
     },
     {
       "path": "references/languages/dart-flutter.md",
-      "bytes": 20492,
-      "sha256": "3bd297c771cc9e20"
+      "bytes": 35390,
+      "sha256": "999417fcc758447c"
     },
     {
       "path": "references/languages/elixir.md",
-      "bytes": 20995,
-      "sha256": "239311dbb43a5ac5"
+      "bytes": 35356,
+      "sha256": "f9a086f6ce2b66e4"
     },
     {
       "path": "references/languages/elm.md",
-      "bytes": 20128,
-      "sha256": "bba438c73c400921"
+      "bytes": 35289,
+      "sha256": "f66e57816c417f74"
     },
     {
       "path": "references/languages/erlang.md",
-      "bytes": 19871,
-      "sha256": "466b145037eb5a38"
+      "bytes": 35387,
+      "sha256": "e5182420c6684462"
     },
     {
       "path": "references/languages/forth.md",
-      "bytes": 18009,
-      "sha256": "de039259ce624165"
+      "bytes": 34408,
+      "sha256": "510de6d4642bdb20"
     },
     {
       "path": "references/languages/fortran.md",
-      "bytes": 21128,
-      "sha256": "d8c344bbc79152b3"
+      "bytes": 35179,
+      "sha256": "7bcfbae746358466"
     },
     {
       "path": "references/languages/fsharp.md",
-      "bytes": 22978,
-      "sha256": "d582b6b8813f9f4f"
+      "bytes": 35235,
+      "sha256": "fa74d5745ee7ed24"
     },
     {
       "path": "references/languages/gleam.md",
-      "bytes": 19396,
-      "sha256": "eb51a8d18e3d1b20"
+      "bytes": 35326,
+      "sha256": "eaa5950dffd13b46"
     },
     {
       "path": "references/languages/go.md",
-      "bytes": 20111,
-      "sha256": "e716db8538b01832"
+      "bytes": 35307,
+      "sha256": "c7c3815f7ab0e75f"
     },
     {
       "path": "references/languages/groovy-gradle.md",
-      "bytes": 22514,
-      "sha256": "476a4dfef8e07a04"
+      "bytes": 35503,
+      "sha256": "b4cc18dce253279e"
     },
     {
       "path": "references/languages/haskell.md",
-      "bytes": 22041,
-      "sha256": "9935ba3fead3dee3"
+      "bytes": 35486,
+      "sha256": "57f0e68f24af48da"
     },
     {
       "path": "references/languages/haxe.md",
-      "bytes": 20015,
-      "sha256": "c969189fcdd15c78"
+      "bytes": 35540,
+      "sha256": "65a5db8c12287927"
     },
     {
       "path": "references/languages/html-css.md",
-      "bytes": 19224,
-      "sha256": "a38d8167dee1a08b"
+      "bytes": 35388,
+      "sha256": "8aefaa75d60e3240"
     },
     {
       "path": "references/languages/java.md",
-      "bytes": 23942,
-      "sha256": "40b299f6d9a1a894"
+      "bytes": 35581,
+      "sha256": "49b98fcf5b93846b"
     },
     {
       "path": "references/languages/javascript-typescript.md",
-      "bytes": 24348,
-      "sha256": "31485c0e09576eef"
+      "bytes": 35589,
+      "sha256": "754d8fc15a5b4558"
     },
     {
       "path": "references/languages/julia.md",
-      "bytes": 19801,
-      "sha256": "19519aed76199c50"
+      "bytes": 35501,
+      "sha256": "8d05b08fdec3f9a8"
     },
     {
       "path": "references/languages/kotlin.md",
-      "bytes": 22057,
-      "sha256": "45fc744b8009354e"
+      "bytes": 34258,
+      "sha256": "afee5fa6eecfbdb6"
     },
     {
       "path": "references/languages/lisp-scheme-racket.md",
-      "bytes": 21428,
-      "sha256": "b2f6ba1d6ffd3e5e"
+      "bytes": 34998,
+      "sha256": "8849bcc02f4b7a4a"
     },
     {
       "path": "references/languages/lua.md",
-      "bytes": 19945,
-      "sha256": "d8b8ff289437294a"
+      "bytes": 35939,
+      "sha256": "996eb658a29fb031"
     },
     {
       "path": "references/languages/matlab-octave.md",
-      "bytes": 22154,
-      "sha256": "315dcd43470443aa"
+      "bytes": 36140,
+      "sha256": "26a2f370e5fd9ddf"
     },
     {
       "path": "references/languages/mojo.md",
-      "bytes": 22710,
-      "sha256": "bfc8a7047e51df2e"
+      "bytes": 36004,
+      "sha256": "0cfe046ecb008075"
     },
     {
       "path": "references/languages/nim.md",
-      "bytes": 22049,
-      "sha256": "3b427621590409aa"
+      "bytes": 35435,
+      "sha256": "42f2527a57546f39"
     },
     {
       "path": "references/languages/objective-c.md",
-      "bytes": 22263,
-      "sha256": "13aa004f74ab6242"
+      "bytes": 35394,
+      "sha256": "7b2051a53f7bcd8c"
     },
     {
       "path": "references/languages/ocaml.md",
-      "bytes": 22028,
-      "sha256": "2475e9f19d29ce3d"
+      "bytes": 35366,
+      "sha256": "c2654a5cd04feb3d"
     },
     {
       "path": "references/languages/odin.md",
-      "bytes": 21385,
-      "sha256": "15d10d74ea5b31d2"
+      "bytes": 35458,
+      "sha256": "f5260aec031400ec"
     },
     {
       "path": "references/languages/pascal-delphi.md",
-      "bytes": 18768,
-      "sha256": "3bc0b43b2c8aa2e2"
+      "bytes": 34862,
+      "sha256": "1a3b4a022507395e"
     },
     {
       "path": "references/languages/perl.md",
-      "bytes": 22194,
-      "sha256": "f4fc64483f3738d1"
+      "bytes": 35264,
+      "sha256": "a3d20231ea0058c5"
     },
     {
       "path": "references/languages/php.md",
-      "bytes": 23047,
-      "sha256": "ca1131afd49393a1"
+      "bytes": 35328,
+      "sha256": "36bb4f0d5f811ac2"
     },
     {
       "path": "references/languages/powershell.md",
-      "bytes": 21828,
-      "sha256": "7efbfc421aa5e05e"
+      "bytes": 35367,
+      "sha256": "d7c60f22bdd5ea64"
     },
     {
       "path": "references/languages/prolog.md",
-      "bytes": 21885,
-      "sha256": "64bbf9f226256564"
+      "bytes": 35389,
+      "sha256": "14942c3da930dc94"
     },
     {
       "path": "references/languages/python.md",
-      "bytes": 22986,
-      "sha256": "dd977e3b5edc40a5"
+      "bytes": 35406,
+      "sha256": "f67018acc7918011"
     },
     {
       "path": "references/languages/r.md",
-      "bytes": 22048,
-      "sha256": "0fdd168097771f01"
+      "bytes": 35173,
+      "sha256": "b3549f57ad162f60"
     },
     {
       "path": "references/languages/ruby.md",
-      "bytes": 22860,
-      "sha256": "47a55b683d580994"
+      "bytes": 35329,
+      "sha256": "ff58090106ce9636"
     },
     {
       "path": "references/languages/rust.md",
-      "bytes": 24068,
-      "sha256": "e10df151a60d5a16"
+      "bytes": 35987,
+      "sha256": "5df873900f57e0f5"
     },
     {
       "path": "references/languages/sas.md",
-      "bytes": 23060,
-      "sha256": "f2f35cfdd0c4091f"
+      "bytes": 35844,
+      "sha256": "069361c4c4b98de4"
     },
     {
       "path": "references/languages/scala.md",
-      "bytes": 22514,
-      "sha256": "7638572aa996d123"
+      "bytes": 35927,
+      "sha256": "5246db6d423bf819"
     },
     {
       "path": "references/languages/smalltalk.md",
-      "bytes": 18442,
-      "sha256": "e3a48670460fd707"
+      "bytes": 35443,
+      "sha256": "823a40e5e5d277db"
     },
     {
       "path": "references/languages/solidity.md",
-      "bytes": 20655,
-      "sha256": "b1e5cc7cbb102ff5"
+      "bytes": 35362,
+      "sha256": "a3c91db69c4ee85c"
     },
     {
       "path": "references/languages/sql.md",
-      "bytes": 19738,
-      "sha256": "72a8ed3a18caadb5"
+      "bytes": 35287,
+      "sha256": "29a8cd5e1c09470d"
     },
     {
       "path": "references/languages/swift.md",
-      "bytes": 20740,
-      "sha256": "b0b5d555f6803e89"
+      "bytes": 35363,
+      "sha256": "7084f8cfd46a0e96"
     },
     {
       "path": "references/languages/tcl-awk-sed.md",
-      "bytes": 19367,
-      "sha256": "75413ccc6a6168df"
+      "bytes": 33363,
+      "sha256": "b8edf8e332061ca0"
     },
     {
       "path": "references/languages/vala.md",
-      "bytes": 21118,
-      "sha256": "f193f510eb92e478"
+      "bytes": 35236,
+      "sha256": "73bbdf78d7ef20a7"
     },
     {
       "path": "references/languages/vbnet.md",
-      "bytes": 23523,
-      "sha256": "fb35cb28ba4194f2"
+      "bytes": 35488,
+      "sha256": "531b82f31ebed2fe"
     },
     {
       "path": "references/languages/verilog-vhdl.md",
-      "bytes": 21221,
-      "sha256": "88a60465f576d486"
+      "bytes": 35516,
+      "sha256": "2501a67d75336cca"
     },
     {
       "path": "references/languages/zig.md",
-      "bytes": 21568,
-      "sha256": "dc3681eddec560d8"
+      "bytes": 35543,
+      "sha256": "3de7e69fbdd3eeae"
     },
     {
       "path": "scripts/py/cm.py",

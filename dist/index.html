@@ -4,62 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.">
 <meta property="og:title" content="Home · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.10.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="./">
-      <img src="./assets/mark.svg" alt="" width="30" height="30">
+      <img src="./assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="./" class="on">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./playground/">Playground</a><a href="./agent/">Agent</a><a href="./tools/">Tools</a><a href="./evals/">Evals</a><a href="./docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="./" class="on">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Coding Master · skill v2.3.0</p>
-    <h1>A practical reference for<br>building and fixing software.</h1>
-    <p class="lede"><strong>Coding Master</strong> brings language references, debugging guides, review checklists and code-analysis tools into one place. Find the details for your stack, understand the failure, then verify the fix with the project's own tests and commands.</p>
+    <p class="eyebrow">Sixty languages, fourteen playbooks, one habit: check before you change.</p>
+    <h1>A working reference for people who fix software.</h1>
+    <p class="lede">Polyglotarium keeps what you look up in the middle of a task in one place: what a language really does, the commands its toolchain wants, the defects it keeps producing, and a short path from a symptom to the line that causes it. It is static text. No account, no tracking, nothing sent to a server.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="languages/">Browse 60 languages</a>
-      <a class="btn" href="docs/skill.html">Read the skill</a>
-      <a class="btn" href="https://github.com/galeoindus/polyglotarium">Get the repository</a>
+      <a class="btn primary" href="languages/">Open the language references</a>
+      <a class="btn" href="playbooks/">Playbooks</a>
+      <a class="btn" href="https://github.com/galeoindus/polyglotarium">Source</a>
     </div>
     <div class="stats">
       <div class="stat"><strong>60</strong><span>language references</span></div>
-      <div class="stat"><strong>14</strong><span>cross-cutting playbooks</span></div>
+      <div class="stat"><strong>14</strong><span>playbooks</span></div>
       <div class="stat"><strong>91</strong><span>defect rules</span></div>
-      <div class="stat"><strong>12</strong><span>tools and scripts</span></div>
+      <div class="stat"><strong>12</strong><span>scripts and binaries</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Find the next useful step</h2></div>
-  <p class="block-lede">Describe the error or task. The router suggests a relevant guide and language reference. Your text stays in this browser; it is not sent to a server.</p>
+  <h2>What is in the library</h2>
+  <div class="table-wrap"><table class="grid route">
+    <thead><tr><th>Section</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td><a href="languages/">Languages</a> · 60</td><td>One page per language: a poster of the facts you need first, then snapshot, project layout, toolchain commands, the idioms that matter, the defects that language keeps producing, how to debug it, and a review checklist. Every page ends with the primary sources it was checked against.</td></tr>
+      <tr><td><a href="playbooks/">Playbooks</a> · 14</td><td>The failures that are not about one language: debugging, defect classes, testing, profiling, concurrency, secrets, review, archives, porting, build systems, APK analysis.</td></tr>
+      <tr><td><a href="sutra/">Sutra</a> · 91 rules</td><td>A small declarative language for defects. Each rule states the shape of the problem, how bad it is, and the change that removes it.</td></tr>
+      <tr><td><a href="tools/">Tools</a></td><td>The Python scripts and Rust binaries that scan a repository, unpack an archive safely, triage findings and check the rule grammar. Standard library only.</td></tr>
+      <tr><td><a href="evals/">Evals</a> · 10</td><td>Worked cases: a prompt, the evidence a good answer needs, and the checks it should pass. Useful when you want to see the expected standard rather than read about it.</td></tr>
+      <tr><td><a href="docs/">Docs</a></td><td>How the library is built and checked, the trust model, the language-reference policy, and the release notes.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wrap block">
+  <h2>Start from what landed on you</h2>
+  <p class="block-lede">The first useful move depends on what arrived. This is the same routing the pages themselves assume.</p>
+  <div class="table-wrap"><table class="grid route">
+    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td>New feature, or code to write</td><td>The <a href="languages/">language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
+      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a>, then <a href="playbooks/error-message-decoder.html">error-message-decoder</a> for the exact wording.</td></tr>
+      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a> — read the failure before you touch the code.</td></tr>
+      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> and <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a>.</td></tr>
+      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a>, then <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a>.</td></tr>
+      <tr><td>A security question or a leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a>. Rotate first, investigate second.</td></tr>
+      <tr><td>An unknown repository or archive</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a>, then <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a>.</td></tr>
+      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> and <code>scripts/py/cm_apk.py</code>.</td></tr>
+      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a> — port behaviour, not syntax.</td></tr>
+      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wrap block">
+  <h2>Not sure where to start</h2>
+  <p class="block-lede">Describe the error or the task in your own words. The router suggests a guide and a language reference. Your text stays in this browser.</p>
   <div class="router">
-    <label class="skip" for="routerInput">Describe the problem</label>
+    <label class="sr-only" for="routerInput">Describe the problem or coding task</label>
     <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
     <div class="router-row">
       <button class="btn primary" id="routerGo" type="button">Find the route</button>
       <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
     </div>
     <div class="router-row">
-      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Symptom</span>
+      <span class="muted" style="font-size:12px">Symptom</span>
       <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
       <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
       <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
@@ -67,80 +103,52 @@
       <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
       <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
     </div>
-    <div class="router-row">
-      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Language</span>
-      <button class="pill" type="button" data-lang="/languages/python.html" aria-pressed="false">Python</button><button class="pill" type="button" data-lang="/languages/javascript-typescript.html" aria-pressed="false">JavaScript / TypeScript</button><button class="pill" type="button" data-lang="/languages/rust.html" aria-pressed="false">Rust</button><button class="pill" type="button" data-lang="/languages/java.html" aria-pressed="false">Java</button><button class="pill" type="button" data-lang="/languages/go.html" aria-pressed="false">Go</button><button class="pill" type="button" data-lang="/languages/c.html" aria-pressed="false">C</button><button class="pill" type="button" data-lang="/languages/cpp.html" aria-pressed="false">C++</button><button class="pill" type="button" data-lang="/languages/csharp-dotnet.html" aria-pressed="false">C# / .NET</button>
-    </div>
-    <div class="router-out" id="routerOut"><p>Paste an error, a task, or a file name above — or pick a symptom.</p></div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task or a file name above, or pick a symptom.</p></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Start with the problem</h2></div>
-  <p class="block-lede">Choose the closest match to what you are working on.</p>
-  <div class="table-wrap"><table class="grid route">
-    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
-    <tbody>
-      <tr><td>New feature, or code to write</td><td><a href="languages/">The language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
-      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a> + <a href="playbooks/error-message-decoder.html">error-message-decoder</a></td></tr>
-      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a></td></tr>
-      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> + <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a></td></tr>
-      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a> · <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a></td></tr>
-      <tr><td>Security question or leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a></td></tr>
-      <tr><td>An unknown repo or ZIP</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a> · <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a></td></tr>
-      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> + <code>scripts/py/cm_apk.py</code></td></tr>
-      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a></td></tr>
-      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a></td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section class="wrap block">
   <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All 60 →</a></div>
-  <p class="block-lede">Every reference carries the same six sections: snapshot · layout and commands · idioms that matter · top defects · debugging · review checklist.</p>
-  <div class="lang-grid"><a class="lang-card" href="languages/abap.html"><strong>ABAP</strong><span class="lang-meta">12 sections · 21 KB</span></a><a class="lang-card" href="languages/actionscript.html"><strong>ActionScript</strong><span class="lang-meta">12 sections · 20 KB</span></a><a class="lang-card" href="languages/ada.html"><strong>Ada</strong><span class="lang-meta">12 sections · 22 KB</span></a><a class="lang-card" href="languages/assembly-x86-64.html"><strong>Assembly (x86-64)</strong><span class="lang-meta">12 sections · 20 KB</span></a><a class="lang-card" href="languages/ballerina.html"><strong>Ballerina</strong><span class="lang-meta">12 sections · 20 KB</span></a><a class="lang-card" href="languages/bash-shell.html"><strong>Bash / Shell</strong><span class="lang-meta">12 sections · 19 KB</span></a><a class="lang-card" href="languages/c.html"><strong>C</strong><span class="lang-meta">12 sections · 21 KB</span></a><a class="lang-card" href="languages/csharp-dotnet.html"><strong>C# / .NET</strong><span class="lang-meta">12 sections · 25 KB</span></a><a class="lang-card" href="languages/cpp.html"><strong>C++</strong><span class="lang-meta">12 sections · 22 KB</span></a><a class="lang-card" href="languages/clojure.html"><strong>Clojure</strong><span class="lang-meta">12 sections · 19 KB</span></a><a class="lang-card" href="languages/cobol.html"><strong>COBOL</strong><span class="lang-meta">12 sections · 22 KB</span></a><a class="lang-card" href="languages/coffeescript.html"><strong>CoffeeScript</strong><span class="lang-meta">12 sections · 20 KB</span></a></div>
+  <p class="block-lede">Every reference carries the same parts in the same order, so you can jump to the one you need: poster · snapshot · project structure · toolchain · idioms · top defects · debugging · review checklist · sources.</p>
+  <div class="lang-grid"><a class="lang-card" href="languages/abap.html"><strong>ABAP</strong><span class="lang-meta">19 sections · 35 KB</span></a><a class="lang-card" href="languages/actionscript.html"><strong>ActionScript</strong><span class="lang-meta">18 sections · 34 KB</span></a><a class="lang-card" href="languages/ada.html"><strong>Ada</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/assembly-x86-64.html"><strong>Assembly (x86-64)</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/ballerina.html"><strong>Ballerina</strong><span class="lang-meta">16 sections · 34 KB</span></a><a class="lang-card" href="languages/bash-shell.html"><strong>Bash / Shell</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/c.html"><strong>C</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/csharp-dotnet.html"><strong>C# / .NET</strong><span class="lang-meta">16 sections · 36 KB</span></a><a class="lang-card" href="languages/cpp.html"><strong>C++</strong><span class="lang-meta">19 sections · 35 KB</span></a><a class="lang-card" href="languages/clojure.html"><strong>Clojure</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/cobol.html"><strong>COBOL</strong><span class="lang-meta">18 sections · 35 KB</span></a><a class="lang-card" href="languages/coffeescript.html"><strong>CoffeeScript</strong><span class="lang-meta">19 sections · 34 KB</span></a></div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All 14 →</a></div>
-  <div class="doc-grid"><a class="doc-card" href="playbooks/ai-era-code-review.html"><strong>Reviewing Code in the AI Era</strong><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The failure modes belo…</p></a><a class="doc-card" href="playbooks/apk-analysis.html"><strong>APK Analysis</strong><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this…</p></a><a class="doc-card" href="playbooks/build-systems-and-toolchains.html"><strong>Build Systems and Toolchains</strong><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are…</p></a><a class="doc-card" href="playbooks/cloning-and-studying-codebase.html"><strong>Studying and Cloning a Codebase</strong><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail …</p></a><a class="doc-card" href="playbooks/concurrency-and-memory.html"><strong>Concurrency and Memory</strong><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones …</p></a><a class="doc-card" href="playbooks/debugging-playbook.html"><strong>Debugging Playbook</strong><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that s…</p></a><a class="doc-card" href="playbooks/defect-taxonomy.html"><strong>Defect Taxonomy</strong><p>The catalogue of defects that actually ship, language-independent. Each entry gives the mechanism, how it shows up in pr…</p></a><a class="doc-card" href="playbooks/error-message-decoder.html"><strong>Error Message Decoder</strong><p>How to read any error fast, then a lookup table of the messages that account for most debugging time. When the message i…</p></a><a class="doc-card" href="playbooks/performance-profiling.html"><strong>Performance and Profiling</strong><p>&quot;Make it faster&quot; is not a task until you know what is slow. This file is the order of operations, the tools per ecosyste…</p></a><a class="doc-card" href="playbooks/porting-between-languages.html"><strong>Porting Between Languages</strong><p>Every port carries the same risk: the code compiles in the new language and behaves differently. This file is the semant…</p></a><a class="doc-card" href="playbooks/security-and-secrets.html"><strong>Security and Secrets</strong><p>Written for the working developer: the defects that actually cause breaches, how to spot them in code review, and what t…</p></a><a class="doc-card" href="playbooks/static-analysis-and-linting.html"><strong>Static Analysis, Linting and Mechanical Defect Detection</strong><p>Machines find a large share of defects before a human reads the code. This file is the tool map per ecosystem, what to t…</p></a><a class="doc-card" href="playbooks/testing-strategy.html"><strong>Testing Strategy</strong><p>Tests are the only mechanical proof that a change did what it claimed. This file is how to choose them, how to write the…</p></a><a class="doc-card" href="playbooks/zip-and-repo-forensics.html"><strong>ZIP and Repository Forensics</strong><p>When an archive or an unknown repository arrives, the goal is: unpack it safely, understand it before reading code, and …</p></a></div>
+  <p class="block-lede">When the problem is not the language, it is usually one of these.</p>
+  <div class="doc-grid"><a class="doc-card" href="playbooks/ai-era-code-review.html"><strong>Reviewing Code in the AI Era</strong><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The output is fluent, consistent…</p></a><a class="doc-card" href="playbooks/apk-analysis.html"><strong>APK Analysis</strong><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this file is t…</p></a><a class="doc-card" href="playbooks/build-systems-and-toolchains.html"><strong>Build Systems and Toolchains</strong><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosab…</p></a><a class="doc-card" href="playbooks/cloning-and-studying-codebase.html"><strong>Studying and Cloning a Codebase</strong><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same w…</p></a><a class="doc-card" href="playbooks/concurrency-and-memory.html"><strong>Concurrency and Memory</strong><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn …</p></a><a class="doc-card" href="playbooks/debugging-playbook.html"><strong>Debugging Playbook</strong><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that stack trace…</p></a></div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Defect rules</h2><a class="more" href="sutra/">Open Sutra →</a></div>
-  <p class="block-lede">91 rules in Sutra, a small declarative language for defects. Each finding carries what is wrong, where, and the exact fix — so the reader can fix it themselves.</p>
+  <p class="block-lede">91 rules, each with the shape of the defect and the change that removes it. A finding nobody can act on is noise, so no rule ships without a fix.</p>
   <div class="cols">
-    <article class="card"><h3>Conditions and negation</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regex — a rule states the shape of the defect, not a substring guess.</p></article>
-    <article class="card"><h3>A fix for every finding</h3><p>No rule ships without the change that removes it. A finding nobody can act on is noise.</p></article>
-    <article class="card"><h3>Checked by grammar</h3><p><code>sutra_check</code> parses the rule files, so a broken rule fails loudly instead of silently matching nothing.</p></article>
+    <article class="card"><h3>Conditions, not substrings</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regular expressions. A rule describes the shape of the defect.</p></article>
+    <article class="card"><h3>A fix for every finding</h3><p>The rule carries the change that removes the problem, so the reader can fix it without asking.</p></article>
+    <article class="card"><h3>Checked by a grammar</h3><p><code>sutra_check</code> parses every rule file. A broken rule fails loudly instead of quietly matching nothing.</p></article>
   </div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Tooling</h2><a class="more" href="tools/">Open →</a></div>
   <div class="cols">
-    <article class="card"><h3>8 Python scripts</h3><p>APK analysis, repo census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
+    <article class="card"><h3>8 Python scripts</h3><p>APK analysis, repository census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
     <article class="card"><h3>4 Rust binaries</h3><p><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code> and <code>sutra-check</code>, built with no external crates.</p></article>
-    <article class="card"><h3>127 pattern rules</h3><p>A plain TSV of defect patterns for the scanner, so the rules can be read and edited without rebuilding anything.</p></article>
+    <article class="card"><h3>127 pattern rules</h3><p>A plain TSV of defect patterns for the scanner, readable and editable without rebuilding anything.</p></article>
   </div>
-</section>
-
-<section class="wrap block">
-  <div class="block-head"><h2>Evaluation cases</h2><a class="more" href="evals/">View test cases →</a></div>
-  <p class="block-lede">10 evaluation prompts ship with the skill. Each case lists the evidence and checks expected from a useful result.</p>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="./docs/">Docs</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="./docs/">Docs</a><a href="./about.html">About</a><a href="./languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

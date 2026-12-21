@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clojure · Polyglotarium</title>
-<meta name="description" content="Clojure reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Clojure reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Clojure · Polyglotarium">
-<meta property="og:description" content="Clojure reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Clojure reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,50 +33,101 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Clojure</span></nav>
   <h1>Clojure</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/clojure.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/clojure.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/clojure.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/clojure.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Functional Lisp over persistent data; dynamically typed, with <code>clojure.spec</code> or Malli contracts as opt-in validation</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JVM (also ClojureScript on JS engines, Babashka on GraalVM native-image for scripts)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>deps.edn</code> with the <code>clojure</code> CLI (tools.deps); Leiningen still common; <code>tools.build</code> for artefacts</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>clojure.test</code> driven by <code>clojure -X:test</code> (cognitect test-runner alias) or <code>lein test</code>; kaocha for suites</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>clj-kondo (<code>clj-kondo --lint src test</code>)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>cljfmt (<code>cljfmt fix src</code>); zprint for data-shaped printing</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>the REPL itself, <code>tap&gt;</code> with Portal, <code>(clojure.repl/pst)</code>, JDWP attach on port 5005</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>criterium for benchmarks, clj-async-profiler for flame graphs, JFR for allocation and GC</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Functional Lisp over persistent data. Dynamically typed; <code>clojure.spec</code> or Malli schemas are opt-in validation, not a type system</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>The JVM, always. ClojureScript compiles to JavaScript for browsers and Node; Babashka is a GraalVM native-image interpreter for scripts with ~10 ms startup</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>deps.edn</code> read by the <code>clojure</code> CLI (tools.deps). Leiningen is still common in older projects; <code>tools.build</code> produces jars and uberjars</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>clojure.test</code> driven by <code>clojure -X:test</code> with cognitect-labs/test-runner, or <code>lein test</code>. kaocha for suites with fixtures, focus and a watch mode</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>clj-kondo --lint src test</code>, configured in <code>.clj-kondo/config.edn</code>; it also lints <code>#_</code> forms and unused bindings</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>cljfmt check</code> / <code>cljfmt fix</code>; <code>zprint</code> when you want data-shaped pretty printing of maps and config</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>The REPL itself, <code>tap&gt;</code> with Portal, <code>(clojure.repl/pst)</code>, and a JDWP agent on port 5005 for a real breakpoint debugger</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>criterium for benchmarks, clj-async-profiler for flame graphs from a live REPL, JFR for allocation and GC</p></strong></div><div class="poster-cell"><span>Current release</span><strong><p>1.12.8 was the stable release on the downloads page checked 2026-12-21; 1.13.0-alpha12 was in development and requires Java 17+. Recommended JDK for 1.12.x is Java 25, minimum Java 8</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Roughly one minor release a year, with <code>-alphaN</code> and <code>-betaN</code> prereleases published to Maven first. Patch releases (<code>1.12.x</code>) carry fixes only. Check the current release before pinning</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Data pipelines and ETL, backend services (Nubank, Walmart, CircleCI, Metabase), financial and trading systems, and scripting via Babashka; ClojureScript on the frontend</p></strong></div><div class="poster-cell"><span>Data structures</span><strong><p><code>list</code>, <code>vector</code>, <code>map</code>, <code>set</code> are immutable and persistent — bit-partitioned tries with structural sharing, so <code>assoc</code> on a 10k-entry map allocates about log32(n) nodes</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p><code>atom</code> for uncoordinated synchronous change, <code>ref</code> + <code>dosync</code> for STM, <code>agent</code> for asynchronous change, plus <code>future</code>, <code>promise</code>, <code>delay</code> and core.async channels. Threads underneath are JVM threads</p></strong></div><div class="poster-cell"><span>Namespaces and files</span><strong><p><code>my-app.core</code> lives at <code>src/my_app/core.clj</code>; dashes become underscores and dots become directories. A mismatch is a <code>FileNotFoundException</code>, not a naming error</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Clojure is a Lisp on the JVM whose core data structures — list, vector, map, set — are immutable and persistent, implemented as tries with structural sharing, so <code>assoc</code> on a 10k-entry map allocates a path of about log32(n) nodes and leaves the original usable. Values are immutable; identity and time are explicit, which is the reason for the reference types: <code>atom</code> for uncoordinated synchronous change, <code>ref</code> with <code>dosync</code> for coordinated transactional change (STM), <code>agent</code> for asynchronous change, plus <code>future</code>, <code>promise</code>, <code>delay</code> and core.async channels. Type checking is dynamic, and the compiler is really a macro expander: <code>defmacro</code> runs at compile time against your own code as data.</p>
-<p>Concurrency is JVM threads underneath — <code>future</code>, <code>pmap</code> and <code>send-off</code> run on a cached pool, <code>go</code> blocks are compiled into a parked state machine on a fixed pool, so blocking IO inside <code>go</code> starves it. Startup costs about a second because the runtime boots the JVM and loads <code>clojure.core</code>; Babashka exists to remove that for scripts and CLI tasks. It is used today for data pipelines and ETL, backend services (Nubank, Walmart, CircleCI, Metabase), financial and trading systems, and increasingly for scripting with Babashka and for the frontend through ClojureScript.</p>
+<p>Clojure is a Lisp on the JVM whose core data structures — list, vector, map, set — are immutable and persistent, implemented as tries with structural sharing. <code>assoc</code> on a 10 000-entry map allocates a path of about log32(n) nodes and leaves the original usable, so &quot;copy the map and change one key&quot; is cheap enough to do everywhere. Values are immutable; identity and time are explicit, which is the entire reason for the reference types: <code>atom</code> for uncoordinated synchronous change, <code>ref</code> with <code>dosync</code> for coordinated transactional change, <code>agent</code> for asynchronous change, plus <code>future</code>, <code>promise</code>, <code>delay</code> and core.async channels.</p>
+<p>Type checking is dynamic, and the compiler is really a macro expander: <code>defmacro</code> runs at compile time against your own code as data, which is why the language can add <code>-&gt;</code>, <code>cond-&gt;</code>, <code>with-open</code> and <code>go</code> without a compiler change. The cost is that nothing is verified until a form is evaluated, and a typo in a rarely called branch is a production exception rather than a compile error.</p>
+<p>Concurrency is JVM threads underneath. <code>future</code>, <code>pmap</code> and <code>send-off</code> run on a cached pool; <code>go</code> blocks are compiled into a parked state machine on a small fixed pool sized off the core count, so blocking IO inside <code>go</code> starves it. Startup costs about a second because the runtime boots the JVM and loads <code>clojure.core</code>; Babashka exists to remove that for scripts and CLI tasks.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Version</th><th>What it added</th></tr></thead><tbody><tr><td>1.0 (2009)</td><td>The language as released: persistent collections, refs and STM, multimethods, protocols absent, <code>clojure.contrib</code> as the grab-bag library</td></tr><tr><td>1.2 (2010)</td><td>Protocols, <code>deftype</code>, <code>defrecord</code>, <code>defprotocol</code> — the abstraction layer everything since is built on</td></tr><tr><td>1.3 (2011)</td><td>Primitive type support and <code>^long</code>-style hints, <code>reduce</code> promoted into core, <code>clojure.reflect</code></td></tr><tr><td>1.5 (2013)</td><td>Reducers, <code>clojure.core.reducers/fold</code>, reader literals for tagged data</td></tr><tr><td>1.6 (2014)</td><td><code>clojure.edn</code>, <code>update</code>, <code>mapv</code>/<code>filterv</code> family growth, <code>:refer-clojure :exclude</code> handling</td></tr><tr><td>1.7 (2015)</td><td>Transducers, reader conditionals and <code>.cljc</code>, <code>update</code>, <code>clojure.spec</code> groundwork</td></tr><tr><td>1.8 (2016)</td><td><code>volatile!</code>, <code>string?</code>, <code>:direct-linking</code> for faster startup and smaller call sites</td></tr><tr><td>1.9 (2017)</td><td><code>clojure.spec.alpha</code>, map namespace syntax <code>#:foo{:bar 1}</code>, <code>nil</code>-valued keys in maps</td></tr><tr><td>1.10 (2018)</td><td><code>tap&gt;</code> and <code>add-tap</code>, <code>requiring-resolve</code>, <code>ex-info</code>/<code>ex-data</code> polish, error messages with <code>:clojure.error/phase</code></td></tr><tr><td>1.11 (2022)</td><td><code>update-keys</code>, <code>update-vals</code>, <code>parse-long</code>, <code>parse-double</code>, <code>parse-uuid</code>, <code>random-uuid</code>, <code>iteration</code></td></tr><tr><td>1.12 (2024)</td><td>Qualified method names <code>(String/.length s)</code>, method values <code>String/.length</code>, array class hints <code>^&quot;[Ljava.lang.String;&quot;</code>, <code>add-lib</code>, <code>clojure.repl</code> improvements</td></tr><tr><td>1.13 (alpha)</td><td>In development as of 2026-12-21, requires Java 17+. Do not target it for anything you have to ship</td></tr></tbody></table></div>
+<p>Two version facts that change code. <code>:direct-linking</code> (1.8) is a compiler flag that bypasses var indirection; it makes production faster and the REPL useless, so set it only in the uberjar build. And 1.12&#x27;s qualified method names let you write <code>(String/.length s)</code> instead of <code>(.length ^String s)</code>, which removes the reflection warning without a hint.</p>
+<h2 id="language-tour">Language tour</h2>
+<pre><code>;; Literals. Commas are whitespace, which is why maps can be lined up.
+{:name &quot;ada&quot; :langs [:c :clojure] :active? true}
+#{1 2 3}                       ; a set
+&#x27;(1 2 3)                       ; a list, quoted so it is data not a call
+[1 2 3]                        ; a vector, the default sequential structure
+
+;; A function, a docstring, arities, destructuring.
+(defn greet
+  &quot;Return a greeting for a person map.&quot;
+  ([person] (greet person &quot;Hello&quot;))
+  ([{:keys [name] :or {name &quot;stranger&quot;}} greeting]
+   (str greeting &quot;, &quot; name &quot;!&quot;)))
+
+(greet {})                     ;=&gt; &quot;Hello, stranger!&quot;
+(greet {:name &quot;ada&quot;} &quot;Hi&quot;)     ;=&gt; &quot;Hi, ada!&quot;
+
+;; Threading macros read top to bottom.
+(-&gt;&gt; (range 10)
+     (filter odd?)
+     (map #(* % %))
+     (reduce +))               ;=&gt; 165
+
+;; Immutability is the default; the original is untouched.
+(def m {:a 1})
+(assoc m :b 2)                 ;=&gt; {:a 1, :b 2}
+m                              ;=&gt; {:a 1}
+
+;; A protocol: open extension without inheritance.
+(defprotocol Shape
+  (area [s]))
+
+(defrecord Circle [r]
+  Shape
+  (area [_] (* Math/PI r r)))
+
+(area (-&gt;Circle 2.0))          ;=&gt; 12.566370614359172
+
+;; recur is a jump, not a call — no stack growth.
+(defn sum-to [n]
+  (loop [i n acc 0]
+    (if (zero? i)
+      acc
+      (recur (dec i) (+ acc i)))))
+
+;; Errors carry data, not just a string.
+(ex-info &quot;bad row&quot; {:row 7 :field :amount} (IllegalArgumentException. &quot;negative&quot;))</code></pre>
+<p>The three things that surprise people coming from other languages: <code>nil</code> is not <code>false</code> (only <code>nil</code> and <code>false</code> are falsey, <code>0</code> and <code>&quot;&quot;</code> are truthy); a keyword is a function, so <code>(:name person)</code> and <code>(person :name)</code> both work and the first is idiomatic; and a map is a function of its keys, so <code>({:a 1} :a)</code> is <code>1</code>.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myapp/
   deps.edn                  deps, aliases (:dev, :test, :build), :paths
   bb.edn                    Babashka tasks, optional
-  build.clj                 tools.build script for jar/uberjar
+  build.clj                 tools.build script for jar and uberjar
   src/
-    myapp/core.clj          namespace myapp.core  (dashes become underscores in the path)
+    myapp/core.clj          namespace myapp.core
     myapp/db.clj
   test/
     myapp/core_test.clj     mirrors src, on the :test alias classpath
   dev/
     user.clj                REPL-only helpers, :dev alias only, never shipped
   resources/                files on the classpath (config, templates, static)
-  .clj-kondo/config.edn     linter configuration</code></pre>
-<p>Beginners break the namespace-to-path rule first: <code>myapp.core</code> must live at <code>src/myapp/core.clj</code> and <code>my-app.core</code> at <code>src/my_app/core.clj</code>, and a mismatch produces a <code>FileNotFoundException: Could not locate ...</code> rather than anything about names. Second, <code>dev/</code> and <code>test/</code> get put on the main <code>:paths</code> instead of into aliases, so test helpers and dev-time servers end up in the uberjar. Third, <code>.cpcache/</code> and <code>target/</code> get committed, and <code>resources/</code> gets used for things that are code.</p>
+  .clj-kondo/config.edn     linter configuration
+  .cpcache/                 tools.deps classpath cache; never commit</code></pre>
+<p>Beginners break the namespace-to-path rule first: <code>myapp.core</code> must live at <code>src/myapp/core.clj</code> and <code>my-app.core</code> at <code>src/my_app/core.clj</code>, and a mismatch produces <code>FileNotFoundException: Could not locate my_app/core__init.class or my_app/core.clj on classpath</code> rather than anything about names. Second, <code>dev/</code> and <code>test/</code> get put on the main <code>:paths</code> instead of into aliases, so test helpers and dev-time servers end up inside the uberjar. Third, <code>.cpcache/</code> and <code>target/</code> get committed, and <code>resources/</code> is used for things that are code.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create: deps-new, installed once as a tool named `new`
+<pre><code># create — deps-new, installed once as a tool named `new`
 clojure -Ttools install-latest :lib io.github.seancorfield/deps-new :as new
 clojure -Tnew app :name myorg/myapp
 
 # dependencies (deps.edn is the source of truth)
 clojure -P                     # download everything without running anything
 clojure -Stree                 # resolved dependency tree
+clojure -Spath                 # the computed classpath, one string
 clojure -X:deps list           # versions of everything on the classpath
 clojure -M:dev                 # REPL with the :dev alias
 clojure -M -m myapp.core       # run -main
-clojure -M:dev -i dev/user.clj # REPL with your helpers loaded
+clojure -X:test                # call the :exec-fn of the :test alias
+clojure -T:build jar           # run a tool: no project deps on the classpath
 
 # build and package (tools.build in build.clj)
-clojure -T:build jar
+clojure -T:build ci            # clean, tests, uberjar — one command for CI
 clojure -T:build uber
-clojure -T:build ci             # tests plus the AOT-compiled uberjar
-
-# test
-clojure -X:test                # cognitect test-runner under the :test alias
-clojure -X:test :nses &#x27;[myapp.core-test]&#x27;
-lein test                      # if the project is Leiningen
+clojure -T:build install       # into the local Maven repo
 
 # lint and format
 clj-kondo --lint src test
@@ -83,8 +135,22 @@ cljfmt check src test
 cljfmt fix src test
 
 # debug
-clojure -J-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 -M:dev</code></pre>
-<p>Leiningen equivalents, for projects that still use it:</p>
+clojure -J-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 -M:dev
+clojure -J-Dclojure.main.report=stderr -M -m myapp.core   # full error reports</code></pre>
+<p><code>-M</code>, <code>-X</code> and <code>-T</code> are three different ways to invoke the same alias and they are not interchangeable. <code>-M:alias</code> adds the alias to the classpath and runs <code>:main-opts</code>. <code>-X:alias</code> calls the alias&#x27;s <code>:exec-fn</code> with a map from <code>:exec-args</code> plus <code>key value</code> pairs on the command line. <code>-T:alias</code> does what <code>-X</code> does but <em>removes the project&#x27;s own <code>:paths</code> and <code>:deps</code></em> and adds <code>.</code> — which is exactly what a build tool wants and exactly what breaks if you forget and your build script calls into <code>src</code>.</p>
+<p>A <code>deps.edn</code> that supports all of it:</p>
+<pre><code>{:paths [&quot;src&quot; &quot;resources&quot;]
+ :deps  {org.clojure/clojure {:mvn/version &quot;1.12.8&quot;}}
+ :aliases
+ {:dev  {:extra-paths [&quot;dev&quot;]}
+  :test {:extra-paths [&quot;test&quot;]
+         :extra-deps  {io.github.cognitect-labs/test-runner
+                       {:git/tag &quot;v0.5.1&quot; :git/sha &quot;SHA&quot;}}   ; pin the sha from the release page
+         :main-opts   [&quot;-m&quot; &quot;cognitect.test-runner&quot;]
+         :exec-fn     cognitect.test-runner.api/test}
+  :build {:deps       {io.github.clojure/tools.build {:git/tag &quot;TAG&quot; :git/sha &quot;SHA&quot;}}
+          :ns-default build}}}</code></pre>
+<p>Leiningen equivalents, for projects that still use <code>project.clj</code>:</p>
 <pre><code>lein new app myapp
 lein deps
 lein test
@@ -92,61 +158,200 @@ lein run
 lein uberjar
 lein cljfmt fix
 lein eastwood</code></pre>
-<p>A <code>deps.edn</code> alias is what makes the commands above work; the shape for tests and build:</p>
-<pre><code>{:paths [&quot;src&quot; &quot;resources&quot;]
- :deps  {org.clojure/clojure {:mvn/version &quot;1.12.0&quot;}}
- :aliases
- {:dev  {:extra-paths [&quot;dev&quot;]}
-  :test {:extra-paths [&quot;test&quot;]
-         :extra-deps  {io.github.cognitect-labs/test-runner
-                       {:git/tag &quot;v0.5.1&quot; :git/sha &quot;dfb30dd&quot;}}
-         :main-opts   [&quot;-m&quot; &quot;cognitect.test-runner&quot;]
-         :exec-fn     cognitect.test-runner.api/test}
-  :build {:deps       {io.github.clojure/tools.build {:mvn/version &quot;0.10.5&quot;}}
-          :ns-default build}}}</code></pre>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Keep data in maps and functions over them. A &quot;record&quot; is a map with a documented key set, and <code>select-keys</code>, <code>update</code>, <code>merge</code> and destructuring then work without a class per concept.</li><li><code>nil</code> is not <code>false</code>. <code>(if nil ...)</code> and <code>(if false ...)</code> behave alike but <code>(get m :k)</code> returning <code>nil</code> is indistinguishable from absent — use <code>contains?</code> when presence matters, and <code>get</code> with a default at boundaries.</li><li>Default at the boundary, not in the middle. Destructure with <code>:or</code>, <code>(get m :k default)</code> and <code>(or x ::none)</code> once, at the edge where data enters; internal code can then assume shape.</li><li>Use <code>recur</code>, not the function name, for loops. <code>recur</code> is a jump and cannot overflow the stack; calling your own name from the tail position in a <code>fn</code> is a StackOverflowError waiting for the one input that is big.</li><li>Prefer <code>reduce</code> and transducers to <code>map</code>/<code>filter</code>/<code>concat</code> chains in a pipeline that crosses a boundary. Transducers remove the intermediate seqs and are the honest answer when profiling shows allocation.</li><li><code>doall</code> or <code>vec</code> when a lazy seq escapes. A lazy seq returned from a <code>with-open</code> block, or dereferenced after its source changed, produces &quot;stream closed&quot; bugs that look impossible.</li><li>Never put side effects in a lazy seq. Realisation is chunked at 32 elements, so <code>(map println ...)</code> can print 32 lines before you ask for one, and <code>(for ...)</code> does nothing at all until consumed — <code>doseq</code> and <code>run!</code> exist for effects.</li><li><code>swap!</code> functions must be pure. <code>swap!</code> may retry the function, so a side effect inside it can run several times; use <code>swap-vals!</code> when you need old and new, and do the effect after.</li><li>Keep mutable state in one place and pass it explicitly. A <code>def</code> rebindable at runtime plus a <code>defn</code> closing over the old value is the classic REPL-vs-production divergence; prefer a component/system map.</li><li>Do not block inside <code>go</code>. The <code>go</code> pool is sized to cores and a parked block is not a thread; blocking IO belongs in <code>thread</code>, <code>future</code> or a dedicated executor.</li><li>Type-hint interop and keep <code>*warn-on-reflection*</code> on. Reflection resolves a method by name at every call; one hint turns a hot loop from milliseconds into microseconds.</li><li><code>clojure.edn/read-string</code> for data, never <code>read-string</code>. <code>read-string</code> honours <code>*read-eval*</code> and will evaluate <code>#=(...)</code> in whatever you feed it.</li></ul>
+<ul><li><strong>Keep data in maps and functions over them.</strong> A &quot;record&quot; is a map with a documented key set, and <code>select-keys</code>, <code>update</code>, <code>merge</code> and destructuring then work without a class per concept.</li><li><strong><code>nil</code> is not <code>false</code>.</strong> <code>(if nil ...)</code> and <code>(if false ...)</code> behave alike, but <code>(get m :k)</code> returning <code>nil</code> is indistinguishable from absent — use <code>contains?</code> when presence matters, and <code>get</code> with a default at boundaries.</li><li><strong>Default at the boundary, not in the middle.</strong> Destructure with <code>:or</code>, <code>(get m :k default)</code> and <code>(or x ::none)</code> once, at the edge where data enters; internal code can then assume shape.</li><li><strong>Use <code>recur</code>, not the function name, for loops.</strong> <code>recur</code> is a jump and cannot overflow the stack; calling your own name from the tail position in a <code>fn</code> is a <code>StackOverflowError</code> waiting for the one input that is big.</li><li><strong>Prefer <code>reduce</code> and transducers to <code>map</code>/<code>filter</code>/<code>concat</code> chains</strong> in a pipeline that crosses a boundary. Transducers remove the intermediate seqs and are the honest answer when profiling shows allocation.</li><li><strong><code>doall</code> or <code>vec</code> when a lazy seq escapes.</strong> A lazy seq returned from a <code>with-open</code> block, or dereferenced after its source changed, produces &quot;stream closed&quot; bugs that look impossible.</li><li><strong>Never put side effects in a lazy seq.</strong> Realisation is chunked at 32 elements, so <code>(map println ...)</code> can print 32 lines before you ask for one, and <code>(for ...)</code> does nothing at all until consumed — <code>doseq</code> and <code>run!</code> exist for effects.</li><li><strong><code>swap!</code> functions must be pure.</strong> <code>swap!</code> may retry the function, so a side effect inside it can run several times; use <code>swap-vals!</code> when you need old and new, and do the effect after.</li><li><strong>Keep mutable state in one place and pass it explicitly.</strong> A <code>def</code> rebindable at runtime plus a <code>defn</code> closing over the old value is the classic REPL-versus-production divergence; prefer a component/system map.</li><li><strong>Do not block inside <code>go</code>.</strong> The <code>go</code> pool is small and a parked block is not a thread; blocking IO belongs in <code>thread</code>, <code>future</code> or a dedicated executor.</li><li><strong>Type-hint interop and keep <code>*warn-on-reflection*</code> on.</strong> Reflection resolves a method by name at every call; one hint turns a hot loop from milliseconds into microseconds.</li><li><strong><code>clojure.edn/read-string</code> for data, never <code>read-string</code>.</strong> <code>read-string</code> honours <code>*read-eval*</code> and will evaluate <code>#=(...)</code> in whatever you feed it.</li></ul>
+<p>An idiom before and after — the same transformation, lazy and then transduced:</p>
+<pre><code>;; before: three intermediate seqs, and the whole pipeline is lazy
+(defn big-orders [orders]
+  (-&gt;&gt; orders
+       (map :amount)
+       (filter #(&gt; % 1000))
+       (map #(* % 1.18))))
+
+;; after: one pass, no intermediate collections, usable on a stream
+(def big-order-xf
+  (comp (map :amount)
+        (filter #(&gt; % 1000))
+        (map #(* % 1.18))))
+
+(into [] big-order-xf orders)
+(transduce big-order-xf + 0.0 orders)
+(sequence big-order-xf orders)      ; lazy again, but only one stage deep</code></pre>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A complete program: word frequency across files, one pass, transducers, no intermediate sequences.</p>
+<pre><code>(ns wordcount.core
+  &quot;Count words across files. clojure -M -m wordcount.core README.md&quot;
+  (:require [clojure.java.io :as io]
+            [clojure.string :as str]))
+
+(defn tokens
+  &quot;Seq of lower-cased word tokens from one path, or from stdin for \&quot;-\&quot;.&quot;
+  [path]
+  (-&gt;&gt; (slurp (if (= path &quot;-&quot;) *in* (io/file path)))
+       (re-seq #&quot;[\p{L}\p{N}&#x27;]+&quot;)
+       (map str/lower-case)))
+
+(def word-xf
+  &quot;Transducer: every token of every path, keeping words of 3+ characters.&quot;
+  (comp (mapcat tokens) (filter #(&lt;= 3 (count %)))))
+
+(defn tally
+  &quot;Map of word -&gt; count over all paths. One pass, no intermediate seqs.&quot;
+  [paths]
+  (transduce word-xf
+             (completing (fn [acc w] (update acc w (fnil inc 0))))
+             {}
+             paths))
+
+(defn top-n
+  &quot;The n highest-count entries, ties broken alphabetically.&quot;
+  [counts n]
+  (take n (sort-by (fn [[w c]] [(- c) w]) counts)))
+
+(defn -main
+  [&amp; args]
+  (let [paths (or (seq args) [&quot;-&quot;])]
+    (doseq [[w c] (top-n (tally paths) 20)]
+      (println (format &quot;%7d  %s&quot; c w)))))</code></pre>
+<p><code>(fn [[w c]] [(- c) w])</code> sorts on a two-element vector: count descending first, then word ascending, so the output is deterministic and two runs never disagree. <code>slurp</code> on <code>*in*</code> reads the whole of stdin, which is fine for a CLI and wrong for a stream — for that, wrap <code>(io/reader *in*)</code> and read line by line with <code>line-seq</code>.</p>
+<h3 id="a-ring-handler-the-shortest-useful-web-service">A Ring handler, the shortest useful web service</h3>
+<pre><code>(ns myapp.web
+  (:require [ring.adapter.jetty :as jetty]
+            [ring.util.response :as resp]
+            [clojure.data.json :as json]))
+
+(defn handler
+  [{:keys [uri request-method params]}]
+  (case [request-method uri]
+    [:get &quot;/health&quot;] (resp/response &quot;ok&quot;)
+    [:get &quot;/echo&quot;]   (-&gt; (resp/response (json/write-str params))
+                         (resp/content-type &quot;application/json&quot;))
+    (-&gt; (resp/response &quot;not found&quot;) (resp/status 404))))
+
+(defn -main [&amp; _]
+  (jetty/run-jetty handler {:port 3000 :join? true}))</code></pre>
+<p>The handler is a plain function of a request map, which is why Ring tests are just function calls — no server, no port, no mocking framework.</p>
+<h3 id="json-and-the-one-thing-that-bites">JSON, and the one thing that bites</h3>
+<pre><code>(require &#x27;[clojure.data.json :as json])
+
+(json/write-str {:id 1 :tags [&quot;a&quot; &quot;b&quot;]})        ;=&gt; &quot;{\&quot;id\&quot;:1,\&quot;tags\&quot;:[\&quot;a\&quot;,\&quot;b\&quot;]}&quot;
+(json/read-str &quot;{\&quot;id\&quot;:1}&quot; :key-fn keyword)    ;=&gt; {:id 1}</code></pre>
+<p>Without <code>:key-fn keyword</code> you get string keys, and then <code>(:id parsed)</code> is <code>nil</code> and the bug is invisible until something downstream cares. Set it at the boundary, once.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>clojure.test</code> is in the language; the runner is not, so you add one through an alias. Tests are plain functions with <code>is</code>:</p>
+<pre><code>(ns wordcount.core-test
+  (:require [clojure.test :refer [deftest is testing are]]
+            [wordcount.core :as wc]))
+
+(deftest tokenising
+  (testing &quot;lower-cases and splits on punctuation&quot;
+    (is (= [&quot;hello&quot; &quot;world&quot;] (wc/tokens &quot;test/fixtures/hello.txt&quot;)))))
+
+(deftest tallying
+  (is (= {&quot;the&quot; 2 &quot;cat&quot; 1} (wc/tally [&quot;test/fixtures/cat.txt&quot;]))))
+
+(deftest top-n-ordering
+  (testing &quot;count descending, then word ascending&quot;
+    (is (= [[&quot;the&quot; 3] [&quot;and&quot; 2]] (wc/top-n {&quot;and&quot; 2 &quot;the&quot; 3} 2)))))
+
+(deftest edge-cases
+  (are [in expected] (= expected (wc/tally [in]))
+    &quot;test/fixtures/empty.txt&quot; {}
+    &quot;test/fixtures/punct.txt&quot; {&quot;and&quot; 1}))</code></pre>
+<p>Run it, then wire CI around exactly that command:</p>
+<pre><code>clojure -X:test                                   # all tests on the :test alias
+clojure -X:test :nses &#x27;[wordcount.core-test]&#x27;      # one namespace
+clojure -X:test :patterns &#x27;[&quot;integration&quot;]&#x27;        # name filter
+clojure -M:test -m cognitect.test-runner -d test   # explicit directory</code></pre>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: &#x27;25&#x27; }
+      - uses: DeLaGuardo/setup-clojure@13
+        with: { cli: latest, clj-kondo: latest, cljfmt: latest }
+      - run: clojure -P -M:test
+      - run: clj-kondo --lint src test
+      - run: cljfmt check src test
+      - run: clojure -X:test</code></pre>
+<p>Two things to add once the suite is real. Property tests through <code>test.check</code> catch the <code>nil</code> and empty-collection cases hand-written examples miss. And <code>clojure.spec.alpha/instrument</code> at a trust boundary turns a bad argument into a spec explanation at the call site instead of a <code>NullPointerException</code> six frames down.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>nil</code> from a missing key</td><td>NullPointerException deep inside a <code>-&gt;</code> chain or an interop call</td><td><code>get</code> with a default, <code>some-&gt;</code>, <code>:or</code> destructuring at the boundary</td></tr><tr><td>Holding the head of a lazy seq in a loop</td><td>Heap grows until OutOfMemoryError, though each item looks small</td><td><code>doall</code> per iteration, or <code>reduce</code>/<code>into</code> with a transducer instead of <code>map</code></td></tr><tr><td>Lazy seq realised twice</td><td>Duplicate HTTP calls or SQL queries, side effects doubled</td><td>Bind to a <code>vec</code> or <code>doall</code> once and reuse the value</td></tr><tr><td>Chunked realisation of side effects</td><td>Effects happen for 32 items at a time, or not at all with <code>for</code></td><td><code>doseq</code>/<code>run!</code> for effects; keep lazy seqs pure</td></tr><tr><td>Impure <code>swap!</code> function</td><td>A counter increments twice, a log line appears twice</td><td>Keep the function pure; effects after the swap, or <code>swap-vals!</code></td></tr><tr><td>Blocking inside <code>go</code></td><td>Throughput collapses to the pool size; everything parks</td><td><code>thread</code>/<code>future</code> for blocking work, <code>&lt;!</code> only on channel ops</td></tr><tr><td><code>assoc</code> on <code>nil</code></td><td>A map is silently created, the real missing value hidden</td><td>Check the value first, or use <code>(update m k (fnil inc 0))</code> deliberately</td></tr><tr><td>Reflection in a hot loop</td><td>Milliseconds per call where microseconds are expected</td><td><code>^String</code>, <code>^long</code>, <code>^&quot;[Ljava.lang.String;&quot;</code> hints; <code>(set! *warn-on-reflection* true)</code></td></tr><tr><td><code>def</code> inside a function</td><td>Global state, races between threads, stale value after reload</td><td><code>let</code> locals; state in an atom or a component</td></tr><tr><td>Non-<code>recur</code> recursion</td><td>StackOverflowError on large input</td><td><code>recur</code>, <code>loop</code>, or <code>reduce</code></td></tr><tr><td><code>concat</code> inside a loop</td><td>Quadratic work and deeply nested lazy seqs</td><td><code>into</code> with <code>cat</code>, or <code>reduce</code>/transducers</td></tr><tr><td><code>apply concat</code> on a big collection</td><td>Slow, or an argument-list/stack blowup</td><td><code>(into [] cat coll)</code></td></tr><tr><td>Shared mutable Java object</td><td>Intermittent wrong results under load</td><td>Confine it to one thread, wrap in an <code>atom</code>, or copy at the boundary</td></tr><tr><td>Exception swallowed in a <code>future</code></td><td>Work silently never happened</td><td>Deref it, or <code>(deref f 1000 ::timeout)</code> and handle the value</td></tr><tr><td>Namespace/path mismatch</td><td><code>FileNotFoundException: Could not locate my_app/core__init.class</code></td><td><code>my-app.core</code> lives at <code>src/my_app/core.clj</code>; dashes become underscores</td></tr><tr><td>Redefining a var under a running system</td><td>Old closures keep the old function; behaviour differs per call site</td><td><code>alter-var-root</code>, or a system library (integrant/mount) that restarts components</td></tr><tr><td><code>count</code>/<code>last</code> on a lazy seq</td><td>The whole sequence is realised, often unexpectedly</td><td><code>count</code> on a collection; <code>bounded-count</code> when you only need &quot;more than n&quot;</td></tr><tr><td>Big map in one atom, hot updates</td><td><code>swap!</code> retries spin, latency spikes under contention</td><td><code>volatile!</code> for thread-local accumulation, batch the swap</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>nil</code> from a missing key</td><td><code>NullPointerException</code> deep inside a <code>-&gt;</code> chain or an interop call</td><td><code>get</code> with a default, <code>some-&gt;</code>, <code>:or</code> destructuring at the boundary</td></tr><tr><td>Holding the head of a lazy seq in a loop</td><td>Heap grows until <code>OutOfMemoryError</code>, though each item looks small</td><td><code>doall</code> per iteration, or <code>reduce</code>/<code>into</code> with a transducer instead of <code>map</code></td></tr><tr><td>Lazy seq realised twice</td><td>Duplicate HTTP calls or SQL queries, side effects doubled</td><td>Bind to a <code>vec</code> or <code>doall</code> once and reuse the value</td></tr><tr><td>Chunked realisation of side effects</td><td>Effects happen 32 items at a time, or not at all with <code>for</code></td><td><code>doseq</code>/<code>run!</code> for effects; keep lazy seqs pure</td></tr><tr><td>Impure <code>swap!</code> function</td><td>A counter increments twice, a log line appears twice</td><td>Keep the function pure; effects after the swap, or <code>swap-vals!</code></td></tr><tr><td>Blocking inside <code>go</code></td><td>Throughput collapses to the pool size; everything parks</td><td><code>thread</code>/<code>future</code> for blocking work; <code>&lt;!</code> only on channel ops</td></tr><tr><td><code>assoc</code> on <code>nil</code></td><td>A map is silently created, hiding the real missing value</td><td>Check the value first, or use <code>(update m k (fnil inc 0))</code> deliberately</td></tr><tr><td>Reflection in a hot loop</td><td>Milliseconds per call where microseconds are expected</td><td><code>^String</code>, <code>^long</code>, <code>^&quot;[Ljava.lang.String;&quot;</code>; <code>(set! *warn-on-reflection* true)</code></td></tr><tr><td><code>def</code> inside a function</td><td>Global state, races between threads, stale value after reload</td><td><code>let</code> locals; state in an atom or a component</td></tr><tr><td>Non-<code>recur</code> recursion</td><td><code>StackOverflowError</code> on large input</td><td><code>recur</code>, <code>loop</code>, or <code>reduce</code></td></tr><tr><td><code>concat</code> inside a loop</td><td>Quadratic work and deeply nested lazy seqs</td><td><code>into</code> with <code>cat</code>, or <code>reduce</code>/transducers</td></tr><tr><td>Shared mutable Java object</td><td>Intermittent wrong results under load</td><td>Confine it to one thread, wrap in an <code>atom</code>, or copy at the boundary</td></tr><tr><td>Exception swallowed in a <code>future</code></td><td>Work silently never happened</td><td>Deref it, or <code>(deref f 1000 ::timeout)</code> and handle the value</td></tr><tr><td>Namespace/path mismatch</td><td><code>FileNotFoundException: Could not locate my_app/core__init.class</code></td><td><code>my-app.core</code> lives at <code>src/my_app/core.clj</code>; dashes become underscores</td></tr><tr><td>Redefining a var under a running system</td><td>Old closures keep the old function; behaviour differs per call site</td><td><code>alter-var-root</code>, or a system library (integrant/mount) that restarts components</td></tr><tr><td><code>count</code>/<code>last</code> on a lazy seq</td><td>The whole sequence is realised, often unexpectedly</td><td><code>count</code> on a collection; <code>bounded-count</code> when you only need &quot;more than n&quot;</td></tr><tr><td>Big map in one atom, hot updates</td><td><code>swap!</code> retries spin, latency spikes under contention</td><td><code>volatile!</code> for thread-local accumulation, or batch the swap</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>The REPL is the debugger, and the loop is: get the system into the failing state once, then evaluate forms against it. <code>(require &#x27;myapp.db :reload)</code> recompiles one namespace without losing state; <code>(in-ns &#x27;myapp.db)</code> puts you in it. For values, <code>tap&gt;</code> sends anything to registered taps and Portal renders a navigable tree of the whole structure — far better than <code>println</code> for nested maps.</p>
 <pre><code>(clojure.repl/pst)                     ; stack trace of *e, the last exception
 (clojure.repl/source myapp.db/query)   ; the definition, from source metadata
 (clojure.repl/doc myapp.db/query)      ; arglists and docstring
-(tap&gt; {:req req :rows rows})           ; to Portal or any tap
+(tap&gt; {:req req :rows rows})           ; to Portal or any registered tap
 (clojure.spec.alpha/instrument)        ; validate instrumented fdefs at call time
 (set! *warn-on-reflection* true)       ; at the top of the ns, before the defns
-(require &#x27;[clj-async-profiler.core :as prof])   ; flame graphs from a live REPL</code></pre>
-<p>A Clojure stack trace is a JVM trace with <code>Caused by</code> chains, and the frames below yours are <code>clojure.lang.LazySeq</code>/<code>AFn</code> machinery — the useful frame is the first one in your namespace, and the deepest <code>Caused by</code> is usually the real exception. Lazy seqs destroy provenance: by the time a seq throws, the code that created it has returned, so the trace shows <code>LazySeq.invoke</code> rather than your function. That is why <code>doall</code> at boundaries makes traces readable.</p>
+(require &#x27;[clj-async-profiler.core :as prof])   ; flame graphs from a live REPL
+(prof/profile {})                      ; then (prof/serve-files 8080)</code></pre>
+<p>A Clojure stack trace is a JVM trace with <code>Caused by</code> chains, and the frames below yours are <code>clojure.lang.LazySeq</code> and <code>AFn</code> machinery — the useful frame is the first one in your namespace, and the deepest <code>Caused by</code> is usually the real exception. Lazy seqs destroy provenance: by the time a seq throws, the code that created it has returned, so the trace shows <code>LazySeq.invoke</code> rather than your function. That is why <code>doall</code> at boundaries makes traces readable.</p>
 <p>The three tells: <code>NullPointerException</code> at an interop call means a <code>nil</code> travelled through a <code>-&gt;</code> chain — find the first <code>get</code> that could be missing; <code>ArityException: Wrong number of args (2) passed to: myapp.db/query</code> means the call site disagrees with the definition, usually after a refactor; <code>IllegalArgumentException: Don&#x27;t know how to create ISeq from: java.lang.Long</code> means a non-collection reached a seq function, typically a map passed where its <code>:rows</code> was meant.</p>
+<p>Since 1.10 the top-level error report also names the phase — <code>:read-source</code>, <code>:macroexpansion</code>, <code>:compile-syntax-check</code>, <code>:compilation</code>, <code>:compile-files</code>, <code>:init</code>, <code>:eval</code> — which tells you whether the failure is a reader problem, a macro problem, or an ordinary runtime exception before you read a single frame.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>NullPointerException</code></td><td><code>nil</code> reached an interop call or a <code>.method</code> on a nil</td><td>Walk the <code>-&gt;</code> chain; add <code>some-&gt;</code> or a default at the boundary</td></tr><tr><td><code>ArityException: Wrong number of args (2) passed to: myapp/f</code></td><td>Call site and definition disagree</td><td>Check the arglist with <code>(doc ...)</code>; look for a stale <code>defn</code> after reload</td></tr><tr><td><code>IllegalArgumentException: Don&#x27;t know how to create ISeq from: java.lang.Long</code></td><td>A non-seq value was passed to <code>map</code>/<code>first</code>/<code>seq</code></td><td>Pass the collection, not the map that contains it</td></tr><tr><td><code>ClassCastException: class java.lang.Long cannot be cast to class clojure.lang.IFn</code></td><td>Something that is not a function is in call position, often a shadowed name</td><td>Find the local that shadows the function</td></tr><tr><td><code>CompilerException ... Unable to resolve symbol: foo</code></td><td>Typo, missing <code>require</code>, or wrong namespace</td><td><code>:require</code> it with an alias and use the alias</td></tr><tr><td><code>FileNotFoundException: Could not locate my_app/core__init.class</code></td><td>Namespace and file path disagree, or the path is not on the classpath</td><td><code>my-app.core</code> must be <code>src/my_app/core.clj</code>; check <code>:paths</code></td></tr><tr><td><code>Syntax error reading source at ... EOF while reading</code></td><td>Unbalanced parentheses, or a <code>#</code> reader form that is incomplete</td><td>Reindent the form; use structural editing</td></tr><tr><td><code>StackOverflowError</code></td><td>Deep non-<code>recur</code> recursion, or an infinite lazy seq being realised</td><td><code>recur</code>/<code>reduce</code>; <code>(take n)</code> before realising</td></tr><tr><td><code>OutOfMemoryError: GC overhead limit exceeded</code></td><td>A lazy seq is being held by its head, or a huge result is realised</td><td><code>doall</code> per iteration, stream with <code>reduce</code>, raise <code>-Xmx</code> only as a stopgap</td></tr><tr><td><code>ExceptionInfo ... {:reason ...}</code></td><td>Your own <code>ex-info</code>; the data is in <code>ex-data</code></td><td><code>(ex-data e)</code> and read the map, not the message</td></tr><tr><td><code>IllegalStateException: Attempting to call unbound fn</code></td><td>A <code>declare</code>d var was never defined, or load order is wrong</td><td>Define it, or fix the <code>require</code> order</td></tr><tr><td><code>ConcurrentModificationException</code></td><td>A Java collection was mutated while being iterated</td><td>Copy it, or use a Clojure persistent collection</td></tr><tr><td><code>IndexOutOfBoundsException</code> from <code>nth</code></td><td>The collection is shorter than assumed</td><td><code>get</code> with a default, or <code>(nth coll i nil)</code></td></tr><tr><td><code>IllegalArgumentException: No value supplied for key: :foo</code> (from <code>hash-map</code>/<code>assoc</code>)</td><td>An odd number of forms reached a map constructor</td><td>Find the missing value; usually a <code>nil</code> filtered out of an argument list</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>NullPointerException</code></td><td><code>nil</code> reached an interop call or a <code>.method</code> on a nil</td><td>Walk the <code>-&gt;</code> chain; add <code>some-&gt;</code> or a default at the boundary</td></tr><tr><td><code>ArityException: Wrong number of args (2) passed to: myapp/f</code></td><td>Call site and definition disagree</td><td>Check the arglist with <code>(doc ...)</code>; look for a stale <code>defn</code> after reload</td></tr><tr><td><code>IllegalArgumentException: Don&#x27;t know how to create ISeq from: java.lang.Long</code></td><td>A non-seq value reached <code>map</code>/<code>first</code>/<code>seq</code></td><td>Pass the collection, not the map that contains it</td></tr><tr><td><code>ClassCastException: class java.lang.Long cannot be cast to class clojure.lang.IFn</code></td><td>Something that is not a function is in call position, often a shadowed name</td><td>Find the local that shadows the function</td></tr><tr><td><code>CompilerException ... Unable to resolve symbol: foo</code></td><td>Typo, missing <code>require</code>, or wrong namespace</td><td><code>:require</code> it with an alias and use the alias</td></tr><tr><td><code>FileNotFoundException: Could not locate my_app/core__init.class</code></td><td>Namespace and file path disagree, or the path is not on the classpath</td><td><code>my-app.core</code> must be <code>src/my_app/core.clj</code>; check <code>:paths</code></td></tr><tr><td><code>Syntax error reading source at ... EOF while reading</code></td><td>Unbalanced parentheses, or an incomplete <code>#</code> reader form</td><td>Reindent the form; use structural editing</td></tr><tr><td><code>StackOverflowError</code></td><td>Deep non-<code>recur</code> recursion, or an infinite lazy seq being realised</td><td><code>recur</code>/<code>reduce</code>; <code>(take n)</code> before realising</td></tr><tr><td><code>OutOfMemoryError: GC overhead limit exceeded</code></td><td>A lazy seq is held by its head, or a huge result is realised</td><td><code>doall</code> per iteration, stream with <code>reduce</code>, raise <code>-Xmx</code> only as a stopgap</td></tr><tr><td><code>ExceptionInfo ... {:reason ...}</code></td><td>Your own <code>ex-info</code>; the data is in <code>ex-data</code></td><td><code>(ex-data e)</code> and read the map, not the message</td></tr><tr><td><code>IllegalStateException: Attempting to call unbound fn</code></td><td>A <code>declare</code>d var was never defined, or load order is wrong</td><td>Define it, or fix the <code>require</code> order</td></tr><tr><td><code>ConcurrentModificationException</code></td><td>A Java collection was mutated while being iterated</td><td>Copy it, or use a Clojure persistent collection</td></tr><tr><td><code>IndexOutOfBoundsException</code> from <code>nth</code></td><td>The collection is shorter than assumed</td><td><code>get</code> with a default, or <code>(nth coll i nil)</code></td></tr><tr><td><code>Execution error ... clojure.lang.ArityException</code> from <code>-X</code></td><td>The <code>:exec-fn</code> was called with a map the function does not accept</td><td>Make the fn take a single map, or pass <code>:exec-args</code></td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
 <p>The cost is in allocation and in crossing the JVM boundary, not in Clojure&#x27;s dispatch. Persistent updates allocate path nodes, lazy pipelines allocate a seq cell per element per stage, boxed numbers allocate on every arithmetic op, and reflection turns a field access into a lookup. Startup (about a second for the JVM plus <code>clojure.core</code>) dominates anything short-lived.</p>
-<ol><li>Measure with criterium, never <code>time</code>. JIT warm-up and dead-code elimination make a single <code>time</code> meaningless, and criterium reports the confidence interval you need to know whether a change is real.</li><li>Turn on <code>*warn-on-reflection*</code> and hint every interop call on a hot path. This is usually the largest single win in code that touches Java APIs.</li><li>Replace chained lazy seqs with transducers or <code>reduce</code> in hot paths: <code>(into [] (comp (map f) (filter g)) coll)</code> allocates no intermediate sequences.</li><li>Use <code>transient</code> for building large collections in a loop, then <code>persistent!</code> once — <code>conj</code> in a loop on a persistent vector is fine, but <code>assoc</code> in a loop on a large map is not.</li><li>Reach for primitive arrays and <code>^long</code> hints plus <code>(set! *unchecked-math* :warn-on-boxed)</code> in numeric kernels; boxed math is the difference between a tight loop and an allocation storm.</li><li>Index vectors with <code>nth</code>, not <code>first</code>/<code>rest</code> walks: <code>nth</code> on a vector is log32, on a seq it is linear.</li><li>Fix startup separately: AOT for the uberjar, <code>-XX:+UseSerialGC -Xmx</code> tuning for short-lived jobs, or Babashka for CLI scripts where a second of JVM boot is the whole runtime.</li></ol>
-<p>The wasted effort is <code>pmap</code>. It exists, it is bounded by a pool tied to the core count, and for anything that is not already a large CPU-bound collection it adds coordination cost and reorders results — people reach for it to &quot;parallelise&quot; a loop that is dominated by one slow call, where a <code>future</code> per slow call is what they wanted.</p>
+<ol><li><strong>Measure with criterium, never <code>time</code>.</strong> JIT warm-up and dead-code elimination make a single <code>time</code> meaningless, and criterium reports the confidence interval you need to know whether a change is real.</li><li><strong>Turn on <code>*warn-on-reflection*</code> and hint every interop call on a hot path.</strong> Usually the largest single win in code that touches Java APIs.</li><li><strong>Replace chained lazy seqs with transducers or <code>reduce</code></strong> in hot paths: <code>(into [] (comp (map f) (filter g)) coll)</code> allocates no intermediate sequences.</li><li><strong>Use <code>transient</code> for building large collections in a loop</strong>, then <code>persistent!</code> once. <code>conj</code> in a loop on a persistent vector is fine; <code>assoc</code> in a loop on a large map is not.</li><li><strong>Reach for primitive arrays, <code>^long</code> hints and <code>(set! *unchecked-math* :warn-on-boxed)</code></strong> in numeric kernels. Boxed math is the difference between a tight loop and an allocation storm.</li><li><strong>Index vectors with <code>nth</code></strong>, not <code>first</code>/<code>rest</code> walks: <code>nth</code> on a vector is log32, on a seq it is linear.</li><li><strong>Fix startup separately.</strong> AOT for the uberjar, <code>-XX:+UseSerialGC</code> and a small <code>-Xmx</code> for short-lived jobs, or Babashka for CLI scripts where a second of JVM boot is the whole runtime.</li></ol>
+<p>The wasted effort is <code>pmap</code>. It exists, it is bounded by a pool tied to the core count, and for anything that is not already a large CPU-bound collection it adds coordination cost and reorders results — people reach for it to &quot;parallelise&quot; a loop dominated by one slow call, where a <code>future</code> per slow call is what they wanted. The second wasted effort is raising <code>-Xmx</code> to fix an <code>OutOfMemoryError</code> caused by holding a lazy seq&#x27;s head: it buys ten more minutes at ten times the heap.</p>
 <h2 id="security">Security</h2>
-<ul><li><code>read-string</code> on untrusted input. It honours <code>*read-eval*</code>, so <code>#=(...)</code> in the payload is arbitrary code execution. Use <code>clojure.edn/read-string</code> and keep <code>*read-eval*</code> bound to false in production.</li><li><code>eval</code> of data from a request. Same class of bug with a friendlier name. Model the operation as a data DSL interpreted by your own functions; if you truly must evaluate untrusted code, do it in a separate process.</li><li>SQL built by string concatenation into <code>next.jdbc</code>/<code>clojure.java.jdbc</code>. Use <code>?</code> placeholders and a params vector, or <code>:params</code> in a map query — the driver escapes them, string building never does.</li><li>Java deserialisation of untrusted bytes. <code>ObjectInputStream</code> on attacker-controlled bytes gives gadget-chain RCE. Use EDN, JSON or Transit for anything crossing a trust boundary.</li><li>Ring session and CSRF defaults left alone. Set <code>:secure true</code>, <code>:same-site :lax</code> on the session cookie, and add <code>ring.middleware.anti-forgery</code> to any state-changing endpoint.</li><li>TLS verification disabled to make a call work. <code>:insecure? true</code> in clj-http, or a <code>TrustManager</code> that accepts everything, silently converts every outbound call into a MITM target. Fix the trust store instead.</li><li>ClojureScript DOM injection. Reagent hiccup escapes text, so <code>[:div user-input]</code> is safe and <code>:dangerouslySetInnerHTML</code> is not; sanitise HTML before it goes anywhere near it.</li><li>Secrets in logs and in <code>resources/</code>. <code>(log/info (pr-str req))</code> writes auth headers and cookies to disk. Redact at the logging boundary and read secrets from the environment.</li></ul>
+<ul><li><strong><code>read-string</code> on untrusted input.</strong> It honours <code>*read-eval*</code>, so <code>#=(...)</code> in the payload is arbitrary code execution. Use <code>clojure.edn/read-string</code> and keep <code>*read-eval*</code> bound to false in production.</li><li><strong><code>eval</code> of data from a request.</strong> Same class of bug with a friendlier name. Model the operation as a data DSL interpreted by your own functions; if you truly must evaluate untrusted code, do it in a separate process.</li><li><strong>SQL built by string concatenation into <code>next.jdbc</code>.</strong> Use <code>?</code> placeholders and a params vector, or <code>:params</code> in a map query — the driver escapes them, string building never does.</li><li><strong>Java deserialisation of untrusted bytes.</strong> <code>ObjectInputStream</code> on attacker-controlled bytes gives gadget-chain RCE. Use EDN, JSON or Transit for anything crossing a trust boundary.</li><li><strong>Ring session and CSRF defaults left alone.</strong> Set <code>:secure true</code> and <code>:same-site :lax</code> on the session cookie, and add <code>ring.middleware.anti-forgery</code> to any state-changing endpoint.</li><li><strong>TLS verification disabled to make a call work.</strong> <code>:insecure? true</code> in clj-http, or a <code>TrustManager</code> that accepts everything, converts every outbound call into a MITM target. Fix the trust store instead.</li><li><strong>ClojureScript DOM injection.</strong> Reagent hiccup escapes text, so <code>[:div user-input]</code> is safe and <code>:dangerouslySetInnerHTML</code> is not; sanitise HTML before it goes anywhere near it.</li><li><strong>Secrets in logs and in <code>resources/</code>.</strong> <code>(log/info (pr-str req))</code> writes auth headers and cookies to disk. Redact at the logging boundary and read secrets from the environment.</li></ul>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>The JVM is the FFI. Everything you would reach for a C library to do has a Java implementation, and when it does not, you call it through JNI or Panama — from Java, not from Clojure.</p>
+<pre><code>;; Call a Java method. The hint removes reflection; the interop form is a macro.
+(let [sb ^StringBuilder (StringBuilder.)]
+  (.append sb &quot;hello&quot;)
+  (.append sb &quot; world&quot;)
+  (.toString sb))                     ;=&gt; &quot;hello world&quot;
+
+;; Static call and a constant.
+(Math/pow 2 10)                       ;=&gt; 1024.0
+Math/PI                               ;=&gt; 3.141592653589793
+
+;; Import once at the top of the ns, then use the short name.
+(import &#x27;[java.time Instant Duration])
+(Instant/now)
+(Duration/ofSeconds 30)</code></pre>
+<p>Implementing a Java interface without a class is what <code>reify</code> and <code>proxy</code> are for, and the difference matters: <code>reify</code> is compiled, fast and cannot be changed after compilation; <code>proxy</code> is dynamic and slower but works for classes as well as interfaces.</p>
+<pre><code>(def closeable
+  (reify java.lang.AutoCloseable
+    (close [_] (println &quot;closed&quot;))))
+
+(with-open [c closeable] :body)       ; prints &quot;closed&quot; on exit</code></pre>
+<p><code>gen-class</code> is the other direction — a real JVM class with a <code>main</code>, needed only when a framework requires a class name. It needs AOT, so it belongs in the uberjar build, not in the REPL:</p>
+<pre><code>(ns myapp.Main
+  (:gen-class :main true))
+
+(defn -main [&amp; args] ...)</code></pre>
+<p>For native libraries, prefer an existing binding (<code>clojure-jna</code>, <code>dtype-next</code>, <code>tech.ml.dataset</code> for the columnar stack) over hand-written JNI. When you do write one, remember the boundary is where Clojure&#x27;s laziness meets Java&#x27;s eagerness: never hand a lazy seq to a Java API that iterates twice.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li><strong>Startup time is a hard floor.</strong> A JVM plus <code>clojure.core</code> is roughly a second before your first line runs. Serverless, CLI tools and short batch jobs pay it every invocation. Answers, in order of intrusiveness: <code>:direct-linking</code> in the uberjar, AOT compilation, a CDS/AppCDS archive, or Babashka if the program is a script.</li><li><strong>Nothing is checked until it runs.</strong> A renamed key, a wrong arity in an unexercised branch, a <code>nil</code> in a rarely hit path — all of it is a production exception. The mitigation is not a type system bolted on, it is a test suite that covers <code>nil</code>, empty collections and one error case per public function, plus spec or Malli at the trust boundaries.</li><li><strong>The stack trace tells you about the seq, not the code.</strong> Lazy pipelines lose provenance. <code>doall</code> at boundaries and transducers in hot paths are as much a debugging decision as a performance one.</li><li><strong>Var indirection.</strong> Every <code>defn</code> call goes through a var unless you use <code>:direct-linking</code>, which is why production can be measurably faster than the REPL. The trade is that redefinition no longer takes effect.</li><li><strong>Memory is a function of what you hold.</strong> A 10 GB file is fine streamed with <code>line-seq</code> and fatal <code>slurp</code>ed. The <code>OutOfMemoryError</code> is almost always a retained head, not an undersized heap.</li><li><strong>Dependency conflict resolution is &quot;newest wins&quot;.</strong> tools.deps picks the newest version of each lib across the tree, and when that is wrong you need <code>:override-deps</code> or <code>:exclusions</code> — a Maven problem wearing a Clojure hat.</li><li><strong>The <code>go</code> pool is not a thread pool.</strong> A single blocking call inside a <code>go</code> block parks a thread that a thousand others needed. Audit <code>go</code> blocks for IO the way you would audit a lock.</li><li><strong>Team onboarding is the real cost.</strong> Macros mean the language you read is not the language the compiler sees; that is a strength and a hiring constraint. Budget for it.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>No <code>nil</code> propagates silently: defaults and <code>:or</code> destructuring sit at the boundary, not scattered through the middle.</li><li>Every lazy seq that escapes its scope is realised (<code>doall</code>/<code>vec</code>), and no loop holds the head of a seq it consumes.</li><li>Side effects are in <code>doseq</code>/<code>run!</code>, not in <code>map</code>/<code>for</code>/<code>filter</code>.</li><li><code>swap!</code> functions are pure; state lives in atoms/refs and is passed explicitly rather than in a rebindable <code>def</code>.</li><li>No blocking call inside a <code>go</code> block; blocking work is on <code>thread</code>, <code>future</code> or a named executor.</li><li><code>*warn-on-reflection*</code> is on for the namespace and there are no reflection warnings on hot paths.</li><li><code>clj-kondo --lint</code> and <code>cljfmt check</code> are clean, and both run in CI.</li><li>Namespace names match paths, and <code>dev/</code>/<code>test/</code> are on aliases rather than <code>:paths</code>.</li><li><code>clojure.edn/read-string</code>, not <code>read-string</code>, wherever data comes from outside.</li><li>Public functions at a trust boundary have a spec or Malli schema, and it is instrumented in tests.</li><li>Every <code>future</code>/<code>promise</code> is dereferenced somewhere, with a timeout and an error path.</li><li>Tests cover <code>nil</code>, empty collections and one error case per public function.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://clojure.org/reference/documentation">https://clojure.org/reference/documentation</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<p>These are primary documentation and release entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee or security behaviour, check the exact version used by the target project and record the version and date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
+<ul><li><a href="https://clojure.org/releases/downloads">Clojure downloads and current release versions</a></li><li><a href="https://clojure.org/reference/documentation">Clojure reference documentation</a></li><li><a href="https://clojure.org/reference/deps_edn">deps.edn Reference</a></li><li><a href="https://clojure.org/guides/tools_build">tools.build Guide</a></li><li><a href="https://clojure.org/reference/transducers">Transducers</a></li><li><a href="https://github.com/clojure/clojure/blob/master/changes.md">Clojure changelog and release notes</a></li><li><a href="https://clojure.org/reference/clojure_cli">tools.deps and the Clojure CLI</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="cpp.html">← C++</a><a class="next" href="cobol.html">COBOL →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="cpp.html">← C++</a><a class="next" href="cobol.html">COBOL →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

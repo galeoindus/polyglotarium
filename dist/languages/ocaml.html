@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCaml · Polyglotarium</title>
-<meta name="description" content="OCaml reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="OCaml reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="OCaml · Polyglotarium">
-<meta property="og:description" content="OCaml reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="OCaml reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,37 +33,119 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>OCaml</span></nav>
   <h1>OCaml</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/ocaml.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ocaml.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/ocaml.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ocaml.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, strict, functional-first with full inference; nominal module system with signatures and functors; variants + GADTs; objects exist but are rarely the answer</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code via <code>ocamlopt</code> (or bytecode via <code>ocamlc</code>); OCaml 5 multicore runtime — per-domain minor heaps, shared concurrent-marked major heap</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>opam 2.5 for packages and compiler switches; dune 3.x for builds, tests and docs</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Alcotest or OUnit2 under <code>dune test</code>; <code>ppx_inline_test</code> for in-file tests; QCheck for properties</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No separate linter — the compiler&#x27;s warning set is the linter (<code>-w</code>), surfaced by Merlin/ocaml-lsp in the editor</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>ocamlformat</code>, driven by <code>dune fmt</code> / <code>dune build @fmt</code>, configured in <code>.ocamlformat</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>ocamldebug</code> on bytecode (needs <code>(modes byte)</code>); gdb/lldb on native builds with <code>-g</code>; <code>OCAMLRUNPARAM=b</code> for backtraces</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf record -g</code> on native binaries; <code>memtrace</code> for allocation; <code>landmarks</code> for source-level spans; <code>statmemprof</code> for sampling</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, strict, functional-first with whole-program inference; nominal module system with signatures and functors; variants and GADTs; objects exist but are rarely the answer</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code via <code>ocamlopt</code> or bytecode via <code>ocamlc</code>; OCaml 5 multicore runtime with per-domain minor heaps and a shared, concurrently marked heap</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>opam 2.x for packages and compiler switches; dune 3.x for builds, tests, docs and formatting</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Alcotest or OUnit2 under <code>dune test</code>; <code>ppx_inline_test</code> for in-file tests; QCheck for properties; cram for CLI transcripts</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No separate linter: the compiler&#x27;s warning set is the linter (<code>-w</code>), surfaced by Merlin and ocaml-lsp</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>ocamlformat</code>, driven by <code>dune fmt</code> or <code>dune build @fmt</code>, configured in <code>.ocamlformat</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>ocamldebug</code> on bytecode (needs a byte mode); gdb or lldb on native builds with <code>-g</code>; <code>OCAMLRUNPARAM=b</code> for backtraces</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf record -g</code> on native binaries; <code>memtrace</code> for allocation by call site; <code>landmarks</code> for source-level spans; <code>Gc.Memprof</code> for sampling</p></strong></div><div class="poster-cell"><span>Compiler flags that matter</span><strong><p><code>-O3</code> and <code>-unbox-closures</code> only on a flambda switch; <code>-g</code> for backtraces; <code>-unsafe</code> and <code>-noassert</code> are the two that remove checks</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>A major every 6 to 12 months: 5.0 (Dec 2022), 5.2 (May 2024), 5.3 (Jan 2025), 5.4 (2025), 5.5.0 (19 June 2026), 5.5.2 (23 Oct 2026) with security fixes. Check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>The OCaml compiler itself, Rocq/Coq and Frama-C, Meta&#x27;s Flow and Infer, Jane Street&#x27;s trading stack, Tezos, MirageOS unikernels, and much compiler-adjacent tooling</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>OCaml is a strict, statically typed language with whole-program type inference, so types are almost never written down, yet nothing is dynamically checked. Its distinguishing feature is the module system: a <code>.mli</code> file is a real signature, functors are parameterised modules, and the compiler enforces the abstraction boundary rather than convention. Values are immutable by default, allocation is cheap and implicit, and the GC is two-tier: a small copying minor heap for young values and a shared major heap for the rest. Errors come in two flavours — <code>result</code>/<code>option</code> for expected failure and exceptions for the unexpected — and there is no null. OCaml 5 added real parallelism: <code>Domain.spawn</code> runs on separate cores with no global lock, and effect handlers give one-shot continuations, which is what makes the Lwt/Async/Eio concurrency libraries possible. Compilation is whole-module and fast enough to feel interactive, with a <code>.cmi</code> interface file per module that the build system uses to decide what must be recompiled, and it is used today where correctness and speed both matter: the OCaml compiler itself, Coq/Rocq and Frama-C, Meta&#x27;s Flow and Infer, Jane Street&#x27;s entire trading stack, Tezos, and MirageOS unikernels.</p>
+<p>OCaml is strict, statically typed and infers almost everything, so types are rarely written down while nothing is dynamically checked. The distinguishing feature is the module system: a <code>.mli</code> is a real signature, functors are parameterised modules, and the compiler enforces the abstraction boundary rather than convention.</p>
+<p>Values are immutable by default and allocation is cheap and implicit. The GC is two-tier: a small copying minor heap for young values, and a major heap with incremental marking, which since 5.0 is shared across domains with concurrent marking slices. Errors come in two flavours, <code>result</code>/<code>option</code> for expected failure and exceptions for the unexpected, and there is no null.</p>
+<p>OCaml 5 added real parallelism: <code>Domain.spawn</code> runs on separate cores with no global runtime lock, <code>Atomic</code>, <code>Mutex</code>, <code>Condition</code> and <code>Semaphore</code> come with the runtime, and effect handlers give one-shot continuations, which is what makes the Lwt, Async and Eio concurrency libraries possible. The 5.x line has kept moving on the two axes that matter here: the runtime (compaction came back in 5.2, statistical memory profiling returned, the MSVC port was restored in 5.3, the compiler became relocatable in 5.5) and the type system (labelled tuples and immutable arrays in 5.4, module-dependent functions and polymorphic function arguments in 5.5).</p>
+<p>Compilation is per-module and fast enough to feel interactive: a <code>.cmi</code> interface file per module lets the build system decide what must be recompiled, and dune computes that graph from the <code>dune</code> stanzas rather than from a Makefile.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete program, no libraries beyond the stdlib:</p>
+<pre><code>(* bin/main.ml *)
+let read_file path =
+  let ic = open_in_bin path in
+  Fun.protect
+    ~finally:(fun () -&gt; close_in_noerr ic)
+    (fun () -&gt; really_input_string ic (in_channel_length ic))
+
+let is_sep = function
+  | &#x27; &#x27; | &#x27;\t&#x27; | &#x27;\n&#x27; | &#x27;\r&#x27; -&gt; true
+  | _ -&gt; false
+
+let words text =
+  let buf = Buffer.create 256 in
+  let acc = ref [] in
+  let flush () =
+    if Buffer.length buf &gt; 0 then begin
+      acc := String.lowercase_ascii (Buffer.contents buf) :: !acc;
+      Buffer.clear buf
+    end
+  in
+  String.iter (fun c -&gt; if is_sep c then flush () else Buffer.add_char buf c) text;
+  flush ();
+  List.rev !acc
+
+let () =
+  if Array.length Sys.argv &lt; 2 then begin
+    prerr_endline &quot;usage: wordcount &lt;file&gt;&quot;;
+    exit 64
+  end;
+  let counts = Hashtbl.create 1024 in
+  List.iter
+    (fun w -&gt;
+      let n = Option.value ~default:0 (Hashtbl.find_opt counts w) in
+      Hashtbl.replace counts w (n + 1))
+    (words (read_file Sys.argv.(1)));
+  Hashtbl.fold (fun k v acc -&gt; (v, k) :: acc) counts []
+  |&gt; List.sort (fun (v1, k1) (v2, k2) -&gt;
+         match compare v2 v1 with 0 -&gt; compare k1 k2 | c -&gt; c)
+  |&gt; List.filteri (fun i _ -&gt; i &lt; 20)
+  |&gt; List.iter (fun (v, k) -&gt; Printf.printf &quot;%d\t%s\n&quot; v k)</code></pre>
+<p>The pieces worth naming, because they are where OCaml differs from a Python or Java reader&#x27;s expectations:</p>
+<ul><li><code>let () = ...</code> is the entry point. There is no <code>main</code>, and a module is a sequence of definitions rather than a script.</li><li><code>Fun.protect ~finally</code> is the cleanup primitive; <code>try ... with e -&gt; close (); raise e</code> loses the original backtrace.</li><li><code>ref</code> plus <code>Buffer</code> is the loop-with-accumulator idiom when a fold would be unreadable. Both stay inside one function and neither escapes.</li><li><code>Option.value ~default</code> and <code>Hashtbl.find_opt</code> replace the partial <code>Hashtbl.find</code>, which raises <code>Not_found</code>, and <code>List.filteri</code> is the readable way to take the first n.</li></ul>
+<p>Types, variants and records in one screen:</p>
+<pre><code>type role = Admin | Editor | Viewer
+
+type user = {
+  id : int;
+  name : string;
+  role : role;
+  email : string option;
+}
+
+let describe u =
+  match u.role with
+  | Admin -&gt; Printf.sprintf &quot;%s (admin)&quot; u.name
+  | Editor | Viewer -&gt; u.name
+
+(* a variant that carries data, and a GADT where the type index earns its keep *)
+type _ expr =
+  | Int : int -&gt; int expr
+  | Bool : bool -&gt; bool expr
+  | If : bool expr * &#x27;a expr * &#x27;a expr -&gt; &#x27;a expr
+
+let rec eval : type a. a expr -&gt; a = function
+  | Int n -&gt; n
+  | Bool b -&gt; b
+  | If (c, t, e) -&gt; if eval c then eval t else eval e</code></pre>
+<p>Records need type-directed disambiguation: <code>{ id = 1; name = &quot;a&quot;; role = Admin; email = None }</code> is only accepted when the expected type is known, which is why the annotation <code>let u : user = ...</code> appears in real code. GADTs are how you write an interpreter that is type-safe by construction; <code>eval</code> above cannot return the wrong type because the index enforces it.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myproj/
-  dune-project              (lang dune 3.x) — the root marker; defines the project name and opam generation
-  myproj.opam               package metadata; generated by dune when (generate_opam_files true)
-  bin/dune                  (executable (name main) (libraries myproj)) — the stanza, not a Makefile
+  dune-project              (lang dune 3.x) -- the root marker; defines the project and opam generation
+  myproj.opam               package metadata; generated when (generate_opam_files true)
+  bin/dune                  (executable (name main) (libraries myproj)) -- the stanza, not a Makefile
   bin/main.ml               entry point: let () = Myproj.run ()
-  lib/dune                  (library (name myproj) (libraries ...)) — dependencies live here
+  lib/dune                  (library (name myproj) (libraries ...)) -- dependencies live here
   lib/myproj.ml             module Myproj; the file name is the module name, capitalised
   lib/myproj.mli            the published interface; everything absent from it is private
-  lib/myproj/core.ml        submodule Myproj.Core; the file path is the module path
+  lib/core.ml               submodule Myproj.Core; the file path is the module path
   test/dune                 (test (name test_myproj) (libraries myproj alcotest))
   test/test_myproj.ml       the test binary&#x27;s entry point
-  .ocamlformat              version + profile; without it `dune fmt` refuses to run
+  .ocamlformat              version and profile; without it dune fmt refuses to run
   myproj.opam.locked        opam lock file for reproducible installs, if you use one
-  _build/                   dune&#x27;s output tree — never edit, always git-ignore</code></pre>
-<p>Where beginners go wrong: creating a second <code>dune-project</code> in a subdirectory, which makes that directory a separate root so the parent&#x27;s modules become invisible; forgetting <code>(libraries foo)</code> in the <code>dune</code> stanza, which surfaces as <code>Unbound module Foo</code> rather than &quot;missing dependency&quot;; and writing an <code>.mli</code> that omits a function the tests need, which turns a working implementation into a <code>Signature mismatch</code> at link time. A fourth, subtler one: putting <code>.ml</code> files directly at the repository root, where no stanza claims them, so they silently never compile.</p>
+  _build/                   dune&#x27;s output tree -- never edit, always git-ignore</code></pre>
+<p>Where people go wrong: a second <code>dune-project</code> in a subdirectory, which makes that directory a separate root so the parent&#x27;s modules become invisible; a missing <code>(libraries foo)</code> in the stanza, which surfaces as <code>Unbound module Foo</code> rather than &quot;missing dependency&quot;; an <code>.mli</code> that omits a function the tests need, turning a working implementation into <code>Signature mismatch</code> at link time; and <code>.ml</code> files at the repository root where no stanza claims them, so they silently never compile.</p>
+<p>A library stanza that carries the project&#x27;s real policy:</p>
+<pre><code>(library
+ (name myproj)
+ (libraries unix yojson)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70))
+ (preprocess (pps ppx_deriving.show)))</code></pre>
+<p><code>(flags ...)</code> is where the warning policy lives, not your shell: <code>+a</code> enables everything, the <code>-</code> list disables the noisy ones, and replacing <code>+</code> with <code>@</code> promotes every remaining warning to an error. On an existing tree start with <code>+</code>, fix, then flip to <code>@</code> in CI.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># toolchain and packages
 opam init -y
-opam switch create myproj 5.5.2
+opam switch create myproj 5.5.2      # or: opam switch create . 5.5.2 --deps-only
 eval $(opam env)
 opam install -y dune ocamlformat utop alcotest
+opam list --installed --short        # what this switch actually has
 
 # create a project
-dune init proj myproj          # bin/, lib/, test/ skeleton with dune files
+dune init proj myproj                # bin/, lib/, test/ skeleton with dune files
 cd myproj
 opam install . --deps-only -y
 
@@ -71,75 +154,228 @@ dune build
 dune build --display short
 dune exec myproj -- --flag value
 dune exec --profile release myproj -- --flag value
-dune exec -- ./bin/main.exe
-dune test                      # alias for dune runtest
-dune runtest --force           # rerun even if nothing changed
-dune utop lib                  # REPL with the library loaded
-dune clean</code></pre>
-<p>Package management beyond the basics: <code>opam update</code> refreshes the repository index, <code>opam list --installed --short</code> shows what this switch actually has (the usual cause of a build that works for you), <code>opam pin add myproj .</code> installs the working copy so other projects see it, and <code>opam lint</code> checks the <code>.opam</code> metadata before publishing.</p>
-<pre><code># quality gates
+dune test                            # alias for dune runtest
+dune runtest --force                 # rerun even if nothing changed
+dune utop lib                        # REPL with the library loaded
+dune clean
+
+# quality gates
 dune build @all
-dune fmt                       # ocamlformat, promotes changes in place
-dune build @fmt                # check only; fails if a file is unformatted
-dune build 2&gt;&amp;1 | grep -c Warning   # count warnings you are about to ignore
+dune fmt                             # ocamlformat, promotes changes in place
+dune build @fmt                      # check only; fails if a file is unformatted
+dune build @check                    # type-check everything, build no executables
 
 # release and packaging
 dune build --profile release
 dune build @install &amp;&amp; opam install .
-dune build @doc                # odoc HTML under _build/default/_doc
-dune describe                  # what dune thinks the project contains
+dune build @doc                      # odoc HTML under _build/default/_doc
+dune describe                        # what dune thinks the project contains
+opam lint                            # metadata check before publishing
 
 # debug and profile
-OCAMLRUNPARAM=b dune exec myproj            # exception backtraces (needs -g, on in dev profile)
-ocamldebug _build/default/bin/main.bc       # bytecode only; add (modes byte) to the stanza
+OCAMLRUNPARAM=b dune exec myproj             # exception backtraces (needs -g, on in dev profile)
+OCAMLRUNPARAM=b,v=0x400 dune exec myproj     # also log major-GC events
+ocamldebug _build/default/bin/main.bc        # bytecode only; add (modes byte) to the stanza
 perf record -g ./_build/default/bin/main.exe &amp;&amp; perf report</code></pre>
-<p>Warning policy lives in each <code>dune</code> file, not in your shell: <code>(flags (:standard -w +a-4-9-40-41-42-44-45-70))</code> enables everything except the noisy ones, and replacing <code>+</code> with <code>@</code> (<code>-w @a-4-9-...</code>) promotes every remaining warning to an error. On an existing tree, start with <code>+</code>, fix, then flip to <code>@</code> in CI.</p>
+<p>opam beyond the basics: <code>opam update</code> refreshes the repository index, <code>opam pin add myproj .</code> installs the working copy so other projects see it, <code>opam lock</code> writes a <code>.opam.locked</code> for reproducible installs, <code>opam switch list</code> shows which compiler each directory resolves to, and <code>eval $(opam env)</code> is the fix for &quot;it builds in one terminal and not the other&quot; nine times out of ten.</p>
+<p>dune&#x27;s aliases are the vocabulary to learn: <code>@all</code> (everything), <code>@runtest</code> (tests), <code>@fmt</code> (formatting check), <code>@check</code> (types only), <code>@install</code> (what opam installs), <code>@doc</code> (odoc), <code>@lint</code>, <code>@unused-libs</code>. Newer dune also has its own package management (<code>dune pkg lock</code>, a <code>dune-workspace</code> lock directory), which removes opam from the build path; check the dune documentation for the state of it in your version before adopting.</p>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A module with an interface, which is the unit of design in OCaml:</p>
+<pre><code>(* lib/store.mli *)
+module type KEY = sig
+  type t
+  val compare : t -&gt; t -&gt; int
+end
+
+module Make (K : KEY) : sig
+  type key = K.t
+  type &#x27;a t
+  val create : unit -&gt; &#x27;a t
+  val get : &#x27;a t -&gt; key -&gt; &#x27;a option
+  val set : &#x27;a t -&gt; key -&gt; &#x27;a -&gt; unit
+end</code></pre>
+<pre><code>(* lib/store.ml *)
+module type KEY = sig
+  type t
+  val compare : t -&gt; t -&gt; int
+end
+
+module Make (K : KEY) = struct
+  module M = Map.Make (K)
+  type key = K.t
+  type &#x27;a t = { mutable map : &#x27;a M.t }
+
+  let create () = { map = M.empty }
+  let get t k = M.find_opt k t.map
+  let set t k v = t.map &lt;- M.add k v t.map
+end</code></pre>
+<p>The <code>.mli</code> is the contract: <code>&#x27;a t</code> is abstract, so a caller cannot reach into the map, and you can replace <code>Map</code> with a hash table without touching a single caller. That is the whole value proposition of the module system, and it only works if you write the <code>.mli</code>.</p>
+<p>Reading a file and parsing JSON, the task most tools start with:</p>
+<pre><code>let load_config path =
+  let json = Yojson.Safe.from_file path in
+  let open Yojson.Safe.Util in
+  let name = json |&gt; member &quot;name&quot; |&gt; to_string_option |&gt; Option.value ~default:&quot;unnamed&quot; in
+  let port = json |&gt; member &quot;port&quot; |&gt; to_int_option |&gt; Option.value ~default:8080 in
+  if port &lt; 1 || port &gt; 65535 then Error (`Msg (Printf.sprintf &quot;port out of range: %d&quot; port))
+  else Ok (name, port)</code></pre>
+<p><code>to_string_option</code> and friends are the non-raising accessors; <code>to_string</code> raises <code>Type_error</code> and belongs only where the schema is already proven. Returning <code>(&#x27;a, [&gt; </code>Msg of string ]) result` is the convention that composes with the rest of the ecosystem.</p>
+<p>A test, with Alcotest:</p>
+<pre><code>(* test/test_store.ml *)
+open Store
+
+module IntKey = struct
+  type t = int
+  let compare = Int.compare
+end
+
+module S = Make (IntKey)
+
+let test_empty () =
+  let s = S.create () in
+  Alcotest.(check (option int)) &quot;empty store&quot; None (S.get s 1)
+
+let test_roundtrip () =
+  let s = S.create () in
+  S.set s 1 &quot;one&quot;;
+  Alcotest.(check (option string)) &quot;after set&quot; (Some &quot;one&quot;) (S.get s 1)
+
+let () =
+  Alcotest.run &quot;store&quot;
+    [ ( &quot;store&quot;,
+        [ Alcotest.test_case &quot;empty&quot; `Quick test_empty;
+          Alcotest.test_case &quot;roundtrip&quot; `Quick test_roundtrip ] ) ]</code></pre>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Write the <code>.mli</code>. It is the design document and the enforcement mechanism: everything not listed is private, so refactoring inside a module cannot break a caller.</li><li>Tail recursion with an accumulator for anything that can be long, and annotate the call: <code>loop (i + 1) acc [@tailcall]</code> turns &quot;did the optimiser keep this a tail call&quot; into a compile-time check.</li><li><code>=</code> is structural equality and <code>==</code> is physical identity. Use <code>=</code> on values and never <code>==</code>; note that <code>=</code>/<code>compare</code> are polymorphic and will raise <code>Invalid_argument &quot;compare: functional value&quot;</code> on closures and can loop on cyclic data.</li><li><code>result</code> for expected failure (<code>(&#x27;a, &#x27;b) result</code>), exceptions for programmer error and IO. Never let an exception cross an Lwt/Async boundary without converting it — a <code>raise</code> inside a promise becomes a silent deadlock or an unhandled rejection.</li><li><code>Option.value ~default</code>, <code>Option.map</code>, <code>Result.bind</code> for one-liners; <code>match</code> when the two branches build different shapes. Avoid <code>Option.get</code> and <code>List.hd</code> entirely.</li><li>Immutable by default; <code>ref</code> confined to a loop body or a module&#x27;s private state. Module-level mutable state breaks test isolation and any parallel test runner.</li><li><code>Buffer</code> for string building, <code>Bytes</code> for in-place mutation, <code>Array</code> for indexed access, <code>Hashtbl.create n</code> with a size hint when you know the cardinality.</li><li><code>open</code> only in a narrow scope. <code>open List</code> at the top of a file silently shadows <code>Stdlib</code> functions and makes every later <code>map</code> ambiguous to the reader.</li><li>Hide representation with <code>type t = private ...</code> in the <code>.mli</code> plus a smart constructor, so an invariant can be checked once and then assumed everywhere.</li><li>Label arguments when two parameters have the same type: <code>~src ~dst</code> makes the swapped-argument bug a compile error instead of a runtime one.</li><li><code>[@@deriving show, eq, ord]</code> (ppx_deriving) for debugging output and tests, but hand-write <code>equal</code> and comparators on hot paths — the derived versions use polymorphic compare.</li><li><code>Fun.protect ~finally</code> for cleanup instead of <code>try ... with e -&gt; close (); raise e</code>, which loses the original backtrace.</li></ul>
+<ul><li>Write the <code>.mli</code>. It is the design document and the enforcement mechanism: everything not listed is private, so refactoring inside a module cannot break a caller.</li><li>Tail recursion with an accumulator for anything that can be long, and annotate it: <code>loop (i + 1) acc [@tailcall]</code> turns &quot;did the optimiser keep this a tail call&quot; into a compile-time check.</li><li><code>=</code> is structural equality, <code>==</code> is physical identity. Use <code>=</code> on values and never <code>==</code>; note that <code>=</code> and <code>compare</code> are polymorphic, raise <code>Invalid_argument &quot;compare: functional value&quot;</code> on closures, and can loop forever on cyclic data.</li><li><code>result</code> for expected failure, exceptions for programmer error and IO. Never let an exception cross a Lwt or Async boundary without converting it: a <code>raise</code> inside a promise becomes a silent deadlock or an unhandled rejection.</li><li><code>Option.value ~default</code>, <code>Option.map</code>, <code>Result.bind</code> for one-liners; <code>match</code> when the branches build different shapes. Avoid <code>Option.get</code>, <code>List.hd</code> and <code>List.nth</code> entirely.</li><li>Immutable by default, with <code>ref</code> confined to a loop body or a module&#x27;s private state. Module-level mutable state breaks test isolation and any parallel test runner.</li><li><code>Buffer</code> for string building, <code>Bytes</code> for in-place mutation, <code>Array</code> for indexed access, <code>Hashtbl.create n</code> with a size hint when the cardinality is known.</li><li>Hide representation with <code>type t = private ...</code> in the <code>.mli</code> plus a smart constructor, so an invariant is checked once and assumed everywhere.</li><li>Label arguments when two parameters share a type: <code>~src ~dst</code> makes the swapped-argument bug a compile error.</li><li><code>[@@deriving show, eq, ord]</code> for debugging output and tests, but hand-write <code>equal</code> and comparators on hot paths: the derived versions use polymorphic compare.</li><li><code>Fun.protect ~finally</code> for cleanup, <code>Domain.DLS</code> for per-domain state rather than a global <code>ref</code>, and <code>List.fold_left</code> (or <code>List.rev_map</code> then <code>List.rev</code>) instead of a hand-written non-tail <code>map</code>.</li></ul>
+<p>The before/after that shows up most in review:</p>
+<pre><code>(* before: non-tail, quadratic append, partial match *)
+let rec names users =
+  match users with
+  | [] -&gt; []
+  | u :: rest -&gt; u.name :: names rest
+
+let all_names lists = List.fold_left (fun acc l -&gt; acc @ names l) [] lists
+
+(* after: tail-recursive, linear, total *)
+let names users = List.rev_map (fun u -&gt; u.name) users |&gt; List.rev
+
+let all_names lists = List.concat_map names lists</code></pre>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Non-exhaustive match</td><td><code>Fatal error: exception Match_failure (&quot;lib/x.ml&quot;, 42, 9)</code> in production</td><td>warning 8 is on by default — keep it fatal; add the arm, or make the type unrepresentable</td></tr><tr><td>Partial functions (<code>List.hd</code>, <code>Option.get</code>, <code>List.nth</code>)</td><td><code>Invalid_argument &quot;Option.get&quot;</code> / <code>&quot;hd&quot;</code></td><td>pattern match, <code>Option.value ~default</code>, <code>List.nth_opt</code></td></tr><tr><td>Non-tail recursion on a long list</td><td>immediate <code>Stack_overflow</code> with no other output</td><td>accumulator + <code>[@tailcall]</code>, or <code>List.fold_left</code></td></tr><tr><td><code>^</code> or <code>@</code> inside a loop</td><td>O(n²); fine on test data, minutes on real data</td><td><code>Buffer</code>, <code>String.concat</code>, build reversed then <code>List.rev</code></td></tr><tr><td><code>==</code> used on values</td><td>silently always-false comparisons on immutable data, wrong branches</td><td><code>=</code> for structure, <code>==</code> only to test physical sharing</td></tr><tr><td>Mutable record fields shared after a &quot;copy&quot;</td><td>two structures change together; tests pass alone, fail together</td><td><code>{ r with field = v }</code> is shallow — deep-copy mutable substructure or keep records immutable</td></tr><tr><td><code>Hashtbl</code> keyed by a mutable value</td><td>lookups start failing after mutation (the hash changed)</td><td>key on immutable data, or rehash on mutation</td></tr><tr><td>Polymorphic compare on closures or cycles</td><td><code>Invalid_argument &quot;compare: functional value&quot;</code> or an infinite loop</td><td>explicit comparator functions; never <code>compare</code> a type containing functions</td></tr><tr><td><code>int</code> overflow</td><td>silent wraparound at 2^62 (63-bit ints), negative sizes</td><td><code>Int64</code>/<code>Zarith</code> for large or external numbers; check before multiplying</td></tr><tr><td><code>float</code>/<code>int</code> operator mixing</td><td><code>This expression has type int but an expression was expected of type float</code></td><td><code>float_of_int</code>, and the float operators <code>+.</code>, <code>*.</code>, <code>/.</code></td></tr><tr><td><code>.mli</code> out of sync with <code>.ml</code></td><td><code>Signature mismatch: ... is not included</code> or a caller cannot see a new function</td><td>update the interface in the same commit as the implementation</td></tr><tr><td>Stale build artifacts after a dependency bump</td><td><code>inconsistent assumptions over interface X</code></td><td><code>dune clean</code> and rebuild; pin versions in the <code>.opam</code> file</td></tr><tr><td><code>Lazy.force</code> in a data structure</td><td>the exception surfaces at first traversal, not at construction</td><td>force at the boundary, or drop <code>Lazy</code> and be explicit</td></tr><tr><td>Module-level <code>ref</code> for caches</td><td>tests interfere; memory never released</td><td>move state into an explicit handle passed down, or a <code>Hashtbl</code> owned by one component</td></tr><tr><td><code>open</code> shadowing <code>Stdlib</code></td><td>a function behaves differently than its name suggests</td><td>qualify (<code>List.map</code>) instead of <code>open</code>, or <code>open struct ... end</code> locally</td></tr><tr><td><code>Bytes.unsafe_to_string</code> on a buffer you keep writing</td><td>strings change under the reader; corrupt data</td><td><code>Bytes.to_string</code> (copies), or freeze and never mutate again</td></tr><tr><td>Ignoring warning 26/27 (unused variable)</td><td>a real typo in a parameter name, silently accepted</td><td>treat warnings as errors in CI, prefix deliberate ones with <code>_</code></td></tr><tr><td><code>Obj.magic</code>/<code>Marshal</code> used as a shortcut</td><td>crashes far from the cast, or security exposure on untrusted input</td><td>typed serialisation (<code>yojson</code>, <code>bin_prot</code>), and no <code>Obj.magic</code> in parsing code</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Non-exhaustive match</td><td><code>Fatal error: exception Match_failure (&quot;lib/x.ml&quot;, 42, 9)</code> in production</td><td>warning 8 is on by default: keep it fatal, add the arm, or make the type unrepresentable</td></tr><tr><td>Partial functions (<code>List.hd</code>, <code>Option.get</code>, <code>List.nth</code>)</td><td><code>Invalid_argument &quot;Option.get&quot;</code> or <code>&quot;hd&quot;</code></td><td>pattern match, <code>Option.value ~default</code>, <code>List.nth_opt</code></td></tr><tr><td>Non-tail recursion on a long list</td><td>immediate <code>Stack_overflow</code> with no other output</td><td>accumulator plus <code>[@tailcall]</code>, or <code>List.fold_left</code></td></tr><tr><td><code>^</code> or <code>@</code> inside a loop</td><td>quadratic; fine on test data, minutes on real data</td><td><code>Buffer</code>, <code>String.concat</code>, build reversed then <code>List.rev</code></td></tr><tr><td><code>==</code> used on values</td><td>always-false comparisons on immutable data, wrong branches</td><td><code>=</code> for structure, <code>==</code> only to test physical sharing</td></tr><tr><td>Mutable record field shared after a &quot;copy&quot;</td><td>two structures change together; tests pass alone, fail together</td><td><code>{ r with f = v }</code> is shallow: deep-copy mutable substructure or keep records immutable</td></tr><tr><td>Polymorphic compare on closures or cycles</td><td><code>Invalid_argument &quot;compare: functional value&quot;</code> or an infinite loop</td><td>explicit comparator functions; never <code>compare</code> a type containing functions</td></tr><tr><td><code>int</code> overflow</td><td>silent wraparound at 2^62 on 64-bit, negative sizes</td><td><code>Int64</code> or Zarith for large or external numbers; check before multiplying</td></tr><tr><td><code>.mli</code> out of sync with <code>.ml</code></td><td><code>Signature mismatch: ... is not included</code>, or a caller cannot see a new function</td><td>update the interface in the same commit as the implementation</td></tr><tr><td>Stale artifacts after a dependency bump</td><td><code>inconsistent assumptions over interface X</code></td><td><code>dune clean</code> and rebuild; pin versions in the <code>.opam</code> file</td></tr><tr><td>Module-level <code>ref</code> used as a cache</td><td>tests interfere; memory never released</td><td>pass state explicitly, or own a <code>Hashtbl</code> in one component</td></tr><tr><td><code>Bytes.unsafe_to_string</code> on a buffer you keep writing</td><td>strings change under the reader; corrupt data</td><td><code>Bytes.to_string</code> (copies), or freeze and never mutate again</td></tr><tr><td><code>float</code>/<code>int</code> operator mixing</td><td><code>This expression has type int but an expression was expected of type float</code></td><td><code>float_of_int</code>, and the float operators <code>+.</code>, <code>*.</code>, <code>/.</code></td></tr><tr><td><code>Obj.magic</code> or <code>Marshal</code> used as a shortcut</td><td>crashes far from the cast, or a security exposure on untrusted input</td><td>typed serialisation (<code>yojson</code>, <code>bin_prot</code>), and no <code>Obj.magic</code> in parsing code</td></tr><tr><td>A <code>Domain</code> touching mutable state without a lock</td><td>corruption only under load, invisible in single-domain tests</td><td><code>Atomic</code>, <code>Mutex</code>, or per-domain state via <code>Domain.DLS</code></td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p><code>OCAMLRUNPARAM=b</code> makes uncaught exceptions print a backtrace, but only for code compiled with <code>-g</code> — dune&#x27;s dev profile does this, the release profile does not, so reproduce with a dev build. In-process, <code>Printexc.record_backtrace true</code> at startup (or <code>Printexc.get_backtrace ()</code> inside a handler) gives you the trace as a string you can log.</p>
-<p>A trace reads bottom-up: the top frame is where the exception was raised, the next is its caller. <code>Match_failure</code> carries the file, line and column of the <em>match</em>, not of the value&#x27;s origin — so the fix is usually upstream, in whatever produced the value. Native traces are more accurate than bytecode ones, and <code>-g</code> plus <code>perf</code> gives you both an OCaml trace and native frames.</p>
+<p><code>OCAMLRUNPARAM=b</code> makes uncaught exceptions print a backtrace, but only for code compiled with <code>-g</code>: dune&#x27;s dev profile does this and the release profile does not, so reproduce with a dev build. In-process, <code>Printexc.record_backtrace true</code> at startup (or <code>Printexc.get_backtrace ()</code> inside a handler) gives you the trace as a string you can log.</p>
+<p>A trace reads bottom-up: the top frame is where the exception was raised, the next is its caller. <code>Match_failure</code> carries the file, line and column of the <em>match</em>, not of the value&#x27;s origin, so the fix is usually upstream in whatever produced the value. Native traces are more accurate than bytecode ones, and <code>-g</code> plus <code>perf</code> gives you both an OCaml trace and native frames.</p>
 <pre><code>OCAMLRUNPARAM=b dune exec myproj                 # backtrace on uncaught exception
 OCAMLRUNPARAM=b,v=0x400 dune exec myproj         # also log major-GC events
 dune utop lib                                    # poke the real types interactively
 dune build 2&gt;&amp;1 | grep -A3 Warning               # warnings before they become crashes
-ocamldebug _build/default/bin/main.bc            # break, backstep, print — bytecode only
+ocamldebug _build/default/bin/main.bc            # break, backstep, print -- bytecode only
 gdb --args ./_build/default/bin/main.exe         # native: bt, info frame, print
-perf record -g ./_build/default/bin/main.exe     # native profile, then `perf report`
-OCAMLRUNPARAM=b MEMENTRACE=... dune exec myproj  # with memtrace linked: allocation by call site</code></pre>
-<p>For anything you cannot reproduce under a debugger, catch at the boundary: <code>try f () with e -&gt; let bt = Printexc.get_backtrace () in log &quot;%s\n%s&quot; (Printexc.to_string e) bt; raise e</code> — the re-raise keeps the original semantics while giving you the trace in a log line.</p>
-<p>The three tells. One: <code>Match_failure</code> pointing at a match that looks exhaustive — the value came from a <code>.mli</code> that widened the type, or from a <code>Marshal</code>/<code>Obj.magic</code> path; fix the producer, not the match. Two: <code>Stack_overflow</code> as the very first thing that happens, before any output — a non-tail recursive function over a large list, usually <code>@</code>-based <code>append</code> or a hand-written <code>map</code>. Three: RSS grows steadily while your own code allocates nothing obvious — a global <code>Hashtbl</code>, a memo table, or a closure that captures a large array and keeps it alive.</p>
+perf record -g ./_build/default/bin/main.exe     # native profile, then perf report</code></pre>
+<p>For anything you cannot reproduce under a debugger, catch at the boundary and re-raise: <code>try f () with e -&gt; let bt = Printexc.get_backtrace () in log &quot;%s %s&quot; (Printexc.to_string e) bt; raise e</code> keeps the semantics while putting the trace in a log line.</p>
+<p>The three tells. <code>Match_failure</code> pointing at a match that looks exhaustive means the value came from a <code>.mli</code> that widened the type, or from a <code>Marshal</code>/<code>Obj.magic</code> path: fix the producer, not the match. <code>Stack_overflow</code> as the very first thing that happens, before any output, is a non-tail recursive function over a large list, usually <code>@</code>-based append or a hand-written <code>map</code>. RSS growing steadily while your own code allocates nothing obvious is a global <code>Hashtbl</code>, a memo table, or a closure capturing a large array and keeping it alive; <code>Gc.stat</code> before and after the suspicious call tells you whether it is heap growth or just fragmentation, and <code>memtrace</code> names the call site.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>This expression has type X but an expression was expected of type Y</code></td><td>A unification failure; the reported expression is usually the innermost one that had to be Y</td><td>Read the enclosing call and the printed type variables; annotate the argument you intended</td></tr><tr><td><code>This expression has type int but an expression was expected of type float</code> (with <code>Hint: Did you mean 3.?</code>)</td><td>An integer literal where a float is required</td><td>write <code>3.</code> or <code>float_of_int 3</code>, and use <code>+.</code>/<code>*.</code></td></tr><tr><td><code>Unbound value foo</code></td><td>Typo, or the module it lives in is not opened/qualified</td><td>qualify as <code>Module.foo</code>; check the name in the <code>.mli</code></td></tr><tr><td><code>Unbound module Foo</code></td><td>The library is not in the <code>dune</code> stanza&#x27;s <code>(libraries ...)</code></td><td>add it to <code>libraries</code> and to the <code>.opam</code> <code>depends</code></td></tr><tr><td><code>Error: The files a.cmi and b.cmi make inconsistent assumptions over interface X</code></td><td>Stale build artifacts against a newer dependency</td><td><code>dune clean</code>, rebuild; pin the dependency version</td></tr><tr><td><code>Warning 8: this pattern-matching is not exhaustive</code> + <code>Here is an example of a case that is not matched: []</code></td><td>A missing arm; the compiler names the exact value</td><td>add the arm; if you disagree, the type is wrong</td></tr><tr><td><code>Warning 26: unused variable x</code></td><td>A parameter or binding you never use — often a typo</td><td>use it, delete it, or rename to <code>_x</code> deliberately</td></tr><tr><td><code>Warning 11: this match case is unused</code></td><td>An earlier arm already covers it, or the types are not what you think</td><td>reorder, or check the variant you are matching</td></tr><tr><td><code>Fatal error: exception Match_failure (&quot;lib/x.ml&quot;, 42, 9)</code></td><td>A match got a constructor it has no arm for</td><td>add the arm; find the producer of the unexpected value</td></tr><tr><td><code>Fatal error: exception Invalid_argument &quot;index out of bounds&quot;</code></td><td><code>Array.get</code>/<code>String.get</code> with a bad index</td><td>bounds-check the caller; <code>Array.get</code> in a <code>try</code> only at a boundary</td></tr><tr><td><code>Fatal error: exception Stack_overflow</code></td><td>Non-tail recursion, or a genuinely enormous recursion depth</td><td>accumulator + <code>[@tailcall]</code>, or an explicit stack</td></tr><tr><td><code>Fatal error: exception Invalid_argument &quot;compare: functional value&quot;</code></td><td>Polymorphic <code>compare</code>/<code>=</code> reached a closure (or a cyclic value)</td><td>explicit comparator; never structurally compare functions</td></tr><tr><td><code>Signature mismatch: ... Values do not match: val x : int is not included in val x : string</code></td><td><code>.mli</code> and <code>.ml</code> disagree</td><td>make them agree in the same commit; the <code>.mli</code> is the contract</td></tr><tr><td><code>Error: Library &quot;foo&quot; not found</code> (in a <code>dune</code> file)</td><td>The package is not installed in the current opam switch</td><td><code>opam install foo</code>, then <code>eval $(opam env)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>This expression has type X but an expression was expected of type Y</code></td><td>a unification failure; the reported expression is usually the innermost one forced to Y</td><td>read the enclosing call and the printed type variables; annotate the argument you intended</td></tr><tr><td><code>This expression has type int but an expression was expected of type float</code> with <code>Hint: Did you mean 3.?</code></td><td>an integer literal where a float is required</td><td>write <code>3.</code> or <code>float_of_int 3</code>, and use <code>+.</code> and <code>*.</code></td></tr><tr><td><code>Unbound value foo</code></td><td>typo, or the module is not opened or qualified</td><td>qualify as <code>Module.foo</code>; check the name in the <code>.mli</code></td></tr><tr><td><code>Unbound module Foo</code></td><td>the library is not in the stanza&#x27;s <code>(libraries ...)</code></td><td>add it there and to the <code>.opam</code> <code>depends</code></td></tr><tr><td><code>The files a.cmi and b.cmi make inconsistent assumptions over interface X</code></td><td>stale artifacts against a newer dependency</td><td><code>dune clean</code>, rebuild, pin the dependency</td></tr><tr><td><code>Warning 8: this pattern-matching is not exhaustive</code> plus <code>Here is an example of a case that is not matched: []</code></td><td>a missing arm; the compiler names the exact value</td><td>add the arm; if you disagree, the type is wrong</td></tr><tr><td><code>Fatal error: exception Match_failure (&quot;lib/x.ml&quot;, 42, 9)</code></td><td>a match got a constructor it has no arm for</td><td>add the arm and find the producer of the unexpected value</td></tr><tr><td><code>Fatal error: exception Invalid_argument &quot;index out of bounds&quot;</code></td><td><code>Array.get</code> or <code>String.get</code> with a bad index</td><td>bounds-check the caller; a <code>try</code> here only at a boundary</td></tr><tr><td><code>Fatal error: exception Stack_overflow</code></td><td>non-tail recursion, or a genuinely enormous depth</td><td>accumulator plus <code>[@tailcall]</code>, or an explicit stack</td></tr><tr><td><code>Fatal error: exception Invalid_argument &quot;compare: functional value&quot;</code></td><td>polymorphic compare reached a closure or a cyclic value</td><td>explicit comparator; never structurally compare functions</td></tr><tr><td><code>Signature mismatch: ... Values do not match: val x : int is not included in val x : string</code></td><td>the <code>.mli</code> and <code>.ml</code> disagree</td><td>make them agree in the same commit; the <code>.mli</code> is the contract</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>Cost is allocation and indirection, not arithmetic: boxed floats, intermediate lists from chained <code>List.map</code>, string concatenation, and polymorphic compare on records. Measure with <code>perf record -g</code> for CPU and <code>memtrace</code> for allocation by call site — allocation is usually the better signal in OCaml, because it predicts GC work.</p>
-<p><code>memtrace</code> is the tool that changes how you work on OCaml performance: it records every allocation with its call site, so &quot;this function allocates 40% of the heap&quot; becomes a fact instead of a guess. Link it in a dev build, exercise the slow path, and open the trace — the fix is almost always a list that should have been a fold or a <code>Buffer</code>.</p>
-<ol><li>Fix the algorithm and the data structure: one pass instead of <code>List.map |&gt; List.filter |&gt; List.map</code>, <code>Hashtbl</code> instead of <code>List.assoc</code>, <code>Array</code> when you index.</li><li>Make the recursion tail-recursive and the accumulator strict; replace <code>@</code>/<code>^</code> in loops with <code>Buffer</code> or a reversed-list build.</li><li>Stop allocating: <code>Buffer</code> for strings, <code>Bytes</code> for scratch space, <code>float array</code> or <code>Float.Array</code> for numeric work (both store unboxed doubles; a list of floats boxes every element).</li><li>Give <code>Hashtbl</code> a size hint and, on hot paths, use <code>Hashtbl.Make</code> with a specialised <code>hash</code>/<code>equal</code> instead of the polymorphic ones.</li><li>Build with flambda (<code>opam switch create 5.5.2+flambda</code>) and only then <code>-O3 -unbox-closures</code> — those flags do nothing on a non-flambda compiler.</li><li>Parallelise with <code>Domain.spawn</code> across genuinely independent work; the major heap is shared, so allocation-heavy parallel code still contends on the GC.</li><li>Only at the end, hand-specialise the inner loop (monomorphic comparator, <code>Array.unsafe_get</code> with a proven bound) and re-measure.</li></ol>
-<p>The waste of time: compiling with <code>-unsafe</code> (drops bounds and match-failure checks) or sprinkling <code>Obj.magic</code> casts to shave allocation before you have a <code>perf</code> or <code>memtrace</code> profile. It buys a few percent, converts a clean exception into a segfault or silent corruption, and hides the real cost, which is almost always an intermediate list or a <code>^</code> in a loop.</p>
+<p>Cost is allocation and indirection, not arithmetic: boxed floats, intermediate lists from chained <code>List.map</code>, string concatenation, and polymorphic compare on records. Measure with <code>perf record -g</code> for CPU and <code>memtrace</code> for allocation by call site. Allocation is usually the better signal in OCaml, because it predicts GC work.</p>
+<p><code>memtrace</code> is the tool that changes how you work: it records every allocation with its call site, so &quot;this function allocates 40% of the heap&quot; becomes a fact instead of a guess. Link it in a dev build, exercise the slow path, and open the trace; the fix is almost always a list that should have been a fold, or a <code>Buffer</code>.</p>
+<ol><li>Fix the algorithm and the data structure: one pass instead of <code>List.map</code> then <code>List.filter</code> then <code>List.map</code>, <code>Hashtbl</code> instead of <code>List.assoc</code>, <code>Array</code> when you index.</li><li>Make the recursion tail-recursive and the accumulator strict; replace <code>@</code> and <code>^</code> in loops with <code>Buffer</code> or a reversed-list build.</li><li>Stop allocating: <code>Buffer</code> for strings, <code>Bytes</code> for scratch space, <code>float array</code> or <code>Float.Array</code> for numeric work (both store unboxed doubles; a list of floats boxes every element).</li><li>Give <code>Hashtbl</code> a size hint and, on hot paths, use <code>Hashtbl.Make</code> with a specialised <code>hash</code> and <code>equal</code> instead of the polymorphic ones.</li><li>Build with flambda (<code>opam switch create 5.5.2+flambda</code>) and only then <code>-O3 -unbox-closures</code>; those flags do nothing on a non-flambda compiler.</li><li>Parallelise with <code>Domain.spawn</code> over genuinely independent work: the major heap is shared, so allocation-heavy parallel code contends on the GC and the win is smaller than the core count suggests.</li><li>Only at the end, hand-specialise the inner loop (monomorphic comparator, <code>Array.unsafe_get</code> with a proven bound) and re-measure.</li></ol>
+<p>The waste of time is compiling with <code>-unsafe</code> (drops bounds and match-failure checks) or sprinkling <code>Obj.magic</code> to shave allocation before you have a <code>perf</code> or <code>memtrace</code> profile. It buys a few percent, converts a clean exception into a segfault or silent corruption, and hides the real cost, which is almost always an intermediate list or a <code>^</code> in a loop.</p>
+<h2 id="the-module-system">The module system</h2>
+<p>The module system is OCaml&#x27;s answer to large-program structure, and it is more expressive than a class system in the places that matter: you can abstract over modules, and the abstraction is checked at compile time.</p>
+<pre><code>(* a signature is a type, and a functor is a function over modules *)
+module type ORD = sig
+  type t
+  val compare : t -&gt; t -&gt; int
+end
+
+module Sort (O : ORD) = struct
+  let insert x xs =
+    let rec go acc = function
+      | [] -&gt; List.rev (x :: acc)
+      | y :: ys as rest -&gt; if O.compare x y &lt;= 0 then List.rev_append acc (x :: rest) else go (y :: acc) ys
+    in
+    go [] xs
+  let sort xs = List.fold_left (fun acc x -&gt; insert x acc) [] xs
+end</code></pre>
+<p>Four things worth knowing beyond that:</p>
+<ul><li><code>with type</code> constraints: <code>module M : S with type t = int</code> pins an abstract type so callers can talk about it. Without it, <code>M.t</code> is abstract everywhere and nothing unifies.</li><li><code>include</code> is textual: <code>include Base</code> copies every declaration, which is how a module re-exports another without wrapping it.</li><li>First-class modules: <code>(module M : S)</code> packs a module into a value and <code>let (module M) = m in ...</code> unpacks it, which is how you pass an implementation at runtime, for example a storage backend chosen from config.</li><li>Generative functors (<code>functor () -&gt; ...</code>) produce a fresh abstract type on every application: right for a mutable store, wrong for a pure container.</li></ul>
+<p><code>private</code> types are the third useful tool: <code>type t = private int</code> in the <code>.mli</code> lets callers read a value as an <code>int</code> and compare it but not construct one, so a smart constructor enforces an invariant once.</p>
+<h2 id="domains-and-effects">Domains and effects</h2>
+<p><code>Domain.spawn</code> starts a thread of execution with its own minor heap and its own scheduler, sharing the major heap. There is no global lock, so the compiler is happy to let you race; the runtime gives you the primitives and nothing more.</p>
+<pre><code>let parallel_map f xs =
+  let half = List.length xs / 2 in
+  let a, b = List.filteri (fun i _ -&gt; i &lt; half) xs, List.filteri (fun i _ -&gt; i &gt;= half) xs in
+  let d = Domain.spawn (fun () -&gt; List.map f b) in
+  let ra = List.map f a in
+  let rb = Domain.join d in
+  ra @ rb
+
+let counter = Atomic.make 0
+let bump () = ignore (Atomic.fetch_and_add counter 1 : int)</code></pre>
+<p><code>Atomic</code>, <code>Mutex</code>, <code>Condition</code> and <code>Semaphore</code> are in the stdlib since 5.0. <code>Domain.DLS</code> gives per-domain state, the right home for a buffer or a connection pool; a global <code>ref</code> is not. <code>Domain.recommended_domain_count ()</code> is the number of domains to start, and it is usually not the core count.</p>
+<p>Effects are the other half of the 5.x story. A handler gives you a one-shot continuation, which is enough to implement async I/O, generators, and dependency injection without a monad transformer stack:</p>
+<pre><code>type _ Effect.t += Ask : string -&gt; string Effect.t
+let ask prompt = Effect.perform (Ask prompt)
+
+(* deep handler syntax, 5.3 and later *)
+let with_answers answers f =
+  match f () with
+  | v -&gt; v
+  | effect (Ask prompt), k -&gt;
+      let answer = Option.value ~default:&quot;?&quot; (List.assoc_opt prompt answers) in
+      Effect.Deep.continue k answer
+
+let () = assert (with_answers [ (&quot;name&quot;, &quot;ada&quot;) ] (fun () -&gt; ask &quot;name&quot;) = &quot;ada&quot;)</code></pre>
+<p>An <code>effect</code> pattern in a <code>match</code> is a deep handler: it stays installed for the whole computation, and unhandled effects are forwarded to the enclosing handler, which is what makes handlers compose. The same thing is available as a record passed to <code>Effect.Deep.try_with</code> with <code>retc</code>, <code>exnc</code> and <code>effc</code> fields, and that form works on 5.0 and later; the <code>match ... with effect</code> syntax needs 5.3. Continuations are one-shot, so resuming one twice raises <code>Effect.Continuation_already_resumed</code>, and an effect with no handler raises <code>Effect.Unhandled</code> at the <code>perform</code>, because OCaml does not statically track which effects are handled. Eio is the library that turned this into a usable direct-style I/O stack, and it is what new concurrent OCaml code should reach for.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>dune runtest</code> (or <code>dune test</code>) runs every <code>(test ...)</code> stanza plus any <code>(rule (alias runtest) ...)</code>. Alcotest is the default choice for unit tests, OUnit2 for older trees, QCheck when the property is the point:</p>
+<pre><code>let () =
+  QCheck.Test.check_exn
+    (QCheck.Test.make ~count:1000 ~name:&quot;rev is involutive&quot;
+       QCheck.(list int)
+       (fun xs -&gt; List.rev (List.rev xs) = xs))</code></pre>
+<p>Cram tests are the cheapest way to test a CLI: a <code>(cram ...)</code> stanza runs a <code>.t</code> directory of shell transcripts and diffs the output, so help text and exit codes become assertions without OCaml test code. <code>mdx</code> does the same for code blocks in your README.</p>
+<p>The CI matrix worth running: two compiler versions (current and previous major, so a stdlib change shows up as a diff), one flambda switch if you ship flambda, <code>dune build @all @fmt</code> as the gate, <code>dune runtest</code>, <code>opam lint</code>, and one build with <code>(flags (:standard @a-4-9-40-41-42-44-45-70))</code>. Pin the switch with <code>opam switch create . &lt;version&gt; --deps-only</code> plus <code>opam lock</code>, or the build drifts as dependencies release.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>C interop is a stub file plus a dune stanza, and the runtime macros are not optional:</p>
+<pre><code>/* lib/stub.c */
+#include &lt;caml/mlvalues.h&gt;
+#include &lt;caml/alloc.h&gt;
+#include &lt;caml/memory.h&gt;
+
+CAMLprim value my_add(value a, value b) {
+  CAMLparam2(a, b);
+  CAMLreturn(Val_long(Long_val(a) + Long_val(b)));
+}</code></pre>
+<pre><code>(library
+ (name myproj)
+ (foreign_stubs (language c) (names stub))
+ (c_library_flags (-lm)))</code></pre>
+<p>The rules that prevent the crashes: <code>CAMLparam</code>/<code>CAMLreturn</code> on every function that allocates (the GC can move values, and an unregistered local <code>value</code> becomes a dangling pointer), <code>CAMLlocal</code> for intermediates, never hold a pointer into an OCaml heap across an allocation, and use <code>caml_alloc_*</code> plus <code>Store_field</code> rather than writing struct fields by hand. <code>[@noalloc]</code> on a stub that never allocates lets the compiler skip the runtime lock, which is a real win for tight loops and a correctness bug if you are wrong about it.</p>
+<p>Serialisation across a process boundary is <code>Marshal</code> at your peril (see Security), <code>yojson</code> or <code>bin_prot</code> in practice. For the JavaScript target, js_of_ocaml compiles bytecode to JS and Melange compiles OCaml to JS modules that look like ordinary npm packages; both work with dune, and both mean the FFI is now a JS object rather than a C pointer.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<ul><li>Build times are fine per module and grow with functor instantiation: the same functor applied at twenty types compiles twenty copies, and flambda makes that worse before it makes the code faster.</li><li>The ecosystem is opinionated and split: Jane Street&#x27;s <code>Base</code>/<code>Core</code> versus the stdlib, <code>Lwt</code> versus <code>Async</code> versus <code>Eio</code>, <code>ppx_deriving</code> versus <code>ppx_yojson_conv</code>. Pick a camp deliberately, and write down the <code>result</code>-versus-exception policy, or a large codebase becomes archaeology.</li><li>Multicore is real but not free: the major heap is shared, allocation-heavy parallel code contends, and any mutable global state (including <code>Hashtbl</code> caches) is a race single-domain tests never show.</li><li>Hiring is narrow, and the tooling (Merlin, ocamlformat, odoc, dune) is excellent but assumes fluency with the module system first.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li><strong><code>Marshal.from_string</code> on untrusted bytes.</strong> The Marshal format is not safe against hostile input: it can create arbitrary values and has historically been a memory-safety surface. Recent releases hardened it (OSEC-2026-01 in 5.4.1, OSEC-2026-18 in 5.5.1) but it is still not a wire format. Use a schema-checked format (JSON via <code>yojson</code>, protobuf, <code>bin_prot</code> with a typed reader) and validate every field.</li><li><strong>Shell injection via <code>Sys.command</code>, <code>Unix.system</code>, <code>Unix.open_process</code>.</strong> All three go through <code>/bin/sh</code>. Quote with <code>Filename.quote</code> or, better, skip the shell entirely with <code>Unix.create_process</code>/<code>execv</code> and an argument array.</li><li><strong>Weak randomness.</strong> The <code>Random</code> module is a fast PRNG seeded from a predictable source; it must never generate tokens, nonces or keys. Use <code>Mirage_crypto_rng</code> (or the OS) for anything security-relevant.</li><li><strong>Non-constant-time secret comparison.</strong> <code>String.equal</code>, <code>=</code> and <code>Bytes.equal</code> return early on the first differing byte. Compare MACs, tokens and password hashes with <code>Eqaf.equal</code>, which is constant time.</li><li><strong><code>Obj.magic</code> and <code>Bytes.unsafe_to_string</code> in parsing code.</strong> Both break invariants the compiler relies on — one the type system, the other aliasing. A single cast in a decoder is a memory-corruption bug reachable from the network.</li><li><strong>Path traversal.</strong> <code>Filename.concat</code> only joins; it happily produces <code>../../etc/passwd</code>. Resolve with <code>Unix.realpath</code> and check the result is still under the intended root.</li><li><strong>TLS clients left unconfigured.</strong> Several OCaml HTTP/TLS stacks require you to supply the CA store and verification explicitly; a client built with verification off accepts any certificate. Assert verification is on and test against a known-bad certificate.</li><li><strong>Integer overflow in size arithmetic.</strong> <code>int</code> is 63-bit and wraps silently, so a length computed from an untrusted header can go negative and pass a <code>&lt; max</code> check. Compute sizes in <code>Int64</code> and bounds-check before allocating.</li></ul>
+<ul><li><code>Marshal.from_string</code> on untrusted bytes. The format is not safe against hostile input: it can create arbitrary values and has been a memory-safety surface. Recent releases hardened it (the 5.5.x OSEC advisories cover <code>Marshal.from_string</code>/<code>from_bytes</code> overflow and demarshalling issues) but it is still not a wire format. Use a schema-checked format and validate every field.</li><li>Shell injection via <code>Sys.command</code>, <code>Unix.system</code> and <code>Unix.open_process</code>. All three go through <code>/bin/sh</code>. Quote with <code>Filename.quote</code> or, better, skip the shell with <code>Unix.create_process</code> and an argument array.</li><li>Weak randomness. <code>Random</code> is a fast PRNG with a predictable seed and must never generate tokens, nonces or keys; use <code>Mirage_crypto_rng</code> or the OS.</li><li>Non-constant-time secret comparison. <code>String.equal</code>, <code>=</code> and <code>Bytes.equal</code> return early on the first differing byte; compare MACs, tokens and password hashes with <code>Eqaf.equal</code>.</li><li><code>Obj.magic</code> and <code>Bytes.unsafe_to_string</code> in parsing code. Both break invariants the compiler relies on, one the type system and the other aliasing; a single cast in a decoder is a memory-corruption bug reachable from the network.</li><li>Path traversal. <code>Filename.concat</code> only joins and happily produces <code>../../etc/passwd</code>; resolve with <code>Unix.realpath</code> and check the result is still under the intended root.</li><li>TLS clients left unconfigured. Several OCaml HTTP and TLS stacks require you to supply the CA store and verification explicitly, and a client built with verification off accepts any certificate. Assert verification is on and test against a known-bad certificate.</li><li>Integer overflow in size arithmetic. <code>int</code> is 63-bit and wraps silently, so a length from an untrusted header can go negative and pass a <code>&lt; max</code> check. Compute sizes in <code>Int64</code> and bounds-check before allocating.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every <code>match</code> is exhaustive, and no warning was disabled in this diff to make it compile.</li><li>No <code>List.hd</code>, <code>Option.get</code>, <code>List.nth</code>, or <code>Array.get</code> on data whose shape is not proven at that point.</li><li>Recursion that can be long is tail-recursive with an accumulator, ideally with <code>[@tailcall]</code>.</li><li>No <code>^</code>, <code>@</code> or <code>List.append</code> inside a loop; <code>Buffer</code> or reversed build used instead.</li><li><code>=</code> used for comparison; no <code>==</code> on values, no polymorphic <code>compare</code> on types containing functions.</li><li><code>.mli</code> updated in the same commit as <code>.ml</code>; new public functions documented in the signature.</li><li>No module-level mutable state, and no <code>ref</code> escaping the function that created it.</li><li><code>dune build @all</code> and <code>dune build @fmt</code> are clean; <code>dune fmt</code> applied.</li><li>Tests (<code>alcotest</code>/<code>ounit2</code>) cover the empty, error and boundary cases, not just the happy path.</li><li><code>dune</code> stanza <code>libraries</code> and the <code>.opam</code> <code>depends</code> both list any new dependency.</li><li>No <code>Obj.magic</code>, <code>Marshal</code> or <code>unsafe_to_string</code> added on a path that touches external input.</li><li>Any new parallelism uses <code>Domain.spawn</code> over independent work, with no shared mutable state between domains.</li></ol>
+<ol><li>Every <code>match</code> is exhaustive, and no warning was disabled in this diff to make it compile.</li><li>No <code>List.hd</code>, <code>Option.get</code>, <code>List.nth</code> or <code>Array.get</code> on data whose shape is not proven at that point.</li><li>Recursion that can be long is tail-recursive with an accumulator, ideally with <code>[@tailcall]</code>.</li><li>No <code>^</code>, <code>@</code> or <code>List.append</code> inside a loop; <code>Buffer</code> or a reversed build is used instead.</li><li><code>=</code> is used for comparison; no <code>==</code> on values, no polymorphic <code>compare</code> on types containing functions.</li><li>The <code>.mli</code> was updated in the same commit as the <code>.ml</code>, and new public functions are documented in the signature.</li><li>No module-level mutable state, and no <code>ref</code> escaping the function that created it.</li><li><code>dune build @all</code> and <code>dune build @fmt</code> are clean; <code>dune fmt</code> was applied.</li><li>Tests cover the empty, error and boundary cases, not just the happy path.</li><li>Both the dune stanza&#x27;s <code>libraries</code> and the <code>.opam</code> <code>depends</code> list any new dependency.</li><li>No <code>Obj.magic</code>, <code>Marshal</code> or <code>unsafe_to_string</code> added on a path that touches external input.</li><li>Any new parallelism uses <code>Domain.spawn</code> over independent work, with shared mutable state behind <code>Atomic</code> or <code>Mutex</code>, and per-domain state in <code>Domain.DLS</code>.</li><li>Effect handlers resume their continuation at most once, and any handler that can raise documents it.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://ocaml.org/docs">https://ocaml.org/docs</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://ocaml.org/docs">OCaml Documentation</a></li><li><a href="https://ocaml.org/manual/">The OCaml Manual</a></li><li><a href="https://ocaml.org/releases">OCaml Releases</a></li><li><a href="https://ocaml.org/changelog">OCaml Changelog</a></li><li><a href="https://dune.readthedocs.io/en/stable/">Dune Documentation</a></li><li><a href="https://opam.ocaml.org/doc/">opam Documentation</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#the-module-system">The module system</a><a href="#domains-and-effects">Domains and effects</a><a href="#testing-and-ci">Testing and CI</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="objective-c.html">← Objective-C</a><a class="next" href="odin.html">Odin →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="objective-c.html">← Objective-C</a><a class="next" href="odin.html">Odin →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

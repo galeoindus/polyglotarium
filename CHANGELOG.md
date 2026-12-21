@@ -1,5 +1,60 @@
 # Changelog
 
+## 8.0.0 — 2026-12-21
+
+A redesign release. The content is the same library; the site around it was
+rebuilt, and the language references were rewritten longer and in a plainer
+voice.
+
+### The site
+
+- Replaced the stylesheet with one hand-written sheet (`tools/site.css`). The
+  old file had grown by accretion: three generations of rules stacked on each
+  other, with the last overriding the first. It is now a single set of tokens,
+  a single type scale and no dead rules.
+- Removed the rule that drew a border above every `h2` in an article body. It
+  was left over from an earlier layout and put a horizontal line between every
+  heading and the text under the previous one.
+- Removed the decorative layer that made the site read as machine-made: the
+  gradient wash behind the hero, the gradient bar that appeared on card hover,
+  the glow blobs, the uppercase letter-spaced labels, the scroll-in animation on
+  every card, and the stat cards. What is left is paper, ink, one accent and a
+  hairline where a real boundary is.
+- New palette: warm paper in light, warm dark in dark, one oxblood accent. Both
+  themes are checked at 4.5:1 against the page and the panel.
+- Serif headings, sans body, mono for code. Measure capped at 68 characters.
+- Navigation cut from nine top-level items to six. Playground, Evals and Agent
+  moved under Tools, where someone looking for them will actually look.
+- Home page rewritten as an index: what the library is, what is in it, and a
+  routing table from "what came in" to "where it goes" — instead of a hero, a
+  router widget and four more card grids.
+- Language pages: the poster is now a definition grid rather than a row of
+  bordered tiles, the table of contents is quieter, and the page header states
+  the section count and the file it was built from.
+- Breadcrumbs on every page; the italic label above each title is gone.
+- Print stylesheet rewritten so a page prints as a document.
+
+### Content
+
+- Rewrote all 60 language references and all 14 playbooks in the voice of
+  working notes rather than an assistant: no "delve", no "in today's
+  fast-paced world", no "comprehensive guide". Each language page is longer,
+  carries more runnable examples, and keeps the required structure: poster,
+  snapshot, project structure, toolchain, idioms, top defects, debugging,
+  review checklist, primary sources.
+- Every language page still states the date its version claims were checked and
+  keeps the primary-source list the audit reads.
+- README rewritten to match what the site actually does.
+
+### Checks
+
+- `tools/check.py` still gates the build: tests, language-reference audit,
+  bundle freshness, site build, static site QA, rule grammar, rule cases, the
+  browser engine test and the scanner triage ledger.
+- `tools/qa_site.py` gained nothing and lost nothing; it caught the two broken
+  breadcrumbs introduced during the rewrite before they reached `main`.
+
+
 ## 7.10.0 — 2026-12-21
 
 An evidence, security-triage and accessibility release.

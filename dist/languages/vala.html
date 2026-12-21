@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vala · Polyglotarium</title>
-<meta name="description" content="Vala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Vala reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Vala · Polyglotarium">
-<meta property="og:description" content="Vala reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Vala reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,17 +33,101 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Vala</span></nav>
   <h1>Vala</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/vala.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/vala.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">20 sections · <code>references/languages/vala.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/vala.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Object-oriented, C#-like syntax over GObject; static, nominal, single inheritance plus interfaces, generics, checked errors; compiled to C</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM; the generated C runs on GLib/GObject with reference counting (<code>--profile=posix</code> drops the GLib dependency)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>valac</code> for one-shot builds; Meson + Ninja for real projects; C libraries arrive as <code>.vapi</code> bindings selected with <code>--pkg</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>GLib <code>Test</code> (<code>Test.init</code>, <code>Test.add_func</code>, <code>Test.run</code>) driven by <code>meson test</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>vala-lint</code> (binary <code>io.elementary.vala-lint</code>); <code>valac --fatal-warnings</code> to make compiler warnings fatal</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>No official formatter; <code>vala-lint --fix</code> covers the style subset, <code>uncrustify</code> via vala-language-server</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>gdb or lldb on a <code>-g</code> build; <code>valac -C</code> to read the generated C when the bug is not in your code</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>sysprof</code>, <code>perf</code>, or <code>valgrind --tool=callgrind</code> on the built binary</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Object-oriented, C#-like syntax over GObject; static, nominal, single inheritance plus interfaces, generics, checked errors; compiled to C</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. The generated C runs on GLib/GObject with reference counting; <code>--profile=posix</code> drops the GLib dependency for freestanding-ish targets</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>valac</code> for one-shot builds; Meson + Ninja for real projects; C libraries arrive as <code>.vapi</code> bindings selected with <code>--pkg</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>GLib <code>Test</code> (<code>Test.init</code>, <code>Test.add_func</code>, <code>Test.run</code>) driven by <code>meson test</code>; <code>--tap</code> for TAP output</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>vala-lint</code> (binary <code>io.elementary.vala-lint</code>); <code>valac --fatal-warnings</code> to make compiler warnings fatal</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>No official formatter; <code>vala-lint --fix</code> covers the style subset, <code>uncrustify</code> via vala-language-server</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>gdb or lldb on a <code>-g</code> build; <code>valac -C</code> to read the generated C when the bug is not in your code</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>sysprof-cli</code> for main-loop-aware profiles, <code>perf record -g</code>, <code>valgrind --tool=callgrind</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Even minor versions are stable (0.56 was the long-term-support branch, released 2022), odd minors are development, roughly two stable releases a year — check the current release before pinning</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>GNOME and elementary applications, GTK widgets and libraries, GStreamer plugins, indicator and shell extensions, anything that sits directly on the GLib stack without adding a runtime dependency</p></strong></div><div class="poster-cell"><span>Memory management</span><strong><p>Reference counting via GObject; deterministic destruction; cycles are your problem, solved with <code>weak</code></p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Single-threaded and cooperative: <code>async</code>/<code>yield</code> interleaves on the main loop; real parallelism needs <code>Thread</code> or <code>Task</code> from GIO</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Vala is a statically typed, nominally typed object-oriented language whose compiler emits C: classes, interfaces, properties, signals, generics and checked errors are all lowered onto GObject, so a Vala class <em>is</em> a <code>GObject</code> with a <code>GType</code>, a vtable and reference counting. Memory is managed by reference counting rather than tracing GC, which makes destruction deterministic but leaves reference cycles as your problem — <code>weak</code> and <code>unowned</code> exist for exactly that. Concurrency is single-threaded and cooperative: <code>async</code>/<code>yield</code> interleaves work on the main loop rather than starting threads, and any genuinely blocking call must be pushed to a thread or to async I/O or it freezes the UI. Build is <code>valac</code> producing C, then a normal C toolchain; in practice Meson drives it, resolving <code>--pkg</code> names to <code>.vapi</code> bindings and pkg-config libraries. It is used today for GNOME and elementary applications, GTK widgets and libraries, and any code that needs to sit directly on the GNOME stack without adding a runtime dependency. The 0.56 branch is the current long-term-support line and the project still aims at a stable 1.0, so the language is stable in practice but the version number is not — pin your minimum valac and set <code>--target-glib</code> to the oldest runtime you support.</p>
+<p>Vala is a statically typed, nominally typed object-oriented language whose compiler emits C: classes, interfaces, properties, signals, generics and checked errors are all lowered onto GObject, so a Vala class <em>is</em> a <code>GObject</code> with a <code>GType</code>, a vtable and reference counting. Memory is managed by reference counting rather than tracing GC, which makes destruction deterministic but leaves reference cycles as your problem — <code>weak</code> and <code>unowned</code> exist for exactly that.</p>
+<p>Concurrency is single-threaded and cooperative: <code>async</code>/<code>yield</code> interleaves work on the main loop rather than starting threads, and any genuinely blocking call must be pushed to a thread or to async I/O or it freezes the UI. Build is <code>valac</code> producing C, then a normal C toolchain; in practice Meson drives it, resolving <code>--pkg</code> names to <code>.vapi</code> bindings and pkg-config libraries.</p>
+<p>Two consequences follow from compiling to C. The C is readable: when a leak or a crash makes no sense in Vala, <code>valac -C</code> shows the ref/unref pair that produced it. And everything the C toolchain does — ABI, symbol visibility, optimisation, <code>-Werror</code> — applies to your code, while <code>valac</code> only warns about things a real compiler would reject.</p>
+<p>The language is stable in practice but the version number is not: pin your minimum <code>valac</code> and set <code>--target-glib</code> to the oldest runtime you support, because generated code calls GLib APIs from the build machine&#x27;s headers.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<ul><li>Vala grew out of the GNOME bindings problem: writing GTK applications in C means manual ref-counting, and in C# means a runtime and a marshalling layer. Vala is the compromise — C# ergonomics, C output, no runtime of its own.</li><li>The compiler is self-hosted: <code>valac</code> is written in Vala and bootstrapped from generated C, which is why distributions ship versioned <code>vala-0.56</code>-style packages.</li><li>Version numbers carry meaning: even minor (<code>0.56</code>, <code>0.58</code>, <code>0.60</code>) are stable releases, odd minor are development snapshots. There has been no 1.0; the project has said for years that 1.0 waits for a stable ABI, so treat the minor version as your compatibility contract.</li><li>0.56 (2022) was declared the long-term-support branch and is still what several distributions ship. Later releases added <code>async main</code>, better <code>Gtk.Template</code> support, and moved the standard library&#x27;s collection types further onto libgee.</li><li>Bindings track GLib and GTK: <code>--target-glib=2.76</code> and <code>--pkg gtk4</code> need those <code>-dev</code> packages at build time and the same versions at run time.</li></ul>
+<p>Check <code>valac --version</code> and <code>valac --api-version</code> before assuming any of the above; distributions backport patches.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete program — a GObject subclass, a property, a checked error, and a <code>main</code> that reports rather than crashes:</p>
+<pre><code>public errordomain CounterError {
+    NEGATIVE
+}
+
+public class Counter : Object {
+    public int total { get; private set; default = 0; }
+
+    public void add (int n) throws CounterError {
+        if (n &lt; 0) {
+            throw new CounterError.NEGATIVE (&quot;negative delta: %d&quot;, n);
+        }
+        total += n;
+    }
+}
+
+int main (string[] args) {
+    var counter = new Counter ();
+    for (int i = 1; i &lt; args.length; i++) {
+        try {
+            string contents;
+            FileUtils.get_contents (args[i], out contents);
+            foreach (var line in contents.split (&quot;\n&quot;)) {
+                counter.add (line.contains (&quot;ERROR&quot;) ? 1 : 0);
+            }
+        } catch (FileError e) {
+            stderr.printf (&quot;%s: %s\n&quot;, args[i], e.message);
+            return 1;
+        } catch (CounterError e) {
+            stderr.printf (&quot;%s\n&quot;, e.message);
+            return 1;
+        }
+    }
+    stdout.printf (&quot;%d\n&quot;, counter.total);
+    return 0;
+}</code></pre>
+<p>What to notice. <code>{ get; private set; default = 0; }</code> is a GObject property with an explicit initial value — without <code>default</code> an <code>int</code> property is zero anyway, but a <code>string</code> property needs <code>default = &quot;&quot;</code> or it is null. <code>errordomain</code> generates a <code>GQuark</code>-based error domain and makes <code>throws CounterError</code> part of the signature, which the caller must handle. <code>FileUtils.get_contents</code> throws <code>FileError</code> and uses an <code>out</code> parameter for the result, the C idiom surfacing in the language. And <code>foreach</code> over <code>contents.split(&quot;\n&quot;)</code> works because <code>string[]</code> is a <code>Gee</code>-compatible array.</p>
+<p>Interfaces are declared with <code>interface X : Object</code> and abstract members, and generics are real but not specialised: a <code>Gee.ArrayList&lt;int&gt;</code> stores boxed <code>GLib.Value</code>s or pointers, not raw ints, because Vala lowers generics through <code>GType</code> rather than monomorphising like C++ or Rust. That matters in hot loops and is the reason the performance section says to prefer plain arrays for numeric data.</p>
+<p>Properties, construction and signal connection, which is where Vala differs most from C#:</p>
+<pre><code>public class Window : Gtk.ApplicationWindow {
+    public string title_text { get; construct set; default = &quot;Untitled&quot;; }
+
+    construct {
+        // runs after construction, before the object is returned
+        title = title_text;
+    }
+}
+
+var w = new Window () { title_text = &quot;Report&quot; };   // Object(...) property syntax</code></pre>
+<p><code>construct { }</code> is the block that runs for every construction path, including <code>Object (property: value)</code> and GObject deserialisation, which is why signal connections and derived state belong there rather than in a hand-written constructor body.</p>
+<h2 id="the-compile-to-c-model">The compile-to-C model</h2>
+<p><code>valac</code> is a source-to-source compiler. It parses Vala, generates one <code>.c</code> and one <code>.h</code> per input file, and hands them to <code>gcc</code>/<code>clang</code> along with the pkg-config flags from <code>--pkg</code>. Nothing about your program survives as Vala at run time: there is no interpreter, no reflection over Vala syntax, and the debugger sees C.</p>
+<p>The mapping is regular, and knowing it is the difference between guessing and fixing:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Vala</th><th>Generated C</th></tr></thead><tbody><tr><td><code>class Foo : Object</code></td><td><code>foo_get_type ()</code>, a <code>Foo</code> struct with <code>GObject parent_instance</code>, and a <code>FooClass</code> vtable</td></tr><tr><td><code>public int n { get; set; }</code></td><td><code>foo_get_n ()</code> / <code>foo_set_n ()</code> plus a <code>g_param_spec_int</code> installed in <code>class_init</code></td></tr><tr><td><code>signal void changed (int total)</code></td><td><code>g_signal_new (&quot;changed&quot;, ...)</code> in <code>class_init</code>, plus an emit helper</td></tr><tr><td><code>async void load ()</code></td><td><code>foo_load_async ()</code> / <code>foo_load_finish ()</code> wrapping a <code>GTask</code>; each <code>yield</code> returns from the callback</td></tr><tr><td><code>errordomain FooError { BAD }</code></td><td><code>foo_error_quark ()</code> and a <code>FOO_ERROR</code> domain, with <code>g_set_error</code> at the throw site</td></tr><tr><td><code>string s</code> (owned)</td><td><code>gchar *</code> you must free; assignments duplicate</td></tr><tr><td><code>unowned string s</code></td><td><code>const gchar *</code> borrowed, never freed, never ref&#x27;d</td></tr><tr><td><code>weak Foo f</code></td><td>a <code>GWeakRef</code> or a <code>g_object_add_weak_pointer</code>, cleared on finalise</td></tr><tr><td><code>@&quot;$a-$b&quot;</code></td><td><code>g_strdup_printf (&quot;%s-%s&quot;, a, b)</code></td></tr><tr><td><code>foreach (var x in list)</code></td><td>a <code>Gee.Iterator</code> loop with <code>next</code>/<code>get</code></td></tr></tbody></table></div>
+<p>Two practical uses. When valgrind points at a <code>g_object_unref</code> in generated code, <code>valac -C src/window.vala</code> and read <code>window.c</code> around that line: you will see whether the unref came from an <code>owned</code> local going out of scope or from a <code>weak</code> reference being dropped. And when a property setter shows up in a profile, the C shows you the <code>g_value_get_int</code> round-trip that made it expensive.</p>
+<p>Do not edit the generated C. It is build output, the next <code>meson compile</code> overwrites it, and a fix there is invisible to the next person who reads the Vala.</p>
+<h2 id="gobject-objects-properties-signals">GObject: objects, properties, signals</h2>
+<p>A Vala class is a <code>GType</code>. That gives you the whole GObject machinery — properties addressable by name, signals, <code>g_object_ref</code>, <code>g_object_notify</code>, <code>GValue</code> boxing, and interoperability with any other language that speaks GObject, including Python, JavaScript and Rust bindings generated from the same introspection data.</p>
+<p>Reference counting is the memory model, and the rules are small:</p>
+<ul><li>Every strong assignment is a <code>ref</code>/<code>unref</code> pair. A local <code>var obj = new Foo ()</code> holds one reference and releases it at scope exit.</li><li><code>unowned</code> means borrow: no ref, no unref. It is a performance decision on parameters and return types, and a correctness decision everywhere else.</li><li><code>weak</code> is for breaking cycles. A parent holding a child strongly plus a child pointing back must make the back-edge <code>weak</code>, or neither is ever freed. This is the single most common Vala leak.</li><li><code>dispose</code> and <code>finalize</code> are different: <code>dispose</code> may run more than once and must be idempotent; <code>finalize</code> runs once. Chain up with <code>base.dispose ()</code> last.</li></ul>
+<p>Signals are the observer mechanism, and the connection function matters:</p>
+<pre><code>public class Store : Object {
+    public signal void changed (int total);
+    public int total { get; private set; default = 0; }
+
+    public void add (int n) {
+        total += n;
+        changed (total);
+    }
+}
+
+var store = new Store ();
+store.changed.connect ((total) =&gt; {
+    stdout.printf (&quot;now %d\n&quot;, total);
+});</code></pre>
+<p>A lambda that captures <code>this</code> creates a strong reference from the emitter to the receiver, so if the emitter outlives the receiver the handler runs against freed memory. Connecting a bound method (<code>store.changed.connect (on_changed)</code>) makes Vala emit <code>g_signal_connect_object</code>, which disconnects automatically when the receiver is destroyed. That is the fix for the most common GTK crash, and it costs nothing.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>project/
   meson.build                project(&#x27;app&#x27;, &#x27;vala&#x27;, &#x27;c&#x27;, version: ...)
   src/
-    meson.build              executable(...) with sources, dependencies, c_args
+    meson.build              executable(...) with sources, dependencies, vala_args
     main.vala                int main(string[] args) — creates the Gtk.Application
     Application.vala         the Gtk.Application subclass
     Window.vala              a Gtk.ApplicationWindow with a [GtkTemplate] UI
@@ -58,7 +143,7 @@
     meson.build              test(&#x27;name&#x27;, executable(...))
     test-window.vala         Test.add_func cases
   vapi/                      hand-written bindings for C libraries without a GIR</code></pre>
-<p>The common beginner mistake is committing the generated <code>.c</code> and <code>.h</code> files that <code>valac -C</code> produces, and then editing them; they are build output, they belong in the build directory, and any fix you make there is erased at the next build. The second is hand-listing sources in <code>meson.build</code> and forgetting a new file — use <code>files()</code> so a missing symbol shows up as a link error, not as a file nobody builds. The third is dropping a <code>.vapi</code> next to the sources and expecting <code>--pkg</code> to find it: bindings live in a <code>vapi/</code> directory passed with <code>--vapidir</code>, and <code>.ui</code>, gschema and icons must sit under <code>data/</code> or <code>gnome.compile_resources</code> will never see them.</p>
+<p>Three beginner mistakes, in order of how much time they cost. Committing the generated <code>.c</code> and <code>.h</code> files that <code>valac -C</code> produces and then editing them — they are build output, any fix there is erased at the next build. Hand-listing sources in <code>meson.build</code> and forgetting a new file — use <code>files()</code> so a missing symbol is a link error rather than a file nobody builds. And dropping a <code>.vapi</code> next to the sources and expecting <code>--pkg</code> to find it: bindings live in a directory passed with <code>--vapidir</code>, and <code>.ui</code>, gschema and icons must sit under <code>data/</code> or <code>gnome.compile_resources</code> never sees them.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># toolchain and libraries (Debian/Ubuntu names)
 sudo apt install valac meson ninja-build libgtk-4-dev libgee-0.8-dev
@@ -68,42 +153,113 @@ valac --api-version
 # one-shot builds
 valac --pkg gtk4 src/main.vala -o build/app
 valac --pkg gtk4 --pkg gee-0.8 --target-glib=2.76 src/*.vala -o build/app
-valac -C --pkg gtk4 src/main.vala            # emit main.c next to the source
-valac -C -H build/app.h --pkg gtk4 src/main.vala
-valac -X -w --pkg gtk4 src/main.vala -o build/app   # silence warnings from generated C
+valac -C --pkg gtk4 src/main.vala                  # emit main.c next to the source
 valac --fatal-warnings --pkg gtk4 src/main.vala -o build/app
-valac --enable-checking --pkg gtk4 src/main.vala -o build/app
 valac --disable-assert --pkg gtk4 src/main.vala -o build/app   # release builds
 
-# dependencies are declared in meson.build and resolved by pkg-config:
-#   dependency(&#x27;gtk4&#x27;), dependency(&#x27;gee-0.8&#x27;)
+# Meson drives the real thing; dependencies resolve through pkg-config
 meson setup build --buildtype=debug
 meson setup build --buildtype=release
 meson compile -C build
-ninja -C build
 meson test -C build
 meson install -C build
 
-# lint and format
+# lint
 io.elementary.vala-lint src/
 io.elementary.vala-lint --fix src/
-io.elementary.vala-lint --generate-config &gt;&gt; vala-lint.conf
+io.elementary.vala-lint --generate-config &gt;&gt; vala-lint.conf</code></pre>
+<p>A <code>meson.build</code> for the same program, which is what you actually ship:</p>
+<pre><code>project(&#x27;counter&#x27;, &#x27;vala&#x27;, &#x27;c&#x27;, version: &#x27;0.1.0&#x27;, meson_version: &#x27;&gt;= 0.59&#x27;)
+gnome = import(&#x27;gnome&#x27;)
 
-# debug and profile
-G_DEBUG=fatal-warnings ./build/src/app
-G_DEBUG=fatal-criticals ./build/src/app
-G_MESSAGES_DEBUG=all ./build/src/app
-gdb ./build/src/app
-G_DEBUG=gc-friendly G_SLICE=always-malloc valgrind --leak-check=full ./build/src/app
-valgrind --tool=callgrind ./build/src/app
-perf record -g ./build/src/app &amp;&amp; perf report</code></pre>
+glib_dep = dependency(&#x27;glib-2.0&#x27;, version: &#x27;&gt;= 2.76&#x27;)
+gtk_dep  = dependency(&#x27;gtk4&#x27;, version: &#x27;&gt;= 4.10&#x27;)
+gee_dep  = dependency(&#x27;gee-0.8&#x27;)
+
+sources = files(&#x27;src/main.vala&#x27;, &#x27;src/Window.vala&#x27;)
+
+executable(&#x27;counter&#x27;, sources,
+  dependencies: [glib_dep, gtk_dep, gee_dep],
+  vala_args: [&#x27;--target-glib=2.76&#x27;],
+  install: true)
+
+test(&#x27;counter&#x27;, executable(&#x27;test-counter&#x27;, &#x27;tests/test-counter.vala&#x27;, &#x27;src/Counter.vala&#x27;,
+  dependencies: [glib_dep]))</code></pre>
+<p><code>--target-glib</code> in <code>vala_args</code> is the compatibility contract: without it, generated code calls APIs from your build machine&#x27;s GLib and crashes or fails to link on an older runtime. Set it to the oldest version you support, and make the <code>dependency()</code> version constraint agree with it, or the two will drift apart.</p>
+<h2 id="gtk-ecosystem-and-bindings">GTK ecosystem and bindings</h2>
+<p>Vala has no standard library of its own beyond a thin layer over GLib. Everything else arrives as a binding: <code>.vapi</code> files describe a C library&#x27;s API in Vala syntax, and <code>--pkg name</code> finds <code>name.vapi</code> on the search path and adds the matching pkg-config flags for the C side. Most <code>.vapi</code> files are generated from GObject Introspection <code>.gir</code> files, which is why <code>--pkg gtk4</code> works without anyone hand-writing GTK bindings.</p>
+<ul><li><code>--pkg gtk4</code> pulls GTK 4, <code>--pkg libadwaita-1</code> the GNOME adaptive widgets, <code>--pkg gee-0.8</code> the collection library, <code>--pkg gio-2.0</code> (implied by glib) the async and D-Bus layer, <code>--pkg libsoup-3.0</code> HTTP, <code>--pkg gstreamer-1.0</code> media.</li><li>Bindings live in <code>/usr/share/vala*/vapi</code> and <code>/usr/share/gir-1.0</code>; <code>--vapidir dir</code> adds your own.</li><li>The UI is a <code>.ui</code> file compiled into a GResource, and the widget binds it by template, not by hand:</li></ul>
+<pre><code>[GtkTemplate (ui = &quot;/org/example/Counter/ui/window.ui&quot;)]
+public class Window : Gtk.ApplicationWindow {
+    [GtkChild] private unowned Gtk.Label total_label;
+    [GtkChild] private unowned Gtk.Button reset_button;
+
+    construct {
+        reset_button.clicked.connect (() =&gt; {
+            total_label.label = &quot;0&quot;;
+        });
+    }
+}</code></pre>
+<p><code>[GtkChild]</code> fields must be <code>unowned</code> — the template owns them, and a strong reference creates a cycle that keeps the window alive. The id in the <code>.ui</code> file is what binds, so a typo gives a runtime <code>Gtk-CRITICAL</code> at first use rather than a compile error, which is why the debugging section leads with <code>G_DEBUG=fatal-criticals</code>.</p>
+<p>Modern GTK lists use a model and a factory rather than building rows: <code>Gtk.ListView</code> with a <code>Gio.ListStore</code> of your objects and a <code>Gtk.SignalListItemFactory</code> that binds an existing row on <code>setup</code> and updates it on <code>bind</code>. That recycling is the single biggest UI performance lever in a GTK 4 application.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Calling C is the normal case, not an escape hatch. A hand-written binding for a library without a GIR is a small <code>.vapi</code> file:</p>
+<pre><code>[CCode (cheader_filename = &quot;mylib.h&quot;, lower_case_cprefix = &quot;mylib_&quot;)]
+namespace MyLib {
+    [CCode (cname = &quot;mylib_open&quot;, simple_generics = false)]
+    public int open_file (string path);
+
+    public size_t read_chunk (int handle, uint8[] buffer);
+}</code></pre>
+<p>With <code>lower_case_cprefix = &quot;mylib_&quot;</code>, <code>MyLib.open_file</code> maps to <code>mylib_open_file</code> unless <code>cname</code> overrides it. <code>cheader_filename</code> is what <code>valac</code> puts in the generated <code>#include</code>, so the header must be on the include path and its library in the link line. <code>uint8[]</code> without a length is a <code>(buffer, length)</code> pair in C — Vala passes both, which is why array parameters in bindings need <code>[CCode (array_length = false)]</code> when the C function does not take a length.</p>
+<p>Going the other way, Vala can produce a C library plus bindings for other Vala code:</p>
+<pre><code>valac --library=mylib --header=mylib.h --vapi=mylib.vapi \
+      --pkg glib-2.0 mylib/*.vala</code></pre>
+<p>That emits <code>mylib.c</code>, <code>mylib.h</code> and <code>mylib.vapi</code>: a normal GObject header usable from C, and a <code>.vapi</code> that gives downstream Vala projects type checking. Add <code>-X -fPIC --shared</code> (or Meson <code>shared_library()</code>) for a <code>.so</code>.</p>
+<p>For other languages, run <code>g-ir-scanner</code> over the header to produce a <code>.gir</code>, and Python, JavaScript, Rust and C# get bindings from it. That is the whole reason Vala&#x27;s async methods are compiled to <code>*_async</code>/<code>*_finish</code> pairs: it is the GIO idiom, so the introspection layer exposes it correctly everywhere.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Reference counting is the memory model. Every strong assignment is a <code>ref</code>/<code>unref</code> pair, so <code>unowned</code> on a return type or parameter is a real performance decision, not decoration — and <code>weak</code> is only for breaking cycles.</li><li>Break cycles deliberately: a parent holding a child strongly and a child pointing back must use <code>weak</code> for the back-reference, or neither is ever freed. This is the single most common Vala leak.</li><li><code>async</code> is cooperative, not parallel. It interleaves work on the main loop, so it is right for waiting on I/O and wrong for CPU work; anything blocking inside an <code>async</code> method freezes the whole application.</li><li>Uncaught errors are only a <em>warning</em> from <code>valac</code>, and the process aborts if the error reaches <code>main</code>. Build CI with <code>--fatal-warnings</code> so an unhandled <code>GLib.Error</code> fails the build instead of shipping.</li><li>Connect signals to a bound method where possible: Vala then emits <code>g_signal_connect_object</code>, which disconnects the handler when the receiver is destroyed. A plain lambda capturing <code>this</code> is how use-after-free bugs get into GTK applications.</li><li>Vala properties are not fields. A <code>get; set;</code> property goes through <code>g_object_get</code>/<code>g_object_set</code> and a <code>GValue</code> round-trip, so in a hot loop read a field or add a plain method.</li><li>Declare ownership on the boundary: <code>owned</code> when you hand ownership out, <code>unowned</code> when you borrow, and <code>(owned) x</code> to transfer explicitly. The generated C is the truth, and <code>valac -C</code> shows it.</li><li><code>--target-glib</code> is a compatibility contract, not a tuning knob. Without it, generated code calls APIs from your build machine&#x27;s GLib and crashes on an older runtime; set it to the oldest version you support.</li><li>Use <code>construct { }</code> for property initialisation and do signal connections there rather than in the constructor body, so subclasses and <code>Object(...)</code> construction behave the same way.</li><li><code>GtkTemplate</code> plus a <code>.ui</code> file is the supported way to build widgets: bind children with <code>[GtkChild]</code>, load once via <code>set_template_from_resource</code>, and stop constructing widget trees in code.</li><li>Strings are <code>char*</code> underneath; <code>+</code> in a loop allocates each time. Use <code>StringBuilder</code> or <code>string.joinv</code>, and <code>@&quot;...&quot;</code> templates for interpolation.</li><li>Chain up in <code>dispose</code>: every override calls <code>base.dispose()</code> last, and every <code>dispose</code> is safe to run twice (null the handle, check before disconnecting).</li></ul>
+<ul><li><strong>Reference counting is the memory model.</strong> Every strong assignment is a <code>ref</code>/<code>unref</code> pair, so <code>unowned</code> on a return type or parameter is a real performance decision, not decoration — and <code>weak</code> is only for breaking cycles.</li><li><strong>Break cycles deliberately.</strong> A parent holding a child strongly and a child pointing back must use <code>weak</code> for the back-reference, or neither is ever freed.</li><li><strong><code>async</code> is cooperative, not parallel.</strong> It interleaves on the main loop, so it is right for waiting on I/O and wrong for CPU work; anything blocking inside an <code>async</code> method freezes the whole application.</li><li><strong>Uncaught errors are only a warning from <code>valac</code></strong>, and the process aborts if the error reaches <code>main</code>. Build CI with <code>--fatal-warnings</code> so an unhandled <code>GLib.Error</code> fails the build instead of shipping.</li><li><strong>Connect signals to a bound method where possible.</strong> Vala then emits <code>g_signal_connect_object</code>, which disconnects the handler when the receiver is destroyed; a plain lambda capturing <code>this</code> is how use-after-free gets into GTK applications.</li><li><strong>Vala properties are not fields.</strong> A <code>get; set;</code> property goes through <code>g_object_get</code>/<code>g_object_set</code> and a <code>GValue</code> round-trip, so in a hot loop read a field or add a plain method.</li><li><strong>Declare ownership on the boundary:</strong> <code>owned</code> when you hand ownership out, <code>unowned</code> when you borrow, <code>(owned) x</code> to transfer explicitly. The generated C is the truth, and <code>valac -C</code> shows it.</li><li><strong><code>--target-glib</code> is a compatibility contract, not a tuning knob.</strong> Without it, generated code calls APIs from the build machine&#x27;s GLib and fails on an older runtime.</li><li><strong>Use <code>construct { }</code> for property initialisation and signal connections</strong>, so subclasses and <code>Object (...)</code> construction behave the same way.</li><li><strong><code>GtkTemplate</code> plus a <code>.ui</code> file is the supported way to build widgets.</strong> Bind children with <code>[GtkChild]</code>, load once through the compiled resource, and stop constructing widget trees in code.</li><li><strong>Strings are <code>char*</code> underneath.</strong> <code>+</code> in a loop allocates each time; use <code>StringBuilder</code> or <code>string.joinv</code>, and <code>@&quot;...&quot;</code> templates for interpolation.</li><li><strong>Chain up in <code>dispose</code>.</strong> Every override calls <code>base.dispose ()</code> last, and every <code>dispose</code> is safe to run twice (null the handle, check before disconnecting).</li><li><strong>Generics are not monomorphised.</strong> <code>Gee.ArrayList&lt;int&gt;</code> boxes; for hot numeric data use <code>GenericArray&lt;int&gt;</code> or a plain array.</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>Reading a file line by line without slurping it, and handling the error path:</p>
+<pre><code>public int count_errors (string path) throws Error {
+    var file = File.new_for_path (path);
+    var stream = new DataInputStream (file.read ());
+    int n = 0;
+    string? line;
+    while ((line = stream.read_line ()) != null) {
+        if (line.contains (&quot;ERROR&quot;)) {
+            n++;
+        }
+    }
+    return n;
+}</code></pre>
+<p>An async HTTP fetch with a <code>Cancellable</code>, which is what a GTK app should do instead of blocking:</p>
+<pre><code>async string fetch (string url, Cancellable? cancellable = null) throws Error {
+    var session = new Soup.Session ();
+    var message = new Soup.Message (&quot;GET&quot;, url);
+    var bytes = yield session.send_and_read_async (message, Priority.DEFAULT, cancellable);
+    return (string) bytes.get_data ();
+}</code></pre>
+<p>Driving an async call from a plain <code>main</code>, which is where most first attempts hang:</p>
+<pre><code>int main (string[] args) {
+    var loop = new MainLoop ();
+    fetch.begin (&quot;https://example.org&quot;, null, (obj, res) =&gt; {
+        try {
+            stdout.printf (&quot;%s\n&quot;, fetch.end (res));
+        } catch (Error e) {
+            stderr.printf (&quot;%s\n&quot;, e.message);
+        }
+        loop.quit ();
+    });
+    loop.run ();
+    return 0;
+}</code></pre>
+<p>There is no main loop unless you make one — <code>fetch.begin</code> alone does nothing observable, because <code>yield</code> needs a <code>MainContext</code> to resume on. <code>async main</code> (Vala 0.56 and later) removes the boilerplate; check the toolchain first.</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Signal handler outliving its receiver</td><td>crash or corruption when the emitter fires after the receiver died</td><td>connect a bound method (<code>g_signal_connect_object</code> semantics), or disconnect in <code>dispose</code></td></tr><tr><td>Reference cycle through a signal or closure</td><td>object never freed; memory grows with every window opened</td><td>make the back-reference <code>weak</code>, or drop the handler in <code>dispose</code></td></tr><tr><td><code>async</code> method with no running main loop</td><td>the callback never runs; the program appears to hang or exit silently</td><td><code>async main</code> (0.56+) or <code>new MainLoop().run()</code></td></tr><tr><td>Blocking call inside an <code>async</code> method</td><td>UI freezes although the method &quot;yields&quot;</td><td>move the work to a thread or use the async variant of the API</td></tr><tr><td>Unhandled error</td><td><code>warning: unhandled error &#x27;GLib.IOError&#x27;</code> at build, abort at runtime</td><td>wrap in <code>try</code>/<code>catch</code>; add <code>--fatal-warnings</code> to CI</td></tr><tr><td>Connecting the same signal twice</td><td>handler runs twice; duplicated rows, double writes</td><td>connect once, in <code>construct</code>, and guard with a stored handler id</td></tr><tr><td>Missing <code>base.dispose()</code> in an override</td><td>leak that valgrind attributes to the base class</td><td>chain up, and null handles so the second run is safe</td></tr><tr><td><code>unowned</code> reference stored past its owner</td><td>dangling pointer, crash inside GLib</td><td>hold a strong reference or use <code>weak</code></td></tr><tr><td>No <code>--target-glib</code></td><td>works on the build machine, <code>undefined symbol</code> on older distros</td><td><code>--target-glib=2.76</code> or the <code>glib_dep</code> version in meson</td></tr><tr><td>Missing <code>--pkg</code></td><td><code>Package &#x27;gtk4&#x27; not found in specified vala API directories or GIR directories</code></td><td>add the <code>--pkg</code>, or the <code>dependency()</code> in <code>meson.build</code></td></tr><tr><td>Editing the generated C</td><td>fix disappears at the next build; the diff is noise</td><td>fix the <code>.vala</code>; use <code>-C</code> only to <em>read</em> the C</td></tr><tr><td>Property access inside a tight loop</td><td>much slower than the equivalent field read</td><td>use a field or a plain getter method</td></tr><tr><td>Async operation never cancelled</td><td>callback fires after the window closed, then crashes</td><td>keep a <code>Cancellable</code> and cancel it in <code>dispose</code></td></tr><tr><td>String <code>+</code> in a loop</td><td>quadratic time and allocator churn</td><td><code>StringBuilder</code></td></tr><tr><td><code>assert</code> relied on in a release build</td><td>check vanishes under <code>--disable-assert</code></td><td>validate with an <code>if</code> that throws a <code>GLib.Error</code></td></tr><tr><td>Mutating a collection while <code>foreach</code>-ing it</td><td>skipped elements, crash, or infinite loop</td><td>collect changes first, or iterate a copy</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Signal handler outliving its receiver</td><td>Crash or corruption when the emitter fires after the receiver died</td><td>Connect a bound method, or disconnect in <code>dispose</code></td></tr><tr><td>Reference cycle through a signal or closure</td><td>Object never freed; memory grows with every window opened</td><td>Make the back-reference <code>weak</code>, or drop the handler in <code>dispose</code></td></tr><tr><td><code>async</code> method with no running main loop</td><td>The callback never runs; the program appears to hang or exit silently</td><td><code>async main</code> or <code>new MainLoop ().run ()</code></td></tr><tr><td>Blocking call inside an <code>async</code> method</td><td>UI freezes although the method &quot;yields&quot;</td><td>Move the work to a thread or use the async variant of the API</td></tr><tr><td>Unhandled error</td><td><code>warning: unhandled error</code> at build, abort at run time</td><td>Wrap in <code>try</code>/<code>catch</code>; add <code>--fatal-warnings</code> to CI</td></tr><tr><td>Connecting the same signal twice</td><td>Handler runs twice; duplicated rows, double writes</td><td>Connect once, in <code>construct</code>, and guard with a stored handler id</td></tr><tr><td>No <code>--target-glib</code></td><td>Works on the build machine, <code>undefined symbol</code> on older distros</td><td><code>--target-glib=2.76</code> matching the <code>glib_dep</code> constraint</td></tr><tr><td>Missing <code>--pkg</code></td><td><code>Package &#x27;gtk4&#x27; not found in specified vala API directories or GIR directories</code></td><td>Add the <code>--pkg</code>, or the <code>dependency()</code> in <code>meson.build</code></td></tr><tr><td>Editing the generated C</td><td>Fix disappears at the next build; the diff is noise</td><td>Fix the <code>.vala</code>; use <code>-C</code> only to read the C</td></tr><tr><td>Property access inside a tight loop</td><td>Much slower than the equivalent field read</td><td>Use a field or a plain getter method</td></tr><tr><td>Async operation never cancelled</td><td>Callback fires after the window closed, then crashes</td><td>Keep a <code>Cancellable</code> and cancel it in <code>dispose</code></td></tr><tr><td>String <code>+</code> in a loop</td><td>Quadratic time and allocator churn</td><td><code>StringBuilder</code></td></tr><tr><td><code>[GtkChild]</code> field declared without <code>unowned</code></td><td>Window never freed after close</td><td><code>private unowned Gtk.Label label;</code></td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>Build with debug info (<code>meson setup build --buildtype=debug</code>, or <code>valac -g</code>) and run under <code>gdb ./build/src/app</code>. Because the code you wrote is not the code that runs, the most effective Vala-specific technique is to compile with <code>-C</code>, read the generated C for the function in question, and look for the missing <code>g_object_unref</code>, the extra <code>g_object_ref</code>, or the <code>g_signal_connect</code> that should have been <code>g_signal_connect_object</code>. Most Vala bugs are visible there in a way they are not in the Vala source.</p>
-<p>GLib also tells you a great deal at runtime if you make it fatal. <code>G_DEBUG=fatal-warnings</code> turns the first <code>g_warning</code> into a <code>SIGTRAP</code>, so you get a backtrace at the moment the invariant broke instead of a hundred lines later; <code>G_DEBUG=fatal-criticals</code> does the same for <code>CRITICAL</code>. <code>G_MESSAGES_DEBUG=all</code> enables the debug-level log domains, and <code>G_DEBUG=gc-friendly G_SLICE=always-malloc</code> makes valgrind&#x27;s leak report meaningful rather than full of GLib&#x27;s slice allocator noise.</p>
+<p>GLib tells you more at run time if you make it fatal. <code>G_DEBUG=fatal-warnings</code> turns the first <code>g_warning</code> into a <code>SIGTRAP</code>, so you get a backtrace where the invariant broke instead of a hundred lines later; <code>G_DEBUG=fatal-criticals</code> does the same for <code>CRITICAL</code>. <code>G_MESSAGES_DEBUG=all</code> enables debug-level log domains, and <code>G_DEBUG=gc-friendly G_SLICE=always-malloc</code> makes valgrind&#x27;s leak report meaningful instead of slice-allocator noise.</p>
 <pre><code>valac -C --pkg gtk4 src/window.vala          # read the generated window.c
 G_DEBUG=fatal-warnings gdb ./build/src/app   # stop at the first warning
 #   run / bt / frame N / p obj-&gt;ref_count
@@ -112,40 +268,80 @@ G_DEBUG=fatal-criticals ./build/src/app      # catch a NULL widget at the source
 G_DEBUG=gc-friendly G_SLICE=always-malloc \
   valgrind --leak-check=full --num-callers=30 ./build/src/app
 G_MESSAGES_DEBUG=all ./build/src/app         # see g_debug output from every domain
-GTK_DEBUG=interactive ./build/src/app        # GTK inspector: widget tree, CSS, GType
-sysprof ./build/src/app                      # where the main loop actually spends time</code></pre>
-<p>The three tells that identify the usual culprit:</p>
-<ol><li>A <code>CRITICAL **: ...: assertion &#x27;G_IS_OBJECT (object)&#x27; failed</code> followed by a crash — the object was already finalized, so you are holding a borrowed pointer whose owner died. Look for an <code>unowned</code> field or a signal connected without <code>connect_object</code>.</li><li>Memory that grows every time you open and close a window, with valgrind showing the objects still reachable rather than lost — a reference cycle. The fix is <code>weak</code> on the back-edge, not a manual <code>unref</code>.</li><li>A callback that never fires, or fires after the fact — there is no main loop running, or the operation was never cancelled. Check that <code>main</code> runs a loop and that every async start has a matching <code>Cancellable</code>.</li></ol>
+GTK_DEBUG=interactive ./build/src/app        # GTK inspector: widget tree, CSS, GType</code></pre>
+<p>Three tells identify the usual culprit:</p>
+<ol><li>A <code>CRITICAL **: ...: assertion &#x27;G_IS_OBJECT (object)&#x27; failed</code> followed by a crash — the object was already finalised, so you are holding a borrowed pointer whose owner died. Look for an <code>unowned</code> field or a signal connected without <code>connect_object</code>.</li><li>Memory that grows every time you open and close a window, with valgrind showing the objects still reachable rather than lost — a reference cycle. The fix is <code>weak</code> on the back-edge, not a manual <code>unref</code>.</li><li>A callback that never fires, or fires after the fact — there is no main loop running, or the operation was never cancelled. Check that <code>main</code> runs a loop and that every async start has a matching <code>Cancellable</code>.</li></ol>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>error: The name &#x27;foo&#x27; does not exist in the context of &#x27;Bar&#x27;</code></td><td>the member is not on that type, or the class you think you are in is not the one in scope</td><td>check the type; a <code>using</code> or a wrong <code>namespace</code> is the usual cause</td></tr><tr><td><code>error: Assignment: Cannot convert from &#x27;double&#x27; to &#x27;int&#x27;</code></td><td>an implicit narrowing the compiler will not do</td><td>convert explicitly with <code>(int) x</code></td></tr><tr><td><code>error: Package &#x27;gtk4&#x27; not found in specified vala API directories or GIR directories</code></td><td>the <code>--pkg</code> name has no <code>.vapi</code> on the search path</td><td>install the <code>-dev</code> package, add <code>--pkg</code>, or point <code>--vapidir</code> at your bindings</td></tr><tr><td><code>warning: unhandled error &#x27;GLib.IOError&#x27;</code></td><td>a throwing call was not wrapped; this is only a warning, and it aborts at runtime</td><td><code>try</code>/<code>catch</code> it, and add <code>--fatal-warnings</code> to CI</td></tr><tr><td><code>error: &#x27;x&#x27; is an ambiguous reference between &#x27;A&#x27; and &#x27;B&#x27;</code></td><td>two imported namespaces define the same name</td><td>qualify it (<code>A.x</code>)</td></tr><tr><td><code>error: Cannot capture reference or output parameter &#x27;x&#x27;</code></td><td>a lambda captured a <code>ref</code>/<code>out</code> parameter</td><td>copy it into a local first</td></tr><tr><td><code>GLib-GObject-CRITICAL **: ...: assertion &#x27;G_IS_OBJECT (object)&#x27; failed</code></td><td>you used an object after it was finalized</td><td>hold a strong reference, or check the ownership annotation</td></tr><tr><td><code>Gtk-CRITICAL **: ...: assertion &#x27;GTK_IS_WIDGET (widget)&#x27; failed</code></td><td>a widget pointer is stale or was never set by <code>[GtkChild]</code></td><td>verify the template id matches the <code>.ui</code> file, and that the object was not destroyed</td></tr><tr><td><code>GLib-GObject-WARNING **: invalid cast from &#x27;GtkButton&#x27; to &#x27;GtkLabel&#x27;</code></td><td>the <code>.ui</code> file declares a different type than the Vala field</td><td>fix the class in the <code>.ui</code>, or the field type</td></tr><tr><td><code>Segmentation fault</code> with a generated <code>.c</code> line in the backtrace</td><td>a double <code>unref</code> or a use-after-free in the generated code</td><td>read the generated C around that line and fix the ownership annotation</td></tr><tr><td><code>** (process:1234): WARNING **: &lt;message&gt;</code></td><td>your own <code>warning()</code> from a caught error</td><td>expected; make it <code>critical()</code> if it should abort, or log it properly</td></tr><tr><td><code>undefined symbol: gtk_...</code> at runtime on another machine</td><td>generated code targeted a newer GLib/GTK than the runtime</td><td>rebuild with <code>--target-glib</code> set to the oldest supported version</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>error: The name &#x27;foo&#x27; does not exist in the context of &#x27;Bar&#x27;</code></td><td>The member is not on that type, or the class in scope is not the one you think</td><td>Check the type; a <code>using</code> or a wrong namespace is the usual cause</td></tr><tr><td><code>error: Assignment: Cannot convert from &#x27;double&#x27; to &#x27;int&#x27;</code></td><td>An implicit narrowing the compiler will not do</td><td>Convert explicitly with <code>(int) x</code></td></tr><tr><td><code>error: Package &#x27;gtk4&#x27; not found in specified vala API directories or GIR directories</code></td><td>The <code>--pkg</code> name has no <code>.vapi</code> on the search path</td><td>Install the <code>-dev</code> package, add <code>--pkg</code>, or point <code>--vapidir</code> at your bindings</td></tr><tr><td><code>warning: unhandled error</code></td><td>A throwing call was not wrapped; only a warning, but it aborts at run time</td><td><code>try</code>/<code>catch</code> it, and add <code>--fatal-warnings</code> to CI</td></tr><tr><td><code>error: &#x27;x&#x27; is an ambiguous reference between &#x27;A&#x27; and &#x27;B&#x27;</code></td><td>Two imported namespaces define the same name</td><td>Qualify it (<code>A.x</code>)</td></tr><tr><td><code>GLib-GObject-CRITICAL **: assertion &#x27;G_IS_OBJECT (object)&#x27; failed</code></td><td>You used an object after it was finalised</td><td>Hold a strong reference, or check the ownership annotation</td></tr><tr><td><code>Gtk-CRITICAL **: assertion &#x27;GTK_IS_WIDGET (widget)&#x27; failed</code></td><td>A widget pointer is stale or was never set by <code>[GtkChild]</code></td><td>Verify the template id matches the <code>.ui</code> file, and that the object was not destroyed</td></tr><tr><td><code>Segmentation fault</code> with a generated <code>.c</code> line in the backtrace</td><td>A double <code>unref</code> or a use-after-free in generated code</td><td>Read the generated C around that line and fix the ownership annotation</td></tr><tr><td><code>undefined symbol: gtk_...</code> at run time on another machine</td><td>Generated code targeted a newer GLib/GTK than the runtime</td><td>Rebuild with <code>--target-glib</code> set to the oldest supported version</td></tr></tbody></table></div>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>GLib&#x27;s test framework is built in, so a Vala project needs no test dependency beyond <code>glib-2.0</code>:</p>
+<pre><code>void test_add_accumulates () {
+    var counter = new Counter ();
+    counter.add (1);
+    counter.add (2);
+    assert (counter.total == 3);
+}
+
+void test_negative_throws () {
+    var counter = new Counter ();
+    try {
+        counter.add (-1);
+        assert_not_reached ();
+    } catch (CounterError e) {
+        assert (e is CounterError.NEGATIVE);
+    }
+}
+
+int main (string[] args) {
+    Test.init (ref args);
+    Test.add_func (&quot;/counter/add&quot;, test_add_accumulates);
+    Test.add_func (&quot;/counter/negative&quot;, test_negative_throws);
+    return Test.run ();
+}</code></pre>
+<p>The path convention (<code>/suite/case</code>) is what <code>-p /counter/*</code> filters on, and <code>Test.run ()</code> returns the exit status, so the test binary is CI-ready as-is. <code>meson test -C build</code> runs every registered <code>test()</code> and prints a summary; <code>meson test -C build --print-errorlogs</code> is what you want in CI. For TAP-consuming runners, <code>Test.run</code> can be initialised with <code>Test.init (ref args)</code> plus <code>G_TEST_OPTION_ISOLATE_DIRS</code> and the <code>--tap</code> argument.</p>
+<pre><code># .github/workflows/ci.yml
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update &amp;&amp; apt-get install -y valac meson ninja-build libgtk-4-dev libgee-0.8-dev
+      - run: meson setup build --buildtype=debug
+      - run: meson compile -C build
+      - run: meson test -C build --print-errorlogs</code></pre>
+<p>Add <code>-Dwerror=true</code> in <code>meson.build</code> (<code>add_project_arguments (&#x27;--fatal-warnings&#x27;, language: &#x27;vala&#x27;)</code>) so a warning is a failed build, and run the suite under <code>G_DEBUG=fatal-criticals</code> so a GLib assertion in a test is a failure rather than a log line nobody reads.</p>
 <h2 id="performance">Performance</h2>
 <p>Cost lives in reference-count traffic, <code>GValue</code> round-trips, allocation, and anything on the main loop. Reading a <code>get; set;</code> property in a loop goes through <code>g_object_get</code> and boxes the value; string <code>+</code> allocates a new buffer per concatenation; a <code>Gee.ArrayList</code> of boxed structs allocates per element; and building GTK widgets per row instead of recycling them dominates everything else in a list view. Because <code>async</code> runs on the main loop, a single blocking call also shows up as &quot;the whole app is slow&quot;.</p>
-<p>Measure with <code>sysprof</code> first — it understands GLib and the main loop, so it separates &quot;the app is busy&quot; from &quot;the app is waiting&quot; — then <code>perf record -g</code> for a flat CPU profile, and <code>valgrind --tool=callgrind</code> when you need instruction counts for a pure function. For a UI stall, <code>GTK_DEBUG=interactive</code> shows the widget tree, which is how you discover you built 10,000 rows.</p>
+<p>Measure with <code>sysprof-cli</code> first — it understands GLib and the main loop, so it separates &quot;the app is busy&quot; from &quot;the app is waiting&quot; — then <code>perf record -g</code> for a flat CPU profile, and <code>valgrind --tool=callgrind</code> when you need instruction counts for a pure function. For a UI stall, <code>GTK_DEBUG=interactive</code> shows the widget tree — how you discover you built ten thousand rows.</p>
+<pre><code>sysprof-cli capture.syscap -- ./build/src/app
+perf record -g ./build/src/app &amp;&amp; perf report
+valgrind --tool=callgrind ./build/src/app</code></pre>
 <p>Wins, in order:</p>
-<ol><li>Get work off the main loop: async I/O for waiting, a thread for CPU, results handed back through <code>Idle.add</code>. This is usually the entire fix for a frozen UI.</li><li>Stop building widgets per item — use <code>Gtk.ListView</code>/<code>ColumnView</code> with a <code>ListModel</code> and a factory that recycles rows.</li><li>Replace property reads in hot loops with field reads or plain methods, removing the <code>GValue</code> round-trip.</li><li>Return <code>unowned</code> from accessors that do not transfer ownership, and avoid needless strong references in local variables.</li><li>Build strings with <code>StringBuilder</code>; format once, not per element.</li><li>Preallocate collections, or use <code>GenericArray</code>/plain arrays for hot numeric data instead of boxed <code>Gee</code> containers.</li><li>Batch signal emission and property notifications: emit once after a bulk change instead of once per element.</li><li>Build release properly: <code>meson setup build --buildtype=release</code> and pass optimisation to the C compiler (<code>-X -O2</code>), which is where the real code generation happens.</li></ol>
-<p>The optimisation that is a waste of time: hand-tuning the generated C, or chasing <code>--enable-checking</code> overhead, when the profile shows the time going into <code>g_object_get</code>/<code>g_object_set</code> round-trips or into re-creating widgets. The generated C is build output — any improvement you make there is thrown away, and the equivalent Vala change (read the field, recycle the row) is both faster and durable.</p>
+<ol><li>Get work off the main loop: async I/O for waiting, a thread for CPU, results handed back through <code>Idle.add</code>.</li><li>Stop building widgets per item — use <code>Gtk.ListView</code>/<code>ColumnView</code> with a <code>ListModel</code> and a factory that recycles rows.</li><li>Replace property reads in hot loops with field reads or plain methods, removing the <code>GValue</code> round-trip.</li><li>Return <code>unowned</code> from accessors that do not transfer ownership, and avoid needless strong references in locals.</li><li>Build strings with <code>StringBuilder</code>; format once, not per element.</li><li>Build release properly: <code>meson setup build --buildtype=release</code>, and pass optimisation through to the C compiler (<code>-X -O2</code>), which is where the real code generation happens.</li></ol>
+<p>The optimisation that is a waste of time: hand-tuning the generated C, or chasing <code>--enable-checking</code> overhead, when the profile shows the time going into <code>g_object_get</code>/<code>g_object_set</code> round-trips or into re-creating widgets. The generated C is build output — any improvement there is thrown away, and the equivalent Vala change (read the field, recycle the row) is both faster and durable.</p>
 <h2 id="security">Security</h2>
-<ul><li>Signal handlers connected without an owning reference. If the emitter outlives the receiver, the handler runs against freed memory — a use-after-free that is reachable from any UI event. Connect bound methods so the connection dies with the receiver, and disconnect in <code>dispose</code>.</li><li>Format-string injection. <code>stdout.printf (user_string)</code> treats the input as a format string and reads arguments off the stack. Always <code>printf (&quot;%s&quot;, user_string)</code>, and prefer <code>print</code> for plain output.</li><li>Unhandled errors treated as impossible. Because <code>valac</code> only warns, a failure path can reach <code>main</code> and abort the process; in a service that is a denial of service, and in a parser it can skip validation entirely. Make warnings fatal in CI and handle errors at every boundary.</li><li>Shell and path injection. <code>Process.spawn_command_line_sync</code> and unvalidated paths from <code>GLib.File</code>/URI input are the two standard routes: build argument vectors instead of command lines, and canonicalise and confine paths before opening them.</li><li>Over-exported D-Bus interfaces. A class registered on the bus exports every public property and method it declares, including ones you meant to keep internal; mark properties <code>private</code>/<code>internal</code> or use <code>construct-only</code> deliberately, because the interface definition follows the accessors.</li><li>Deserialising untrusted <code>GLib.Variant</code> or JSON without checking the type and size first. A wrong variant type raises a critical, and an unchecked length becomes an allocation. Validate the signature and bound every size.</li><li><code>assert</code> as validation. <code>--disable-assert</code> compiles every assert out of release builds, so a check that guarded a buffer is simply gone. Throw a <code>GLib.Error</code> instead.</li><li>Loading modules or resources by path (<code>GLib.Module.open</code>, <code>Gio.DBusProxy</code> for an arbitrary name) from a directory an attacker can write. Resolve absolute, read-only paths and verify the loaded object before use.</li></ul>
+<ul><li><strong>Signal handlers connected without an owning reference.</strong> If the emitter outlives the receiver, the handler runs against freed memory — a use-after-free reachable from any UI event. Connect bound methods so the connection dies with the receiver, and disconnect in <code>dispose</code>.</li><li><strong>Format-string injection.</strong> <code>stdout.printf (user_string)</code> treats the input as a format string and reads arguments off the stack. Always <code>printf (&quot;%s&quot;, user_string)</code>, and prefer <code>print</code> for plain output.</li><li><strong>Unhandled errors treated as impossible.</strong> Because <code>valac</code> only warns, a failure path can reach <code>main</code> and abort the process; in a service that is a denial of service, and in a parser it can skip validation entirely.</li><li><strong>Shell and path injection.</strong> <code>Process.spawn_command_line_sync</code> and unvalidated paths from <code>GLib.File</code> or URI input are the two standard routes: build argument vectors instead of command lines, and canonicalise and confine paths before opening them.</li><li><strong>Over-exported D-Bus interfaces.</strong> A class registered on the bus exports every public property and method it declares, including ones you meant to keep internal; mark properties <code>private</code>/<code>internal</code> or use <code>construct-only</code> deliberately.</li><li><strong>Deserialising untrusted <code>GLib.Variant</code> or JSON without checking type and size first.</strong> A wrong variant type raises a critical, and an unchecked length becomes an allocation. Validate the signature and bound every size.</li><li><strong><code>assert</code> as validation.</strong> <code>--disable-assert</code> compiles every assert out of release builds, so a check guarding a buffer is simply gone. Throw a <code>GLib.Error</code> instead.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every <code>async</code> method is reachable from a running main loop, and every async start has a <code>Cancellable</code> that is cancelled in <code>dispose</code>.</li><li>No blocking call on the main loop; CPU work is in a thread and results return through <code>Idle.add</code>.</li><li>Signal connections use bound methods (or are explicitly disconnected), and <code>dispose</code> nulls the handler id before disconnecting.</li><li>Back-references in a parent/child pair are <code>weak</code>; no new strong cycle is introduced.</li><li><code>owned</code>/<code>unowned</code>/<code>weak</code> annotations are deliberate, and every <code>dispose</code> override chains up with <code>base.dispose()</code>.</li><li>Every throwing call is inside a <code>try</code>/<code>catch</code> or the method declares <code>throws</code>; CI builds with <code>--fatal-warnings</code>.</li><li><code>--target-glib</code> (or the meson <code>glib_dep</code> version) matches the oldest runtime the project supports.</li><li>No generated <code>.c</code>/<code>.h</code> in the diff, and <code>meson.build</code> uses <code>files()</code> rather than a hand-written source list.</li><li>New <code>.ui</code> files and gschema are registered in <code>data/</code> and reachable through the compiled resource bundle.</li><li>Property reads inside loops are replaced by field access, and string building in loops uses <code>StringBuilder</code>.</li><li><code>io.elementary.vala-lint src/</code> is clean (or the project&#x27;s own config is), and no <code>// vala-lint=skip-file</code> was added to silence it.</li><li>No <code>assert</code> is guarding input validation, and no <code>printf</code> receives an untrusted format string.</li></ol>
+<ol><li>Every <code>async</code> method is reachable from a running main loop, and every async start has a <code>Cancellable</code> cancelled in <code>dispose</code>.</li><li>No blocking call on the main loop; CPU work is in a thread and results return through <code>Idle.add</code>.</li><li>Signal connections use bound methods (or are explicitly disconnected), and <code>dispose</code> nulls the handler id before disconnecting.</li><li>Back-references in a parent/child pair are <code>weak</code>; no new strong cycle is introduced.</li><li><code>owned</code>/<code>unowned</code>/<code>weak</code> annotations are deliberate, and every <code>dispose</code> override chains up with <code>base.dispose ()</code>.</li><li>Every throwing call is inside a <code>try</code>/<code>catch</code> or the method declares <code>throws</code>; CI builds with <code>--fatal-warnings</code>.</li><li><code>--target-glib</code> (or the meson <code>glib_dep</code> constraint) matches the oldest runtime the project supports.</li><li>No generated <code>.c</code>/<code>.h</code> in the diff, and <code>meson.build</code> uses <code>files()</code> rather than a hand-written source list.</li><li>New <code>.ui</code> files and gschema are registered in <code>data/</code> and reachable through the compiled resource bundle.</li><li>Property reads inside loops are replaced by field access, and string building in loops uses <code>StringBuilder</code>.</li><li><code>io.elementary.vala-lint src/</code> is clean, and no <code>// vala-lint=skip-file</code> was added to silence it.</li><li>No <code>assert</code> is guarding input validation, and no <code>printf</code> receives an untrusted format string.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.vala.dev/">https://docs.vala.dev/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.vala.dev/">Vala documentation</a></li><li><a href="https://valadoc.org/">Vala API reference (valadoc)</a></li><li><a href="https://gitlab.gnome.org/GNOME/vala">Vala compiler source and release notes</a></li><li><a href="https://docs.gtk.org/">GTK documentation</a></li><li><a href="https://docs.gtk.org/glib/">GLib documentation</a></li><li><a href="https://docs.gtk.org/gobject/">GObject documentation</a></li><li><a href="https://mesonbuild.com/Reference-manual.html">Meson build system reference</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#the-compile-to-c-model">The compile-to-C model</a><a href="#gobject-objects-properties-signals">GObject: objects, properties, signals</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#gtk-ecosystem-and-bindings">GTK ecosystem and bindings</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="tcl-awk-sed.html">← Tcl / AWK / sed</a><a class="next" href="vbnet.html">VB.NET →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="tcl-awk-sed.html">← Tcl / AWK / sed</a><a class="next" href="vbnet.html">VB.NET →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

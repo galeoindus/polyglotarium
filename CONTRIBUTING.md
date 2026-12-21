@@ -16,10 +16,10 @@ build.
 
 ## Editing a language reference
 
-Every file in `skills/coding-master/references/languages/` follows the same
-eleven sections, in this order:
+Every file in `skills/coding-master/references/languages/` carries these eleven
+sections, in this order, and may add more of its own after them:
 
-1. `## Poster` — a `| Fact | Value |` table with eight rows: paradigm and type
+1. `## Poster` — a `| Fact | Value |` table with at least ten rows: paradigm and type
    system, runtime or VM, package and build tool, test runner, linter, formatter,
    debugger, profiler. Values are concrete, never prose.
 2. `## Snapshot` — three to six sentences: type system, memory model,

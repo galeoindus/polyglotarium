@@ -4,166 +4,428 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm, systems; statically typed with full inference, ownership and borrowing, traits and generics rather than class inheritance; `Option` models absence and `Result` models recoverable errors |
-| Runtime or VM | Native compilation; no mandatory tracing GC or built-in async executor. Standard-library, panic, allocator and target support still affect execution |
-| Package and build tool | `cargo` + crates.io; `Cargo.toml` for intent, `Cargo.lock` for the resolved graph; `rustup` manages toolchains and targets |
-| Test runner | Built-in `cargo test` (libtest) — unit, integration and doc tests; `cargo nextest` for parallelism and better output; `criterion` for benchmarks |
-| Linter | `cargo clippy -- -D warnings` (rust-clippy ships with the toolchain); `cargo udeps` for unused deps |
-| Formatter | `cargo fmt` (rustfmt); `rustfmt.toml` for edition and import grouping |
-| Debugger | `rust-gdb` / `rust-lldb` wrappers, or CodeLLDB in VS Code; `dbg!()` and `RUST_BACKTRACE=1` for the cheap cases |
-| Profiler | `perf` + `cargo flamegraph`; `samply` for a Firefox-Profiler timeline; `cargo llvm-cov` for coverage |
+| Paradigm / type system | Multi-paradigm systems language; statically typed with local inference, traits and generics instead of class inheritance. Ownership and borrowing are checked by the compiler. `Option<T>` models absence, `Result<T, E>` models recoverable failure |
+| Runtime or VM | No VM: `rustc` goes through LLVM to a native binary. No tracing GC and no built-in async executor — `std` gives threads, an allocator and the `Future` trait; you bring the runtime |
+| Package and build tool | `cargo` with crates.io. `Cargo.toml` declares intent, `Cargo.lock` pins the resolved graph, `rustup` manages toolchains, targets and components |
+| Test runner | `cargo test` (libtest): unit tests in-module, integration tests in `tests/`, doc tests from fenced examples. `cargo nextest run` for process-per-test isolation; `criterion` for benchmarks |
+| Linter | `cargo clippy --all-targets --all-features -- -D warnings`; rust-clippy ships with the toolchain. Unused dependencies are reported by Cargo itself since 1.100 |
+| Formatter | `cargo fmt` (rustfmt); `rustfmt.toml` for edition, `imports_granularity`, `group_imports` |
+| Debugger | `rust-gdb` / `rust-lldb` wrappers with pretty-printers, or CodeLLDB in VS Code. `dbg!()` and `RUST_BACKTRACE=1` cover the cheap cases |
+| Profiler | `perf record -g` plus `cargo flamegraph`; `samply` for a Firefox Profiler timeline; `dhat` for allocations; `cargo llvm-cov` for coverage |
+| Release cadence | A stable release every six weeks on a fixed train; betas branch from nightly six weeks ahead. Patch releases (`1.100.1`) only for regressions or soundness |
+| Editions | 2015, 2018, 2021, 2024, roughly every three years. An edition is an opt-in bundle of breaking changes; crates on different editions link together freely |
+| Where it is used | CLI tooling and developer infrastructure, network proxies, databases and control planes (ripgrep, uv, TiKV, Firecracker), embedded firmware, WebAssembly modules, and the native core inside Python and Node packages |
+| Stability promise | Backwards compatible within an edition: code that compiles on 1.x compiles on 1.y. No stable ABI — every dependency recompiles from source, and cross-version dynamic linking is unsupported |
 
 ## Snapshot
 
-As checked on 2026-12-21, the latest stable Rust release is 1.100.1 (2026-11-27). The language and compiler are updated independently of the crate ecosystem; pin toolchains in `rust-toolchain.toml` when reproducibility matters.
+As recorded here on 2026-12-21, the current stable release is Rust 1.100.1, published 2026-11-27, a regression fix on top of 1.100.0 from 2026-11-12. The six-week train makes any number stale within a quarter — check the current release before quoting one. 1.100 was a large release: the never type `!` was stabilised after five failed attempts, `Infallible` became an alias for it, and the never-type fallback changed from `()` to `!` on the pre-2024 editions. It also stabilised the core `Allocator` trait for `Vec` and `Box`, added `core::mem::DropGuard` and `conjure_zst`, taught Cargo to report unused dependencies, and added min-publish-age resolution — dependency cooldowns that hold back a newly published version for a configured window, so a compromised release is caught before your build takes it.
 
-Rust is statically typed with inference and an ownership-and-borrowing system checked by the compiler. A value normally has one owner, but shared ownership is available through types such as `Rc<T>` and `Arc<T>`; moves transfer ownership, while borrowing permits references under lifetime and aliasing rules (in safe code, multiple shared references or one mutable reference to the same data at a time). Values with destructors are dropped when their owning scope ends, but Rust does not require a tracing garbage collector or a particular async executor; `Rc`/`Arc`, standard-library facilities, panic support and target-specific runtime support still affect program behavior and size. `Option<T>` represents absence and `Result<T, E>` represents recoverable success or failure; `?` propagates compatible errors, while panics are generally for violated invariants or unrecoverable conditions. `Send` and `Sync` express whether values may be transferred between threads or shared across threads; safe Rust uses these traits to prevent data races, but `unsafe` code can still violate memory-safety contracts if it is unsound. An `async fn` creates a future that must be polled by an executor; it is not automatically run on a thread. `unsafe` marks operations whose safety obligations the programmer must uphold. `cargo build --release` builds the selected target, but the output is not necessarily a single statically linked binary: linkage and required runtime components depend on target and build configuration.
+The model underneath has not changed in a decade. Every value has one owner; assignment and argument passing move by default, and `Copy` types copy instead. Shared ownership is explicit — `Rc<T>` or `Arc<T>`, both immutable, so shared mutation needs a cell (`Cell`/`RefCell` locally, `Mutex`/`RwLock`/atomics across threads). Borrowing gives temporary access: any number of `&T`, or exactly one `&mut T`, never both at once for the same data. Lifetimes prove a reference does not outlive its referent; write them only where inference cannot. When an owning scope ends, `Drop::drop` runs, which is why files, sockets and locks close without a `finally`.
+
+Errors are values. `Result<T, E>` with `?` is the default path; `panic!` is for violated invariants, and it unwinds (or aborts with `panic = "abort"`). `Option<&T>` is still one word, because the compiler uses the null niche.
+
+Async needs stating plainly, because it is where teams get hurt. An `async fn` compiles to a state machine implementing `Future`, and nothing runs until something polls it. `std` has no executor, so an `async fn` in `main` does nothing useful until you add Tokio, smol, or `futures::executor::block_on`. Futures are lazy: creating one does no work, and dropping one cancels it at the last await point. There are no green threads, so a blocking call inside a task blocks an OS thread the executor expected to be free — one `std::fs::read` in a hot task can stall a worker. `async fn` in traits has been allowed since 1.75, but the resulting futures are not `Send` by default, which is the error most people hit when moving a trait method into `tokio::spawn`.
+
+`unsafe` does not switch off the borrow checker. It permits exactly five things — raw pointer dereference, calling `unsafe` functions, `static mut` access, `unsafe` trait impls, union field access — and in exchange you promise to uphold the aliasing, initialisation and validity rules. `cargo miri test` is the cheapest way to check whether you actually did.
+
+## History and editions
+
+Rust 1.0 shipped in May 2015. The interesting part of its history is the compatibility mechanism, because it is what lets a language this strict evolve at all.
+
+An **edition** is a per-crate opt-in that changes the meaning of existing syntax without breaking crates that did not opt in. It is set in `Cargo.toml` as `edition = "2024"` and applies per crate, so a 2015 crate and a 2024 crate compile and link into one binary. `cargo fix --edition` does the mechanical migration, and the previous edition warns ahead of time.
+
+- **2015** — original. `extern crate`, `dyn` optional, module paths from the crate root.
+- **2018** — `use` paths become crate-relative with `crate::`, `dyn Trait` required for trait objects, `async`/`await` become keywords, NLL (non-lexical lifetimes) lands.
+- **2021** — disjoint closure captures, `TryFrom`/`TryInto` in the prelude, consistent panic macros, array `IntoIterator`.
+- **2024** — shipped with Rust 1.85 in February 2025: RPIT lifetime capture rules, `unsafe` attributes (`#[unsafe(no_mangle)]`), `gen` reserved, `unsafe_op_in_unsafe_fn` warn-by-default, `static mut` references denied.
+
+Dates that explain why old code looks old: `async`/`await` stabilised in 1.39 (November 2019); minimum const generics in 1.51 (March 2021); GATs and `let ... else` in 1.65 (November 2022); `async fn` in traits in 1.75 (December 2023). Code from before 2018 uses `extern crate` and boxed futures with manual combinators; code from 2019–2022 uses Tokio 0.2/1.x and often `failure` instead of `thiserror`.
+
+Practical rules: pin the toolchain in `rust-toolchain.toml`, set the edition per crate, and never assume a dependency's edition matches yours — macro hygiene and path resolution follow the crate that defines the macro, not the one that calls it.
+
+## Language tour
+
+Enough syntax to read any crate. This is a complete program: word frequency over stdin, a hand-written error type, an iterator pipeline, and tests.
+
+```rust
+use std::collections::HashMap;
+use std::fmt;
+use std::io::{self, Read};
+
+#[derive(Debug)]
+enum AppError { Io(io::Error), NoInput }
+
+impl fmt::Display for AppError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            AppError::Io(e) => write!(f, "read failed: {e}"),
+            AppError::NoInput => write!(f, "no words found in input"),
+        }
+    }
+}
+
+impl std::error::Error for AppError {}
+
+// This one impl is what makes `?` on an io::Result work inside run().
+impl From<io::Error> for AppError {
+    fn from(e: io::Error) -> Self { AppError::Io(e) }
+}
+
+/// Counts lowercase words, most frequent first; ties break alphabetically.
+fn count_words(text: &str) -> Vec<(String, usize)> {
+    let mut counts: HashMap<String, usize> = HashMap::new();
+    for word in text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()) {
+        *counts.entry(word.to_lowercase()).or_insert(0) += 1;
+    }
+    let mut rows: Vec<(String, usize)> = counts.into_iter().collect();
+    rows.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    rows
+}
+
+fn run() -> Result<(), AppError> {
+    let mut text = String::new();
+    io::stdin().read_to_string(&mut text)?;
+    let rows = count_words(&text);
+    if rows.is_empty() { return Err(AppError::NoInput); }
+    for (word, n) in rows.iter().take(10) {
+        println!("{n:>6}  {word}");
+    }
+    Ok(())
+}
+
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("error: {e}");
+        std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counts_and_orders() {
+        let rows = count_words("the cat and the hat, the end.");
+        assert_eq!(rows[0], ("the".to_string(), 3));
+        assert_eq!(rows.len(), 5);
+    }
+
+    #[test]
+    fn blank_input_yields_no_rows() {
+        assert!(count_words("  \n\t ").is_empty());
+    }
+}
+```
+
+Two details worth knowing: `entry(..).or_insert(0)` returns `&mut usize` and the `*` dereferences it, and `split` takes a closure because `Pattern` is implemented for `char`, `&str` and closures, which is why string APIs look polymorphic.
+
+Ownership, borrowing and lifetimes in one screen:
+
+```rust
+fn takes_ref(s: &str) -> usize { s.len() }        // borrows; caller keeps ownership
+fn takes_owned(s: String) -> usize { s.len() }    // moves; caller loses the value
+
+fn demo() {
+    let owned = String::from("hi");
+    let n = takes_ref(&owned);                    // &String deref-coerces to &str
+    let k = takes_owned(owned.clone());           // deliberate copy, not a borrow-checker fix
+    assert_eq!(n, k);
+    // let _ = takes_owned(owned); println!("{owned}");   // E0382: borrow of moved value
+}
+
+// One input means the output borrows from it; elision handles this.
+fn first_word(s: &str) -> &str { s.split_whitespace().next().unwrap_or("") }
+
+// Two inputs means you must say which one the output borrows from.
+fn longest<'a>(a: &'a str, b: &'a str) -> &'a str { if a.len() >= b.len() { a } else { b } }
+```
+
+Enums carry data and `match` must be exhaustive. That combination is why adding a variant breaks compilation everywhere it matters, and it is the core of the language's reliability reputation.
+
+```rust
+#[derive(Debug, Clone, PartialEq)]
+enum Job {
+    Queued { id: u64, attempts: u8 },
+    Running { id: u64, started: std::time::Instant },
+    Done { id: u64, ok: bool },
+}
+
+fn retryable(job: &Job) -> bool {
+    match job {
+        Job::Queued { attempts, .. } => *attempts < 3,
+        Job::Running { .. } => false,
+        Job::Done { ok, .. } => !ok,
+    }
+}
+```
+
+Traits are the abstraction mechanism, and generics versus `dyn` is a performance decision as much as a design one: generics monomorphise (one copy per concrete type, static dispatch, inlinable), `dyn Trait` is a vtable (one copy, indirect call).
+
+```rust
+trait Repo { fn get(&self, id: usize) -> Option<&str>; }
+
+fn live_count<R: Repo>(r: &R, ids: &[usize]) -> usize {   // static dispatch
+    ids.iter().filter(|&&id| r.get(id).is_some()).count()
+}
+```
+
+Modules are file-based and private by default: `pub` on the item, `pub(crate)` for internal API, `pub(super)` for the parent. `mod foo;` in `lib.rs` looks for `foo.rs` or `foo/mod.rs`. `use` brings names into scope; it does not load or link anything.
 
 ## Project structure
 
-```
+```text
 repo/
-  Cargo.toml               package metadata, deps, profiles, feature flags
-  Cargo.lock               committed for binaries, optional for libraries
-  rust-toolchain.toml      pins channel + components (clippy, rustfmt) so CI matches local
-  .cargo/config.toml       target-specific linker flags, aliases
+  Cargo.toml               metadata, deps, profiles, features, [[bin]] targets
+  Cargo.lock               commit for binaries and services; optional for libraries
+  rust-toolchain.toml      pins channel + components so CI matches local exactly
+  .cargo/config.toml       target linker flags, aliases, registries
   src/
-    main.rs                binary crate root: parse args, call into lib, map errors to exit codes
-    lib.rs                 library crate root: the actual logic, `pub mod` declarations
-    config.rs
-    error.rs               one error enum for the crate, `impl std::error::Error`
-    bin/
-      admin.rs             extra binary target, named `admin`
+    main.rs                binary root: parse args, call the lib, map errors to exit codes
+    lib.rs                 library root: the logic, `pub mod` declarations
+    error.rs               one error enum for the crate + `impl std::error::Error`
+    bin/admin.rs           extra binary target, named `admin`
   tests/
-    integration.rs         integration tests — link against the lib as an external crate
-    common/mod.rs          shared helpers (note: `mod.rs`, not `common.rs`, so it is not a test target)
-  benches/
-    throughput.rs          criterion benchmarks
-  examples/
-    basic.rs               `cargo run --example basic`
-  build.rs                 only if you generate code or link native libs; it runs arbitrary code at build time
+    integration.rs         integration tests — link the lib as an external crate
+    common/mod.rs          shared helpers; `mod.rs` so it is not its own test target
+  benches/throughput.rs    criterion benchmarks; needs `harness = false`
+  examples/basic.rs        `cargo run --example basic`
+  build.rs                 only for codegen or native linking; runs arbitrary code
 ```
 
-The commonest mistake is putting real logic in `main.rs`: it cannot be reached from `tests/`, so integration tests end up re-implementing it or testing nothing. Keep `main.rs` to argument parsing and error-to-exit-code mapping, everything else in `lib.rs`. The second is creating `tests/helpers.rs` and wondering why it fails to compile as a test with zero tests — files directly under `tests/` are each a separate crate, so shared code belongs in `tests/common/mod.rs`. The third is a workspace with several crates but no `[workspace]` table in the root `Cargo.toml`, so each crate resolves its own dependency versions and `cargo tree -d` shows three copies of `serde`.
+The layout mistakes that cost the most hours. **Logic in `main.rs`** — integration tests cannot reach a binary crate, so the logic gets copied or left untested; keep `main.rs` to argument parsing and error-to-exit-code mapping. **`tests/helpers.rs`** — every `.rs` directly under `tests/` compiles as its own crate with its own harness, so a helpers file becomes a test binary with zero tests; use `tests/common/mod.rs`. **No `[workspace]`** — several crates without a workspace root each resolve their own versions, and `cargo tree -d` shows three copies of `serde`. **Non-additive features** — Cargo unifies features across the graph, so `--features full` and `--features minimal` must both build; test with `cargo hack --feature-powerset check`. **An unreviewed `build.rs`** — it runs at build time with your user's permissions on every machine, including CI.
+
+```toml
+# workspace root Cargo.toml
+[workspace]
+members = ["crates/core", "crates/api", "crates/cli"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+thiserror = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"    # keeps production backtraces readable
+```
 
 ## Toolchain
 
 ```bash
-# create a project
-cargo new --bin app && cd app        # --lib for a library; cargo init inside an existing dir
+# create and pin
+cargo new --bin app && cd app        # --lib for a library; cargo init in an existing dir
 rustup toolchain install stable
-rustup component add clippy rustfmt
-rustup override set stable           # or commit rust-toolchain.toml
+rustup component add clippy rustfmt rust-src
+rustup override set stable           # per-directory; or commit rust-toolchain.toml
 
 # dependencies
 cargo add serde --features derive
 cargo add tokio --features rt-multi-thread,macros
 cargo add --dev criterion
-cargo update                          # bump within the semver ranges in Cargo.lock
-cargo update -p serde --precise 1.0.200
-cargo tree -d                         # duplicate versions in the graph
-cargo tree -i serde                   # who depends on serde
+cargo update                         # bump within semver ranges, rewrite Cargo.lock
+cargo update -p serde --precise 1.0.219
+cargo tree -d                        # duplicate versions in the graph
+cargo tree -i serde                  # who depends on serde
+cargo tree -e features -i tokio      # which features pulled tokio in
 
 # build and run
-cargo check                           # fastest feedback: type-check without codegen
-cargo build
+cargo check                          # fastest feedback: type-check, no codegen
+cargo check --all-targets            # include tests, benches, examples
 cargo build --release
 cargo run -- --flag value
-cargo run --example basic
 cargo run --bin admin -- --dry-run
 
 # test
-cargo test                            # unit + integration + doc tests
-cargo test --lib                      # unit tests only, fastest loop
-cargo test parse::tests::handles_empty
-cargo test -- --nocapture             # show println!/dbg! output
-cargo test -- --test-threads=1        # serialise to hunt shared-state bugs
+cargo test                           # unit + integration + doc tests
+cargo test --lib                     # unit only: the fast loop
+cargo test -- --nocapture            # show println!/dbg! output
+cargo test -- --test-threads=1       # serialise to hunt shared-state bugs
 cargo test --no-default-features --features minimal
-cargo nextest run                     # if installed: parallel, per-test isolation
-cargo bench                           # criterion; needs `harness = false`
+cargo nextest run                    # process-per-test, better output
 
 # lint, format, docs
 cargo clippy --all-targets --all-features -- -D warnings
-cargo fmt
 cargo fmt --check
-cargo doc --no-deps --open
-cargo fix --edition                   # mechanical edition migration
+cargo fix --edition                  # mechanical edition migration
 
 # audit, package, publish
-cargo audit                           # cargo-audit: RUSTSEC advisories
-cargo deny check                      # licences, advisories, bans, duplicates
-cargo package --list                  # what would go into the .crate
+cargo audit                          # RUSTSEC advisories
+cargo deny check                     # licences, advisories, bans, duplicates
+cargo package --list                 # exactly what goes into the .crate
 cargo publish --dry-run
-cargo install --path .                # local binary
 cargo build --target wasm32-unknown-unknown --release
 
 # debug and profile
 RUST_BACKTRACE=1 cargo run
-RUST_BACKTRACE=full RUST_LOG=debug cargo run
-rust-gdb --args ./target/debug/app --flag     # then: break main, run, bt, frame N, info locals
-rust-lldb ./target/debug/app
-cargo expand                          # macro-expanded source (cargo-expand)
-cargo flamegraph --bin app            # needs perf permissions; writes flamegraph.svg
-perf record -g ./target/release/app && perf report
-cargo +nightly miri test              # UB detection; needs `rustup +nightly component add miri`
+rust-gdb --args ./target/debug/app --flag     # break main, run, bt, frame N, info locals
+cargo expand                         # macro-expanded source (cargo-expand)
+cargo flamegraph --bin app           # needs perf permissions; writes flamegraph.svg
+cargo +nightly miri test             # UB detection; rustup +nightly component add miri
 ```
 
+```toml
+# rust-toolchain.toml — the cheapest reproducibility win available
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt", "rust-src"]
+targets = ["x86_64-unknown-linux-musl"]
+profile = "minimal"
+```
+
+Two underused commands: `cargo check --all-targets` catches test-only and bench-only compile errors in seconds instead of after a full `cargo test`, and `cargo tree -e features -i somecrate` answers "why is this in my binary at all" — usually a default feature you never asked for.
 ## Idioms that matter
 
-- Use `?` for propagation and put context only at boundaries. `thiserror` derives typed errors for a library; `anyhow` gives a boxed, contextual error for a binary. Never `unwrap()` on anything a user, a file or a socket can influence.
-- Take `&str` and `&[T]` in parameters, own `String` and `Vec<T>` in structs. `&str` accepts `&String` via deref coercion, so the reverse signature forces every caller to allocate.
-- Reach for `.clone()` only when the ownership model genuinely needs a copy. A clone that exists to silence the borrow checker usually means a struct owns data it should borrow, or a function borrows for longer than it uses.
-- `match` must be exhaustive, and that is the point: adding an enum variant should break compilation everywhere it matters. Use `if let` / `let ... else` for the single-arm case, and `#[non_exhaustive]` on public enums you intend to extend.
-- Prefer iterators to index loops: `.iter().map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`, `.enumerate`. They are often optimised effectively, but neither equal performance nor bounds-check elimination is guaranteed. Prefer the clearest expression, then benchmark and inspect generated code for proven hot paths.
-- Derive the boring traits: `#[derive(Debug, Clone, PartialEq, Eq, Hash)]`. `Debug` is not optional — it is what makes `unwrap`, `assert_eq!` and test failures readable.
-- Newtype your IDs: `struct UserId(u64)` and `struct OrderId(u64)` make a swapped argument a compile error, which is the cheapest bug class to eliminate. Same for units: `struct Millis(u64)`.
-- `Vec::with_capacity(n)` when the size is known; reuse a buffer across iterations (`buf.clear()`) instead of allocating per iteration.
-- Make invalid states unrepresentable: an enum with data (`enum State { Pending { since: Instant }, Done { at: Instant } }`) beats a struct with `Option` fields that must be kept consistent by convention.
-- Concurrency: `Arc<Mutex<T>>` for shared mutable state, `std::sync::mpsc` or `crossbeam-channel` for message passing, `rayon` for data-parallel iterators. For async, `tokio::spawn` for tasks and `spawn_blocking` for anything that blocks — a blocking call inside a task starves the worker thread.
-- Mark fallible return values `#[must_use]` (it is the default for `Result`); use `let _ = ...` only with a comment saying why the error is deliberately ignored.
-- Lifetimes: annotate only when the compiler asks. If you find yourself writing three named lifetimes on one function, the function is doing too much or the data should be owned.
+- **`?` for propagation, context at the boundaries.** `thiserror` derives typed errors for a library so callers can match on them; `anyhow` gives one boxed error with context for a binary. Never `unwrap()` on anything a user, file, socket or env var can influence.
+- **`&str` and `&[T]` in parameters, `String` and `Vec<T>` in structs.** `&String` does not coerce down to `&str`, so a `&String` parameter forces every caller to own a `String`.
+- **Clone only when ownership genuinely needs a copy.** A clone added to silence the borrow checker usually means a struct owns data it should borrow, or a function borrows longer than it uses.
+- **`match` must be exhaustive, and that is the feature.** `if let` / `let ... else` for the single arm; `#[non_exhaustive]` on public enums you intend to extend.
+- **Iterators over index loops:** `.map().filter().collect()`, `.windows(2)`, `.chunks(n)`, `.zip`. They usually optimise well, but equal performance and bounds-check elimination are not guaranteed — measure the hot path.
+- **Derive the boring traits:** `#[derive(Debug, Clone, PartialEq, Eq, Hash)]`. `Debug` is not optional; it is what makes `unwrap`, `assert_eq!` and test failures readable.
+- **Newtype your identifiers and units.** `struct UserId(u64)` and `struct OrderId(u64)` turn a swapped argument into a compile error.
+- **Make invalid states unrepresentable:** `enum State { Pending { since: Instant }, Done { at: Instant } }` beats a struct with `Option` fields kept consistent by convention.
+- **Concurrency:** `Arc<Mutex<T>>` for shared mutable state, `std::sync::mpsc` or `crossbeam-channel` for messages, `rayon` for data-parallel iterators. In async code, `tokio::spawn` for tasks and `spawn_blocking` for anything blocking.
+- **Annotate lifetimes only when the compiler asks.** Three named lifetimes on one function means it does too much.
+
+The same function twice:
+
+```rust
+// Before: allocates, panics, and hides the failure mode in the signature.
+fn domain_of(email: &str) -> String {
+    let parts: Vec<&str> = email.split('@').collect();
+    parts[1].to_lowercase()      // index panic on a bare "@"
+}
+
+// After: no allocation, absence is in the type, the borrow survives.
+fn domain_of(email: &str) -> Option<&str> {
+    let (_, domain) = email.split_once('@')?;
+    if domain.is_empty() { None } else { Some(domain) }
+}
+
+// The caller decides how absence is handled.
+match domain_of(input) {
+    Some(d) if d.ends_with("acme.com") => Allow,
+    Some(_) => Deny,
+    None => return Err(BadEmail),
+}
+```
+
+The same loop, which is where most accidental allocation lives: `rows.iter().map(|r| r.id).filter(|&id| is_live(id)).sum()` allocates nothing, while `collect()` into two intermediate `Vec`s does three passes and two allocations.
+
+## Common tasks, with code
+
+**Read a file line by line without loading it:** `BufReader::new(File::open(path)?).lines()` yields `io::Result<String>` per line, so `?` inside the loop keeps the first I/O error and nothing is buffered beyond one line.
+
+**JSON with serde**, the derive path you will use most:
+
+```rust
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+struct Order {
+    id: u64,
+    #[serde(default)] note: String,
+    total_cents: i64,
+    #[serde(skip_serializing_if = "Option::is_none")] coupon: Option<String>,
+}
+
+fn roundtrip(s: &str) -> Result<Order, serde_json::Error> {
+    let o: Order = serde_json::from_str(s)?;   // deny_unknown_fields rejects surprises
+    serde_json::to_string_pretty(&o)?;
+    Ok(o)
+}
+```
+
+**A CLI with clap** instead of hand-parsing `args()`: derive `Parser` on a struct, put `#[arg(short, long, default_value_t = 0)]` on each field, and `Cli::parse()` gives you typed values, `--help` and `--version` for free.
+
+**Async fan-out with a timeout and a concurrency cap** — the shape that survives production. Note the two timeouts: the client timeout bounds the whole request, the `timeout()` wrapper bounds a hung connection. Either alone leaves a class of stall.
+
+```rust
+use std::time::Duration;
+use tokio::time::timeout;
+
+async fn fetch_all(urls: Vec<String>) -> Vec<Result<String, String>> {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(5))
+        .build()
+        .expect("static client config");
+    let sem = std::sync::Arc::new(tokio::sync::Semaphore::new(16));
+    let mut out = Vec::with_capacity(urls.len());
+    for url in urls {
+        let (client, sem) = (client.clone(), sem.clone());
+        out.push(tokio::spawn(async move {
+            let _permit = sem.acquire_owned().await.map_err(|e| e.to_string())?;
+            match timeout(Duration::from_secs(10), client.get(&url).send()).await {
+                Ok(Ok(resp)) => resp.text().await.map_err(|e| e.to_string()),
+                Ok(Err(e)) => Err(e.to_string()),
+                Err(_) => Err("timed out".into()),
+            }
+        }));
+    }
+    let mut results = Vec::with_capacity(out.len());
+    for h in out {
+        results.push(h.await.map_err(|e| e.to_string()).and_then(|r| r));
+    }
+    results
+}
+```
+
+**A blocking call inside an async service**, done correctly:
+
+```rust
+async fn hash_file(path: std::path::PathBuf) -> std::io::Result<[u8; 32]> {
+    tokio::task::spawn_blocking(move || std::fs::read(&path).map(|b| sha256(&b)))
+        .await
+        .map_err(|e| std::io::Error::other(e.to_string()))?
+}
+```
+
+**A property test**, which finds the input classes you would never write by hand: `proptest!` with `a in ".*"` generates the strings, and `prop_assert!(grown >= base)` states the invariant instead of one example of it.
 
 ## Top defects
 
 | Defect | How it shows up | Fix |
 |---|---|---|
-| `unwrap()` / `expect()` on runtime input | Panic in production on a missing field or a closed socket | `?` with a typed error, `unwrap_or_else`, `ok_or_else`, or an explicit `match` |
-| Holding a `MutexGuard` across `.await` | `future cannot be sent between threads safely` (the guard is not `Send`) | Scope the guard in a block that ends before the await, or use `tokio::sync::Mutex` |
-| Blocking inside an async task | The whole runtime stalls; latency spikes under load | `tokio::task::spawn_blocking`, `tokio::fs`, async HTTP clients |
+| `unwrap()` / `expect()` on runtime input | Panic in production on a missing field or a closed socket | `?` with a typed error, `unwrap_or_else`, `ok_or_else`, or a `match` |
+| `MutexGuard` held across `.await` | `future cannot be sent between threads safely` — the guard is not `Send` | Scope the guard in a block ending before the await, or use `tokio::sync::Mutex` |
+| Blocking inside an async task | The runtime stalls; latency spikes under load with no error | `spawn_blocking`, `tokio::fs`, async clients |
 | Index panic | `index out of bounds: the len is 3 but the index is 5` | `.get(i)`, `.first()`/`.last()`, iterate instead of index |
-| Slicing on a non-char boundary | `byte index 3 is not a char boundary` — panics on non-ASCII input | `char_indices()`, `chars()`, `split_whitespace`, or `get(..)` returning `Option` |
-| Integer overflow in release | Silent wraparound (debug panics, release does not) | `checked_*`/`saturating_*`/`wrapping_*` explicitly, or `overflow-checks = true` in the release profile |
-| Two locks acquired in different orders | Deadlock — the process hangs with no error | One global lock order, or replace the second lock with a channel |
-| `Rc`/`Arc` reference cycle | Memory grows without bound; `Drop` never runs | `Weak` for the back edge; or restructure to a tree |
-| Unbounded channel | Memory grows until OOM under load | Bounded channel with `try_send`/backpressure, or a semaphore |
-| `clone()` to appease the borrow checker | Correct but 10× slower in a hot loop; copies megabytes | Restructure ownership; borrow, or use `Cow<'_, T>` |
-| `unsafe` without a safety argument | Undefined behaviour that miri would flag | A `// SAFETY:` comment stating the invariant, and `cargo miri test` in CI |
-| Ignoring a `#[must_use]` result | An error path silently dropped | Handle it; `let _ =` only with a justifying comment |
-| `dyn Trait` in a hot loop | A virtual call per element, blocking inlining | Generics or `impl Trait` for static dispatch; `Box<dyn Trait>` at boundaries only |
-| Float `==` comparison | `PartialEq` on `f64` is not `Eq`; NaN never equals itself | Compare within an epsilon, or use an ordered wrapper type |
+| Slicing off a char boundary | `byte index 3 is not a char boundary` on any non-ASCII input | `char_indices()`, `chars()`, or `get(..)` returning `Option` |
+| Integer overflow in release | Silent wraparound (debug panics, release does not) | `checked_*`/`saturating_*`/`wrapping_*`, or `overflow-checks = true` |
+| Two locks in different orders | Deadlock: hangs with no error and no CPU use | One documented global lock order, or replace the second lock with a channel |
+| `Rc`/`Arc` cycle | Memory grows without bound; `Drop` never runs | `Weak` for the back edge, or restructure to a tree |
+| Unbounded channel | Memory grows until OOM under load | Bounded channel with `try_send` and backpressure, or a semaphore |
+| `clone()` to appease the borrow checker | Correct but 10× slower in a hot loop | Restructure ownership; borrow, or `Cow<'_, T>` |
+| `unsafe` without a safety argument | Undefined behaviour that miri would flag | A `// SAFETY:` comment naming the invariant, plus `cargo miri test` in CI |
+| `dyn Trait` in a hot loop | A virtual call per element, blocking inlining | Generics or `impl Trait` for static dispatch; `dyn` at boundaries only |
+| Float `==` | `f64` is `PartialEq` but not `Eq`; NaN never equals itself | Compare within an epsilon, or use an ordered wrapper |
 | Async recursion | `recursion in an async fn requires boxing` | `Box::pin` the future, or convert to a loop |
-| `std::env::current_dir` in a library | Works in tests, wrong when run as a service | Take a path parameter; let the binary decide |
-| Feature flags that do not compose | `cargo build --all-features` fails, or two features conflict | Test the feature matrix in CI; avoid mutually exclusive features |
+| `current_dir()` in a library | Works in tests, wrong when run as a service | Take a path parameter; let the binary decide |
 
 ## Debugging
 
-Attaching a debugger: `rust-gdb ./target/debug/app` (or `rust-lldb`, or CodeLLDB's launch config) gives you pretty-printers for `Vec`, `String`, `HashMap` and enums, so `info locals` shows real values instead of raw pointers. Build in debug mode — release optimises variables away and inlines frames until the backtrace is unreadable. For a live service, `gdb -p <pid>` plus `thread apply all bt` finds a deadlock in seconds.
+`rust-gdb ./target/debug/app` (or `rust-lldb`, or CodeLLDB) gives pretty-printers for `Vec`, `String`, `HashMap` and enums, so `info locals` shows real values rather than pointers. Build in debug mode — release optimises variables away and inlines frames until the backtrace is unreadable. For a live service, `gdb -p <pid>` plus `thread apply all bt` finds a deadlock in seconds.
 
-What a backtrace tells you: the top frame is the panic site, and the frames below it are the call chain — the panic message plus the *first* frame that is your code is where the invariant broke. With `RUST_BACKTRACE=full` you also see the `at src/...` lines. A panic inside `.unwrap()` on a `Result` from a dependency usually means you passed bad configuration, not that the dependency is broken. In async code the backtrace is often truncated at the executor's poll loop; use `tracing` spans or `tokio-console` to see the logical call chain instead.
+The top frame is the panic site; the frames below are the call chain. The panic message plus the *first* frame that is your code is where the invariant broke. `RUST_BACKTRACE=full` adds the `at src/...` lines. A panic inside `.unwrap()` on a dependency's `Result` usually means you passed bad configuration, not that the dependency is broken. In async code the backtrace is often truncated at the executor's poll loop; use `tracing` spans or `tokio-console` for the logical call chain instead.
 
 ```bash
 RUST_BACKTRACE=1 cargo run                  # backtrace on panic
-RUST_BACKTRACE=full RUST_LOG=trace cargo run
 dbg!(&value);                               # prints file:line and the value; returns it
 cargo expand | less                         # what the macro actually generated
-cargo test -- --test-threads=1              # find a shared-state bug
 cargo +nightly miri test                    # UB in unsafe code
 rust-gdb -ex run -ex bt ./target/debug/app  # batch mode
 RUSTFLAGS="-C overflow-checks=on" cargo run --release   # catch wraparound
-cargo clippy --all-targets -- -W clippy::pedantic       # the lints that find real bugs
 ```
 
-The three tells: (1) a compile error mentioning `does not live long enough` at a temporary is almost always a missing `let` binding — bind the temporary to a name and the error moves; (2) `cannot borrow as mutable more than once` means two overlapping borrows, so shrink one scope (an `if let` block, or a `let x = ...;` that ends the borrow) rather than cloning; (3) a panic with a correct-looking index or slice means the data is not what you think — print the length and the byte offset, and remember byte indices are not character indices.
+The three tells: (1) `does not live long enough` reported at a temporary is almost always a missing `let` binding — name the temporary and the error moves; (2) `cannot borrow as mutable more than once` means two overlapping borrows, so shrink one scope rather than cloning; (3) a panic with a plausible index or slice means the data is not what you think — print the length and the byte offset, and remember byte indices are not character indices.
 
 ## Error decoder
 
@@ -175,56 +437,84 @@ The three tells: (1) a compile error mentioning `does not live long enough` at a
 | `E0597: borrowed value does not live long enough` | A reference outlives its owner, often a temporary | Bind the owner to a `let`, or take ownership |
 | `E0515: cannot return value referencing local variable` | Returning a reference into a local | Return the owned value, or `Cow`/an index |
 | `E0106: missing lifetime specifier` | The compiler cannot infer which input the output borrows from | Add `<'a>` tying the output to the right input |
-| `E0308: mismatched types` | `expected &str, found String` (or vice versa) | Add `&`, or call `.to_string()`/`.as_str()` |
-| `E0277: the trait bound ... is not satisfied` | A missing `impl`, often a forgotten `#[derive]` | Read the note: it names the exact trait and type; derive or implement it |
-| `E0433: failed to resolve: use of undeclared crate or module` | A missing `use`, or the dependency is not in `Cargo.toml` | `cargo add <crate>`, then `use crate::...` |
-| `E0004: non-exhaustive patterns` | A `match` misses a variant (often one you just added) | Add the arm; use `_ =>` only for genuinely irrelevant cases |
-| `E0716: temporary value dropped while borrowed` | A `&` to a value created in the same expression | `let tmp = ...;` first, then borrow |
-| `E0599: no method named ... found` | Missing trait import, or the type is not what you think | `use TraitName;`, and check the inferred type with `let _: () = x;` |
-| `linker 'cc' not found` | No C toolchain for linking | Install `build-essential` (Debian) or the platform equivalent |
+| `E0308: mismatched types` | `expected &str, found String` or the reverse | Add `&`, or call `.to_string()`/`.as_str()` |
+| `E0277: the trait bound ... is not satisfied` | A missing `impl`, often a forgotten `#[derive]` | Read the note: it names the exact trait and type |
+| `E0433: failed to resolve: use of undeclared crate or module` | Missing `use`, or the dependency is not in `Cargo.toml` | `cargo add <crate>`, then `use crate::...` |
+| `E0004: non-exhaustive patterns` | A `match` misses a variant, often one just added | Add the arm; `_ =>` only for genuinely irrelevant cases |
+| `E0599: no method named ... found` | Missing trait import, or the type is not what you think | `use TraitName;`, and pin the type with `let _: () = x;` |
 | `failed to select a version for ...` | Two deps want incompatible versions of a third | `cargo tree -d`, then `cargo update -p x --precise`, or a `[patch]` |
 
 ## Performance
 
-Where the cost usually is: allocation in hot loops (`Vec` growth, `String` building, `Box` per element), unnecessary clones that copy buffers, hashing with the default SipHash in a map lookup on a hot path, `dyn Trait` dispatch blocking inlining, and I/O syscalls done one element at a time. Rust makes the constant factor small, so algorithmic and allocation costs dominate almost everything else.
+Where the cost is: allocation in hot loops (`Vec` growth, `String` building, a `Box` per element), clones that copy buffers, the default SipHash in a map lookup on a hot path, `dyn` dispatch blocking inlining, and I/O syscalls one element at a time. Rust makes the constant factor small, so algorithmic and allocation costs dominate almost everything else.
 
-Measure first, in release mode: `cargo build --release` then `perf record -g` + `perf report`, or `cargo flamegraph` for a readable SVG. Debug builds are 10–50× slower and have wildly different allocation behaviour, so a profile taken in debug is actively misleading. For allocation counts, a custom global allocator that counts, or `dhat`. For micro-benchmarks use `criterion` — it handles warm-up and statistics — and never trust a hand-rolled `Instant::now()` loop that the optimiser can delete.
+Measure in release mode: `cargo build --release`, then `perf record -g` with `perf report`, or `cargo flamegraph` for an SVG. Debug builds are 10–50× slower with different allocation behaviour, so a debug profile is misleading. Use `dhat` for allocation counts and `criterion` for micro-benchmarks; never trust a hand-rolled `Instant::now()` loop the optimiser can delete.
 
-Wins, in order: (1) fix the algorithm — an O(n²) `Vec::contains` loop is the whole problem; (2) remove per-iteration allocation: hoist the buffer, `with_capacity`, reuse with `clear()`; (3) eliminate clones — pass `&str`/`&[T]`, return `Cow` where it varies; (4) use a faster hasher (`rustc-hash`/`ahash`) for non-adversarial maps; (5) batch I/O — `BufReader`/`BufWriter`, `write_all` of a built buffer instead of a `write` per line; (6) `rayon` for data parallelism on a genuinely large collection; (7) `SmallVec`/`arrayvec` for collections that are almost always under 8 elements.
+Wins in order: (1) fix the algorithm — an O(n²) `Vec::contains` loop is the entire problem; (2) remove per-iteration allocation — hoist the buffer, `with_capacity`, reuse with `clear()`; (3) eliminate clones — `&str`/`&[T]` in, `Cow` out where it varies; (4) a faster hasher (`rustc-hash`, `ahash`) for non-adversarial maps; (5) batch I/O — `BufReader`/`BufWriter`, one `write_all` of a built buffer; (6) `rayon` for data parallelism on a genuinely large collection; (7) `SmallVec`/`arrayvec` for collections almost always under eight elements.
 
-The waste of time: turning on LTO, `codegen-units = 1` and `panic = "abort"` before you have a profile. They change build times from seconds to minutes and typically buy single-digit percentages, while a single removed allocation in a hot loop buys multiples. Equally wasteful is adding `#[inline]` by hand — the compiler already inlines across a crate with generics, and `#[inline]` on a large function makes things worse.
+Wasted effort: turning on LTO, `codegen-units = 1` and `panic = "abort"` before you have a profile — build times go from seconds to minutes for single-digit percentages, while one removed allocation in a hot loop buys multiples. Hand-adding `#[inline]` is equally wasted; the compiler already inlines across crates through generics.
+
+## Testing and CI
+
+Three test kinds, three purposes: unit tests in `#[cfg(test)] mod tests` beside the code (fast, can reach private items); integration tests in `tests/` against the public API only (catches API ergonomics); doc tests in `///` comments, which run as tests and therefore cannot drift from the documentation. `cargo test --doc` is the cheapest documentation-correctness check there is.
+
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "clippy, rustfmt" }
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - run: cargo test --all-features
+      - run: cargo test --no-default-features
+      - run: cargo audit
+      - run: cargo deny check
+```
+
+Add in proportion to how much `unsafe` you own: `cargo +nightly miri test`, `cargo llvm-cov` with a coverage floor, `cargo hack --feature-powerset check` for the feature matrix, and `cargo vet` or a pinned reviewed `Cargo.lock`. `cargo nextest` replaces the libtest runner for per-test process isolation and machine-readable output, but it does not run doc tests — keep `cargo test --doc` in the job.
 
 ## Security
 
-- **`unsafe` blocks with an unstated invariant.** Every `unsafe` block is a promise the compiler cannot check; a wrong slice length or a `transmute` between incompatible layouts is undefined behaviour, which in a networked service is exploitable memory corruption. Fix: a `// SAFETY:` comment that names the invariant, `cargo miri test` in CI, and prefer a safe abstraction (`split_at_mut`, `get_unchecked` only behind a proven bound).
-- **Panics as denial of service.** `unwrap()`, `expect()`, array indexing and integer overflow (in debug) all abort the request or the process when an attacker controls the input. Fix: `?` and `Option` handling on every external path, `get()` instead of `[]`, `checked_*` arithmetic, and `catch_unwind` only as a last-resort net — never as control flow.
-- **Unbounded parsing of untrusted input.** `serde_json` on a 2 GB body, a recursive `Deserialize` on deeply nested JSON, or a regex with catastrophic backtracking exhausts memory or stack. Fix: a body-size limit at the server, `#[serde(deny_unknown_fields)]`, a depth limit, and `regex` (which is linear-time) rather than a backtracking engine.
-- **Supply chain and `build.rs`.** `build.rs` and proc macros execute arbitrary code on `cargo build`, so a malicious crate compromises the developer machine and CI, not just the binary. Fix: `cargo audit` and `cargo deny check` in CI, `cargo vet` or a pinned, reviewed `Cargo.lock`, and treat any new dependency with a `build.rs` as a code review item.
-- **Command injection.** `Command::new("sh").arg("-c").arg(user_input)` is shell injection, exactly as in any other language. Fix: `Command::new("binary").arg(value)` with no shell; validate the argument against an allow-list when it must reach a shell.
-- **Path traversal and symlink escapes.** `Path::new(root).join(user_supplied)` with an absolute or `..` component escapes the root; `canonicalize` alone still follows symlinks out. Fix: reject components that are not `Component::Normal`, then canonicalize and verify the result still starts with the canonical root.
-- **`std::env::var` and config trusted blindly.** A missing secret becomes `unwrap_or_default()` — an empty key that silently disables auth. Fix: fail fast at startup with a typed config error, and never default a credential.
-- **Timing-unsafe secret comparison.** `==` on tokens short-circuits on the first differing byte. Fix: `subtle::ConstantTimeEq` or a constant-time comparison for tokens, MACs and password hashes.
+- **`unsafe` with an unstated invariant.** A wrong slice length or a `transmute` between incompatible layouts is undefined behaviour, and in a networked service that is exploitable memory corruption. Fix: a `// SAFETY:` comment naming the invariant, `cargo miri test` in CI, and a safe abstraction such as `split_at_mut`.
+- **Panics as denial of service.** `unwrap()`, array indexing and debug-mode overflow abort the request or the process when an attacker controls input. Fix: `?` on every external path, `get()` instead of `[]`, `checked_*` arithmetic; `catch_unwind` as a last-resort net, never as control flow.
+- **Unbounded parsing of untrusted input.** A 2 GB JSON body, a deeply nested document or a decompression bomb exhausts memory or stack. Fix: a body-size limit at the server, `deny_unknown_fields`, a depth limit, and `regex` (linear time) rather than a backtracking engine.
+- **Supply chain and `build.rs`.** `build.rs` and proc macros execute arbitrary code during `cargo build`, so a malicious crate compromises the developer machine and CI, not just the binary. Fix: `cargo audit` and `cargo deny check` in CI, `cargo vet` or a reviewed pinned `Cargo.lock`, and dependency cooldowns (min-publish-age) so a freshly published malicious version is not picked up in its first hours.
+- **Command injection.** `Command::new("sh").arg("-c").arg(user_input)` is shell injection. Fix: `Command::new("binary").arg(value)`, no shell, and an allow-list where a value must reach one.
+- **Path traversal.** `root.join(user_supplied)` with an absolute or `..` component escapes the root, and `canonicalize` alone still follows symlinks out. Fix: reject components that are not `Component::Normal`, then canonicalize and check the result starts with the canonical root.
+- **Config trusted blindly.** A missing secret becomes `unwrap_or_default()` — an empty key that silently disables auth. Fix: fail fast at startup with a typed config error; never default a credential.
+- **Timing-unsafe secret comparison.** `==` on tokens short-circuits at the first differing byte. Fix: `subtle::ConstantTimeEq` for tokens, MACs and hashes.
 
 ## Review checklist
 
-1. No `unwrap`/`expect` on anything a user, file, socket or env var can influence; `expect` messages state why it cannot fail.
-2. Every `unsafe` block has a `// SAFETY:` justification, and the code is covered by tests (ideally `cargo miri test`).
-3. No `MutexGuard` held across `.await`; no blocking call (`std::fs`, `std::thread::sleep`, sync HTTP) inside an async task.
-4. Every lock acquisition follows one documented order; no lock is taken while another is held unless that order is enforced.
-5. No `clone()` added purely to satisfy the borrow checker without a comment explaining the ownership boundary.
-6. Errors are typed at the library boundary (`thiserror`) and contextual at the binary boundary (`anyhow`), and every `Err` arm has a test.
-7. Integer arithmetic on sizes, offsets, money or counters is `checked_*` or `saturating_*`, or `overflow-checks` is on in release.
+1. No `unwrap`/`expect` on anything a user, file, socket or env var can influence; every `expect` message states why it cannot fail.
+2. Every `unsafe` block has a `// SAFETY:` justification and is covered by tests, ideally `cargo miri test`.
+3. No `MutexGuard` held across `.await`; no blocking call inside an async task.
+4. Every lock acquisition follows one documented order.
+5. No `clone()` added purely to satisfy the borrow checker without a comment naming the ownership boundary.
+6. Errors are typed at the library boundary (`thiserror`) and contextual at the binary boundary (`anyhow`); every `Err` arm has a test.
+7. Integer arithmetic on sizes, offsets, money or counters is `checked_*`/`saturating_*`, or `overflow-checks` is on in release.
 8. Indexing and slicing are guarded (`.get()`, `char_indices`) on any string or collection that can contain user data.
 9. Channels are bounded; no `unbounded_channel` on a path with unbounded input.
 10. `cargo clippy --all-targets --all-features -- -D warnings` and `cargo fmt --check` pass; `cargo audit` reports nothing new.
 11. Public API types derive `Debug`; public enums that may grow are `#[non_exhaustive]`.
-12. New dependencies are justified in the PR description, and any with a `build.rs` or proc macro are called out explicitly.
+12. New dependencies are justified in the PR, and any with a `build.rs` or proc macro are called out explicitly.
+13. The feature matrix builds (`--all-features` and `--no-default-features`).
+14. `Cargo.lock` changes are reviewed as code, and `rust-version` matches what CI tests.
 
 ## Primary sources and version checks
 
-The release/standard statements and core language/runtime semantics in this reference were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler/runtime matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record it in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+Release statements, language semantics and tool behaviour here were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported compiler matrix against the versions the project pins. Before relying on a version-sensitive command, API, flag or security behaviour, check the exact version the target project uses and record it. If an official source moves, find its canonical replacement rather than substituting a third-party summary.
 
 - [The Rust Programming Language — ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
 - [The Rust Reference — stable](https://doc.rust-lang.org/stable/reference/)
-- [Rust Reference — special types and traits (`Send` / `Sync`)](https://doc.rust-lang.org/stable/reference/special-types-and-traits.html)
-- [Rust Reference — undefined behavior and `unsafe`](https://doc.rust-lang.org/stable/reference/behavior-considered-undefined.html)
+- [Rust Reference — behaviour considered undefined](https://doc.rust-lang.org/stable/reference/behavior-considered-undefined.html)
+- [The Edition Guide](https://doc.rust-lang.org/edition-guide/)
+- [The Cargo Book — reference](https://doc.rust-lang.org/cargo/reference/)
+- [Rust release notes, per version](https://doc.rust-lang.org/stable/releases.html)
+- [Rust release announcements](https://blog.rust-lang.org/releases/)

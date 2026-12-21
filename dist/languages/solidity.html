@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solidity · Polyglotarium</title>
-<meta name="description" content="Solidity reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Solidity reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Solidity · Polyglotarium">
-<meta property="og:description" content="Solidity reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Solidity reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,14 +33,61 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Solidity</span></nav>
   <h1>Solidity</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/solidity.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/solidity.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/solidity.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/solidity.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Contract-oriented, statically typed, ABI-defined boundaries; 256-bit unsigned/signed ints, <code>bytes32</code>, no floats, no <code>null</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>EVM — a 256-bit stack machine with 1024-deep stack; L2s run the same bytecode on their own VM</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Foundry (<code>forge</code>, git submodules) or Hardhat (npm + solc-js)</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>forge test</code> (unit, fuzz, invariant, fork); <code>npx hardhat test</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Slither (security/dataflow), solhint (style)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>forge fmt</code>; <code>prettier-plugin-solidity</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>forge test --debug</code> step debugger; Remix; <code>cast run</code> to replay a real tx</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>forge test --gas-report</code>, <code>forge snapshot</code>, <code>hardhat-gas-reporter</code></p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Contract-oriented, statically typed, ABI-defined boundaries; 256-bit unsigned/signed ints, <code>bytes32</code>, no floats, no <code>null</code>, no exceptions in the host sense</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>EVM — a 256-bit stack machine, 1024-deep stack, one persistent key-value store of 32-byte slots; L2s run the same bytecode on their own VM</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Foundry (<code>forge</code>, git submodules, <code>foundry.toml</code>) or Hardhat (npm + solc-js); <code>solc</code> alone for a single file</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>forge test</code> (unit, fuzz, invariant, fork); <code>npx hardhat test</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Slither (security and dataflow), solhint (style), <code>forge lint</code> in recent Foundry</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>forge fmt</code>; <code>prettier-plugin-solidity</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>forge test --debug</code> step debugger; Remix; <code>cast run</code> to replay a real transaction</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>forge test --gas-report</code>, <code>forge snapshot</code>, <code>hardhat-gas-reporter</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>0.8.x has been the line since December 2020, with several patch releases a year; check the current release before pinning a compiler</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>DeFi (AMMs, lending, perps), tokens and ERC-20/721/1155, DAOs and governance, bridges, rollups and L2 system contracts, NFT marketplaces, on-chain identity</p></strong></div><div class="poster-cell"><span>First appeared</span><strong><p>Designed by Gavin Wood in 2014, first implemented by Christian Reitwiessner; 0.1 in 2015, 0.8 (checked arithmetic by default) in December 2020</p></strong></div><div class="poster-cell"><span>Deployment target</span><strong><p>Any EVM chain: Ethereum mainnet, Arbitrum, Optimism, Base, Polygon, BNB Chain, plus private and app-chain deployments</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Solidity compiles to EVM bytecode: a 256-bit stack machine with a single persistent key-value store of 32-byte slots and no garbage collector, so every storage write is a priced, permanent act. Types are static and there are no floats, no <code>null</code>, and no exceptions in the host sense — failure is a revert that unwinds the whole call frame and refunds unused gas. Code is deployed once and then immutable unless you put a proxy in front of it, which is why upgradeability is a design decision made before the first deploy, not a refactor. There is no concurrency inside a transaction; the concurrency is between transactions, and the block builder chooses the order, so &quot;someone runs your function in the middle of yours&quot; is a normal operating condition, not an exotic attack. Today it is the language of DeFi, tokens, DAOs, bridges and rollups, and the deployed base is adversarial: every function is a public API callable by anyone with a wallet.</p>
+<p>Solidity compiles to EVM bytecode: a 256-bit stack machine with a single persistent key-value store of 32-byte slots and no garbage collector, so every storage write is a priced, permanent act. Types are static and there are no floats, no <code>null</code>, and no exceptions in the host sense — failure is a revert that unwinds the whole call frame and refunds unused gas.</p>
+<p>Code is deployed once and then immutable unless you put a proxy in front of it, which is why upgradeability is a design decision made before the first deploy, not a refactor. There is no concurrency inside a transaction; the concurrency is between transactions, and the block builder chooses the order, so &quot;someone runs your function in the middle of yours&quot; is a normal operating condition, not an exotic attack.</p>
+<p>Today it is the language of DeFi, tokens, DAOs, bridges and rollups, and the deployed base is adversarial: every function is a public API callable by anyone with a wallet, with real money behind it and no rollback. That single fact sets the priorities — correctness before elegance, gas after correctness, and an audit trail for every assumption you cannot enforce in code.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>The unit of code is a contract: a type with state, functions, events and optionally a constructor and a <code>receive</code>/<code>fallback</code>. Interfaces declare a surface; libraries hold <code>internal</code>/<code>pure</code> helpers; <code>abstract</code> contracts leave functions unimplemented. Multiple inheritance is C3-linearised, so <code>contract V is A, B</code> resolves by searching right to left — a detail that matters when two parents define the same function.</p>
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+interface IPriceFeed { function latestPrice() external view returns (uint256); }
+
+abstract contract Pausable {
+    bool private _paused;
+    modifier whenNotPaused() { require(!_paused, &quot;paused&quot;); _; }
+    function _pause() internal { _paused = true; }
+}
+
+contract Oracle is Pausable, IPriceFeed {
+    error Stale(uint256 updatedAt);
+
+    address public immutable admin;
+    uint256 public price;
+    uint256 public updatedAt;
+
+    event PriceSet(uint256 price, uint256 at);
+
+    constructor(address admin_) { admin = admin_; }
+
+    modifier onlyAdmin() {
+        if (msg.sender != admin) revert Unauthorized(msg.sender);
+        _;
+    }
+
+    function setPrice(uint256 p) external onlyAdmin whenNotPaused {
+        price = p;
+        updatedAt = block.timestamp;
+        emit PriceSet(p, block.timestamp);
+    }
+
+    function latestPrice() external view returns (uint256) {
+        if (block.timestamp - updatedAt &gt; 1 hours) revert Stale(updatedAt);
+        return price;
+    }
+}</code></pre>
+<p>Type facts you will keep re-learning: <code>uint</code> is <code>uint256</code>; sized ints run <code>uint8..uint256</code> in steps of 8; <code>bytes32</code> is a value type but <code>bytes</code> and <code>string</code> are dynamic; <code>address payable</code> adds <code>transfer</code>/<code>send</code>; a <code>mapping</code> has no length and no iteration; a <code>storage</code> array of structs is a linked structure of slots, not contiguous memory. <code>msg.sender</code>, <code>block.timestamp</code>, <code>block.number</code> and <code>tx.origin</code> are the only block context you get, and none of them is a source of randomness.</p>
+<p>Data locations matter: <code>storage</code> (persistent, expensive), <code>memory</code> (per-call, copied), <code>calldata</code> (read-only view of the call data, cheapest for external arguments). Reference types need an explicit location for parameters; a struct returned from an external call is <code>memory</code>.</p>
+<p>Function mutability: <code>pure</code> (no state read), <code>view</code> (reads state), <code>payable</code> (accepts ETH), default (writes). Visibility: <code>external</code>, <code>public</code>, <code>internal</code>, <code>private</code> — note <code>private</code> means &quot;not inherited&quot;, not &quot;hidden from the chain&quot;; everything is readable in the state trie.</p>
+<p>Errors: <code>require(cond, &quot;msg&quot;)</code> reverts with <code>Error(string)</code>, <code>revert CustomError(args)</code> reverts with a 4-byte selector plus ABI-encoded arguments and is cheaper on both deploy and revert. Since 0.8.4 custom errors are the default choice.</p>
 <h2 id="project-structure">Project structure</h2>
-<pre><code>foundry.toml                 solc version, optimizer, fuzz/invariant runs, remappings
+<pre><code>foundry.toml                 solc version, optimizer, evm_version, fuzz/invariant runs, remappings
 remappings.txt              import aliases, e.g. forge-std/=lib/forge-std/src/
 src/
   Vault.sol                 production contracts only — this is what gets audited
@@ -54,6 +102,18 @@ script/
 lib/forge-std/              vendored cheatcode + test library (git submodule)
 out/  cache/                build artefacts — gitignore both
 .env                        RPC URLs and keys — never commit</code></pre>
+<p><code>foundry.toml</code> is the build contract; pin it in review like you would a lockfile:</p>
+<pre><code>[profile.default]
+src = &quot;src&quot;
+out = &quot;out&quot;
+libs = [&quot;lib&quot;]
+solc = &quot;0.8.26&quot;
+evm_version = &quot;cancun&quot;
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+fuzz = { runs = 1024 }
+invariant = { runs = 256, depth = 64 }</code></pre>
 <p>Beginners put mocks and helpers under <code>src/</code> so they get audited, counted against the 24 KB limit and deployed; put them in <code>test/</code> or <code>src/mocks/</code> with an explicit exclusion. The second common slip is writing a test file named <code>VaultTest.sol</code> — forge only runs files matching <code>*.t.sol</code>, so the test silently never executes. Third: hand-rolling <code>require</code>-based access control and token transfers instead of importing OpenZeppelin, which is both a correctness and an audit-cost problem.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create a project
@@ -62,7 +122,6 @@ cd vault
 
 # install dependencies (forge-std arrives with init; pin everything else)
 forge install OpenZeppelin/openzeppelin-contracts@v5.1.0
-forge remappings                      # print the import aliases forge resolves
 
 # build and type-check (solc is the type checker; there is no separate step)
 forge build
@@ -96,53 +155,225 @@ forge verify-contract $ADDRESS src/Vault.sol:Vault --chain mainnet --etherscan-a
 forge test --debug test_Withdraw      # step debugger over the failing test
 cast run $TX_HASH --rpc-url $RPC_URL  # replay a mainnet tx with a trace
 cast 4byte $SELECTOR                  # identify an unknown function selector
-forge inspect Vault storage-layout    # slot-by-slot map — check before upgrading
-forge inspect Vault abi</code></pre>
+forge inspect Vault storage-layout    # slot-by-slot map — check before upgrading</code></pre>
 <pre><code># the npm track, if the team is on Hardhat
-npm init -y
-npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
-npx hardhat init
-npx hardhat compile
-npx hardhat test
-npx hardhat node                      # local chain
-npx hardhat console --network localhost</code></pre>
+npm init -y &amp;&amp; npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
+npx hardhat init &amp;&amp; npx hardhat compile &amp;&amp; npx hardhat test
+npx hardhat node                      # local chain</code></pre>
+<p>Foundry compiles with native <code>solc</code> and runs tests in Solidity, so tests can <code>vm.prank</code>, <code>vm.deal</code>, <code>vm.warp</code> and read storage directly; Hardhat compiles with <code>solc-js</code> and runs tests in JavaScript, which wins when the thing under test is your SDK. Many teams run both — Foundry for fuzz and invariants, Hardhat for deployment scripting and bindings.</p>
+<h2 id="the-evm-and-gas">The EVM and gas</h2>
+<p>Understanding the machine explains both the bugs and the bills. The stack is 1024 slots deep and only the top 16 are addressable by <code>DUP</code>/<code>SWAP</code>, which is exactly what &quot;stack too deep&quot; means.</p>
+<ul><li><strong>Memory</strong> is a flat byte array, zero-initialised, expanded in 32-byte words. Expansion cost grows quadratically, so a large <code>bytes</code> buffer in memory is cheap at 1 KB and expensive at 1 MB.</li><li><strong>Storage</strong> is a key-value map of 32-byte slots, each keyed by 32 bytes. Every state variable is assigned a slot by the compiler; a mapping or dynamic array&#x27;s elements live at <code>keccak256(key . slot)</code> (mappings) or <code>keccak256(slot) + index</code> (arrays). That is why you cannot enumerate a mapping and why storage layout matters so much for proxies.</li><li><strong>The world state</strong> is accounts (nonce, balance, code hash, storage root). An <code>external</code> call is a message to another account; a <code>delegatecall</code> executes the callee&#x27;s code in the caller&#x27;s storage, sender and balance context.</li></ul>
+<p>Gas, the numbers worth knowing cold (post-London/EIP-2929 pricing, and they change across forks — check against the target <code>evm_version</code>):</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Operation</th><th>Gas</th></tr></thead><tbody><tr><td>Transaction base</td><td>21,000</td></tr><tr><td><code>SSTORE</code> new non-zero slot</td><td>20,000</td></tr><tr><td><code>SSTORE</code> update of a warm slot</td><td>2,900</td></tr><tr><td><code>SLOAD</code> cold / warm</td><td>2,100 / 100</td></tr><tr><td>Account access, cold (call to a fresh address)</td><td>2,600</td></tr><tr><td>Calldata byte, zero / non-zero</td><td>4 / 16</td></tr><tr><td><code>LOG</code> base + per data byte</td><td>375 + 8</td></tr><tr><td><code>MSTORE</code>/memory word, first words</td><td>3 plus quadratic expansion</td></tr><tr><td>Refund for clearing a slot</td><td>4,800 (capped at 1/5 of the transaction)</td></tr></tbody></table></div>
+<p>Consequences that shape code: reads are cheap and writes are not, so cache storage in memory inside a loop; calldata is priced per byte, so do not pass 200-byte arrays you use once; a <code>delegatecall</code> to a cold address costs 2,600 before a single opcode of the callee runs; and gas is charged up front and refunded only for what is unused, so an out-of-gas revert consumes everything the frame was given.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>Checks-effects-interactions, in that order, in every function.</strong> State is written before any external call, because the callee can call back in and will see whatever state you left behind.</li><li><strong><code>external</code> + <code>calldata</code> for anything not called internally, <code>immutable</code>/<code>constant</code> for fixed values.</strong> <code>calldata</code> avoids a memory copy of the argument; <code>immutable</code> values live in code, not storage, so reads cost nothing.</li><li><strong>Custom errors (<code>error NotOwner();</code>) instead of string reverts.</strong> Since 0.8.4 they are cheaper to deploy and to revert with, and the ABI carries the selector so tooling decodes them.</li><li><strong>Pull payments, not push.</strong> Looping over recipients and calling <code>transfer</code> lets one reverting recipient block the whole payout and makes gas unbounded.</li><li><strong>Order storage variables and struct fields to pack into 32-byte slots.</strong> <code>uint128 a; uint128 b;</code> costs one slot; <code>uint128 a; address c; uint128 b;</code> costs three. Dynamic types (<code>string</code>, <code>bytes</code>, arrays) always go last.</li><li><strong>Cache storage reads in memory inside a loop.</strong> Each <code>SLOAD</code> is 2,100 gas cold / 100 warm; reading a state variable in a loop body is the single most common avoidable gas sink.</li><li><strong><code>unchecked { ++i; }</code> only with a written proof of the bound.</strong> The default checked arithmetic in 0.8 is what stops the wrap bugs; remove it deliberately, not habitually.</li><li><strong>Bound every loop and array you iterate in a state-changing function.</strong> An array a user can grow is a gas-based denial of service against everyone else.</li><li><strong>Emit an event for every state change off-chain code must see, and index at most three fields.</strong> Events are ~8 gas per data byte versus 20,000 for a new storage slot — history belongs in logs, not in state.</li><li><strong>Test properties, not examples.</strong> A fuzz test (<code>testFuzz_</code>) and an <code>invariant_</code> test with a <code>targetContract</code> find the arithmetic and accounting bugs that hand-written cases never reach; fork tests catch integration drift.</li><li><strong>Pin the compiler exactly and commit the lockfile.</strong> <code>solc = &quot;0.8.26&quot;</code> in <code>foundry.toml</code>; an unpinned compiler means the bytecode you audited is not the bytecode you deployed.</li><li><strong>Reach for <code>via_ir = true</code> only when you hit &quot;stack too deep&quot;.</strong> It compiles far slower and changes the gas profile, so it is a fix for a specific error, not a default.</li></ul>
+<ul><li><strong>Checks-effects-interactions, in that order, in every function.</strong> State is written before any external call, because the callee can call back in and will see whatever state you left behind.</li><li><strong><code>external</code> + <code>calldata</code> for anything not called internally, <code>immutable</code>/<code>constant</code> for fixed values.</strong> <code>calldata</code> avoids a memory copy of the argument; <code>immutable</code> values live in code, not storage, so reads cost nothing.</li><li><strong><code>unchecked { ++i; }</code> only with a written proof of the bound.</strong> The default checked arithmetic in 0.8 is what stops the wrap bugs; remove it deliberately, not habitually.</li><li><strong>Emit an event for every state change off-chain code must see, and index at most three fields.</strong> Events are ~8 gas per data byte versus 20,000 for a new storage slot — history belongs in logs, not in state.</li><li><strong>Test properties, not examples.</strong> A fuzz test (<code>testFuzz_</code>) and an <code>invariant_</code> test with a <code>targetContract</code> find the arithmetic and accounting bugs that hand-written cases never reach; fork tests catch integration drift.</li><li><strong>Pin the compiler exactly and commit the lockfile.</strong> <code>solc = &quot;0.8.26&quot;</code> in <code>foundry.toml</code>; an unpinned compiler means the bytecode you audited is not the bytecode you deployed.</li><li><strong>Reach for <code>via_ir = true</code> only when you hit &quot;stack too deep&quot;.</strong> It compiles far slower and changes the gas profile, so it is a fix for a specific error, not a default.</li></ul>
+<p>Before and after, the same withdrawal written wrong and then right:</p>
+<pre><code>// before: interaction first, state after — the classic drain
+function withdraw(uint256 amount) external {
+    require(balances[msg.sender] &gt;= amount, &quot;insufficient&quot;);
+    (bool ok, ) = msg.sender.call{value: amount}(&quot;&quot;);
+    require(ok, &quot;send failed&quot;);
+    balances[msg.sender] -= amount;   // attacker re-enters before this line
+}
+
+// after: checks, effects, interaction; custom errors; explicit reentrancy guard
+error Insufficient(uint256 requested, uint256 available);
+
+function withdraw(uint256 amount) external nonReentrant {
+    uint256 bal = balances[msg.sender];
+    if (bal &lt; amount) revert Insufficient(amount, bal);
+    balances[msg.sender] = bal - amount;              // effect
+    emit Withdrawn(msg.sender, amount);
+    (bool ok, ) = msg.sender.call{value: amount}(&quot;&quot;); // interaction
+    if (!ok) revert TransferFailed();
+}</code></pre>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>A complete, auditable-by-inspection share vault, then the test that pins its accounting.</p>
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {IERC20} from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;
+import {SafeERC20} from &quot;@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol&quot;;
+import {ReentrancyGuard} from &quot;@openzeppelin/contracts/utils/ReentrancyGuard.sol&quot;;
+
+contract Vault is ReentrancyGuard {
+    using SafeERC20 for IERC20;
+
+    error ZeroAmount();
+    error InsufficientShares(uint256 requested, uint256 available);
+    error TransferFailed();
+
+    IERC20 public immutable asset;
+    uint256 public totalShares;
+    mapping(address =&gt; uint256) public sharesOf;
+
+    event Deposited(address indexed user, uint256 assets, uint256 shares);
+    event Withdrawn(address indexed user, uint256 assets, uint256 shares);
+
+    constructor(IERC20 asset_) {
+        asset = asset_;
+    }
+
+    function totalAssets() public view returns (uint256) {
+        return asset.balanceOf(address(this));
+    }
+
+    function deposit(uint256 assets) external nonReentrant returns (uint256 shares) {
+        if (assets == 0) revert ZeroAmount();
+        uint256 supply = totalShares;
+        uint256 free = totalAssets();
+        // first deposit is 1:1; afterwards pro-rata. Production code uses mulDiv.
+        shares = supply == 0 ? assets : assets * supply / free;
+        if (shares == 0) revert ZeroAmount();
+
+        totalShares = supply + shares;         // effects before the transfer
+        sharesOf[msg.sender] += shares;
+        emit Deposited(msg.sender, assets, shares);
+
+        asset.safeTransferFrom(msg.sender, address(this), assets);
+    }
+
+    function withdraw(uint256 shares) external nonReentrant returns (uint256 assets) {
+        uint256 held = sharesOf[msg.sender];
+        if (shares == 0 || shares &gt; held) revert InsufficientShares(shares, held);
+
+        uint256 supply = totalShares;
+        assets = shares * totalAssets() / supply;
+
+        sharesOf[msg.sender] = held - shares;
+        totalShares = supply - shares;
+        emit Withdrawn(msg.sender, assets, shares);
+
+        asset.safeTransfer(msg.sender, assets);
+        if (assets == 0) revert TransferFailed();
+    }
+}</code></pre>
+<p>The Foundry test that makes the accounting falsifiable:</p>
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {Test} from &quot;forge-std/Test.sol&quot;;
+import {ERC20} from &quot;@openzeppelin/contracts/token/ERC20/ERC20.sol&quot;;
+import {Vault} from &quot;../src/Vault.sol&quot;;
+import {IERC20} from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;
+
+contract VaultTest is Test {
+    Vault vault;
+    ERC20 token;
+    address alice = address(0xA11CE);
+    address bob = address(0xB0B);
+
+    function setUp() public {
+        token = new ERC20(&quot;Mock&quot;, &quot;MCK&quot;);
+        vault = new Vault(IERC20(address(token)));
+        token.mint(alice, 1_000e18);
+        token.mint(bob, 1_000e18);
+        vm.prank(alice);
+        token.approve(address(vault), type(uint256).max);
+        vm.prank(bob);
+        token.approve(address(vault), type(uint256).max);
+    }
+
+    function testDepositMintsSharesOneToOne() public {
+        vm.prank(alice);
+        uint256 shares = vault.deposit(100e18);
+        assertEq(shares, 100e18);
+        assertEq(vault.totalShares(), 100e18);
+    }
+
+    function testFuzz_RoundTripNeverProfits(uint96 amount) public {
+        amount = uint96(bound(amount, 1, 1_000e18));
+        vm.startPrank(alice);
+        uint256 shares = vault.deposit(amount);
+        uint256 out = vault.withdraw(shares);
+        vm.stopPrank();
+        assertLe(out, amount, &quot;round trip must not profit&quot;);
+    }
+}</code></pre>
+<p>Recurring tasks, with the shortest correct form:</p>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Reentrancy</td><td>Funds drain in one tx; the attacker&#x27;s contract calls back before your balance update lands</td><td>Checks-effects-interactions; <code>nonReentrant</code>; update balances before the transfer</td></tr><tr><td>Read-only reentrancy</td><td>A view function returns a stale price mid-callback and a third-party protocol is drained</td><td>Compute prices from a source that cannot be mid-update, or add a reentrancy guard that views also check</td></tr><tr><td>Missing access control</td><td>Anyone calls <code>setOwner</code>, <code>withdraw</code>, <code>initialize</code></td><td>Modifier on every privileged function; <code>_disableInitializers()</code> on the implementation</td></tr><tr><td>Uninitialised proxy</td><td>Implementation contract taken over, then upgraded through</td><td>Constructor calls <code>_disableInitializers()</code>; initialise in the same tx as the deploy</td></tr><tr><td>Integer wrap in <code>unchecked</code></td><td>Balance goes to <code>2**256-1</code> or a huge number</td><td>Keep 0.8 checked arithmetic; audit every <code>unchecked</code> block by hand</td></tr><tr><td>Division before multiplication</td><td>Fee or share rounds to zero; dust accumulates in the contract</td><td>Multiply first, divide last; round in the protocol&#x27;s favour and document the direction</td></tr><tr><td>Precision loss in share maths</td><td>First depositor steals from the next via donation and rounding</td><td>Virtual shares/assets offset (ERC-4626 pattern), or minimum initial deposit</td></tr><tr><td>Unchecked low-level <code>call</code></td><td>Transfer silently fails and state moves anyway</td><td><code>(bool ok, ) = to.call{value: v}(&quot;&quot;); require(ok)</code>; <code>SafeERC20</code> for tokens</td></tr><tr><td>Non-standard ERC-20s</td><td><code>transfer</code> returns nothing (USDT) or takes a fee, so accounting drifts</td><td><code>SafeERC20</code>; measure the balance delta, not the requested amount</td></tr><tr><td><code>delegatecall</code> to a user-supplied target</td><td>Attacker runs arbitrary code in your storage context and takes everything</td><td>Allow-list targets; never let a parameter choose the implementation</td></tr><tr><td>Storage layout collision in upgrades</td><td>Upgraded contract reads garbage into a critical slot</td><td>Append-only layout, storage gaps, <code>forge inspect storage-layout</code> diff in CI</td></tr><tr><td>Oracle manipulation</td><td>A spot price read from a thin pool is moved in one tx</td><td>TWAP over a window, multiple sources, sanity bounds and staleness checks</td></tr><tr><td>Signature replay and malleability</td><td>The same signed approval is reused, on another chain or twice</td><td>EIP-712 domain with <code>chainid</code> + verifying contract, per-signer nonce, reject high-<code>s</code>, never trust <code>ecrecover</code> returning zero</td></tr><tr><td>Front-running / missing slippage</td><td>Sandwich extracts value from every swap</td><td><code>minOut</code> and <code>deadline</code> parameters; commit-reveal for anything order-sensitive</td></tr><tr><td><code>tx.origin</code> authorisation</td><td>A phishing contract relays the victim&#x27;s call</td><td><code>msg.sender</code> always</td></tr><tr><td>Unbounded loop / push payout</td><td>One reverting or expensive recipient bricks the function</td><td>Paginate, cap array length, pull payments</td></tr><tr><td>ETH forced in via <code>selfdestruct</code></td><td><code>address(this).balance</code> accounting breaks and shares mis-price</td><td>Track internal accounting, never derive owed amounts from the raw balance</td></tr><tr><td>Stale assumptions about opcodes</td><td><code>selfdestruct</code> no longer deletes code (EIP-6780); gas costs changed across forks</td><td>Re-check against the target EVM version; avoid <code>selfdestruct</code> entirely</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Reentrancy</td><td>Funds drain in one tx; the attacker&#x27;s contract calls back before your balance update lands</td><td>Checks-effects-interactions; <code>nonReentrant</code>; update balances before the transfer</td></tr><tr><td>Read-only reentrancy</td><td>A view function returns a stale price mid-callback and a third-party protocol is drained</td><td>Compute prices from a source that cannot be mid-update, or add a guard the views also check</td></tr><tr><td>Missing access control</td><td>Anyone calls <code>setOwner</code>, <code>withdraw</code>, <code>initialize</code></td><td>Modifier on every privileged function; <code>_disableInitializers()</code> on the implementation</td></tr><tr><td>Uninitialised proxy</td><td>Implementation contract taken over, then upgraded through</td><td>Constructor calls <code>_disableInitializers()</code>; initialise in the same tx as the deploy</td></tr><tr><td>Integer wrap in <code>unchecked</code></td><td>Balance goes to <code>2**256-1</code> or a huge number</td><td>Keep 0.8 checked arithmetic; audit every <code>unchecked</code> block by hand</td></tr><tr><td>Division before multiplication</td><td>Fee or share rounds to zero; dust accumulates in the contract</td><td>Multiply first, divide last; round in the protocol&#x27;s favour and document the direction</td></tr><tr><td>Precision loss in share maths</td><td>First depositor steals from the next via donation and rounding</td><td>Virtual shares/assets offset (ERC-4626 pattern), or minimum initial deposit</td></tr><tr><td>Unchecked low-level <code>call</code></td><td>Transfer silently fails and state moves anyway</td><td><code>(bool ok, ) = to.call{value: v}(&quot;&quot;); require(ok)</code>; <code>SafeERC20</code> for tokens</td></tr><tr><td>Non-standard ERC-20s</td><td><code>transfer</code> returns nothing (USDT) or takes a fee, so accounting drifts</td><td><code>SafeERC20</code>; measure the balance delta, not the requested amount</td></tr><tr><td><code>delegatecall</code> to a user-supplied target</td><td>Attacker runs arbitrary code in your storage context and takes everything</td><td>Allow-list targets; never let a parameter choose the implementation</td></tr><tr><td>Storage layout collision in upgrades</td><td>Upgraded contract reads garbage into a critical slot</td><td>Append-only layout, storage gaps, <code>forge inspect storage-layout</code> diff in CI</td></tr><tr><td>Oracle manipulation</td><td>A spot price read from a thin pool is moved in one tx</td><td>TWAP over a window, multiple sources, sanity bounds and staleness checks</td></tr><tr><td>Signature replay and malleability</td><td>The same signed approval is reused, on another chain or twice</td><td>EIP-712 domain with <code>chainid</code> + verifying contract, per-signer nonce, reject high-<code>s</code>, never trust <code>ecrecover</code> returning zero</td></tr><tr><td><code>tx.origin</code> authorisation</td><td>A phishing contract relays the victim&#x27;s call</td><td><code>msg.sender</code> always</td></tr><tr><td>Stale assumptions about opcodes</td><td><code>selfdestruct</code> no longer deletes code (EIP-6780); gas costs changed across forks</td><td>Re-check against the target EVM version; avoid <code>selfdestruct</code> entirely</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>There is no stack trace in the C sense. A revert unwinds and returns either a 4-byte custom-error selector, a <code>Error(string)</code> payload, or nothing at all, and the trace is what you reconstruct.</p>
-<ul><li><code>forge test -vvvv</code> — prints the full call tree: every internal and external frame, the gas at each step, decoded custom errors and the exact source line that reverted. This answers most questions.</li><li><code>forge test --debug test_Withdraw</code> — opens an interactive step debugger with source, stack, memory and storage panes.</li><li><code>cast run $TX_HASH --rpc-url $RPC_URL</code> — replays a real transaction locally and prints the same trace, so a mainnet failure is debuggable without forking by hand.</li><li><code>forge test --fork-url $RPC_URL --fork-block-number N</code> — pins state so a failure is reproducible; without a block number the fork moves under you.</li><li><code>console2.log(&quot;x&quot;, x)</code> from forge-std inside a test, or <code>console.log</code> with <code>hardhat/console.sol</code>; both are no-ops in production builds but print during tests.</li><li><code>forge inspect Vault storage-layout</code> — the only reliable way to see what a proxy upgrade will actually do to slots.</li><li><code>cast 4byte $SELECTOR</code> — turns an unknown 4-byte revert payload into a function name.</li><li><code>slither .</code> and an Echidna/<code>forge</code> invariant suite for the classes a human eye skips.</li></ul>
+<ul><li><code>forge test -vvvv</code> — prints the full call tree: every internal and external frame, the gas at each step, decoded custom errors and the exact source line that reverted. This answers most questions.</li><li><code>forge test --debug test_Withdraw</code> — opens an interactive step debugger with source, stack, memory and storage panes.</li><li><code>cast run $TX_HASH --rpc-url $RPC_URL</code> — replays a real transaction locally and prints the same trace, so a mainnet failure is debuggable without forking by hand.</li><li><code>forge test --fork-url $RPC_URL --fork-block-number N</code> — pins state so a failure is reproducible; without a block number the fork moves under you.</li><li><code>forge inspect Vault storage-layout</code> — the only reliable way to see what a proxy upgrade will actually do to slots.</li><li><code>slither .</code> and an Echidna/<code>forge</code> invariant suite for the classes a human eye skips.</li></ul>
 <p>The three tells that identify the usual culprit: a state read appearing after an external call in the same function (reentrancy); a revert with no reason string, which is almost always a <code>require</code> inside a library or an arithmetic panic rather than your own check; and a transaction whose gas is far lower than expected, which usually means the function returned early through a branch you thought was unreachable.</p>
+<p>Read a trace bottom-up: the last frame is where it exploded, but the frame that matters is the first where your assumptions stopped holding — usually the external call that handed control away, or the arithmetic that wrapped three levels down. Panic codes are worth memorising: <code>0x11</code> arithmetic overflow, <code>0x12</code> divide by zero, <code>0x32</code> array out of bounds, <code>0x01</code> failed <code>assert</code>.</p>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>CompilerError: Stack too deep</code></td><td>More than 16 local stack slots live at once</td><td>Split the function, use a struct in memory, or enable <code>via_ir</code></td></tr><tr><td><code>Warning: Contract code size exceeds 24576 bytes</code></td><td>Over the EIP-170 deploy limit</td><td>Move logic to libraries, split the contract, or use a proxy with a smaller surface</td></tr><tr><td><code>reverted without a reason string</code></td><td>A bare <code>require</code>, a panic (overflow, div-by-zero, array bound), or an out-of-gas</td><td>Re-run with <code>-vvvv</code>; look for arithmetic and array indexing first</td></tr><tr><td><code>reverted with custom error &#x27;InsufficientBalance()&#x27;</code></td><td>Your own error fired; the trace names the exact frame</td><td>Read the argument values in the trace; the check is doing its job</td></tr><tr><td><code>TypeError: Data location must be &quot;memory&quot; or &quot;calldata&quot; for parameter</code></td><td>A reference type needs an explicit location</td><td>Add <code>calldata</code> (external, read-only) or <code>memory</code></td></tr><tr><td><code>Warning: Function state mutability can be restricted to view</code></td><td>The function does not write state</td><td>Mark it <code>view</code>/<code>pure</code> — it changes the ABI and the gas of callers</td></tr><tr><td><code>Warning: SPDX license identifier not provided</code></td><td>Missing <code>// SPDX-License-Identifier:</code> header</td><td>Add it; some toolchains refuse to publish without one</td></tr><tr><td><code>ProviderError: execution reverted</code></td><td>The node simulated the tx and it failed; no reason given by the RPC</td><td>Reproduce locally with <code>cast call</code> against the same block</td></tr><tr><td><code>cannot estimate gas; transaction may fail</code></td><td><code>eth_estimateGas</code> reverted</td><td>Same as above — estimate is a simulation, not a network error</td></tr><tr><td><code>nonce too low</code></td><td>Another tx from the same key already landed</td><td>Re-read the nonce; never hand-manage it in a script that retries</td></tr><tr><td><code>replacement transaction underpriced</code></td><td>A retry reused a nonce without raising the fee enough</td><td>Bump both <code>maxFeePerGas</code> and <code>maxPriorityFeePerGas</code> (typically 10%+)</td></tr><tr><td><code>Error HH700: Artifact for contract &quot;X&quot; not found</code></td><td>Hardhat compiled a different source path or name</td><td>Check the contract name and that the file is inside <code>contracts/</code></td></tr><tr><td><code>out of gas</code> / <code>EvmError: OutOfGas</code></td><td>Gas limit below the real cost, often a loop over an array you assumed was small</td><td>Measure with <code>--gas-report</code>; bound the loop</td></tr><tr><td><code>InvalidAccountNonce</code> / <code>ERC20InsufficientAllowance</code> (OZ v5 errors)</td><td>OpenZeppelin 5 custom errors replacing string reverts</td><td>Decode by selector; the name is the message</td></tr></tbody></table></div>
-<h2 id="performance">Performance</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>CompilerError: Stack too deep</code></td><td>More than 16 local stack slots live at once</td><td>Split the function, use a struct in memory, or enable <code>via_ir</code></td></tr><tr><td><code>Warning: Contract code size exceeds 24576 bytes</code></td><td>Over the EIP-170 deploy limit</td><td>Move logic to libraries, split the contract, or use a proxy with a smaller surface</td></tr><tr><td><code>reverted without a reason string</code></td><td>A bare <code>require</code>, a panic (overflow, div-by-zero, array bound), or an out-of-gas</td><td>Re-run with <code>-vvvv</code>; look for arithmetic and array indexing first</td></tr><tr><td><code>reverted with custom error &#x27;InsufficientBalance()&#x27;</code></td><td>Your own error fired; the trace names the exact frame</td><td>Read the argument values in the trace; the check is doing its job</td></tr><tr><td><code>TypeError: Data location must be &quot;memory&quot; or &quot;calldata&quot; for parameter</code></td><td>A reference type needs an explicit location</td><td>Add <code>calldata</code> (external, read-only) or <code>memory</code></td></tr><tr><td><code>ProviderError: execution reverted</code></td><td>The node simulated the tx and it failed; no reason given by the RPC</td><td>Reproduce locally with <code>cast call</code> against the same block</td></tr><tr><td><code>nonce too low</code></td><td>Another tx from the same key already landed</td><td>Re-read the nonce; never hand-manage it in a script that retries</td></tr><tr><td><code>replacement transaction underpriced</code></td><td>A retry reused a nonce without raising the fee enough</td><td>Bump both <code>maxFeePerGas</code> and <code>maxPriorityFeePerGas</code> (typically 10%+)</td></tr><tr><td><code>out of gas</code> / <code>EvmError: OutOfGas</code></td><td>Gas limit below the real cost, often a loop over an array you assumed was small</td><td>Measure with <code>--gas-report</code>; bound the loop</td></tr><tr><td><code>InvalidAccountNonce</code> / <code>ERC20InsufficientAllowance</code> (OZ v5 errors)</td><td>OpenZeppelin 5 custom errors replacing string reverts</td><td>Decode by selector; the name is the message</td></tr><tr><td><code>Panic(0x11)</code> / <code>Panic(0x32)</code></td><td>Checked arithmetic overflow / array index out of bounds</td><td>Guard the arithmetic; check the index against <code>length</code></td></tr></tbody></table></div>
+<h2 id="gas-and-performance">Gas and performance</h2>
 <p>Cost is dominated by state, then by data. A new storage slot is 20,000 gas and an overwrite of a warm slot ~2,900, against 100 for a warm <code>SLOAD</code> and 16 per non-zero calldata byte; memory expansion is quadratic, and an external call to a cold account costs 2,600 before the callee runs a single opcode. Measure with <code>forge test --match-contract X --gas-report</code> (per-function table, min/avg/median/max) and lock the numbers with <code>forge snapshot</code>, then diff snapshots in CI so a regression shows up as a diff rather than a surprise on mainnet.</p>
 <p>Wins, in order of payoff:</p>
-<ol><li><strong>Pack storage.</strong> Reorder declarations and struct fields so small types share a slot; a struct with three <code>uint128</code>s should be two slots, not three.</li><li><strong>Cache storage in memory.</strong> Read state once into a local, write once at the end; a loop that touches a state variable per iteration can cost 20× more than it needs to.</li><li><strong>Prefer <code>calldata</code> over <code>memory</code> for external arguments</strong> and avoid copying arrays you only read.</li><li><strong><code>immutable</code> and <code>constant</code></strong> instead of storage for anything fixed — reads become free and deployment code is smaller.</li><li><strong>Custom errors and short revert data</strong>, and do not build revert strings from concatenation.</li><li><strong>Events for history, not storage.</strong> Anything off-chain tooling can reconstruct from logs should not be a slot.</li><li><strong>Batch in one transaction</strong> (multicall, or a loop inside a single entry point) rather than N transactions paying 21,000 base gas each.</li><li><strong><code>unchecked</code> increments and cached array length</strong> in loops you have proven bounded.</li></ol>
+<ol><li><strong>Pack storage.</strong> Reorder declarations and struct fields so small types share a slot; a struct with three <code>uint128</code>s should be two slots, not three.</li><li><strong>Cache storage in memory.</strong> Read state once into a local, write once at the end; a loop that touches a state variable per iteration can cost 20x more than it needs to.</li><li><strong>Prefer <code>calldata</code> over <code>memory</code> for external arguments</strong> and avoid copying arrays you only read.</li><li><strong><code>immutable</code> and <code>constant</code></strong> instead of storage for anything fixed — reads become free and deployment code is smaller.</li><li><strong>Custom errors and short revert data</strong>, and do not build revert strings from concatenation.</li></ol>
 <p>The classic waste of time is shrinking loop counters and small values to <code>uint8</code>/<code>uint16</code> to &quot;save gas&quot;: on the stack each of those requires masking to 8 or 16 bits on every operation, so it usually costs more than the <code>uint256</code>. Small types only pay when they are packed into storage.</p>
+<p>Two more traps worth naming. Optimizer <code>runs</code> is a knob, not a quality setting: <code>runs = 200</code> balances deployment size against repeated-call cost, <code>runs = 1000000</code> optimises runtime gas for bigger bytecode — pick per contract, and remember that changing it changes the deployed bytecode, so re-verify. And a <code>forge snapshot</code> diff is only meaningful with the fuzz seed and <code>evm_version</code> fixed; one caused by a compiler bump is noise that hides a real regression.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong>Reentrancy, including the read-only variant.</strong> Any external call hands control to code you do not own. Fix: checks-effects-interactions, <code>ReentrancyGuard</code> on state-changing entry points, and treat view functions that price assets as part of the guarded surface.</li><li><strong>Broken access control and uninitialised proxies.</strong> The largest single category of total losses. Fix: a modifier on every privileged function, <code>_disableInitializers()</code> in the implementation constructor, and an owned-role model (<code>Ownable2Step</code>, <code>AccessControl</code>) rather than a single EOA.</li><li><strong>Oracle and price manipulation.</strong> Reading a spot price from a pool the attacker can trade against in the same transaction. Fix: time-weighted averages over a meaningful window, at least two independent sources, staleness and deviation bounds, and a circuit breaker.</li><li><strong>Signature handling.</strong> Replay across chains or calls, missing nonces, <code>ecrecover</code> returning <code>address(0)</code> on malformed input, and high-<code>s</code> malleability. Fix: EIP-712 typed data with the domain separator bound to <code>chainid</code> and the verifying contract, per-signer nonces, <code>s</code>-range and <code>v</code> checks, and explicit rejection of the zero address.</li><li><strong>Upgrade and <code>delegatecall</code> hazards.</strong> Storage collisions corrupt state silently; a user-controlled implementation address is a full takeover. Fix: append-only layouts with gaps, an automated storage-layout diff in CI, and an allow-list for call targets.</li><li><strong>Arithmetic and rounding direction.</strong> Truncation in share or fee maths lets an attacker extract value a wei at a time, and donation attacks on the first depositor are a rounding bug. Fix: multiply before divide, round in the protocol&#x27;s favour, and use the ERC-4626 virtual offset.</li><li><strong>MEV exposure.</strong> Missing <code>minOut</code>/<code>deadline</code>, or a reveal that can be reordered. Fix: slippage and deadline parameters on every swap, commit-reveal for auctions and randomness, private submission where it matters.</li><li><strong>Non-standard and adversarial tokens.</strong> Fee-on-transfer, rebasing and non-returning ERC-20s break balance accounting and can lock funds. Fix: <code>SafeERC20</code>, measure balance deltas, and never assume <code>balanceOf</code> is stable across a call.</li></ul>
+<p>Solidity is the only mainstream language where a single missing line is routinely worth eight figures, so the checklist below is ordered by historical loss, not by elegance.</p>
+<ul><li><strong>Reentrancy, including the read-only variant.</strong> Any external call hands control to code you do not own. Fix: checks-effects-interactions, <code>ReentrancyGuard</code> (or <code>ReentrancyGuardTransient</code> on EIP-1153 chains) on every state-changing entry point, and treat view functions that price assets as part of the guarded surface.</li><li><strong>Broken access control and uninitialised proxies.</strong> The largest single category of total losses. Fix: a modifier on every privileged function, <code>_disableInitializers()</code> in the implementation constructor, and an owned-role model (<code>Ownable2Step</code>, <code>AccessControl</code>) rather than a single EOA.</li><li><strong>Signature handling.</strong> Replay across chains or calls, missing nonces, <code>ecrecover</code> returning <code>address(0)</code> on malformed input, and high-<code>s</code> malleability. Fix: EIP-712 typed data with the domain separator bound to <code>chainid</code> and the verifying contract, per-signer nonces, <code>s</code>-range and <code>v</code> checks, and explicit rejection of the zero address.</li><li><strong>Upgrade and <code>delegatecall</code> hazards.</strong> Storage collisions corrupt state silently; a user-controlled implementation address is a full takeover. Fix: append-only layouts with gaps, an automated storage-layout diff in CI, and an allow-list for call targets.</li><li><strong>Arithmetic and rounding direction.</strong> Truncation in share or fee maths lets an attacker extract value a wei at a time, and donation attacks on the first depositor are a rounding bug. Fix: multiply before divide, round in the protocol&#x27;s favour, and use the ERC-4626 virtual offset.</li><li><strong>Non-standard and adversarial tokens.</strong> Fee-on-transfer, rebasing and non-returning ERC-20s break balance accounting and can lock funds. Fix: <code>SafeERC20</code>, measure balance deltas, and never assume <code>balanceOf</code> is stable across a call.</li></ul>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p>The test pyramid is inverted here: unit tests are cheap and find almost nothing, while fuzz, invariant and fork tests find the bugs that matter. Budget accordingly.</p>
+<ul><li><strong>Unit</strong> (<code>test_</code>) for ABI shape, revert selectors and access control — fast, deterministic, and the only layer a reviewer reads. <strong>Fuzz</strong> (<code>testFuzz_</code>) for arithmetic: fuzz every parameter that reaches a division, a cast or an <code>unchecked</code> block, and use <code>bound()</code> rather than <code>vm.assume</code>, which discards runs. <strong>Invariant</strong> (<code>invariant_</code>) for accounting: state the properties that must always hold and let Foundry call random functions in random order against <code>targetContract</code>s. <strong>Fork</strong> for integration: pin <code>--fork-block-number</code> and keep fork tests out of the fast loop.</li></ul>
+<pre><code>// test/invariant/Vault.invariants.t.sol
+contract VaultInvariantTest is Test {
+    Vault vault;
+    ERC20 token;
+    address[] users;
+
+    function setUp() public {
+        token = new ERC20(&quot;Mock&quot;, &quot;MCK&quot;);
+        vault = new Vault(IERC20(address(token)));
+        for (uint256 i; i &lt; 3; ++i) {
+            address u = address(uint160(1000 + i));
+            users.push(u);
+            token.mint(u, 1_000e18);
+            vm.prank(u);
+            token.approve(address(vault), type(uint256).max);
+            targetContract(address(vault));
+        }
+    }
+
+    function invariant_SharesBackedByAssets() public view {
+        assertLe(vault.totalShares(), vault.totalAssets() + 1e3);
+    }
+}</code></pre>
+<p>CI, in the order that catches the most per minute:</p>
+<pre><code>forge fmt --check
+forge build --sizes            # fails the job if you cross EIP-170
+forge test --fuzz-runs 5000 -vv
+slither . --exclude-dependencies --fail-pedantic
+forge snapshot --check         # gas regressions show up as a diff
+forge inspect Vault storage-layout &gt; /tmp/new-layout.txt   # diff against the deployed one</code></pre>
+<p>Coverage is a weak signal here: <code>forge coverage</code> counts lines, and the lines that get exploited usually ran fine. A contract at 100% line coverage can still lose everything to a missing modifier. Treat coverage as a floor for untested paths, and a Slither-clean run plus invariant properties as the real gate.</p>
+<h2 id="upgradeability-and-proxies">Upgradeability and proxies</h2>
+<p>Deployed bytecode cannot be patched, so upgradeability is a design you adopt on day one or not at all.</p>
+<ul><li><strong>Transparent proxy</strong> (EIP-1967 storage slots): the proxy holds state and <code>delegatecall</code>s the implementation; admin calls are routed to the proxy&#x27;s own admin functions, so the admin cannot call implementation functions. Simple, but every user pays a small gas overhead and the admin model is coarse.</li><li><strong>UUPS</strong> (EIP-1822): the upgrade logic lives in the implementation, so the proxy is minimal and cheaper per call, at the cost that an implementation without <code>_authorizeUpgrade</code> bricks upgrades permanently.</li><li><strong>Beacon</strong>: one beacon holds the implementation address for many proxies — the pattern behind factory-deployed clones and many L2 system contracts.</li><li><strong>Minimal proxy clones</strong> (EIP-1167): 45-byte proxies for cheap per-user deployment; no per-clone upgrade unless you use the beacon variant.</li></ul>
+<p>The rules that keep upgrades safe: storage is append-only and never reordered or retyped; gaps (<code>uint256[45] private __gap;</code>) are sized for future fields and shrunk as you consume them; <code>initialize</code> is guarded by <code>initializer</code> and the implementation constructor calls <code>_disableInitializers()</code>; and the storage layout is diffed against the deployed version in CI, not eyeballed. <code>forge inspect Vault storage-layout</code> exists precisely because a human cannot hold 40 slots in their head.</p>
+<p>Immutability is still the better default. A proxy adds an admin key, a storage discipline, an initialisation window and a class of bugs that has drained more value than any other pattern in the ecosystem. Upgrade only where the product genuinely needs it, and put the upgrade behind a timelock and a multisig when you do.</p>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every external call is preceded by all the state writes it depends on; a <code>nonReentrant</code> guard is present where state is shared.</li><li>Every state-changing function reachable from outside has an explicit access check, or a written reason why it does not need one.</li><li>Arithmetic: multiplication before division, rounding direction documented, and every <code>unchecked</code> block has a stated bound.</li><li>Low-level calls and token transfers check the return value; <code>SafeERC20</code> is used instead of raw <code>transfer</code>/<code>transferFrom</code>.</li><li>No <code>tx.origin</code>, no user-supplied <code>delegatecall</code> target, no <code>selfdestruct</code>.</li><li>Every loop over caller-controlled data is bounded, and payouts are pull-based.</li><li>Storage layout: new variables appended, gaps sized, and the layout diffed against the deployed version.</li><li>External inputs validated: zero addresses, <code>chainid</code>, deadlines, slippage, oracle staleness.</li><li>Compiler version pinned, optimizer settings fixed, contract sizes under the limit, and the deployed bytecode matches the audited commit.</li><li>Events emitted for every state change an indexer or UI needs, with the right fields indexed.</li><li>Fuzz and invariant tests cover the accounting invariants (sum of shares equals total assets, no user can withdraw more than deposited plus yield); a fork test covers the live integration.</li><li>Slither and solhint are clean, or every remaining finding has a comment explaining why it is accepted.</li></ol>
+<h2 id="history-and-versions">History and versions</h2>
+<p>Solidity was announced by Gavin Wood in 2014 as Ethereum&#x27;s contract language, with Christian Reitwiessner writing the first compiler; 0.1 shipped in 2015 and the language changed constantly from there. 0.4 (2016) added the <code>constructor</code> keyword and <code>view</code>/<code>pure</code>; 0.5 (2018) enforced explicit data locations and address <code>payable</code>; 0.6 (2019) added <code>receive</code>, <code>try</code>/<code>catch</code> and made <code>virtual</code>/<code>override</code> explicit; 0.7 removed most remaining implicit conversions; 0.8 in December 2020 made arithmetic checked by default — the line where &quot;an overflow reverts&quot; became true, and the line everything current assumes.</p>
+<p>After 0.8, the release notes that actually change code you write:</p>
+<ul><li><strong>0.8.4</strong> — custom errors, cheaper and ABI-decodable.</li><li><strong>0.8.8</strong> — <code>override</code> no longer needed when implementing an interface function.</li><li><strong>0.8.13</strong> — <code>using ... for</code> on user-defined value types and global functions.</li><li><strong>0.8.17</strong> — <code>memory-safe</code> assembly annotation. <strong>0.8.20</strong> — default EVM target becomes Shanghai, so <code>PUSH0</code> appears in bytecode and chains without it reject the contract. <strong>0.8.22</strong> — file-level <code>using</code>. <strong>0.8.24</strong> — transient storage via <code>tstore</code>/<code>tload</code> (EIP-1153) on Cancun, and <code>require(cond, CustomError())</code>. Later 0.8.x releases are mostly codegen, <code>mcopy</code> usage and optimizer work; check the current release for the exact patch.</li></ul>
+<p>EVM-version coupling is the trap: a compiler that targets Cancun emits opcodes Shanghai-only chains (and every pre-Cancun L2) cannot execute, and the deploy fails or the contract reverts at runtime. Set <code>evm_version</code> to the oldest chain you deploy to, not to the newest one you can compile for.</p>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://docs.soliditylang.org/">https://docs.soliditylang.org/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://docs.soliditylang.org/">Solidity documentation</a></li><li><a href="https://docs.soliditylang.org/en/latest/080-breaking-changes.html">Solidity 0.8 breaking changes</a></li><li><a href="https://github.com/ethereum/solidity/releases">Solidity compiler releases</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-170">EIP-170: contract code size limit</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-1153">EIP-1153: transient storage</a></li><li><a href="https://book.getfoundry.sh/">Foundry Book</a></li><li><a href="https://docs.openzeppelin.com/contracts/5.x/">OpenZeppelin Contracts documentation</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#the-evm-and-gas">The EVM and gas</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#gas-and-performance">Gas and performance</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#upgradeability-and-proxies">Upgradeability and proxies</a><a href="#review-checklist">Review checklist</a><a href="#history-and-versions">History and versions</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="smalltalk.html">← Smalltalk</a><a class="next" href="sql.html">SQL →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="smalltalk.html">← Smalltalk</a><a class="next" href="sql.html">SQL →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

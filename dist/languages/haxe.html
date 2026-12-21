@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haxe · Polyglotarium</title>
-<meta name="description" content="Haxe reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Haxe reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Haxe · Polyglotarium">
-<meta property="og:description" content="Haxe reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Haxe reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,12 +33,80 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Haxe</span></nav>
   <h1>Haxe</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/haxe.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/haxe.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">20 sections · <code>references/languages/haxe.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/haxe.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Hybrid OOP + functional; static, nominal classes, structural anonymous structures, abstracts, algebraic <code>enum</code>, compile-time macros</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM of its own — targets JS, C++ (hxcpp), HashLink, JVM, C#, Python, PHP, Lua, Neko, and the <code>--interp</code> evaluator</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>haxelib</code> for packages (no lockfile); <code>.hxml</code> argument files driven by the <code>haxe</code> compiler</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>utest</code>; also <code>tink_unittest</code> and <code>buddy</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No official one; <code>haxe-checkstyle</code> (<code>haxelib run checkstyle -s src</code>)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>haxe-formatter</code> (<code>haxelib run formatter -s src</code>), configured by <code>hxformat.json</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>vshaxe debugger on <code>--interp</code>/HashLink; gdb/lldb for C++; browser devtools for JS</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>hxScout (HashLink), Chrome DevTools (JS), <code>perf</code>/Valgrind (C++), JFR (JVM)</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Hybrid OOP plus functional; static, nominal classes, structural anonymous structures, zero-cost <code>abstract</code> types, algebraic <code>enum</code> with pattern matching, compile-time macros</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM of its own — it targets JavaScript, C++ (hxcpp), HashLink, JVM, Python, PHP, Lua and Neko, plus the <code>--interp</code> evaluator; the C# and Java-source targets are removed in Haxe 5</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>haxelib</code> for packages (no lockfile in the compiler) and <code>.hxml</code> argument files driven by the <code>haxe</code> compiler; <code>lix</code> if you want pinned resolution</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>utest</code>; also <code>tink_unittest</code> and <code>buddy</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No official one; <code>haxe-checkstyle</code> (<code>haxelib run checkstyle -s src</code>)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>haxe-formatter</code> (<code>haxelib run formatter -s src</code>), configured by <code>hxformat.json</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>vshaxe debugger on <code>--interp</code> and HashLink; gdb/lldb for C++; browser devtools for JS; JDWP for the JVM target</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>hxScout (HashLink), Chrome DevTools (JS), <code>perf</code>/Valgrind (C++), JFR (JVM)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly yearly with long patch tails; 4.3.0 shipped 2023-04-06, 4.3.7 (2025-05-09) is the last 4.x release, and Haxe 5 was in preview (5.0.0-preview.1, 2025-07-04) — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Cross-platform games and tools (OpenFL, Lime, Heaps, Armory), libraries shipped to several runtimes at once, single client-and-server codebases sharing types, Haxe-authored developer tooling</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p><code>sys.thread</code> (threads, mutexes, locks) on C++/HashLink/JVM; JavaScript is single-threaded with no shared state, so threading lives behind <code>#if</code></p></strong></div><div class="poster-cell"><span>Versions worth pinning</span><strong><p><code>haxe</code> 4.3.7, <code>haxelib</code> 4.1.1 (bundled with 4.3.7), plus an explicit version on every <code>haxelib install</code></p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Haxe is a statically typed language whose defining property is that it does not own a runtime: one source tree compiles to JavaScript, C++, HashLink bytecode, JVM bytecode, C#, Python, PHP, Lua and Neko, and the type system is adjusted per target to match what that target can actually represent. Types are nominal for classes and interfaces, structural for anonymous structures, and <code>abstract</code> types give zero-cost wrappers with operator overloading that erase to their underlying type. <code>enum</code> is a real algebraic type with pattern matching, <code>Null&lt;T&gt;</code> marks nullable values, and on static targets a plain <code>Int</code> genuinely cannot be <code>null</code>. Memory is the target&#x27;s business — Boehm GC for hxcpp, its own GC for HashLink, the host GC elsewhere — and concurrency is too: <code>sys.thread</code> gives threads and mutexes on C++/HashLink/JVM/C#, while JavaScript is single-threaded with no shared state. The compiler is driven by <code>.hxml</code> argument files, packages come from <code>haxelib</code>, and the <code>--interp</code> evaluator runs code with no target build at all. It is used today for cross-platform games and tools (OpenFL, Lime, Heaps), for libraries shipped to several runtimes at once, and for writing a single client and server from shared types.</p>
+<p>Haxe is a statically typed language whose defining property is that it does not own a runtime: one source tree compiles to JavaScript, C++, HashLink bytecode, JVM bytecode, Python, PHP, Lua and Neko, and the type system is adjusted per target to match what that target can actually represent. Types are nominal for classes and interfaces, structural for anonymous structures, and <code>abstract</code> types give zero-cost wrappers with operator overloading that erase to their underlying type. <code>enum</code> is a real algebraic type with pattern matching, <code>Null&lt;T&gt;</code> marks nullable values, and on static targets a plain <code>Int</code> genuinely cannot be <code>null</code>.</p>
+<p>Memory is the target&#x27;s business — Boehm GC for hxcpp, its own GC for HashLink, the host GC elsewhere — and concurrency is too. The compiler is driven by <code>.hxml</code> argument files, packages come from <code>haxelib</code>, and the <code>--interp</code> evaluator runs code with no target build at all.</p>
+<p>The two facts that shape every design decision: the compiler is a <em>transpiler with a type checker</em>, so a construct either has a faithful representation on the target or the compiler refuses it (structural typing on C++ becomes generated virtual calls; <code>Reflect</code> on C++ needs DCE to keep the class); and the <em>targets differ in ways the type system does not model</em>, most importantly <code>Int</code> width, null, string encoding and threading. Code that compiles everywhere is not code that behaves the same everywhere, which is why this file keeps returning to <code>Null&lt;T&gt;</code>, <code>#if</code> placement and testing on the shipping target.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A small, complete program that exercises the three features people use Haxe for — algebraic enums, pattern matching, and zero-cost abstracts:</p>
+<pre><code>// src/app/Geometry.hx
+package app;
+
+enum Shape {
+    Circle(radius:Float);
+    Rect(w:Float, h:Float);
+    Triangle(a:Float, b:Float, c:Float);
+}
+
+class Geometry {
+    public static function area(s:Shape):Float {
+        return switch s {
+            case Circle(r): Math.PI * r * r;
+            case Rect(w, h): w * h;
+            case Triangle(a, b, c):
+                var p = (a + b + c) / 2;
+                Math.sqrt(p * (p - a) * (p - b) * (p - c));
+            default: throw &#x27;unhandled shape: $s&#x27;;
+        };
+    }
+}</code></pre>
+<pre><code>// src/app/Money.hx
+package app;
+
+abstract Money(Float) from Float to Float {
+    public inline function new(v:Float) this = v;
+
+    @:op(A + B) public static inline function add(a:Money, b:Money):Money
+        return new Money((a : Float) + (b : Float));
+
+    @:op(A * B) public static inline function scale(a:Money, k:Float):Money
+        return new Money((a : Float) * k);
+
+    public inline function rounded():Money
+        return new Money(Math.round((this : Float) * 100) / 100);
+
+    public inline function toString():String
+        return &#x27;$&#x27; + (this : Float);
+}</code></pre>
+<pre><code>// src/Main.hx
+package;
+
+import app.Geometry;
+import app.Money;
+import app.Shape;
+
+class Main {
+    static function main() {
+        var shapes:Array&lt;Shape&gt; = [Circle(1), Rect(2, 3), Triangle(3, 4, 5)];
+        var total:Money = 0;
+        for (s in shapes) {
+            total += Geometry.area(s);
+        }
+        trace(total.rounded().toString());
+    }
+}</code></pre>
+<p><code>abstract Money(Float)</code> is a <code>Float</code> at runtime with an <code>add</code> that the compiler inlines at every <code>+</code> site, so the arithmetic costs exactly what <code>Float</code> arithmetic costs. <code>from Float to Float</code> makes it accept a bare number where a <code>Money</code> is expected, which is what lets <code>var total:Money = 0</code> and <code>total += area</code> type-check. <code>enum</code> with parameters is the algebraic type, and <code>switch</code> on it is the pattern match; <code>default</code> is there because Haxe does not check exhaustiveness.</p>
+<p>The rest of the surface you meet daily:</p>
+<ul><li><strong><code>Null&lt;T&gt;</code></strong> is the nullable wrapper. On C++, HashLink, JVM and C#, <code>Int</code> cannot be null and assigning <code>null</code> is a compile error; on JS, PHP, Python and Lua everything can be null at runtime. Declaring <code>Null&lt;T&gt;</code> is what makes the two agree.</li><li><strong>Anonymous structures</strong> are structural: <code>{ var name:String; var age:Int; }</code> matches any object with those fields, and <code>typedef</code> gives it a name. A function accepting <code>{ name:String }</code> accepts anything with a <code>name</code>, which is either excellent or unmaintainable depending on whether you also name the type.</li><li><strong><code>final</code></strong> fields are assignable once, in the constructor, and are how you get immutability the compiler enforces. <code>static final</code> is the constant form.</li><li><strong><code>inline</code></strong> crosses module boundaries and enables constant folding; on a large function it bloats every target&#x27;s output and slows compilation.</li><li><strong><code>Dynamic</code></strong> is the top type with no checking at all; <code>untyped</code> turns the checker off for the expression it touches. Both are escape hatches with a bill paid on the target you did not test.</li><li><strong><code>switch</code> as an expression</strong> returns a value, which is why <code>area</code> has no <code>return</code> inside its branches.</li><li><strong><code>#if</code>/<code>#else</code>/<code>#elseif</code></strong> are compile-time conditionals on defines (<code>-D</code>), target names (<code>js</code>, <code>cpp</code>, <code>hl</code>, <code>jvm</code>, <code>python</code>, <code>php</code>, <code>lua</code>, <code>neko</code>, <code>eval</code>) or compiler version (<code>#if (haxe_ver &gt;= 4.3)</code>).</li></ul>
+<h2 id="targets-and-what-each-one-actually-is">Targets, and what each one actually is</h2>
+<p>Choosing a target is a build-and-runtime decision, not a syntax decision, and the differences are concrete:</p>
+<ul><li><strong>JavaScript (<code>-js out.js</code>)</strong> — one output file, no module system unless you add one (<code>@:jsRequire</code>, <code>-D js-es=6</code> for ES2015 output, <code>-D js-classic</code> for old-style). Strings are UTF-16, <code>Int</code> is a double, arrays are real arrays, and there is no threading. This is the fastest target to iterate on after <code>--interp</code>.</li><li><strong>C++ (<code>-cpp bin/cpp</code>)</strong> — generates C++ and compiles it through hxcpp (<code>haxelib install hxcpp</code>). Needs a native toolchain, takes minutes on a real project, and produces the fastest binaries: Boehm GC, real threads, 32-bit <code>Int</code>. <code>cppia</code> compiles Haxe to a scriptable form the C++ runtime loads, which is how several games ship mod support.</li><li><strong>HashLink (<code>-hl out.hl</code>)</strong> — bytecode for the <code>hl</code> VM: fast startup, JIT on x86-64, its own GC, real threads, and hxScout for profiling. This is the target the Haxe Foundation treats as the reference runtime and the one to pick for desktop tooling and games that want C++-like behaviour without the compile time.</li><li><strong>JVM (<code>-jvm out</code>)</strong> — real JVM bytecode, so you get the JVM&#x27;s GC, threads and JFR profiling, and can call Java libraries through externs. Useful when the surrounding system is Java.</li><li><strong>Python (<code>-python out.py</code>), PHP (<code>-php bin/php</code>), Lua (<code>-lua out.lua</code>), Neko (<code>-neko out.n</code>)</strong> — source-transpiled targets: convenient for server-side glue, readable output, slow in hot loops.</li><li><strong><code>--interp</code> / <code>--run</code></strong> — the compiler&#x27;s own evaluator. No target build, real Haxe stack traces, real positions, and a bounded call stack. It is the first stop for logic bugs and never the proof that a target works.</li><li><strong>C# (<code>-cs</code>) and Java source (<code>-java</code>)</strong> — supported in Haxe 4.x and <strong>removed in Haxe 5</strong>; 4.3.7 is the last release that can emit them. If a project depends on them, that is a reason to stay on 4.3 and say so in the README.</li></ul>
+<p><code>--dce</code> and <code>-D analyzer-optimize</code> change what exists: <code>--dce full</code> removes everything unreachable from the entry point, which is why reflection-driven code needs <code>@:keep</code>.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>project/
 ├── build-js.hxml             # one hxml per target: -cp, -main, target output, -D defines
@@ -45,23 +114,22 @@
 ├── src/
 │   ├── Main.hx               # class Main { static function main() }
 │   ├── app/
-│   │   ├── Model.hx          # package app; file path must mirror the package
-│   │   └── View.hx           # `import app.Model;` from anywhere on the classpath
+│   │   ├── Geometry.hx       # package app; file path must mirror the package
+│   │   └── Money.hx          # `import app.Money;` from anywhere on the classpath
 │   └── platform/
 │       ├── JsOnly.hx         # guarded with #if js at the call site, not here
 │       └── NativeOnly.hx
 ├── test/
-│   └── TestMain.hx           # utest runner; compiled with -p test, never shipped
+│   └── TestMain.hx           # utest runner; compiled with -cp test, never shipped
 ├── bin/                      # compiler output for every target (gitignored)
 ├── hxformat.json             # formatter configuration
 ├── checkstyle.json           # linter rules, if haxe-checkstyle is used
 └── .vscode/settings.json     # haxeLanguageServer + formatter on save</code></pre>
-<p>Beginners most often break the package/file relationship: <code>package app;</code> must live at <code>src/app/*.hx</code>, and a mismatch produces <code>Type not found</code> rather than a path error. The second mistake is putting every target in one <code>.hxml</code> — the last target flag wins and the others are silently ignored, so the build &quot;succeeds&quot; while producing nothing for the target you meant. The third is adding <code>bin/</code> to the classpath, which makes the compiler pick up generated sources and stale output.</p>
+<p>Beginners most often break the package/file relationship: <code>package app;</code> must live at <code>src/app/*.hx</code>, and a mismatch produces <code>Type not found</code> rather than a path error. The second mistake is putting every target in one <code>.hxml</code> — the last target flag wins and the others are silently ignored, so the build &quot;succeeds&quot; while producing nothing for the target you meant. The third is adding <code>bin/</code> to the classpath, so the compiler picks up generated sources and stale output.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># libraries (no lockfile: pin versions explicitly for reproducibility)
 haxelib install utest
 haxelib install formatter
-haxelib install checkstyle
 haxelib install hxcpp              # required for the C++ target
 haxelib install utest 1.13.2       # pin an exact version
 
@@ -103,20 +171,140 @@ haxe -cp src -cp test -lib utest -main TestMain --interp
 haxelib run formatter -s src
 haxelib run formatter -s src --check
 haxelib run checkstyle -s src</code></pre>
+<p>An <code>.hxml</code> is one argument per line with <code>#</code> comments, which is why it survives code review better than a shell script:</p>
+<pre><code># build-hl.hxml
+-cp src
+-main Main
+-hl bin/main.hl
+-D analyzer-optimize
+--dce full
+-debug</code></pre>
+<p>The compiler server (<code>haxe --wait 6000</code>) keeps typed modules in memory between builds; vshaxe starts it for you, and it is the difference between a two-second and a twenty-second edit loop on a medium project. <code>--times</code> tells you which module is costing the seconds, and it is usually a macro.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li><strong>One <code>.hxml</code> per target.</strong> The compiler takes the last target flag it sees and ignores the others; a shared hxml with two targets produces one artefact and no warning.</li><li><strong><code>Null&lt;T&gt;</code> is a statement of intent, not a formality.</strong> On C++, HashLink, JVM and C#, <code>Int</code> cannot be null and assigning one is a compile error, so the annotation is what makes the code portable.</li><li><strong><code>abstract</code> for units and invariants.</strong> <code>abstract UserId(String) from String to String</code> costs nothing at run time and stops an id being passed where a name belongs.</li><li><strong><code>enum</code> plus <code>switch</code> for state machines.</strong> Haxe&#x27;s <code>enum</code> is algebraic with parameters, and pattern matching is the cheapest way to make impossible states unrepresentable — but exhaustiveness is not enforced, so keep a <code>default</code> that throws.</li><li><strong><code>#if</code> belongs at the call site.</strong> Guard the platform-specific call, not the shared module, so the shared code stays one readable file and the target split is visible where it matters.</li><li><strong>Declare every define in every hxml.</strong> <code>-D use_ssl</code> in one build file and not another means the <code>#else</code> branch compiles silently; that is the classic &quot;works locally, dead in CI&quot; Haxe bug.</li><li><strong><code>Dynamic</code> and <code>untyped</code> are escape hatches with a bill.</strong> They disable checking for the whole expression they touch, and the failure moves to a target you did not test.</li><li><strong><code>@:keep</code> anything reached by reflection.</strong> With <code>--dce full</code>, classes only reachable through <code>Type.createInstance</code>, serialisation or a string name are removed, and the failure is a run-time &quot;Class not found&quot;.</li><li><strong><code>inline</code> for small, hot, pure functions.</strong> It crosses module boundaries and enables constant folding; used on large functions it bloats output and slows compilation on every target.</li><li><strong><code>Std.int</code> truncates toward zero, <code>/</code> returns <code>Float</code>.</strong> Integer division needs <code>Std.int(a / b)</code> and negative operands need <code>Math.floor</code> — the two are not the same function.</li><li><strong>Macros run at compile time and must be deterministic.</strong> Reading the clock, the filesystem or the network inside a macro makes builds unreproducible and breaks cached CI.</li><li><strong>Test on the target that ships.</strong> <code>--interp</code> is a convenience, not a platform: it has no GC pauses, no JS event loop and no C++ integer width.</li></ul>
+<ul><li><strong>One <code>.hxml</code> per target.</strong> The compiler takes the last target flag it sees and ignores the others; a shared hxml with two targets produces one artefact and no warning.</li><li><strong><code>Null&lt;T&gt;</code> is a statement of intent, not a formality.</strong> On C++, HashLink, JVM and C#, <code>Int</code> cannot be null and assigning one is a compile error, so the annotation is what makes the code portable.</li><li><strong><code>abstract</code> for units and invariants.</strong> <code>abstract UserId(String) from String to String</code> costs nothing at run time and stops an id being passed where a name belongs.</li><li><strong><code>enum</code> plus <code>switch</code> for state machines.</strong> Haxe&#x27;s <code>enum</code> is algebraic with parameters, and pattern matching is the cheapest way to make impossible states unrepresentable — but exhaustiveness is not enforced, so keep a <code>default</code> that throws.</li><li><strong><code>#if</code> belongs at the call site.</strong> Guard the platform-specific call, not the shared module, so the shared code stays one readable file and the target split is visible where it matters.</li><li><strong>Declare every define in every hxml.</strong> <code>-D use_ssl</code> in one build file and not another means the <code>#else</code> branch compiles silently; that is the classic &quot;works locally, dead in CI&quot; Haxe bug.</li><li><strong><code>Dynamic</code> and <code>untyped</code> are escape hatches with a bill.</strong> They disable checking for the whole expression they touch, and the failure moves to a target you did not test.</li><li><strong><code>@:keep</code> anything reached by reflection.</strong> With <code>--dce full</code>, classes only reachable through <code>Type.createInstance</code>, serialisation or a string name are removed, and the failure is a run-time &quot;Class not found&quot;.</li><li><strong><code>inline</code> for small, hot, pure functions.</strong> It crosses module boundaries and enables constant folding; used on large functions it bloats output and slows compilation on every target.</li><li><strong><code>Std.int</code> truncates toward zero, <code>/</code> returns <code>Float</code>.</strong> Integer division needs <code>Std.int(a / b)</code> and negative operands need <code>Math.floor</code> — the two are not the same function.</li><li><strong>Macros run at compile time and must be deterministic.</strong> Reading the clock, the filesystem or the network inside a macro makes builds unreproducible and breaks cached CI.</li><li><strong>Test on the target that ships.</strong> <code>--interp</code> is a convenience, not a platform: it has no GC pauses, no JS event loop and no C++ integer width.</li><li><strong>Prefer <code>final</code> and typed <code>Array&lt;T&gt;</code> over <code>Dynamic</code> collections.</strong> <code>Array&lt;Dynamic&gt;</code> is a different, slower code path on every backend, and it defeats the one check the language gives you for free.</li></ul>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p><strong>Reading a JSON config, with the parse failure handled rather than thrown:</strong></p>
+<pre><code>import haxe.Json;
+
+typedef Config = {
+    var name:String;
+    var ?port:Int;         // optional field: may be absent, not just null
+}
+
+class Loader {
+    public static function load(path:String):Config {
+        var raw = sys.io.File.getContent(path);
+        var parsed:Null&lt;Config&gt; = try Json.parse(raw) catch (e:Dynamic) null;
+        if (parsed == null) throw &#x27;invalid config: $path&#x27;;
+        if (parsed.name == null || parsed.name == &quot;&quot;) throw &#x27;config.name is required&#x27;;
+        return parsed;
+    }
+}</code></pre>
+<p><code>try ... catch</code> is an expression, so the whole parse-and-validate fits in one binding; <code>?port</code> is how a structure says &quot;this key may be missing&quot; instead of leaving the reader to guess.</p>
+<p><strong>A platform-split implementation</strong> — one interface, one <code>#if</code> per target, and the shared code never learns which one it got:</p>
+<pre><code>// src/platform/Clock.hx
+package platform;
+
+class Clock {
+    public static function nowMillis():Float {
+        #if js
+        return js.lib.Date.now();
+        #elseif (cpp || hl || jvm || neko)
+        return Sys.time() * 1000.0;
+        #elseif python
+        return python.lib.Time.time() * 1000.0;
+        #else
+        #error &quot;Clock has no implementation for this target&quot;
+        #end
+    }
+}</code></pre>
+<p><code>#error</code> is the important line: a missing target becomes a compile failure with your message instead of a runtime <code>Not implemented for this platform</code>.</p>
+<p><strong>A build macro that fails the build on a missing define</strong> is the cheapest way to enforce a deployment invariant:</p>
+<pre><code>// src/macros/BuildInfo.hx
+package macros;
+
+import haxe.macro.Context;
+import haxe.macro.Expr;
+
+class BuildInfo {
+    public static macro function version():Expr {
+        var v = Context.definedValue(&quot;build_version&quot;);
+        if (v == null) {
+            Context.error(&quot;-D build_version=&lt;semver&gt; is required&quot;, Context.currentPos());
+        }
+        return macro $v{v};
+    }
+}</code></pre>
+<pre><code>// src/Main.hx
+class Main {
+    static function main() {
+        trace(&#x27;build &#x27; + macros.BuildInfo.version());
+    }
+}</code></pre>
+<pre><code>haxe -cp src -main Main --interp                       # compile error: define is required
+haxe -cp src -main Main --interp -D build_version=1.4.0 # prints build 1.4.0</code></pre>
+<h2 id="macros-and-compile-time-code">Macros and compile-time code</h2>
+<p>A macro is a function marked <code>macro</code> that runs inside the compiler and returns an <code>Expr</code> — a typed syntax tree that is spliced into the call site. Everything else follows from that: macros can read defines, list the filesystem, generate classes, and add fields to types that already exist.</p>
+<p>The three forms you will actually meet:</p>
+<ul><li><strong>Expression macros</strong> (<code>public static macro function f():Expr</code>) replace a call with generated code. <code>$v{x}</code> reifies a value, <code>macro someExpr</code> reifies a syntax tree, and <code>Context.error</code>/<code>Context.warning</code> report against a position.</li><li><strong>Build macros</strong> (<code>@:build(macros.Registry.build())</code> on a class) receive the class&#x27;s fields and return the field list to keep, which is how serialisers, dependency injection containers and route tables are generated without runtime reflection.</li><li><strong>Global macros</strong> (<code>--macro addGlobalMetadata(&#x27;app&#x27;, &#x27;@:keep&#x27;)</code>, <code>--macro include(&#x27;app&#x27;)</code>) run once per compilation and are the standard way to protect a package from <code>--dce full</code>.</li></ul>
+<p>Rules that keep macro-heavy code maintainable: keep macros in their own module so the compiler resolves them before typing the code that calls them; never read the clock, environment or network inside a macro unless the value is also a declared define; use <code>-D dump=pretty</code> and read <code>dump/</code> when the generated code does not type-check, since the error points at code you never wrote; and put <code>#if macro</code> around code only the macro side needs. The cost is compile time: a build macro that walks every type in the project is the usual reason <code>--times</code> shows a thirty-second build.</p>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>utest</code> is the default: extend <code>utest.Test</code>, write <code>function testX()</code>, assert with <code>utest.Assert</code>.</p>
+<pre><code>// test/GeometryTest.hx
+package;
+
+import utest.Assert;
+import utest.Test;
+import app.Geometry;
+import app.Shape;
+
+class GeometryTest extends Test {
+    function testCircle() {
+        Assert.floatEquals(Math.PI, Geometry.area(Circle(1)), 1e-9);
+    }
+
+    function testRect() {
+        Assert.floatEquals(6.0, Geometry.area(Rect(2, 3)), 1e-9);
+    }
+
+    function testTriangleIsHeronian() {
+        Assert.floatEquals(6.0, Geometry.area(Triangle(3, 4, 5)), 1e-9);
+    }
+
+    function testUnknownShapeThrows() {
+        Assert.raises(() -&gt; Geometry.area(null));
+    }
+}</code></pre>
+<pre><code>// test/TestMain.hx
+import utest.Runner;
+import utest.ui.Report;
+
+class TestMain {
+    static function main() {
+        var runner = new Runner();
+        runner.addCase(new GeometryTest());
+        Report.create(runner);
+        runner.run();
+    }
+}</code></pre>
+<pre><code># logic only, fast, real traces
+haxe -cp src -cp test -lib utest -main TestMain --interp
+
+# the same suite on the targets that ship
+haxe -cp src -cp test -lib utest -main TestMain -js bin/test.js &amp;&amp; node bin/test.js
+haxe -cp src -cp test -lib utest -main TestMain -hl bin/test.hl &amp;&amp; hl bin/test.hl</code></pre>
+<p>CI should run at least one static target and one dynamic target, because that pair is what catches the null, integer-width and string-encoding differences the type checker cannot see. Pin the compiler version in CI explicitly (<code>haxe 4.3.7</code>, not &quot;latest&quot;), pin every <code>haxelib install</code> with a version, and cache <code>~/.haxelib</code> keyed on the pinned list — an unpinned haxelib set is the most common cause of a build that passes locally and fails on a fresh machine.</p>
+<h2 id="ecosystem-and-libraries">Ecosystem and libraries</h2>
+<ul><li><strong><code>utest</code></strong> — the standard test framework; <code>Assert.floatEquals</code>, <code>Assert.raises</code>, <code>Assert.same</code>, and a browser-friendly report UI.</li><li><strong><code>hxcpp</code></strong> — the C++ backend; a haxelib, not part of the compiler, and required before <code>-cpp</code> will do anything.</li><li><strong><code>OpenFL</code> and <code>Lime</code></strong> — Flash-API-compatible cross-platform application and game framework on top of hxcpp and HashLink; the largest Haxe user base is here.</li><li><strong><code>Heaps</code></strong> — a GPU-oriented game engine and toolkit targeting HashLink, JS and C++.</li><li><strong><code>haxe-formatter</code> and <code>haxe-checkstyle</code></strong> — the formatter and the closest thing to a linter; both are haxelibs run through <code>haxelib run</code>.</li><li><strong><code>tink_*</code></strong> — a family of libraries (futures, JSON, core types, URL routing) by Juraj Kirchheim that a lot of production Haxe depends on.</li><li><strong><code>haxe.Json</code>, <code>haxe.io.Bytes</code>, <code>haxe.ds</code></strong> — the standard library&#x27;s data layer; <code>haxe.ds.Vector</code> is the typed array to prefer over <code>Array&lt;Dynamic&gt;</code> in hot code.</li><li><strong><code>lix</code></strong> — a package manager adding per-project pinning and a lockfile on top of haxelib.</li></ul>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Null reaching a non-<code>Null</code> type</td><td>Works on JS/PHP/Python; <code>Null Object Reference</code> on C++/HashLink/JVM/C#</td><td>Annotate <code>Null&lt;T&gt;</code> wherever absence is possible and check before use</td></tr><tr><td><code>Int</code> width assumed to be 64-bit</td><td>Values above 2^31 wrap on C++/JVM/C#/HashLink but not on JS</td><td>Use <code>Float</code> for large magnitudes, or <code>haxe.Int64</code> for exact 64-bit arithmetic</td></tr><tr><td>Negative integer division and modulo</td><td><code>Std.int(-7 / 2)</code> is <code>-3</code>, <code>-7 % 2</code> is <code>-1</code>; both surprise anyone expecting floor semantics</td><td><code>Math.floor(a / b)</code> and <code>((a % b) + b) % b</code> when the mathematical result is wanted</td></tr><tr><td>String indexing on non-ASCII text</td><td>Mojibake or wrong <code>length</code> on targets whose strings are bytes rather than UTF-16</td><td>Do encoding work in <code>Bytes</code>/<code>haxe.io.Bytes</code> and convert once at the boundary</td></tr><tr><td>Missing <code>-D</code> in one hxml</td><td>Platform code compiles out; the feature is simply absent in that build</td><td>Declare defines in every hxml, and fail the build if a required define is missing</td></tr><tr><td><code>--dce full</code> removing reflectively-used classes</td><td><code>Class not found</code> or a <code>null</code> from <code>Type.createInstance</code> at run time</td><td><code>@:keep</code> on the class, or <code>@:keepSub</code> on the hierarchy, or <code>--dce std</code></td></tr><tr><td><code>cast</code> where a checked conversion was needed</td><td>Compiles everywhere, throws on the target where the shape differs</td><td><code>Std.isOfType</code> plus a match, or a typed <code>abstract</code> with a validating constructor</td></tr><tr><td><code>untyped</code> or <code>__js__</code> around user data</td><td>No type checking at all, and a security hole on the JS target</td><td>Confine to a small wrapper with a typed signature; validate before crossing</td></tr><tr><td>Non-exhaustive <code>switch</code> on an <code>enum</code></td><td>No compile error; the branch falls through and the value is <code>null</code></td><td>Always add a <code>default</code> that throws, and add a test per variant</td></tr><tr><td>Macro reading the environment</td><td>Builds differ between machines; CI cache misses and unreproducible output</td><td>Pass values in through <code>-D</code>, or generate once and commit the result</td></tr><tr><td>Platform API used outside <code>#if</code></td><td>Compiles on the target you tested, <code>Type not found</code> on the others</td><td>Guard with <code>#if</code>, or keep a per-target implementation behind one interface</td></tr><tr><td><code>@:native</code> / extern signature mismatch</td><td><code>Class not found</code> or a wrong-arity call at run time</td><td>Verify against the real host API; externs are unchecked by definition</td></tr><tr><td>Huge <code>inline</code> functions</td><td>Slow compiles, duplicated code per target, unreadable stack traces</td><td>Inline only small pure helpers; use <code>--no-inline</code> when debugging</td></tr><tr><td><code>sys.thread</code> used in shared code</td><td>Compiles on C++/HL/JVM, unavailable or useless on JS</td><td>Isolate threading behind a <code>#if</code> module and provide a single-threaded path</td></tr><tr><td>Unpinned haxelib versions</td><td>Two machines resolve different library versions from the same source</td><td>Pin with <code>haxelib install name version</code>, or use a lockfile-based tool such as lix</td></tr><tr><td><code>Std.random</code>/time-dependent logic in tests</td><td>Flaky suites that pass alone and fail together</td><td>Inject the seed or the clock; test pure functions</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Null reaching a non-<code>Null</code> type</td><td>Works on JS/PHP/Python; <code>Null Object Reference</code> on C++/HashLink/JVM</td><td>Annotate <code>Null&lt;T&gt;</code> wherever absence is possible and check before use</td></tr><tr><td><code>Int</code> width assumed to be 64-bit</td><td>Values above 2^31 wrap on C++/JVM/HashLink but not on JS</td><td>Use <code>Float</code> for large magnitudes, or <code>haxe.Int64</code> for exact 64-bit arithmetic</td></tr><tr><td>Negative integer division and modulo</td><td><code>Std.int(-7 / 2)</code> is <code>-3</code>, <code>-7 % 2</code> is <code>-1</code>; both surprise anyone expecting floor semantics</td><td><code>Math.floor(a / b)</code> and <code>((a % b) + b) % b</code> when the mathematical result is wanted</td></tr><tr><td>String indexing on non-ASCII text</td><td>Mojibake or wrong <code>length</code> on targets whose strings are bytes rather than UTF-16</td><td>Do encoding work in <code>Bytes</code>/<code>haxe.io.Bytes</code> and convert once at the boundary</td></tr><tr><td>Missing <code>-D</code> in one hxml</td><td>Platform code compiles out; the feature is simply absent in that build</td><td>Declare defines in every hxml, and fail the build with <code>#error</code> if a required define is missing</td></tr><tr><td><code>cast</code> where a checked conversion was needed</td><td>Compiles everywhere, throws on the target where the shape differs</td><td><code>Std.isOfType</code> plus a match, or a typed <code>abstract</code> with a validating constructor</td></tr><tr><td><code>untyped</code> or <code>js.Syntax.code</code> around user data</td><td>No type checking at all, and a security hole on the JS target</td><td>Confine to a small wrapper with a typed signature; validate before crossing</td></tr><tr><td>Non-exhaustive <code>switch</code> on an <code>enum</code></td><td>No compile error; the branch falls through and the value is <code>null</code></td><td>Always add a <code>default</code> that throws, and add a test per variant</td></tr><tr><td>Macro reading the environment</td><td>Builds differ between machines; CI cache misses and unreproducible output</td><td>Pass values in through <code>-D</code>, or generate once and commit the result</td></tr><tr><td>Platform API used outside <code>#if</code></td><td>Compiles on the target you tested, <code>Type not found</code> on the others</td><td>Guard with <code>#if</code>, or keep a per-target implementation behind one interface</td></tr><tr><td><code>sys.thread</code> used in shared code</td><td>Compiles on C++/HL/JVM, unavailable or useless on JS</td><td>Isolate threading behind a <code>#if</code> module and provide a single-threaded path</td></tr><tr><td>Unpinned haxelib versions</td><td>Two machines resolve different library versions from the same source</td><td>Pin with <code>haxelib install name version</code>, or use <code>lix</code></td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
 <p>Start on the evaluator: <code>--interp</code> runs the real code with a real stack trace and no target toolchain, which isolates logic bugs from target bugs in one step. Only once the logic is right does the target&#x27;s own debugger become useful.</p>
 <pre><code># logic debugging with real stack traces, no target build
 haxe -cp src -main Main --interp
-haxe -cp src -main Main --interp -debug          # keep debug info and positions
-haxe -cp src --run Main                          # compile and run in one step
 
 # record stack information in eval mode, and time each method
 haxe -cp src -main Main --interp -D eval-stack
-haxe -cp src -main Main --interp -D eval-stack -D eval-times
 
 # see exactly what the macros produced
 haxe -cp src -main Main -js bin/main.js -D dump=pretty     # output in dump/
@@ -137,34 +325,41 @@ haxe -cp src -cp test -lib utest -main TestMain --interp</code></pre>
 <p>Three tells:</p>
 <ol><li><strong>Works on JS, crashes on C++/HashLink with a null reference</strong> — a <code>Null&lt;T&gt;</code> that was never declared, because only the dynamic targets let null flow silently.</li><li><strong>A feature is missing at run time but the code is present in the repo</strong> — a <code>-D</code> define is absent from that hxml, so the <code>#if</code> branch was never compiled.</li><li><strong><code>Class not found</code> or a null from a reflection call, only in release builds</strong> — <code>--dce full</code> removed a class that is only reachable by name; add <code>@:keep</code>.</li></ol>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Type not found : Foo</code></td><td>The module is not on any <code>-cp</code>, or the package declaration does not match the directory</td><td>Check <code>-cp</code> and that <code>package a.b;</code> lives at <code>a/b/Foo.hx</code></td></tr><tr><td><code>Unknown identifier : x</code></td><td>The name is not in scope, or the import is missing</td><td>Import the type, or qualify it with its package</td></tr><tr><td><code>A main class is required for compilation</code></td><td>No <code>-main</code>, or the class has no <code>static function main</code></td><td>Pass <code>-main Main</code> and confirm the entry point exists</td></tr><tr><td><code>Invalid number of type parameters for X</code></td><td>A generic type is used with the wrong arity</td><td>Match the declaration (<code>Array&lt;T&gt;</code>, not <code>Array</code>)</td></tr><tr><td><code>{ y : Int } should be { x : Int }</code></td><td>A structural type mismatch: the anonymous structure lacks a required field</td><td>Add the field, or make it optional with <code>?field</code></td></tr><tr><td><code>Error: Could not find haxelib &quot;utest&quot;, does it need to be installed?</code></td><td>The library is not installed locally, or the version pinned in <code>-L</code> is absent</td><td><code>haxelib install utest</code>, then add <code>-lib utest</code> to the hxml</td></tr><tr><td><code>Null Object Reference</code> (run time)</td><td>A nullable value was dereferenced on a static target</td><td>Trace the field access; declare <code>Null&lt;T&gt;</code> and guard it</td></tr><tr><td><code>Class not found : X</code> (run time)</td><td>DCE removed a reflectively-reached class, or an extern does not exist on this target</td><td><code>@:keep</code> the class, or fix the extern</td></tr><tr><td><code>Not implemented for this platform</code></td><td>A <code>sys.*</code> API has no implementation on the current target</td><td>Guard with <code>#if</code>, or use a target-appropriate API</td></tr><tr><td><code>Invalid array access</code> (run time)</td><td>Index arithmetic that differs per target, or a negative index</td><td>Bounds-check at the edge; index semantics are not portable</td></tr><tr><td><code>Uncaught exception - ...</code> on <code>--interp</code></td><td>An exception escaped <code>main</code>; eval prints the thrown value, not a typed error</td><td>Catch at the boundary and print <code>haxe.CallStack.exceptionStack()</code></td></tr><tr><td><code>Stack overflow</code> on <code>--interp</code></td><td>Genuine deep recursion; eval has a bounded call stack</td><td>Convert to a loop or an accumulator; <code>-D eval-call-stack-depth</code> only hides it</td></tr><tr><td><code>error: use of undeclared identifier</code> from g++/clang</td><td>hxcpp generated code that does not match the native headers (usually an extern)</td><td>Fix the extern signature; clear <code>bin/</code> and rebuild through <code>haxelib run hxcpp</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Type not found : Foo</code></td><td>The module is not on any <code>-cp</code>, or the package declaration does not match the directory</td><td>Check <code>-cp</code> and that <code>package a.b;</code> lives at <code>a/b/Foo.hx</code></td></tr><tr><td><code>Unknown identifier : x</code></td><td>The name is not in scope, or the import is missing</td><td>Import the type, or qualify it with its package</td></tr><tr><td><code>A main class is required for compilation</code></td><td>No <code>-main</code>, or the class has no <code>static function main</code></td><td>Pass <code>-main Main</code> and confirm the entry point exists</td></tr><tr><td><code>Invalid number of type parameters for X</code></td><td>A generic type is used with the wrong arity</td><td>Match the declaration (<code>Array&lt;T&gt;</code>, not <code>Array</code>)</td></tr><tr><td><code>{ y : Int } should be { x : Int }</code></td><td>A structural type mismatch: the anonymous structure lacks a required field</td><td>Add the field, or make it optional with <code>?field</code></td></tr><tr><td><code>Error: Could not find haxelib &quot;utest&quot;, does it need to be installed?</code></td><td>The library is not installed locally, or the version pinned in <code>-L</code> is absent</td><td><code>haxelib install utest</code>, then add <code>-lib utest</code> to the hxml</td></tr><tr><td><code>Null Object Reference</code> (run time)</td><td>A nullable value was dereferenced on a static target</td><td>Trace the field access; declare <code>Null&lt;T&gt;</code> and guard it</td></tr><tr><td><code>Class not found : X</code> (run time)</td><td>DCE removed a reflectively-reached class, or an extern does not exist on this target</td><td><code>@:keep</code> the class, or fix the extern</td></tr><tr><td><code>Not implemented for this platform</code></td><td>A <code>sys.*</code> API has no implementation on the current target</td><td>Guard with <code>#if</code>, or use a target-appropriate API</td></tr><tr><td><code>Uncaught exception - ...</code> on <code>--interp</code></td><td>An exception escaped <code>main</code>; eval prints the thrown value, not a typed error</td><td>Catch at the boundary and print <code>haxe.CallStack.exceptionStack()</code></td></tr><tr><td><code>Stack overflow</code> on <code>--interp</code></td><td>Genuine deep recursion; eval has a bounded call stack</td><td>Convert to a loop or an accumulator; raising the depth only hides it</td></tr><tr><td><code>error: use of undeclared identifier</code> from g++/clang</td><td>hxcpp generated code that does not match the native headers (usually an extern)</td><td>Fix the extern signature; clear <code>bin/</code> and rebuild through <code>haxelib run hxcpp</code></td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
 <p>Cost is entirely target-dependent, so the first question is which target you are optimising. On C++/HashLink it is allocation and GC pressure plus virtual dispatch; on JS it is megamorphic call sites, closure allocation and payload size; on the JVM it is boxing of <code>Null&lt;Int&gt;</code> and megamorphic interfaces. Measure on the shipping target with that target&#x27;s profiler — hxScout for HashLink, DevTools for JS, <code>perf</code> for C++ — and measure the release build, because <code>--dce</code> and <code>analyzer-optimize</code> change what exists at all.</p>
 <p>Wins, in order:</p>
-<ol><li>Turn on <code>-D analyzer-optimize</code> and <code>--dce full</code> for release. This is free and changes both code size and dispatch.</li><li>Remove <code>Dynamic</code> and <code>Reflect</code> from hot paths. Every call through them is a hash lookup and a lost inlining opportunity.</li><li>Replace string concatenation in loops with <code>StringBuf</code>, and build byte payloads in <code>haxe.io.Bytes</code> instead of strings.</li><li>Avoid allocating anonymous structures inside loops; reuse a mutable object or hoist the allocation.</li><li>Use <code>inline</code> on small hot helpers, and typed arrays (<code>haxe.ds.Vector</code>, <code>Array&lt;T&gt;</code> with a monomorphic element type) rather than <code>Array&lt;Dynamic&gt;</code>.</li><li>On C++, reduce GC pressure with <code>-D HXCPP_GC_MOVING</code>-style tuning only after profiling, and prefer value-like <code>abstract</code> types over class allocation.</li><li>On JS, keep the call sites monomorphic and split large classes so the engine can keep shapes stable.</li></ol>
+<ol><li>Turn on <code>-D analyzer-optimize</code> and <code>--dce full</code> for release. This is free and changes both code size and dispatch.</li><li>Remove <code>Dynamic</code> and <code>Reflect</code> from hot paths. Every call through them is a hash lookup and a lost inlining opportunity.</li><li>Replace string concatenation in loops with <code>StringBuf</code>, and build byte payloads in <code>haxe.io.Bytes</code> instead of strings.</li><li>Avoid allocating anonymous structures inside loops; reuse a mutable object or hoist the allocation.</li><li>Use <code>inline</code> on small hot helpers, and typed arrays (<code>haxe.ds.Vector</code>, <code>Array&lt;T&gt;</code> with a monomorphic element type) rather than <code>Array&lt;Dynamic&gt;</code>.</li><li>On C++, reduce GC pressure after profiling rather than by guesswork, and prefer value-like <code>abstract</code> types over class allocation. On JS, keep call sites monomorphic so the engine can keep object shapes stable.</li></ol>
 <p>The common waste of time: hand-tuning output size with extra <code>-D</code> flags when the artefact is gzipped and the payload is dominated by assets. The second is micro-optimising before <code>--dce</code> and <code>analyzer-optimize</code>, because the code you are tuning may not survive to the release build.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Every target has a native boundary, and every one of them is unchecked by the compiler:</p>
+<ul><li><strong>JavaScript</strong> — <code>js.Syntax.code(&quot;...&quot;)</code> for inline JS (it replaced <code>untyped __js__</code>, which Haxe 5 removes), <code>@:jsRequire(&quot;pkg&quot;, &quot;name&quot;)</code> to bind a module, <code>@:expose(&quot;GlobalName&quot;)</code> to publish a class to the global scope, and <code>js.lib.*</code> externs for the standard objects. <code>-D source-map</code> makes the boundary debuggable.</li><li><strong>C++</strong> — <code>extern</code> classes with <code>@:native</code>, <code>@:headerCode</code>/<code>@:include</code> to inject headers, <code>untyped __cpp__(&quot;...&quot;)</code> for inline C++, and <code>@:structAccess</code> for value types. Native libraries are declared in <code>build.hxml</code>-adjacent hxcpp config or passed through <code>@:buildXml</code>.</li><li><strong>HashLink</strong> — <code>@:hlNative(&quot;lib&quot;, &quot;fn&quot;)</code> binds a C function from a native library; the ABI is small and documented, which makes it the easiest native target to write bindings for.</li><li><strong>Python/PHP/Lua</strong> — <code>extern</code> classes with <code>@:pythonImport</code>, <code>@:phpClass</code> and <code>@:luaRequire</code> respectively; the foreign object is <code>Dynamic</code> and every call through it is unchecked.</li></ul>
+<p>Two habits keep the boundary honest. Wrap every foreign call in a small typed Haxe function so the rest of the code sees a real signature rather than <code>Dynamic</code>, and validate anything crossing from the host into your code — an extern is a promise about a runtime shape, not a check of it.</p>
 <h2 id="security">Security</h2>
-<ul><li><strong><code>untyped __js__(&quot;eval(...)&quot;)</code> on user data.</strong> Haxe&#x27;s type system stops at the escape hatch, so any string that reaches <code>eval</code>, <code>Function</code> or <code>innerHTML</code> is code or script execution. Confine such code to a wrapper that validates input and never interpolates data into source.</li><li><strong><code>haxe.Unserializer</code> on untrusted input.</strong> It reconstructs arbitrary classes by name and is a deserialisation gadget: use <code>haxe.Json.parse</code> with explicit field validation instead, and never unserialise request bodies.</li><li><strong><code>Type.createInstance</code> with a client-supplied class name.</strong> Any class on the classpath becomes reachable. Map request values to a fixed allowlist of constructors.</li><li><strong>Hardcoded secrets in client-side builds.</strong> A JS or HashLink artefact is readable; an API key compiled in is published. Keep secrets server-side and inject only public configuration.</li><li><strong>HTML built by string concatenation on the JS target.</strong> Haxe has no auto-escaping: <code>element.innerHTML = &quot;&lt;b&gt;&quot; + name + &quot;&lt;/b&gt;&quot;</code> is XSS. Use DOM APIs with <code>textContent</code>, or an escaping template layer.</li><li><strong>Path traversal in CLI tools.</strong> <code>sys.io.File.getContent(Sys.args()[0])</code> with a relative path lets <code>../../</code> escape the intended directory. Resolve with <code>haxe.io.Path</code> and check the prefix.</li><li><strong>Reflective field access bypassing <code>private</code>.</strong> <code>Reflect.field</code>/<code>setField</code> ignore access modifiers, so an object&#x27;s invariants can be rewritten from outside. Keep security-relevant state in an <code>abstract</code> that exposes no reflective path.</li><li><strong>Threading without synchronisation on C++/HashLink.</strong> <code>sys.thread</code> gives real threads; shared mutable state needs a <code>Mutex</code> or <code>Lock</code>. A data race is silent until it is a corruption bug.</li></ul>
+<ul><li><strong><code>js.Syntax.code</code> (or <code>untyped __js__</code>) around user data.</strong> Haxe&#x27;s type system stops at the escape hatch, so any string that reaches <code>eval</code>, <code>Function</code> or <code>innerHTML</code> is code or script execution. Confine such code to a wrapper that validates input and never interpolates data into source.</li><li><strong><code>haxe.Unserializer</code> on untrusted input.</strong> It reconstructs arbitrary classes by name and is a deserialisation gadget: use <code>haxe.Json.parse</code> with explicit field validation instead, and never unserialise request bodies.</li><li><strong><code>Type.createInstance</code> with a client-supplied class name.</strong> Any class on the classpath becomes reachable. Map request values to a fixed allowlist of constructors.</li><li><strong>Hardcoded secrets in client-side builds.</strong> A JS or HashLink artefact is readable; an API key compiled in is published. Keep secrets server-side and inject only public configuration.</li><li><strong>HTML built by string concatenation on the JS target.</strong> Haxe has no auto-escaping: <code>element.innerHTML = &quot;&lt;b&gt;&quot; + name + &quot;&lt;/b&gt;&quot;</code> is XSS. Use DOM APIs with <code>textContent</code>, or an escaping template layer.</li><li><strong>Threading without synchronisation on C++/HashLink.</strong> <code>sys.thread</code> gives real threads; shared mutable state needs a <code>Mutex</code> or <code>Lock</code>. A data race is silent until it is a corruption bug.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every value that can be absent is <code>Null&lt;T&gt;</code>, and every dereference is guarded.</li><li>Integer arithmetic is safe for the narrowest target: no assumption of 64-bit <code>Int</code>, no negative division without <code>Math.floor</code>.</li><li>Every <code>switch</code> on an <code>enum</code> has a throwing <code>default</code>.</li><li>No new <code>Dynamic</code>, <code>untyped</code>, <code>cast</code> or <code>Reflect</code> without a comment explaining why the type system cannot express it.</li><li>Every platform-specific call sits inside <code>#if</code>, and the module still compiles for the other targets.</li><li>Any class reached by reflection, serialisation or a string name has <code>@:keep</code>.</li><li>New <code>-D</code> defines are added to every <code>.hxml</code>, and the code has a <code>#error</code> or default when the define is missing.</li><li>The change builds for the target that ships, not only on <code>--interp</code>.</li><li>haxelib additions are version-pinned in the hxml or the build script.</li><li>No secret, token or endpoint that should be server-side is compiled into a client artefact.</li><li>String handling at I/O boundaries goes through <code>Bytes</code> with an explicit encoding.</li><li>Tests run in CI on at least one static target and one dynamic target.</li></ol>
+<ol><li>Every value that can be absent is <code>Null&lt;T&gt;</code>, and every dereference is guarded.</li><li>Integer arithmetic is safe for the narrowest target: no assumption of 64-bit <code>Int</code>, no negative division without <code>Math.floor</code>.</li><li>Every <code>switch</code> on an <code>enum</code> has a throwing <code>default</code>.</li><li>No new <code>Dynamic</code>, <code>untyped</code>, <code>cast</code> or <code>Reflect</code> without a comment explaining why the type system cannot express it.</li><li>Every platform-specific call sits inside <code>#if</code>, and the module still compiles for the other targets.</li><li>Any class reached by reflection, serialisation or a string name has <code>@:keep</code>.</li><li>New <code>-D</code> defines are added to every <code>.hxml</code>, and the code has a <code>#error</code> or a default when the define is missing.</li><li>The change builds for the target that ships, not only on <code>--interp</code>.</li><li>haxelib additions are version-pinned in the hxml or the build script.</li><li>No secret, token or endpoint that should be server-side is compiled into a client artefact.</li><li>String handling at I/O boundaries goes through <code>Bytes</code> with an explicit encoding.</li><li>Tests run in CI on at least one static target and one dynamic target.</li></ol>
+<h2 id="history-and-versions">History and versions</h2>
+<p>Haxe started in 2005 as Nicolas Cannasse&#x27;s successor to the MTASC ActionScript compiler, and its first identity was &quot;write once, compile to Flash and Neko&quot;. Haxe 2 (2008) widened the target list; Haxe 3 (2013) rewrote the type system around a unified module and type model, introduced <code>abstract</code> and made the compiler a platform-neutral front end with per-target back ends; Haxe 4.0 (2019) reworked null safety around <code>Null&lt;T&gt;</code>, added the JVM target, and made the compiler&#x27;s own code modern Haxe.</p>
+<p>The 4.3 line ran from 2023-04-06 to 4.3.7 on 2025-05-09, which the release announcement calls the last 4.x release and the last one supporting 32-bit Windows and the C# and Java-source targets. Haxe 5 was in preview by 2025-07-04: it removes <code>untyped __js__</code> in favour of <code>js.Syntax.code</code>, moves <code>sys.db</code>, <code>php.Web</code>, <code>neko.Web</code> and <code>haxe.remoting</code> into an <code>hx4compat</code> haxelib, drops <code>haxe.Ucs2</code>, reworks module resolution, and adds coroutines. Haxe 4.3 already ships <code>-D haxe-next</code>, which turns on warnings for the things Haxe 5 will reject — turning it on in CI is the cheapest migration you can do, and 4.3.7 also moved warning configuration from defines to <code>-w</code> rules.</p>
+<p>Because the compiler is the product, &quot;upgrade Haxe&quot; is a bigger decision than in most ecosystems: it changes code generation on every target at once. Pin the compiler version per project, run the suite on the two targets you ship, and read the release notes for the target you care about rather than the headline features.</p>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://haxe.org/documentation/">https://haxe.org/documentation/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://haxe.org/documentation/">Haxe documentation</a></li><li><a href="https://haxe.org/manual/">Haxe manual</a></li><li><a href="https://haxe.org/download/list/">Haxe download list and release dates</a></li><li><a href="https://haxe.org/download/version/4.3.7/">Haxe 4.3.7 release notes</a></li><li><a href="https://api.haxe.org/">Haxe API reference</a></li><li><a href="https://lib.haxe.org/">haxelib library index</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#targets-and-what-each-one-actually-is">Targets, and what each one actually is</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#macros-and-compile-time-code">Macros and compile-time code</a><a href="#testing-and-ci">Testing and CI</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#history-and-versions">History and versions</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="haskell.html">← Haskell</a><a class="next" href="html-css.html">HTML / CSS →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="haskell.html">← Haskell</a><a class="next" href="html-css.html">HTML / CSS →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

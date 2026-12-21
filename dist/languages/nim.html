@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nim · Polyglotarium</title>
-<meta name="description" content="Nim reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta name="description" content="Nim reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:title" content="Nim · Polyglotarium">
-<meta property="og:description" content="Nim reference: toolchain, idioms, top defects, debugging and review checklist.">
+<meta property="og:description" content="Nim reference: toolchain, idioms, top defects, debugging and a review checklist.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#faf7f1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <img src="../assets/mark.svg" alt="" width="24" height="24">
       <span>Polyglotarium<em>The coding knowledge library</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
     </div>
   </div>
 </header>
@@ -32,107 +33,308 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Nim</span></nav>
   <h1>Nim</h1>
-  <p class="muted">Reference · 12 sections · <code>references/languages/nim.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/nim.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/nim.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/nim.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap block poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm (procedural, OO, functional, generic, macro); statically typed with inference; identifiers are case- and underscore-insensitive</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM: transpiles to C, C++, Objective-C or JavaScript; ARC/ORC reference counting, no tracing GC by default</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>nim</code> compiler plus <code>nimble</code> (<code>*.nimble</code> manifest); <code>config.nims</code> / <code>nim.cfg</code> hold build config</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>nimble test</code> over <code>tests/</code>, <code>std/unittest</code> for in-file suites; <code>testament</code> for the standard library</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>no separate linter: compiler warnings plus <code>nim check</code>; <code>--styleCheck:error</code> enforces naming</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>nimpretty</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> or <code>lldb</code> with <code>--debugger:native</code>; the <code>nim-gdb</code> wrapper teaches gdb Nim types</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>--profiler:on --stackTrace:on</code> (nimprof), or <code>perf</code> / VTune on the generated C</p></strong></div></div></section>
+<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: procedural, object-oriented, functional, generic, macro. Statically typed with full inference; identifiers are case- and underscore-insensitive</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. Transpiles to C, C++, Objective-C, JavaScript or NIF and calls the system C compiler. Memory is reference counting (ARC/ORC/YRC), not tracing GC by default</p></strong></div><div class="poster-cell"><span>Memory management</span><strong><p>ORC is the default since 2.0; <code>--mm:arc</code> drops the cycle collector; <code>--mm:atomicArc</code> makes ARC thread-safe; <code>--mm:yrc</code> (2.4) collects cycles that span threads; <code>--mm:refc</code> restores the old tracing collector</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>nim</code> compiler plus <code>nimble</code> (a <code>*.nimble</code> manifest written in NimScript); <code>config.nims</code> and <code>nim.cfg</code> hold build configuration</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>nimble test</code> over <code>tests/</code>, <code>std/unittest</code> for in-file suites, <code>testament</code> for the standard library itself</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No separate linter. Compiler warnings plus <code>nim check</code>; <code>--styleCheck:error</code> turns naming violations into errors</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>nimpretty</code> (ships with the compiler; limited line breaking via <code>--maxLineLen</code>)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> or <code>lldb</code> against <code>--debugger:native</code> builds; the <code>nim-gdb</code> wrapper adds Nim type printers</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>--profiler:on --stackTrace:on</code> (nimprof) for call counts, then <code>perf record -g</code> on the generated C</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p>Threads on by default since 2.0 with a shared heap and <code>std/isolation</code> for ownership transfer; <code>asyncdispatch</code> is a single-threaded event loop; <code>std/tasks</code> and <code>taskpools</code> for CPU work</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Roughly yearly majors: 2.0 (Sept 2023), 2.2 (Oct 2024), 2.4.0 (28 Oct 2026), patches every few weeks (2.4.4 on 14 Dec 2026, 2.2.16 on 13 Nov 2026)</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>CLIs and dev tooling, embedded and systems work, game servers, web services (Jester, Prologue, Karax), anywhere a small static binary with C-level speed is wanted from high-level code</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Nim is a statically typed, compiled language with Python-like syntax and a macro system: <code>proc</code>/<code>func</code>/<code>template</code>/<code>macro</code>, uniform call syntax, and a type system with generics, <code>distinct</code> types, subranges and discriminated unions. It does not have its own backend — it emits C, C++ or JavaScript and calls the system C compiler, which is why <code>--passC</code>/<code>--passL</code> matter and why C interop is a pragma (<code>{.importc.}</code>) rather than a binding layer. Memory management is deterministic reference counting: ORC (ARC plus a cycle collector) is the default since 2.0, <code>--mm:arc</code> drops the cycle collector, <code>--mm:yrc</code> (2.4) handles cycles shared across threads, and <code>--mm:refc</code> restores the old tracing GC. Threads are enabled by default since 2.0 with a shared heap and <code>std/isolation</code> to move data safely; <code>asyncdispatch</code> is a separate single-threaded event loop, and parallel work goes through <code>std/tasks</code> or the <code>taskpools</code>/<code>malebolgia</code> packages. Errors are exceptions with a checked <code>{.raises.}</code> effect, while defects (index, overflow, nil) are programming bugs that must never be relied on as catchable — whether one surfaces as a catchable <code>Defect</code> exception or a fatal panic depends on <code>--panics</code>. It is used for CLIs, embedded and systems work, game servers, and web services (Jester, Prologue), with a real niche in producing small binaries with C-level speed from high-level code.</p>
+<p>Nim is a statically typed, compiled language with Python-like surface syntax and a macro system deep enough to be the language&#x27;s own extension mechanism. The declaration forms are <code>proc</code> (side effects allowed), <code>func</code> (none), <code>template</code> (hygienic AST substitution), <code>macro</code> (AST in, AST out, running at compile time) and <code>iterator</code>. Uniform call syntax means <code>s.len</code> and <code>len(s)</code> are the same call, which is why chained-style code works without special support.</p>
+<p>The defining structural decision is that Nim has no backend of its own. <code>nim c</code> emits C, <code>nim cpp</code> emits C++, <code>nim objc</code> emits Objective-C, <code>nim js</code> emits JavaScript, and the system compiler turns that into a binary. Three consequences explain most practical behaviour:</p>
+<ol><li><code>--passC</code> and <code>--passL</code> exist because you are ultimately driving gcc or clang.</li><li>C interop is a pragma on a declaration (<code>{.importc.}</code>), not a binding generator, and calling C costs exactly a C call.</li><li>Errors come in two flavours: Nim errors from semantic analysis, and <code>execution of an external program failed</code> when the generated C does not compile. The second is the one beginners misread.</li></ol>
+<p>Memory management is deterministic reference counting with destructor and move-semantics hooks, specified in the destructors document. ORC is the default since 2.0: ARC plus a cycle collector that runs inside one thread. <code>--mm:arc</code> removes the collector (leaks cycles, cheapest), <code>--mm:atomicArc</code> makes the refcount atomic so refs can cross threads, and 2.4 added <code>--mm:yrc</code>, which collects cycles spanning threads with atomic refcounting for acyclic data and a write barrier that fires only on pointer assignment for cyclic data. YRC is not free: the 2.4 release notes measure it at roughly 2x slower and 2x the memory of ORC. None of these modes has a stop-the-world phase or a dedicated collector thread. <code>--mm:refc</code> remains for the old tracing collector.</p>
+<p>Threads are on by default since 2.0 and the heap is shared, so data races are as real as in C. <code>std/isolation</code> gives <code>Isolated[T]</code> with <code>isolate</code> and <code>extract</code> to move ownership without locks; <code>std/tasks</code> and <code>taskpools</code> give structured parallelism. <code>asyncdispatch</code> is a separate single-threaded event loop, not a substitute for either.</p>
+<p>Errors are exceptions with a checked effect system: <code>{.raises: [].}</code> means the proc throws nothing and the compiler proves it. Defects (index, overflow, nil deref, wrong case-object branch) are a separate hierarchy rooted at <code>Defect</code>, which a bare <code>except:</code> does not catch. Whether a defect is catchable or kills the process depends on <code>--panics:on|off</code>: release builds typically use <code>--panics:on</code>, tests run with it off so failures stay diagnosable.</p>
+<h2 id="language-tour">Language tour</h2>
+<p>A complete program, no framework, showing the pieces used daily:</p>
+<pre><code>import std/[os, strutils, tables, algorithm]
+
+proc wordCounts(text: string): Table[string, int] =
+  result = initTable[string, int]()
+  for raw in text.splitWhitespace():
+    let w = raw.toLowerAscii().strip(chars = {&#x27;.&#x27;, &#x27;,&#x27;, &#x27;;&#x27;, &#x27;:&#x27;, &#x27;!&#x27;, &#x27;?&#x27;, &#x27;&quot;&#x27;, &#x27;\&#x27;&#x27;})
+    if w.len &gt; 0:
+      result.mgetOrPut(w, 0).inc          # mgetOrPut returns var T, so .inc mutates in place
+
+proc byCountDesc(a, b: (string, int)): int =
+  result = cmp(b[1], a[1])                # count descending
+  if result == 0:
+    result = cmp(a[0], b[0])              # ties broken by word ascending
+
+proc main(): int =
+  if paramCount() &lt; 1:
+    stderr.writeLine &quot;usage: wordcount &lt;file&gt;&quot;
+    return 64                             # sysexits.h EX_USAGE
+  var rows: seq[(string, int)]
+  for word, n in wordCounts(readFile(paramStr(1))):
+    rows.add (word, n)
+  rows.sort(byCountDesc)
+  for i in 0 ..&lt; min(20, rows.len):
+    echo rows[i][1], &quot;\t&quot;, rows[i][0]
+  result = 0
+
+when isMainModule:
+  quit main()</code></pre>
+<p>Where this differs from Python-shaped expectations: <code>when isMainModule</code> is compile-time and keeps a module importable without running <code>main</code>; <code>paramCount()</code>/<code>paramStr(i)</code> come from <code>std/os</code>; <code>mgetOrPut</code> returning <code>var T</code> is the idiomatic counter increment, where <code>counts[w] = counts.getOrDefault(w) + 1</code> allocates a default and does two lookups; tuples sort with <code>cmp</code> over their elements, so <code>(string, int)</code> is a fine ad-hoc row type until it crosses a module boundary, where a named <code>object</code> belongs.</p>
+<p>Types in one screen:</p>
+<pre><code>type
+  UserId = distinct int64                 # zero-cost nominal type
+  Role = enum rAdmin, rEditor, rViewer
+  Shape = object
+    case kind: Role                       # discriminated union
+    of rAdmin:   perms: set[char]
+    of rEditor:  drafts: int
+    of rViewer:  discard
+  Node = ref object                       # identity, sharing, recursion
+    value: int
+    next: Node
+
+var id = UserId(42)
+# id = 42                                 # Error: type mismatch</code></pre>
+<p><code>distinct</code> costs nothing at runtime and makes <code>orderId = userId</code> a compile error. <code>set[char]</code> is a bitset. A <code>case object</code> is the sum type: read the discriminator first, and checked builds raise <code>FieldDefect</code> otherwise. Generics are instantiated at compile time and constrained by type classes, <code>proc sum[T: SomeNumber](xs: openArray[T]): T</code>; <code>when T is string:</code> inside a generic body branches at compile time, so one proc behaves differently per instantiation with no runtime dispatch, and <code>openArray[T]</code> accepts arrays, seqs and slices without copying.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>&lt;name&gt;.nimble              manifest: version, requires, and the tasks (test, docs, release)
 config.nims                project build config in NimScript: flags, paths, defines
 src/&lt;name&gt;.nim             library root: re-exports the public API
 src/&lt;name&gt;/&lt;module&gt;.nim    implementation modules, one concern each
-tests/t&lt;module&gt;.nim        test files; the `t` prefix is the convention `nimble test` uses
+tests/t&lt;module&gt;.nim        test files; the `t` prefix is what the default `nimble test` picks up
 tests/config.nims          test-only flags: checks on, stack traces on, hints off
 examples/                  runnable samples that double as smoke tests
 docs/                      output of `nim doc`, not hand-written
 bin/                       build output when you pass `--outdir:bin`
 nimcache/                  generated C, headers and objects; never commit</code></pre>
-<p>Beginners put every module in the repository root and import siblings by relative path (<code>import ./foo</code>), which breaks as soon as the code is imported as a package — use <code>import &lt;name&gt;/foo</code> and let <code>--path</code> resolve it. The second mistake is tests outside <code>tests/</code> with no <code>test</code> task in the <code>.nimble</code>, so <code>nimble test</code> silently passes while testing nothing. The third is committing <code>nimcache/</code>, which is machine-specific generated C and inflates every diff.</p>
+<p>Three mistakes account for most broken Nim repositories: importing siblings by relative path (<code>import ./foo</code>), which works in the root and breaks once the code is imported as a package; tests outside <code>tests/</code> with no <code>test</code> task, so <code>nimble test</code> exits 0 having tested nothing; and committing <code>nimcache/</code>, which is machine-specific generated C.</p>
+<p>A <code>config.nims</code> carrying the project&#x27;s real build policy:</p>
+<pre><code># config.nims -- NimScript, evaluated by the compiler before every build
+switch(&quot;path&quot;, &quot;$projectDir/src&quot;)
+switch(&quot;styleCheck&quot;, &quot;error&quot;)
+switch(&quot;hints&quot;, &quot;off&quot;)
+
+when defined(release):
+  switch(&quot;panics&quot;, &quot;on&quot;)
+
+task test, &quot;run the suite under both memory models&quot;:
+  exec &quot;nim c -r --mm:orc --hints:off tests/tall.nim&quot;
+  exec &quot;nim c -r --mm:arc --hints:off tests/tall.nim&quot;</code></pre>
+<p><code>nim c</code> reads <code>config.nims</code> and <code>nim.cfg</code> from the project directory upward plus the user config, so a flag in the project file beats one in the user config.</p>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create
-nimble init mypkg           # creates mypkg.nimble, src/, tests/
+<pre><code># versions -- record these in any bug report
 nim --version
 nimble --version
 
+# create
+nimble init mypkg            # .nimble manifest plus a src/ and tests/ skeleton
+
 # dependencies
 nimble install jester
-nimble install -d           # install the dependencies listed in the .nimble
-nimble develop              # link a local checkout instead of a published version
-nimble dump                 # resolved name, version and requires
+nimble install -d            # install exactly what the .nimble requires
+nimble develop               # link a local checkout instead of a published version
+nimble dump                  # resolved name, version and requires
 
 # build and run
-nim c src/myapp.nim                     # debug build, every runtime check on
-nim c -r src/myapp.nim -- --flag        # compile and run, passing program arguments
-nim r src/myapp.nim                     # same thing, shorter
+nim c src/myapp.nim                      # debug build, every runtime check on
+nim c -r src/myapp.nim -- --flag         # compile and run, passing program arguments
 nim c -d:release --opt:speed -o:bin/myapp src/myapp.nim
-nim c -d:danger --opt:speed -o:bin/myapp src/myapp.nim     # no runtime checks at all
+nim c -d:danger --opt:speed -o:bin/myapp src/myapp.nim    # no runtime checks at all
 nim c --mm:arc -d:useMalloc -o:bin/myapp src/myapp.nim
-nim c --ic:on -o:bin/myapp src/myapp.nim                   # parallel incremental build (2.4+)
+nim c --ic:on -o:bin/myapp src/myapp.nim                  # parallel incremental build, 2.4+
+nim c --strings:sso -d:release src/myapp.nim              # SSO strings, 2.4+
 nimble build &amp;&amp; nimble run
 
-# test
-nimble test                          # runs the package&#x27;s test task over tests/
-nim c -r tests/tparse.nim            # a single test file with all checks on
-nim c -r --mm:arc tests/tparse.nim   # the same tests under a different memory model
+# other backends
+nim cpp -d:release src/myapp.nim         # C++ backend, needed for some C++ libs
+nim js -d:release src/myapp.nim          # JavaScript for node or the browser
+nim e build.nims                         # run a NimScript file
 
-# format, lint, type-check
-nim check src/myapp.nim              # type check only, no C generated
-nimpretty src/myapp.nim              # format in place
-nimpretty --maxLineLen:100 src/myapp.nim
+# test
+nimble test                              # the package&#x27;s test task, or tests/t*.nim by default
+nim c -r tests/tparse.nim                # a single test file with all checks on
+nim c -r --mm:arc tests/tparse.nim       # the same tests under a different memory model
+
+# check, format, lint
+nim check src/myapp.nim                  # semantic check only, no C generated
+nimpretty --maxLineLen:100 src/myapp.nim  # format in place
 nim c --styleCheck:error --hints:off src/myapp.nim
+nim genDepend src/myapp.nim              # DOT graph of module dependencies
 
 # package and ship
-nimble install                       # install the package into the local nimble dir
-nim c --app:lib --noMain --header -d:release src/mylib.nim   # C-callable shared library
-nim c --os:linux --cpu:amd64 -d:release src/myapp.nim        # cross-compile via the C toolchain
-nim doc --project --outdir:docs src/myapp.nim
+nimble install                           # install into the local nimble dir
+nim c --app:lib -d:release src/mylib.nim                        # shared library
+nim c --app:staticlib --noMain --header -d:release src/mylib.nim # static lib plus header
+nim c --os:linux --cpu:amd64 -d:release src/myapp.nim           # cross-compile via the C toolchain
 
 # debug and profile
 nim c --debugger:native --stackTrace:on --lineTrace:on src/myapp.nim &amp;&amp; gdb ./src/myapp
 nim c --profiler:on --stackTrace:on -d:release src/myapp.nim
-nim c --panics:off src/myapp.nim     # turn Defects into catchable exceptions for diagnosis
-nim c --expandMacro:myMacro src/myapp.nim    # print what a macro generated
-nim secret                           # REPL for experiments</code></pre>
+nim c --panics:off src/myapp.nim         # defects become catchable exceptions
+nim c --expandMacro:myMacro src/myapp.nim     # print what a macro generated
+nim c --verbosity:3 src/myapp.nim        # the exact C compiler command line
+nim secret                               # undocumented REPL; useful, unsupported</code></pre>
+<p>Switches that matter and are easy to miss, all from the compiler user guide:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Switch</th><th>Effect</th></tr></thead><tbody><tr><td><code>-x:off</code> / <code>--checks:off</code></td><td>disables every runtime check; <code>-d:danger</code> implies it</td></tr><tr><td><code>--boundChecks:on</code></td><td>index checks alone, when you want them without the rest</td></tr><tr><td><code>--overflowChecks:on</code></td><td>integer over/underflow checks; off in <code>-d:release</code></td></tr><tr><td><code>--fieldChecks:on</code></td><td>case-object field access checks, the one that catches a wrong discriminator</td></tr><tr><td><code>--panics:on</code></td><td>defects become fatal instead of catchable exceptions</td></tr><tr><td><code>--app:console</code> <code>gui</code> <code>lib</code> <code>staticlib</code></td><td>output kind; <code>lib</code> builds a shared object</td></tr></tbody></table></div>
+<h2 id="common-tasks-with-code">Common tasks, with code</h2>
+<p>Reading structured input, where most command-line tools live:</p>
+<pre><code>import std/json
+
+proc parsePort(s: string): int =
+  try:
+    result = parseInt(s)
+  except ValueError:
+    raise newException(ValueError, &quot;port must be a number, got: &quot; &amp; s)
+  if result notin 1 .. 65535:
+    raise newException(ValueError, &quot;port out of range: &quot; &amp; $result)
+
+let raw = parseFile(&quot;config.json&quot;)          # raises JsonParsingError on bad input
+let name = raw{&quot;name&quot;}.getStr(&quot;unnamed&quot;)    # missing key gives nil, not an exception
+let port = raw{&quot;port&quot;}.getInt(8080)</code></pre>
+<p><code>raw{&quot;key&quot;}</code> is <code>{}</code> from <code>std/json</code>: a nil <code>JsonNode</code> for a missing key instead of an exception, which is why <code>.getStr(default)</code> chains on it. <code>raw[&quot;key&quot;]</code> raises <code>KeyError</code>. Prefer <code>{}</code> at a parse boundary and <code>[]</code> where the key is a schema invariant. For code that must not throw, <code>parseInt(s, v)</code> takes a <code>var</code> and returns an int status (0 on success), and <code>{.push raises: [].}</code> applies a no-throw effect to every following declaration until <code>{.pop.}</code>; the compiler then names the exact call that breaks it.</p>
+<p>An HTTP handler, with the two things that go wrong first, JSON output and a database read:</p>
+<pre><code>import std/[asynchttpserver, asyncdispatch, json]
+import db_connector/db_sqlite
+
+let db = open(&quot;app.db&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;)
+
+proc handle(req: Request) {.async, gcsafe.} =
+  let id = parseInt(req.url.query.getOrDefault(&quot;id&quot;))
+  var body = %*{&quot;error&quot;: &quot;not found&quot;}
+  var code = Http404
+  for row in db.fastRows(sql&quot;SELECT name FROM users WHERE id = ?&quot;, id):
+    body = %*{&quot;id&quot;: id, &quot;name&quot;: row[0]}
+    code = Http200
+  await req.respond(code, $body, newHttpHeaders({&quot;Content-Type&quot;: &quot;application/json&quot;}))
+
+when isMainModule:
+  waitFor newAsyncHttpServer().serve(Port(8080), handle)</code></pre>
+<p>The <code>sql</code> string literal is checked at compile time and <code>?</code> placeholders are bound, never interpolated; building that query with <code>&amp;</code> is the classic injection bug in Nim web code.</p>
+<p>Compile-time generation, the feature that pulls people into Nim:</p>
+<pre><code>import std/macros
+
+macro assertAllPositive(args: varargs[untyped]): untyped =
+  result = newStmtList()
+  for a in args:
+    result.add quote do:
+      doAssert `a` &gt; 0, astToStr(`a`) &amp; &quot; must be positive&quot;
+
+assertAllPositive(1, 2, 3)
+
+const squares = block:
+  var t: array[16, int]
+  for i in 0 .. 15: t[i] = i * i
+  t
+static:
+  doAssert squares[3] == 9</code></pre>
+<p><code>const</code> blocks run arbitrary code at compile time; <code>static:</code> blocks run at compile time and can fail the build. <code>astToStr</code> turns the argument expression back into text, so the assertion message names the expression rather than printing a value.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
-<ul><li>Default to <code>let</code>, use <code>var</code> only where reassignment is the point, and <code>const</code> for compile-time values. Nim&#x27;s type inference makes <code>let</code> cheap to write, and immutability removes a whole class of aliasing bugs.</li><li><code>func</code> when there are no side effects, <code>proc</code> otherwise. Under <code>--experimental:strictFuncs</code> the compiler enforces it, which is the cheapest way to keep a codebase&#x27;s core testable.</li><li>One canonical spelling per identifier: <code>fooBar</code>, <code>foo_bar</code> and <code>foobar</code> are the same symbol, and the compiler rejects two declarations that differ only that way. Pick camelCase or snake_case and let <code>--styleCheck:error</code> police it.</li><li>Choose <code>object</code> by default and <code>ref object</code> only when you need identity, sharing or a recursive type. Value objects are stack-allocated, copied deterministically, and have no nil state to defend against.</li><li>Model absence with <code>Option[T]</code> from <code>std/options</code>, not a nil <code>ref</code> or a sentinel value. <code>get</code>, <code>isSome</code>, <code>?</code> and <code>map</code> then force you to handle the empty case at the type level.</li><li>Declare effects: <code>{.raises: [].}</code> on anything that must not throw, <code>{.push raises: [].}</code> at module top to apply it wholesale, and name the actual exception set elsewhere. Generic code that says <code>raises: []</code> cannot call anything that raises, and the error message will tell you exactly which call.</li><li>Use <code>distinct</code> for ids, units and money: <code>type UserId = distinct int64</code>. It costs nothing at runtime and makes <code>orderId = userId</code> a compile error instead of a production incident.</li><li>Use <code>template</code> before <code>macro</code>. Templates are hygienic, expand to AST and cost nothing at compile time; macros are for generating declarations, and they are where build times and error messages go to die.</li><li>Pass <code>openArray[T]</code> to read-only parameters instead of <code>seq[T]</code>: no copy, and it accepts arrays, seqs and slices. Use <code>sink T</code> for parameters you will consume.</li><li>Iterate with <code>for x in items(s)</code>, <code>for i, x in pairs(s)</code>, <code>for x in mitems(s)</code> when you need to mutate. Index loops with <code>s[i]</code> are the main source of <code>IndexDefect</code>.</li><li>Reserve capacity instead of growing: <code>newSeqOfCap[T](n)</code> then <code>add</code>, and <code>result.setLen(n)</code> before a fill loop. Reallocation inside a loop is the single most common Nim performance defect.</li><li><code>defer:</code> for cleanup, <code>defer: close(f)</code> placed immediately after the open. Nim has no <code>finally</code> culture and destructors only fire for owned values, so <code>defer</code> is what guarantees the file handle.</li></ul>
+<ul><li>Default to <code>let</code>, use <code>var</code> only where reassignment is the point, <code>const</code> for compile-time values. Inference makes <code>let</code> cheap to write and immutability removes a class of aliasing bugs.</li><li><code>func</code> when there are no side effects, <code>proc</code> otherwise. Under <code>--experimental:strictFuncs</code> the compiler enforces it, the cheapest way to keep a core testable.</li><li>One canonical spelling per identifier: <code>fooBar</code>, <code>foo_bar</code> and <code>foobar</code> are the same symbol and the compiler rejects two declarations that differ only that way. Pick one and let <code>--styleCheck:error</code> police it in CI.</li><li>Choose <code>object</code> by default and <code>ref object</code> only for identity, sharing or recursion. Value objects are stack-allocated, copied deterministically, and have no nil state to defend against.</li><li>Model absence with <code>Option[T]</code> from <code>std/options</code>, not a nil <code>ref</code> or a sentinel. <code>get</code>, <code>isSome</code>, <code>?</code> and <code>map</code> force the empty case to be handled.</li><li>Declare effects: <code>{.raises: [].}</code> on anything that must not throw, <code>{.push raises: [].}</code> at module top, the real exception set elsewhere. Generic code claiming <code>raises: []</code> cannot call anything that throws, and the error names the call.</li><li><code>distinct</code> for ids, units and money. Zero runtime cost, and <code>orderId = userId</code> becomes a compile error instead of a production incident.</li><li>Reach for <code>template</code> before <code>macro</code>. Templates are hygienic and cost nothing at compile time; macros generate declarations and are where build times and error messages go to die.</li><li>Pass <code>openArray[T]</code> to read-only parameters instead of <code>seq[T]</code>: no copy, and it accepts arrays, seqs and slices. <code>sink T</code> for parameters you consume, <code>lent T</code> for a return that borrows.</li><li>Iterate with <code>for x in items(s)</code>, <code>for i, x in pairs(s)</code>, <code>for x in mitems(s)</code> when you mutate. <code>s[i]</code> in a loop is the main source of <code>IndexDefect</code>.</li><li>Reserve capacity: <code>newSeqOfCap[T](n)</code> then <code>add</code>, or <code>result.setLen(n)</code> before a fill loop. Reallocation inside a loop is the most common Nim performance defect.</li><li><code>defer:</code> for cleanup, placed immediately after the acquire. Nim has no <code>finally</code> culture and destructors fire only for owned values, so <code>defer</code> is what guarantees the handle.</li></ul>
+<p>The same function as a newcomer writes it and as it ships:</p>
+<pre><code># before: copies the caller&#x27;s seq and bounds-checks every access
+proc total(xs: seq[int]): int =
+  var sum = 0
+  for i in 0 ..&lt; xs.len:
+    sum = sum + xs[i]
+  sum
+
+# after: no copy, no bounds check, no reallocation
+func total(xs: openArray[int]): int =
+  for x in xs: result += x</code></pre>
 <h2 id="top-defects">Top defects</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Nil dereference on a <code>ref object</code></td><td><code>SIGSEGV</code> or <code>NilAccessDefect</code> at the first field access</td><td>check for nil at the boundary, or use a value <code>object</code> / <code>Option[T]</code></td></tr><tr><td>Reading the wrong branch of a case object</td><td><code>FieldDefect</code> in checked builds, garbage in release</td><td><code>case</code> on the discriminator before touching fields; avoid <code>else</code> branches that bypass it</td></tr><tr><td>Index out of range</td><td><code>IndexDefect</code>, or memory corruption with checks off</td><td>iterate with <code>for</code>, or guard with <code>s.len</code>; never index with untrusted input</td></tr><tr><td>Silent integer overflow</td><td>wrong totals in <code>-d:release</code>, <code>OverflowDefect</code> in debug</td><td><code>--overflowChecks:on</code> in tests, <code>int64</code>/<code>BiggestInt</code> for money, explicit <code>+%</code> where wrap is intended</td></tr><tr><td>Style-insensitive name collision</td><td><code>redefinition of &#x27;x&#x27;</code> for two names that look different</td><td>one spelling convention; <code>--styleCheck:error</code> in CI</td></tr><tr><td><code>result</code> shadowing</td><td>the proc returns the wrong value, or a local hides the result</td><td><code>result</code> is implicit; assign it deliberately and never declare a local with that name</td></tr><tr><td>Exception escaping a <code>raises: []</code> boundary</td><td>compile error, or a runtime crash where callers assumed none</td><td>propagate the real effect set, or <code>catch</code> and convert at the boundary</td></tr><tr><td>Catching a <code>Defect</code></td><td>the <code>except</code> does not fire, or the process aborts</td><td>a bare <code>except:</code> no longer catches <code>Defect</code>; do not catch defects at all — validate the input instead</td></tr><tr><td>Dangling <code>cstring</code></td><td>garbage at the C boundary, or a crash under load</td><td>keep the <code>string</code> alive for the call&#x27;s lifetime; convert with <code>cstring(s)</code> only for immediate use</td></tr><tr><td><code>addr s[i]</code> invalidated by growth</td><td>use-after-free after <code>add</code>/<code>setLen</code></td><td>re-take the pointer after mutation; 2.4&#x27;s <code>readRawData</code>/<code>beginStore</code> API exists for this</td></tr><tr><td>Copying a <code>seq</code> per iteration</td><td>high memory traffic, GC/RC churn in a hot loop</td><td>iterate by index or with <code>mitems</code>, pass <code>openArray</code>, use <code>sink</code></td></tr><tr><td>Shared <code>ref</code> mutated from threads</td><td>intermittent corruption under <code>--threads:on</code></td><td><code>--mm:atomicArc</code> or <code>--mm:yrc</code>, locks, or <code>std/isolation</code> to move ownership</td></tr><tr><td>Blocking call inside <code>asyncdispatch</code></td><td>the whole event loop stalls, timeouts everywhere</td><td><code>await</code> an async client, or move the blocking work to a thread pool</td></tr><tr><td>Module import cycle</td><td>declarations from the other module are invisible</td><td>break the cycle with a third module, or <code>{.cyclic.}</code> imports (2.4)</td></tr><tr><td>Global mutable state per thread</td><td>values leak between threads, or vanish</td><td><code>var</code> globals need <code>{.threadvar.}</code> or explicit synchronisation</td></tr><tr><td><code>parseInt</code> on user input</td><td>uncaught <code>ValueError</code> takes the process down</td><td>wrap in <code>try/except ValueError</code>, or use <code>parseInt</code> with a default</td></tr><tr><td>Unused <code>--gc:</code> era flags</td><td>build warnings, wrong memory model assumed</td><td>use <code>--mm:arc</code> / <code>--mm:orc</code>; <code>--gc</code> was renamed in 2.0</td></tr><tr><td>Release build never exercised</td><td>checks pass in debug, wrap or corrupt in release</td><td>run the test suite once with <code>-d:release</code> and once with <code>-d:danger</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Nil dereference on a <code>ref object</code></td><td><code>SIGSEGV</code> or <code>NilAccessDefect</code> at the first field access</td><td>check at the boundary, or use a value <code>object</code> / <code>Option[T]</code></td></tr><tr><td>Wrong branch of a case object</td><td><code>FieldDefect</code> in checked builds, garbage in release</td><td><code>case</code> on the discriminator before touching fields</td></tr><tr><td>Index out of range</td><td><code>IndexDefect</code>, or memory corruption with checks off</td><td>iterate with <code>for</code>, guard with <code>s.len</code>, never index with untrusted input</td></tr><tr><td>Silent integer overflow</td><td>wrong totals in <code>-d:release</code>, <code>OverflowDefect</code> in debug</td><td><code>--overflowChecks:on</code> in tests, <code>int64</code> for money, <code>+%</code> where wrap is intended</td></tr><tr><td><code>result</code> shadowing</td><td>the proc returns the wrong value, or a local hides the result</td><td><code>result</code> is implicit; assign deliberately, never declare a local with that name</td></tr><tr><td>Exception escaping a <code>raises: []</code> boundary</td><td>compile error, or a crash where callers assumed none</td><td>propagate the real effect set, or convert at the boundary</td></tr><tr><td>Catching a <code>Defect</code></td><td>the <code>except</code> does not fire, or the process aborts</td><td>a bare <code>except:</code> does not catch <code>Defect</code>; validate the input instead</td></tr><tr><td>Dangling <code>cstring</code></td><td>garbage at the C boundary, or a crash under load</td><td>keep the <code>string</code> alive for the call; <code>cstring(s)</code> only for immediate use</td></tr><tr><td><code>addr s[i]</code> invalidated by growth</td><td>use-after-free after <code>add</code>/<code>setLen</code></td><td>re-take the pointer after mutation; 2.4&#x27;s SSO string API deprecates <code>addr s[i]</code></td></tr><tr><td>Shared <code>ref</code> mutated from threads</td><td>intermittent corruption under <code>--threads:on</code></td><td><code>--mm:atomicArc</code> or <code>--mm:yrc</code>, locks, or <code>std/isolation</code></td></tr><tr><td>Blocking call inside <code>asyncdispatch</code></td><td>the whole event loop stalls, timeouts everywhere</td><td><code>await</code> an async client, or move blocking work to a thread pool</td></tr><tr><td>Release build never exercised</td><td>checks pass in debug, wrap or corrupt in release</td><td>run the suite once with <code>-d:release</code> and once with <code>-d:danger</code></td></tr><tr><td>Custom <code>=copy</code> without <code>=dup</code></td><td>extra copies, or a double free from a hand-written hook</td><td>implement <code>=destroy</code>, <code>=wasMoved</code>, <code>=copy</code>, <code>=sink</code>, <code>=dup</code> together, or none</td></tr><tr><td><code>lent T</code> returned from an <code>if</code> expression</td><td>heap-use-after-free under ARC/ORC (fixed in 2.4.4)</td><td>return an owned value, or upgrade and check the release notes</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
-<p>Attach with <code>nim c --debugger:native --stackTrace:on --lineTrace:on src/myapp.nim</code>, then <code>gdb ./src/myapp</code> (or <code>nim-gdb</code>, which adds Nim type printers). In gdb, <code>break myapp.nim:42</code>, <code>run</code>, <code>bt</code>, <code>frame 2</code>, <code>p myvar</code>, <code>info locals</code> behave as on C; because Nim compiles to C, frame names are mangled unless you use <code>nim-gdb</code> or <code>--listFullPaths</code>. <code>nim c --expandMacro:name</code> and <code>--expandArc:procname</code> print what a macro or a destructor-instrumented proc expanded to, which is often the only way to understand generated code.</p>
-<p>A Nim traceback reads <code>Error: unhandled exception: &lt;message&gt; [DefectName]</code> followed by <code>Traceback (most recent call last):</code> and then one line per frame as <code>file.nim(line) procName</code>, where the innermost frame is the last line. The bracketed name is the classification: <code>IndexDefect</code>, <code>OverflowDefect</code>, <code>NilAccessDefect</code>, <code>FieldDefect</code>, <code>RangeDefect</code>, <code>DivByZeroDefect</code>. <code>SIGSEGV: Illegal storage access. (Attempt to read from nil?)</code> with no Nim frames means the crash happened inside C — usually a bad <code>cstring</code>, a stale <code>ptr</code>, or a <code>ref</code> freed by a cycle collector that thought it was unreachable.</p>
-<ul><li><code>nim check src/myapp.nim</code> type-checks without invoking the C compiler, so effect and type errors come back in a second instead of a full build.</li><li><code>--panics:off</code> keeps defects as catchable exceptions, so you can log the state before dying; <code>--panics:on</code> makes them fatal panics and buys smaller, faster code. Decide deliberately and run the tests in both modes.</li><li><code>--verbosity:3</code> prints the exact C compiler command line; the fix for &quot;works here, fails in CI&quot; is usually a <code>--passC</code> flag that the C toolchain does not accept.</li><li><code>--nimcache:/tmp/nimcache-mine</code> plus reading the generated <code>.c</code> file answers questions about ownership, destructor placement and stack usage.</li><li><code>echo</code> and <code>debugEcho</code> for instrumentation, <code>assert</code> for invariants that must hold in debug builds, <code>doAssert</code> for ones that must hold in release too.</li><li><code>nim c --profiler:on --stackTrace:on</code> instruments every proc for call counts; use it to find the hot path before reaching for <code>perf</code>.</li><li><code>valgrind ./src/myapp</code> on a debug build catches the use-after-free that ORC&#x27;s cycle collector can mask in tests.</li><li>Run the failing test under <code>--mm:arc</code> and <code>--mm:orc</code>: a bug that only appears under one of them is a lifetime or cycle problem, not a logic problem.</li></ul>
+<p>Build with <code>nim c --debugger:native --stackTrace:on --lineTrace:on src/myapp.nim</code>, then <code>gdb ./src/myapp</code> or the <code>nim-gdb</code> wrapper, which loads <code>nim-gdb.py</code> and teaches gdb Nim types and string layout. In gdb, <code>break myapp.nim:42</code>, <code>run</code>, <code>bt</code>, <code>frame 2</code>, <code>p myvar</code> and <code>info locals</code> behave as on C; frame names are mangled unless you use the wrapper.</p>
+<p>A traceback reads:</p>
+<pre><code>Error: unhandled exception: index 5 not in 0 .. 4 [IndexDefect]
+Traceback (most recent call last)
+/scratch/work/src/myapp.nim(24) myapp
+/scratch/work/src/myapp.nim(31) main</code></pre>
+<p>The bracketed name is the classification: <code>IndexDefect</code>, <code>OverflowDefect</code>, <code>NilAccessDefect</code>, <code>FieldDefect</code>, <code>RangeDefect</code>, <code>DivByZeroDefect</code>, <code>AssertionDefect</code>. The innermost frame is the last line. <code>SIGSEGV: Illegal storage access. (Attempt to read from nil?)</code> with no Nim frames means the fault is inside generated C: a bad <code>cstring</code>, a stale <code>ptr</code>, or a <code>ref</code> freed by a cycle collector that judged it unreachable.</p>
+<ul><li><code>nim check src/myapp.nim</code> type-checks without invoking the C compiler, so effect and type errors come back in a second.</li><li><code>--nimcache:/tmp/nimcache-mine</code> plus reading the generated <code>.c</code> answers questions about ownership, destructor placement and stack usage.</li><li><code>--expandMacro:name</code> prints the AST a macro produced; <code>--expandArc:procName</code> (experimental, ARC/ORC only) shows where copies and destructor calls were inserted.</li><li>Run the failing test under <code>--mm:arc</code> and <code>--mm:orc</code>: a bug that appears under only one is a lifetime or cycle problem, not a logic problem.</li></ul>
 <p>Three tells that identify the usual culprit:</p>
-<ul><li>A <code>SIGSEGV</code> whose backtrace has no Nim frames at all, or sits inside a <code>=destroy</code>/<code>=copy</code> hook, is a lifetime bug: a <code>ref</code> shared across threads without atomic ARC, a <code>cstring</code> outliving its <code>string</code>, or a pointer taken before a <code>seq</code> grew.</li><li>A <code>Defect</code> traceback whose last Nim frame is your line but whose message is about an index or overflow means the value was wrong before that line — look for the missing <code>len</code> check or the arithmetic that came from an untrusted field, not at the failing expression.</li><li>A hang with no CPU use, in a program using <code>asyncdispatch</code>, is a blocking call inside the event loop: the tell is that every log line stops at the same <code>await</code>, and <code>--threads:on</code> code runs fine.</li></ul>
+<ul><li>A <code>SIGSEGV</code> whose backtrace has no Nim frames, or sits inside a <code>=destroy</code>/<code>=copy</code> hook, is a lifetime bug: a <code>ref</code> shared across threads without atomic ARC, a <code>cstring</code> outliving its <code>string</code>, or a pointer taken before a <code>seq</code> grew.</li><li>A <code>Defect</code> traceback whose last Nim frame is your line but whose message is about an index or overflow means the value was already wrong before that line: look for the missing <code>len</code> check or the arithmetic from an untrusted field, not at the failing expression.</li><li>A hang with no CPU use in an <code>asyncdispatch</code> program is a blocking call inside the event loop: every log line stops at the same <code>await</code>, while <code>--threads:on</code> code runs fine.</li></ul>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>type mismatch: got &lt;int, string&gt; but expected one of: ...</code></td><td>no overload matches the argument types</td><td>read the candidate list; usually one argument needs an explicit conversion</td></tr><tr><td><code>Error: expression &#x27;x&#x27; has no type</code></td><td>the symbol is uninitialised, misspelled, or a <code>template</code> that produced nothing</td><td>check the declaration and the import</td></tr><tr><td><code>Error: undeclared identifier: &#x27;foo&#x27;</code></td><td>missing import, wrong module path, or a name mangled by style insensitivity</td><td><code>import std/foo</code>, or check the spelling against the declaration</td></tr><tr><td><code>Error: redefinition of &#x27;foo&#x27;</code></td><td>two symbols differ only by case or underscore</td><td>rename one; Nim treats them as identical</td></tr><tr><td><code>Error: &#x27;p&#x27; can raise an exception</code></td><td>a <code>raises: []</code> boundary calls something that throws</td><td>widen the effect set, or catch and convert the error</td></tr><tr><td><code>Error: cannot prove that &#x27;x&#x27; is not nil</code></td><td>the compiler needs an explicit nil check before the deref</td><td>add <code>if x != nil:</code> or restructure with <code>Option[T]</code></td></tr><tr><td><code>Error: undeclared field: &#x27;x&#x27;</code></td><td>field missing on the object, or the branch of a case object is wrong</td><td>check the type definition and the discriminator</td></tr><tr><td><code>Error: generic instantiation too nested</code></td><td>recursive generic expansion blew up</td><td>add a <code>static</code> base case or reduce the type recursion</td></tr><tr><td><code>Error: execution of an external program failed: &#x27;gcc ...&#x27;</code></td><td>the C compiler rejected the generated code</td><td>read the C error above it; usually <code>--passC</code> flags, a <code>{.emit.}</code> block, or a header mismatch</td></tr><tr><td><code>SIGSEGV: Illegal storage access. (Attempt to read from nil?)</code></td><td>null <code>ref</code>, or a bad pointer at the C boundary</td><td>rebuild with <code>--debugger:native</code> and get a backtrace</td></tr><tr><td><code>Error: unhandled exception: index 5 not in 0 .. 4 [IndexDefect]</code></td><td>runtime index past the container length</td><td>guard with <code>s.len</code>, or iterate with <code>for</code></td></tr><tr><td><code>Error: unhandled exception: over- or underflow [OverflowDefect]</code></td><td>checked arithmetic exceeded the type&#x27;s range</td><td>widen to <code>int64</code>, or use <code>+%</code> where wrap is intended</td></tr><tr><td><code>Error: unhandled exception: attempt to read from nil [NilAccessDefect]</code></td><td>a nil <code>ref</code> was dereferenced with panics off</td><td>same as the SIGSEGV case: find who returned the nil</td></tr><tr><td><code>Error: cannot open file: &#x27;x.nim&#x27;</code></td><td>wrong <code>--path</code>, wrong working directory, or a missing <code>--nimcache</code> dir</td><td>run from the project root, or add <code>--path:src</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>type mismatch: got &lt;int, string&gt; but expected one of: ...</code></td><td>no overload matches the argument types</td><td>read the candidate list; usually one argument needs an explicit conversion</td></tr><tr><td><code>Error: expression &#x27;x&#x27; has no type</code></td><td>the symbol is uninitialised, misspelled, or a template produced nothing</td><td>check the declaration and the import</td></tr><tr><td><code>Error: undeclared identifier: &#x27;foo&#x27;</code></td><td>missing import, wrong module path, or a name mangled by style insensitivity</td><td><code>import std/foo</code>, or check the spelling against the declaration</td></tr><tr><td><code>Error: redefinition of &#x27;foo&#x27;</code></td><td>two symbols differ only by case or underscore</td><td>rename one; Nim treats them as identical</td></tr><tr><td><code>Error: &#x27;p&#x27; can raise an exception</code></td><td>a <code>raises: []</code> boundary calls something that throws</td><td>widen the effect set, or catch and convert</td></tr><tr><td><code>Error: cannot prove that &#x27;x&#x27; is not nil</code></td><td>the compiler needs an explicit nil check before the deref</td><td>add <code>if x != nil:</code> or restructure with <code>Option[T]</code></td></tr><tr><td><code>Error: undeclared field: &#x27;x&#x27;</code></td><td>field missing on the object, or the case-object branch is wrong</td><td>check the type definition and the discriminator</td></tr><tr><td><code>Error: execution of an external program failed: &#x27;gcc ...&#x27;</code></td><td>the C compiler rejected the generated code</td><td>read the C error above it; usually <code>--passC</code> flags, an <code>{.emit.}</code> block, or a header mismatch</td></tr><tr><td><code>Error: unhandled exception: index 5 not in 0 .. 4 [IndexDefect]</code></td><td>runtime index past the container length</td><td>guard with <code>s.len</code>, or iterate with <code>for</code></td></tr><tr><td><code>Error: unhandled exception: over- or underflow [OverflowDefect]</code></td><td>checked arithmetic exceeded the type&#x27;s range</td><td>widen to <code>int64</code>, or use <code>+%</code> where wrap is intended</td></tr><tr><td><code>Error: unhandled exception: attempt to read from nil [NilAccessDefect]</code></td><td>a nil <code>ref</code> was dereferenced with panics off</td><td>find who returned the nil</td></tr><tr><td><code>Error: unhandled exception: invalid field: &#x27;x&#x27; [FieldDefect]</code></td><td>case-object field read from the wrong branch</td><td><code>case</code> on the discriminator first</td></tr></tbody></table></div>
 <h2 id="performance">Performance</h2>
-<p>The cost is usually in allocation traffic from <code>seq</code>/<code>string</code> growth, in debug builds that were never switched to release, and in code that is still doing reference counting on values it copies. Measure with <code>--profiler:on --stackTrace:on</code> for call counts, then <code>perf record -g</code> on a <code>-d:release --opt:speed</code> binary for real samples; compare against <code>-d:danger</code> to see what the runtime checks cost. Always benchmark the same memory model you ship.</p>
-<ol><li>Build with <code>-d:release --opt:speed</code> before believing any number: a debug build with checks on is often several times slower and says nothing about production.</li><li>Reserve before filling: <code>newSeqOfCap</code>, <code>setLen</code> then index assignment, <code>result = newString(n)</code> instead of repeated <code>add</code>. Growth inside a loop is the number-one cost.</li><li>Stop copying: <code>openArray</code> for reads, <code>sink</code> for consumed parameters, and <code>mitems</code>/index loops instead of <code>for x in s</code> when the element is a large object.</li><li>Cut reference counting where it is measurable: <code>--mm:arc</code> removes the cycle collector, and <code>{.cursor.}</code> or plain <code>ptr</code> in a proven-internal structure removes the inc/dec pairs entirely.</li><li>Fix the layout: <code>array[N, T]</code> and packed value objects instead of <code>seq[ref object]</code>; <code>sizeof</code> your hot types and reorder fields so the hot ones share a cache line.</li><li>Parallelise with the right primitive: <code>std/tasks</code> or <code>taskpools</code> for CPU work, <code>asyncdispatch</code> only for I/O, and <code>std/isolation</code> to move data between threads without locks.</li><li>Let the C compiler work: <code>--passC:&quot;-O3 -march=native&quot;</code> for a target-specific build, <code>-d:danger</code> to drop checks in code that is already validated, and <code>--opt:size</code> when binary size matters more than throughput.</li></ol>
-<p>The common waste of time is hand-rolling object pools or manual memory tricks to &quot;avoid the GC&quot; while the program is still compiled without <code>-d:release</code>, or while the profile shows the time in <code>memcpy</code> from <code>seq</code> growth. Nim has no tracing GC to avoid under ARC/ORC; fix the copies and the growth first, and re-measure before touching the memory model.</p>
+<p>Cost lives in allocation traffic from <code>seq</code>/<code>string</code> growth, in debug builds never switched to release, and in code still reference-counting values it copies. Measure with <code>--profiler:on --stackTrace:on</code> for call counts, then <code>perf record -g</code> on a <code>-d:release --opt:speed</code> binary for real samples, and compare against <code>-d:danger</code> to see what the runtime checks cost. Benchmark the memory model you ship.</p>
+<ol><li>Build with <code>-d:release --opt:speed</code> before believing any number. A debug build with checks on is often several times slower and says nothing about production.</li><li>Reserve before filling: <code>newSeqOfCap</code>, <code>setLen</code> then index assignment, <code>newString(n)</code> instead of repeated <code>add</code>. Growth inside a loop is the number-one cost.</li><li>Stop copying: <code>openArray</code> for reads, <code>sink</code> for consumed parameters, <code>mitems</code> or index loops for large elements.</li><li>Cut reference counting where it is measurable: <code>--mm:arc</code> removes the cycle collector, <code>{.cursor.}</code> or a plain <code>ptr</code> in a proven-internal structure removes inc/dec pairs.</li><li>Fix the layout: <code>array[N, T]</code> and packed value objects instead of <code>seq[ref object]</code>; <code>sizeof</code> the hot types and reorder fields so hot ones share a cache line.</li><li>Parallelise with the right primitive: <code>std/tasks</code> or <code>taskpools</code> for CPU work, <code>asyncdispatch</code> only for I/O, <code>std/isolation</code> to move data without locks. Let the C compiler work: <code>--passC:&quot;-O3 -march=native&quot;</code> for a target-specific build, <code>-d:danger</code> in code already validated, <code>--opt:size</code> when size matters more than throughput.</li><li>On 2.4, try <code>--strings:sso</code> for allocation-heavy string code, and treat <code>--ic:on</code> as a build-time feature: the release notes measure the Nim compiler at 31s cold with <code>--ic:off</code> and 25s with <code>--ic:on</code> on 16 physical cores.</li></ol>
+<p>The common waste of time is hand-rolled pools and manual memory tricks to &quot;avoid the GC&quot; while the program is still built without <code>-d:release</code>, or while the profile shows the time in <code>memcpy</code> from <code>seq</code> growth. Under ARC/ORC there is no tracing GC to avoid.</p>
+<h2 id="memory-management-in-practice">Memory management in practice</h2>
+<p>The hooks are the whole model. For a type <code>T</code> the compiler calls up to six type-bound operators, statically bound and usually inlined, never virtual.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Hook</th><th>Called when</th><th>What it must do</th></tr></thead><tbody><tr><td><code>=destroy(x: T)</code></td><td>the value goes out of scope or is overwritten</td><td>free owned resources, leave <code>x</code> safe for <code>=wasMoved</code></td></tr><tr><td><code>=wasMoved(x: var T)</code></td><td>after a move, before reuse</td><td>set <code>x</code> to its default so <code>=destroy</code> does not double-free</td></tr><tr><td><code>=copy(a: var T; b: T)</code></td><td>a copy the compiler cannot elide</td><td>destroy <code>a</code>, deep-copy <code>b</code>, handle self-assignment first</td></tr><tr><td><code>=sink(a: var T; b: T)</code></td><td>move assignment</td><td>steal <code>b</code>&#x27;s resources; <code>b</code> is dead afterwards</td></tr><tr><td><code>=dup(a: T): T</code></td><td>a copy needed as a value</td><td>an optimised <code>=wasMoved</code> plus <code>=copy</code>; implement it whenever you override <code>=copy</code></td></tr><tr><td><code>=trace(x: var T; env: pointer)</code></td><td>ORC/YRC cycle collection</td><td>trace every <code>ref</code>/<code>seq</code>/<code>string</code> field so cycles are found</td></tr></tbody></table></div>
+<p>Two rules keep this sane. If you define any of them, define the whole set your type needs: a custom <code>=copy</code> without <code>=dup</code> produces extra copies or a double free. And do not mix a custom <code>=destroy</code> with fields the compiler already manages; let it generate the hooks from the field types unless you own a raw pointer.</p>
+<p><code>system.move(x)</code> forces a move and resets the source; <code>system.ensureMove(x)</code> is an annotation that fails to compile if the compiler cannot prove the move is safe. Use it where you believe no copy happens, and the belief becomes a checked fact:</p>
+<pre><code>proc take(buffer: sink string) =
+  let owned = ensureMove buffer       # compile error if this would copy
+  echo owned.len</code></pre>
+<h2 id="testing-and-ci">Testing and CI</h2>
+<p><code>std/unittest</code> is the in-language option and needs no dependency:</p>
+<pre><code>import std/unittest
+import mypkg/wordcount
+
+suite &quot;wordCounts&quot;:
+  test &quot;counts case-insensitively&quot;:
+    let c = wordCounts(&quot;The the THE&quot;)
+    check c[&quot;the&quot;] == 3
+
+  test &quot;punctuation is stripped at the edges&quot;:
+    check wordCounts(&quot;end. end,&quot;)[&quot;end&quot;] == 2
+
+  test &quot;empty input yields an empty table&quot;:
+    check wordCounts(&quot;&quot;).len == 0</code></pre>
+<p>Run it as <code>nim c -r tests/twordcount.nim</code>. <code>nimble test</code> compiles and runs every <code>tests/t*.nim</code> when the <code>.nimble</code> has no custom <code>test</code> task, and exit status is non-zero on failure, which is all CI needs.</p>
+<p>A <code>.nimble</code> with an explicit task, because the default is too implicit for a release gate:</p>
+<pre><code>version  = &quot;0.3.0&quot;
+srcDir   = &quot;src&quot;
+bin      = @[&quot;wordcount&quot;]
+requires = @[&quot;cligen &gt;= 1.6.0&quot;]
+
+task test, &quot;run the suite in debug, release and danger&quot;:
+  for flags in [&quot;&quot;, &quot;-d:release&quot;, &quot;-d:danger&quot;]:
+    exec &quot;nim c -r --mm:orc --hints:off &quot; &amp; flags &amp; &quot; tests/twordcount.nim&quot;</code></pre>
+<p>The CI checklist that catches Nim-specific failures: build with <code>--styleCheck:error</code>; run <code>nim check</code> on every module; run the suite in debug and in <code>-d:release</code>; run at least one test binary under <code>--mm:arc</code> as well as ORC; keep <code>--overflowChecks:on</code> in the test build; and pin the compiler version in the CI image, because a defect that only appears on one patch release (the <code>lent</code> regression fixed in 2.4.4, for example) is otherwise indistinguishable from your own bug.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>C is the native interface, and importing a function is a pragma rather than a binding file:</p>
+<pre><code>{.push header: &quot;&lt;math.h&gt;&quot;.}
+proc sqrt(x: cdouble): cdouble {.importc, cdecl.}
+{.pop.}
+
+proc strlen(s: cstring): csize_t {.importc, header: &quot;&lt;string.h&gt;&quot;, cdecl.}
+let n = strlen(&quot;hello&quot;)            # 5</code></pre>
+<p><code>{.header.}</code> avoids declaring the prototype in generated C, which is what you want for a system header. <code>{.cdecl.}</code> is the calling convention and is required on Windows (<code>{.stdcall.}</code> and <code>{.thiscall.}</code> exist for the others), <code>{.varargs.}</code> for printf-shaped functions, <code>{.incompleteStruct.}</code> for an opaque C struct, <code>{.bycopy.}</code>/<code>{.byref.}</code> for struct passing rules, <code>{.nodecl.}</code> when you provide the implementation yourself.</p>
+<p>Declaring a struct C owns (<code>{.importc: &quot;struct timespec&quot;, header: &quot;&lt;time.h&gt;&quot;, bycopy.}</code> on an <code>object</code> whose fields mirror the C layout) and exporting Nim back to C:</p>
+<pre><code>proc add*(a, b: cint): cint {.exportc, dynlib.} = a + b
+
+# a callback C will call: keep the Nim closure referenced yourself
+var on_event*: proc (code: cint) {.cdecl.}</code></pre>
+<p>Three rules prevent nearly every FFI crash. A <code>cstring</code> borrowed from a Nim <code>string</code> is valid only while that <code>string</code> is alive and unmoved, so if C stores the pointer, allocate with <code>alloc0</code> and free it yourself. Never let a Nim exception unwind into C: catch at the boundary and return an error code. A <code>{.cdecl.}</code> callback that captures a closure needs the closure kept referenced from Nim, or it is freed while C holds the pointer.</p>
+<p>Objective-C is available through <code>nim objc</code>, C++ through <code>nim cpp</code> with <code>{.importcpp.}</code> and <code>{.header.}</code>, and raw glue through emit and linker pragmas:</p>
+<pre><code>{.emit: &quot;&quot;&quot;/* C or C++ injected verbatim into the generated source */&quot;&quot;&quot;.}
+{.compile: &quot;vendor/fastpath.c&quot;.}      # compiled and linked into the build
+{.passC: &quot;-Ivendor/include&quot;.}
+{.passL: &quot;-Lvendor/lib -lfastpath&quot;.}</code></pre>
+<p><code>{.emit.}</code> is the escape hatch and the thing most likely to break when codegen changes: keep emitted blocks small, behind a proc, and test them on the compiler version you ship.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<p>Nim scales down beautifully and out with friction. The specific pains, in the order teams hit them:</p>
+<ul><li>Compile times grow with generic instantiation and macro expansion, not with line count, so a macro-heavy codebase can take minutes. <code>--ic:on</code> (2.4) parallelises this across processes, but macros using global <code>.compileTime</code> variables need patching first.</li><li>The ecosystem is small. HTTP is Jester or Prologue, ORM is <code>norm</code>, async Postgres is <code>asyncpg</code>, UI is <code>nimx</code> or Karax, each maintained by one or two people, so budget for reading the source.</li><li>Binary size and startup are excellent, which is why embedded, CLI and edge deployments fit best: a <code>-d:release --opt:size</code> hello-world is tens of kilobytes.</li></ul>
 <h2 id="security">Security</h2>
-<ul><li>SQL built by string interpolation is the classic Nim web breach. Use the <code>sql</code> string literal with bound parameters (<code>db.exec(sql&quot;SELECT ... WHERE id = ?&quot;, id)</code>), and never interpolate a table or column name — whitelist it.</li><li><code>osproc</code> with a shell string, or <code>poEvalCommand</code>, is command injection. Use <code>startProcess</code> with an explicit argument sequence, and never pass user input through a shell.</li><li>Rendering user data into HTML with <code>%</code> formatting or string concatenation is XSS. Use a template engine that escapes by context, and treat <code>htmlgen</code> output built from raw input as unsafe.</li><li>Path traversal: <code>readFile(base / userPath)</code> lets <code>../</code> escape. Normalise with <code>std/paths</code>, reject absolute paths and <code>..</code>, and check the resolved prefix before opening.</li><li><code>std/random</code> (seeded by <code>randomize()</code>) is a PRNG, not a CSPRNG. Tokens, session ids and nonces come from <code>std/sysrand</code>, which reads the OS entropy source.</li><li><code>-d:danger</code> or <code>{.push checks:off.}</code> shipped to production removes bounds and overflow checks on data that may be hostile. Keep checks on at the parse boundary and scope any disabling to proven-internal loops.</li><li>TLS verification turned off (<code>CVerifyNone</code> in an <code>SslContext</code>, or an unverified <code>HttpClient</code>) accepts any certificate. Use <code>CVerifyPeer</code>, and pin a CA bundle rather than disabling verification to make a test pass.</li><li>A <code>cstring</code> from a temporary <code>string</code> handed to C that stores the pointer is a use-after-free that reads as a data leak or a crash. Keep the owner alive for as long as the C side holds the pointer, or copy into a buffer you own.</li></ul>
+<ul><li>SQL built by interpolation is the classic Nim web breach. Use the <code>sql</code> literal with bound parameters (<code>db.exec(sql&quot;SELECT ... WHERE id = ?&quot;, id)</code>) and whitelist any table or column name.</li><li><code>osproc</code> with a shell string, or <code>poEvalCommand</code>, is command injection. Use <code>startProcess</code> with an explicit argument sequence and <code>poUsePath</code>, and never pass user input through a shell.</li><li>Path traversal: <code>readFile(base / userPath)</code> lets <code>../</code> escape. Normalise with <code>std/paths</code>, reject absolute paths and <code>..</code>, and check the resolved prefix before opening.</li><li><code>std/random</code> after <code>randomize()</code> is a PRNG, not a CSPRNG. Tokens and nonces come from <code>std/sysrand</code>. Rendering user data into HTML with <code>%</code> or concatenation is XSS: use a template engine that escapes by context.</li><li><code>-d:danger</code> or <code>{.push checks:off.}</code> in production removes bounds and overflow checks on data that may be hostile. Keep checks on at the parse boundary and scope any disabling to proven-internal loops.</li><li>TLS verification off (<code>CVerifyNone</code> in an <code>SslContext</code>, or an unverified <code>HttpClient</code>) accepts any certificate. Use <code>CVerifyPeer</code> and pin a CA bundle instead of disabling verification to make a test pass.</li><li>A <code>cstring</code> from a temporary <code>string</code> handed to C that stores the pointer is a use-after-free that reads as a data leak or a crash. Keep the owner alive as long as C holds the pointer, or copy into a buffer you own.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
-<ol><li>Every <code>ref object</code> dereference is guarded, or the type was changed to a value <code>object</code> / <code>Option[T]</code>.</li><li><code>raises</code> sets are honest; no <code>except CatchableError: discard</code> without logging and a comment.</li><li>Arithmetic on external input cannot overflow silently; tests run with <code>--overflowChecks:on</code>.</li><li>No two identifiers that differ only in case or underscores; <code>--styleCheck:error</code> is clean.</li><li><code>nim check</code> and <code>nimpretty</code> are clean, and no <code>--gc:</code> flags remain in the build config.</li><li>Containers are reserved before fill loops; no <code>seq</code> copy inside a hot loop.</li><li><code>string</code> values converted to <code>cstring</code> outlive the C call, and no <code>addr s[i]</code> survives a mutation of <code>s</code>.</li><li>Threads share nothing mutable without locks, <code>std/isolation</code>, or <code>--mm:atomicArc</code>/<code>--mm:yrc</code>.</li><li><code>asyncdispatch</code> code contains no blocking calls; CPU work is on a task pool.</li><li>Tests exist under <code>tests/</code>, are wired into the <code>.nimble</code> <code>test</code> task, and pass in <code>-d:release</code> as well as debug.</li><li>No SQL, shell or HTML string built from user input; parameters and escaping are used instead.</li><li>Exported procs have doc comments, and <code>nim doc --project</code> builds without warnings.</li></ol>
+<ol><li>Every <code>ref object</code> dereference is guarded, or the type was changed to a value <code>object</code> / <code>Option[T]</code>.</li><li><code>raises</code> sets are honest; no <code>except CatchableError: discard</code> without logging and a comment.</li><li>Arithmetic on external input cannot overflow silently; tests run with <code>--overflowChecks:on</code>, and <code>--styleCheck:error</code> is clean.</li><li><code>nim check</code> and <code>nimpretty</code> are clean, and no <code>--gc:</code> flags remain in the build config.</li><li>Containers are reserved before fill loops; no <code>seq</code> copy inside a hot loop.</li><li><code>string</code> values converted to <code>cstring</code> outlive the C call, and no <code>addr s[i]</code> survives a mutation of <code>s</code>.</li><li>Threads share nothing mutable without locks, <code>std/isolation</code>, or <code>--mm:atomicArc</code>/<code>--mm:yrc</code>.</li><li><code>asyncdispatch</code> code contains no blocking calls; CPU work is on a task pool.</li><li>Tests exist under <code>tests/</code>, are wired into the <code>.nimble</code> <code>test</code> task, and pass in <code>-d:release</code> as well as debug.</li><li>No SQL, shell or HTML string built from user input; parameters and escaping are used instead.</li><li>Exported procs have doc comments, and <code>nim doc --project</code> builds without warnings.</li><li>Any custom lifetime hook set is complete (<code>=destroy</code>, <code>=wasMoved</code>, <code>=copy</code>, <code>=sink</code>, <code>=dup</code>) and covered by a test that copies, moves and drops the value. The compiler version is pinned in CI and the memory model the release build uses is the one the benchmarks used.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
-<p>These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.</p>
-<ul><li><a href="https://nim-lang.org/docs/">https://nim-lang.org/docs/</a></li></ul></div>
-  <aside class="toc"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<ul><li><a href="https://nim-lang.org/docs/manual.html">Nim Manual</a></li><li><a href="https://nim-lang.org/docs/nimc.html">Nim Compiler User Guide</a></li><li><a href="https://nim-lang.org/docs/destructors.html">Nim Destructors and Move Semantics</a></li><li><a href="https://nim-lang.org/docs/manual_experimental.html">Nim Experimental Features</a></li><li><a href="https://nim-lang.org/docs/nimscript.html">NimScript Reference</a></li><li><a href="https://nim-lang.org/blog.html">Nim Blog and Release Announcements</a></li><li><a href="https://github.com/nim-lang/Nim/releases">Nim Releases on GitHub</a></li><li><a href="https://nim-lang.org/install.html">Nim Install and Version Archive</a></li></ul></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#memory-management-in-practice">Memory management in practice</a><a href="#testing-and-ci">Testing and CI</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
-<section class="wrap block"><nav class="pager"><a class="prev" href="mojo.html">← Mojo</a><a class="next" href="objective-c.html">Objective-C →</a></nav></section>
+<section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="mojo.html">← Mojo</a><a class="next" href="objective-c.html">Objective-C →</a></nav></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.10.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
     <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
     <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
   </div>
 </div>

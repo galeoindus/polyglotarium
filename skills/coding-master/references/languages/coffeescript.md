@@ -4,18 +4,116 @@
 
 | Fact | Value |
 |---|---|
-| Paradigm / type system | Multi-paradigm (functional and prototype/class-based) on top of JavaScript; dynamically typed, no type checker anywhere in the toolchain |
-| Runtime or VM | None of its own — it compiles to JavaScript and runs on V8, SpiderMonkey or any browser engine; the compiled JS is the program |
-| Package and build tool | npm for packages; `coffee -c` for compilation, wired into npm scripts or a bundler (`coffee-loader` for webpack, `coffeeify` for browserify) |
-| Test runner | Mocha with `--require coffeescript/register`; anything else needs a transform or a compile step first |
-| Linter | `coffeelint` (CLI, `coffeelint.json`), plus ESLint on the compiled JavaScript |
-| Formatter | None in practice — no Prettier parser; `coffeelint` rules and indentation convention stand in |
-| Debugger | Node inspector with source maps: `coffee --nodejs --inspect-brk`, or `node --inspect-brk` on the compiled JS |
-| Profiler | Node's own — `node --cpu-prof` / `--prof` on the compiled output; CoffeeScript adds no profiler |
+| Paradigm / type system | Multi-paradigm (functional, prototype/class-based) over JavaScript; dynamically typed, and no type checker exists anywhere in the toolchain |
+| Runtime or VM | None of its own. It compiles to JavaScript and runs on V8, SpiderMonkey, JavaScriptCore or any browser engine; the compiled JS *is* the program |
+| Package and build tool | npm for packages; `coffee -c` for compilation, driven from npm scripts or a bundler (`coffee-loader` for webpack, `coffeeify` for browserify, Sprockets for the Rails asset pipeline) |
+| Test runner | Mocha with `--require coffeescript/register`; anything else needs a register hook or a compile step first |
+| Linter | `coffeelint` (CLI, `coffeelint.json`), plus ESLint run over the *compiled* JavaScript for the checks coffeelint cannot do |
+| Formatter | None. No Prettier parser ships for `.coffee`; `coffeelint` rules plus a 2-space indentation convention stand in |
+| Debugger | Node inspector with source maps: `coffee --nodejs --inspect-brk`, or `node --inspect-brk` on the compiled JS, then `chrome://inspect` |
+| Profiler | Node's own: `node --cpu-prof`, or `--prof` plus `--prof-process`, run against the compiled output |
+| Release cadence | Irregular and maintenance-only; 2.7.0 (2022) was the last release at the time of writing — check the current release before pinning |
+| Where it is used | Legacy Node services, Ember/Backbone-era front ends, Rails asset pipelines from the Sprockets era, Cakefiles and build scripts, and the Atom editor codebase |
+| First release | 2009 (Jeremy Ashkenas); 1.0 in December 2010; 2.0 in September 2017 |
+| Null / absence model | `null` and `undefined` are both live, and `?` is the only operator that distinguishes them from other falsy values |
+| File extensions | `.coffee` for source, `.litcoffee` or `.coffee.md` for Literate CoffeeScript, `.js` for output |
 
 ## Snapshot
 
-CoffeeScript is dynamically typed and the compiler checks syntax only: a misspelled variable in an assignment silently creates a new one, and the mistake surfaces as `undefined` three functions later. Every `=`-assigned name is hoisted to the top of its enclosing function scope, which is JavaScript's `var` model dressed up, so a name declared inside an `if` is visible outside it. Memory and concurrency are entirely the host's: garbage-collected objects, closures that keep their captured scope alive, and a single-threaded event loop — CoffeeScript 2 emits `async`/`await` into the generated JavaScript, so concurrency is whatever Node or the browser gives you and nothing more. `coffee` either runs a `.coffee` file directly through its require hook or compiles it to `.js` with `-c`; production normally ships the compiled output, optionally passed through Babel with `--transpile`. Version 2 compiles to modern JavaScript (real `class`, arrow functions, destructuring) while 1.x generated ES5 with helper functions; today the language is maintenance-mode code — older Node services, Ember/Backbone-era front-ends, build scripts and Cakefiles — and new work almost always goes to modern JavaScript or TypeScript.
+CoffeeScript is a small language that compiles to JavaScript. Every claim about its behaviour is really a claim about the JavaScript it emits, so the two things worth keeping in your head are the emitted shape and the fact that nothing in the pipeline checks types.
+
+The compiler checks syntax and nothing else. A misspelled name on the left of `=` silently creates a new variable; the mistake surfaces as `undefined` three functions later, or as a `ReferenceError` if the typo was on the right. Every assigned name is hoisted to the top of its enclosing function — CoffeeScript 2 still emits `var`, not `let`/`const` — so a name first assigned inside an `if` is visible outside it, and closures created in a loop share one binding. That last one is the most common CoffeeScript bug in code older than about 2016, and `do (x) ->` is the whole fix.
+
+Memory and concurrency belong to the host. Objects are garbage collected by V8 or SpiderMonkey, closures keep their captured scope alive, and execution is a single-threaded event loop. CoffeeScript 2 emits `async`/`await` into the generated JavaScript, so concurrency is exactly what Node or the browser offers: promises, timers, I/O callbacks, and worker threads if you ask for them explicitly.
+
+You run a `.coffee` file directly through the register hook (`coffee file.coffee`) or compile it to `.js` with `-c`. Production normally ships compiled output, optionally passed through Babel with `--transpile` for an older target. CoffeeScript 2 emits modern JavaScript — real `class`, arrow functions, destructuring, `async` — while 1.x emitted ES5 with `__indexOf` and `__extends` helpers at the top of every file. That difference is why the npm package was renamed from `coffee-script` to `coffeescript` at 2.0, and why the register path changed with it.
+
+Treat the language as frozen. New work in this ecosystem goes to modern JavaScript or TypeScript; CoffeeScript's remaining value is reading and maintaining code that already exists, and migrating it out deliberately. The migration tool is `decaffeinate`, and it is good enough that a large CoffeeScript codebase is a solvable problem rather than a permanent tax.
+
+## History and versions
+
+- 2009: Jeremy Ashkenas publishes CoffeeScript as a Ruby-ish alternative to JavaScript's syntax. The initial pitch was "it's just JavaScript", and that has stayed true.
+- December 2010: 1.0. Classes, comprehensions, `->`, the existential operator — the language people recognise.
+- 1.6 (2013): source maps, which is what made the language debuggable at all.
+- 1.12.7 (2017): the last 1.x release, and the last version published under the npm name `coffee-script`. That package is now deprecated on npm and prints a warning on install.
+- September 2017: 2.0. New npm name `coffeescript`, ES2015+ output, `async`/`await`, real classes, destructuring, object spread. The compiler's own source moved to the new syntax.
+- 2.5.0 (2020): support for `import`/`export` statements, so a `.coffee` file can be an ES module rather than only a CommonJS one.
+- 2.7.0 (2022): the most recent release at the time of writing. Since then the repository has been quiet — check the release notes before assuming anything newer exists.
+
+Two version boundaries cause most of the confusion in the wild: `coffee-script/register` versus `coffeescript/register` (1.x versus 2.x path), and ES5 output versus ES2015+ output (which decides whether `--transpile` is needed for your Node version). Record both in any migration plan.
+
+## Language tour
+
+Everything is an expression. `if`, `switch`, `try` and loops all produce values, which is why implicit return works and why `x = if a then 1 else 2` is idiomatic.
+
+```coffee
+# assignment and interpolation — double quotes only
+name = 'world'
+greeting = "hello #{name}"
+literal = 'not #{interpolated}'
+
+# functions: -> is a plain function, => binds this
+double = (x) -> x * 2
+add = (a, b = 0) -> a + b
+
+# ranges: .. inclusive, ... exclusive
+small = [1..5]        # [1, 2, 3, 4, 5]
+count = [0...5]       # [0, 1, 2, 3, 4]
+
+# comprehensions with a filter
+evens = (n for n in small when n % 2 is 0)
+
+# destructuring, with defaults that apply to undefined only
+{title, body = '(empty)', tags = []} = post
+[first, rest...] = list
+
+# existential operator
+port = config.port ? 8080          # null or undefined -> 8080
+config.port ?= 8080                # assign only if null/undefined
+user?.address?.city                # short-circuits the whole chain
+
+# switch is an expression, does not fall through, and takes lists
+label = switch status
+  when 'ok', 'fine' then 'green'
+  when 'warn' then 'amber'
+  else 'red'
+
+# classes
+class Animal
+  constructor: (@name) ->
+  speak: -> "#{@name} makes a sound"
+  @create: (name) -> new Animal name     # static
+
+class Dog extends Animal
+  speak: -> "#{@name} barks"             # super() available
+
+  ^ \s* (\d{4}) - (\d{2}) \s* $
+///
+```
+
+Loops come in two spellings that are easy to confuse: `in` iterates values of an array, `of` iterates keys of an object.
+
+```coffee
+for item in list
+  handle item
+
+for item, index in list
+  handle index, item
+
+for key, value of config
+  handle key, value
+
+for own key, value of config       # adds the hasOwnProperty guard
+  handle key, value
+
+count = 0
+count += 1 while count < 10        # postfix form; `until` is the negation
+
+loop                               # while true
+  break if done()
+```
+
+Comments are `#` to end of line and `###` for a block that survives into the output. Note the asymmetry: `#` comments are stripped from the compiled JavaScript, `###` comments are emitted as `/* */`.
 
 ## Project structure
 
@@ -27,16 +125,20 @@ project/
     lib/                      " internal modules, imported with relative paths
       http-client.coffee
       parse-config.coffee
+      errors.coffee
   lib/                        " compiled .js output — generated, gitignored, never edited
   test/
     app-test.coffee           " Mocha specs; run through coffeescript/register
-  cakefile                    " optional Cakefile: tasks, run with `cake build`
+    fixtures/
+      config.json
+  Cakefile                    " optional task file, run with `cake build`
   coffeelint.json             " lint rules; generate with `coffeelint --makeconfig`
   package.json                " "main": "lib/index.js", build and test scripts
   .babelrc                    " only if you use --transpile; preset-env config
+  .gitignore                  " lib/ and node_modules/
 ```
 
-Two misplacements that cost real time: editing a file in `lib/` (it is compiled output and the next build overwrites it — the source is in `src/`), and committing compiled JavaScript next to the source so the two drift apart and the deployed code no longer matches the repository. Keep one rule: `src/` is hand-written, `lib/` is generated and gitignored, and `package.json` points at `lib/`.
+Two misplacements cost real time. Editing a file in `lib/` — it is compiled output, and the next build overwrites it, while the source sits in `src/` unchanged. And committing compiled JavaScript next to the source so the two drift apart and the deployed code no longer matches the repository. Keep one rule: `src/` is hand-written, `lib/` is generated and gitignored, `package.json` points at `lib/`.
 
 ## Toolchain
 
@@ -46,16 +148,20 @@ npm install --global coffeescript        # provides the `coffee` command
 npm install --save-dev coffeescript      # project-local, use npx coffee
 
 # Run and compile
-coffee src/app.coffee                    # run directly through the require hook
+coffee src/app.coffee                    # run directly through the register hook
 coffee -c -o lib src                     # compile the whole tree into lib/
 coffee -c -m -o lib src                  # same, with .js.map files and sourceMappingURL
+coffee -M -c -o lib src                  # inline map instead of a sidecar .js.map
 coffee -w -c -m -o lib src               # watch and recompile
 coffee -p src/app.coffee                 # print the generated JavaScript to stdout
-coffee -b -c -o lib src                  # no top-level IIFE wrapper (libraries only)
+coffee -b -c -o lib src                  # no top-level IIFE wrapper (scripts only)
 coffee -e 'console.log n for n in [1..3]' # evaluate a snippet
 coffee -i                                # interactive REPL
+coffee -l doc.litcoffee                  # Literate CoffeeScript
+```
 
-# Transpile the modern output for older runtimes
+```bash
+# Transpile the modern output for an older runtime
 npm install --save-dev @babel/core @babel/preset-env
 echo '{ "presets": ["@babel/env"] }' > .babelrc
 coffee -c -t -M -o lib src
@@ -64,6 +170,7 @@ coffee -c -t -M -o lib src
 coffee --tokens src/app.coffee            # lexer stream
 coffee -n src/app.coffee                  # parse tree
 coffee --ast src/app.coffee               # AST
+coffee --help                             # the authoritative flag list for your version
 ```
 
 ```bash
@@ -88,11 +195,35 @@ node --prof lib/app.js && node --prof-process isolate-*.log
     "test": "mocha --require coffeescript/register 'test/**/*.coffee'",
     "lint": "coffeelint -f coffeelint.json src",
     "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "coffeescript": "^2.7.0",
+    "coffeelint": "^2.1.0",
+    "mocha": "^10.0.0"
   }
 }
 ```
 
-There is no type-check step, because there is no type system. The nearest substitute is to compile and then check the JavaScript: `coffee -c -o lib src && npx tsc --allowJs --checkJs --noEmit lib/*.js` will at least honour JSDoc annotations, and it is the only way to get a machine-checked signature in this stack.
+There is no type-check step, because there is no type system. The nearest substitute is to compile and then check the JavaScript: `coffee -c -o lib src && npx tsc --allowJs --checkJs --noEmit lib/*.js` will honour JSDoc annotations, and it is the only way to get a machine-checked signature in this stack. It is imperfect — the compiler's variable renaming and IIFE wrapping can confuse inference — but it catches the misspelled-property class of bug that nothing else will.
+
+A Cakefile is the in-repo task runner, and it is worth keeping in a legacy project because it is one file with no dependencies:
+
+```coffee
+# Cakefile
+{exec} = require 'child_process'
+
+task 'build', 'compile src into lib', ->
+  exec 'coffee -c -m -o lib src', (err, stdout, stderr) ->
+    throw err if err
+    console.log stdout
+
+task 'test', 'run the suite', ->
+  exec "mocha --require coffeescript/register 'test/**/*.coffee'", (err, stdout) ->
+    console.log stdout
+    process.exit 1 if err
+```
+
+Run `cake build`, or `cake` alone to list the tasks.
 
 ## Idioms that matter
 
@@ -107,7 +238,133 @@ There is no type-check step, because there is no type system. The nearest substi
 - Only double-quoted strings interpolate. `"#{name}"` works, `'#{name}'` is literal text — a bug that reads as a rendering problem.
 - Destructure with defaults (`{name = 'anon', id} = user`) instead of three `?` guards. Defaults apply for `undefined` only, not for `null`.
 - Reach for `class` and `super` rather than prototype surgery, but remember 2.x emits a real ES class: no `arguments` inside `=>`, and methods are non-enumerable.
-- Treat `--bare` as a deliberate decision. Without the IIFE wrapper every top-level name becomes a global, which is fine for a script and wrong for a library.
+
+## Common tasks, with code
+
+### Read, validate and default a config file
+
+This is the shape most small CoffeeScript modules take: a pure function per concern, a thin wrapper that touches the filesystem, and errors thrown with a message that names the offending field.
+
+```coffee
+# src/lib/parse-config.coffee
+fs = require 'fs'
+
+DEFAULTS =
+  host: '127.0.0.1'
+  port: 8080
+  workers: 1
+  logLevel: 'info'
+
+validate = (raw) ->
+  throw new Error 'config must be an object' unless typeof raw is 'object' and raw isnt null
+
+  config =
+    host:     raw.host ? DEFAULTS.host
+    port:     raw.port ? DEFAULTS.port
+    workers:  raw.workers ? DEFAULTS.workers
+    logLevel: raw.logLevel ? DEFAULTS.logLevel
+
+  unless typeof config.port is 'number' and 1 <= config.port <= 65535
+    throw new Error "port out of range: #{config.port}"
+  unless config.workers >= 1
+    throw new Error "workers must be >= 1, got #{config.workers}"
+  unless config.logLevel in ['debug', 'info', 'warn', 'error']
+    throw new Error "unknown logLevel: #{config.logLevel}"
+
+  config
+
+load = (path) ->
+  text = fs.readFileSync path, 'utf8'
+  try
+    validate JSON.parse text
+  catch err
+    throw new Error "invalid config at #{path}: #{err.message}"
+
+module.exports = {load, validate, DEFAULTS}
+```
+
+Note the chained comparison `1 <= config.port <= 65535`: CoffeeScript expands it to `1 <= port && port <= 65535` with the middle operand evaluated once. That is one of the few places where the syntax saves a real bug.
+
+### Fan out over URLs with `await`
+
+```coffee
+# src/lib/http-client.coffee
+https = require 'https'
+
+getJson = (url) ->
+  new Promise (resolve, reject) ->
+    https.get url, (res) ->
+      return reject new Error "HTTP #{res.statusCode} for #{url}" unless res.statusCode is 200
+      chunks = []
+      res.on 'data', (chunk) -> chunks.push chunk
+      res.on 'end', ->
+        try
+          resolve JSON.parse Buffer.concat(chunks).toString 'utf8'
+        catch err
+          reject new Error "bad JSON from #{url}: #{err.message}"
+    .on 'error', reject
+
+fetchAll = (urls) ->
+  results = []
+  for url in urls
+    results.push await getJson url
+  results
+
+module.exports = {getJson, fetchAll}
+```
+
+`fetchAll` written with `await` compiles to an `async` function in CoffeeScript 2; in a 1.x codebase the same shape needs `yield` inside a `coffee-script` generator wrapper, which is why 1.x async code is usually a pyramid of callbacks. The idiom to prefer in either version is one awaited call per loop iteration with a `try`/`catch` around the whole block, rather than a per-item catch that hides which item failed.
+
+## Testing and CI
+
+Mocha is the default because it needs only a register hook. `coffeescript/register` installs a `require` extension for `.coffee`, so the test files themselves can be CoffeeScript and `require '../src/lib/parse-config'` resolves the source directly — no build step before the tests.
+
+```coffee
+# test/parse-config-test.coffee
+assert = require 'assert'
+{validate} = require '../src/lib/parse-config'
+
+describe 'validate', ->
+  it 'applies defaults for missing keys', ->
+    config = validate {}
+    assert.equal config.host, '127.0.0.1'
+    assert.equal config.port, 8080
+
+  it 'keeps an explicit zero worker count from being defaulted', ->
+    assert.throws (-> validate {workers: 0}), /workers must be >= 1/
+
+  it 'rejects a port above the range', ->
+    assert.throws (-> validate {port: 70000}), /port out of range: 70000/
+
+  it 'rejects an unknown log level', ->
+    assert.throws (-> validate {logLevel: 'verbose'}), /unknown logLevel/
+```
+
+The second test is the one that matters: `workers: 0` is falsy, so a `raw.workers || DEFAULTS.workers` implementation would silently turn it into `1` and pass a test that only checked the default. Writing the failing case first is how you catch a `||` that should have been `?`.
+
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npx eslint lib
+```
+
+`npx eslint lib` is the closest thing to a type check the stack offers: ESLint's `no-undef`, `no-unused-vars` and `no-dupe-keys` run on real JavaScript with real scope analysis, and they catch the typo-in-an-assignment bug that coffeelint cannot see. Turn them on for the compiled output and treat failures as errors.
 
 ## Top defects
 
@@ -116,14 +373,12 @@ There is no type-check step, because there is no type system. The nearest substi
 | Implicit return leaking internals | an API response contains a helper object, or a function returns `undefined` where a value was expected | explicit `return` in every function whose value is used |
 | `->` where `=>` was needed | `this` is the global object or `undefined` inside the callback | `=>` for anything passed as a callback |
 | Loop closure capturing one variable | every handler sees the last item | wrap the body in `do (item) ->` |
-| Typo'd variable name in an assignment | no error; a new variable is created and the original stays `undefined` | `coffeelint` (`no_undefined_variables`) plus testing the compiled JS |
+| Typo'd variable name in an assignment | no error; a new variable is created and the original stays `undefined` | ESLint `no-undef` on the compiled JS; review the diff for new names |
 | `of` and `in` swapped | `for x of array` yields `"0"`, `"1"` instead of values | `for x in array` for values, `for k, v of object` for keys |
-| `?` used as if it were `||` | `0` and `''` survive where a default was intended | `||` for falsy fallback, `?` for null-only fallback |
-| Assignment inside a condition | `if x = getValue()` assigns and always passes | `if x is getValue()`; coffeelint's `no_implicit_braces`/`no_unnecessary_double_quotes` neighbours help, but check for `=` |
+| `?` used as if it were `\|\|` | `0` and `''` survive where a default was intended | `\|\|` for falsy fallback, `?` for null-only fallback |
+| Assignment inside a condition | `if x = getValue()` assigns and always passes | `if x is getValue()`; scan the diff for `=` in a condition |
 | Implicit object at the end of a call | the last two arguments collapse into one object | braces around the object literal |
-| Mutating an array inside its own comprehension | skipped elements, wrong length | build a new array, or iterate a copy |
 | `return` inside a comprehension used as a value | the compiler rejects it: "cannot use a pure statement in an expression" | assign inside the loop and return after it |
-| `switch` written with JavaScript fallthrough in mind | the second `when` never runs | one `when` per case; combine with commas only when the branches are identical |
 | Indentation that looks aligned but is not | "unexpected INDENT" or a block that belongs to the wrong statement | configure the editor to render whitespace; never mix tabs and spaces |
 | Destructuring default applied where `null` was passed | the field stays `null`, not the default | `{name} = user; name ?= 'anon'` |
 | Compiled output shipped without source maps | stack traces point at generated lines | `-m` in the build, and keep the `.js.map` next to the `.js` |
@@ -173,8 +428,6 @@ The three tells: a stack trace pointing into `lib/` with line numbers that do no
 | `Error: Cannot find module 'coffeescript/register'` | the register hook is missing, or the project is on CoffeeScript 1.x where the path is `coffee-script/register` | install `coffeescript` and match the path to the installed major version |
 | `SyntaxError: Invalid or unexpected token` on a `.coffee` file | Node parsed CoffeeScript as JavaScript | register the hook, or run the compiled file |
 | `SyntaxError: Cannot use import statement outside a module` | 2.x emitted ESM and the runtime is in CommonJS mode | set `"type": "module"`, or transpile with `--transpile` to the target |
-| `error: Line exceeds maximum allowed length` (coffeelint) | lint rule, not a compiler error | fix the line, or set the rule's level in `coffeelint.json` |
-| `Warning: ... is not defined` from coffeelint | an undefined variable was referenced | almost always a genuine typo — treat as an error |
 
 ## Performance
 
@@ -198,10 +451,44 @@ The optimisation that is usually a waste of time: rewriting CoffeeScript syntax 
 - String interpolation into `eval`, `Function`, or `child_process.exec`. Interpolation is so convenient in CoffeeScript that shell commands get built from request data. Fix: `execFile` with an argument array, never `exec` with a template string, and no `eval` on anything derived from input.
 - `--bare` builds exposing internals: without the IIFE, every top-level name is a global that any other script on the page can read or overwrite. Fix: compile libraries without `-b`, and never ship a bare build of code that holds state or secrets.
 - Prototype pollution through `for k, v of userObject` without `own`: the loop walks inherited keys, so a payload with a `__proto__` or `constructor` key can write into shared prototypes when you copy fields. Fix: `for own k, v of obj`, and build the target with `Object.create(null)` when it is a lookup map.
-- Regular expressions built by interpolating input into `///...///`: a crafted value becomes part of the pattern (unexpected matches) or triggers catastrophic backtracking (ReDoS). Fix: never interpolate into a pattern; validate the value first, or use `RegExp.escape`-style escaping.
+- Regular expressions built by interpolating input into `///...///`: a crafted value becomes part of the pattern (unexpected matches) or triggers catastrophic backtracking (ReDoS). Fix: never interpolate into a pattern; validate the value first, or escape it explicitly.
 - Secrets in the compiled output: `lib/*.js` is committed or shipped, and a key interpolated into a string at compile time ends up in the artefact. Fix: read secrets from the environment at runtime, and add `lib/` to `.gitignore`.
 - Source maps published to production with `-m`: the `.js.map` reproduces your original source, comments and all, for anyone who opens DevTools. Fix: ship maps only to an error tracker, or use `-M` with a private upload step, not public files.
-- `?.` masking a missing authorisation check: a safe-navigation chain silently skips the branch that was supposed to deny access. Fix: make the denial explicit (`throw` or `return forbidden`) rather than relying on a chain to short-circuit.
+
+## Ecosystem and libraries
+
+The language never had a large standard library because it does not need one — `require 'fs'` gives you Node's. What exists around the compiler:
+
+- `coffeescript` — the compiler itself, and the register hook. The only mandatory dependency.
+- `coffeelint` — the linter. Rules live in `coffeelint.json`; `max_line_length`, `indentation`, `no_implicit_braces`, `no_trailing_whitespace` and `space_operators` are the ones worth keeping strict.
+- `coffee-loader` (webpack) and `coffeeify` (browserify) — bundler integration, so a build pipeline can consume `.coffee` directly.
+- `decaffeinate` — converts CoffeeScript 1.x/2.x source into modern JavaScript. It is the migration path, and it handles the `->`/`=>` and implicit-return rewrites mechanically.
+- `bulk-decaffeinate` — runs `decaffeinate` over a tree with lint and test gates per file.
+- Sprockets (Rails) shipped a CoffeeScript compiler for years; `sprockets-rails` projects still carry `.coffee` assets in `app/assets/javascripts`.
+
+Editor support is the quiet reason legacy projects get migrated. VS Code and JetBrains both highlight CoffeeScript, but refactoring, go-to-definition across files and type information are weaker than for TypeScript, because there is no language server with a type model to back them.
+
+## Style and conventions
+
+The community style is small and consistent, and it is worth matching exactly in an existing codebase:
+
+- Two spaces per indent, never tabs. No semicolons. No trailing whitespace — coffeelint's `no_trailing_whitespace` is on by default and catches the stray-space-after-a-block bug.
+- `camelCase` for variables and functions, `PascalCase` for classes, `SCREAMING_SNAKE` for module-level constants. No leading underscore for privacy — use `@` instance variables and leave the rest to convention.
+- One blank line between functions, two between top-level sections. No blank line as the first line of a block (it ends the block in some compiler versions and produces a confusing `unexpected OUTDENT`).
+- Prefer early returns over nesting. `return cb err if err` at the top of a function is idiomatic CoffeeScript and reads better than an `if` wrapping the body.
+- `unless` for a single negation, `if not` when the negation is long enough that `unless` would be unclear. Never `unless ... else`.
+- Put `module.exports` at the bottom, and export a named object rather than reassigning `module.exports` repeatedly.
+
+## Where it hurts at scale
+
+The failure modes are structural, not stylistic, and they all trace back to the absence of a type model:
+
+- **Refactoring is textual.** Renaming a method means grepping, because no tool can tell a method call from a property read on a different object. In a 100k-line codebase this is where the time goes.
+- **The compiler is not a checker.** `coffee -c` succeeding means the file parses. Treat a green build as evidence of nothing.
+- **Tooling decay.** `coffeelint`'s last meaningful release predates modern ESLint; Prettier has no parser, so formatting is manual or nothing; editor language servers are thin. Every year the ecosystem gap widens.
+- **Hiring and onboarding.** New engineers read CoffeeScript as JavaScript with punctuation removed, and the two constructs that actually differ — implicit return and `this` binding — are exactly the ones that produce bugs. Budget review time for them.
+
+The honest migration plan, in order: add ESLint over the compiled output and treat its findings as errors; add `decaffeinate` file by file with tests as the gate; convert the leaf modules first (no dependents) so each step is small; and only then move to TypeScript, because doing both at once turns one risky change into two.
 
 ## Review checklist
 
@@ -215,11 +502,15 @@ The optimisation that is usually a waste of time: rewriting CoffeeScript syntax 
 8. `lib/` is generated and gitignored; `package.json` `main` points at compiled output; the build script regenerates it.
 9. Build produces source maps, and release does not publish them publicly.
 10. No interpolation into `eval`, `Function`, `exec`, or a regex pattern.
-11. `coffeelint` passes on the source, and ESLint passes on the compiled JavaScript.
+11. `coffeelint` passes on the source, and ESLint (`no-undef`, `no-unused-vars`) passes on the compiled JavaScript.
 12. No secrets, tokens or environment-specific hosts in the source or the compiled output.
+13. The register path matches the installed major version (`coffeescript/register` for 2.x).
+14. No `###` comment carries internal reasoning that should not ship.
 
 ## Primary sources and version checks
 
-These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
-
-- [https://coffeescript.org/](https://coffeescript.org/)
+- [CoffeeScript language reference and annotated compiler source](https://coffeescript.org/)
+- [CoffeeScript repository — source, issues and changelog](https://github.com/jashkenas/coffeescript)
+- [CoffeeScript release notes on GitHub Releases](https://github.com/jashkenas/coffeescript/releases)
+- [coffeescript on the npm registry — published versions and deprecation notices](https://www.npmjs.com/package/coffeescript)
+- [Node.js command-line API — `--inspect-brk`, `--cpu-prof`, `--prof`](https://nodejs.org/api/cli.html)

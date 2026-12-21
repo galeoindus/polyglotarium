@@ -2,16 +2,154 @@
 
 Review date: 2026-12-21
 
-**Total: 300 findings across four source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
+**Total: 303 findings across 4 source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
 
 The dispositions are engineering judgments about the flagged source, not a claim that a heuristic scanner proves the absence of vulnerabilities. A changed or newly appearing finding fails the baseline check until individually reviewed.
 
-## `tools` — 172 findings
+## `.github` — 2 findings
 
-- `3da2e37da0579d33` — **low / file_grown_too_large** — `build_site.py:1` — `accepted_maintainability_debt` — `#!/usr/bin/env python3`
-- `fd7a19315b28981d` — **med / open_without_encoding** — `build_site.py:1429` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `00bbe73ffa5ca1b3` — **med / open_without_encoding** — `build_site.py:1444` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `45e696d15c1c6f28` — **low / debug_output_left** — `build_site.py:1594` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `6cca6828d25e8b6e` — **low / debug_output_left** — `workflows/release.yml:79` — `intentional_cli_output` — `print(match.group(0).strip())`
+- `88fe2b51e2edf6f9` — **low / debug_output_left** — `workflows/release.yml:81` — `intentional_cli_output` — `print(f'Release {version}. See CHANGELOG.md for details.')`
+
+## `polyglotarium` — 18 findings
+
+- `6d7811f66ee44298` — **low / debug_output_left** — `cli.py:71` — `intentional_user_output` — `print(event["text"])`
+- `bf6ad97602b5a2d5` — **low / debug_output_left** — `cli.py:73` — `intentional_user_output` — `print(f"· calling {', '.join(event['tool_calls'])}")`
+- `fa32d44ed0779bc0` — **low / debug_output_left** — `cli.py:76` — `intentional_user_output` — `print(f"  → {event['name']}: {head[:160]}")`
+- `c596500e5cbcf835` — **low / debug_output_left** — `cli.py:78` — `intentional_user_output` — `print(f"  ✗ {event['name']} refused — {event['reason']}")`
+- `24a2da13fd5ee9b0` — **low / debug_output_left** — `cli.py:81` — `intentional_user_output` — `print(f"\n[{result.stopped} in {result.steps} step(s)]  session: {session.path}")`
+- `67bcbfd658efc302` — **low / debug_output_left** — `cli.py:89` — `intentional_user_output` — `print(f"{tool.name:16} {tool.risk:6} {tool.description}")`
+- `1715a475de4f321f` — **low / debug_output_left** — `cli.py:103` — `intentional_user_output` — `print(f"server: {server.get('name', '?')} {server.get('version', '')}".strip())`
+- `5e536338833d0b6b` — **low / debug_output_left** — `cli.py:105` — `intentional_user_output` — `print(f"  {spec['name']:24} {(spec.get('description') or '')[:80]}")`
+- `ef07153fa717f1e0` — **low / debug_output_left** — `cli.py:121` — `intentional_user_output` — `print(f"USER  {event.get('text', '')[:200]}")`
+- `ae8646730347752b` — **low / debug_output_left** — `cli.py:124` — `intentional_user_output` — `print(f"AGENT {event.get('text', '')[:200]}" + (f"  [calls: {', '.join(names)}]" if names else ""))`
+- `c1a5d22946ab38da` — **low / debug_output_left** — `cli.py:126` — `intentional_user_output` — `print(f"TOOL  {event.get('name')} → {str(event.get('output', ''))[:160]}")`
+- `081c4f7c283ff05c` — **low / debug_output_left** — `cli.py:128` — `intentional_user_output` — `print(f"ERROR {event.get('text')}")`
+- `5eea401f45040cde` — **low / debug_output_left** — `cli.py:129` — `intentional_user_output` — `print(json.dumps(session.summary(), indent=2))`
+- `80d3c6addf51cc39` — **low / broad_except_order** — `runtime.py:157` — `intentional_fail_closed_boundary` — `except Exception as exc:`
+- `0e04aa323e24786b` — **low / broad_except_order** — `runtime.py:198` — `intentional_fail_closed_boundary` — `except Exception as exc:                      # a tool must not kill the loop`
+- `ec584cf37817db99` — **high / private_key_in_tree** — `safety.py:22` — `false_positive_detection_pattern` — `r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----.*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",`
+- `59250c0f749e1cb0` — **med / open_without_encoding** — `session.py:28` — `binary_or_descriptor_io` — `fd = os.open(self.path, flags, 0o600)`
+- `eb8a19c100e2af8d` — **med / open_without_encoding** — `tools.py:189` — `binary_or_descriptor_io` — `with path.open("rb") as fh:`
+
+## `skills/coding-master/scripts` — 110 findings
+
+- `8e299592a289e9b3` — **low / debug_output_left** — `py/cm.py:36` — `intentional_cli_output` — `print(__doc__.strip())`
+- `8fdad1308ef89954` — **low / debug_output_left** — `py/cm.py:49` — `intentional_cli_output` — `print("cm map needs the Rust binary. Build it once:\n"`
+- `da642e3acd2caa50` — **high / private_key_in_tree** — `py/cm_apk.py:365` — `false_positive_detection_pattern` — `("Private key block", re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "high",`
+- `86aade46c3554ec1` — **med / cleartext_endpoint** — `py/cm_apk.py:374` — `false_positive_input_signature` — `("Cleartext URL", re.compile(rb"http://[A-Za-z0-9.\-]{4,}"), "med",`
+- `230f9dcb01340a86` — **med / open_without_encoding** — `py/cm_apk.py:455` — `binary_archive_stream` — `with zf.open(info) as fh:`
+- `e55044ba4a2c7e60` — **low / broad_except_order** — `py/cm_apk.py:505` — `intentional_parser_fallback` — `except Exception:`
+- `1ea7e662ad4e6005` — **med / open_without_encoding** — `py/cm_apk.py:622` — `binary_archive_stream` — `with open(path, "rb") as fh:`
+- `da3b9e3b50c75cad` — **low / debug_output_left** — `py/cm_apk.py:989` — `intentional_cli_output` — `print(f"dex files written to {out}")`
+- `299e4ff9183bfb13` — **low / debug_output_left** — `py/cm_apk.py:996` — `intentional_cli_output` — `print(json.dumps(result, indent=2, ensure_ascii=False))`
+- `8967e6a88686af84` — **low / debug_output_left** — `py/cm_apk.py:998` — `intentional_cli_output` — `print(render_md(result, args.limit))`
+- `60866a09509b0e7e` — **low / debug_output_left** — `py/cm_bundle.py:73` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is out of date — regenerate it")`
+- `e4081940a6f9ec5c` — **low / debug_output_left** — `py/cm_bundle.py:75` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is up to date")`
+- `d3d5a58a2f42637b` — **low / debug_output_left** — `py/cm_bundle.py:80` — `intentional_cli_output` — `print(f"wrote {out} — {len(content):,} bytes, {words:,} words")`
+- `1c4f174f2f3cf018` — **low / broad_except_order** — `py/cm_mcp.py:278` — `intentional_server_boundary` — `except Exception as exc:  # a tool must never kill the server`
+- `5e064643b58d3749` — **low / todo_marker** — `py/cm_scan.py:76` — `false_positive_scanner_vocabulary` — `MARKERS = ("TODO", "FIXME", "HACK", "XXX", "BUG")`
+- `8180882b66d00741` — **low / debug_output_left** — `py/cm_scan.py:324` — `intentional_cli_output` — `print(json.dumps(sarif_report(root, rules, findings), indent=2))`
+- `1cec02492cbc547d` — **low / debug_output_left** — `py/cm_scan.py:328` — `intentional_cli_output` — `print(json.dumps({`
+- `daf87d20ee6f702c` — **low / debug_output_left** — `py/cm_scan.py:340` — `intentional_cli_output` — `print(f"# Repository scan: {root}")`
+- `08973e74a36d4571` — **low / debug_output_left** — `py/cm_scan.py:341` — `intentional_cli_output` — `print()`
+- `7caefd0228d9787f` — **low / debug_output_left** — `py/cm_scan.py:342` — `intentional_cli_output` — `print(f"{total_files} files, {total_lines} text lines scanned.")`
+- `b3bc7a71b0b6621d` — **low / debug_output_left** — `py/cm_scan.py:343` — `intentional_cli_output` — `print()`
+- `d70c4c2870976891` — **low / debug_output_left** — `py/cm_scan.py:344` — `intentional_cli_output` — `print("## Languages")`
+- `6dcb378b42b5df95` — **low / debug_output_left** — `py/cm_scan.py:345` — `intentional_cli_output` — `print()`
+- `d4472132a3067f7d` — **low / debug_output_left** — `py/cm_scan.py:346` — `intentional_cli_output` — `print("| Language | Files | Lines |")`
+- `265284f1aa1a3520` — **low / debug_output_left** — `py/cm_scan.py:347` — `intentional_cli_output` — `print("|---|---|---|")`
+- `8e5cf974bca22701` — **low / debug_output_left** — `py/cm_scan.py:349` — `intentional_cli_output` — `print(f"| {row['language']} | {row['files']} | {row['lines']} |")`
+- `59b19cd4bf0f7f67` — **low / debug_output_left** — `py/cm_scan.py:350` — `intentional_cli_output` — `print()`
+- `0c3620761d136380` — **low / debug_output_left** — `py/cm_scan.py:351` — `intentional_cli_output` — `print("## Entry points")`
+- `97a6c63771491de6` — **low / debug_output_left** — `py/cm_scan.py:352` — `intentional_cli_output` — `print()`
+- `8e6a1bbfea517fc8` — **low / debug_output_left** — `py/cm_scan.py:355` — `intentional_cli_output` — `print(f"- {ep}")`
+- `c61814c2273ccacb` — **low / debug_output_left** — `py/cm_scan.py:357` — `intentional_cli_output` — `print("_none matched by filename — look for a router, ˋfunc mainˋ, or a Dockerfile CMD_")`
+- `bef891253cda469e` — **low / debug_output_left** — `py/cm_scan.py:358` — `intentional_cli_output` — `print()`
+- `4234863203a1fa0b` — **low / debug_output_left** — `py/cm_scan.py:359` — `intentional_cli_output` — `print("## Build manifests")`
+- `358eeeb1f0079186` — **low / debug_output_left** — `py/cm_scan.py:360` — `intentional_cli_output` — `print()`
+- `8f99ef7e0cbc4678` — **low / debug_output_left** — `py/cm_scan.py:363` — `intentional_cli_output` — `print(f"- {m}")`
+- `0ed67e1a09462003` — **low / debug_output_left** — `py/cm_scan.py:365` — `intentional_cli_output` — `print("_none found — read the README and any Dockerfile before guessing how to build_")`
+- `a4efba4580a50873` — **low / debug_output_left** — `py/cm_scan.py:366` — `intentional_cli_output` — `print()`
+- `949b34708158aea0` — **low / debug_output_left** — `py/cm_scan.py:367` — `intentional_cli_output` — `print("## Markers")`
+- `ce84406aa857eff8` — **low / debug_output_left** — `py/cm_scan.py:368` — `intentional_cli_output` — `print()`
+- `36896eb1a8cf39a4` — **low / debug_output_left** — `py/cm_scan.py:371` — `intentional_cli_output` — `print(f"- {k}: {v}")`
+- `c100de05d0680a14` — **low / debug_output_left** — `py/cm_scan.py:373` — `intentional_cli_output` — `print("_no TODO/FIXME markers_")`
+- `2a64b8ee4060bfde` — **low / todo_marker** — `py/cm_scan.py:373` — `false_positive_scanner_vocabulary` — `print("_no TODO/FIXME markers_")`
+- `ae127e8a25507b0d` — **low / debug_output_left** — `py/cm_scan.py:374` — `intentional_cli_output` — `print()`
+- `c0634b13b7291b95` — **low / debug_output_left** — `py/cm_scan.py:375` — `intentional_cli_output` — `print(f"## Smell findings ({len(findings)} total)")`
+- `13dd6f4ae9dd2fc5` — **low / debug_output_left** — `py/cm_scan.py:376` — `intentional_cli_output` — `print()`
+- `c9dc3966afa787d8` — **low / debug_output_left** — `py/cm_scan.py:378` — `intentional_cli_output` — `print("_nothing matched the rule set_")`
+- `16d96a4d518a29e2` — **low / debug_output_left** — `py/cm_scan.py:381` — `intentional_cli_output` — `print("By severity: " + ", ".join(f"{k}={v}" for k, v in by_sev.most_common()))`
+- `58d2e4d1b8f95d05` — **low / debug_output_left** — `py/cm_scan.py:382` — `intentional_cli_output` — `print()`
+- `7e9a0bfc31c5f884` — **low / debug_output_left** — `py/cm_scan.py:383` — `intentional_cli_output` — `print("| Severity | Location | Hint |")`
+- `2aa4213044b7e8a5` — **low / debug_output_left** — `py/cm_scan.py:384` — `intentional_cli_output` — `print("|---|---|---|")`
+- `2a1fa2254cd5d7b7` — **low / debug_output_left** — `py/cm_scan.py:386` — `intentional_cli_output` — `print(f"| {f['severity']} | {f['file']}:{f['line']} | {f['hint']} |")`
+- `dd017f6832c7e6e6` — **low / debug_output_left** — `py/cm_scan.py:388` — `intentional_cli_output` — `print()`
+- `c835414be692f2fc` — **low / debug_output_left** — `py/cm_scan.py:389` — `intentional_cli_output` — `print(f"_{len(findings) - args.top * 3} more not shown; use --format json for all_")`
+- `8c7f25b552d848a5` — **low / debug_output_left** — `py/cm_scan.py:390` — `intentional_cli_output` — `print()`
+- `a8710568b1543b1b` — **low / debug_output_left** — `py/cm_scan.py:391` — `intentional_cli_output` — `print("_Every hit is a question, not a verdict. Read references/core/defect-taxonomy.md._")`
+- `4ff8bb6d091a43ae` — **low / debug_output_left** — `py/cm_triage.py:208` — `intentional_cli_output` — `print(json.dumps({`
+- `ed3db4fdde9474e5` — **low / debug_output_left** — `py/cm_triage.py:217` — `intentional_cli_output` — `print("# Error triage")`
+- `cb6a165bfac4c090` — **low / debug_output_left** — `py/cm_triage.py:218` — `intentional_cli_output` — `print()`
+- `808f03e4fd127085` — **low / debug_output_left** — `py/cm_triage.py:219` — `intentional_cli_output` — `print(f"**First line:** ˋ{first_line[:300]}ˋ")`
+- `c2b2a346f8b483dc` — **low / debug_output_left** — `py/cm_triage.py:220` — `intentional_cli_output` — `print()`
+- `f67eed801958dcd4` — **low / debug_output_left** — `py/cm_triage.py:223` — `intentional_cli_output` — `print("**Category:** unrecognised — fall back to the method, not a guess.")`
+- `3da776b6305403b2` — **low / debug_output_left** — `py/cm_triage.py:224` — `intentional_cli_output` — `print()`
+- `53c8f5936f2c98fc` — **low / debug_output_left** — `py/cm_triage.py:225` — `intentional_cli_output` — `print("1. Reproduce the exact case; capture the full error text.")`
+- `0aa2191c10bc02d2` — **low / debug_output_left** — `py/cm_triage.py:226` — `intentional_cli_output` — `print("2. Shrink it to the smallest input that still fails.")`
+- `d1e218b853ecb05b` — **low / debug_output_left** — `py/cm_triage.py:227` — `intentional_cli_output` — `print("3. Print the values you assume are true, at the boundary.")`
+- `730e1179cd80acba` — **low / debug_output_left** — `py/cm_triage.py:228` — `intentional_cli_output` — `print("4. Read references/core/debugging-playbook.md section 3.")`
+- `1a9bdac5cea07f08` — **low / debug_output_left** — `py/cm_triage.py:231` — `intentional_cli_output` — `print(f"**Category:** {cat['name']}")`
+- `f917fb497ef2b75c` — **low / debug_output_left** — `py/cm_triage.py:232` — `intentional_cli_output` — `print()`
+- `cfd2986297ae7a10` — **low / debug_output_left** — `py/cm_triage.py:233` — `intentional_cli_output` — `print(f"_{cat['why']}_")`
+- `3b5d21559aa0e06b` — **low / debug_output_left** — `py/cm_triage.py:234` — `intentional_cli_output` — `print()`
+- `c5afaa1240838f52` — **low / debug_output_left** — `py/cm_triage.py:235` — `intentional_cli_output` — `print("## Next commands")`
+- `6e8e2f9386d48715` — **low / debug_output_left** — `py/cm_triage.py:236` — `intentional_cli_output` — `print()`
+- `41f7743f9f48c545` — **low / debug_output_left** — `py/cm_triage.py:238` — `intentional_cli_output` — `print(f"{i}. {step}")`
+- `8807115a79796304` — **low / debug_output_left** — `py/cm_triage.py:240` — `intentional_cli_output` — `print()`
+- `ed157897a766cf3d` — **low / debug_output_left** — `py/cm_triage.py:241` — `intentional_cli_output` — `print("Also possible:")`
+- `73f44808eeb3cb91` — **low / debug_output_left** — `py/cm_triage.py:243` — `intentional_cli_output` — `print(f"- {other['name']} ({n} signals matched)")`
+- `75c7e2ba8b0e70ab` — **low / debug_output_left** — `py/cm_triage.py:245` — `intentional_cli_output` — `print()`
+- `edd186b7718e29e5` — **low / debug_output_left** — `py/cm_triage.py:246` — `intentional_cli_output` — `print("## File references found")`
+- `353a43871015ed3d` — **low / debug_output_left** — `py/cm_triage.py:247` — `intentional_cli_output` — `print()`
+- `50263d37bc552a3a` — **low / debug_output_left** — `py/cm_triage.py:250` — `intentional_cli_output` — `print(f"- ˋ{r}ˋ")`
+- `50019b96200ffe5e` — **low / debug_output_left** — `py/cm_triage.py:251` — `intentional_cli_output` — `print()`
+- `1a38c3ecc13851df` — **low / debug_output_left** — `py/cm_triage.py:252` — `intentional_cli_output` — `print("Start at the first reference in YOUR code, not the framework's.")`
+- `4891094458f9d358` — **low / debug_output_left** — `py/cm_triage.py:254` — `intentional_cli_output` — `print("_none — the message carries no file:line, so reproduce it first_")`
+- `12b27863b202732a` — **low / debug_output_left** — `py/cm_triage.py:257` — `intentional_cli_output` — `print()`
+- `525073d270753a6a` — **low / debug_output_left** — `py/cm_triage.py:258` — `intentional_cli_output` — `print("## Signals")`
+- `0cd8ca0e2e9fc667` — **low / debug_output_left** — `py/cm_triage.py:259` — `intentional_cli_output` — `print()`
+- `ea53261b605c5fd7` — **low / debug_output_left** — `py/cm_triage.py:261` — `intentional_cli_output` — `print(f"- {cat['name']} ({n}): {', '.join(hits[:8])}")`
+- `b1110cdf9b000146` — **low / debug_output_left** — `py/cm_unpack.py:71` — `intentional_cli_output` — `print(f"{len(members)} members, {total:,} bytes uncompressed")`
+- `c95915b7534c8e47` — **low / debug_output_left** — `py/cm_unpack.py:73` — `intentional_cli_output` — `print(f"  {size:>12,}  {name}")`
+- `7fb58f996e84bdfc` — **low / debug_output_left** — `py/cm_unpack.py:75` — `intentional_cli_output` — `print(f"  ... {len(members) - 200} more")`
+- `5de01e3f68913f5d` — **low / debug_output_left** — `py/cm_unpack.py:77` — `intentional_cli_output` — `print(f"WARNING: member count exceeds the limit of {max_members:,}")`
+- `45a4119224d93e9e` — **low / debug_output_left** — `py/cm_unpack.py:79` — `intentional_cli_output` — `print(f"WARNING: total size exceeds the limit of {max_bytes:,} bytes")`
+- `e5561574ddd06691` — **low / debug_output_left** — `py/cm_unpack.py:109` — `intentional_cli_output` — `print(f"skip symlink: {name}")`
+- `28acf39695d8fca8` — **med / open_without_encoding** — `py/cm_unpack.py:118` — `binary_archive_stream` — `with zf.open(info) as src, open(target, "wb") as out:`
+- `d2dc998a22e32abc` — **low / debug_output_left** — `py/cm_unpack.py:142` — `intentional_cli_output` — `print(f"skip non-regular member ({'symlink' if member.issym() else 'special'}): {member.name}")`
+- `ca7cbed1b7fc972d` — **med / open_without_encoding** — `py/cm_unpack.py:156` — `binary_archive_stream` — `with src, open(target, "wb") as out:`
+- `21409bac79d8b5c7` — **low / debug_output_left** — `py/cm_unpack.py:166` — `intentional_cli_output` — `print(f"1 member: {out_name}")`
+- `6588d6ca4f1c7502` — **med / open_without_encoding** — `py/cm_unpack.py:170` — `binary_archive_stream` — `with gzip.open(path, "rb") as src, open(target, "wb") as out:`
+- `e616e6d5e9476396` — **med / open_without_encoding** — `py/cm_unpack.py:213` — `binary_archive_stream` — `with tarfile.open(path) as tf:`
+- `86ad232260f35b88` — **low / debug_output_left** — `py/cm_unpack.py:222` — `intentional_cli_output` — `print(`
+- `6b0c4d79beb29c07` — **low / debug_output_left** — `py/cm_unpack.py:235` — `intentional_cli_output` — `print(f"\nextracted {len(written)} files into {dest.resolve()}")`
+- `c01afe76207223a5` — **low / debug_output_left** — `py/cm_unpack.py:237` — `intentional_cli_output` — `print(f"  {name}")`
+- `d3e3d3d6a9e07dca` — **low / debug_output_left** — `py/cm_unpack.py:239` — `intentional_cli_output` — `print(f"  ... {len(written) - 40} more")`
+- `2a8eedd23f61e46b` — **low / debug_output_left** — `py/cm_unpack.py:240` — `intentional_cli_output` — `print("\nNext: python3 cm_scan.py <dest> --format md")`
+- `e49c550697d1b2cb` — **low / debug_output_left** — `py/sutra.py:722` — `intentional_cli_output` — `print(f"  FAIL  {rule.id}: expected {'match' if want else 'clean'} for {line!r}")`
+- `fb996d02bce39f82` — **low / debug_output_left** — `py/sutra.py:723` — `intentional_cli_output` — `print(f"{ran} cases, {failures} failed")`
+- `b8ef9be0d7f136af` — **low / debug_output_left** — `py/sutra.py:767` — `intentional_cli_output` — `print(f"ok: {len(rules)} rules parsed from {len(rule_paths)} file(s)")`
+- `fe3521d573249046` — **low / debug_output_left** — `py/sutra.py:773` — `intentional_cli_output` — `print(f"{r.severity:4} {r.language:12} {scope:9} {r.id}")`
+- `bd190d77be19be0f` — **low / debug_output_left** — `py/sutra.py:795` — `intentional_cli_output` — `print(json.dumps({"root": str(root), "rules": len(rules),`
+- `16e3db69c04c6e28` — **low / debug_output_left** — `py/sutra.py:798` — `intentional_cli_output` — `print(render_md(findings, rules, root))`
+
+## `tools` — 173 findings
+
+- `1c82ae149d15eb5e` — **med / open_without_encoding** — `build_site.py:1088` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `619147e6ee73aeab` — **med / open_without_encoding** — `build_site.py:1103` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `97da776eed6f9c38` — **low / debug_output_left** — `build_site.py:1257` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
 - `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
 - `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
 - `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`
@@ -59,75 +197,74 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `890410281d4bdb6d` — **low / var_declaration** — `site.js:6` — `accepted_compatibility_choice` — `var saved = null;`
 - `b6beb6d33f9ad010` — **low / var_declaration** — `site.js:13` — `accepted_compatibility_choice` — `var now = root.getAttribute('data-theme');`
 - `ca8e10e3cac6324f` — **low / var_declaration** — `site.js:14` — `accepted_compatibility_choice` — `var next = now === 'dark' ? 'light' : (now === 'light' ? 'dark' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));`
-- `96816ca48be418d4` — **low / var_declaration** — `site.js:23` — `accepted_compatibility_choice` — `var io = new IntersectionObserver(function (entries) {`
-- `dbc50dbcf319e71b` — **low / var_declaration** — `site.js:37` — `accepted_compatibility_choice` — `var filter = document.getElementById('langFilter');`
-- `332c7a3c10aa1346` — **low / var_declaration** — `site.js:39` — `accepted_compatibility_choice` — `var cards = [].slice.call(document.querySelectorAll('#langGrid .lang-card'));`
-- `79ec764886913f62` — **low / var_declaration** — `site.js:40` — `accepted_compatibility_choice` — `var empty = document.getElementById('langEmpty');`
-- `e4a6c1829fbe9973` — **low / var_declaration** — `site.js:42` — `accepted_compatibility_choice` — `var q = filter.value.trim().toLowerCase(), shown = 0;`
-- `f075d857da219208` — **low / var_declaration** — `site.js:44` — `accepted_compatibility_choice` — `var hit = c.textContent.toLowerCase().indexOf(q) > -1;`
-- `8e19271501cac95c` — **low / var_declaration** — `site.js:52` — `accepted_compatibility_choice` — `var ruleFilter = document.getElementById('ruleFilter');`
-- `687f0401e987865b` — **low / var_declaration** — `site.js:54` — `accepted_compatibility_choice` — `var rows = [].slice.call(document.querySelectorAll('table.rules tbody tr'));`
-- `715a2d8ccbca4909` — **low / var_declaration** — `site.js:55` — `accepted_compatibility_choice` — `var ruleEmpty = document.getElementById('ruleEmpty');`
-- `a66afbd025e34577` — **low / var_declaration** — `site.js:57` — `accepted_compatibility_choice` — `var q = ruleFilter.value.trim().toLowerCase(), shown = 0;`
-- `f5d5007119361b25` — **low / var_declaration** — `site.js:59` — `accepted_compatibility_choice` — `var hit = r.textContent.toLowerCase().indexOf(q) > -1;`
-- `eb733ac514727471` — **low / var_declaration** — `site.js:64` — `accepted_compatibility_choice` — `var any = [].slice.call(m.querySelectorAll('tbody tr')).some(function (r) { return r.style.display !== 'none'; });`
-- `c2d56453af481690` — **low / var_declaration** — `site.js:72` — `accepted_compatibility_choice` — `var wrap = document.createElement('div');`
-- `2aecab471d4ed02f` — **low / var_declaration** — `site.js:76` — `accepted_compatibility_choice` — `var btn = document.createElement('button');`
-- `94c230757d47bde9` — **low / var_declaration** — `site.js:81` — `accepted_compatibility_choice` — `var text = pre.innerText;`
-- `b9da0fee0517d8ea` — **low / var_declaration** — `site.js:82` — `accepted_compatibility_choice` — `var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done');`
-- `78513d599da2c7a4` — **low / var_declaration** — `site.js:91` — `accepted_compatibility_choice` — `var ta = document.createElement('textarea');`
-- `9c1cffa478d3e6ef` — **low / var_declaration** — `site.js:99` — `accepted_compatibility_choice` — `var panel = document.getElementById('searchPanel');`
-- `57c61630d8f7b657` — **low / var_declaration** — `site.js:100` — `accepted_compatibility_choice` — `var input = document.getElementById('searchInput');`
-- `bdd3866100625327` — **low / var_declaration** — `site.js:101` — `accepted_compatibility_choice` — `var list = document.getElementById('searchResults');`
-- `365b0145c3592ec8` — **low / var_declaration** — `site.js:102` — `accepted_compatibility_choice` — `var prefix = location.pathname.indexOf('/', 1) === -1 ? '.' : '..';`
-- `e503044f3091cefb` — **low / var_declaration** — `site.js:103` — `accepted_compatibility_choice` — `var index = null, active = -1, visible = [], indexError = false, lastFocus = null;`
-- `3594e3b4d104422e` — **low / var_declaration** — `site.js:104` — `accepted_compatibility_choice` — `var searchButtons = [].slice.call(document.querySelectorAll('.search-open'));`
-- `0a844b49dda73d26` — **low / var_declaration** — `site.js:117` — `accepted_compatibility_choice` — `var TYPES = { lang: 'language', pb: 'playbook', rule: 'rule', tool: 'tool', doc: 'doc', eval: 'eval' };`
-- `f9fdaf2b41717f72` — **low / var_declaration** — `site.js:120` — `accepted_compatibility_choice` — `var m = q.match(/^(lang|pb|playbook|rule|tool|doc|eval):\s*(.*)$/i);`
-- `5c3027e92453f4d2` — **low / var_declaration** — `site.js:122` — `accepted_compatibility_choice` — `var k = m[1].toLowerCase().replace('playbook', 'pb');`
-- `65d76c084b316fa4` — **low / var_declaration** — `site.js:129` — `accepted_compatibility_choice` — `var t = (item.t || '').toLowerCase(), d = (item.d || '').toLowerCase();`
-- `693fe191429861df` — **low / var_declaration** — `site.js:139` — `accepted_compatibility_choice` — `var parsed = parseQuery(q);`
-- `aa82c773aed7b60e` — **low / var_declaration** — `site.js:140` — `accepted_compatibility_choice` — `var items = (index || []).filter(function (it) {`
-- `9aaf0624e4bf5682` — **low / var_declaration** — `site.js:149` — `accepted_compatibility_choice` — `var empty = el('li', 'palette-empty');`
-- `f077dc57b6d3b263` — **low / var_declaration** — `site.js:166` — `accepted_compatibility_choice` — `var li = document.createElement('li');`
-- `a7984a323ddf1974` — **low / var_declaration** — `site.js:168` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
-- `43349d98195cf7fa` — **low / var_declaration** — `site.js:179` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
-- `16a978c7b84c06fb` — **low / var_declaration** — `site.js:195` — `accepted_compatibility_choice` — `var lis = list.querySelectorAll('li');`
-- `83ca1efc34c1f54a` — **low / var_declaration** — `site.js:224` — `accepted_compatibility_choice` — `var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);`
-- `f285195cacb07408` — **low / var_declaration** — `site.js:233` — `accepted_compatibility_choice` — `var focusable = [input].concat([].slice.call(panel.querySelectorAll('a[href],button:not([disabled])')));`
-- `71cf43192a767180` — **low / var_declaration** — `site.js:235` — `accepted_compatibility_choice` — `var first = focusable[0], last = focusable[focusable.length - 1];`
-- `e80680a9b44e7e90` — **low / var_declaration** — `site.js:250` — `accepted_compatibility_choice` — `var routerInput = document.getElementById('routerInput');`
-- `ea1746e04e60685c` — **low / var_declaration** — `site.js:252` — `accepted_compatibility_choice` — `var out = document.getElementById('routerOut');`
-- `6b05964224612a04` — **low / var_declaration** — `site.js:253` — `accepted_compatibility_choice` — `var state = { symptom: null, lang: null };`
-- `41dc703d81527c66` — **low / var_declaration** — `site.js:255` — `accepted_compatibility_choice` — `var SYMPTOMS = [`
-- `3b7b28f22a81af42` — **low / var_declaration** — `site.js:269` — `accepted_compatibility_choice` — `var KEYWORDS = [`
-- `45e5e94c4a324a60` — **low / var_declaration** — `site.js:290` — `accepted_compatibility_choice` — `var low = text.toLowerCase();`
-- `f4fcca9d21f85a7a` — **low / var_declaration** — `site.js:291` — `accepted_compatibility_choice` — `var hits = index.filter(function (it) { return it.k === 'lang' && it.d.indexOf('·') === -1; });`
-- `e9f85ba8f508a5c1` — **low / var_declaration** — `site.js:293` — `accepted_compatibility_choice` — `var name = hits[i].t.split(' — ')[0].toLowerCase();`
-- `024cd82277e578bc` — **low / var_declaration** — `site.js:300` — `accepted_compatibility_choice` — `var symptomId = state.symptom || (text ? guessSymptom(text) : null);`
-- `e29da6cdb1aa94a2` — **low / var_declaration** — `site.js:301` — `accepted_compatibility_choice` — `var symptom = SYMPTOMS.filter(function (s) { return s.id === symptomId; })[0];`
-- `c4222e3f384a0e2b` — **low / var_declaration** — `site.js:302` — `accepted_compatibility_choice` — `var lang = state.lang ? null : (text ? guessLang(text) : null);`
-- `1981894fc88ce62f` — **low / var_declaration** — `site.js:303` — `accepted_compatibility_choice` — `var langHref = state.lang || (lang ? lang.href : null);`
-- `539f90c94050a440` — **low / var_declaration** — `site.js:304` — `accepted_compatibility_choice` — `var langName = state.lang ? state.lang.split('/').pop().replace('.html', '') : (lang ? lang.t.split(' — ')[0] : null);`
-- `7b942f5498520334` — **low / var_declaration** — `site.js:312` — `accepted_compatibility_choice` — `var h3 = el('h3', null, 'Start here: ');`
-- `398e715b0eb71065` — **low / var_declaration** — `site.js:313` — `accepted_compatibility_choice` — `var a1 = el('a', null, symptom.pb);`
-- `86313eddbd5fa771` — **low / var_declaration** — `site.js:318` — `accepted_compatibility_choice` — `var a2 = el('a', null, symptom.also);`
-- `a34a6e60011e57a0` — **low / var_declaration** — `site.js:326` — `accepted_compatibility_choice` — `var p2 = el('p');`
-- `4799983b30ce494b` — **low / var_declaration** — `site.js:328` — `accepted_compatibility_choice` — `var a3 = el('a', null, langName + ' reference');`
-- `d39f829ceab25d77` — **low / var_declaration** — `site.js:334` — `accepted_compatibility_choice` — `var p3 = el('p', 'muted', 'Then run the scanner before you change anything: ');`
-- `0be9728c23fa0303` — **low / var_declaration** — `site.js:341` — `accepted_compatibility_choice` — `var go = document.getElementById('routerGo');`
-- `5590afa2d5833465` — **low / var_declaration** — `site.js:364` — `accepted_compatibility_choice` — `var exportForm = document.getElementById('exportForm');`
-- `aeba7da79d68b0c8` — **low / var_declaration** — `site.js:366` — `accepted_compatibility_choice` — `var outEl = document.getElementById('exportOut');`
-- `1e458186e03e2bcb` — **low / var_declaration** — `site.js:367` — `accepted_compatibility_choice` — `var build = function () {`
-- `767f81a987b46cb0` — **low / var_declaration** — `site.js:368` — `accepted_compatibility_choice` — `var picked = [].slice.call(exportForm.querySelectorAll('input[type=checkbox][data-lang]:checked')).map(function (c) { return c.getAttribute('data-lang'); });`
-- `e2727299bfcd1fa5` — **low / var_declaration** — `site.js:369` — `accepted_compatibility_choice` — `var wantTool = exportForm.querySelector('[data-opt="tool"]').checked;`
-- `177a63d258b87f11` — **low / var_declaration** — `site.js:370` — `accepted_compatibility_choice` — `var wantReview = exportForm.querySelector('[data-opt="review"]').checked;`
-- `83115c9f9b9aebc3` — **low / var_declaration** — `site.js:371` — `accepted_compatibility_choice` — `var wantSecurity = exportForm.querySelector('[data-opt="security"]').checked;`
-- `9bea114a96d9ed08` — **low / var_declaration** — `site.js:372` — `accepted_compatibility_choice` — `var lines = ['# Project coding rules', '', 'Generated from Polyglotarium (https://polyglotarium.pages.dev).', ''];`
-- `dcc972e3b644b111` — **low / var_declaration** — `site.js:406` — `accepted_compatibility_choice` — `var dl = document.getElementById('exportDownload');`
-- `b11505ba4856d2d8` — **low / var_declaration** — `site.js:408` — `accepted_compatibility_choice` — `var blob = new Blob([outEl.textContent], { type: 'text/markdown' });`
-- `fa779bc9a84dadec` — **low / var_declaration** — `site.js:409` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
-- `2261c5c53e1aafbe` — **low / var_declaration** — `site.js:415` — `accepted_compatibility_choice` — `var cp = document.getElementById('exportCopy');`
+- `610b42d54cc8b9f3` — **low / var_declaration** — `site.js:25` — `accepted_compatibility_choice` — `var filter = document.getElementById('langFilter');`
+- `8e89878239b34b52` — **low / var_declaration** — `site.js:27` — `accepted_compatibility_choice` — `var cards = [].slice.call(document.querySelectorAll('#langGrid .lang-card'));`
+- `2e76af3de4f74a03` — **low / var_declaration** — `site.js:28` — `accepted_compatibility_choice` — `var empty = document.getElementById('langEmpty');`
+- `44464c0b84b8c84e` — **low / var_declaration** — `site.js:30` — `accepted_compatibility_choice` — `var q = filter.value.trim().toLowerCase(), shown = 0;`
+- `a2752b62c2626f78` — **low / var_declaration** — `site.js:32` — `accepted_compatibility_choice` — `var hit = c.textContent.toLowerCase().indexOf(q) > -1;`
+- `814fd3b8ceb85acf` — **low / var_declaration** — `site.js:40` — `accepted_compatibility_choice` — `var ruleFilter = document.getElementById('ruleFilter');`
+- `b43e2f46c1eabe20` — **low / var_declaration** — `site.js:42` — `accepted_compatibility_choice` — `var rows = [].slice.call(document.querySelectorAll('table.rules tbody tr'));`
+- `b8ba0b57f74b3656` — **low / var_declaration** — `site.js:43` — `accepted_compatibility_choice` — `var ruleEmpty = document.getElementById('ruleEmpty');`
+- `6991ce27cf1cd4dd` — **low / var_declaration** — `site.js:45` — `accepted_compatibility_choice` — `var q = ruleFilter.value.trim().toLowerCase(), shown = 0;`
+- `86fd4d4cc2f59a2c` — **low / var_declaration** — `site.js:47` — `accepted_compatibility_choice` — `var hit = r.textContent.toLowerCase().indexOf(q) > -1;`
+- `51fdc8442e9122fa` — **low / var_declaration** — `site.js:52` — `accepted_compatibility_choice` — `var any = [].slice.call(m.querySelectorAll('tbody tr')).some(function (r) { return r.style.display !== 'none'; });`
+- `6eaebb34e97f4a17` — **low / var_declaration** — `site.js:60` — `accepted_compatibility_choice` — `var wrap = document.createElement('div');`
+- `998f7ec99f978e42` — **low / var_declaration** — `site.js:64` — `accepted_compatibility_choice` — `var btn = document.createElement('button');`
+- `0d69b9163ed8f463` — **low / var_declaration** — `site.js:69` — `accepted_compatibility_choice` — `var text = pre.innerText;`
+- `fd3916387be23f10` — **low / var_declaration** — `site.js:70` — `accepted_compatibility_choice` — `var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done');`
+- `48992e43d8c46d64` — **low / var_declaration** — `site.js:79` — `accepted_compatibility_choice` — `var ta = document.createElement('textarea');`
+- `a6bcf73a73497fea` — **low / var_declaration** — `site.js:87` — `accepted_compatibility_choice` — `var panel = document.getElementById('searchPanel');`
+- `ee469f8e68051541` — **low / var_declaration** — `site.js:88` — `accepted_compatibility_choice` — `var input = document.getElementById('searchInput');`
+- `03ce2f866dca8a5b` — **low / var_declaration** — `site.js:89` — `accepted_compatibility_choice` — `var list = document.getElementById('searchResults');`
+- `8d21ae76a6938a45` — **low / var_declaration** — `site.js:90` — `accepted_compatibility_choice` — `var prefix = location.pathname.indexOf('/', 1) === -1 ? '.' : '..';`
+- `7d3c33990c5320b3` — **low / var_declaration** — `site.js:91` — `accepted_compatibility_choice` — `var index = null, active = -1, visible = [], indexError = false, lastFocus = null;`
+- `22f30547d1ee2b8e` — **low / var_declaration** — `site.js:92` — `accepted_compatibility_choice` — `var searchButtons = [].slice.call(document.querySelectorAll('.search-open'));`
+- `6306843d74dd314d` — **low / var_declaration** — `site.js:105` — `accepted_compatibility_choice` — `var TYPES = { lang: 'language', pb: 'playbook', rule: 'rule', tool: 'tool', doc: 'doc', eval: 'eval' };`
+- `219badba8a5ec623` — **low / var_declaration** — `site.js:108` — `accepted_compatibility_choice` — `var m = q.match(/^(lang|pb|playbook|rule|tool|doc|eval):\s*(.*)$/i);`
+- `82a384689a4c369b` — **low / var_declaration** — `site.js:110` — `accepted_compatibility_choice` — `var k = m[1].toLowerCase().replace('playbook', 'pb');`
+- `0c75b62e725dae3f` — **low / var_declaration** — `site.js:117` — `accepted_compatibility_choice` — `var t = (item.t || '').toLowerCase(), d = (item.d || '').toLowerCase();`
+- `3a74000cd4d9911c` — **low / var_declaration** — `site.js:127` — `accepted_compatibility_choice` — `var parsed = parseQuery(q);`
+- `3837d5061abfe7e7` — **low / var_declaration** — `site.js:128` — `accepted_compatibility_choice` — `var items = (index || []).filter(function (it) {`
+- `8760681725c61365` — **low / var_declaration** — `site.js:137` — `accepted_compatibility_choice` — `var empty = el('li', 'palette-empty');`
+- `b1c942f5373a8178` — **low / var_declaration** — `site.js:154` — `accepted_compatibility_choice` — `var li = document.createElement('li');`
+- `40917e4279d54370` — **low / var_declaration** — `site.js:156` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `661ca087becd004b` — **low / var_declaration** — `site.js:167` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
+- `a43c59e2da02083a` — **low / var_declaration** — `site.js:183` — `accepted_compatibility_choice` — `var lis = list.querySelectorAll('li');`
+- `dce4a624e99101a7` — **low / var_declaration** — `site.js:212` — `accepted_compatibility_choice` — `var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);`
+- `d7ebe3f24076a340` — **low / var_declaration** — `site.js:221` — `accepted_compatibility_choice` — `var focusable = [input].concat([].slice.call(panel.querySelectorAll('a[href],button:not([disabled])')));`
+- `ccbb8a4f58702fca` — **low / var_declaration** — `site.js:223` — `accepted_compatibility_choice` — `var first = focusable[0], last = focusable[focusable.length - 1];`
+- `5bb6d1526d5e9e60` — **low / var_declaration** — `site.js:238` — `accepted_compatibility_choice` — `var routerInput = document.getElementById('routerInput');`
+- `fa2ec246b06b2d95` — **low / var_declaration** — `site.js:240` — `accepted_compatibility_choice` — `var out = document.getElementById('routerOut');`
+- `2f10e29d0e594cc2` — **low / var_declaration** — `site.js:241` — `accepted_compatibility_choice` — `var state = { symptom: null, lang: null };`
+- `4ec54fceea709bb3` — **low / var_declaration** — `site.js:243` — `accepted_compatibility_choice` — `var SYMPTOMS = [`
+- `5621ee1fddd21014` — **low / var_declaration** — `site.js:257` — `accepted_compatibility_choice` — `var KEYWORDS = [`
+- `339a47c4627195b2` — **low / var_declaration** — `site.js:278` — `accepted_compatibility_choice` — `var low = text.toLowerCase();`
+- `0bb7444e62dcd9f1` — **low / var_declaration** — `site.js:279` — `accepted_compatibility_choice` — `var hits = index.filter(function (it) { return it.k === 'lang' && it.d.indexOf('·') === -1; });`
+- `645b02c63734a04b` — **low / var_declaration** — `site.js:281` — `accepted_compatibility_choice` — `var name = hits[i].t.split(' — ')[0].toLowerCase();`
+- `4d899bdfd9086638` — **low / var_declaration** — `site.js:288` — `accepted_compatibility_choice` — `var symptomId = state.symptom || (text ? guessSymptom(text) : null);`
+- `c465979a73f2008e` — **low / var_declaration** — `site.js:289` — `accepted_compatibility_choice` — `var symptom = SYMPTOMS.filter(function (s) { return s.id === symptomId; })[0];`
+- `59235061e622c44a` — **low / var_declaration** — `site.js:290` — `accepted_compatibility_choice` — `var lang = state.lang ? null : (text ? guessLang(text) : null);`
+- `db443b42f6e0bdee` — **low / var_declaration** — `site.js:291` — `accepted_compatibility_choice` — `var langHref = state.lang || (lang ? lang.href : null);`
+- `de3ce7cc8d5c1651` — **low / var_declaration** — `site.js:292` — `accepted_compatibility_choice` — `var langName = state.lang ? state.lang.split('/').pop().replace('.html', '') : (lang ? lang.t.split(' — ')[0] : null);`
+- `825ed0f41b9d18f4` — **low / var_declaration** — `site.js:300` — `accepted_compatibility_choice` — `var h3 = el('h3', null, 'Start here: ');`
+- `a5534833a8277c25` — **low / var_declaration** — `site.js:301` — `accepted_compatibility_choice` — `var a1 = el('a', null, symptom.pb);`
+- `d62e09935d30eaca` — **low / var_declaration** — `site.js:306` — `accepted_compatibility_choice` — `var a2 = el('a', null, symptom.also);`
+- `7cac2f107407a283` — **low / var_declaration** — `site.js:314` — `accepted_compatibility_choice` — `var p2 = el('p');`
+- `3f2b616fa459e280` — **low / var_declaration** — `site.js:316` — `accepted_compatibility_choice` — `var a3 = el('a', null, langName + ' reference');`
+- `b38aa53237a732c4` — **low / var_declaration** — `site.js:322` — `accepted_compatibility_choice` — `var p3 = el('p', 'muted', 'Then run the scanner before you change anything: ');`
+- `e0af24ca05d37298` — **low / var_declaration** — `site.js:329` — `accepted_compatibility_choice` — `var go = document.getElementById('routerGo');`
+- `5e639c5a11b01a27` — **low / var_declaration** — `site.js:352` — `accepted_compatibility_choice` — `var exportForm = document.getElementById('exportForm');`
+- `aaceca0e024f8161` — **low / var_declaration** — `site.js:354` — `accepted_compatibility_choice` — `var outEl = document.getElementById('exportOut');`
+- `6a55033d61668261` — **low / var_declaration** — `site.js:355` — `accepted_compatibility_choice` — `var build = function () {`
+- `4f8d355e39be57e6` — **low / var_declaration** — `site.js:356` — `accepted_compatibility_choice` — `var picked = [].slice.call(exportForm.querySelectorAll('input[type=checkbox][data-lang]:checked')).map(function (c) { return c.getAttribute('data-lang'); });`
+- `007e90b046466c59` — **low / var_declaration** — `site.js:357` — `accepted_compatibility_choice` — `var wantTool = exportForm.querySelector('[data-opt="tool"]').checked;`
+- `0efe27c5ae542778` — **low / var_declaration** — `site.js:358` — `accepted_compatibility_choice` — `var wantReview = exportForm.querySelector('[data-opt="review"]').checked;`
+- `a018788efdc9d71b` — **low / var_declaration** — `site.js:359` — `accepted_compatibility_choice` — `var wantSecurity = exportForm.querySelector('[data-opt="security"]').checked;`
+- `7c5b31de295006a5` — **low / var_declaration** — `site.js:360` — `accepted_compatibility_choice` — `var lines = ['# Project coding rules', '', 'Generated from Polyglotarium (https://polyglotarium.pages.dev).', ''];`
+- `1cb5ac07cffbf70f` — **low / var_declaration** — `site.js:394` — `accepted_compatibility_choice` — `var dl = document.getElementById('exportDownload');`
+- `df18057bd8a13f69` — **low / var_declaration** — `site.js:396` — `accepted_compatibility_choice` — `var blob = new Blob([outEl.textContent], { type: 'text/markdown' });`
+- `31f88b558c2fa26a` — **low / var_declaration** — `site.js:397` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `207f5353d174c27b` — **low / var_declaration** — `site.js:403` — `accepted_compatibility_choice` — `var cp = document.getElementById('exportCopy');`
 - `19da61f23651275c` — **med / loose_equality** — `sutra.js:9` — `false_positive_grammar_text` — `*   when count matches /re/ (<|>|<=|>=|==|!=) N`
 - `407b5a10a1b9e766` — **low / var_declaration** — `sutra.js:14` — `accepted_compatibility_choice` — `var api = factory();`
 - `871991ecab50c2a7` — **low / var_declaration** — `sutra.js:20` — `accepted_compatibility_choice` — `var LINE_COMMENTS = {`
@@ -180,147 +317,6 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `74d85e66d5db8eec` — **low / var_declaration** — `sutra.js:250` — `accepted_compatibility_choice` — `var rule = rules[r];`
 - `3aadb3367e848f6f` — **low / var_declaration** — `sutra.js:252` — `accepted_compatibility_choice` — `var fileEnv = { path: fileName, file: fileName, text: source, line: '', code: '' };`
 - `2b3c9990d6ac7985` — **low / var_declaration** — `sutra.js:255` — `accepted_compatibility_choice` — `var env = {`
-
-## `polyglotarium` — 18 findings
-
-- `6d7811f66ee44298` — **low / debug_output_left** — `cli.py:71` — `intentional_user_output` — `print(event["text"])`
-- `bf6ad97602b5a2d5` — **low / debug_output_left** — `cli.py:73` — `intentional_user_output` — `print(f"· calling {', '.join(event['tool_calls'])}")`
-- `fa32d44ed0779bc0` — **low / debug_output_left** — `cli.py:76` — `intentional_user_output` — `print(f"  → {event['name']}: {head[:160]}")`
-- `c596500e5cbcf835` — **low / debug_output_left** — `cli.py:78` — `intentional_user_output` — `print(f"  ✗ {event['name']} refused — {event['reason']}")`
-- `24a2da13fd5ee9b0` — **low / debug_output_left** — `cli.py:81` — `intentional_user_output` — `print(f"\n[{result.stopped} in {result.steps} step(s)]  session: {session.path}")`
-- `67bcbfd658efc302` — **low / debug_output_left** — `cli.py:89` — `intentional_user_output` — `print(f"{tool.name:16} {tool.risk:6} {tool.description}")`
-- `1715a475de4f321f` — **low / debug_output_left** — `cli.py:103` — `intentional_user_output` — `print(f"server: {server.get('name', '?')} {server.get('version', '')}".strip())`
-- `5e536338833d0b6b` — **low / debug_output_left** — `cli.py:105` — `intentional_user_output` — `print(f"  {spec['name']:24} {(spec.get('description') or '')[:80]}")`
-- `ef07153fa717f1e0` — **low / debug_output_left** — `cli.py:121` — `intentional_user_output` — `print(f"USER  {event.get('text', '')[:200]}")`
-- `ae8646730347752b` — **low / debug_output_left** — `cli.py:124` — `intentional_user_output` — `print(f"AGENT {event.get('text', '')[:200]}" + (f"  [calls: {', '.join(names)}]" if names else ""))`
-- `c1a5d22946ab38da` — **low / debug_output_left** — `cli.py:126` — `intentional_user_output` — `print(f"TOOL  {event.get('name')} → {str(event.get('output', ''))[:160]}")`
-- `081c4f7c283ff05c` — **low / debug_output_left** — `cli.py:128` — `intentional_user_output` — `print(f"ERROR {event.get('text')}")`
-- `5eea401f45040cde` — **low / debug_output_left** — `cli.py:129` — `intentional_user_output` — `print(json.dumps(session.summary(), indent=2))`
-- `80d3c6addf51cc39` — **low / broad_except_order** — `runtime.py:157` — `intentional_fail_closed_boundary` — `except Exception as exc:`
-- `0e04aa323e24786b` — **low / broad_except_order** — `runtime.py:198` — `intentional_fail_closed_boundary` — `except Exception as exc:                      # a tool must not kill the loop`
-- `ec584cf37817db99` — **high / private_key_in_tree** — `safety.py:22` — `false_positive_detection_pattern` — `r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----.*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",`
-- `59250c0f749e1cb0` — **med / open_without_encoding** — `session.py:28` — `binary_or_descriptor_io` — `fd = os.open(self.path, flags, 0o600)`
-- `eb8a19c100e2af8d` — **med / open_without_encoding** — `tools.py:189` — `binary_or_descriptor_io` — `with path.open("rb") as fh:`
-
-## `.github` — 0 findings
-
-
-## `skills/coding-master/scripts` — 110 findings
-
-- `8e299592a289e9b3` — **low / debug_output_left** — `py/cm.py:36` — `intentional_cli_output` — `print(__doc__.strip())`
-- `8fdad1308ef89954` — **low / debug_output_left** — `py/cm.py:49` — `intentional_cli_output` — `print("cm map needs the Rust binary. Build it once:\n"`
-- `da642e3acd2caa50` — **high / private_key_in_tree** — `py/cm_apk.py:365` — `false_positive_detection_pattern` — `("Private key block", re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "high",`
-- `86aade46c3554ec1` — **med / cleartext_endpoint** — `py/cm_apk.py:374` — `false_positive_input_signature` — `("Cleartext URL", re.compile(rb"http://[A-Za-z0-9.\-]{4,}"), "med",`
-- `230f9dcb01340a86` — **med / open_without_encoding** — `py/cm_apk.py:455` — `binary_archive_stream` — `with zf.open(info) as fh:`
-- `e55044ba4a2c7e60` — **low / broad_except_order** — `py/cm_apk.py:505` — `intentional_parser_fallback` — `except Exception:`
-- `1ea7e662ad4e6005` — **med / open_without_encoding** — `py/cm_apk.py:622` — `binary_archive_stream` — `with open(path, "rb") as fh:`
-- `da3b9e3b50c75cad` — **low / debug_output_left** — `py/cm_apk.py:989` — `intentional_cli_output` — `print(f"dex files written to {out}")`
-- `299e4ff9183bfb13` — **low / debug_output_left** — `py/cm_apk.py:996` — `intentional_cli_output` — `print(json.dumps(result, indent=2, ensure_ascii=False))`
-- `8967e6a88686af84` — **low / debug_output_left** — `py/cm_apk.py:998` — `intentional_cli_output` — `print(render_md(result, args.limit))`
-- `60866a09509b0e7e` — **low / debug_output_left** — `py/cm_bundle.py:73` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is out of date — regenerate it")`
-- `e4081940a6f9ec5c` — **low / debug_output_left** — `py/cm_bundle.py:75` — `intentional_cli_output` — `print(f"cm_bundle: {out.name} is up to date")`
-- `d3d5a58a2f42637b` — **low / debug_output_left** — `py/cm_bundle.py:80` — `intentional_cli_output` — `print(f"wrote {out} — {len(content):,} bytes, {words:,} words")`
-- `1c4f174f2f3cf018` — **low / broad_except_order** — `py/cm_mcp.py:278` — `intentional_server_boundary` — `except Exception as exc:  # a tool must never kill the server`
-- `5e064643b58d3749` — **low / todo_marker** — `py/cm_scan.py:76` — `false_positive_scanner_vocabulary` — `MARKERS = ("TODO", "FIXME", "HACK", "XXX", "BUG")`
-- `8180882b66d00741` — **low / debug_output_left** — `py/cm_scan.py:324` — `intentional_cli_output` — `print(json.dumps(sarif_report(root, rules, findings), indent=2))`
-- `1cec02492cbc547d` — **low / debug_output_left** — `py/cm_scan.py:328` — `intentional_cli_output` — `print(json.dumps({`
-- `daf87d20ee6f702c` — **low / debug_output_left** — `py/cm_scan.py:340` — `intentional_cli_output` — `print(f"# Repository scan: {root}")`
-- `08973e74a36d4571` — **low / debug_output_left** — `py/cm_scan.py:341` — `intentional_cli_output` — `print()`
-- `7caefd0228d9787f` — **low / debug_output_left** — `py/cm_scan.py:342` — `intentional_cli_output` — `print(f"{total_files} files, {total_lines} text lines scanned.")`
-- `b3bc7a71b0b6621d` — **low / debug_output_left** — `py/cm_scan.py:343` — `intentional_cli_output` — `print()`
-- `d70c4c2870976891` — **low / debug_output_left** — `py/cm_scan.py:344` — `intentional_cli_output` — `print("## Languages")`
-- `6dcb378b42b5df95` — **low / debug_output_left** — `py/cm_scan.py:345` — `intentional_cli_output` — `print()`
-- `d4472132a3067f7d` — **low / debug_output_left** — `py/cm_scan.py:346` — `intentional_cli_output` — `print("| Language | Files | Lines |")`
-- `265284f1aa1a3520` — **low / debug_output_left** — `py/cm_scan.py:347` — `intentional_cli_output` — `print("|---|---|---|")`
-- `8e5cf974bca22701` — **low / debug_output_left** — `py/cm_scan.py:349` — `intentional_cli_output` — `print(f"| {row['language']} | {row['files']} | {row['lines']} |")`
-- `59b19cd4bf0f7f67` — **low / debug_output_left** — `py/cm_scan.py:350` — `intentional_cli_output` — `print()`
-- `0c3620761d136380` — **low / debug_output_left** — `py/cm_scan.py:351` — `intentional_cli_output` — `print("## Entry points")`
-- `97a6c63771491de6` — **low / debug_output_left** — `py/cm_scan.py:352` — `intentional_cli_output` — `print()`
-- `8e6a1bbfea517fc8` — **low / debug_output_left** — `py/cm_scan.py:355` — `intentional_cli_output` — `print(f"- {ep}")`
-- `c61814c2273ccacb` — **low / debug_output_left** — `py/cm_scan.py:357` — `intentional_cli_output` — `print("_none matched by filename — look for a router, \`func main\`, or a Dockerfile CMD_")`
-- `bef891253cda469e` — **low / debug_output_left** — `py/cm_scan.py:358` — `intentional_cli_output` — `print()`
-- `4234863203a1fa0b` — **low / debug_output_left** — `py/cm_scan.py:359` — `intentional_cli_output` — `print("## Build manifests")`
-- `358eeeb1f0079186` — **low / debug_output_left** — `py/cm_scan.py:360` — `intentional_cli_output` — `print()`
-- `8f99ef7e0cbc4678` — **low / debug_output_left** — `py/cm_scan.py:363` — `intentional_cli_output` — `print(f"- {m}")`
-- `0ed67e1a09462003` — **low / debug_output_left** — `py/cm_scan.py:365` — `intentional_cli_output` — `print("_none found — read the README and any Dockerfile before guessing how to build_")`
-- `a4efba4580a50873` — **low / debug_output_left** — `py/cm_scan.py:366` — `intentional_cli_output` — `print()`
-- `949b34708158aea0` — **low / debug_output_left** — `py/cm_scan.py:367` — `intentional_cli_output` — `print("## Markers")`
-- `ce84406aa857eff8` — **low / debug_output_left** — `py/cm_scan.py:368` — `intentional_cli_output` — `print()`
-- `36896eb1a8cf39a4` — **low / debug_output_left** — `py/cm_scan.py:371` — `intentional_cli_output` — `print(f"- {k}: {v}")`
-- `c100de05d0680a14` — **low / debug_output_left** — `py/cm_scan.py:373` — `intentional_cli_output` — `print("_no TODO/FIXME markers_")`
-- `2a64b8ee4060bfde` — **low / todo_marker** — `py/cm_scan.py:373` — `false_positive_scanner_vocabulary` — `print("_no TODO/FIXME markers_")`
-- `ae127e8a25507b0d` — **low / debug_output_left** — `py/cm_scan.py:374` — `intentional_cli_output` — `print()`
-- `c0634b13b7291b95` — **low / debug_output_left** — `py/cm_scan.py:375` — `intentional_cli_output` — `print(f"## Smell findings ({len(findings)} total)")`
-- `13dd6f4ae9dd2fc5` — **low / debug_output_left** — `py/cm_scan.py:376` — `intentional_cli_output` — `print()`
-- `c9dc3966afa787d8` — **low / debug_output_left** — `py/cm_scan.py:378` — `intentional_cli_output` — `print("_nothing matched the rule set_")`
-- `16d96a4d518a29e2` — **low / debug_output_left** — `py/cm_scan.py:381` — `intentional_cli_output` — `print("By severity: " + ", ".join(f"{k}={v}" for k, v in by_sev.most_common()))`
-- `58d2e4d1b8f95d05` — **low / debug_output_left** — `py/cm_scan.py:382` — `intentional_cli_output` — `print()`
-- `7e9a0bfc31c5f884` — **low / debug_output_left** — `py/cm_scan.py:383` — `intentional_cli_output` — `print("| Severity | Location | Hint |")`
-- `2aa4213044b7e8a5` — **low / debug_output_left** — `py/cm_scan.py:384` — `intentional_cli_output` — `print("|---|---|---|")`
-- `2a1fa2254cd5d7b7` — **low / debug_output_left** — `py/cm_scan.py:386` — `intentional_cli_output` — `print(f"| {f['severity']} | {f['file']}:{f['line']} | {f['hint']} |")`
-- `dd017f6832c7e6e6` — **low / debug_output_left** — `py/cm_scan.py:388` — `intentional_cli_output` — `print()`
-- `c835414be692f2fc` — **low / debug_output_left** — `py/cm_scan.py:389` — `intentional_cli_output` — `print(f"_{len(findings) - args.top * 3} more not shown; use --format json for all_")`
-- `8c7f25b552d848a5` — **low / debug_output_left** — `py/cm_scan.py:390` — `intentional_cli_output` — `print()`
-- `a8710568b1543b1b` — **low / debug_output_left** — `py/cm_scan.py:391` — `intentional_cli_output` — `print("_Every hit is a question, not a verdict. Read references/core/defect-taxonomy.md._")`
-- `4ff8bb6d091a43ae` — **low / debug_output_left** — `py/cm_triage.py:208` — `intentional_cli_output` — `print(json.dumps({`
-- `ed3db4fdde9474e5` — **low / debug_output_left** — `py/cm_triage.py:217` — `intentional_cli_output` — `print("# Error triage")`
-- `cb6a165bfac4c090` — **low / debug_output_left** — `py/cm_triage.py:218` — `intentional_cli_output` — `print()`
-- `808f03e4fd127085` — **low / debug_output_left** — `py/cm_triage.py:219` — `intentional_cli_output` — `print(f"**First line:** \`{first_line[:300]}\`")`
-- `c2b2a346f8b483dc` — **low / debug_output_left** — `py/cm_triage.py:220` — `intentional_cli_output` — `print()`
-- `f67eed801958dcd4` — **low / debug_output_left** — `py/cm_triage.py:223` — `intentional_cli_output` — `print("**Category:** unrecognised — fall back to the method, not a guess.")`
-- `3da776b6305403b2` — **low / debug_output_left** — `py/cm_triage.py:224` — `intentional_cli_output` — `print()`
-- `53c8f5936f2c98fc` — **low / debug_output_left** — `py/cm_triage.py:225` — `intentional_cli_output` — `print("1. Reproduce the exact case; capture the full error text.")`
-- `0aa2191c10bc02d2` — **low / debug_output_left** — `py/cm_triage.py:226` — `intentional_cli_output` — `print("2. Shrink it to the smallest input that still fails.")`
-- `d1e218b853ecb05b` — **low / debug_output_left** — `py/cm_triage.py:227` — `intentional_cli_output` — `print("3. Print the values you assume are true, at the boundary.")`
-- `730e1179cd80acba` — **low / debug_output_left** — `py/cm_triage.py:228` — `intentional_cli_output` — `print("4. Read references/core/debugging-playbook.md section 3.")`
-- `1a9bdac5cea07f08` — **low / debug_output_left** — `py/cm_triage.py:231` — `intentional_cli_output` — `print(f"**Category:** {cat['name']}")`
-- `f917fb497ef2b75c` — **low / debug_output_left** — `py/cm_triage.py:232` — `intentional_cli_output` — `print()`
-- `cfd2986297ae7a10` — **low / debug_output_left** — `py/cm_triage.py:233` — `intentional_cli_output` — `print(f"_{cat['why']}_")`
-- `3b5d21559aa0e06b` — **low / debug_output_left** — `py/cm_triage.py:234` — `intentional_cli_output` — `print()`
-- `c5afaa1240838f52` — **low / debug_output_left** — `py/cm_triage.py:235` — `intentional_cli_output` — `print("## Next commands")`
-- `6e8e2f9386d48715` — **low / debug_output_left** — `py/cm_triage.py:236` — `intentional_cli_output` — `print()`
-- `41f7743f9f48c545` — **low / debug_output_left** — `py/cm_triage.py:238` — `intentional_cli_output` — `print(f"{i}. {step}")`
-- `8807115a79796304` — **low / debug_output_left** — `py/cm_triage.py:240` — `intentional_cli_output` — `print()`
-- `ed157897a766cf3d` — **low / debug_output_left** — `py/cm_triage.py:241` — `intentional_cli_output` — `print("Also possible:")`
-- `73f44808eeb3cb91` — **low / debug_output_left** — `py/cm_triage.py:243` — `intentional_cli_output` — `print(f"- {other['name']} ({n} signals matched)")`
-- `75c7e2ba8b0e70ab` — **low / debug_output_left** — `py/cm_triage.py:245` — `intentional_cli_output` — `print()`
-- `edd186b7718e29e5` — **low / debug_output_left** — `py/cm_triage.py:246` — `intentional_cli_output` — `print("## File references found")`
-- `353a43871015ed3d` — **low / debug_output_left** — `py/cm_triage.py:247` — `intentional_cli_output` — `print()`
-- `50263d37bc552a3a` — **low / debug_output_left** — `py/cm_triage.py:250` — `intentional_cli_output` — `print(f"- \`{r}\`")`
-- `50019b96200ffe5e` — **low / debug_output_left** — `py/cm_triage.py:251` — `intentional_cli_output` — `print()`
-- `1a38c3ecc13851df` — **low / debug_output_left** — `py/cm_triage.py:252` — `intentional_cli_output` — `print("Start at the first reference in YOUR code, not the framework's.")`
-- `4891094458f9d358` — **low / debug_output_left** — `py/cm_triage.py:254` — `intentional_cli_output` — `print("_none — the message carries no file:line, so reproduce it first_")`
-- `12b27863b202732a` — **low / debug_output_left** — `py/cm_triage.py:257` — `intentional_cli_output` — `print()`
-- `525073d270753a6a` — **low / debug_output_left** — `py/cm_triage.py:258` — `intentional_cli_output` — `print("## Signals")`
-- `0cd8ca0e2e9fc667` — **low / debug_output_left** — `py/cm_triage.py:259` — `intentional_cli_output` — `print()`
-- `ea53261b605c5fd7` — **low / debug_output_left** — `py/cm_triage.py:261` — `intentional_cli_output` — `print(f"- {cat['name']} ({n}): {', '.join(hits[:8])}")`
-- `b1110cdf9b000146` — **low / debug_output_left** — `py/cm_unpack.py:71` — `intentional_cli_output` — `print(f"{len(members)} members, {total:,} bytes uncompressed")`
-- `c95915b7534c8e47` — **low / debug_output_left** — `py/cm_unpack.py:73` — `intentional_cli_output` — `print(f"  {size:>12,}  {name}")`
-- `7fb58f996e84bdfc` — **low / debug_output_left** — `py/cm_unpack.py:75` — `intentional_cli_output` — `print(f"  ... {len(members) - 200} more")`
-- `5de01e3f68913f5d` — **low / debug_output_left** — `py/cm_unpack.py:77` — `intentional_cli_output` — `print(f"WARNING: member count exceeds the limit of {max_members:,}")`
-- `45a4119224d93e9e` — **low / debug_output_left** — `py/cm_unpack.py:79` — `intentional_cli_output` — `print(f"WARNING: total size exceeds the limit of {max_bytes:,} bytes")`
-- `e5561574ddd06691` — **low / debug_output_left** — `py/cm_unpack.py:109` — `intentional_cli_output` — `print(f"skip symlink: {name}")`
-- `28acf39695d8fca8` — **med / open_without_encoding** — `py/cm_unpack.py:118` — `binary_archive_stream` — `with zf.open(info) as src, open(target, "wb") as out:`
-- `d2dc998a22e32abc` — **low / debug_output_left** — `py/cm_unpack.py:142` — `intentional_cli_output` — `print(f"skip non-regular member ({'symlink' if member.issym() else 'special'}): {member.name}")`
-- `ca7cbed1b7fc972d` — **med / open_without_encoding** — `py/cm_unpack.py:156` — `binary_archive_stream` — `with src, open(target, "wb") as out:`
-- `21409bac79d8b5c7` — **low / debug_output_left** — `py/cm_unpack.py:166` — `intentional_cli_output` — `print(f"1 member: {out_name}")`
-- `6588d6ca4f1c7502` — **med / open_without_encoding** — `py/cm_unpack.py:170` — `binary_archive_stream` — `with gzip.open(path, "rb") as src, open(target, "wb") as out:`
-- `e616e6d5e9476396` — **med / open_without_encoding** — `py/cm_unpack.py:213` — `binary_archive_stream` — `with tarfile.open(path) as tf:`
-- `86ad232260f35b88` — **low / debug_output_left** — `py/cm_unpack.py:222` — `intentional_cli_output` — `print(`
-- `6b0c4d79beb29c07` — **low / debug_output_left** — `py/cm_unpack.py:235` — `intentional_cli_output` — `print(f"\nextracted {len(written)} files into {dest.resolve()}")`
-- `c01afe76207223a5` — **low / debug_output_left** — `py/cm_unpack.py:237` — `intentional_cli_output` — `print(f"  {name}")`
-- `d3e3d3d6a9e07dca` — **low / debug_output_left** — `py/cm_unpack.py:239` — `intentional_cli_output` — `print(f"  ... {len(written) - 40} more")`
-- `2a8eedd23f61e46b` — **low / debug_output_left** — `py/cm_unpack.py:240` — `intentional_cli_output` — `print("\nNext: python3 cm_scan.py <dest> --format md")`
-- `e49c550697d1b2cb` — **low / debug_output_left** — `py/sutra.py:722` — `intentional_cli_output` — `print(f"  FAIL  {rule.id}: expected {'match' if want else 'clean'} for {line!r}")`
-- `fb996d02bce39f82` — **low / debug_output_left** — `py/sutra.py:723` — `intentional_cli_output` — `print(f"{ran} cases, {failures} failed")`
-- `b8ef9be0d7f136af` — **low / debug_output_left** — `py/sutra.py:767` — `intentional_cli_output` — `print(f"ok: {len(rules)} rules parsed from {len(rule_paths)} file(s)")`
-- `fe3521d573249046` — **low / debug_output_left** — `py/sutra.py:773` — `intentional_cli_output` — `print(f"{r.severity:4} {r.language:12} {scope:9} {r.id}")`
-- `bd190d77be19be0f` — **low / debug_output_left** — `py/sutra.py:795` — `intentional_cli_output` — `print(json.dumps({"root": str(root), "rules": len(rules),`
-- `16e3db69c04c6e28` — **low / debug_output_left** — `py/sutra.py:798` — `intentional_cli_output` — `print(render_md(findings, rules, root))`
-
-## Interpretation
-
-- **No confirmed exploitable vulnerability was established by these heuristic hits.** The two `high` records are scanner signatures in detection code, not key material. This is a context review, not proof that the repository is vulnerability-free.
-- The `med` records were individually classified as grammar/regex tokens, Cache Storage calls, or binary/descriptor I/O where text encoding is inapplicable.
-- `var` findings are retained for direct-script compatibility and scope semantics; they are low-severity maintainability findings, not security issues.
-- CLI output findings are documented terminal/reporting paths. Catch-all exception findings are limited to tool/parser/hook boundaries with explicit error conversion.
+- `a4c1252aa6d3969d` — **low / debug_output_left** — `update_manifest.py:105` — `intentional_cli_output` — `print("manifest.json is out of date — run: python3 tools/update_manifest.py")`
+- `3f36e544c619415e` — **low / debug_output_left** — `update_manifest.py:107` — `intentional_cli_output` — `print(f"manifest.json is current: {len(rows)} files, {len(langs)} languages, {words} words")`
+- `1b7903ad272b8478` — **low / debug_output_left** — `update_manifest.py:111` — `intentional_cli_output` — `print(f"manifest.json updated: {len(rows)} files, {len(langs)} languages, {words} words")`

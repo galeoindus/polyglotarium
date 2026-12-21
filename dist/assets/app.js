@@ -18,20 +18,8 @@
     });
   });
 
-  /* --------------------------------------------------------- reveal on scroll */
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    [].slice.call(document.querySelectorAll('.lang-card,.doc-card,.card,.stat,.poster-cell,.module,.cols > *')).forEach(function (el, i) {
-      el.classList.add('rv');
-      el.style.transitionDelay = (Math.min(i % 6, 5) * 45) + 'ms';
-      io.observe(el);
-    });
-    setTimeout(function () {
-      [].slice.call(document.querySelectorAll('.rv')).forEach(function (el) { el.classList.add('in'); });
-    }, 1400);
-  }
+  /* Cards and sections are static: no scroll-in animation. Content that
+     fades in as you scroll only makes a reference page slower to read. */
 
   /* ------------------------------------------------------- language filter */
   var filter = document.getElementById('langFilter');

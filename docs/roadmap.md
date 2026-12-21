@@ -2,6 +2,22 @@
 
 What is built, what is next, and what is deliberately not here yet. This page tracks the v2.0 → v3.0 blueprint: an interactive workspace on top of the static library.
 
+## Shipped in 8.0.0 — the reading pass
+
+The 7.x line added machinery. This release removed most of it from the reader's
+way.
+
+| Change | Why | Where |
+| --- | --- | --- |
+| One stylesheet, hand-written | The old sheet had three generations of rules stacked on each other; the last overrode the first and nobody could tell which was live. | `tools/site.css` |
+| No rule above a heading | Every `h2` in an article body carried a border on both sides. A line with equal space above and below belongs to neither block, so it read as debris. | `tools/site.css` |
+| Decoration removed | Gradient wash, glow blobs, gradient hover bars, uppercase letter-spaced labels, scroll-in animation on every card, stat cards. | `tools/site.css`, `tools/site.js` |
+| Six navigation items, not nine | Playground, Evals and Agent moved under Tools, where a reader looking for them would go. | `tools/build_site.py` |
+| Home page is an index | What the library is, what is in it, and a routing table from "what came in" to "where it goes". | `tools/build_site.py` |
+| All 60 references rewritten longer | More runnable examples, plainer voice, same required structure and primary sources. | `skills/coding-master/references/languages/` |
+| All 14 playbooks rewritten longer | Same. | `skills/coding-master/references/core/` |
+| Manifest regeneration is a command | `tools/update_manifest.py` recomputes the inventory and hashes instead of leaving them to drift. | `tools/update_manifest.py` |
+
 ## Shipped in 7.2.0 — the first interaction pass
 
 | Feature | What it does | Where |
