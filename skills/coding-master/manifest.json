@@ -1,0 +1,436 @@
+{
+  "name": "coding-master",
+  "version": "1.0.0",
+  "description": "All-in-one coding skill: 44 language references, 13 cross-cutting playbooks, 127 defect rules, helper tools.",
+  "languages": [
+    "assembly-x86-64",
+    "bash-shell",
+    "c",
+    "clojure",
+    "cobol",
+    "cpp",
+    "crystal",
+    "csharp-dotnet",
+    "cuda-opencl",
+    "dart-flutter",
+    "elixir",
+    "elm",
+    "erlang",
+    "fortran",
+    "fsharp",
+    "go",
+    "groovy-gradle",
+    "haskell",
+    "html-css",
+    "java",
+    "javascript-typescript",
+    "julia",
+    "kotlin",
+    "lisp-scheme-racket",
+    "lua",
+    "matlab-octave",
+    "nim",
+    "objective-c",
+    "ocaml",
+    "perl",
+    "php",
+    "powershell",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "scala",
+    "solidity",
+    "sql",
+    "swift",
+    "tcl-awk-sed",
+    "vbnet",
+    "verilog-vhdl",
+    "zig"
+  ],
+  "core_playbooks": [
+    "ai-era-code-review",
+    "build-systems-and-toolchains",
+    "cloning-and-studying-codebase",
+    "concurrency-and-memory",
+    "debugging-playbook",
+    "defect-taxonomy",
+    "error-message-decoder",
+    "performance-profiling",
+    "porting-between-languages",
+    "security-and-secrets",
+    "static-analysis-and-linting",
+    "testing-strategy",
+    "zip-and-repo-forensics"
+  ],
+  "counts": {
+    "files": 71,
+    "languages": 44,
+    "core_playbooks": 13,
+    "words": 58637
+  },
+  "tools": {
+    "python": [
+      "scripts/py/cm_scan.py",
+      "scripts/py/cm_triage.py",
+      "scripts/py/cm_unpack.py"
+    ],
+    "rust": [
+      "tools/rust/src/bin/cm_scan.rs",
+      "tools/rust/src/bin/cm_triage.rs",
+      "tools/rust/src/bin/cm_map.rs"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4809,
+      "sha256": "39b767a99ec427bf"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 13552,
+      "sha256": "3b5c4aa33acf53c3"
+    },
+    {
+      "path": "evals/evals.json",
+      "bytes": 3924,
+      "sha256": "ff0809df98a7bdd3"
+    },
+    {
+      "path": "references/core/ai-era-code-review.md",
+      "bytes": 6843,
+      "sha256": "6a7bff057529e33c"
+    },
+    {
+      "path": "references/core/build-systems-and-toolchains.md",
+      "bytes": 7878,
+      "sha256": "fd706c4fca964219"
+    },
+    {
+      "path": "references/core/cloning-and-studying-codebase.md",
+      "bytes": 7585,
+      "sha256": "9bf1988df6e2f5d9"
+    },
+    {
+      "path": "references/core/concurrency-and-memory.md",
+      "bytes": 8735,
+      "sha256": "06ad6283efefda92"
+    },
+    {
+      "path": "references/core/debugging-playbook.md",
+      "bytes": 9182,
+      "sha256": "ed94fb5e15a29250"
+    },
+    {
+      "path": "references/core/defect-taxonomy.md",
+      "bytes": 17385,
+      "sha256": "6194892fa029b650"
+    },
+    {
+      "path": "references/core/error-message-decoder.md",
+      "bytes": 13459,
+      "sha256": "5841c777f321e020"
+    },
+    {
+      "path": "references/core/performance-profiling.md",
+      "bytes": 6549,
+      "sha256": "21ab5fa64d5ef306"
+    },
+    {
+      "path": "references/core/porting-between-languages.md",
+      "bytes": 7679,
+      "sha256": "16da0cc0a8241f53"
+    },
+    {
+      "path": "references/core/security-and-secrets.md",
+      "bytes": 7717,
+      "sha256": "af8f158e9f59eaba"
+    },
+    {
+      "path": "references/core/static-analysis-and-linting.md",
+      "bytes": 6832,
+      "sha256": "486c534ee874bfb1"
+    },
+    {
+      "path": "references/core/testing-strategy.md",
+      "bytes": 7049,
+      "sha256": "1b460fd2eee5f46f"
+    },
+    {
+      "path": "references/core/zip-and-repo-forensics.md",
+      "bytes": 7441,
+      "sha256": "7a39cc55aecf8e86"
+    },
+    {
+      "path": "references/languages/00-language-index.md",
+      "bytes": 5069,
+      "sha256": "6b48a5da5064c516"
+    },
+    {
+      "path": "references/languages/assembly-x86-64.md",
+      "bytes": 4016,
+      "sha256": "ff6b3135d76afab3"
+    },
+    {
+      "path": "references/languages/bash-shell.md",
+      "bytes": 4381,
+      "sha256": "329feb0991161e53"
+    },
+    {
+      "path": "references/languages/c.md",
+      "bytes": 5017,
+      "sha256": "21f2fc1c634b5b69"
+    },
+    {
+      "path": "references/languages/clojure.md",
+      "bytes": 3003,
+      "sha256": "65ee35b6e32447a1"
+    },
+    {
+      "path": "references/languages/cobol.md",
+      "bytes": 3645,
+      "sha256": "2f9b16c2b5b71404"
+    },
+    {
+      "path": "references/languages/cpp.md",
+      "bytes": 5299,
+      "sha256": "c89c177a63607553"
+    },
+    {
+      "path": "references/languages/crystal.md",
+      "bytes": 2627,
+      "sha256": "34cb6ad733eb69f0"
+    },
+    {
+      "path": "references/languages/csharp-dotnet.md",
+      "bytes": 4992,
+      "sha256": "7a623cf2a5c27e7c"
+    },
+    {
+      "path": "references/languages/cuda-opencl.md",
+      "bytes": 3885,
+      "sha256": "34e1d8cc2bc037ae"
+    },
+    {
+      "path": "references/languages/dart-flutter.md",
+      "bytes": 3040,
+      "sha256": "e8408c97897ffea1"
+    },
+    {
+      "path": "references/languages/elixir.md",
+      "bytes": 3554,
+      "sha256": "d732cb435deefffc"
+    },
+    {
+      "path": "references/languages/elm.md",
+      "bytes": 3006,
+      "sha256": "ee11352c614e799e"
+    },
+    {
+      "path": "references/languages/erlang.md",
+      "bytes": 3006,
+      "sha256": "306bcd80e75a4460"
+    },
+    {
+      "path": "references/languages/fortran.md",
+      "bytes": 3493,
+      "sha256": "a7795b69c4a01636"
+    },
+    {
+      "path": "references/languages/fsharp.md",
+      "bytes": 2595,
+      "sha256": "7400feee98897598"
+    },
+    {
+      "path": "references/languages/go.md",
+      "bytes": 4953,
+      "sha256": "6e2ff6d47cdd1af5"
+    },
+    {
+      "path": "references/languages/groovy-gradle.md",
+      "bytes": 3804,
+      "sha256": "9b7237b0e3684dac"
+    },
+    {
+      "path": "references/languages/haskell.md",
+      "bytes": 3058,
+      "sha256": "234a920f270e2ea2"
+    },
+    {
+      "path": "references/languages/html-css.md",
+      "bytes": 4118,
+      "sha256": "c3d4ca2ccd605f29"
+    },
+    {
+      "path": "references/languages/java.md",
+      "bytes": 5311,
+      "sha256": "d97558e508b04811"
+    },
+    {
+      "path": "references/languages/javascript-typescript.md",
+      "bytes": 5335,
+      "sha256": "8110ecac6a0e6bcf"
+    },
+    {
+      "path": "references/languages/julia.md",
+      "bytes": 3335,
+      "sha256": "b2b9986127c4e581"
+    },
+    {
+      "path": "references/languages/kotlin.md",
+      "bytes": 4358,
+      "sha256": "c3e5433773f763d5"
+    },
+    {
+      "path": "references/languages/lisp-scheme-racket.md",
+      "bytes": 3185,
+      "sha256": "1546546b71c98efc"
+    },
+    {
+      "path": "references/languages/lua.md",
+      "bytes": 3094,
+      "sha256": "f55d27fef21779ed"
+    },
+    {
+      "path": "references/languages/matlab-octave.md",
+      "bytes": 4132,
+      "sha256": "aafbd1df445c16af"
+    },
+    {
+      "path": "references/languages/nim.md",
+      "bytes": 3089,
+      "sha256": "df6b64e07145118b"
+    },
+    {
+      "path": "references/languages/objective-c.md",
+      "bytes": 3314,
+      "sha256": "40e376076cdbee82"
+    },
+    {
+      "path": "references/languages/ocaml.md",
+      "bytes": 2996,
+      "sha256": "fa145cbe5155095c"
+    },
+    {
+      "path": "references/languages/perl.md",
+      "bytes": 3391,
+      "sha256": "5b8d0674524567bf"
+    },
+    {
+      "path": "references/languages/php.md",
+      "bytes": 4764,
+      "sha256": "014344cf497abe1b"
+    },
+    {
+      "path": "references/languages/powershell.md",
+      "bytes": 4114,
+      "sha256": "7461f5bf39818ce9"
+    },
+    {
+      "path": "references/languages/python.md",
+      "bytes": 5295,
+      "sha256": "0104839352ab83c0"
+    },
+    {
+      "path": "references/languages/r.md",
+      "bytes": 4293,
+      "sha256": "6cb3f4ea532f62b7"
+    },
+    {
+      "path": "references/languages/ruby.md",
+      "bytes": 4746,
+      "sha256": "6be2b6bcf509b52b"
+    },
+    {
+      "path": "references/languages/rust.md",
+      "bytes": 5773,
+      "sha256": "b55f3911d8b8b163"
+    },
+    {
+      "path": "references/languages/scala.md",
+      "bytes": 4365,
+      "sha256": "30db4734428fb0be"
+    },
+    {
+      "path": "references/languages/solidity.md",
+      "bytes": 3811,
+      "sha256": "d6615b0527694f00"
+    },
+    {
+      "path": "references/languages/sql.md",
+      "bytes": 5834,
+      "sha256": "46fe9d6572eb6abb"
+    },
+    {
+      "path": "references/languages/swift.md",
+      "bytes": 4336,
+      "sha256": "59b0fa6404bca697"
+    },
+    {
+      "path": "references/languages/tcl-awk-sed.md",
+      "bytes": 3525,
+      "sha256": "e857c9b2e3959a7d"
+    },
+    {
+      "path": "references/languages/vbnet.md",
+      "bytes": 3311,
+      "sha256": "5f19b43c658f2aab"
+    },
+    {
+      "path": "references/languages/verilog-vhdl.md",
+      "bytes": 3470,
+      "sha256": "e6e81e0eae8c9a60"
+    },
+    {
+      "path": "references/languages/zig.md",
+      "bytes": 3248,
+      "sha256": "9cdcf96d1851df61"
+    },
+    {
+      "path": "scripts/py/cm_scan.py",
+      "bytes": 9874,
+      "sha256": "457ba7c802b733fd"
+    },
+    {
+      "path": "scripts/py/cm_triage.py",
+      "bytes": 11089,
+      "sha256": "f863ba7dd68a2f15"
+    },
+    {
+      "path": "scripts/py/cm_unpack.py",
+      "bytes": 9227,
+      "sha256": "85e3a743cccfa7ee"
+    },
+    {
+      "path": "tools/rust/Cargo.toml",
+      "bytes": 600,
+      "sha256": "5249cd6fa4690a72"
+    },
+    {
+      "path": "tools/rust/README.md",
+      "bytes": 3216,
+      "sha256": "94861a0acd9b5fac"
+    },
+    {
+      "path": "tools/rust/rules/defects.tsv",
+      "bytes": 8977,
+      "sha256": "2d44b9af95d515c7"
+    },
+    {
+      "path": "tools/rust/src/bin/cm_map.rs",
+      "bytes": 11805,
+      "sha256": "59c623a3bf84d255"
+    },
+    {
+      "path": "tools/rust/src/bin/cm_scan.rs",
+      "bytes": 14388,
+      "sha256": "363f38ce1e4ee93e"
+    },
+    {
+      "path": "tools/rust/src/bin/cm_triage.rs",
+      "bytes": 12951,
+      "sha256": "4688d2f966eee9d4"
+    }
+  ]
+}

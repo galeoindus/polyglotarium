@@ -2,7 +2,7 @@
   "schema": "polyglot.pack-coverage/1",
   "language": "fr",
   "overall_status": "research_scaffold",
-  "modules_total": 29,
+  "modules_total": 27,
   "modules": [
     {
       "key": "identity",
@@ -125,19 +125,9 @@
       "status": "not_curated"
     },
     {
-      "key": "transfer",
-      "path": "translation/transfer-rules/index.json",
-      "status": "not_curated"
-    },
-    {
       "key": "exceptions",
       "path": "exceptions/irregular-forms/index.json",
       "status": "research_seeded"
-    },
-    {
-      "key": "evaluation",
-      "path": "evaluation/test-cases/index.json",
-      "status": "not_curated"
     },
     {
       "key": "sources",
@@ -152,10 +142,8 @@
   ],
   "research_seeded_modules": 19,
   "modules_curated": 0,
-  "translation_enabled": false,
   "limits": [
     "Research-seeded facts are summaries, not full inflectional paradigms or a complete grammar.",
-    "Existing English-Hindi engine is bounded and does not imply broad language coverage.",
     "No pack is marked complete based solely on a Wikipedia article."
   ]
 }

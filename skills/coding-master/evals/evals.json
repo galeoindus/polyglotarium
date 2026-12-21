@@ -1,0 +1,67 @@
+{
+  "skill_name": "coding-master",
+  "version": "1.0.0",
+  "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "debug-a-real-traceback",
+      "prompt": "mujhe ye error aa raha hai: AttributeError: 'NoneType' object has no attribute 'items' in config loader. fix kar do. file: src/config/loader.py line 88",
+      "expected_output": "Identifies that the crash site is not the cause (a lookup or parse returned None upstream), asks for or reproduces the exact input, fixes the producer of the None rather than adding a default at the consumer, and reports Found/Changed/Checked/Not checked.",
+      "expectations": [
+        "Does not invent the file contents",
+        "Names the mechanism before proposing a fix",
+        "Says what could not be checked if the code was not available"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "review-generated-code",
+      "prompt": "review this PR, it was written by an AI assistant. It adds a retry wrapper around our payment API call and a test for it.",
+      "expected_output": "Walks the AI-era review order: do the called APIs exist, are the error paths real, is the retry idempotent, do the tests assert behaviour, is anything secret or environment-specific baked in. Flags retry-without-idempotency on a payment path as blocking.",
+      "expectations": [
+        "Checks API existence against the installed version",
+        "Flags non-idempotent retry on a payment as blocking",
+        "Asks whether the test can fail"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "open-an-unfamiliar-archive",
+      "prompt": "ye zip khol ke batao ye project kya hai, kaise chalega, aur code me kya kya gadbad hai. (attached: service.zip)",
+      "expected_output": "Unpacks with the safe extractor into a fresh directory, produces the inventory map (languages, kind, entry point, build/run, tests, dependencies), reads build files before building, runs the census, and only then reports findings. Never runs an unread install script.",
+      "expectations": [
+        "Uses cm_unpack.py or enforces the same traversal/bomb limits",
+        "Reports an inventory before reading code",
+        "Reads build/install hooks before executing anything"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "port-python-to-rust",
+      "prompt": "is python script ko rust me convert karo, behaviour same rehna chahiye. price parsing with Indian number format and rounding.",
+      "expected_output": "Builds a behavioural corpus first, ports module by module, names the semantic traps that matter here (integer division, float rounding, string indexing, unicode, decimal money), and reports a differential test result plus the intended deltas.",
+      "expectations": [
+        "Uses a differential test rather than eyeballing the port",
+        "Calls out float vs decimal money handling",
+        "Lists intended behaviour deltas explicitly"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "build-error-that-is-not-a-code-error",
+      "prompt": "npm run build fails in CI but works on my laptop. error: error TS2307: Cannot find module '@/lib/api' or its corresponding type declarations.",
+      "expected_output": "Recognises the class (path alias / case-sensitivity / toolchain) rather than editing imports blindly; checks tsconfig paths, file case, the CI toolchain version and the working directory; explains why it works locally and fails in CI.",
+      "expectations": [
+        "Considers case-sensitive filesystem as a cause",
+        "Checks tsconfig paths before changing code",
+        "Does not 'fix' it by adding any"
+      ],
+      "files": []
+    }
+  ]
+}

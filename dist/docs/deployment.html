@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment · Polyglotarium</title>
+<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../modules/">Modules</a><a href="../skills/">Skills</a><a href="../docs/" class="on">Docs</a><a href="../about.html">About</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../docs/">Docs</a> / <span>Deployment</span></nav>
+  <h1>Deployment</h1>
+</section>
+<section class="wrap block doc-body"><p>The site is static. Deployment is a folder upload.</p>
+<h2>Cloudflare Pages</h2>
+<p>Project: <code>polyglotarium</code> → <code>https://polyglotarium.pages.dev</code></p>
+<ul><li>Build command: <code>python3 tools/build_library_site.py</code></li><li>Build output directory: <code>dist</code></li><li>Environment: Python 3.10+</li><li>No bindings, no secrets, no Workers AI, no D1.</li></ul>
+<h2>From a laptop</h2>
+<pre><code>python3 tools/build_library_site.py
+npx wrangler pages deploy dist --project-name polyglotarium</code></pre>
+<h2>Local preview</h2>
+<pre><code>python3 tools/build_library_site.py
+python3 -m http.server 8000 --directory dist</code></pre>
+<h2>Why an edit cannot take the site down</h2>
+<ol><li>The build runs on data, not on a running service.</li><li>The builder catches missing or malformed files and renders an empty state instead of failing.</li><li>Every page is a separate HTML file, so a bad page is a bad page — not a dead site.</li><li>The previous deployment stays live until the new upload finishes.</li></ol>
+<p>If a build does fail, the fix is always in <code>data/</code> or <code>packs/</code>; nothing outside them is needed to recover.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
+    <p class="foot-links"><a href="../docs/">Documentation</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

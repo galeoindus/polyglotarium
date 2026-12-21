@@ -52,18 +52,6 @@ CREATE INDEX IF NOT EXISTS idx_lexemes_lang_lemma ON lexemes(language_code, lemm
 CREATE INDEX IF NOT EXISTS idx_lexemes_concept_lang ON lexemes(concept_id, language_code);
 CREATE INDEX IF NOT EXISTS idx_lexemes_pos ON lexemes(language_code, pos);
 
-CREATE TABLE IF NOT EXISTS translation_edges (
-  edge_id TEXT PRIMARY KEY,
-  source_lexeme_id TEXT NOT NULL REFERENCES lexemes(lexeme_id) ON DELETE CASCADE,
-  target_lexeme_id TEXT NOT NULL REFERENCES lexemes(lexeme_id) ON DELETE CASCADE,
-  relation TEXT NOT NULL DEFAULT 'translation_equivalent',
-  confidence REAL NOT NULL DEFAULT 0.5 CHECK (confidence >= 0 AND confidence <= 1),
-  context_json TEXT NOT NULL DEFAULT '{}',
-  source_id TEXT REFERENCES data_sources(source_id),
-  review_status TEXT NOT NULL DEFAULT 'needs_review',
-  UNIQUE(source_lexeme_id, target_lexeme_id, relation)
-);
-CREATE INDEX IF NOT EXISTS idx_translation_edges_source ON translation_edges(source_lexeme_id);
 
 CREATE TABLE IF NOT EXISTS grammar_rules (
   rule_id TEXT PRIMARY KEY,
@@ -85,7 +73,6 @@ CREATE TABLE IF NOT EXISTS phrase_units (
   normalized TEXT NOT NULL,
   phrase_type TEXT NOT NULL,
   concept_id TEXT REFERENCES concepts(concept_id),
-  translation_group TEXT,
   pragmatic_notes_json TEXT NOT NULL DEFAULT '{}',
   source_id TEXT REFERENCES data_sources(source_id),
   review_status TEXT NOT NULL DEFAULT 'needs_review'

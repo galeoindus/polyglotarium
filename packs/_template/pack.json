@@ -9,9 +9,7 @@
   "status": "scaffold",
   "profile": "language-profile.json",
   "knowledge_files": {
-    "lexicon": "knowledge/lexemes.json",
     "senses": "knowledge/senses.json",
-    "phrases": "knowledge/phrases.json",
     "idioms": "knowledge/idioms.json",
     "examples": "knowledge/examples.json",
     "grammar": "knowledge/grammar.json",
@@ -23,8 +21,5 @@
     "wiktionary": null,
     "wikidata": null,
     "cldr": null
-  },
-  "notes": [
-    "A scaffold is not a translation-ready language pack. Complete and evaluate each layer before marking it curated."
-  ]
+  }
 }

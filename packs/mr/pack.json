@@ -1,59 +1,47 @@
 {
- "schema": "polyglot.pack/3",
- "code": "mr",
- "name": "Marathi",
- "native_name": "मराठी",
- "script": "Devanagari",
- "direction": "ltr",
- "script_file": "script/devanagari.json",
- "lexicon": {
-  "en-mr": "lexicon/en-mr.json"
- },
- "reverse_lexicon": "lexicon/mr-en.json",
- "phrases": "lexicon/phrases.json",
- "proper_nouns": "lexicon/proper-nouns.json",
- "idioms": "lexicon/idioms.json",
- "meanings": "lexicon/meanings.json",
- "grammar": {
-  "pronouns": "grammar/pronouns.json",
-  "rules": "grammar/rules.json"
- },
- "capabilities": {
-  "translate": [],
-  "status": "research_only"
- },
- "limits": [
-  "Scaffolded pack: the lexicon and grammar tables are empty. Fill them before use."
- ],
- "sources": [],
- "status": "scaffold",
- "profile": "language-profile.json",
- "external_links": {
-  "wikipedia": "https://mr.wikipedia.org/",
-  "wiktionary": "https://mr.wiktionary.org/",
-  "wikidata": "https://www.wikidata.org/",
-  "cldr": "https://www.unicode.org/cldr/"
- },
- "knowledge_files": {
-  "lexicon": "lexicon/en-mr.json",
-  "reverse_lexicon": "lexicon/mr-en.json",
-  "phrases": "lexicon/phrases.json",
+  "schema": "polyglot.pack/3",
+  "code": "mr",
+  "name": "Marathi",
+  "native_name": "मराठी",
+  "script": "Devanagari",
+  "direction": "ltr",
+  "script_file": "script/devanagari.json",
+  "proper_nouns": "lexicon/proper-nouns.json",
   "idioms": "lexicon/idioms.json",
   "meanings": "lexicon/meanings.json",
-  "script": "script/devanagari.json",
-  "pronouns": "grammar/pronouns.json",
-  "rules": "grammar/rules.json"
- },
- "architecture": "../../data/language-pack-architecture.json",
- "wikipedia_sources": {
-  "primary_article": "https://en.wikipedia.org/wiki/Marathi_grammar",
-  "primary_article_language": "en",
-  "additional_edition_article": "https://mr.wikipedia.org/wiki/मराठी_व्याकरण",
-  "additional_edition_language": "mr",
-  "english_reference": "https://en.wikipedia.org/wiki/Marathi_grammar"
- },
- "notes": [
-  "Full grammar and lexicon curation is pending; research seed is not a complete pack."
- ],
- "translation_enabled": false
+  "grammar": {
+    "pronouns": "grammar/pronouns.json"
+  },
+  "capabilities": {
+    "status": "research_only"
+  },
+  "limits": [
+    "Scaffolded pack: the lexicon and grammar tables are empty. Fill them before use."
+  ],
+  "sources": [],
+  "status": "scaffold",
+  "profile": "language-profile.json",
+  "external_links": {
+    "wikipedia": "https://mr.wikipedia.org/",
+    "wiktionary": "https://mr.wiktionary.org/",
+    "wikidata": "https://www.wikidata.org/",
+    "cldr": "https://www.unicode.org/cldr/"
+  },
+  "knowledge_files": {
+    "idioms": "lexicon/idioms.json",
+    "meanings": "lexicon/meanings.json",
+    "script": "script/devanagari.json",
+    "pronouns": "grammar/pronouns.json"
+  },
+  "architecture": "../../data/language-pack-architecture.json",
+  "wikipedia_sources": {
+    "primary_article": "https://en.wikipedia.org/wiki/Marathi_grammar",
+    "primary_article_language": "en",
+    "additional_edition_article": "https://mr.wikipedia.org/wiki/मराठी_व्याकरण",
+    "additional_edition_language": "mr",
+    "english_reference": "https://en.wikipedia.org/wiki/Marathi_grammar"
+  },
+  "notes": [
+    "Full grammar and lexicon curation is pending; research seed is not a complete pack."
+  ]
 }

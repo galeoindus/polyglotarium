@@ -146,22 +146,10 @@
       "purpose": "Agreement, ordering, morphology realization and punctuation generation."
     },
     {
-      "category": "translation",
-      "name": "transfer-rules",
-      "key": "transfer",
-      "purpose": "Meaning-preserving transfer rules, transformations and direction-specific mappings."
-    },
-    {
       "category": "exceptions",
       "name": "irregular-forms",
       "key": "exceptions",
       "purpose": "Irregular paradigms, suppletion, exceptions and lexicalized constructions."
-    },
-    {
-      "category": "evaluation",
-      "name": "test-cases",
-      "key": "evaluation",
-      "purpose": "Gold sentences, contrastive tests, human review and regression results."
     },
     {
       "category": "sources",

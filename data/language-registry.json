@@ -16,7 +16,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "partial_curated",
-      "translationEnabled": true,
       "summary": "हिन्दी व्याकरण के स्थानीय लेख में वर्ण विचार, शब्द विचार, वाक्य विचार और छन्द विचार जैसे अध्ययन-खंड बताए गए हैं। इसमें ध्वनि/वर्ण, शब्द-भेद और वाक्य-रचना शामिल हैं। अंग्रेज़ी विकिपीडिया का संबंधित लेख Hindi grammar से Hindustani grammar पर redirect होता है; इसलिए हिन्दी-विशिष्ट नियमों के लिए स्थानीय लेख और स्वतंत्र भाषावैज्ञानिक समीक्षा दोनों आवश्यक हैं।",
       "grammar": {
         "word_order": "SOV",
@@ -54,7 +53,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "partial_curated",
-      "translationEnabled": true,
       "summary": "English grammar covers words, phrases, clauses and texts. The article notes that personal pronouns retain case contrasts more strongly than nouns, while grammatical roles are substantially expressed through word order, prepositions and the possessive construction.",
       "grammar": {
         "word_order": "SVO",
@@ -92,7 +90,6 @@
       "direction": "rtl",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The English Wikipedia title Urdu grammar redirects to Hindustani grammar. The shared grammatical description covers SOV order, postpositions, gender/number/case inflection, pronoun case forms, aspect-tense-mood verb complexes and ergative marking in perfective contexts. Urdu-specific register, script and vocabulary must be documented separately from Hindi.",
       "grammar": {
         "word_order": "SOV",
@@ -129,7 +126,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "scaffold_with_legacy_data",
-      "translationEnabled": false,
       "summary": "The English Wikipedia grammar article describes Marathi as typically SOV, with nouns inflecting for masculine, feminine and neuter gender, number and case. It lists several case relations and describes adjective classes and verb tense/aspect. The Marathi-language article introduces grammar through language structure, letters, words and sentences, with historical and lexical context.",
       "grammar": {
         "word_order": "SOV",
@@ -167,7 +163,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The English article distinguishes Standard Colloquial Bengali (Cholit Bhasha) from Sadhu Bhasha, describes personal-pronoun distinctions by person, proximity and honorific level, noun case marking, classifiers for counting, adjective placement and inflected verb forms. The Bengali-language grammar article provides historical and descriptive context but carries a citation-quality notice.",
       "grammar": {
         "word_order": "SOV",
@@ -206,7 +201,6 @@
       "direction": "ltr (Gurmukhi); rtl (Shahmukhi)",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The English grammar article describes Modern Standard Punjabi as SOV with postpositions, two grammatical genders, number and case distinctions, declinable/indeclinable adjective classes, personal pronoun forms and a politeness distinction. The native-language article outlines sound, word, sentence and meaning study and covers both Gurmukhi and Shahmukhi scripts.",
       "grammar": {
         "word_order": "SOV",
@@ -243,7 +237,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The English Wikipedia article describes three genders, two numbers, case marking, declinable and indeclinable adjectives, postpositions, pronouns with formality/inclusivity distinctions and tense/aspect verb morphology. The Gujarati-language Wikipedia page queried for the native title currently contains no article text, so its local source is recorded as unavailable rather than treated as evidence.",
       "grammar": {
         "word_order": "SOV",
@@ -281,7 +274,6 @@
       "direction": "ltr",
       "wordOrder": "unknown (comparative hypothesis SOV; verify)",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The consulted Wikipedia article is about Bhojpuri as a language, not a dedicated grammar article. It describes its Indo-Aryan/Eastern Indo-Aryan classification, regional varieties, Devanagari use and historical Kaithi script, and sociolinguistic contact with Hindi. This is useful for identity/script/dialect metadata but does not substantiate a full grammar inventory.",
       "grammar": {
         "word_order": "unverified",
@@ -318,7 +310,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The Nepali Wikipedia grammar article divides description into वर्ण विभाग, शब्द विभाग and वाक्य विभाग. The English article notes derivational gender pairs/suffixes for some nouns, plural -harū, declinable and indeclinable adjectives, postpositions, formal pronoun distinctions and inflected verb forms.",
       "grammar": {
         "word_order": "SOV",
@@ -355,7 +346,6 @@
       "direction": "ltr",
       "wordOrder": "SOV (flexible via inflection)",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The Sanskrit grammar article describes a highly inflected nominal and verbal system, compounds, phonology and the historical grammatical tradition including Pāṇini. It distinguishes Vedic and Classical Sanskrit and treats declension, conjugation and sandhi as essential components.",
       "grammar": {
         "word_order": "flexible; SOV is common",
@@ -393,7 +383,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Tamil Wikipedia describes traditional grammar through eḻuttu (letters), sol (words), poruḷ (meaning/content), yāppu (prosodic/poetic structure) and aṇi (rhetorical ornament), while also distinguishing literary, musical and dramatic Tamil. The English article describes Tamil as agglutinative with noun/verb inflection and a typical SOV pattern. The English article carries an original-research warning, so claims need corroboration.",
       "grammar": {
         "word_order": "SOV",
@@ -431,7 +420,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Telugu Wikipedia records historical grammar works including Āndhraśabdacintāmaṇi and Bāla-vyākaraṇam. The English grammar article describes Telugu as agglutinative, generally SOV, with person, tense, case and number expressed through nominal and verbal inflection and with sandhi rules.",
       "grammar": {
         "word_order": "SOV",
@@ -468,7 +456,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Kannada Wikipedia cites Kavirajamarga and Shabdamanidarpana as important grammatical works and outlines Kannada's alphabet and descriptive categories. The English grammar article describes noun classes/gender, six case relations, pronoun distinctions for person/proximity/formality, mostly indeclinable adjectives and SOV syntax.",
       "grammar": {
         "word_order": "SOV",
@@ -505,7 +492,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The English Wikipedia grammar article describes Malayalam as Dravidian and agglutinative, generally SOV, with noun case/number inflection and verb tense, mood and causative morphology. It discusses pronouns, sandhi, negation and copula constructions. The queried Malayalam-language Wikipedia title currently has no article text, so the native page is not treated as evidence.",
       "grammar": {
         "word_order": "SOV",
@@ -542,7 +528,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Spanish grammar includes inflection on verbs, nouns, pronouns and adjectives for categories such as tense, aspect, mood, person, number and gender. The article details indicative/subjunctive/imperative forms, adjective-noun agreement and dialectal features such as voseo.",
       "grammar": {
         "word_order": "SVO (flexible due to inflection and discourse)",
@@ -579,7 +564,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "French grammar describes noun/pronoun gender and number, verb conjugation for mood, tense, aspect and voice, determiner/article systems, adjective agreement, prepositions, pronouns, negation and question formation. The English Wikipedia page carries a request for more citations, so individual claims need corroboration.",
       "grammar": {
         "word_order": "SVO",
@@ -616,7 +600,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Portuguese grammar includes gender and number inflection on nominals, distinct subject/object/prepositional pronoun forms, highly inflected verbs across tense, mood and voice, SVO clauses and null-subject constructions. Adjectives often follow nouns and agree in gender/number. The consulted article carries multiple maintenance notices.",
       "grammar": {
         "word_order": "SVO",
@@ -653,7 +636,6 @@
       "direction": "ltr",
       "wordOrder": "V2 (main clauses); verb-final subordinate clauses",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "German grammar preserves three grammatical genders and four cases, uses articles and inflected adjective forms, and has a verb-second pattern in main clauses with verb-final subordinate clauses. The article also covers separable verbs, modal particles and noun case/gender; it carries a citation-needed notice.",
       "grammar": {
         "word_order": "V2 main clauses; verb-final subordinate clauses",
@@ -690,7 +672,6 @@
       "direction": "ltr",
       "wordOrder": "flexible (canonical SVO)",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Russian grammar is highly inflectional. Nouns use six main cases and three genders; articles are absent. Verbs encode aspect and tense and include conjugation classes and verbs of motion. The article also discusses pronouns, adjectives, numerals and multiple negation.",
       "grammar": {
         "word_order": "flexible; SVO is a neutral baseline, information structure changes order",
@@ -729,7 +710,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The article is specifically about Modern Standard Chinese. It describes a largely non-inflecting system with SVO order, topic-prominent structures, modifiers before head nouns, classifiers with numerals, aspect particles, wh-in-situ questions and particle-based negation. Word/character boundaries and compounding are important.",
       "grammar": {
         "word_order": "SVO; topic-comment structures common",
@@ -767,7 +747,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Japanese grammar is agglutinative and synthetic, normally SOV, with particles marking grammatical roles and a topic-comment structure. Nouns generally lack grammatical gender and number. Verbs inflect for tense/aspect/voice/polarity but not person. i-adjectives and na-adjectives have different behavior, and honorific speech is extensive.",
       "grammar": {
         "word_order": "SOV; topic-comment structure",
@@ -805,7 +784,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Korean grammar is agglutinative, generally SOV, and has no grammatical gender on nouns. Verbs inflect for tense, aspect, mood and speech level/politeness. Honorifics strongly affect verb endings and pronouns; native Korean and Sino-Korean numeral systems coexist.",
       "grammar": {
         "word_order": "SOV",
@@ -843,7 +821,6 @@
       "direction": "rtl",
       "wordOrder": "VSO (formal/classical tendency); SVO also occurs",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Arabic grammar includes morphology (ṣarf), syntax (naḥw), lexicon and rhetoric. Classical/Modern Standard Arabic preserve richer case and inflection than many colloquial dialects. The article describes root-pattern morphology, nominal declension, pronouns, 28 consonants and dialect-dependent syntax, with VSO commonly described for formal registers.",
       "grammar": {
         "word_order": "VSO in formal/classical descriptions; SVO and other orders vary by construction/dialect",
@@ -880,7 +857,6 @@
       "direction": "ltr",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Turkish grammar is agglutinative: suffixes build much of the nominal and verbal grammar, and suffix allomorphs follow vowel harmony. Turkish has no grammatical gender, uses a T–V politeness distinction and typically SOV order. Nouns take case suffixes and verbs express person/tense/mood and negation through suffixes.",
       "grammar": {
         "word_order": "SOV",
@@ -917,7 +893,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Vietnamese grammar is analytic, usually SVO and topic-prominent, with verb serialization, head-initial phrase structure and noun classifiers. Grammatical relations are expressed mainly through word combinations and particles rather than inflectional affixes; pronoun choice reflects social relationships.",
       "grammar": {
         "word_order": "SVO; topic-prominent restructuring",
@@ -954,7 +929,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The page reached from Indonesian grammar redirects to Malay grammar. It describes affixation, compounding and reduplication; no grammatical gender; plurality often expressed by context, numerals or reduplication; and tense inferred through context/adverbs rather than verb inflection. Indonesian-specific standard grammar and usage must be verified separately from Malaysian Malay.",
       "grammar": {
         "word_order": "SVO as a common neutral pattern; voice affects argument order",
@@ -992,7 +966,6 @@
       "direction": "rtl",
       "wordOrder": "SOV",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "Persian grammar is described as comparatively analytic and without grammatical gender. Standard word order is SOV; definite articles are generally absent, plural nouns often use -hâ, object marking uses râ, and verbs employ prefixes/suffixes for tense and person. Personal pronouns may be omitted when recoverable from verb morphology.",
       "grammar": {
         "word_order": "SOV",
@@ -1030,7 +1003,6 @@
       "direction": "ltr",
       "wordOrder": "SVO",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The Swahili grammar article describes a Bantu-style noun-class system with concord across nouns, adjectives and verbs. Verbs use prefixes for subject, tense and other features, and derivational suffixes can express causative/passive meanings. The general word order is SVO, while noun-class agreement is central to sentence structure.",
       "grammar": {
         "word_order": "SVO",
@@ -1068,7 +1040,6 @@
       "direction": "ltr (Boko); rtl (Ajami)",
       "wordOrder": "unverified",
       "status": "research_scaffold",
-      "translationEnabled": false,
       "summary": "The queried Hausa grammar title has no dedicated Wikipedia article; the source route points to general Hausa-language information instead. This does not substantiate a full grammar description. The pack therefore records the writing traditions and family identity only as initial metadata and leaves grammar features explicitly unverified pending specialist sources.",
       "grammar": {
         "word_order": "unverified",

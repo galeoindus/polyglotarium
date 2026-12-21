@@ -7,7 +7,7 @@
   "records": [
     {
       "feature": "readiness_gate",
-      "value": "Do not enable translation until script, morphology, grammar, lexicon, generation and evaluation have been reviewed.",
+      "value": "Do not mark this pack curated until script, morphology, grammar, lexicon and generation have been reviewed.",
       "verification": "required"
     }
   ],

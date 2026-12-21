@@ -9,9 +9,7 @@
   "status": "partial_curated",
   "profile": "language-profile.json",
   "knowledge_files": {
-    "lexicon": "knowledge/lexemes.json",
     "senses": "knowledge/senses.json",
-    "phrases": "knowledge/phrases.json",
     "idioms": "knowledge/idioms.json",
     "examples": "knowledge/examples.json",
     "grammar": "knowledge/grammar.json",
@@ -35,6 +33,5 @@
     "additional_edition_article": null,
     "additional_edition_language": null,
     "english_reference": null
-  },
-  "translation_enabled": true
+  }
 }

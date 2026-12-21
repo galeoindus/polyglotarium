@@ -1,86 +1,73 @@
-# Polyglotarium v5
+# Polyglotarium v6
 
-**An offline multilingual language workspace with source-traceable language-pack architecture and a bounded English ⇄ Hindi reference translator.**
+**A multilingual knowledge library.** Every language is an independent pack of sourced research — script, phonology, pronunciation, orthography, lexicon, morphology, grammar, syntax, semantics, pragmatics, named entities, numerals, dialects, sources and a completeness ledger — held as plain JSON in this repository.
 
-This release restructures the existing Polyglotarium project around 29 independent language packs. Each pack has the same detailed module architecture for script, phonology, pronunciation, orthography, lexicon, senses, morphology, grammar, syntax, semantics, pragmatics, named entities, numerals, dialects, sentence generation, transfer rules, exceptions, evaluation, references and coverage.
+The site is generated from those packs and is fully static: no runtime engine, no API key, no network call in the browser.
 
-## What is included
+## What is in this repository
 
-- **29 registered language packs** matching the current public Polyglotarium language registry.
-- **29 structural modules per pack** (841 module records across the 29 packs).
-- Per-language profile, pack manifest, coverage ledger and Wikipedia research notes.
-- Paraphrased Wikipedia grammar research summaries with source URLs and source-quality caveats.
-- A distinct responsive translator interface with Light, Dark, Midnight, Forest, Sunrise and System themes.
-- Language search, source/target selectors, swap, conservative script-based auto-detection, copy, paste, speech output and Hindi gender selection.
-- Existing Devanagari reference inventory, English ⇄ Hindi dictionary, idioms, polysemy, names and a small concept-bridge seed.
-- Static single-page deployment: the browser does not call a translation API or AI model.
+- **29 language packs** under `packs/<language-code>/`, each built from the same **27 modules**.
+- **Per-module records** with a purpose, a status, a verification note and the sources behind them.
+- **Sourced research notes** paraphrased from Wikipedia, with the article URL, retrieval date, source-quality caveat and a native-article audit.
+- **A concept layer** (`data/concepts.json`, `data/graph-relations.json`) that links meanings across languages by stable identifiers.
+- **A skill library** under `skills/` — reusable agent skills that live with the data. It starts with `coding-master`.
+- **A static site** built from all of the above, in `dist/`.
 
-## Important translation scope
+## What this is not
 
-The only enabled translation path in this release is the existing bounded, local **English ⇄ Hindi** rule-based reference engine. The other 27 packs are structured research/scaffold packs: their grammar notes are starting points, not complete grammar descriptions, full dictionaries or functioning translators. Wikipedia coverage is uneven; some language-specific articles are missing, redirected, empty or carry citation/quality notices. Those gaps are recorded and must be filled using reliable grammar references, corpora and native-speaker review before translation is enabled for a language.
+There is **no translation engine** in this project. The earlier bounded English ⇄ Hindi rule-based translator, its browser port, its transfer rule sets, its bilingual lexicons and its evaluation fixtures have been removed. What remains is knowledge: grammar descriptions, module records and sourced notes, which other tools can build on.
 
-No Google Translate service, third-party translation API, cloud translation model or external AI inference is used as a runtime fallback. The Google Translate interface was used only as a general usability reference; Polyglotarium uses its own visual identity and color system.
+## Build the site
 
-## Build locally
-
-Requires Python 3.10+.
+Requires Python 3.10+. No third-party packages.
 
 ```bash
-python3 scripts/rebuild_language_architecture.py
-python3 tools/build_site.py
-python3 -m unittest discover -s tests
+python3 tools/build_library_site.py     # writes dist/
+python3 -m unittest discover -s tests   # data + build checks
+python3 -m http.server 8000 --directory dist
 ```
 
-The build writes `index.html` at the project root and a deploy-ready static directory at `dist/`.
+Then open `http://localhost:8000`.
 
-For a local preview:
+The builder is defensive: a missing or malformed pack file renders as an empty state on that page instead of failing the build, so editing one language can never take the site down.
 
-```bash
-python3 -m http.server 8000
-```
+## Deploy
 
-Open `http://localhost:8000`.
+The live site is the Cloudflare Pages project **polyglotarium** (`https://polyglotarium.pages.dev`).
 
-## Deploy to Cloudflare Pages
+- Build command: `python3 tools/build_library_site.py`
+- Output directory: `dist`
+- No environment variables, no bindings, no secrets.
 
-The repository is private and access is limited to its maintainers. In the Cloudflare Pages dashboard, use:
-
-- Build command: `python3 tools/build_site.py`
-- Build output directory: `dist`
-- Environment: Python 3.10+
-
-Or publish the already-built `dist` directory with Wrangler Pages:
+Or publish the built folder directly:
 
 ```bash
 npx wrangler pages deploy dist --project-name polyglotarium
 ```
 
-The site is static and self-contained except for the local `assets/logo.svg` file. No Workers AI, D1, R2 or secrets are required for the website to run.
-
-## Project layout
+## Layout
 
 ```text
 polyglotarium/
-├── data/                     # 29-language registry, architecture, concept seeds, source notes
-├── packs/<language-code>/    # independent language packs
+├── data/                    # registry, pack index, module architecture, concepts, relations
+├── packs/<language-code>/   # one independent pack per language
 │   ├── language-profile.json
 │   ├── pack.json
 │   ├── coverage.json
 │   ├── sources/wikipedia-grammar.json
-│   └── <29 detailed module folders>/index.json
-├── polyglot/                 # existing Python rule-based reference engine
-├── site/                     # self-contained UI, browser engine, build template
-├── scripts/                  # language architecture generation
-├── tools/                    # static site builder and data utilities
-├── docs/                     # architecture, sourcing and deployment notes
-├── assets/logo.svg           # independent textless brand mark
-└── dist/                     # deploy-ready static output (generated)
+│   └── <module folders>/index.json
+├── docs/                    # architecture, pack spec, sourcing, adding a language
+├── skills/                  # reusable agent skills (SKILL.md + references)
+├── scripts/                 # pack generation and import helpers
+├── tools/build_library_site.py
+├── tests/
+└── dist/                    # generated static site (do not edit by hand)
 ```
+
+## Adding a language
+
+See `docs/adding-a-language.md`. In short: create the pack folder, fill `pack.json`, `language-profile.json`, `coverage.json` and the module `index.json` files, add the language to `data/language-registry.json`, then rebuild.
 
 ## Content and licensing
 
-Wikipedia is used as a discovery and reference source. The project stores concise paraphrases, source URLs, access dates and limitations—not copied full articles. See [docs/wikipedia-sourcing.md](docs/wikipedia-sourcing.md) for attribution and the research workflow. Review article footers for exact licensing and preserve attribution when incorporating adapted text. Grammar rules and examples need independent verification before release as operational language data.
-
-## Version
-
-`5.0.0` — architecture expansion, sourced 29-language research scaffolds, distinctive interface redesign, selectable appearance themes, and static no-provider runtime.
+Language descriptions are paraphrased summaries of cited public sources, not copies. Every record carries a verification status; nothing in this repository should be treated as a complete grammar of any language. See `LICENSE`.

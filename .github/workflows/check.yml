@@ -6,40 +6,22 @@ on:
   pull_request:
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
 
-      - name: Validate every pack
-        run: python3 -m polyglot validate
-
-      - name: Run the test suite
+      - name: Check the data and build the site
         run: python3 -m unittest discover -s tests -v
 
-      - name: Build the site
-        run: python3 tools/build_site.py
+      - name: Build
+        run: python3 tools/build_library_site.py
 
-      - name: The committed index.html must match the pack
-        run: git diff --exit-code index.html
-
-      - name: Browser engine must match the Python engine
-        run: node site/compare.js
-
-      - name: Generated documents must match the pack
+      - name: No translation artefacts may return
         run: |
-          python3 tools/build_devanagari_doc.py
-          python3 tools/build_full_set_doc.py
-          git diff --exit-code docs/
-
-      - name: Smoke test the CLI
-        run: |
-          python3 -m polyglot translate "She reads a book."
-          python3 -m polyglot translate "वह एक किताब पढ़ती है।"
-          python3 -m polyglot set | head -5
+          ! test -d polyglot
+          ! test -d packs/hi/translation
+          ! grep -rIl '"translation_enabled"' packs data

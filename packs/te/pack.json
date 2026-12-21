@@ -5,7 +5,6 @@
   "native_name": "తెలుగు",
   "status": "research_scaffold",
   "profile": "language-profile.json",
-  "knowledge_files": {},
   "external_links": {},
   "architecture": "../../data/language-pack-architecture.json",
   "wikipedia_sources": {
@@ -18,12 +17,7 @@
   "notes": [
     "Full grammar and lexicon curation is pending; research seed is not a complete pack."
   ],
-  "translation_enabled": false,
   "capabilities": {
-    "translate": [],
     "status": "research_only"
-  },
-  "limits": [
-    "Translation is intentionally disabled: this language pack is a research scaffold, not a validated translator."
-  ]
+  }
 }

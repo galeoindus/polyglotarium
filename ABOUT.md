@@ -1,7 +1,11 @@
 # About Polyglotarium
 
-Polyglotarium is an independent multilingual language workspace. Its central data model gives every language an independent language pack with language-specific knowledge, grammar, morphology, script, semantics, pragmatics, sentence generation and evaluation modules. Stable concept identifiers provide a bridge for comparing meanings across languages.
+Polyglotarium is an independent multilingual knowledge library. Its central idea is simple: give every language the same detailed, inspectable structure, so that two languages can be compared line by line instead of ad hoc.
 
-The v5 website is static and offline at runtime. The only active translation path is the bounded rule-based English ⇄ Hindi reference engine. The remaining 27 languages have source-traceable research scaffolds, not completed translators. Wikipedia is used as a discovery/reference source with paraphrased notes and source links; every operational rule requires further verification.
+Each language is a **pack** — a folder of JSON covering identity and locale, script, phonology, prosody, pronunciation, orthography, lexicon, senses, multiword units, idioms, noun and verb morphology, derivation, parts of speech, pronouns, function words, word order, clauses, concepts, registers, named entities, numerals and dates, dialect varieties, sentence generation, irregular forms, sources and a completeness ledger.
 
-The name and visual identity are original to this project. The interface uses a distinct indigo/teal/coral palette and offers Light, Dark, Midnight, Forest, Sunrise and System appearance modes.
+Every record states three things: what it claims, how far it has been verified, and which source it came from. Wikipedia is used as a discovery and reference source with paraphrased notes and links; every operational rule still needs a grammar reference and, ideally, native-speaker review.
+
+The project publishes knowledge, not a translation service. There is no machine-translation engine in this repository: what other tools do with the packs is up to them.
+
+The name and visual identity are original to this project. The interface uses an indigo, teal and coral palette and supports light, dark and system appearance.

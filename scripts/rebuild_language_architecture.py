@@ -64,7 +64,6 @@ MODULES = [
     ("numbers", "numerals-dates", "numerals", "Number words, classifiers, dates, time, units, currencies and formatting."),
     ("dialects", "varieties", "dialects", "Regional dialects, sociolects, standardization and code-switching."),
     ("generation", "sentence-generation", "generation", "Agreement, ordering, morphology realization and punctuation generation."),
-    ("translation", "transfer-rules", "transfer", "Meaning-preserving transfer rules, transformations and direction-specific mappings."),
     ("exceptions", "irregular-forms", "exceptions", "Irregular paradigms, suppletion, exceptions and lexicalized constructions."),
     ("evaluation", "test-cases", "evaluation", "Gold sentences, contrastive tests, human review and regression results."),
     ("sources", "wikipedia-and-references", "sources", "Wikipedia sources, scholarly references, licenses, revisions and review history."),
@@ -165,8 +164,7 @@ def main():
             manifest={"schema":"polyglot.pack/3","code":code,"name":x["name"],"native_name":x["native"],"status":pack_status,"profile":"language-profile.json","knowledge_files":{},"external_links":{}}
         manifest.update({"schema":"polyglot.pack/3","code":code,"name":x["name"],"native_name":x["native"],"status":pack_status,"profile":"language-profile.json","architecture":"../../data/language-pack-architecture.json"})
         manifest.pop("model_support",None)
-        manifest["translation_enabled"] = code in ("en", "hi")
-        if code not in ("en", "hi"):
+            if code not in ("en", "hi"):
             manifest["capabilities"] = {"translate": [], "status": "research_only"}
             limits = manifest.setdefault("limits", [])
             note = "Translation is intentionally disabled: this language pack is a research scaffold, not a validated translator."
@@ -216,13 +214,13 @@ def main():
             else: status = "not_curated"
             dump(ROOT/"packs"/code/category/name/"index.json",{"schema":SCHEMA,"language":code,"module":key,"status":status,"purpose":purpose,"records":records,"review_required":True,"provenance":[x["wik_url"]]})
         # Update pack-local source notes and coverage ledger.
-        dump(ROOT/"packs"/code/"coverage.json",{"schema":"polyglot.pack-coverage/1","language":code,"overall_status":pack_status,"modules_total":len(MODULES),"modules":[{"key":k,"path":f"{c}/{n}/index.json","status":"profile_seeded" if k=="identity" else ("research_seeded" if k in seeded_keys else "not_curated")} for c,n,k,p in MODULES],"research_seeded_modules":len(seeded_keys),"modules_curated":0,"translation_enabled":code in ("en","hi"),"limits":["Research-seeded facts are summaries, not full inflectional paradigms or a complete grammar.","Existing English-Hindi engine is bounded and does not imply broad language coverage.","No pack is marked complete based solely on a Wikipedia article."]})
+        dump(ROOT/"packs"/code/"coverage.json",{"schema":"polyglot.pack-coverage/1","language":code,"overall_status":pack_status,"modules_total":len(MODULES),"modules":[{"key":k,"path":f"{c}/{n}/index.json","status":"profile_seeded" if k=="identity" else ("research_seeded" if k in seeded_keys else "not_curated")} for c,n,k,p in MODULES],"research_seeded_modules":len(seeded_keys),"modules_curated":0,"limits":["Research-seeded facts are summaries, not full inflectional paradigms or a complete grammar.","Existing English-Hindi engine is bounded and does not imply broad language coverage.","No pack is marked complete based solely on a Wikipedia article."]})
         registry["languages"].append({"code":code,"name":x["name"],"nativeName":x["native"],"script":x["script"],"scriptCode":script_codes[0],"scriptCodes":script_codes,"family":x["family"],"direction":x["direction"],"wordOrder":x["order"],"status":pack_status,"translationEnabled":code in ("en","hi"),"summary":x["summary"],"grammar":x["grammar"],"wikipediaUrl":x["wik_url"],"localWikipediaUrl":x.get("local_url"),"localWikipediaLanguage":x["local_url"].split("/")[2].split(".")[0] if x.get("local_url") else None,"sourceQuality":x["quality"],"nativeArticleAudit":NATIVE_ARTICLE_AUDIT.get(code,{"status":"not_assessed","note":"No audit note."})})
         wikipedia["languages"].append({"code":code,"name":x["name"],"sourceStatus":x["quality"],"summary":x["summary"],"grammarFeatures":x["grammar"],"nativeArticleAudit":source["native_article_audit"],"sources":source["sources"]})
     dump(ROOT/"data"/"language-registry.json",registry)
     dump(ROOT/"data"/"wikipedia-grammar-notes.json",wikipedia)
     # Keep the historic 3-pack runtime index explicit but include all 29 structural packs.
-    idx={"schema":"polyglot.pack-index/2","updated":TODAY,"registered_languages":len(LANGS),"translation_ready_languages":["en","hi"],"packs":[{"code":x["code"],"name":x["name"],"nativeName":x["native"],"status":next(l["status"] for l in registry["languages"] if l["code"]==x["code"]),"profile":f"/packs/{x['code']}/language-profile.json","grammarSource":x["wik_url"],"translationEnabled":x["code"] in ("en","hi")} for x in LANGS]}
+    idx={"schema":"polyglot.pack-index/2","updated":TODAY,"registered_languages":len(LANGS),"packs":[{"code":x["code"],"name":x["name"],"nativeName":x["native"],"status":next(l["status"] for l in registry["languages"] if l["code"]==x["code"]),"profile":f"/packs/{x['code']}/language-profile.json","grammarSource":x["wik_url"]} for x in LANGS]}
     dump(ROOT/"data"/"language-packs.index.json",idx)
     print(f"Built {len(LANGS)} language packs × {len(MODULES)} modules ({len(LANGS)*len(MODULES)} module records/files)")
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts and relations · Polyglotarium</title>
+<meta name="description" content="Polyglotarium — A multilingual knowledge library. Language packs, grammar knowledge and sourced research notes.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>A multilingual knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../modules/">Modules</a><a href="../skills/">Skills</a><a href="../docs/" class="on">Docs</a><a href="../about.html">About</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../docs/">Docs</a> / <span>Concepts and relations</span></nav>
+  <h1>Concepts and relations</h1>
+</section>
+<section class="wrap block doc-body"><p>Language-specific knowledge is useful on its own. Comparing it across languages needs a shared layer, so meanings are identified independently of any one language.</p>
+<h2>Concepts</h2>
+<p><code>data/concepts.json</code> holds stable concept identifiers — <code>noun:book</code>, <code>verb:read</code> — each with a gloss and a domain. A pack can point a lexeme at a concept instead of at a word in another language.</p>
+<h2>Relations</h2>
+<p><code>data/graph-relations.json</code> defines the relation vocabulary and its directions: <code>is_a</code>, <code>part_of</code>, <code>causes</code>, <code>used_for</code>, <code>opposite_of</code>, <code>related_to</code> and their inverses. Relations are asserted between concepts, never between raw strings, so a relation survives translation of either label.</p>
+<h2>Bridge seed</h2>
+<p><code>data/concept-bridge.seed.json</code> is a small hand-checked set of concept-to-word links across the packs. It is a seed, not a lexicon: it exists to show the shape of the link, and it is meant to grow one reviewed entry at a time.</p>
+<h2>Why it matters</h2>
+<p>Without a shared identifier, &quot;the same word in two languages&quot; is an assertion nobody can check. With one, a disagreement is a data problem with a location, and the site can show the two records side by side.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> v6.0.0 · A multilingual knowledge library. Language knowledge is research-seeded from cited public sources and is not a finished grammar of any language.</p>
+    <p class="foot-links"><a href="../docs/">Documentation</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search languages, modules, docs…" autocomplete="off">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

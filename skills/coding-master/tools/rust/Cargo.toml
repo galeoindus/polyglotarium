@@ -1,0 +1,26 @@
+[package]
+name = "codemaster-tools"
+version = "1.0.0"
+edition = "2021"
+description = "Std-only helper binaries for the coding-master skill: scan, triage, map"
+license = "MIT"
+
+# No external dependencies on purpose: these build with a bare toolchain and no
+# network access, which is exactly the situation you are in when you are handed
+# a stranger's archive and asked to make sense of it.
+
+[[bin]]
+name = "cm-scan"
+path = "src/bin/cm_scan.rs"
+
+[[bin]]
+name = "cm-triage"
+path = "src/bin/cm_triage.rs"
+
+[[bin]]
+name = "cm-map"
+path = "src/bin/cm_map.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

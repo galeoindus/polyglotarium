@@ -2,7 +2,7 @@
 
 **The script of Hindi, Marathi, Nepali, Sanskrit and a dozen other languages, described from the letter up: 15 vowels, 33 consonants, 15 matras, 70 conjuncts, 10 signs and 10 numerals — with the rules that turn them into syllables, and the Unicode facts that decide whether two pieces of text are the same.**
 
-Every table below is generated from `packs/hi/script/devanagari.json`. Change the data, rerun `tools/build_devanagari_doc.py`, and this document changes with it. Nothing here is decorative: the engine reads the same file.
+Every table below is drawn from `packs/hi/script/devanagari.json`, the script inventory the Hindi pack carries. Change the data and the pack changes; this document is the human-readable view of the same file.
 
 ---
 
@@ -40,7 +40,7 @@ An **akshara** is one written syllable: an optional consonant cluster, exactly o
 हि + न् + दी = हिन्दी     2 aksharas, 4 letters, 2 syllables
 ```
 
-Rules the engine applies (see `polyglot/script.py`):
+Rules recorded in the script inventory:
 
 1. A consonant starts an akshara unless the previous character was a virama — then it joins the cluster.
 2. A matra attaches to the akshara it follows.
@@ -354,7 +354,7 @@ The vowel goes on the *last* consonant of the cluster; everything before it is c
 | **८** | 8 | आठ | āṭh | eight |
 | **९** | 9 | नौ | nau | nine |
 
-Devanagari digits are used in Hindi, Marathi and Nepali print, but Latin digits are equally common and both are read identically. The engine converts between them (`polyglot digits`, `to_devanagari_digits`).
+Devanagari digits are used in Hindi, Marathi and Nepali print, but Latin digits are equally common and both are read identically. Both are recorded in the pack's numerals module; conversion is left to whichever tool consumes the data.
 
 ---
 
@@ -386,7 +386,7 @@ Hindi writes the inherent अ but often does not say it. The pattern:
 | लड़का | laṛkā | laṛakā |
 | नमस्ते | namaste | namaste (final e is written) |
 
-Two rules the engine implements (`transliterate.to_iast`):
+Two romanisation rules recorded in the pack:
 
 1. **A word-final inherent अ is dropped:** किताब → kitāb, कमरा → kamarā (the final letter there is आ, so it stays).
 2. **A word-final conjunct keeps it:** क्षेत्र → kṣetra, कृष्ण → kṛṣṇa, मंत्र → mantra. Sanskrit loans keep the final vowel.
@@ -446,7 +446,7 @@ Case matters in ITRANS: `k` is क, `K` is ख़, `T` is ट, `t` is त, `sh` 
 ## 11. Unicode: the details that break text matching
 
 1. **Composition exclusions.** क़ exists as U+0958, but Unicode forbids composing it, so NFC *decomposes* it into क + ़ (U+0915 U+093C). Two strings that look identical may be different byte sequences. `normalize()` applies NFC, which settles it.
-2. **Zero-width joiner and non-joiner** (U+200D, U+200C) appear in real text and change rendering, not meaning. The engine strips both.
+2. **Zero-width joiner and non-joiner** (U+200D, U+200C) appear in real text and change rendering, not meaning. Both are recorded as normalization notes in the pack.
 3. **Virama + ZWJ** is how a half-form is forced (क्‍ष); after normalisation it is just क्ष.
 4. **Combining marks have no width**; counting characters is not counting letters. Use akshara analysis, not `len()`.
 

@@ -1,11 +1,12 @@
 {
   "name": "polyglotarium",
   "private": true,
-  "version": "5.2.0",
-  "type": "module",
+  "version": "6.0.0",
+  "description": "A multilingual knowledge library: 29 language packs, 27 modules, sourced research notes.",
   "scripts": {
-    "build": "python3 tools/build_site.py",
+    "build": "python3 tools/build_library_site.py",
     "test": "python3 -m unittest discover -s tests",
-    "preview": "python3 -m http.server 8000"
-  }
+    "preview": "python3 -m http.server 8000 --directory dist"
+  },
+  "license": "SEE LICENSE IN LICENSE"
 }
