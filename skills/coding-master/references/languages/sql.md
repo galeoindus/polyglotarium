@@ -202,3 +202,10 @@ The optimisation that wastes time: adding `DISTINCT` to remove duplicates caused
 10. Do new columns carry `NOT NULL` with a default, an explicit `CHECK`, and an index if they are used in joins or filters?
 11. Is the migration forward-only, reviewed, and safe on a large table (no blocking rewrite, `CREATE INDEX CONCURRENTLY` where supported)?
 12. Do new queries have a `statement_timeout`-compatible cost, and are they covered by at least one test asserting row counts on known fixtures?
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.postgresql.org/docs/current/](https://www.postgresql.org/docs/current/)
+- [https://www.sqlite.org/docs.html](https://www.sqlite.org/docs.html)

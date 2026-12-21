@@ -225,3 +225,9 @@ The common waste of time: hand-tuning output size with extra `-D` flags when the
 10. No secret, token or endpoint that should be server-side is compiled into a client artefact.
 11. String handling at I/O boundaries goes through `Bytes` with an explicit encoding.
 12. Tests run in CI on at least one static target and one dynamic target.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://haxe.org/documentation/](https://haxe.org/documentation/)

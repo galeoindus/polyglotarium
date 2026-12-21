@@ -217,3 +217,9 @@ The optimisation that is usually a waste of time: rewriting CoffeeScript syntax 
 10. No interpolation into `eval`, `Function`, `exec`, or a regex pattern.
 11. `coffeelint` passes on the source, and ESLint passes on the compiled JavaScript.
 12. No secrets, tokens or environment-specific hosts in the source or the compiled output.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://coffeescript.org/](https://coffeescript.org/)

@@ -208,3 +208,9 @@ The optimisation that wastes time is micro-tuning PUC Lua — replacing `ipairs`
 10. Tests cover the error paths, not only the happy path, and `busted` passes from a clean checkout.
 11. No `load`, `os.execute`, `io.popen` or `debug` usage on data that came from outside the process.
 12. Any randomness used for a token, ID or salt comes from a CSPRNG, not `math.random`.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.lua.org/manual/](https://www.lua.org/manual/)

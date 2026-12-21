@@ -243,3 +243,9 @@ The common waste of time: sprinkling `@specialized` on numeric methods to avoid 
 10. Tests cover the `Left`/`Failure`/`None` branches, not only the happy path.
 11. `sbt evicted` shows no unexpected version conflict, and every new dependency is pinned and CVE-checked.
 12. Any `null` crossing from Java is wrapped in `Option` at the boundary, and the boundary has a test.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.scala-lang.org/](https://docs.scala-lang.org/)

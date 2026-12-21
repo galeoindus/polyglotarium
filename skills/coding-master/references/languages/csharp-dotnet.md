@@ -217,3 +217,9 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 10. Is a `CancellationToken` accepted and forwarded on every new async boundary?
 11. Are new endpoints covered by an authorization policy, with a DTO rather than an entity bound to the request?
 12. Is `dotnet list package --vulnerable --include-transitive` clean for the packages this diff adds?
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://learn.microsoft.com/en-us/dotnet/csharp/](https://learn.microsoft.com/en-us/dotnet/csharp/)

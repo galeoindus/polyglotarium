@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security scan triage · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Security scan triage · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="30" height="30">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../playground/">Playground</a><a href="../agent/">Agent</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Security scan triage</span></nav>
+  <h1>Security scan triage</h1>
+</section>
+<section class="wrap block doc-body"><h1>Security scan triage — 7.9.0</h1>
+<h2 id="scope">Scope</h2>
+<p>The repository&#x27;s built-in Sutra scan was run by <code>python3 tools/check.py</code> after the final source changes. It reported 178 heuristic findings: 4 medium, 174 low and 0 high. A scanner severity is a prioritisation signal, not proof that a vulnerability is reachable.</p>
+<h2 id="medium-findings-reviewed">Medium findings reviewed</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Match</th><th>Context</th><th>Triage</th><th>Reason</th></tr></thead><tbody><tr><td><code>open_without_encoding</code> in <code>tools/build_site.py</code> (two matches)</td><td>Embedded service-worker JavaScript calls the browser Cache Storage API <code>caches.open(CACHE)</code>.</td><td>False positive</td><td>This is not Python&#x27;s built-in <code>open()</code> and has no text-file encoding parameter. The source is a JavaScript string emitted into the service worker.</td></tr><tr><td><code>loose_equality</code> in <code>tools/sutra.js</code> (two matches)</td><td>Sutra&#x27;s documented operator set and parser regular expression include <code>==</code> and <code>!=</code>.</td><td>False positive for this match</td><td>These tokens are part of Sutra&#x27;s rule-language grammar and are parsed as text. They are not JavaScript equality comparisons between runtime values.</td></tr></tbody></table></div>
+<p>These four medium matches were reviewed in context and are not confirmed vulnerabilities. They remain visible in the raw scan so that the heuristic&#x27;s limitations are not hidden.</p>
+<h2 id="low-findings">Low findings</h2>
+<p>The scan also reports 174 low-severity heuristic matches. Examples include a large site-builder file, broad exception handlers in defensive file readers, intentional CLI build output, and <code>var</code> declarations in the browser rule engine. These were not all individually adjudicated in this pass. Do not treat the low count as a confirmed defect count or as a clean bill of health.</p>
+<h2 id="what-this-scan-does-not-establish">What this scan does not establish</h2>
+<ul><li>No high-severity pattern was reported by this rule set; this does not prove there are no high-impact vulnerabilities.</li><li>The scan is not a dependency audit, dynamic test, penetration test, OS sandbox assessment or formal verification.</li><li>The agent runtime still launches child processes with the host process&#x27;s operating-system identity and ambient permissions. Workspace path guards are not an OS-level sandbox.</li><li>Secret detection and redaction are heuristic and can miss unknown formats.</li></ul>
+<h2 id="required-follow-up">Required follow-up</h2>
+<p>Review remaining low findings in context, add targeted regression tests for confirmed defects, and run dependency/security tooling appropriate to the deployment environment. Preserve the raw scanner output alongside any future triage decisions.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
+    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close · Tab to move between controls</div>
+    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

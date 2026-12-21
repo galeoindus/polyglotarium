@@ -229,3 +229,9 @@ The waste of time: micro-tuning pattern matches, or hand-writing tail-recursive 
 10. `gleam format --check` and `gleam build --warnings-as-errors` pass.
 11. Tests cover the `Error` branch, not only the `Ok` path.
 12. Nothing new logs request payloads, tokens or personal data.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://gleam.run/documentation/](https://gleam.run/documentation/)

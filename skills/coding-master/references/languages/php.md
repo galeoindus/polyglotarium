@@ -239,3 +239,9 @@ The waste: turning on the JIT and expecting a web application to get faster, and
 10. Tests cover authorisation and one failure branch, and a test exists for the bug being fixed.
 11. No debug output (`dd`, `var_dump`, `dump`) and no `display_errors` change in the diff.
 12. Errors are logged with context and without secrets; no `print_r` of a whole request in a log line.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.php.net/docs.php](https://www.php.net/docs.php)

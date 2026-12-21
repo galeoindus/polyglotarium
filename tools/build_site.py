@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdrender  # noqa: E402
@@ -30,7 +31,7 @@ OUT = os.path.join(ROOT, "dist")
 SITE = "Polyglotarium"
 TAGLINE = "The coding knowledge library"
 REPO = "https://github.com/galeoindus/polyglotarium"
-VERSION = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(ROOT, "VERSION")) else "0.0.0"
+VERSION = Path(ROOT, "VERSION").read_text(encoding="utf-8").strip() if os.path.exists(os.path.join(ROOT, "VERSION")) else "0.0.0"
 SKILL_VERSION = VERSION
 
 
@@ -110,7 +111,24 @@ def title_of(text: str, fallback: str) -> str:
 
 
 def h2s(text: str):
-    return [m.group(1).strip() for m in re.finditer(r"^##\s+(.+)$", text, re.M)]
+    """Return real level-two headings, excluding examples inside fenced code."""
+    lines = []
+    in_fence = False
+    fence_char = None
+    fence_len = 0
+    for line in text.replace("\r\n", "\n").splitlines():
+        match = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if match:
+            marker = match.group(1)
+            if not in_fence:
+                in_fence, fence_char, fence_len = True, marker[0], len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len:
+                in_fence, fence_char, fence_len = False, None, 0
+            continue
+        if not in_fence:
+            lines.append(line)
+    clean = "\n".join(lines)
+    return [m.group(1).strip() for m in re.finditer(r"^##\s+(.+)$", clean, re.M)]
 
 
 def strip_lead_heading(text: str) -> str:
@@ -826,6 +844,8 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
+<a class="doc-card" href="security-scan-triage-7.9.0.html"><strong>Security scan triage</strong><span>7.9.0 findings</span><p>Contextual review of medium scanner matches and remaining limitations.</p></a>
+<a class="doc-card" href="language-reference-policy.html"><strong>Language reference policy</strong><span>Evidence and version checks</span><p>How language claims, official sources, examples and editorial review are verified.</p></a>
 <a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
 <a class="doc-card" href="security-audit.html"><strong>Security review record</strong><span>What was checked</span><p>Scope, method, measured scan results, triaged findings and the checks that were not run.</p></a>
 <a class="doc-card" href="independent-design-notes.html"><strong>Independent design notes</strong><span>Architecture research</span><p>High-level engineering principles considered from public projects, implemented independently here.</p></a>
@@ -1387,7 +1407,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v4';
+const CACHE = 'polyglotarium-v5';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
@@ -1490,6 +1510,9 @@ def main() -> None:
     write("docs/trust-model.html", page_doc("Runtime trust model", read_text(os.path.join(ROOT, "docs", "trust-model.md"))))
     write("docs/security-audit.html", page_doc("Security review record", read_text(os.path.join(ROOT, "docs", "security-audit.md"))))
     write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
+    write("docs/language-reference-policy.html", page_doc("Language reference policy", read_text(os.path.join(ROOT, "docs", "language-reference-policy.md"))))
+    write("docs/review-7.9.0.html", page_doc("Polyglotarium 7.9.0 review", read_text(os.path.join(ROOT, "docs", "review-7.9.0.md"))))
+    write("docs/security-scan-triage-7.9.0.html", page_doc("Security scan triage", read_text(os.path.join(ROOT, "docs", "security-scan-triage-7.9.0.md"))))
     write("agent-rules.html", page_agent_rules(langs))
     agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
     agent_doc = agent_doc.replace("../docs/trust-model.md", "../docs/trust-model.html")

@@ -66,7 +66,7 @@ Only the second and third are "cloning" in the sense of rewriting. Both need a b
 Before writing new code, extract the old behaviour into a list you can test:
 
 ```markdown
-## Behaviour inventory — <project>
+## Behaviour inventory — `project`
 | # | Operation | Input | Expected output | Edge cases observed | Source |
 |---|-----------|-------|-----------------|---------------------|--------|
 | 1 | parse_price("₹1,23,456.78") | Indian grouping | 123456.78 | empty → 0? tested: raises | price.py:44 |

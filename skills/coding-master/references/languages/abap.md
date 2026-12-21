@@ -212,3 +212,9 @@ The optimisation that is usually a waste of time: rewriting statement syntax ins
 10. `abaplint` is clean on the change, and the object is in a transportable package, not `$TMP`.
 11. Field names and messages come from a message class, not from string literals duplicated across programs.
 12. No `BREAK-POINT` without an `ID` checkpoint group left in the code.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://help.sap.com/docs/abap-cloud](https://help.sap.com/docs/abap-cloud)

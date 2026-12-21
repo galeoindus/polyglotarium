@@ -213,3 +213,10 @@ The common optimisation that wastes time is sprinkling `@CompileStatic` across t
 10. `./gradlew check` is green, including CodeNarc and `spotlessCheck`.
 11. No credentials, tokens or internal hostnames in any script, properties file or test resource.
 12. Every `!`/`return` inside a closure was checked for the "returns from the closure" semantics, and exceptions in pipeline steps fail the stage and log their cause.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://groovy-lang.org/documentation.html](https://groovy-lang.org/documentation.html)
+- [https://docs.gradle.org/current/userguide/userguide.html](https://docs.gradle.org/current/userguide/userguide.html)

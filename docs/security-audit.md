@@ -23,7 +23,7 @@ claims that the code is free of vulnerabilities.
    hook rewrites, session replay.
 2. Run the project's own scanner over the source tree and triage what it reports.
 3. Run the unit tests and the build with warnings promoted to errors.
-4. Record the limits of each of the above in [the trust model](trust-model.md).
+4. Record the limits of each of the above in [the trust model](https://github.com/galeoindus/polyglotarium/blob/main/docs/trust-model.md).
 
 ## Scan results
 
@@ -111,4 +111,4 @@ python3 skills/coding-master/scripts/py/cm_scan.py polyglotarium --format json
 ```
 
 A finding you think is real belongs in a private report — see
-[SECURITY.md](../SECURITY.md) — not in a public issue.
+[SECURITY.md](https://github.com/galeoindus/polyglotarium/blob/main/SECURITY.md) — not in a public issue.

@@ -205,3 +205,9 @@ The waste of time: micro-optimising a function that runs once, and rewriting com
 10. Every `async def` call site is awaited or explicitly scheduled and referenced; no blocking I/O inside a coroutine.
 11. New tests assert concrete values and would fail if the change were reverted; the `Err`/empty/boundary cases are covered, not just the happy path.
 12. `ruff check` and `ruff format --check` pass; no new dependency added without a pin in the lockfile.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.python.org/3/](https://docs.python.org/3/)

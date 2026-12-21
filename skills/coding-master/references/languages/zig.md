@@ -199,3 +199,9 @@ The common waste of time is sprinkling `inline` on every function and hand-unrol
 10. Shared mutable state has a mutex or atomics, and the ownership rule is written in a comment.
 11. Error sets are narrow and named, not `anyerror`, so callers can switch exhaustively.
 12. Release builds of the binary are exercised in CI, not only Debug builds.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ziglang.org/documentation/](https://ziglang.org/documentation/)

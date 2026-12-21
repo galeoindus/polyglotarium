@@ -1,5 +1,74 @@
 # Changelog
 
+## 7.9.0 — 2026-12-21
+
+An evidence-and-verification release: the pack now distinguishes what has been
+structurally checked from what has been verified against a named version, and
+the site build checks its own output.
+
+### Language references
+
+- Added authoritative primary-source entry points to all 60 language
+  references, described as starting points rather than proof that every
+  version-sensitive statement was re-checked.
+- Added `docs/language-reference-policy.md`: source hierarchy, exact-version
+  evidence, editorial review records, and independent statuses for structural,
+  version, example and editorial checks.
+- Added `tools/audit_language_refs.py` and wired it into `tools/check.py`.
+- Regenerated `ALL-LANGUAGES.md`; refreshed manifest sizes and SHA-256 prefixes,
+  with a test that checks every recorded file entry.
+
+### Coding Master 2.3.0
+
+- Exact-version API and flag verification, specification-versus-implementation
+  distinctions, formal-assurance boundaries, and browser and accessibility
+  release gates.
+- Four new evaluation scenarios — version-sensitive claims, security triage,
+  formal verification, accessibility — for 10 in total.
+
+### Site
+
+- Added `tools/qa_site.py`: checks every generated page for title, language and
+  viewport metadata, broken local links and assets, and missing fragment
+  targets. It runs as part of the check command.
+- Fixed a real navigation defect: headings inside fenced code examples were
+  being added to generated tables of contents even though they are not rendered
+  as headings.
+- Fixed source-document links that pointed at Markdown files absent from the
+  published site.
+- Kept the 7.8.1 fix: `[hidden]{display:none!important}` stops the search dialog
+  from covering the page on load. Service-worker cache is now
+  `polyglotarium-v5`.
+- Kept the security review record (`docs/security-audit.md`) and the rewritten
+  `SECURITY.md`; the supported-version table now covers 7.9.x and 7.8.x.
+- Exposed the language policy, release review and security triage pages in the
+  generated documentation.
+
+### CI
+
+- **Fixed the release workflow, which failed on every tag push (v7.7.0, v7.8.0,
+  v7.8.1).** It used a release action that updates an existing release, and
+  GitHub rejects that on an immutable release:
+  `target_commitish cannot be changed when release is immutable`. The workflow
+  now builds the four binaries on Linux, macOS and Windows, uploads them as
+  artifacts, and creates the release exactly once with its assets attached in
+  the same call. If a release already exists it is left untouched instead of
+  being edited.
+- Binary assets now carry a platform suffix (`cm-scan-linux-amd64`,
+  `sutra-check-windows-amd64.exe`, …) so the three operating systems no longer
+  overwrite each other's files.
+
+### Verification
+
+- 56 unit tests pass; `compileall` and `node --check` pass for every entry point.
+- `tools/check.py` passes: 60/60 language references structurally audited,
+  combined bundle up to date, 91 Sutra rules parsed, 26 rule cases pass, key
+  shaped-literal scan clean, site QA 100 pages with no broken local targets.
+- Site build renders 114 files, including the 60 language pages, 14 playbooks,
+  91 Sutra rules and 10 evaluation prompts.
+- Preserved: 60 language references, 14 playbooks, 91 Sutra rules, 8 Python
+  scripts, 4 Rust binaries.
+
 ## 7.8.1 — 2026-12-21
 
 ### Fixed

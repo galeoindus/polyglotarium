@@ -206,3 +206,9 @@ The wasted effort is GC tuning — `min_heap_size`, `fullsweep_after`, `hibernat
 10. Processes that spawn or monitor others handle `'DOWN'` and `{'EXIT', ...}` and clean up their state.
 11. Records shared across modules live in `include/`, and a changed record has a `code_change/3` path.
 12. Tests cover the crash-and-restart path, not just the happy path of each callback.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.erlang.org/doc/](https://www.erlang.org/doc/)

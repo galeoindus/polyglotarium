@@ -3,12 +3,12 @@
 **A coding knowledge library.** Sixty language references, fourteen cross-cutting playbooks, ninety-one defect rules and the tooling to run them — published as a static site and as an agent skill called **Coding Master**.
 
 [![site](https://img.shields.io/badge/site-polyglotarium.pages.dev-4f46e5)](https://polyglotarium.pages.dev)
-[![skill](https://img.shields.io/badge/skill-coding--master%202.2.0-0d9488)](skills/coding-master/SKILL.md)
-[![license](https://img.shields.io/badge/license-MIT-f97316)](LICENSE)
+[![skill](https://img.shields.io/badge/skill-coding--master%202.3.0-0d9488)](skills/coding-master/SKILL.md)
+[![license](https://img.shields.io/badge/license-MIT-f97316)](https://github.com/galeoindus/polyglotarium/blob/main/LICENSE)
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Release:** v7.8.1 · **Skill version:** 2.2.0
+- **Release:** v7.9.0 · **Skill version:** 2.3.0
 
 ---
 
@@ -21,18 +21,18 @@
 | `skills/coding-master/language/sutra/` | 91 rules | Sutra, a small declarative language for defects — condition, severity, message, fix |
 | `skills/coding-master/scripts/py/` | 8 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle`, the `cm` wrapper and the MCP server — standard library only |
 | `skills/coding-master/tools/rust/` | 4 binaries | `cm-scan`, `cm-triage`, `cm-map`, `sutra-check` — no external crates |
-| `skills/coding-master/evals/` | 9 | Test prompts, each stating what a good answer must contain |
+| `skills/coding-master/evals/` | 10 | Test prompts, each stating what a good answer must contain |
 | `tools/build_site.py` | 1 | Renders the pack into `dist/` |
 
-### The eleven sections in every language reference
+### The twelve sections in every language reference
 
-**Poster** · **Snapshot** · **Project structure** · **Toolchain** · **Idioms that matter** · **Top defects** · **Debugging** · **Error decoder** · **Performance** · **Security** · **Review checklist**
+**Poster** · **Snapshot** · **Project structure** · **Toolchain** · **Idioms that matter** · **Top defects** · **Debugging** · **Error decoder** · **Performance** · **Security** · **Review checklist** · **Primary sources and version checks**
 
 The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of *what it looks like* and *the fix*. The error decoder turns the message you actually got into what it means and what to do.
 
 ## The agent runtime
 
-`polyglotarium/` is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the [runtime trust model](docs/trust-model.md) before enabling command execution.
+`polyglotarium/` is a coding-agent runtime: one workspace, seven tools, four permission modes, five hooks, an append-only session transcript, subagents and an MCP client. Standard library only. It includes deny-first permissions, re-authorised hook rewrites, sensitive-file exclusions, transcript redaction, schema validation and bounded subprocess/MCP operations. Read the [runtime trust model](/docs/trust-model.html) before enabling command execution. The [language reference policy](/docs/language-reference-policy.html) explains how primary sources and version-sensitive claims are checked.
 
 ```bash
 python3 -m polyglotarium.cli run "add a retry to the uploader" --workspace . --mode edit
@@ -40,7 +40,7 @@ python3 -m polyglotarium.cli tools
 python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py
 ```
 
-`POLY_BASE_URL`, `POLY_API_KEY` and `POLY_MODEL` point it at any OpenAI-shaped endpoint; nothing is written to a file. Read `docs/agent.md` for the design, the [trust model](docs/trust-model.md) for security boundaries, and the [independent design notes](docs/independent-design-notes.md) for the architectural research record.
+`POLY_BASE_URL`, `POLY_API_KEY` and `POLY_MODEL` point it at any OpenAI-shaped endpoint; nothing is written to a file. Read `docs/agent.md` for the design, the [trust model](/docs/trust-model.html) for security boundaries, and the [independent design notes](/docs/independent-design-notes.html) for the architectural research record.
 
 ## What the site does
 
@@ -117,7 +117,7 @@ Every push to `main` rebuilds and republishes. If a build fails, the previous de
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). It covers the code, the site and the written references in this repository.
+MIT — see [LICENSE](https://github.com/galeoindus/polyglotarium/blob/main/LICENSE). It covers the code, the site and the written references in this repository.
 
 Language names and tool names belong to their owners and are used descriptively. Every reference is original prose written for this pack; no documentation text is copied. Commands are given as they are documented by the tools themselves, and a reference is not a substitute for the tool's own `--help` at the version you run.
 

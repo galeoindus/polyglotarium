@@ -199,3 +199,9 @@ The waste of time: **`-ffast-math` (or `-Ofast`) as a first performance step.** 
 10. Any OpenMP loop has `private`/`reduction` on every per-iteration variable, and the absence of cross-iteration dependencies is stated, not assumed.
 11. Real comparisons use a tolerance; no `-ffast-math` on a path whose results are validated.
 12. A known case is compared against an independent reference (NumPy, analytic solution, previous version) with the delta recorded.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://fortran-lang.org/learn/](https://fortran-lang.org/learn/)

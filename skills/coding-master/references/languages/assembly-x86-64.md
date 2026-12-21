@@ -198,3 +198,9 @@ A useful discipline: when a hand-written routine is slower than the compiler, th
 10. The hand-written version is justified by a `perf` measurement in the commit message, and a portable C path exists and is tested.
 11. Comments say what the block does and which ABI it assumes, not what each mnemonic means.
 12. The change was verified in a debugger and under a sanitizer, not only by reading the listing.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)

@@ -229,3 +229,9 @@ A common waste of time is adding `-O3 -inline` and expecting a win on a program 
 10. `dub lint --style-check` is clean on the changed files, and `dfmt` leaves no diff.
 11. `dub.selections.json` is committed and unchanged by the build.
 12. The change has been built and run with `--build=release`, not only in debug.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://dlang.org/spec/spec.html](https://dlang.org/spec/spec.html)

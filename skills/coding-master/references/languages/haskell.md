@@ -208,3 +208,9 @@ The waste of time: turning on `-XStrict` project-wide, or hand-inserting `seq` a
 10. Property tests exist for the new invariant (QuickCheck/Hedgehog), not just example tests.
 11. No new dependency without a version bound in `build-depends`; `cabal gen-bounds` agrees.
 12. Concurrency added here is bounded (no unbounded `forkIO` per request) and the build has `-threaded -rtsopts`.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.haskell.org/documentation/](https://www.haskell.org/documentation/)

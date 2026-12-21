@@ -229,3 +229,9 @@ The common waste of time: adding `inline` to every function "for speed" and micr
 10. detekt and ktlint are clean, and warnings are errors in the build.
 11. New dependencies are pinned in the version catalog and come from `mavenCentral`/`google()`, not an ad-hoc repository.
 12. Tests cover the failure path (timeout, null, empty, cancellation), not just the happy path.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://kotlinlang.org/docs/home.html](https://kotlinlang.org/docs/home.html)

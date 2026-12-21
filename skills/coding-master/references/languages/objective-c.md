@@ -218,3 +218,9 @@ The waste of time: micro-optimising `objc_msgSend` or replacing small Foundation
 10. Public headers carry nullability annotations and lightweight generics; initialisers are marked `NS_DESIGNATED_INITIALIZER`.
 11. Category methods are prefixed; no two categories define the same selector.
 12. Secrets are in the Keychain, ATS is on, and any unarchiving requires secure coding with an allow-list.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)

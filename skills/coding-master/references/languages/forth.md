@@ -203,3 +203,9 @@ The waste of time: rewriting `dup swap over` sequences by hand to save a stack s
 10. Cell-size-dependent code goes through `cell`/`cells`, and no literal 4 or 8 appears as an address stride.
 11. New words have at least one `T{ ... -> ... }T` case, and the harness prints zero errors.
 12. The build tested was `gforth-fast` or the target, not only the instrumented `gforth`.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://forth-standard.org/standard/](https://forth-standard.org/standard/)

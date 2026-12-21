@@ -211,3 +211,9 @@ The optimisation that is usually a waste of time: `cacheAsBitmap = true` on anyt
 10. No mutable `static` state added, and no new `parent.parent` traversal.
 11. External content is loaded under an explicit policy: named domains, no wildcard, no `allowScriptAccess=always`.
 12. Release build sets `-debug=false`, `-omit-trace-statements=true`, and does not ship a SWF that logs personal data.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://airsdk.dev/docs/](https://airsdk.dev/docs/)

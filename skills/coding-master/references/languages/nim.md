@@ -200,3 +200,9 @@ The common waste of time is hand-rolling object pools or manual memory tricks to
 10. Tests exist under `tests/`, are wired into the `.nimble` `test` task, and pass in `-d:release` as well as debug.
 11. No SQL, shell or HTML string built from user input; parameters and escaping are used instead.
 12. Exported procs have doc comments, and `nim doc --project` builds without warnings.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://nim-lang.org/docs/](https://nim-lang.org/docs/)

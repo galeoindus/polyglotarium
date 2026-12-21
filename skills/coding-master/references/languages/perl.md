@@ -230,3 +230,9 @@ The waste: `study()` and rewriting regexes to avoid `$&` or `$'`. `study` has be
 10. `perlcritic` at the project's severity passes; `prove -l t/` is green.
 11. Tests cover malformed input and the failure branch, not only the happy path.
 12. No `print STDERR` debugging or `Data::Dumper` output left in the diff.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://perldoc.perl.org/](https://perldoc.perl.org/)

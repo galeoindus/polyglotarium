@@ -211,3 +211,9 @@ The classic waste of time is shrinking loop counters and small values to `uint8`
 10. Events emitted for every state change an indexer or UI needs, with the right fields indexed.
 11. Fuzz and invariant tests cover the accounting invariants (sum of shares equals total assets, no user can withdraw more than deposited plus yield); a fork test covers the live integration.
 12. Slither and solhint are clean, or every remaining finding has a comment explaining why it is accepted.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.soliditylang.org/](https://docs.soliditylang.org/)

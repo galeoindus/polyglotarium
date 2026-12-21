@@ -1,12 +1,13 @@
 {
   "name": "coding-master",
   "private": true,
-  "version": "7.8.1",
-  "description": "Polyglotarium 7.8.1: 60 language references, 14 engineering playbooks, 91 Sutra rules and Coding Master.",
+  "version": "7.9.0",
+  "description": "Polyglotarium 7.9.0: 60 language references, 14 engineering playbooks, 91 Sutra rules and Coding Master 2.3.0.",
   "scripts": {
     "build": "python3 tools/build_site.py",
     "test": "python3 -m unittest discover -s tests",
-    "preview": "python3 -m http.server 8000 --directory dist"
+    "preview": "python3 -m http.server 8000 --directory dist",
+    "audit:languages": "python3 tools/audit_language_refs.py"
   },
   "license": "SEE LICENSE IN LICENSE"
 }

@@ -223,3 +223,10 @@ The optimisation that wastes time: adding `const` and `RepaintBoundary` everywhe
 10. `flutter analyze` and `dart format --set-exit-if-changed` pass with no new ignores.
 11. New behaviour has a widget or unit test, and state transitions are tested, not just rendering.
 12. Release build verified (`flutter build appbundle --release`) when platform config, plugins or assets changed.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://dart.dev/guides](https://dart.dev/guides)
+- [https://docs.flutter.dev/](https://docs.flutter.dev/)

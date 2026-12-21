@@ -20,9 +20,9 @@ There are two surfaces worth attention:
 
 | Version | Supported |
 | ------- | --------- |
-| 7.8.x   | Yes — current line |
-| 7.7.x   | Security fixes only |
-| 7.6.x and earlier | No |
+| 7.9.x   | Yes — current line |
+| 7.8.x   | Security fixes only |
+| 7.7.x and earlier | No |
 | 6.x and earlier | No — removed from this repository |
 
 Only the current line receives fixes. Older release lines were a different

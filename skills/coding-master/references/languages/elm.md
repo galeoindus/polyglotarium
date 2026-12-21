@@ -230,3 +230,9 @@ The common waste of time: rewriting pure list functions or hand-optimising `fold
 10. `elm-format --validate` and `elm-review` are clean, and `elm make --optimize` builds.
 11. Tests cover the new `update` transitions and at least one malformed payload per new decoder.
 12. Nothing new renders user-controlled URLs or raw HTML.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://guide.elm-lang.org/](https://guide.elm-lang.org/)

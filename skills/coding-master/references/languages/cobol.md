@@ -206,3 +206,9 @@ The waste of time: **shaving `PIC` widths to save storage.** Packing a `PIC 9(7)
 10. `RETURN-CODE` is set non-zero on every failure path, and the program does not `STOP RUN` from a subprogram.
 11. Comparisons pair numeric with numeric and alphanumeric with alphanumeric, with matching `USAGE`.
 12. The change was tested against a file at the real record length and volume, including the maximum-length record and one malformed record.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.ibm.com/docs/en/cobol-zos](https://www.ibm.com/docs/en/cobol-zos)

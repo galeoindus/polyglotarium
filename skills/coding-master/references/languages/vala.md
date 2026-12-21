@@ -207,3 +207,9 @@ The optimisation that is a waste of time: hand-tuning the generated C, or chasin
 10. Property reads inside loops are replaced by field access, and string building in loops uses `StringBuilder`.
 11. `io.elementary.vala-lint src/` is clean (or the project's own config is), and no `// vala-lint=skip-file` was added to silence it.
 12. No `assert` is guarding input validation, and no `printf` receives an untrusted format string.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.vala.dev/](https://docs.vala.dev/)

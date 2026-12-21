@@ -215,3 +215,10 @@ The wasted effort is converting an entire Racket program to `#lang typed/racket`
 10. Tests live where the runner finds them: `raco test` reaches them, or `asdf:test-system` is wired to a real test system.
 11. `compiled/` and `*.fasl` are ignored, and the build compiles (`raco make`) rather than interpreting on every run.
 12. Formatting is stable under the project's tool, and parentheses were never the thing under review.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://racket-lang.org/documentation/](https://racket-lang.org/documentation/)
+- [https://www.gnu.org/software/mit-scheme/documentation/](https://www.gnu.org/software/mit-scheme/documentation/)

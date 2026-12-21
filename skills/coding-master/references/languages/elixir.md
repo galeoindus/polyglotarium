@@ -209,3 +209,9 @@ The waste of time: micro-optimising pure functions and swapping `Enum` for hand-
 10. Tests cover the error path and use `start_supervised!/1` plus `assert_receive` rather than `Process.sleep/1`.
 11. No `raw/1` on user content, no interpolated `fragment`, no secrets committed.
 12. `mix.lock` is committed and `mix hex.audit` / `mix deps.audit` are clean.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://hexdocs.pm/elixir/](https://hexdocs.pm/elixir/)

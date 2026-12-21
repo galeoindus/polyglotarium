@@ -92,7 +92,10 @@ def main() -> int:
 
     ok &= check_key_literals()
     ok &= step("tests", [PY, "-m", "unittest", "discover", "-s", "tests"])
+    ok &= step("language reference audit", [PY, os.path.join("tools", "audit_language_refs.py")])
+    ok &= step("language bundle freshness", [PY, os.path.join(SKILL, "scripts", "py", "cm_bundle.py"), "--check"])
     ok &= step("site build", [PY, os.path.join("tools", "build_site.py")])
+    ok &= step("static site QA", [PY, os.path.join("tools", "qa_site.py")])
     ok &= step("rule grammar", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules, "--check"])
     ok &= step("rule cases", [PY, os.path.join(SKILL, "scripts", "py", "sutra.py"), *rules,
                               "--test", os.path.join(SKILL, "language", "sutra", "tests", "cases.json")])

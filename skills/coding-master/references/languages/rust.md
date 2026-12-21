@@ -217,3 +217,10 @@ The waste of time: turning on LTO, `codegen-units = 1` and `panic = "abort"` bef
 10. `cargo clippy --all-targets --all-features -- -D warnings` and `cargo fmt --check` pass; `cargo audit` reports nothing new.
 11. Public API types derive `Debug`; public enums that may grow are `#[non_exhaustive]`.
 12. New dependencies are justified in the PR description, and any with a `build.rs` or proc macro are called out explicitly.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://doc.rust-lang.org/book/](https://doc.rust-lang.org/book/)
+- [https://doc.rust-lang.org/reference/](https://doc.rust-lang.org/reference/)

@@ -207,3 +207,10 @@ The common waste of time is hand-tuning LUT counts and sprinkling `(* keep *)` o
 10. VHDL uses `numeric_std` only, `rising_edge(clk)`, `others =>` in every aggregate, and matching `to`/`downto` ranges on every port map.
 11. Both simulation and synthesis have been run on this diff, and the resource and timing reports were read — not just "it compiles".
 12. Constraints were updated for any new clock, port or crossing introduced by the change.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://standards.ieee.org/standard/1800-2023.html](https://standards.ieee.org/standard/1800-2023.html)
+- [https://standards.ieee.org/standard/1076-2019.html](https://standards.ieee.org/standard/1076-2019.html)

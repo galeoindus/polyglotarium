@@ -224,3 +224,9 @@ The optimisation that is a waste of time: hand-rolling aggregation in a DATA ste
 10. Macro values that can contain special characters go through `%superq`/`%bquote`, and `%sysevalf` is used wherever the arithmetic is not integral.
 11. No intermediate dataset in `WORK` that a later program needs; permanent libraries for anything reused.
 12. No credential, password, or connection string in the code, and no `PROC SQL` or macro built by concatenating external input.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://documentation.sas.com/](https://documentation.sas.com/)

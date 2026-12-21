@@ -205,3 +205,9 @@ The optimisation that is a waste of time: rewriting a `for` loop as `sapply`/`ap
 10. `renv.lock` is committed and current (`renv::status()` clean); no `install.packages()` in package code.
 11. `lintr::lint_package()` and `styler::style_pkg()` are clean, and `R CMD check --as-cran` has no WARNING or NOTE you have not read.
 12. No `eval(parse())`, no `paste()`-built shell command or SQL, and no secret in a tracked file.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://cran.r-project.org/manuals.html](https://cran.r-project.org/manuals.html)

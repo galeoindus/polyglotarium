@@ -203,3 +203,10 @@ A common waste of time is optimising selector performance — "deep selectors ar
 10. Fonts and images are sized, subset and lazy where appropriate — no layout shift on load.
 11. Logical properties used for anything directional, so RTL does not need a second stylesheet.
 12. Markup validates, and any validator warning that was deliberately ignored is explained in the diff.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.mozilla.org/en-US/docs/Web/HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)

@@ -215,3 +215,9 @@ The wasted effort is `pmap`. It exists, it is bounded by a pool tied to the core
 10. Public functions at a trust boundary have a spec or Malli schema, and it is instrumented in tests.
 11. Every `future`/`promise` is dereferenced somewhere, with a timeout and an error path.
 12. Tests cover `nil`, empty collections and one error case per public function.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://clojure.org/reference/documentation](https://clojure.org/reference/documentation)

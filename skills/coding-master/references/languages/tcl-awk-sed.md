@@ -200,3 +200,11 @@ The waste of time is rewriting a working awk program in C, or hand-optimising a 
 10. Every `catch`, `getline` and file `open` has its failure path handled and its exit code checked.
 11. The tool is the right one: awk for fields, sed for substitutions, Tcl for logic — and a real parser the moment the data has quoting, JSON or nesting.
 12. The script was run against the edge cases: empty file, header-only file, CRLF, and a last line with no trailing newline.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.tcl-lang.org/man/](https://www.tcl-lang.org/man/)
+- [https://www.gnu.org/software/gawk/manual/](https://www.gnu.org/software/gawk/manual/)
+- [https://www.gnu.org/software/sed/manual/](https://www.gnu.org/software/sed/manual/)

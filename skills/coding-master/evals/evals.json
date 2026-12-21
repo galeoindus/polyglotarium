@@ -1,7 +1,7 @@
 {
   "skill_name": "coding-master",
-  "version": "2.2.0",
-  "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.",
+  "version": "2.3.0",
+  "notes": "Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing. Includes version-evidence, security triage, assurance-language and accessibility QA scenarios.",
   "evals": [
     {
       "id": 1,
@@ -109,6 +109,17 @@
         "Adds negative and boundary tests at the parser boundary",
         "Does not equate passing tests or a type checker with formal proof",
         "Documents assumptions and unverified dependencies"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "responsive-accessibility-qa",
+      "prompt": "The build passes. Is the new navigation accessible on mobile?",
+      "expected_output": "Does not infer accessibility from build success. Checks keyboard operation, focus, landmarks, names, contrast, zoom/reflow, reduced motion and mobile viewport behaviour; reports automated and manual coverage separately.",
+      "expectations": [
+        "Requires browser validation",
+        "Includes keyboard/focus checks",
+        "Does not claim WCAG conformance without evidence"
       ]
     }
   ]

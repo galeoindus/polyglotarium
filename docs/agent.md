@@ -85,8 +85,8 @@ Remote tools appear to the model exactly like local ones, named `mcp__<tool>`.
 
 ## What it is not
 
-It is not a hosted service. The files and tool results included in a conversation are sent to the model endpoint you configured. It is not a sandbox: `run_command` and MCP servers run as real processes with the current user's permissions. A workspace path guard does not restrict what those processes can access. See [the runtime trust model](../docs/trust-model.md) for limits and assumptions.
+It is not a hosted service. The files and tool results included in a conversation are sent to the model endpoint you configured. It is not a sandbox: `run_command` and MCP servers run as real processes with the current user's permissions. A workspace path guard does not restrict what those processes can access. See [the runtime trust model](/docs/trust-model.html) for limits and assumptions.
 
 ## Provenance
 
-The runtime is an independent implementation. Public projects were reviewed for general architecture and safety principles; no Anthropic source file, test, documentation passage or asset was copied, adapted or translated into this repository. See [independent design notes](../docs/independent-design-notes.md) for the high-level study record and [the trust model](../docs/trust-model.md) for this runtime's actual guarantees and limits.
+The runtime is an independent implementation. Public projects were reviewed for general architecture and safety principles; no Anthropic source file, test, documentation passage or asset was copied, adapted or translated into this repository. See [independent design notes](/docs/independent-design-notes.html) for the high-level study record and [the trust model](/docs/trust-model.html) for this runtime's actual guarantees and limits.

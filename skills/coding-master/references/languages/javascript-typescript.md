@@ -218,3 +218,10 @@ The waste of time: micro-optimising `for` loops versus `forEach`, caching `array
 10. No blocking CPU work on the event loop; anything over a few milliseconds goes to a worker or is chunked.
 11. Lockfile is committed and unchanged in the diff unless a dependency was intentionally added; `npm audit --omit=dev` reports nothing new.
 12. `npx tsc --noEmit`, `eslint --max-warnings 0` and `prettier --check` all pass, and new tests would fail if the change were reverted.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.mozilla.org/en-US/docs/Web/JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/)

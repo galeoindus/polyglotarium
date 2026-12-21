@@ -217,3 +217,9 @@ The optimisation that wastes time: hand-tuning with `@inline(__always)`, `unowne
 10. No `fatalError`/`precondition` on data that comes from a server, a file, or the user.
 11. Tests cover the failure paths (nil payload, malformed JSON, empty list), not just the happy path.
 12. No secrets, debug endpoints or verbose logging left in the diff.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.swift.org/swift-book/documentation/the-swift-programming-language/](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)

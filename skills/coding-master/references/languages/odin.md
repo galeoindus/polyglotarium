@@ -211,3 +211,9 @@ The optimisation that is reliably a waste of time: disabling bounds checks and a
 10. No new `-no-bounds-check`, `#no_bounds_check` or `-disable-assert` without a comment proving the range or the invariant.
 11. Integer widths are explicit for anything crossing a file, socket or wire, and `distinct` types are used for units and IDs.
 12. `odinfmt -w` is clean and no file mixes two package declarations in one directory.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://odin-lang.org/docs/](https://odin-lang.org/docs/)

@@ -201,3 +201,10 @@ A second waste: measuring with `tic`/`toc` around a single call. The first call 
 10. Unit tests (`matlab.unittest` classes, or `%!test` blocks for Octave) cover empty, `NaN`, scalar, and matrix-shaped inputs.
 11. Resources released via `onCleanup`; no `clear all` and no `global` in library code.
 12. Anything claimed as an optimisation has a `profile` report or a `timeit` comparison behind it.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.mathworks.com/help/matlab/](https://www.mathworks.com/help/matlab/)
+- [https://docs.octave.org/](https://docs.octave.org/)

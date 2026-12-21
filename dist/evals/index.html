@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evals · Polyglotarium</title>
-<meta name="description" content="Polyglotarium v7.8.1 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta name="description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <meta property="og:title" content="Evals · Polyglotarium">
-<meta property="og:description" content="Polyglotarium v7.8.1 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:description" content="Polyglotarium v7.9.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -32,8 +32,8 @@
 <section class="wrap page-head">
   <p class="eyebrow">Evaluation</p>
   <h1>Evals</h1>
-  <p class="lede">Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing.</p>
-  <div class="stats stats-tight"><div class="stat"><strong>9</strong><span>prompts</span></div></div>
+  <p class="lede">Test prompts for the skill. Run each one with the skill loaded and check the listed expectations. Assertions are qualitative on purpose: the skill's job is judgement, and a mechanical assertion on prose would test the wrong thing. Includes version-evidence, security triage, assurance-language and accessibility QA scenarios.</p>
+  <div class="stats stats-tight"><div class="stat"><strong>10</strong><span>prompts</span></div></div>
 </section>
 <section class="wrap block"><div class="modules">
 <article class="module">
@@ -116,11 +116,20 @@
   <p class="module-purpose">Review this parser and its generated output. The tests pass, but the parser accepts malformed input and the generated output is consumed by a privileged process. Strengthen correctness without claiming formal verification.</p>
   <p class="flag">What a good answer must contain</p>
   <p class="prose">Defines explicit preconditions, postconditions and invariants at trust boundaries; distinguishes executable tests, property-based checks, fuzzing and formal proofs; identifies the trusted computing base and environmental assumptions; tests malformed and adversarial inputs; reports exactly which guarantees are and are not established.</p>
+</article>
+<article class="module">
+  <header class="module-head">
+    <h3>responsive-accessibility-qa</h3>
+    <span class="chip chip-low">#10</span>
+  </header>
+  <p class="module-purpose">The build passes. Is the new navigation accessible on mobile?</p>
+  <p class="flag">What a good answer must contain</p>
+  <p class="prose">Does not infer accessibility from build success. Checks keyboard operation, focus, landmarks, names, contrast, zoom/reflow, reduced motion and mobile viewport behaviour; reports automated and manual coverage separately.</p>
 </article></div></section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> v7.8.1 · The coding knowledge library. Coding Master skill v2.2.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p><strong>Polyglotarium</strong> v7.9.0 · The coding knowledge library. Coding Master skill v2.3.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>

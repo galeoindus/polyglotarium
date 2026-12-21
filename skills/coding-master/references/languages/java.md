@@ -223,3 +223,10 @@ The classic waste of time: microbenchmarking with `System.nanoTime` in a loop, a
 10. Log lines carry the identifiers needed to trace the request and contain no secrets, tokens, card numbers or full personal records.
 11. New dependencies are justified, pinned, and free of known CVEs (checked, not assumed).
 12. Tests cover the failure branch of every external call, using a fake at the boundary rather than mocking the class under test.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.oracle.com/en/java/](https://docs.oracle.com/en/java/)
+- [https://dev.java/learn/](https://dev.java/learn/)

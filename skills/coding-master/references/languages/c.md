@@ -211,3 +211,9 @@ The waste of time: adding `-O3 -march=native` and hand-inlining small functions 
 10. Every header has an include guard or `#pragma once`, includes what it uses, and declares no definitions.
 11. Every `switch` on an enum has a `default` or covers all cases with `-Wswitch-enum` enabled; every fallthrough is marked `/* fall through */`.
 12. No user-controlled string reaches a format string, a shell, or a `printf`-family call as the format argument.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://en.cppreference.com/w/c](https://en.cppreference.com/w/c)

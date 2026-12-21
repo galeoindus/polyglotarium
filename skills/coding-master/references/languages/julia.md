@@ -205,3 +205,9 @@ The optimisation that wastes time: sprinkling `@inbounds`, `@simd` and `--compil
 10. `Pkg.test()` is green, and Aqua's ambiguities/unbound-type-parameters checks pass.
 11. No `eval`, `Meta.parse` or `deserialize` on data that came from a user, a file or the network.
 12. Benchmarks exist for the performance-critical path and are run with `@btime`, not `@time` on a cold call.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.julialang.org/](https://docs.julialang.org/)

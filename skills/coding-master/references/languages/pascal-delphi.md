@@ -216,3 +216,9 @@ The waste of time: hand-unrolling loops and rewriting `if` chains as `case` for 
 10. Interface implementations descend from `TInterfacedObject` or implement refcounting on purpose.
 11. `.dfm`/`.lfm` changes are in the same commit as the unit change that matches them.
 12. String building inside a loop uses `TStringBuilder`.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docwiki.embarcadero.com/RADStudio/en/Delphi_Language_Guide](https://docwiki.embarcadero.com/RADStudio/en/Delphi_Language_Guide)

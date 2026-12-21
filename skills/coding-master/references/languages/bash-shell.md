@@ -201,3 +201,9 @@ The optimisation that wastes time: micro-tuning builtins (`${var//}` versus `sed
 10. Are required environment variables validated up front with `${VAR:?}`, and are defaults documented?
 11. Is the script idempotent — does running it twice leave the same state and not duplicate work?
 12. Does it run under `env -i PATH=/usr/bin:/bin` and from a different working directory?
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.gnu.org/software/bash/manual/](https://www.gnu.org/software/bash/manual/)

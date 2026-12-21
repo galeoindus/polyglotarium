@@ -199,3 +199,9 @@ The waste of time: **`-gnatp` (suppress all checks) as a first performance step.
 10. No circular `with`; elaboration dependencies are explicit (`Elaborate_All`) where a body is needed at initialisation.
 11. The build uses `-gnatwa` clean and `-gnata` in test; no `-gnatp` anywhere in the release configuration.
 12. A test exists for each range boundary the change introduces — the value just outside the subtype, not only the typical one.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.adacore.com/documentation](https://www.adacore.com/documentation)

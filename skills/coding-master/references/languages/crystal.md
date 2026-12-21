@@ -227,3 +227,9 @@ A common waste of time is sprinkling `@[AlwaysInline]` on methods. LLVM already 
 10. `crystal spec` covers the nil, empty and error paths of the new code, not just the happy one.
 11. The change has been built and exercised with `--release`, not only in a debug build.
 12. Any new shard is in `shard.yml` with a version constraint, and `shard.lock` is updated.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://crystal-lang.org/reference/](https://crystal-lang.org/reference/)

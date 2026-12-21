@@ -206,3 +206,9 @@ The waste of time: compiling with `-unsafe` (drops bounds and match-failure chec
 10. `dune` stanza `libraries` and the `.opam` `depends` both list any new dependency.
 11. No `Obj.magic`, `Marshal` or `unsafe_to_string` added on a path that touches external input.
 12. Any new parallelism uses `Domain.spawn` over independent work, with no shared mutable state between domains.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ocaml.org/docs](https://ocaml.org/docs)

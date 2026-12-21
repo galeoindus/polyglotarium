@@ -4,7 +4,7 @@ description: Coding workflow and reference library for implementing, debugging, 
 allowed-tools: bash read_file write_file patch search_files
 license: Internal use. No warranty.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   kind: master-coding-skill
   languages: "60 language references (plus one combined file) + 14 cross-cutting playbooks"
   tools: "APK deep analysis, repo census, defect rules in the Sutra language, safe unpacking"
@@ -128,7 +128,7 @@ Read `references/core/zip-and-repo-forensics.md` first — it has the safety rul
 by `cm_bundle.py`. Use it when you are searching for a symptom and do not know which language
 it belongs to; open the individual file when you do.
 
-Each language file has the same shape, so you can jump straight to the section you need: **snapshot · project layout · commands · idioms · top defects · debugging · error decoder · performance · review checklist.**
+Each language file has the same shape, so you can jump straight to the section you need: **snapshot · project layout · commands · idioms · top defects · debugging · error decoder · performance · security · review checklist · primary sources and version checks.**
 
 ## 8. Tools in this skill
 
@@ -169,3 +169,25 @@ Python versions need nothing installed. Rust versions are the fast path on a mac
 - **Keep the explanation concrete.** Prefer direct descriptions, exact paths, versions and commands. Avoid promotional claims, generic praise, repeated summaries and claims such as "fully secure", "perfect" or "production-ready" unless the evidence supports them.
 - **Report in four parts:** `Found`, `Changed`, `Checked`, `Not checked`. Include relevant commands and results. Mention remaining warnings and their confidence.
 - **Preserve user data.** Do not overwrite unrelated work, remove user content, publish changes or push to a remote without clear authorisation.
+
+
+## 11. Language-reference verification
+
+A language guide is a working map, not a substitute for the compiler, runtime or official manual. For any task that depends on a language-specific claim:
+
+1. Identify the exact compiler/interpreter/runtime and version from the repository's manifests, CI image or executable output. Do not infer it from the guide.
+2. Follow that language page's **Primary sources and version checks** links. Prefer the language's own specification, standard library reference, vendor manual or standards body.
+3. Verify each command, flag, API signature, default, deprecation and compatibility claim against that version. For third-party tools, verify the installed package version and its own documentation.
+4. Distinguish language guarantees from implementation behaviour (for example, a specification guarantee versus a CPython, JVM or browser detail).
+5. Add a regression test or a minimal executable example for claims that can be tested. Mark platform-dependent behaviour explicitly.
+6. Record the source URL, exact version, access date and the claim checked in the task review. Never fabricate a checked date or cite a homepage as proof of a specific API.
+
+For a full library editorial pass, use `docs/language-reference-policy.md` and `tools/audit_language_refs.py`. Structural validation is not proof of technical freshness; unverified version-sensitive claims remain open.
+
+## 12. Release and browser quality gates
+
+- Run `python3 tools/check.py` after the final source edit.
+- Regenerate `ALL-LANGUAGES.md` from the individual guides and check it for drift.
+- Run the generated site through a local HTTP server and a real browser at desktop and narrow-mobile viewport sizes. Check console errors, failed local requests, keyboard focus, skip navigation, landmarks, headings, colour contrast, reduced motion and horizontal overflow. A successful static build is not visual QA.
+- Treat automated accessibility checks as signals, not certification. Manually test keyboard-only and screen-reader flows for interactive controls.
+- Report external source checks and browser coverage precisely. Do not claim all 60 guides were fully fact-checked merely because they have official source links.

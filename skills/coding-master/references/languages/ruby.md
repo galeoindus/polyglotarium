@@ -260,3 +260,9 @@ The waste: rewriting idiomatic Ruby into indexed `while` loops, or tuning `RUBY_
 10. No `binding.break`, `binding.irb`, `puts` or `byebug` left in the diff.
 11. Any new gem is justified, pinned loosely enough to patch, and appears in the lockfile.
 12. `# frozen_string_literal: true` present in new files; no literal is mutated.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.ruby-lang.org/en/](https://docs.ruby-lang.org/en/)

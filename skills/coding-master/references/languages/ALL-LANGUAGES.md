@@ -287,6 +287,12 @@ The optimisation that is usually a waste of time: rewriting statement syntax ins
 11. Field names and messages come from a message class, not from string literals duplicated across programs.
 12. No `BREAK-POINT` without an `ID` checkpoint group left in the code.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://help.sap.com/docs/abap-cloud](https://help.sap.com/docs/abap-cloud)
+
 ---
 
 <a id="2-actionscript"></a>
@@ -505,6 +511,12 @@ The optimisation that is usually a waste of time: `cacheAsBitmap = true` on anyt
 11. External content is loaded under an explicit policy: named domains, no wildcard, no `allowScriptAccess=always`.
 12. Release build sets `-debug=false`, `-omit-trace-statements=true`, and does not ship a SWF that logs personal data.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://airsdk.dev/docs/](https://airsdk.dev/docs/)
+
 ---
 
 <a id="3-ada"></a>
@@ -711,6 +723,12 @@ The waste of time: **`-gnatp` (suppress all checks) as a first performance step.
 11. The build uses `-gnatwa` clean and `-gnata` in test; no `-gnatp` anywhere in the release configuration.
 12. A test exists for each range boundary the change introduces — the value just outside the subtype, not only the typical one.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.adacore.com/documentation](https://www.adacore.com/documentation)
+
 ---
 
 <a id="4-assembly-x86-64"></a>
@@ -915,6 +933,12 @@ A useful discipline: when a hand-written routine is slower than the compiler, th
 10. The hand-written version is justified by a `perf` measurement in the commit message, and a portable C path exists and is tested.
 11. Comments say what the block does and which ABI it assumes, not what each mnemonic means.
 12. The change was verified in a debugger and under a sanitizer, not only by reading the listing.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
 
 ---
 
@@ -1137,6 +1161,12 @@ A common waste of time is switching to a GraalVM native image to fix slow reques
 11. `bal format` is clean and `Dependencies.toml` is committed and unchanged by the build.
 12. `bal scan` has been run on the package (or the diff is small enough that its findings were considered).
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ballerina.io/learn/](https://ballerina.io/learn/)
+
 ---
 
 <a id="6-bash-shell"></a>
@@ -1344,6 +1374,12 @@ The optimisation that wastes time: micro-tuning builtins (`${var//}` versus `sed
 10. Are required environment variables validated up front with `${VAR:?}`, and are defaults documented?
 11. Is the script idempotent — does running it twice leave the same state and not duplicate work?
 12. Does it run under `env -i PATH=/usr/bin:/bin` and from a different working directory?
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.gnu.org/software/bash/manual/](https://www.gnu.org/software/bash/manual/)
 
 ---
 
@@ -1562,6 +1598,12 @@ The waste of time: adding `-O3 -march=native` and hand-inlining small functions 
 10. Every header has an include guard or `#pragma once`, includes what it uses, and declares no definitions.
 11. Every `switch` on an enum has a `default` or covers all cases with `-Wswitch-enum` enabled; every fallthrough is marked `/* fall through */`.
 12. No user-controlled string reaches a format string, a shell, or a `printf`-family call as the format argument.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://en.cppreference.com/w/c](https://en.cppreference.com/w/c)
 
 ---
 
@@ -1785,6 +1827,12 @@ The wasted effort is `pmap`. It exists, it is bounded by a pool tied to the core
 11. Every `future`/`promise` is dereferenced somewhere, with a timeout and an error path.
 12. Tests cover `nil`, empty collections and one error case per public function.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://clojure.org/reference/documentation](https://clojure.org/reference/documentation)
+
 ---
 
 <a id="9-cobol"></a>
@@ -1997,6 +2045,12 @@ The waste of time: **shaving `PIC` widths to save storage.** Packing a `PIC 9(7)
 10. `RETURN-CODE` is set non-zero on every failure path, and the program does not `STOP RUN` from a subprogram.
 11. Comparisons pair numeric with numeric and alphanumeric with alphanumeric, with matching `USAGE`.
 12. The change was tested against a file at the real record length and volume, including the maximum-length record and one malformed record.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.ibm.com/docs/en/cobol-zos](https://www.ibm.com/docs/en/cobol-zos)
 
 ---
 
@@ -2222,6 +2276,12 @@ The optimisation that is usually a waste of time: rewriting CoffeeScript syntax 
 11. `coffeelint` passes on the source, and ESLint passes on the compiled JavaScript.
 12. No secrets, tokens or environment-specific hosts in the source or the compiled output.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://coffeescript.org/](https://coffeescript.org/)
+
 ---
 
 <a id="11-cpp"></a>
@@ -2440,6 +2500,12 @@ The waste of time: rewriting a hot loop with manual `SIMD` intrinsics, or reachi
 10. Size and index arithmetic is checked before it reaches an allocation, and `.at()` guards input-derived indices.
 11. Builds clean under `-Wall -Wextra -Wconversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Werror`; CI runs ASan+UBSan, plus TSan on the threaded tests.
 12. `shared_ptr` appears only where ownership is genuinely shared; back edges are `weak_ptr`.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://en.cppreference.com/w/cpp](https://en.cppreference.com/w/cpp)
 
 ---
 
@@ -2675,6 +2741,12 @@ A common waste of time is sprinkling `@[AlwaysInline]` on methods. LLVM already 
 11. The change has been built and exercised with `--release`, not only in a debug build.
 12. Any new shard is in `shard.yml` with a version constraint, and `shard.lock` is updated.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://crystal-lang.org/reference/](https://crystal-lang.org/reference/)
+
 ---
 
 <a id="13-csharp-dotnet"></a>
@@ -2899,6 +2971,12 @@ The optimisation that is a waste of time: hand-converting `List<T>` to arrays, s
 11. Are new endpoints covered by an authorization policy, with a DTO rather than an entity bound to the request?
 12. Is `dotnet list package --vulnerable --include-transitive` clean for the packages this diff adds?
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://learn.microsoft.com/en-us/dotnet/csharp/](https://learn.microsoft.com/en-us/dotnet/csharp/)
+
 ---
 
 <a id="14-cuda-opencl"></a>
@@ -3118,6 +3196,13 @@ The common waste of time is chasing 100% occupancy as an end in itself. A bandwi
 10. Architecture list is explicit (`CMAKE_CUDA_ARCHITECTURES` or `-arch`), not left to the default, and the build was run on the oldest supported GPU.
 11. `-use_fast_math` and any `--prec-*` relaxation are scoped to the files that need them and documented, since they change numerical results.
 12. Any secret material in device memory is zeroed before free, and untrusted input never reaches `cuModuleLoad` or `clBuildProgram`.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.nvidia.com/cuda/](https://docs.nvidia.com/cuda/)
+- [https://registry.khronos.org/OpenCL/specs/](https://registry.khronos.org/OpenCL/specs/)
 
 ---
 
@@ -3355,6 +3440,12 @@ A common waste of time is adding `-O3 -inline` and expecting a win on a program 
 11. `dub.selections.json` is committed and unchanged by the build.
 12. The change has been built and run with `--build=release`, not only in debug.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://dlang.org/spec/spec.html](https://dlang.org/spec/spec.html)
+
 ---
 
 <a id="16-dart-flutter"></a>
@@ -3585,6 +3676,13 @@ The optimisation that wastes time: adding `const` and `RepaintBoundary` everywhe
 11. New behaviour has a widget or unit test, and state transitions are tested, not just rendering.
 12. Release build verified (`flutter build appbundle --release`) when platform config, plugins or assets changed.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://dart.dev/guides](https://dart.dev/guides)
+- [https://docs.flutter.dev/](https://docs.flutter.dev/)
+
 ---
 
 <a id="17-elixir"></a>
@@ -3800,6 +3898,12 @@ The waste of time: micro-optimising pure functions and swapping `Enum` for hand-
 10. Tests cover the error path and use `start_supervised!/1` plus `assert_receive` rather than `Process.sleep/1`.
 11. No `raw/1` on user content, no interpolated `fragment`, no secrets committed.
 12. `mix.lock` is committed and `mix hex.audit` / `mix deps.audit` are clean.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://hexdocs.pm/elixir/](https://hexdocs.pm/elixir/)
 
 ---
 
@@ -4038,6 +4142,12 @@ The common waste of time: rewriting pure list functions or hand-optimising `fold
 11. Tests cover the new `update` transitions and at least one malformed payload per new decoder.
 12. Nothing new renders user-controlled URLs or raw HTML.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://guide.elm-lang.org/](https://guide.elm-lang.org/)
+
 ---
 
 <a id="19-erlang"></a>
@@ -4251,6 +4361,12 @@ The wasted effort is GC tuning — `min_heap_size`, `fullsweep_after`, `hibernat
 11. Records shared across modules live in `include/`, and a changed record has a `code_change/3` path.
 12. Tests cover the crash-and-restart path, not just the happy path of each callback.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.erlang.org/doc/](https://www.erlang.org/doc/)
+
 ---
 
 <a id="20-forth"></a>
@@ -4461,6 +4577,12 @@ The waste of time: rewriting `dup swap over` sequences by hand to save a stack s
 11. New words have at least one `T{ ... -> ... }T` case, and the harness prints zero errors.
 12. The build tested was `gforth-fast` or the target, not only the instrumented `gforth`.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://forth-standard.org/standard/](https://forth-standard.org/standard/)
+
 ---
 
 <a id="21-fortran"></a>
@@ -4666,6 +4788,12 @@ The waste of time: **`-ffast-math` (or `-Ofast`) as a first performance step.** 
 10. Any OpenMP loop has `private`/`reduction` on every per-iteration variable, and the absence of cross-iteration dependencies is stated, not assumed.
 11. Real comparisons use a tolerance; no `-ffast-math` on a path whose results are validated.
 12. A known case is compared against an independent reference (NumPy, analytic solution, previous version) with the delta recorded.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://fortran-lang.org/learn/](https://fortran-lang.org/learn/)
 
 ---
 
@@ -4886,6 +5014,12 @@ The optimisation that is a waste of time: annotating everything `inline` to "rem
 10. Are generated structural equality and comparison appropriate for this type, or overridden?
 11. Are new public types `[<CLIMutable>]`/`[<CompiledName>]`-annotated where C# or a serialiser consumes them?
 12. Is `dotnet fantomas --check` clean and is `dotnet list package --vulnerable` clear for the packages this diff adds?
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://learn.microsoft.com/en-us/dotnet/fsharp/](https://learn.microsoft.com/en-us/dotnet/fsharp/)
 
 ---
 
@@ -5123,6 +5257,12 @@ The waste of time: micro-tuning pattern matches, or hand-writing tail-recursive 
 11. Tests cover the `Error` branch, not only the `Ok` path.
 12. Nothing new logs request payloads, tokens or personal data.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://gleam.run/documentation/](https://gleam.run/documentation/)
+
 ---
 
 <a id="24-go"></a>
@@ -5335,6 +5475,12 @@ The common waste of time is micro-optimising string building or `fmt` calls that
 10. Server code sets timeouts and body limits; clients set timeouts and reuse a `Transport`.
 11. No `fmt.Sprintf` building SQL, HTML, shell commands or file paths from user input.
 12. `go.mod` `go` directive matches the toolchain used to build, and `go.sum` is committed and tidy.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://go.dev/doc/](https://go.dev/doc/)
 
 ---
 
@@ -5556,6 +5702,13 @@ The common optimisation that wastes time is sprinkling `@CompileStatic` across t
 11. No credentials, tokens or internal hostnames in any script, properties file or test resource.
 12. Every `!`/`return` inside a closure was checked for the "returns from the closure" semantics, and exceptions in pipeline steps fail the stage and log their cause.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://groovy-lang.org/documentation.html](https://groovy-lang.org/documentation.html)
+- [https://docs.gradle.org/current/userguide/userguide.html](https://docs.gradle.org/current/userguide/userguide.html)
+
 ---
 
 <a id="26-haskell"></a>
@@ -5770,6 +5923,12 @@ The waste of time: turning on `-XStrict` project-wide, or hand-inserting `seq` a
 10. Property tests exist for the new invariant (QuickCheck/Hedgehog), not just example tests.
 11. No new dependency without a version bound in `build-depends`; `cabal gen-bounds` agrees.
 12. Concurrency added here is bounded (no unbounded `forkIO` per request) and the build has `-threaded -rtsopts`.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.haskell.org/documentation/](https://www.haskell.org/documentation/)
 
 ---
 
@@ -6003,6 +6162,12 @@ The common waste of time: hand-tuning output size with extra `-D` flags when the
 11. String handling at I/O boundaries goes through `Bytes` with an explicit encoding.
 12. Tests run in CI on at least one static target and one dynamic target.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://haxe.org/documentation/](https://haxe.org/documentation/)
+
 ---
 
 <a id="28-html-css"></a>
@@ -6212,6 +6377,13 @@ A common waste of time is optimising selector performance — "deep selectors ar
 10. Fonts and images are sized, subset and lazy where appropriate — no layout shift on load.
 11. Logical properties used for anything directional, so RTL does not need a second stylesheet.
 12. Markup validates, and any validator warning that was deliberately ignored is explained in the diff.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.mozilla.org/en-US/docs/Web/HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
 
 ---
 
@@ -6443,6 +6615,13 @@ The classic waste of time: microbenchmarking with `System.nanoTime` in a loop, a
 11. New dependencies are justified, pinned, and free of known CVEs (checked, not assumed).
 12. Tests cover the failure branch of every external call, using a fake at the boundary rather than mocking the class under test.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.oracle.com/en/java/](https://docs.oracle.com/en/java/)
+- [https://dev.java/learn/](https://dev.java/learn/)
+
 ---
 
 <a id="30-javascript-typescript"></a>
@@ -6668,6 +6847,13 @@ The waste of time: micro-optimising `for` loops versus `forEach`, caching `array
 11. Lockfile is committed and unchanged in the diff unless a dependency was intentionally added; `npm audit --omit=dev` reports nothing new.
 12. `npx tsc --noEmit`, `eslint --max-warnings 0` and `prettier --check` all pass, and new tests would fail if the change were reverted.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.mozilla.org/en-US/docs/Web/JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/)
+
 ---
 
 <a id="31-julia"></a>
@@ -6879,6 +7065,12 @@ The optimisation that wastes time: sprinkling `@inbounds`, `@simd` and `--compil
 10. `Pkg.test()` is green, and Aqua's ambiguities/unbound-type-parameters checks pass.
 11. No `eval`, `Meta.parse` or `deserialize` on data that came from a user, a file or the network.
 12. Benchmarks exist for the performance-critical path and are run with `@btime`, not `@time` on a cold call.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.julialang.org/](https://docs.julialang.org/)
 
 ---
 
@@ -7116,6 +7308,12 @@ The common waste of time: adding `inline` to every function "for speed" and micr
 11. New dependencies are pinned in the version catalog and come from `mavenCentral`/`google()`, not an ad-hoc repository.
 12. Tests cover the failure path (timeout, null, empty, cancellation), not just the happy path.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://kotlinlang.org/docs/home.html](https://kotlinlang.org/docs/home.html)
+
 ---
 
 <a id="33-lisp-scheme-racket"></a>
@@ -7338,6 +7536,13 @@ The wasted effort is converting an entire Racket program to `#lang typed/racket`
 11. `compiled/` and `*.fasl` are ignored, and the build compiles (`raco make`) rather than interpreting on every run.
 12. Formatting is stable under the project's tool, and parentheses were never the thing under review.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://racket-lang.org/documentation/](https://racket-lang.org/documentation/)
+- [https://www.gnu.org/software/mit-scheme/documentation/](https://www.gnu.org/software/mit-scheme/documentation/)
+
 ---
 
 <a id="34-lua"></a>
@@ -7553,6 +7758,12 @@ The optimisation that wastes time is micro-tuning PUC Lua — replacing `ipairs`
 11. No `load`, `os.execute`, `io.popen` or `debug` usage on data that came from outside the process.
 12. Any randomness used for a token, ID or salt comes from a CSPRNG, not `math.random`.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.lua.org/manual/](https://www.lua.org/manual/)
+
 ---
 
 <a id="35-matlab-octave"></a>
@@ -7760,6 +7971,13 @@ A second waste: measuring with `tic`/`toc` around a single call. The first call 
 10. Unit tests (`matlab.unittest` classes, or `%!test` blocks for Octave) cover empty, `NaN`, scalar, and matrix-shaped inputs.
 11. Resources released via `onCleanup`; no `clear all` and no `global` in library code.
 12. Anything claimed as an optimisation has a `profile` report or a `timeit` comparison behind it.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.mathworks.com/help/matlab/](https://www.mathworks.com/help/matlab/)
+- [https://docs.octave.org/](https://docs.octave.org/)
 
 ---
 
@@ -7982,6 +8200,12 @@ The optimisation that is almost always wasted effort: hand-unrolling the loop bo
 11. `UnsafePointer`, `alloc` and FFI calls carry an explicit length and an explicit ownership comment.
 12. `mojo format` is clean and the build has no new warnings (`--Werror` where the project uses it).
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.modular.com/mojo/](https://docs.modular.com/mojo/)
+
 ---
 
 <a id="37-nim"></a>
@@ -8188,6 +8412,12 @@ The common waste of time is hand-rolling object pools or manual memory tricks to
 10. Tests exist under `tests/`, are wired into the `.nimble` `test` task, and pass in `-d:release` as well as debug.
 11. No SQL, shell or HTML string built from user input; parameters and escaping are used instead.
 12. Exported procs have doc comments, and `nim doc --project` builds without warnings.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://nim-lang.org/docs/](https://nim-lang.org/docs/)
 
 ---
 
@@ -8414,6 +8644,12 @@ The waste of time: micro-optimising `objc_msgSend` or replacing small Foundation
 11. Category methods are prefixed; no two categories define the same selector.
 12. Secrets are in the Keychain, ATS is on, and any unarchiving requires secure coding with an allow-list.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)
+
 ---
 
 <a id="39-ocaml"></a>
@@ -8626,6 +8862,12 @@ The waste of time: compiling with `-unsafe` (drops bounds and match-failure chec
 10. `dune` stanza `libraries` and the `.opam` `depends` both list any new dependency.
 11. No `Obj.magic`, `Marshal` or `unsafe_to_string` added on a path that touches external input.
 12. Any new parallelism uses `Domain.spawn` over independent work, with no shared mutable state between domains.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ocaml.org/docs](https://ocaml.org/docs)
 
 ---
 
@@ -8844,6 +9086,12 @@ The optimisation that is reliably a waste of time: disabling bounds checks and a
 10. No new `-no-bounds-check`, `#no_bounds_check` or `-disable-assert` without a comment proving the range or the invariant.
 11. Integer widths are explicit for anything crossing a file, socket or wire, and `distinct` types are used for units and IDs.
 12. `odinfmt -w` is clean and no file mixes two package declarations in one directory.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://odin-lang.org/docs/](https://odin-lang.org/docs/)
 
 ---
 
@@ -9067,6 +9315,12 @@ The waste of time: hand-unrolling loops and rewriting `if` chains as `case` for 
 10. Interface implementations descend from `TInterfacedObject` or implement refcounting on purpose.
 11. `.dfm`/`.lfm` changes are in the same commit as the unit change that matches them.
 12. String building inside a loop uses `TStringBuilder`.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docwiki.embarcadero.com/RADStudio/en/Delphi_Language_Guide](https://docwiki.embarcadero.com/RADStudio/en/Delphi_Language_Guide)
 
 ---
 
@@ -9304,6 +9558,12 @@ The waste: `study()` and rewriting regexes to avoid `$&` or `$'`. `study` has be
 10. `perlcritic` at the project's severity passes; `prove -l t/` is green.
 11. Tests cover malformed input and the failure branch, not only the happy path.
 12. No `print STDERR` debugging or `Data::Dumper` output left in the diff.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://perldoc.perl.org/](https://perldoc.perl.org/)
 
 ---
 
@@ -9551,6 +9811,12 @@ The waste: turning on the JIT and expecting a web application to get faster, and
 11. No debug output (`dd`, `var_dump`, `dump`) and no `display_errors` change in the diff.
 12. Errors are logged with context and without secrets; no `print_r` of a whole request in a log line.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.php.net/docs.php](https://www.php.net/docs.php)
+
 ---
 
 <a id="44-powershell"></a>
@@ -9762,6 +10028,12 @@ The optimisation that wastes time: replacing `ForEach-Object` with a `foreach` s
 10. Is any secret read from a vault or credential prompt rather than stored, and is nothing secret written to verbose output or history?
 11. Is the module manifest consistent — version bumped, `FunctionsToExport` explicit (not `*`), `RequiredModules` declared?
 12. Does it run under `pwsh -NoProfile` from a different working directory, and on the oldest edition you claim to support?
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://learn.microsoft.com/en-us/powershell/](https://learn.microsoft.com/en-us/powershell/)
 
 ---
 
@@ -9991,6 +10263,12 @@ The optimisation that wastes time is rewriting predicates as tail-recursive accu
 11. No `call/1`, `~@`, `shell/1` or `load_files/2` on anything that came from outside the process, and externally supplied goals are time- and inference-limited.
 12. Data lives in loaded fact files rather than in `assert`ed clauses, and large lookups use an indexed first argument or an ordered structure.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.swi-prolog.org/pldoc/doc_for?object=manual](https://www.swi-prolog.org/pldoc/doc_for?object=manual)
+
 ---
 
 <a id="46-python"></a>
@@ -10203,6 +10481,12 @@ The waste of time: micro-optimising a function that runs once, and rewriting com
 11. New tests assert concrete values and would fail if the change were reverted; the `Err`/empty/boundary cases are covered, not just the happy path.
 12. `ruff check` and `ruff format --check` pass; no new dependency added without a pin in the lockfile.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.python.org/3/](https://docs.python.org/3/)
+
 ---
 
 <a id="47-r"></a>
@@ -10414,6 +10698,12 @@ The optimisation that is a waste of time: rewriting a `for` loop as `sapply`/`ap
 10. `renv.lock` is committed and current (`renv::status()` clean); no `install.packages()` in package code.
 11. `lintr::lint_package()` and `styler::style_pkg()` are clean, and `R CMD check --as-cran` has no WARNING or NOTE you have not read.
 12. No `eval(parse())`, no `paste()`-built shell command or SQL, and no secret in a tracked file.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://cran.r-project.org/manuals.html](https://cran.r-project.org/manuals.html)
 
 ---
 
@@ -10682,6 +10972,12 @@ The waste: rewriting idiomatic Ruby into indexed `while` loops, or tuning `RUBY_
 11. Any new gem is justified, pinned loosely enough to patch, and appears in the lockfile.
 12. `# frozen_string_literal: true` present in new files; no literal is mutated.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.ruby-lang.org/en/](https://docs.ruby-lang.org/en/)
+
 ---
 
 <a id="49-rust"></a>
@@ -10905,6 +11201,13 @@ The waste of time: turning on LTO, `codegen-units = 1` and `panic = "abort"` bef
 10. `cargo clippy --all-targets --all-features -- -D warnings` and `cargo fmt --check` pass; `cargo audit` reports nothing new.
 11. Public API types derive `Debug`; public enums that may grow are `#[non_exhaustive]`.
 12. New dependencies are justified in the PR description, and any with a `build.rs` or proc macro are called out explicitly.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://doc.rust-lang.org/book/](https://doc.rust-lang.org/book/)
+- [https://doc.rust-lang.org/reference/](https://doc.rust-lang.org/reference/)
 
 ---
 
@@ -11136,6 +11439,12 @@ The optimisation that is a waste of time: hand-rolling aggregation in a DATA ste
 10. Macro values that can contain special characters go through `%superq`/`%bquote`, and `%sysevalf` is used wherever the arithmetic is not integral.
 11. No intermediate dataset in `WORK` that a later program needs; permanent libraries for anything reused.
 12. No credential, password, or connection string in the code, and no `PROC SQL` or macro built by concatenating external input.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://documentation.sas.com/](https://documentation.sas.com/)
 
 ---
 
@@ -11387,6 +11696,12 @@ The common waste of time: sprinkling `@specialized` on numeric methods to avoid 
 11. `sbt evicted` shows no unexpected version conflict, and every new dependency is pinned and CVE-checked.
 12. Any `null` crossing from Java is wrapped in `Option` at the boundary, and the boundary has a test.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.scala-lang.org/](https://docs.scala-lang.org/)
+
 ---
 
 <a id="52-smalltalk"></a>
@@ -11593,6 +11908,12 @@ The waste of time: hand-optimising `ifTrue:`/`ifFalse:` and manually inlining bl
 10. Mixed binary expressions are parenthesised.
 11. No `perform:` or `evaluate:` on external input.
 12. No `Transcript` logging in code that runs in production.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.gnu.org/software/smalltalk/manual/](https://www.gnu.org/software/smalltalk/manual/)
 
 ---
 
@@ -11812,6 +12133,12 @@ The classic waste of time is shrinking loop counters and small values to `uint8`
 11. Fuzz and invariant tests cover the accounting invariants (sum of shares equals total assets, no user can withdraw more than deposited plus yield); a fork test covers the live integration.
 12. Slither and solhint are clean, or every remaining finding has a comment explaining why it is accepted.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.soliditylang.org/](https://docs.soliditylang.org/)
+
 ---
 
 <a id="54-sql"></a>
@@ -12020,6 +12347,13 @@ The optimisation that wastes time: adding `DISTINCT` to remove duplicates caused
 10. Do new columns carry `NOT NULL` with a default, an explicit `CHECK`, and an index if they are used in joins or filters?
 11. Is the migration forward-only, reviewed, and safe on a large table (no blocking rewrite, `CREATE INDEX CONCURRENTLY` where supported)?
 12. Do new queries have a `statement_timeout`-compatible cost, and are they covered by at least one test asserting row counts on known fixtures?
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.postgresql.org/docs/current/](https://www.postgresql.org/docs/current/)
+- [https://www.sqlite.org/docs.html](https://www.sqlite.org/docs.html)
 
 ---
 
@@ -12245,6 +12579,12 @@ The optimisation that wastes time: hand-tuning with `@inline(__always)`, `unowne
 11. Tests cover the failure paths (nil payload, malformed JSON, empty list), not just the happy path.
 12. No secrets, debug endpoints or verbose logging left in the diff.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.swift.org/swift-book/documentation/the-swift-programming-language/](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
+
 ---
 
 <a id="56-tcl-awk-sed"></a>
@@ -12451,6 +12791,14 @@ The waste of time is rewriting a working awk program in C, or hand-optimising a 
 10. Every `catch`, `getline` and file `open` has its failure path handled and its exit code checked.
 11. The tool is the right one: awk for fields, sed for substitutions, Tcl for logic — and a real parser the moment the data has quoting, JSON or nesting.
 12. The script was run against the edge cases: empty file, header-only file, CRLF, and a last line with no trailing newline.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://www.tcl-lang.org/man/](https://www.tcl-lang.org/man/)
+- [https://www.gnu.org/software/gawk/manual/](https://www.gnu.org/software/gawk/manual/)
+- [https://www.gnu.org/software/sed/manual/](https://www.gnu.org/software/sed/manual/)
 
 ---
 
@@ -12665,6 +13013,12 @@ The optimisation that is a waste of time: hand-tuning the generated C, or chasin
 10. Property reads inside loops are replaced by field access, and string building in loops uses `StringBuilder`.
 11. `io.elementary.vala-lint src/` is clean (or the project's own config is), and no `// vala-lint=skip-file` was added to silence it.
 12. No `assert` is guarding input validation, and no `printf` receives an untrusted format string.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.vala.dev/](https://docs.vala.dev/)
 
 ---
 
@@ -12881,6 +13235,12 @@ The optimisation that is a waste of time: rewriting hot loops to "avoid function
 11. No `My.Settings`/`My.Computer`/`Interaction.*` in anything outside the WinForms project?
 12. `dotnet list package --vulnerable --include-transitive` clean, and no new package that only a legacy `packages.config` pins?
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://learn.microsoft.com/en-us/dotnet/visual-basic/](https://learn.microsoft.com/en-us/dotnet/visual-basic/)
+
 ---
 
 <a id="59-verilog-vhdl"></a>
@@ -13095,6 +13455,13 @@ The common waste of time is hand-tuning LUT counts and sprinkling `(* keep *)` o
 11. Both simulation and synthesis have been run on this diff, and the resource and timing reports were read — not just "it compiles".
 12. Constraints were updated for any new clock, port or crossing introduced by the change.
 
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://standards.ieee.org/standard/1800-2023.html](https://standards.ieee.org/standard/1800-2023.html)
+- [https://standards.ieee.org/standard/1076-2019.html](https://standards.ieee.org/standard/1076-2019.html)
+
 ---
 
 <a id="60-zig"></a>
@@ -13300,3 +13667,9 @@ The common waste of time is sprinkling `inline` on every function and hand-unrol
 10. Shared mutable state has a mutex or atomics, and the ownership rule is written in a comment.
 11. Error sets are narrow and named, not `anyerror`, so callers can switch exhaustively.
 12. Release builds of the binary are exercised in CI, not only Debug builds.
+
+### Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ziglang.org/documentation/](https://ziglang.org/documentation/)

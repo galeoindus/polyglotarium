@@ -213,3 +213,10 @@ The common waste of time is chasing 100% occupancy as an end in itself. A bandwi
 10. Architecture list is explicit (`CMAKE_CUDA_ARCHITECTURES` or `-arch`), not left to the default, and the build was run on the oldest supported GPU.
 11. `-use_fast_math` and any `--prec-*` relaxation are scoped to the files that need them and documented, since they change numerical results.
 12. Any secret material in device memory is zeroed before free, and untrusted input never reaches `cuModuleLoad` or `clBuildProgram`.
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.nvidia.com/cuda/](https://docs.nvidia.com/cuda/)
+- [https://registry.khronos.org/OpenCL/specs/](https://registry.khronos.org/OpenCL/specs/)

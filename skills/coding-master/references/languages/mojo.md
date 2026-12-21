@@ -214,3 +214,9 @@ The optimisation that is almost always wasted effort: hand-unrolling the loop bo
 10. Every `raises` is either handled at a boundary or propagated explicitly — no silent `try`/`except` that swallows the message.
 11. `UnsafePointer`, `alloc` and FFI calls carry an explicit length and an explicit ownership comment.
 12. `mojo format` is clean and the build has no new warnings (`--Werror` where the project uses it).
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://docs.modular.com/mojo/](https://docs.modular.com/mojo/)

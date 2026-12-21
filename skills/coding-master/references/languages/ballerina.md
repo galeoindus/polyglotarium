@@ -214,3 +214,9 @@ A common waste of time is switching to a GraalVM native image to fix slow reques
 10. Tests cover the failure path of each remote call, not just the happy path, and do not call live endpoints.
 11. `bal format` is clean and `Dependencies.toml` is committed and unchanged by the build.
 12. `bal scan` has been run on the package (or the diff is small enough that its findings were considered).
+
+## Primary sources and version checks
+
+These are primary documentation entry points, not a claim that every statement above is current for every release. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee, or security behaviour, check the exact version used by the target project and record the version/date in the review. If an official source moves, locate its current canonical replacement rather than silently substituting a third-party summary.
+
+- [https://ballerina.io/learn/](https://ballerina.io/learn/)
