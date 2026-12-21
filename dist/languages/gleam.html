@@ -9,6 +9,9 @@
 <meta property="og:description" content="Gleam reference: toolchain, idioms, top defects, debugging and review checklist.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +23,7 @@
     </a>
     <nav class="site-nav"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
     </div>
   </div>
@@ -154,12 +157,12 @@ node --inspect-brk build/dev/javascript/my_app/my_app.mjs
     <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
   </div>
 </footer>
-<div class="search-panel" id="searchPanel" hidden>
-  <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
-    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
   </div>
-  <ul id="searchResults" class="search-results"></ul>
 </div>
 <script src="../assets/app.js" defer></script>
 </body>

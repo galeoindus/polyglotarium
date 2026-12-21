@@ -19,7 +19,7 @@
 | `skills/coding-master/references/languages/` | 60 + one combined file | Per-language reference, every file with the same eleven sections |
 | `skills/coding-master/references/core/` | 14 | Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, security, review, archives, cloning, porting, build systems, error decoding, APK analysis |
 | `skills/coding-master/language/sutra/` | 89 rules | Sutra, a small declarative language for defects — condition, severity, message, fix |
-| `skills/coding-master/scripts/py/` | 6 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle` — standard library only |
+| `skills/coding-master/scripts/py/` | 7 | `cm_apk`, `sutra`, `cm_scan`, `cm_triage`, `cm_unpack`, `cm_bundle` and the `cm` wrapper — standard library only |
 | `skills/coding-master/tools/rust/` | 4 binaries | `cm-scan`, `cm-triage`, `cm-map`, `sutra-check` — no external crates |
 | `skills/coding-master/evals/` | 8 | Test prompts, each stating what a good answer must contain |
 | `tools/build_site.py` | 1 | Renders the pack into `dist/` |
@@ -29,6 +29,14 @@
 **Poster** · **Snapshot** · **Project structure** · **Toolchain** · **Idioms that matter** · **Top defects** · **Debugging** · **Error decoder** · **Performance** · **Security** · **Review checklist**
 
 The poster is eight facts you can scan before reading a line of prose: paradigm, runtime, package and build tool, test runner, linter, formatter, debugger, profiler. The defect table is twelve to eighteen rows of *what it looks like* and *the fix*. The error decoder turns the message you actually got into what it means and what to do.
+
+## What the site does
+
+- **Command palette** — `⌘K` / `Ctrl+K` / `/` anywhere. Scoped prefixes: `lang:rust`, `pb:security`, `rule:credential`, `tool:scan`, `doc:install`.
+- **Problem router** — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.
+- **Copy buttons** on every command block.
+- **Agent rules exporter** — pick a stack at `/agent-rules.html` and download an `AGENTS.md`.
+- **Installable and offline** — manifest, service worker and a print stylesheet.
 
 ## Use it
 
@@ -47,6 +55,10 @@ python3 skills/coding-master/scripts/py/cm_scan.py .
 python3 skills/coding-master/scripts/py/cm_triage.py .
 python3 skills/coding-master/scripts/py/cm_apk.py app.apk
 python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/sutra/rules/*.sutra --root . --fail-on high
+python3 skills/coding-master/scripts/py/cm_scan.py . --format sarif > findings.sarif   # GitHub code scanning
+
+# or through the one command tree
+python3 skills/coding-master/scripts/py/cm.py scan .
 
 # Rust, no external crates
 cd skills/coding-master/tools/rust && cargo build --release

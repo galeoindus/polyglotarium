@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export agent rules · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Export agent rules · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./">
+      <img src="./assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="./">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./evals/">Evals</a><a href="./docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="eyebrow">Agent context</p>
+  <h1>Export agent rules</h1>
+  <p class="lede">Pick your stack and get one markdown file you can drop into a repository as <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It is built in the browser — nothing is uploaded.</p>
+</section>
+<section class="wrap block two-col">
+  <form id="exportForm" class="doc-body" onsubmit="return false">
+    <h2 style="margin-top:0">Stack</h2>
+    <p class="muted" style="font-size:14px">Select the languages this project actually uses.</p>
+    <div class="lang-checks"><label class="lang-check"><input type="checkbox" data-lang="abap"> ABAP</label><label class="lang-check"><input type="checkbox" data-lang="actionscript"> ActionScript</label><label class="lang-check"><input type="checkbox" data-lang="ada"> Ada</label><label class="lang-check"><input type="checkbox" data-lang="assembly-x86-64"> Assembly (x86-64)</label><label class="lang-check"><input type="checkbox" data-lang="ballerina"> Ballerina</label><label class="lang-check"><input type="checkbox" data-lang="bash-shell"> Bash / Shell</label><label class="lang-check"><input type="checkbox" data-lang="c"> C</label><label class="lang-check"><input type="checkbox" data-lang="csharp-dotnet"> C# / .NET</label><label class="lang-check"><input type="checkbox" data-lang="cpp"> C++</label><label class="lang-check"><input type="checkbox" data-lang="clojure"> Clojure</label><label class="lang-check"><input type="checkbox" data-lang="cobol"> COBOL</label><label class="lang-check"><input type="checkbox" data-lang="coffeescript"> CoffeeScript</label><label class="lang-check"><input type="checkbox" data-lang="crystal"> Crystal</label><label class="lang-check"><input type="checkbox" data-lang="cuda-opencl"> CUDA / OpenCL</label><label class="lang-check"><input type="checkbox" data-lang="d-lang"> D</label><label class="lang-check"><input type="checkbox" data-lang="dart-flutter"> Dart / Flutter</label><label class="lang-check"><input type="checkbox" data-lang="elixir"> Elixir</label><label class="lang-check"><input type="checkbox" data-lang="elm"> Elm</label><label class="lang-check"><input type="checkbox" data-lang="erlang"> Erlang</label><label class="lang-check"><input type="checkbox" data-lang="fsharp"> F#</label><label class="lang-check"><input type="checkbox" data-lang="forth"> Forth</label><label class="lang-check"><input type="checkbox" data-lang="fortran"> Fortran</label><label class="lang-check"><input type="checkbox" data-lang="gleam"> Gleam</label><label class="lang-check"><input type="checkbox" data-lang="go"> Go</label><label class="lang-check"><input type="checkbox" data-lang="groovy-gradle"> Groovy / Gradle</label><label class="lang-check"><input type="checkbox" data-lang="haskell"> Haskell</label><label class="lang-check"><input type="checkbox" data-lang="haxe"> Haxe</label><label class="lang-check"><input type="checkbox" data-lang="html-css"> HTML / CSS</label><label class="lang-check"><input type="checkbox" data-lang="java"> Java</label><label class="lang-check"><input type="checkbox" data-lang="javascript-typescript"> JavaScript / TypeScript</label><label class="lang-check"><input type="checkbox" data-lang="julia"> Julia</label><label class="lang-check"><input type="checkbox" data-lang="kotlin"> Kotlin</label><label class="lang-check"><input type="checkbox" data-lang="lisp-scheme-racket"> Lisp / Scheme / Racket</label><label class="lang-check"><input type="checkbox" data-lang="lua"> Lua</label><label class="lang-check"><input type="checkbox" data-lang="matlab-octave"> MATLAB / Octave</label><label class="lang-check"><input type="checkbox" data-lang="mojo"> Mojo</label><label class="lang-check"><input type="checkbox" data-lang="nim"> Nim</label><label class="lang-check"><input type="checkbox" data-lang="objective-c"> Objective-C</label><label class="lang-check"><input type="checkbox" data-lang="ocaml"> OCaml</label><label class="lang-check"><input type="checkbox" data-lang="odin"> Odin</label><label class="lang-check"><input type="checkbox" data-lang="pascal-delphi"> Pascal / Delphi</label><label class="lang-check"><input type="checkbox" data-lang="perl"> Perl</label><label class="lang-check"><input type="checkbox" data-lang="php"> PHP</label><label class="lang-check"><input type="checkbox" data-lang="powershell"> PowerShell</label><label class="lang-check"><input type="checkbox" data-lang="prolog"> Prolog</label><label class="lang-check"><input type="checkbox" data-lang="python"> Python</label><label class="lang-check"><input type="checkbox" data-lang="r"> R</label><label class="lang-check"><input type="checkbox" data-lang="ruby"> Ruby</label><label class="lang-check"><input type="checkbox" data-lang="rust"> Rust</label><label class="lang-check"><input type="checkbox" data-lang="sas"> SAS</label><label class="lang-check"><input type="checkbox" data-lang="scala"> Scala</label><label class="lang-check"><input type="checkbox" data-lang="smalltalk"> Smalltalk</label><label class="lang-check"><input type="checkbox" data-lang="solidity"> Solidity</label><label class="lang-check"><input type="checkbox" data-lang="sql"> SQL</label><label class="lang-check"><input type="checkbox" data-lang="swift"> Swift</label><label class="lang-check"><input type="checkbox" data-lang="tcl-awk-sed"> Tcl / AWK / sed</label><label class="lang-check"><input type="checkbox" data-lang="vala"> Vala</label><label class="lang-check"><input type="checkbox" data-lang="vbnet"> VB.NET</label><label class="lang-check"><input type="checkbox" data-lang="verilog-vhdl"> Verilog / VHDL</label><label class="lang-check"><input type="checkbox" data-lang="zig"> Zig</label></div>
+    <h2>Include</h2>
+    <label class="lang-check"><input type="checkbox" data-opt="security" checked> Security rules</label>
+    <label class="lang-check"><input type="checkbox" data-opt="review" checked> Review checklist</label>
+    <label class="lang-check"><input type="checkbox" data-opt="tool" checked> The scanner commands</label>
+  </form>
+  <aside class="toc">
+    <p class="toc-title">Output</p>
+    <button class="btn primary" type="button" id="exportDownload">Download AGENTS.md</button>
+    <p><button class="btn" type="button" id="exportCopy">Copy</button></p>
+    <p class="muted" style="font-size:12.5px">Rename it to <code>CLAUDE.md</code>, <code>.cursorrules</code> or <code>AGENTS.md</code> — the content is plain markdown.</p>
+  </aside>
+</section>
+<section class="wrap block">
+  <h2>Preview</h2>
+  <pre id="exportOut" class="export-out"></pre>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="./docs/">Docs</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
+  </div>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

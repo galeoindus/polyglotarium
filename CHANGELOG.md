@@ -1,5 +1,27 @@
 # Changelog
 
+## 7.2.0 — 2026-12-21
+
+The first interaction pass, following the v2.0 → v3.0 blueprint.
+
+### Added
+
+- **Command palette** on every page (`⌘K`, `Ctrl+K` or `/`) with scoped prefixes — `lang:`, `pb:`, `rule:`, `tool:`, `doc:` — arrow-key navigation and Enter to open.
+- **Deep anchors in search**: every section of every language reference is its own result, so "go debugging" lands on that section.
+- **Problem router** on the home page: paste an error, a task or a file name and it names the playbook and the language reference, with symptom and language chips. Runs in the browser; nothing is uploaded.
+- **Copy buttons** on every command block, with a confirmation, and always visible on touch screens.
+- **SARIF 2.1.0 output** in `cm_scan.py` (`--format sarif`), so findings appear as annotations in GitHub code scanning.
+- **One command tree**: `cm.py` wraps `scan`, `triage`, `apk`, `unpack`, `bundle`, `sutra` and `map`.
+- **Pre-commit hooks** that block a commit on a high-severity finding and run the full repository check.
+- **Agent rules exporter** at `/agent-rules.html`: pick a stack, download an `AGENTS.md`.
+- **Installable and offline**: web app manifest, service worker, app icons, and a print stylesheet that turns a reference into a clean desk copy.
+- `docs/roadmap.md`, published at `/docs/roadmap.html`.
+
+### Changed
+
+- The mark is now the S tile: the letter for the language, on the brand gradient, with the coral cursor dot.
+- The header search button shows the shortcut, and the palette replaces the old search panel.
+
 ## 7.1.1 — 2026-12-21
 
 ### Fixed

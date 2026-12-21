@@ -7,6 +7,7 @@
   <url><loc>https://polyglotarium.pages.dev/tools/</loc></url>
   <url><loc>https://polyglotarium.pages.dev/evals/</loc></url>
   <url><loc>https://polyglotarium.pages.dev/docs/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/agent-rules.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/about.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/abap.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/actionscript.html</loc></url>
@@ -88,4 +89,5 @@
   <url><loc>https://polyglotarium.pages.dev/docs/install.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/docs/repository.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/docs/contributing.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/roadmap.html</loc></url>
 </urlset>

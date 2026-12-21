@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Polyglotarium</title>
+<meta name="description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<meta property="og:title" content="Roadmap · Polyglotarium">
+<meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    </a>
+    <nav class="site-nav"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../evals/">Evals</a><a href="../docs/" class="on">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Roadmap</span></nav>
+  <h1>Roadmap</h1>
+</section>
+<section class="wrap block doc-body"><h1>Roadmap</h1>
+<p>What is built, what is next, and what is deliberately not here yet. This page tracks the v2.0 → v3.0 blueprint: an interactive workspace on top of the static library.</p>
+<h2 id="shipped-in-7-2-0-the-first-interaction-pass">Shipped in 7.2.0 — the first interaction pass</h2>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Feature</th><th>What it does</th><th>Where</th></tr></thead><tbody><tr><td>Command palette</td><td><code>⌘K</code> / <code>Ctrl+K</code> / <code>/</code> opens one box over the whole site. Scoped prefixes: <code>lang:rust</code>, <code>pb:security</code>, <code>rule:credential</code>, <code>tool:scan</code>, <code>doc:install</code>. Arrow keys move, Enter opens.</td><td>every page</td></tr><tr><td>Deep anchors</td><td>Every section of every language reference is its own entry: typing <code>go debugging</code> jumps straight to that section.</td><td>every page</td></tr><tr><td>Copy buttons</td><td>Every command block gets a copy button with a confirmation, on hover and always on touch.</td><td>reference and playbook pages</td></tr><tr><td>Problem router</td><td>Paste an error, a task or a file name on the home page. It names the playbook to open and the language to read — client-side, no server, nothing uploaded. Two chip rows for symptom and language.</td><td>home</td></tr><tr><td>SARIF output</td><td><code>cm_scan.py --format sarif</code> emits SARIF 2.1.0, so findings appear as annotations in GitHub code scanning.</td><td><code>skills/coding-master/scripts/py/cm_scan.py</code></td></tr><tr><td>One command tree</td><td><code>cm scan · triage · apk · unpack · bundle · sutra · map</code> wraps the individual scripts.</td><td><code>scripts/py/cm.py</code></td></tr><tr><td>Pre-commit hooks</td><td><code>.pre-commit-hooks.yaml</code> blocks a commit on a high-severity finding, and runs the full repository check.</td><td>repository root</td></tr><tr><td>Agent rules export</td><td>Pick a stack, download an <code>AGENTS.md</code> / <code>CLAUDE.md</code> built in the browser.</td><td><code>/agent-rules.html</code></td></tr><tr><td>Installable, offline</td><td>Web app manifest, service worker, app icons, and a print stylesheet for a two-page desk reference.</td><td>every page</td></tr></tbody></table></div>
+<h2 id="next-phase-2">Next — Phase 2</h2>
+<ul><li><strong>Browser playground for Sutra.</strong> Compile <code>cm-scan</code> and <code>sutra-check</code> to WebAssembly and run them in a Web Worker, three panes: source, rule, findings. The Rust crates have no external dependencies, which is what makes this realistic; the work is the <code>wasm-bindgen</code> bridge and the editor.</li><li><strong>Bad-versus-fixed diff cards.</strong> The rules already carry a fix. Rendering a red/green pair per rule needs a sample for each of the 89 rules, which is writing, not code.</li><li><strong>Differential scanning.</strong> <code>--diff origin/main</code> on <code>cm_scan</code> and <code>cm_triage</code>, so a pull request is judged on changed lines only.</li></ul>
+<h2 id="later-phase-3">Later — Phase 3</h2>
+<ul><li><strong>Sutra v2 grammar.</strong> <code>in_code</code> / <code>in_string</code> filters, block and scope operators, machine-applied <code>fix:</code> templates with capture groups, <code>cwe</code> and <code>playbook</code> metadata per rule. This changes the rule language, so it needs a migration path for the 89 existing rules.</li><li><strong>Rule test harness.</strong> Inline <code>@pass</code> / <code>@fail</code> cases per rule file, run by a <code>sutra-test</code> subcommand.</li><li><strong>Project rule packs.</strong> <code>.polyglotarium/rules/</code> merged automatically with the built-in set.</li><li><strong>MCP server.</strong> Expose <code>cm-map</code>, <code>cm-scan</code>, <code>cm-triage</code> and the 60 references to coding agents over the Model Context Protocol.</li><li><strong>Editor integration.</strong> An LSP wrapper around the scanner, so findings appear as you type.</li><li><strong>Packaged releases.</strong> Prebuilt binaries for Linux, macOS and Windows, plus <code>cargo install</code>, <code>uvx</code> and Homebrew.</li></ul>
+<h2 id="deliberately-not-planned">Deliberately not planned</h2>
+<ul><li><strong>A hosted scanning service.</strong> The tools run on your machine; code is never uploaded. That is the point of the static site and the zero-dependency tools.</li><li><strong>A dependency on a JavaScript framework.</strong> The site is generated HTML plus about 18 KB of plain JavaScript. It stays that way.</li></ul></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>Polyglotarium</strong> · The coding knowledge library. Coding Master v2.0.0 — language references, playbooks, defect rules and tooling for agents and people. Source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
+    <p class="foot-links"><a href="../docs/">Docs</a> · <a href="../about.html">About</a> · <a href="../languages/">All languages</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -69,5 +69,7 @@ class BuildTest(unittest.TestCase):
         for lang in manifest["languages"]:
             self.assertTrue(os.path.exists(os.path.join(dist, "languages", f"{lang}.html")), lang)
         for page in ["index.html", "sutra/index.html", "tools/index.html", "evals/index.html",
-                     "docs/skill.html", "playbooks/debugging-playbook.html"]:
+                     "docs/skill.html", "docs/roadmap.html", "agent-rules.html",
+                     "manifest.webmanifest", "sw.js", "assets/icon-192.png",
+                     "playbooks/debugging-playbook.html"]:
             self.assertTrue(os.path.exists(os.path.join(dist, page)), page)

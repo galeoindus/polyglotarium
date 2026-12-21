@@ -9,6 +9,9 @@
 <meta property="og:description" content="Polyglotarium v2.0.0 — The coding knowledge library. Language references, playbooks, defect rules and tooling for any coding turn.">
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +23,7 @@
     </a>
     <nav class="site-nav"><a href="./" class="on">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./evals/">Evals</a><a href="./docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
     </div>
   </div>
@@ -40,14 +43,41 @@
       <div class="stat"><strong>60</strong><span>language references</span></div>
       <div class="stat"><strong>14</strong><span>cross-cutting playbooks</span></div>
       <div class="stat"><strong>89</strong><span>defect rules</span></div>
-      <div class="stat"><strong>10</strong><span>tools and scripts</span></div>
+      <div class="stat"><strong>11</strong><span>tools and scripts</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap block">
   <div class="block-head"><h2>Route the turn before you type</h2></div>
-  <p class="block-lede">The skill opens with a map, not a keyboard. One minute on the map is cheaper than a wrong fix.</p>
+  <p class="block-lede">Paste the error, the task or the file name. It names the playbook to open and the language reference to read — no server, no account, nothing leaves the page.</p>
+  <div class="router">
+    <label class="skip" for="routerInput">Describe the problem</label>
+    <textarea id="routerInput" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
+    <div class="router-row">
+      <button class="btn primary" id="routerGo" type="button">Find the route</button>
+      <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
+    </div>
+    <div class="router-row">
+      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Symptom</span>
+      <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
+      <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
+      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
+      <button class="pill" type="button" data-symptom="security" aria-pressed="false">Security</button>
+      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
+      <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
+    </div>
+    <div class="router-row">
+      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Language</span>
+      <button class="pill" type="button" data-lang="/languages/python.html" aria-pressed="false">Python</button><button class="pill" type="button" data-lang="/languages/javascript-typescript.html" aria-pressed="false">JavaScript / TypeScript</button><button class="pill" type="button" data-lang="/languages/rust.html" aria-pressed="false">Rust</button><button class="pill" type="button" data-lang="/languages/java.html" aria-pressed="false">Java</button><button class="pill" type="button" data-lang="/languages/go.html" aria-pressed="false">Go</button><button class="pill" type="button" data-lang="/languages/c.html" aria-pressed="false">C</button><button class="pill" type="button" data-lang="/languages/cpp.html" aria-pressed="false">C++</button><button class="pill" type="button" data-lang="/languages/csharp-dotnet.html" aria-pressed="false">C# / .NET</button>
+    </div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task, or a file name above — or pick a symptom.</p></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>The full map</h2></div>
+  <p class="block-lede">Every turn type, and where the skill sends it.</p>
   <div class="table-wrap"><table class="grid route">
     <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
     <tbody>
@@ -89,7 +119,7 @@
 <section class="wrap block">
   <div class="block-head"><h2>Tooling</h2><a class="more" href="tools/">Open →</a></div>
   <div class="cols">
-    <article class="card"><h3>6 Python scripts</h3><p>APK analysis, repo census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
+    <article class="card"><h3>7 Python scripts</h3><p>APK analysis, repo census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
     <article class="card"><h3>4 Rust binaries</h3><p><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code> and <code>sutra-check</code>, built with no external crates.</p></article>
     <article class="card"><h3>127 pattern rules</h3><p>A plain TSV of defect patterns for the scanner, so the rules can be read and edited without rebuilding anything.</p></article>
   </div>
@@ -106,12 +136,12 @@
     <p class="foot-links"><a href="./docs/">Docs</a> · <a href="./about.html">About</a> · <a href="./languages/">All languages</a></p>
   </div>
 </footer>
-<div class="search-panel" id="searchPanel" hidden>
-  <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
-    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
   </div>
-  <ul id="searchResults" class="search-results"></ul>
 </div>
 <script src="./assets/app.js" defer></script>
 </body>

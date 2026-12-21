@@ -7,6 +7,7 @@ required. Reads the shared rule file tools/rust/rules/defects.tsv.
 Usage
   python3 cm_scan.py <path>                 # markdown report
   python3 cm_scan.py <path> --format json   # machine-readable
+  python3 cm_scan.py <path> --format sarif  # GitHub code scanning
   python3 cm_scan.py <path> --top 25
   python3 cm_scan.py <path> --rules my.tsv  --severity high
 
@@ -16,8 +17,10 @@ Exit codes: 0 ok, 2 usage/IO error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -115,10 +118,63 @@ def walk(root: Path):
             yield Path(dirpath) / name
 
 
+
+LEVEL = {"high": "error", "med": "warning", "low": "note"}
+
+
+def sarif_report(root, rules, findings) -> dict:
+    """SARIF 2.1.0, so findings appear as annotations on a pull request."""
+    rule_ids = {}
+    sarif_rules = []
+    for r in rules:
+        rid = "cm-" + r["lang"] + "-" + hashlib.sha1(r["pattern"].encode("utf-8")).hexdigest()[:8]
+        if rid in rule_ids.values():
+            continue
+        rule_ids[(r["lang"], r["pattern"])] = rid
+        sarif_rules.append({
+            "id": rid,
+            "name": re.sub(r"[^A-Za-z0-9]+", "_", r["hint"])[:60].strip("_") or rid,
+            "shortDescription": {"text": r["hint"]},
+            "defaultConfiguration": {"level": LEVEL.get(r["severity"], "warning")},
+            "properties": {"language": r["lang"], "pattern": r["pattern"], "severity": r["severity"]},
+        })
+    results = []
+    for f in findings:
+        results.append({
+            "ruleId": rule_ids.get((f.get("rule_lang", f["lang"]), f["pattern"]), "cm-unknown"),
+            "level": LEVEL.get(f["severity"], "warning"),
+            "message": {"text": f["hint"] + " — " + f["text"]},
+            "locations": [{
+                "physicalLocation": {
+                    "artifactLocation": {"uri": f["file"], "uriBaseId": "%SRCROOT%"},
+                    "region": {"startLine": f["line"]},
+                }
+            }],
+            "partialFingerprints": {"lineHash": hashlib.sha1((f["file"] + f["text"]).encode("utf-8")).hexdigest()[:16]},
+        })
+    try:
+        base_uri = root.resolve().as_uri().rstrip("/") + "/"
+    except (ValueError, OSError):
+        base_uri = "file:///"
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {"driver": {
+                "name": "cm-scan",
+                "informationUri": "https://polyglotarium.pages.dev",
+                "rules": sarif_rules,
+            }},
+            "originalUriBaseIds": {"%SRCROOT%": {"uri": base_uri}},
+            "results": results,
+        }],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Repository census and defect-smell scan.")
     ap.add_argument("path")
-    ap.add_argument("--format", choices=["md", "json"], default="md")
+    ap.add_argument("--format", choices=["md", "json", "sarif"], default="md")
     ap.add_argument("--rules", default=None)
     ap.add_argument("--top", type=int, default=15)
     ap.add_argument("--severity", choices=["high", "med", "low"], default=None,
@@ -181,6 +237,7 @@ def main() -> int:
                             "line": lineno,
                             "severity": rule["severity"],
                             "lang": lang,
+                            "rule_lang": rule["lang"],
                             "pattern": rule["pattern"],
                             "hint": rule["hint"],
                             "text": line.strip()[:140],
@@ -192,6 +249,10 @@ def main() -> int:
         key=lambda d: d["lines"],
         reverse=True,
     )
+
+    if args.format == "sarif":
+        print(json.dumps(sarif_report(root, rules, findings), indent=2))
+        return 0
 
     if args.format == "json":
         print(json.dumps({

@@ -149,6 +149,45 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .doc-body blockquote{border-left:3px solid var(--indigo);margin:16px 0;padding:4px 18px;color:var(--muted)}
 .doc-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 
+/* command palette */
+.palette{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);padding:9vh 20px}
+.palette-box{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(16,18,32,.45);overflow:hidden}
+.palette-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:16px 18px;outline:none}
+.palette-hint{font-size:11.5px;color:var(--muted);padding:8px 18px;border-bottom:1px solid var(--line);letter-spacing:.02em}
+.palette-results{list-style:none;margin:0;padding:6px;max-height:58vh;overflow:auto}
+.palette-results li{padding:0}
+.palette-results a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.palette-results a:hover,.palette-results li[aria-selected="true"] a{background:color-mix(in srgb,var(--indigo) 10%,transparent);text-decoration:none}
+.palette-results .p-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:66px}
+.palette-results .p-title{font-weight:600;font-size:14.5px}
+.palette-results .p-sub{color:var(--muted);font-size:12px;margin-left:auto}
+.palette-empty{padding:18px;color:var(--muted);font-size:14px}
+
+/* copy button on code blocks */
+.code-block{position:relative}
+.code-block .copy{position:absolute;top:8px;right:8px;font-size:11px;padding:4px 9px;border-radius:7px;border:1px solid #2b3350;background:#161c2e;color:#c7cbe0;opacity:0;transition:opacity .15s}
+.code-block:hover .copy,.code-block:focus-within .copy{opacity:1}
+.code-block .copy.done{color:#5eead4;border-color:#2dd4bf}
+@media (hover:none){.code-block .copy{opacity:1}}
+
+/* router */
+.router{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.router textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:12px 14px;outline:none}
+.router textarea:focus{border-color:color-mix(in srgb,var(--indigo) 55%,var(--line))}
+.router-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.router-out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.router-out h3{margin:0 0 6px;font-size:16px}
+.router-out p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:0 6px 6px 0}
+.pill:hover{border-color:color-mix(in srgb,var(--indigo) 50%,var(--line))}
+.pill[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+/* agent exporter */
+.lang-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin:0 0 20px;max-height:340px;overflow:auto;padding:4px 2px}
+.lang-check{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
+.lang-check input{accent-color:var(--indigo)}
+.export-out{background:#0e1220;color:#e7eaf6;border:1px solid #1e2438;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.55;overflow:auto;max-height:60vh;white-space:pre-wrap}
+
 /* footer + search */
 .site-foot{border-top:1px solid var(--line);margin-top:48px;padding-top:30px;padding-bottom:30px;font-size:13px;color:var(--muted)}
 .foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -198,6 +237,15 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   html{scroll-behavior:auto}
 }
 
+@media print{
+  .site-head,.site-foot,.palette,.search-open,.theme-toggle,.toc,.pager,.hero::before,.hero::after,.copy{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .doc-body h2{page-break-after:avoid}
+  .doc-body pre{background:#f4f4f4;color:#111;border:1px solid #ddd;white-space:pre-wrap}
+  a{color:#000;text-decoration:underline}
+  .two-col{display:block}
+}
 @media (max-width:980px){
   .head-inner{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px}
   .brand{order:1}

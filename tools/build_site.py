@@ -172,6 +172,9 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <meta property="og:description" content="{desc}">
 <link rel="stylesheet" href="{root}/assets/style.css">
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
+<link rel="manifest" href="{root}/manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -183,7 +186,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     </a>
     <nav class="site-nav">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search">Search <kbd>/</kbd></button>
+      <button class="search-open" type="button" aria-label="Search and commands">Search <kbd>⌘K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch theme">Theme</button>
     </div>
   </div>
@@ -195,12 +198,12 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     <p class="foot-links"><a href="{root}/docs/">Docs</a> · <a href="{root}/about.html">About</a> · <a href="{root}/languages/">All languages</a></p>
   </div>
 </footer>
-<div class="search-panel" id="searchPanel" hidden>
-  <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search languages, playbooks, rules, tools…" autocomplete="off">
-    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="searchInput" type="text" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
+    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
+    <ul id="searchResults" class="palette-results"></ul>
   </div>
-  <ul id="searchResults" class="search-results"></ul>
 </div>
 <script src="{root}/assets/app.js" defer></script>
 </body>
@@ -354,6 +357,11 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
         f'<p>{esc(p["lede"][:120])}{"…" if len(p["lede"]) > 120 else ""}</p></a>'
         for p in playbooks
     )
+    pill_langs = ["python", "javascript-typescript", "rust", "java", "go", "c", "cpp", "csharp-dotnet"]
+    lang_pills = "".join(
+        f'<button class="pill" type="button" data-lang="/languages/{esc(k)}.html" aria-pressed="false">{esc(t)}</button>'
+        for k, t in [(k, next((x["title"] for x in langs if x["key"] == k), k)) for k in pill_langs]
+    )
     body = f"""
 <section class="hero">
   <div class="wrap">
@@ -376,7 +384,34 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 
 <section class="wrap block">
   <div class="block-head"><h2>Route the turn before you type</h2></div>
-  <p class="block-lede">The skill opens with a map, not a keyboard. One minute on the map is cheaper than a wrong fix.</p>
+  <p class="block-lede">Paste the error, the task or the file name. It names the playbook to open and the language reference to read — no server, no account, nothing leaves the page.</p>
+  <div class="router">
+    <label class="skip" for="routerInput">Describe the problem</label>
+    <textarea id="routerInput" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
+    <div class="router-row">
+      <button class="btn primary" id="routerGo" type="button">Find the route</button>
+      <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
+    </div>
+    <div class="router-row">
+      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Symptom</span>
+      <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
+      <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
+      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
+      <button class="pill" type="button" data-symptom="security" aria-pressed="false">Security</button>
+      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
+      <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
+    </div>
+    <div class="router-row">
+      <span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.11em">Language</span>
+      {lang_pills}
+    </div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task, or a file name above — or pick a symptom.</p></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>The full map</h2></div>
+  <p class="block-lede">Every turn type, and where the skill sends it.</p>
   <div class="table-wrap"><table class="grid route">
     <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
     <tbody>
@@ -666,6 +701,8 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
+<a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
+<a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
 <a class="doc-card" href="contributing.html"><strong>Contributing</strong><span>CONTRIBUTING.md</span><p>The eleven-section contract, how to add a language or a rule, and the one command to run before a pull request.</p></a>
 """
     body = f"""
@@ -777,6 +814,43 @@ def page_about(langs, playbooks, sutra) -> str:
 </section>
 """
     return layout("About", body, root=".", section="/about.html")
+
+
+
+def page_agent_rules(langs) -> str:
+    boxes = "".join(
+        f'<label class="lang-check"><input type="checkbox" data-lang="{esc(l["key"])}"> {esc(l["title"])}</label>'
+        for l in langs
+    )
+    body = f"""
+<section class="wrap page-head">
+  <p class="eyebrow">Agent context</p>
+  <h1>Export agent rules</h1>
+  <p class="lede">Pick your stack and get one markdown file you can drop into a repository as <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It is built in the browser — nothing is uploaded.</p>
+</section>
+<section class="wrap block two-col">
+  <form id="exportForm" class="doc-body" onsubmit="return false">
+    <h2 style="margin-top:0">Stack</h2>
+    <p class="muted" style="font-size:14px">Select the languages this project actually uses.</p>
+    <div class="lang-checks">{boxes}</div>
+    <h2>Include</h2>
+    <label class="lang-check"><input type="checkbox" data-opt="security" checked> Security rules</label>
+    <label class="lang-check"><input type="checkbox" data-opt="review" checked> Review checklist</label>
+    <label class="lang-check"><input type="checkbox" data-opt="tool" checked> The scanner commands</label>
+  </form>
+  <aside class="toc">
+    <p class="toc-title">Output</p>
+    <button class="btn primary" type="button" id="exportDownload">Download AGENTS.md</button>
+    <p><button class="btn" type="button" id="exportCopy">Copy</button></p>
+    <p class="muted" style="font-size:12.5px">Rename it to <code>CLAUDE.md</code>, <code>.cursorrules</code> or <code>AGENTS.md</code> — the content is plain markdown.</p>
+  </aside>
+</section>
+<section class="wrap block">
+  <h2>Preview</h2>
+  <pre id="exportOut" class="export-out"></pre>
+</section>
+"""
+    return layout("Export agent rules", body, root=".", section="/agent-rules.html")
 
 
 def page_404() -> str:
@@ -943,6 +1017,45 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .doc-body blockquote{border-left:3px solid var(--indigo);margin:16px 0;padding:4px 18px;color:var(--muted)}
 .doc-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 
+/* command palette */
+.palette{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);padding:9vh 20px}
+.palette-box{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(16,18,32,.45);overflow:hidden}
+.palette-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:16px 18px;outline:none}
+.palette-hint{font-size:11.5px;color:var(--muted);padding:8px 18px;border-bottom:1px solid var(--line);letter-spacing:.02em}
+.palette-results{list-style:none;margin:0;padding:6px;max-height:58vh;overflow:auto}
+.palette-results li{padding:0}
+.palette-results a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.palette-results a:hover,.palette-results li[aria-selected="true"] a{background:color-mix(in srgb,var(--indigo) 10%,transparent);text-decoration:none}
+.palette-results .p-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:66px}
+.palette-results .p-title{font-weight:600;font-size:14.5px}
+.palette-results .p-sub{color:var(--muted);font-size:12px;margin-left:auto}
+.palette-empty{padding:18px;color:var(--muted);font-size:14px}
+
+/* copy button on code blocks */
+.code-block{position:relative}
+.code-block .copy{position:absolute;top:8px;right:8px;font-size:11px;padding:4px 9px;border-radius:7px;border:1px solid #2b3350;background:#161c2e;color:#c7cbe0;opacity:0;transition:opacity .15s}
+.code-block:hover .copy,.code-block:focus-within .copy{opacity:1}
+.code-block .copy.done{color:#5eead4;border-color:#2dd4bf}
+@media (hover:none){.code-block .copy{opacity:1}}
+
+/* router */
+.router{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.router textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:12px 14px;outline:none}
+.router textarea:focus{border-color:color-mix(in srgb,var(--indigo) 55%,var(--line))}
+.router-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.router-out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.router-out h3{margin:0 0 6px;font-size:16px}
+.router-out p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:0 6px 6px 0}
+.pill:hover{border-color:color-mix(in srgb,var(--indigo) 50%,var(--line))}
+.pill[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+/* agent exporter */
+.lang-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin:0 0 20px;max-height:340px;overflow:auto;padding:4px 2px}
+.lang-check{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
+.lang-check input{accent-color:var(--indigo)}
+.export-out{background:#0e1220;color:#e7eaf6;border:1px solid #1e2438;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.55;overflow:auto;max-height:60vh;white-space:pre-wrap}
+
 /* footer + search */
 .site-foot{border-top:1px solid var(--line);margin-top:48px;padding-top:30px;padding-bottom:30px;font-size:13px;color:var(--muted)}
 .foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -992,6 +1105,15 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   html{scroll-behavior:auto}
 }
 
+@media print{
+  .site-head,.site-foot,.palette,.search-open,.theme-toggle,.toc,.pager,.hero::before,.hero::after,.copy{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .doc-body h2{page-break-after:avoid}
+  .doc-body pre{background:#f4f4f4;color:#111;border:1px solid #ddd;white-space:pre-wrap}
+  a{color:#000;text-decoration:underline}
+  .two-col{display:block}
+}
 @media (max-width:980px){
   .head-inner{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px}
   .brand{order:1}
@@ -1007,102 +1129,65 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:860px){.two-col{grid-template-columns:1fr}.toc{display:none}.hero{padding:60px 0 40px}}
 """
 
-JS = """
-(function(){
-  var root=document.documentElement;
-  root.classList.add('js');
-  var saved=localStorage.getItem('cm-theme');
-  if(saved){root.setAttribute('data-theme',saved);}
-  document.querySelectorAll('.theme-toggle').forEach(function(b){
-    b.addEventListener('click',function(){
-      var now=root.getAttribute('data-theme');
-      var next=now==='dark'?'light':(now==='light'?'dark':(window.matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark'));
-      root.setAttribute('data-theme',next);
-      localStorage.setItem('cm-theme',next);
-    });
-  });
-  var filter=document.getElementById('langFilter');
-  if(filter){
-    var cards=[].slice.call(document.querySelectorAll('#langGrid .lang-card'));
-    var empty=document.getElementById('langEmpty');
-    filter.addEventListener('input',function(){
-      var q=filter.value.trim().toLowerCase(),shown=0;
-      cards.forEach(function(c){
-        var hit=c.textContent.toLowerCase().indexOf(q)>-1;
-        c.style.display=hit?'':'none'; if(hit)shown++;
+JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
+
+
+SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
+const CACHE = 'polyglotarium-v1';
+
+self.addEventListener('install', function () { self.skipWaiting(); });
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) { return hit || caches.match('/404.html'); });
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/data/') === 0)) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
       });
-      if(empty)empty.hidden=shown>0;
-    });
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
-    [].slice.call(document.querySelectorAll('.lang-card,.doc-card,.card,.stat,.poster-cell,.module,.cols > *')).forEach(function(el,i){
-      el.classList.add('rv');
-      el.style.transitionDelay=(Math.min(i%6,5)*45)+'ms';
-      io.observe(el);
-    });
-    // safety net: nothing may stay invisible, whatever the browser does
-    setTimeout(function(){
-      [].slice.call(document.querySelectorAll('.rv')).forEach(function(el){ el.classList.add('in'); });
-    }, 1400);
-  }
-  var ruleFilter=document.getElementById('ruleFilter');
-  if(ruleFilter){
-    var rows=[].slice.call(document.querySelectorAll('table.rules tbody tr'));
-    var ruleEmpty=document.getElementById('ruleEmpty');
-    ruleFilter.addEventListener('input',function(){
-      var q=ruleFilter.value.trim().toLowerCase(),shown=0;
-      rows.forEach(function(r){
-        var hit=r.textContent.toLowerCase().indexOf(q)>-1;
-        r.style.display=hit?'':'none'; if(hit)shown++;
-      });
-      if(ruleEmpty)ruleEmpty.hidden=shown>0;
-      document.querySelectorAll('.modules .module').forEach(function(m){
-        var any=[].slice.call(m.querySelectorAll('tbody tr')).some(function(r){return r.style.display!=='none'});
-        m.style.display=any?'':'none';
-      });
-    });
-  }
-  var panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput'),list=document.getElementById('searchResults');
-  var index=null;
-  var depth=(location.pathname.match(/\\//g)||[]).length;
-  var prefix=location.pathname.indexOf('/',1)===-1?'.':'..';
-  function open(){ if(!panel)return; panel.hidden=false; input.focus(); load(); }
-  function close(){ if(panel)panel.hidden=true; }
-  function load(){
-    if(index)return;
-    fetch(prefix+'/data/library.json').then(function(r){return r.json()}).then(function(d){index=d.items||[]}).catch(function(){index=[]});
-  }
-  document.querySelectorAll('.search-open').forEach(function(b){b.addEventListener('click',open)});
-  document.querySelectorAll('.search-close').forEach(function(b){b.addEventListener('click',close)});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();open();}
-    if(e.key==='Escape')close();
-  });
-  if(input){
-    input.addEventListener('input',function(){
-      if(!index)return;
-      var q=input.value.trim().toLowerCase();
-      list.innerHTML='';
-      if(!q)return;
-      index.filter(function(it){return (it.t+' '+it.d).toLowerCase().indexOf(q)>-1}).slice(0,12).forEach(function(it){
-        var li=document.createElement('li');
-        var a=document.createElement('a');
-        a.href=prefix+it.href;
-        a.innerHTML='<strong>'+it.t+'</strong><small>'+it.d+'</small>';
-        li.appendChild(a);list.appendChild(li);
-      });
-    });
-  }
-})();
+    })
+  );
+});
 """
 
-MARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<rect width="32" height="32" rx="8" fill="#4f46e5"/>
-<path d="M8.5 21.5 12 10.5h2.4l3.5 11h-2.3l-.8-2.9h-3.3l-.8 2.9zm3.5-4.8h2.4l-1.2-4.2z" fill="#fff"/>
-<path d="M19.5 21.5v-11h2.2v9.1h3.3v1.9z" fill="#f97316"/>
+MARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
+<defs>
+<linearGradient id="pg" x1="0.05" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="0.52" stop-color="#6d28d9"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="17" fill="url(#pg)"/>
+<rect width="64" height="64" rx="17" fill="url(#ps)"/>
+<path d="M42.5 21.5 C42.5 15.5 21.5 15.5 21.5 26 C21.5 34 42.5 30 42.5 38.5 C42.5 49 21.5 49 21.5 43" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round"/>
+<circle cx="46.5" cy="45.5" r="3.6" fill="#fb923c"/>
 </svg>"""
 
 
@@ -1139,6 +1224,8 @@ def main() -> None:
     write("docs/install.html", page_install())
     write("docs/repository.html", page_doc("The repository", read_text(os.path.join(ROOT, "README.md"))))
     write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
+    write("docs/roadmap.html", page_doc("Roadmap", read_text(os.path.join(ROOT, "docs", "roadmap.md"))))
+    write("agent-rules.html", page_agent_rules(langs))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())
 
@@ -1146,31 +1233,58 @@ def main() -> None:
     write("assets/style.css", CSS)
     write("assets/app.js", JS)
     write("assets/mark.svg", MARK)
+    for icon in ("icon-192.png", "icon-512.png"):
+        src = os.path.join(ROOT, "assets", icon)
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(OUT, "assets", icon))
+    write("manifest.webmanifest", json.dumps({
+        "name": "Polyglotarium",
+        "short_name": "Polyglotarium",
+        "description": "A coding knowledge library: 60 language references, 14 playbooks, 89 defect rules.",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#fbfbfd",
+        "theme_color": "#4f46e5",
+        "icons": [
+            {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml"},
+        ],
+    }, indent=2))
+    write("sw.js", SERVICE_WORKER)
 
-    items = [{"t": l["title"], "d": f"Language reference · {len(l['sections'])} sections", "href": f"/languages/{l['key']}.html"} for l in langs]
-    items += [{"t": p["title"], "d": f"Playbook · {p['key']}", "href": f"/playbooks/{p['key']}.html"} for p in playbooks]
+    items = [{"t": l["title"], "d": f"Language reference · {len(l['sections'])} sections", "href": f"/languages/{l['key']}.html", "k": "lang"} for l in langs]
+    for l in langs:
+        for sec in l["sections"]:
+            if sec.lower() == "poster":
+                continue
+            items.append({"t": f"{l['title']} · {sec}", "d": "Section", "href": f"/languages/{l['key']}.html#{slug(sec)}", "k": "lang"})
+    items += [{"t": p["title"], "d": f"Playbook · {p['key']}", "href": f"/playbooks/{p['key']}.html", "k": "pb"} for p in playbooks]
     for g in sutra["groups"]:
         for r in g["rules"]:
-            items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html"})
-    items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html"} for t in tools["py"]]
-    items += [{"t": t["name"], "d": "Rust binary", "href": "/tools/index.html"} for t in tools["rust"]]
-    items += [{"t": e.get("name") or f"eval {e.get('id')}", "d": "Evaluation prompt", "href": "/evals/index.html"} for e in evals]
+            items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html", "k": "rule"})
+    items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html", "k": "tool"} for t in tools["py"]]
+    items += [{"t": t["name"], "d": "Rust binary", "href": "/tools/index.html", "k": "tool"} for t in tools["rust"]]
+    items += [{"t": e.get("name") or f"eval {e.get('id')}", "d": "Evaluation prompt", "href": "/evals/index.html", "k": "eval"} for e in evals]
     items += [
-        {"t": "SKILL.md", "d": "Document", "href": "/docs/skill.html"},
-        {"t": "README.md", "d": "Document", "href": "/docs/readme.html"},
-        {"t": "Inventory", "d": "Document", "href": "/docs/manifest.html"},
-        {"t": "Install and use", "d": "Document", "href": "/docs/install.html"},
-        {"t": "The repository", "d": "Document", "href": "/docs/repository.html"},
-        {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html"},
+        {"t": "SKILL.md", "d": "Document", "href": "/docs/skill.html", "k": "doc"},
+        {"t": "README.md", "d": "Document", "href": "/docs/readme.html", "k": "doc"},
+        {"t": "Inventory", "d": "Document", "href": "/docs/manifest.html", "k": "doc"},
+        {"t": "Install and use", "d": "Document", "href": "/docs/install.html", "k": "doc"},
+        {"t": "The repository", "d": "Document", "href": "/docs/repository.html", "k": "doc"},
+        {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html", "k": "doc"},
+        {"t": "Roadmap", "d": "Document", "href": "/docs/roadmap.html", "k": "doc"},
+        {"t": "Export agent rules", "d": "Tool", "href": "/agent-rules.html", "k": "tool"},
     ]
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     write("data/library.json", json.dumps({"items": items}, ensure_ascii=False))
 
-    urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/about.html"]
+    urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
-             "/docs/repository.html", "/docs/contributing.html"]
+             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")

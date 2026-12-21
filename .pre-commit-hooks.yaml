@@ -1,0 +1,16 @@
+# Pre-commit hooks for this repository's own tools.
+#   pip install pre-commit && pre-commit install
+#   pre-commit run --all-files
+- id: sutra-scan
+  name: Sutra defect scan (high severity blocks the commit)
+  entry: python3 skills/coding-master/scripts/py/sutra.py skills/coding-master/language/sutra/rules/00-universal.sutra skills/coding-master/language/sutra/rules/10-python.sutra skills/coding-master/language/sutra/rules/20-rust.sutra skills/coding-master/language/sutra/rules/30-javascript.sutra skills/coding-master/language/sutra/rules/40-jvm.sutra skills/coding-master/language/sutra/rules/50-c-cpp.sutra skills/coding-master/language/sutra/rules/60-go-ruby-php.sutra skills/coding-master/language/sutra/rules/70-sql-shell-android.sutra --root . --fail-on high
+  language: system
+  pass_filenames: false
+  files: \.(py|js|ts|tsx|jsx|go|rs|java|kt|kts|c|h|cc|cpp|hpp|cs|rb|php|sh|bash|sql|swift|dart)$
+
+- id: repo-check
+  name: Polyglotarium repository check (tests, build, rule grammar, scan)
+  entry: python3 tools/check.py
+  language: system
+  pass_filenames: false
+  files: \.(py|js|md|json|sutra|yml|html|css)$
