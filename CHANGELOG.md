@@ -1,5 +1,43 @@
 # Changelog
 
+## 8.2.0 — 2026-12-22
+
+A correction release. Five interface faults introduced in 8.1.0 are fixed, and
+every language reference is roughly 60% longer.
+
+### Interface fixes
+
+- Links were underlined everywhere: the stylesheet never cancelled the browser
+  default, so whole cards, breadcrumbs and navigation items read as one long
+  underlined sentence. Links now carry no underline; prose links keep theirs.
+- Removed the decorative motion: two rings rotating on 36- and 48-second loops,
+  a floating hero card, a pulsing dot and two floating badges. Nothing moves on
+  its own now.
+- The floating badges sat outside the hero with negative offsets, so they were
+  clipped at the viewport edge and covered the card's own text.
+- Content below the fold was invisible until scrolled, because a reveal system
+  set every section to `opacity: 0` and cleared it only through
+  `IntersectionObserver`. Removed; pages now work with JavaScript off.
+- Code blocks set a dark background but no text colour, so the text inherited
+  dark navy on dark navy. This is why the Sutra page and every language page
+  looked empty below the fold.
+- Article headings no longer carry a rule underneath.
+- Type sizes raised: body 14px to 16px, poster values 11px to 13px, tables
+  12px to 13.5px. The poster label and value now stack instead of running
+  together, and one hard-coded blue accent that failed on dark now uses a
+  theme token.
+
+### Language references
+
+- All 60 expanded from about 35 KB to 50–55 KB. Each gained new sections —
+  concurrency, interop, build and release, style, ecosystem, history — plus a
+  worked debugging session, a before/after refactor and a full runnable
+  program.
+- Existing material was kept and corrected where it was wrong. Where a version
+  could not be confirmed, the text says "check the current release" rather than
+  inventing a number.
+
+
 ## 8.1.0 — 2026-12-22
 
 A full interface and retrieval reconstruction. The language references, playbooks
