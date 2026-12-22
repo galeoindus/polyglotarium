@@ -1,5 +1,40 @@
 # Changelog
 
+## 8.4.0 — 2026-12-22
+
+Doom, a framework map, and a richer surface.
+
+### Doom
+
+- New page at `/doom/`, in the navigation. It is a working assistant: it loads
+  the site's own search index (1,842 sections), scores every section against
+  your question, and answers with the passages it matched, each with a numbered
+  citation and a link to the page it came from.
+- Scoring weights a word by how rare it is in the library, so a question about
+  borrowing is not won by the word "Rust" appearing in every Rust heading.
+  Sections that contain more of the question's distinct words rank higher.
+- Snippets are cut on word boundaries and the matched words are highlighted.
+- When nothing matches it says so, rather than inventing an answer. The page
+  states plainly that it retrieves text and does not call a model.
+- The old `/agent/` address now points at Doom; the agent's design document
+  lives at `/docs/agent.html`.
+
+### Frameworks
+
+- New page at `/frameworks/` mapping the frameworks that matter in each
+  ecosystem — React, Next, Django, FastAPI, Spring, ASP.NET, Rails, Laravel,
+  Phoenix, Tokio, Flutter, SwiftUI and others — to the reference that covers
+  each one, so the language pages are easier to navigate from a framework name.
+
+### Design
+
+- Added a depth layer over the design system: a soft colour wash and a fine grid
+  behind the hero, gradient primary buttons, tinted icon tiles, card shadows and
+  larger section headings. No motion, no underlines, nothing floating.
+- Doom carries its own mark and status line, and the workspace uses the same
+  three-pane layout as before.
+
+
 ## 8.3.0 — 2026-12-22
 
 A new design system, and a real interface for the agent.

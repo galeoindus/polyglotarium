@@ -744,3 +744,126 @@ table.rules td:nth-child(4){min-width:240px;color:var(--muted)}
   a{color:#000;text-decoration:underline}
   .two-col,.app{display:block}
 }
+
+
+/* ==========================================================================
+   Depth layer — surfaces, colour and hierarchy for the product pages
+   ========================================================================== */
+
+body{
+  background:
+    radial-gradient(1100px 520px at 12% -10%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 62%),
+    radial-gradient(900px 460px at 92% -6%, color-mix(in srgb, var(--good) 7%, transparent), transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+}
+
+.site-head{background:color-mix(in srgb, var(--bg) 82%, transparent)}
+
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
+                   linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 90% at 20% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 90% at 20% 0%, #000 0%, transparent 72%);
+  opacity:.55;
+}
+.hero h1{font-size:clamp(2.6rem, 5.2vw, 4rem);letter-spacing:-0.035em;line-height:1.04}
+.hero .lede{font-size:var(--t4)}
+
+.btn.primary{
+  background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb, var(--ink) 82%, var(--accent)) 100%);
+  box-shadow:0 10px 24px -12px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.btn.primary:hover{background:linear-gradient(135deg, var(--accent), var(--accent-ink));color:#fff}
+
+.feature-card,.doc-card,.lang-card,.poster,.module,.diff-card,.stats-band{
+  box-shadow:0 1px 0 0 color-mix(in srgb, var(--ink) 4%, transparent), 0 18px 40px -34px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.feature-card{position:relative;overflow:hidden}
+.feature-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 10%, transparent));
+  opacity:.55;
+}
+.feature-card:hover::before{opacity:1}
+.feature-icon{
+  background:linear-gradient(140deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), var(--panel));
+  border:1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  color:var(--accent-ink);
+}
+.feature-card:nth-child(2) .feature-icon{background:linear-gradient(140deg, color-mix(in srgb, var(--good) 14%, var(--panel)), var(--panel));border-color:color-mix(in srgb, var(--good) 20%, var(--line));color:var(--good)}
+.feature-card:nth-child(3) .feature-icon{background:linear-gradient(140deg, color-mix(in srgb, var(--warn) 16%, var(--panel)), var(--panel));border-color:color-mix(in srgb, var(--warn) 22%, var(--line));color:var(--warn)}
+.feature-card:nth-child(4) .feature-icon{background:linear-gradient(140deg, color-mix(in srgb, var(--ink) 10%, var(--panel)), var(--panel));border-color:var(--line);color:var(--ink)}
+
+.stats-band{background:color-mix(in srgb, var(--panel) 92%, transparent)}
+.stat strong{font-size:var(--t6)}
+
+.block-head h2{font-size:var(--t6);letter-spacing:-0.028em}
+.page-head h1{font-size:clamp(2rem, 3.4vw, 2.9rem)}
+.doc-body h2{font-size:var(--t5)}
+
+.closing-panel{
+  background:
+    radial-gradient(600px 200px at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    var(--panel);
+}
+
+/* ---------------------------------------------------------------- Doom --- */
+
+.app.doom{grid-template-columns:250px minmax(0,1fr) 340px}
+
+.app-title{display:flex;align-items:center;gap:var(--s3)}
+.doom-mark{
+  width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:var(--r1);
+  background:linear-gradient(140deg, var(--ink), color-mix(in srgb, var(--ink) 70%, var(--accent)));
+  color:var(--bg);font-weight:800;font-size:15px;letter-spacing:-0.02em;
+}
+.status-dot{display:inline-flex;align-items:center;gap:6px;font-size:var(--t1);color:var(--muted)}
+.status-dot i{width:6px;height:6px;border-radius:50%;background:var(--good)}
+
+.doom-intro{max-width:62ch;margin:var(--s6) auto var(--s5);text-align:center}
+.doom-intro h2{font-size:var(--t5);margin-bottom:var(--s2)}
+.doom-intro p{color:var(--muted);font-size:var(--t2);margin-bottom:var(--s4)}
+.ask-chips{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center}
+.ask-chip{
+  font-size:var(--t1);padding:6px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
+}
+.ask-chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+.turn-user p{
+  background:linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 78%, var(--accent)));
+  color:#fff;
+}
+.doom-thinking{color:var(--muted);font-size:var(--t2)}
+.doom-lead{margin-bottom:var(--s4);color:var(--ink)}
+.doom-hit{
+  padding:var(--s4);border:1px solid var(--line);border-radius:var(--r2);
+  background:var(--panel);margin-bottom:var(--s3);
+}
+.doom-hit h3{font-size:var(--t3);margin:0 0 var(--s1);display:flex;align-items:center;gap:var(--s2)}
+.doom-hit h3 a{color:var(--ink)}
+.doom-hit h3 a:hover{color:var(--accent-ink)}
+.doom-where{font-size:var(--t1);color:var(--muted);margin:0 0 var(--s2)}
+.doom-hit p{font-size:var(--t2);margin:0 0 var(--s2);color:var(--ink-2)}
+.doom-hit mark{background:color-mix(in srgb, var(--accent) 22%, transparent);color:var(--ink);border-radius:3px;padding:0 2px}
+.doom-open{font-size:var(--t1);font-weight:600}
+.sources-empty{font-size:var(--t1);color:var(--muted);margin:0}
+
+/* ---------------------------------------------------------- Frameworks --- */
+
+.fw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+.fw-group{border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);padding:var(--s5)}
+.fw-group h2{font-size:var(--t3);margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.fw-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.fw-list li{display:grid;gap:1px}
+.fw-list b{font-size:var(--t2);font-weight:600}
+.fw-list span{font-size:var(--t1);color:var(--muted);line-height:1.5}
+
+@media (max-width:900px){
+  .fw-grid{grid-template-columns:1fr}
+  .doom-intro{margin-top:var(--s4)}
+}

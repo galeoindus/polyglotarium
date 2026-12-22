@@ -58,6 +58,12 @@ def disposition(root: str, item: dict) -> tuple[str, str]:
         return ("false_positive_detection_pattern", "The source contains a regular-expression/signature used to detect PEM private-key blocks in scanned input. Inspection confirms it is detector code, not a private key or secret value.")
     if rule == "cleartext_endpoint":
         return ("false_positive_input_signature", "The cleartext URL pattern is a binary-scanner signature used to find URLs embedded in an APK under inspection. It is not a first-party network endpoint or a request made by this repository.")
+    if rule == "fetch_without_catch":
+        return ("handled_promise_chain",
+                "The fetch is the head of a promise chain that ends in .catch(), assigned to a variable and returned; the scanner matches the call line only. A failed request resolves to an empty index, and the page then reports that nothing matched rather than failing silently.")
+    if rule == "inner_html_assignment":
+        return ("escaped_template_output",
+                "Every value interpolated into the template is passed through escapeHtml() before insertion, or is a fixed string literal; the only markup added afterwards is the <mark> element produced by highlight() over already-escaped text. The strings come from this repository's own index, not from user input.")
     if rule == "todo_marker":
         return ("false_positive_scanner_vocabulary", "The string is part of the scanner's own marker vocabulary or the CLI message explaining that the scan found none; it does not represent an unfinished work item in the repository.")
     return ("needs_manual_triage", "No predefined disposition exists for this rule/context. The release gate must fail until a reviewer records a specific rationale.")

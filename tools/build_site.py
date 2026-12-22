@@ -167,9 +167,11 @@ def markdown(text: str, heading_ids: bool = True) -> str:
 NAV = [
     ("/", "Home"),
     ("/languages/", "Languages"),
+    ("/frameworks/", "Frameworks"),
     ("/playbooks/", "Playbooks"),
     ("/sutra/", "Sutra"),
     ("/tools/", "Tools"),
+    ("/doom/", "Doom"),
     ("/docs/", "Docs"),
 ]
 
@@ -1278,6 +1280,203 @@ def page_agent_rules(langs) -> str:
     return layout("Export agent rules", body, root=".", section="/agent-rules.html")
 
 
+def page_doom(langs, playbooks, sutra) -> str:
+    """Doom — a working retrieval assistant over the library's own files."""
+    suggestions = [
+        "Why does Rust reject this borrow?",
+        "EADDRINUSE when starting a server",
+        "How do I read a stack trace?",
+        "Which defects does the scanner catch?",
+        "Zero-downtime database migration",
+    ]
+    chips = "".join(
+        f'<button class="ask-chip" type="button" data-q="{esc(q)}">{esc(q)}</button>'
+        for q in suggestions
+    )
+    rail_langs = "".join(
+        f'<a class="rail-item" href="../languages/{esc(l["key"])}.html"><i></i><span>{esc(l["title"])}</span></a>'
+        for l in langs[:10]
+    )
+    body = f"""
+<main id="main" class="app doom">
+
+  <div class="app-head">
+    <div class="app-title">
+      <span class="doom-mark" aria-hidden="true">D</span>
+      <div>
+        <h1>Doom</h1>
+        <p>The library's own assistant. Ask about any language, error or rule — it searches these files and answers with the passages it used.</p>
+      </div>
+    </div>
+    <div class="app-head-actions">
+      <span class="status-dot" title="Ready"><i></i> Indexed: {len(langs)} languages</span>
+      <button type="button" id="doomClear">New question</button>
+      <button type="button" id="doomSources" aria-pressed="true">Sources</button>
+    </div>
+  </div>
+
+  <aside class="app-rail" aria-label="Documents Doom can read">
+    <div class="rail-head">
+      <h2>Documents</h2>
+      <p>v{VERSION} · {len(langs)} references · {len(playbooks)} playbooks · {sutra["total"]} rules</p>
+    </div>
+    <div class="rail-search">
+      <label class="sr-only" for="railFilter">Filter documents</label>
+      <input id="railFilter" type="search" placeholder="Filter documents…" autocomplete="off">
+    </div>
+    <div class="rail-group">
+      <h3>Languages</h3>
+      {rail_langs}
+    </div>
+    <p class="rail-foot">Doom reads the full index — every language, playbook, rule and doc page on this site. Nothing leaves your browser.</p>
+  </aside>
+
+  <section class="thread" id="thread" aria-label="Conversation" aria-live="polite">
+    <div class="thread-inner" id="doomThread">
+      <div class="doom-intro">
+        <h2>Ask about anything in the library</h2>
+        <p>Doom matches your words against every section of all {len(langs)} language references, {len(playbooks)} playbooks, {sutra["total"]} defect rules and the docs — then shows the passages it found, with a link to each page.</p>
+        <div class="ask-chips">{chips}</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sources" aria-label="Passages Doom used">
+    <h2>Passages</h2>
+    <div id="doomSourcesList">
+      <p class="sources-empty">Ask a question and the passages behind the answer appear here.</p>
+    </div>
+  </aside>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <form class="composer-box" id="doomForm">
+        <label class="sr-only" for="doomInput">Ask Doom about the library</label>
+        <textarea id="doomInput" rows="1" placeholder="Ask about a language, an error message, a rule…"></textarea>
+        <button class="composer-send" type="submit" aria-label="Send question">↵</button>
+      </form>
+      <p class="composer-note">Doom answers by retrieving text from this site's files. It does not call a model, and it says so when nothing matches.</p>
+    </div>
+  </div>
+
+</main>
+<script src="../assets/doom.js?v={VERSION}" defer></script>
+"""
+    return app_layout("Doom — ask the library", body,
+                      description="Doom searches every language reference, playbook, rule and doc page on Polyglotarium and answers with the passages it used.")
+
+
+def page_frameworks(langs, playbooks) -> str:
+    """A framework map: which frameworks the library covers, and where."""
+    rows = []
+    for name, items in FRAMEWORKS:
+        cells = "".join(
+            f'<li><b>{esc(fw)}</b><span>{esc(what)}</span></li>' for fw, what in items
+        )
+        rows.append(f'<article class="fw-group"><h2>{esc(name)}</h2><ul class="fw-list">{cells}</ul></article>')
+    body = f"""
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../">Home</a> / <span>Frameworks</span></nav>
+  <p class="eyebrow">Coverage map</p>
+  <h1>Frameworks, and where each one is covered</h1>
+  <p class="lede">The library is organised by language, not by framework. This page maps the frameworks that matter in each ecosystem to the reference that covers them, so you know which page to open before you start.</p>
+</section>
+<section class="wrap block">
+  <div class="fw-grid">{''.join(rows)}</div>
+</section>
+<section class="wrap block">
+  <div class="closing-panel">
+    <div>
+      <p class="section-kicker">Looking for something else?</p>
+      <h2>Ask Doom instead.</h2>
+      <p>Describe the problem in your own words and Doom searches every reference, playbook and rule for the passage that answers it.</p>
+    </div>
+    <a class="btn primary" href="../doom/">Open Doom</a>
+  </div>
+</section>
+"""
+    return layout("Frameworks", body, root="..", section="/frameworks/",
+                  description="Which frameworks the Polyglotarium library covers, and the language reference that covers each.")
+
+
+def page_agent_redirect() -> str:
+    """The old /agent/ address now points at Doom."""
+    body = """
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="../">Home</a> / <span>Agent</span></nav>
+  <h1>This is now Doom</h1>
+  <p class="lede">The agent has its own page. It is called Doom and it searches every file in this library to answer a question.</p>
+  <p><a class="btn primary" href="../doom/">Open Doom</a></p>
+  <p class="muted" style="font-size:var(--t1)">The design document for the agent runtime is at <a href="../docs/agent.html">docs/agent</a>; before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
+</section>
+"""
+    return layout("Doom", body, root="..", section="/doom/")
+
+
+FRAMEWORKS = [
+    ("JavaScript and TypeScript", [
+        ("React", "Components, hooks, and where state belongs — in the JavaScript reference, Common tasks."),
+        ("Next.js", "Routing and rendering modes; the reference covers the runtime split that decides them."),
+        ("Node.js", "The event loop, streams and the ESM/CJS boundary."),
+        ("Vue / Svelte", "Compared against React in the idioms section."),
+        ("Express / Fastify", "Middleware order and error handling."),
+    ]),
+    ("Python", [
+        ("Django", "Project layout, settings and the ORM, in the Python reference."),
+        ("FastAPI", "Type-driven request models and the async boundary."),
+        ("Flask", "Blueprints and the request context."),
+        ("pytest", "Fixtures and parametrisation, under Testing and CI."),
+        ("pandas / NumPy", "Copy-versus-view semantics and dtype traps, under Data and numerics."),
+    ]),
+    ("Java and the JVM", [
+        ("Spring Boot", "Dependency injection and configuration; the Java reference covers the classpath and modules."),
+        ("JUnit 5", "Lifecycle, extensions and parallel execution."),
+        ("Maven / Gradle", "Build lifecycle, lockfiles and reproducible builds."),
+        ("Kotlin coroutines", "Structured concurrency in the Kotlin reference."),
+    ]),
+    ("C# and .NET", [
+        ("ASP.NET Core", "Middleware pipeline, DI lifetimes and configuration."),
+        ("Entity Framework Core", "Change tracking, migrations and the N+1 shape."),
+        ("xUnit", "Fixtures, theory data and parallelism."),
+    ]),
+    ("Ruby", [
+        ("Rails", "Where Rails fits, in the Ruby reference — without becoming a Rails tutorial."),
+        ("RSpec", "Matchers, let and the ordering traps."),
+        ("Sidekiq", "Queues, retries and idempotency."),
+    ]),
+    ("PHP", [
+        ("Laravel", "Container, Eloquent and the request lifecycle."),
+        ("Symfony", "Bundles and the service container."),
+        ("PHPUnit", "Data providers and the bootstrap file."),
+    ]),
+    ("Go", [
+        ("net/http and chi", "Handlers, middleware and timeouts."),
+        ("gRPC", "Code generation and the context deadline."),
+        ("Testify", "Assertions and the table-driven test shape."),
+    ]),
+    ("Rust", [
+        ("Tokio", "The runtime, tasks and cancellation safety."),
+        ("Axum / Actix", "Extractors, state and error responses."),
+        ("Serde", "Derive, attributes and the untagged enum trap."),
+    ]),
+    ("Elixir and Erlang", [
+        ("Phoenix", "Contexts, channels and LiveView's double mount."),
+        ("Ecto", "Changesets, constraints and multi-step transactions."),
+        ("OTP", "Supervision trees and restart intensity, in both references."),
+    ]),
+    ("Mobile", [
+        ("Flutter", "Widgets, state and release engineering, in the Dart reference."),
+        ("SwiftUI", "Declarative view state and observation."),
+        ("Kotlin Multiplatform", "Shared modules and the platform boundary."),
+    ]),
+    ("Data and scientific", [
+        ("tidyverse / tidymodels", "In the R reference, with reproducibility notes."),
+        ("PyTorch", "Tensors, autograd and the device boundary."),
+        ("Spark", "Partitions, shuffles and skew."),
+    ]),
+]
+
+
 def page_404() -> str:
     body = """
 <section class="wrap page-head">
@@ -1382,7 +1581,7 @@ def main() -> None:
     write("data/rules.json", json.dumps(load_rule_blocks(), ensure_ascii=False))
     write("data/diffs.json", json.dumps(diffs, ensure_ascii=False))
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    for asset in ("sutra.js", "playground.js"):
+    for asset in ("sutra.js", "playground.js", "doom.js"):
         src = os.path.join(ROOT, "tools", asset)
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(OUT, "assets", asset))
@@ -1412,7 +1611,9 @@ def main() -> None:
     agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
     agent_doc = agent_doc.replace("../docs/trust-model.md", "../docs/trust-model.html")
     agent_doc = agent_doc.replace("../docs/independent-design-notes.md", "../docs/independent-design-notes.html")
-    write("agent/index.html", page_agent(langs, playbooks, sutra))
+    write("doom/index.html", page_doom(langs, playbooks, sutra))
+    write("frameworks/index.html", page_frameworks(langs, playbooks))
+    write("agent/index.html", page_agent_redirect())
     write("docs/agent.html", page_doc("The agent runtime", agent_doc))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())

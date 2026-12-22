@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom — ask the library · Polyglotarium</title>
+<meta name="description" content="Doom searches every language reference, playbook, rule and doc page on Polyglotarium and answers with the passages it used.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css?v=8.4.0">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+</head>
+<body>
+<a class="skip" href="#thread">Skip to the conversation</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../frameworks/">Frameworks</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../doom/">Doom</a><a href="../docs/">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app doom">
+
+  <div class="app-head">
+    <div class="app-title">
+      <span class="doom-mark" aria-hidden="true">D</span>
+      <div>
+        <h1>Doom</h1>
+        <p>The library's own assistant. Ask about any language, error or rule — it searches these files and answers with the passages it used.</p>
+      </div>
+    </div>
+    <div class="app-head-actions">
+      <span class="status-dot" title="Ready"><i></i> Indexed: 60 languages</span>
+      <button type="button" id="doomClear">New question</button>
+      <button type="button" id="doomSources" aria-pressed="true">Sources</button>
+    </div>
+  </div>
+
+  <aside class="app-rail" aria-label="Documents Doom can read">
+    <div class="rail-head">
+      <h2>Documents</h2>
+      <p>v8.4.0 · 60 references · 14 playbooks · 91 rules</p>
+    </div>
+    <div class="rail-search">
+      <label class="sr-only" for="railFilter">Filter documents</label>
+      <input id="railFilter" type="search" placeholder="Filter documents…" autocomplete="off">
+    </div>
+    <div class="rail-group">
+      <h3>Languages</h3>
+      <a class="rail-item" href="../languages/abap.html"><i></i><span>ABAP</span></a><a class="rail-item" href="../languages/actionscript.html"><i></i><span>ActionScript</span></a><a class="rail-item" href="../languages/ada.html"><i></i><span>Ada</span></a><a class="rail-item" href="../languages/assembly-x86-64.html"><i></i><span>Assembly (x86-64)</span></a><a class="rail-item" href="../languages/ballerina.html"><i></i><span>Ballerina</span></a><a class="rail-item" href="../languages/bash-shell.html"><i></i><span>Bash / Shell</span></a><a class="rail-item" href="../languages/c.html"><i></i><span>C</span></a><a class="rail-item" href="../languages/csharp-dotnet.html"><i></i><span>C# / .NET</span></a><a class="rail-item" href="../languages/cpp.html"><i></i><span>C++</span></a><a class="rail-item" href="../languages/clojure.html"><i></i><span>Clojure</span></a>
+    </div>
+    <p class="rail-foot">Doom reads the full index — every language, playbook, rule and doc page on this site. Nothing leaves your browser.</p>
+  </aside>
+
+  <section class="thread" id="thread" aria-label="Conversation" aria-live="polite">
+    <div class="thread-inner" id="doomThread">
+      <div class="doom-intro">
+        <h2>Ask about anything in the library</h2>
+        <p>Doom matches your words against every section of all 60 language references, 14 playbooks, 91 defect rules and the docs — then shows the passages it found, with a link to each page.</p>
+        <div class="ask-chips"><button class="ask-chip" type="button" data-q="Why does Rust reject this borrow?">Why does Rust reject this borrow?</button><button class="ask-chip" type="button" data-q="EADDRINUSE when starting a server">EADDRINUSE when starting a server</button><button class="ask-chip" type="button" data-q="How do I read a stack trace?">How do I read a stack trace?</button><button class="ask-chip" type="button" data-q="Which defects does the scanner catch?">Which defects does the scanner catch?</button><button class="ask-chip" type="button" data-q="Zero-downtime database migration">Zero-downtime database migration</button></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sources" aria-label="Passages Doom used">
+    <h2>Passages</h2>
+    <div id="doomSourcesList">
+      <p class="sources-empty">Ask a question and the passages behind the answer appear here.</p>
+    </div>
+  </aside>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <form class="composer-box" id="doomForm">
+        <label class="sr-only" for="doomInput">Ask Doom about the library</label>
+        <textarea id="doomInput" rows="1" placeholder="Ask about a language, an error message, a rule…"></textarea>
+        <button class="composer-send" type="submit" aria-label="Send question">↵</button>
+      </form>
+      <p class="composer-note">Doom answers by retrieving text from this site's files. It does not call a model, and it says so when nothing matches.</p>
+    </div>
+  </div>
+
+</main>
+<script src="../assets/doom.js?v=8.4.0" defer></script>
+
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <div class="palette-top"><div><p class="section-kicker">Search</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+  </div>
+</div>
+<script src="../assets/app.js?v=8.4.0" defer></script>
+</body>
+</html>

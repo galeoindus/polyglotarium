@@ -2,7 +2,7 @@
 
 Review date: 2026-12-22
 
-**Total: 318 findings across 4 source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
+**Total: 354 findings across 4 source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
 
 The dispositions are engineering judgments about the flagged source, not a claim that a heuristic scanner proves the absence of vulnerabilities. A changed or newly appearing finding fails the baseline check until individually reviewed.
 
@@ -145,11 +145,12 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `bd190d77be19be0f` — **low / debug_output_left** — `py/sutra.py:795` — `intentional_cli_output` — `print(json.dumps({"root": str(root), "rules": len(rules),`
 - `16e3db69c04c6e28` — **low / debug_output_left** — `py/sutra.py:798` — `intentional_cli_output` — `print(render_md(findings, rules, root))`
 
-## `tools` — 188 findings
+## `tools` — 224 findings
 
-- `2f21ce111c4e1799` — **med / open_without_encoding** — `build_site.py:1322` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `f1df72050c318ac2` — **med / open_without_encoding** — `build_site.py:1337` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `d3f1ccbb768bf1b2` — **low / debug_output_left** — `build_site.py:1465` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `3da2e37da0579d33` — **low / file_grown_too_large** — `build_site.py:1` — `accepted_maintainability_debt` — `#!/usr/bin/env python3`
+- `f706de653e668c16` — **med / open_without_encoding** — `build_site.py:1521` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `1e496ab28a38f427` — **med / open_without_encoding** — `build_site.py:1536` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `83169c06b6f00ed3` — **low / debug_output_left** — `build_site.py:1666` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
 - `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
 - `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
 - `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`
@@ -159,6 +160,61 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `9be8b75876affcbb` — **low / debug_output_left** — `check.py:82` — `intentional_build_output` — `print("-- key-shaped literals: FAILED")`
 - `54b7f8fb937d5dcc` — **low / debug_output_left** — `check.py:84` — `intentional_build_output` — `print("-- key-shaped literals: ok")`
 - `fbe7a64187f0b466` — **low / debug_output_left** — `check.py:108` — `intentional_build_output` — `print("\n" + ("all checks passed" if ok else "CHECKS FAILED"))`
+- `618ce180d0259f54` — **low / var_declaration** — `doom.js:8` — `accepted_compatibility_choice` — `var STOP = ('a an and are as at be been but by can could do does for from had has have how i if in into is it its ' +`
+- `3d363d836c449439` — **low / var_declaration** — `doom.js:12` — `accepted_compatibility_choice` — `var index = null;          // [{t,d,href,k,x,lx,tokens}]`
+- `508ed4d08b674942` — **low / var_declaration** — `doom.js:13` — `accepted_compatibility_choice` — `var postings = null;       // token -> [itemIndex]`
+- `ad9bcf1efcb22461` — **low / var_declaration** — `doom.js:14` — `accepted_compatibility_choice` — `var idf = null;`
+- `29e2741aa8cebdcd` — **low / var_declaration** — `doom.js:15` — `accepted_compatibility_choice` — `var loading = null;`
+- `ff73dc00d3fa019e` — **low / var_declaration** — `doom.js:17` — `accepted_compatibility_choice` — `var thread = document.getElementById('doomThread');`
+- `ff126facf7ad44c5` — **low / var_declaration** — `doom.js:18` — `accepted_compatibility_choice` — `var form = document.getElementById('doomForm');`
+- `3db530fad24c3311` — **low / var_declaration** — `doom.js:19` — `accepted_compatibility_choice` — `var input = document.getElementById('doomInput');`
+- `dfa6db71fbbf1ca1` — **low / var_declaration** — `doom.js:20` — `accepted_compatibility_choice` — `var sourceList = document.getElementById('doomSourcesList');`
+- `13c6eca90847b208` — **low / var_declaration** — `doom.js:21` — `accepted_compatibility_choice` — `var sourcePane = document.querySelector('.sources');`
+- `b5128797d7399069` — **low / var_declaration** — `doom.js:22` — `accepted_compatibility_choice` — `var sourcesBtn = document.getElementById('doomSources');`
+- `1765ca24f791e11f` — **low / var_declaration** — `doom.js:23` — `accepted_compatibility_choice` — `var clearBtn = document.getElementById('doomClear');`
+- `a4b27bdd8cc7c3ce` — **low / var_declaration** — `doom.js:24` — `accepted_compatibility_choice` — `var filter = document.getElementById('railFilter');`
+- `75a427c17ba1d42d` — **med / fetch_without_catch** — `doom.js:36` — `handled_promise_chain` — `loading = fetch('../data/library.json')`
+- `6b8fc7313b8a076e` — **low / var_declaration** — `doom.js:44` — `accepted_compatibility_choice` — `var seen = Object.create(null);`
+- `01ba023e70803be8` — **low / var_declaration** — `doom.js:51` — `accepted_compatibility_choice` — `var N = index.length || 1;`
+- `bd514c817733e1de` — **low / var_declaration** — `doom.js:62` — `accepted_compatibility_choice` — `var qs = tokens(query);`
+- `984b9bbb5c447727` — **low / var_declaration** — `doom.js:64` — `accepted_compatibility_choice` — `var acc = Object.create(null);`
+- `15f295db61924095` — **low / var_declaration** — `doom.js:66` — `accepted_compatibility_choice` — `var list = postings[w];`
+- `e2dc14be62b6b92b` — **low / var_declaration** — `doom.js:68` — `accepted_compatibility_choice` — `var weight = idf[w] || 1;`
+- `222246c54b6d4172` — **low / var_declaration** — `doom.js:74` — `accepted_compatibility_choice` — `var phrase = query.trim().toLowerCase();`
+- `e875b09f2e28300b` — **low / var_declaration** — `doom.js:75` — `accepted_compatibility_choice` — `var qset = Object.create(null);`
+- `caa692e9b2ab92d6` — **low / var_declaration** — `doom.js:77` — `accepted_compatibility_choice` — `var out = [];`
+- `c502bafd1fae9c1e` — **low / var_declaration** — `doom.js:79` — `accepted_compatibility_choice` — `var item = index[i];`
+- `cb1ccfdf5c8f7e85` — **low / var_declaration** — `doom.js:80` — `accepted_compatibility_choice` — `var s = acc[i];`
+- `88b9612869ab3191` — **low / var_declaration** — `doom.js:81` — `accepted_compatibility_choice` — `var title = String(item.t || '').toLowerCase();`
+- `05db7e7788972725` — **low / var_declaration** — `doom.js:82` — `accepted_compatibility_choice` — `var desc = String(item.d || '').toLowerCase();`
+- `3b69f7667b81b4d6` — **low / var_declaration** — `doom.js:86` — `accepted_compatibility_choice` — `var weight = idf[w] || 1;`
+- `e7e2463f2f616d82` — **low / var_declaration** — `doom.js:97` — `accepted_compatibility_choice` — `var hits = 0;`
+- `ca6f57dc55402566` — **low / var_declaration** — `doom.js:108` — `accepted_compatibility_choice` — `var text = item.x || '';`
+- `b2ca44c6167f3045` — **low / var_declaration** — `doom.js:109` — `accepted_compatibility_choice` — `var qs = tokens(query);`
+- `56fcb3b2fd9ec3f1` — **low / var_declaration** — `doom.js:110` — `accepted_compatibility_choice` — `var at = -1;`
+- `9396c7e3153d0957` — **low / var_declaration** — `doom.js:115` — `accepted_compatibility_choice` — `var start = Math.max(0, at - 140);`
+- `2c053700c7454d7b` — **low / var_declaration** — `doom.js:116` — `accepted_compatibility_choice` — `var end = Math.min(text.length, at + 260);`
+- `0a565285fb9c2c0e` — **low / var_declaration** — `doom.js:118` — `accepted_compatibility_choice` — `var sp = text.indexOf(' ', start);`
+- `e8588279162fd52d` — **low / var_declaration** — `doom.js:122` — `accepted_compatibility_choice` — `var ep = text.lastIndexOf(' ', end);`
+- `712d68e9ea384c3b` — **low / var_declaration** — `doom.js:125` — `accepted_compatibility_choice` — `var piece = text.slice(start, end).replace(/\s+/g, ' ').trim();`
+- `993839753b335071` — **low / var_declaration** — `doom.js:132` — `accepted_compatibility_choice` — `var out = text;`
+- `c089da70362b15d4` — **low / var_declaration** — `doom.js:142` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
+- `0da53ace9113c3f3` — **high / inner_html_assignment** — `doom.js:144` — `escaped_template_output` — `if (html != null) n.innerHTML = html;`
+- `9dc4208b4d3f28bf` — **high / inner_html_assignment** — `doom.js:149` — `escaped_template_output` — `sourceList.innerHTML = '';`
+- `4bb2f80d4154378e` — **low / var_declaration** — `doom.js:155` — `accepted_compatibility_choice` — `var a = el('a', 'source-row');`
+- `a29b8b5d5c6c096f` — **high / inner_html_assignment** — `doom.js:157` — `escaped_template_output` — `a.innerHTML = '<span class="cite">' + (i + 1) + '</span>' +`
+- `17630fba67c5c463` — **low / var_declaration** — `doom.js:167` — `accepted_compatibility_choice` — `var q = query.trim();`
+- `1886a27ea9ab9843` — **low / var_declaration** — `doom.js:169` — `accepted_compatibility_choice` — `var userTurn = el('div', 'turn turn-user');`
+- `28af093c7aba5d4d` — **low / var_declaration** — `doom.js:173` — `accepted_compatibility_choice` — `var turn = el('div', 'turn');`
+- `aad4a2d1fd933920` — **low / var_declaration** — `doom.js:179` — `accepted_compatibility_choice` — `var results = score(q);`
+- `a979022419b8e474` — **low / var_declaration** — `doom.js:180` — `accepted_compatibility_choice` — `var box = turn.querySelector('.answer');`
+- `6bc60be7c35b8334` — **high / inner_html_assignment** — `doom.js:182` — `escaped_template_output` — `box.innerHTML = '<p>Nothing in the library matches <b>' + escapeHtml(q) + '</b>.</p>' +`
+- `75b927c157bd07c1` — **low / var_declaration** — `doom.js:187` — `accepted_compatibility_choice` — `var html = '<p class="doom-lead">Found <b>' + results.length + '</b> passage' + (results.length === 1 ? '' : 's') +`
+- `39e42704428538cb` — **high / inner_html_assignment** — `doom.js:200` — `escaped_template_output` — `box.innerHTML = html;`
+- `aa05a2c928c5263c` — **low / var_declaration** — `doom.js:206` — `accepted_compatibility_choice` — `var chip = box.querySelector('#doomChip');`
+- `7019d7a104371b34` — **low / var_declaration** — `doom.js:222` — `accepted_compatibility_choice` — `var q = input.value;`
+- `efa3f4bd6124cdc8` — **low / var_declaration** — `doom.js:255` — `accepted_compatibility_choice` — `var hidden = getComputedStyle(sourcePane).display === 'none';`
+- `2069db99bafe32d2` — **low / var_declaration** — `doom.js:263` — `accepted_compatibility_choice` — `var q = filter.value.toLowerCase();`
 - `056d08e2d1c9d3fc` — **low / var_declaration** — `playground.js:6` — `accepted_compatibility_choice` — `var codeEl = document.getElementById('playCode');`
 - `59781ea6c764d9ed` — **low / var_declaration** — `playground.js:9` — `accepted_compatibility_choice` — `var ruleEl = document.getElementById('playRuleText');`
 - `a277c13a9de552b6` — **low / var_declaration** — `playground.js:10` — `accepted_compatibility_choice` — `var findingsEl = document.getElementById('playFindings');`
@@ -312,26 +368,6 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `212c94b35bd1a4e8` — **low / var_declaration** — `sutra.js:130` — `accepted_compatibility_choice` — `var value = top[2].trim();`
 - `2ca6f53696be8cb6` — **low / var_declaration** — `sutra.js:136` — `accepted_compatibility_choice` — `var nameMatch = value.match(/^([A-Za-z0-9_]+)\s*\{$/);`
 - `563e563afc726927` — **low / var_declaration** — `sutra.js:167` — `accepted_compatibility_choice` — `var head = line.match(/^(\w+)\s+(.*)$/);`
-- `8416bd8be097f691` — **low / var_declaration** — `sutra.js:169` — `accepted_compatibility_choice` — `var k = head[1];`
-- `5bab74edcc64af2a` — **low / var_declaration** — `sutra.js:170` — `accepted_compatibility_choice` — `var v = head[2].trim();`
-- `53305f6c4dac17ff` — **low / var_declaration** — `sutra.js:173` — `accepted_compatibility_choice` — `var expr = parseExpression(v);`
-- `1f30ba00912a242f` — **low / var_declaration** — `sutra.js:179` — `accepted_compatibility_choice` — `var neg = parseExpression(v);`
-- `a044fe82ed964eb7` — **low / var_declaration** — `sutra.js:198` — `accepted_compatibility_choice` — `var m = v.match(/^"(.*)"$/);`
-- `889669d45d7c4ae4` — **low / var_declaration** — `sutra.js:203` — `accepted_compatibility_choice` — `var rawSubject = env[node.subject];`
-- `7d175512a7a2bc88` — **low / var_declaration** — `sutra.js:204` — `accepted_compatibility_choice` — `var subject = rawSubject === null || rawSubject === undefined ? '' : String(rawSubject);`
-- `7b2d6e8fb50a0db4` — **low / var_declaration** — `sutra.js:205` — `accepted_compatibility_choice` — `var result;`
-- `d179d0cdfb7e451b` — **low / var_declaration** — `sutra.js:220` — `accepted_compatibility_choice` — `var text = String(env.text || '');`
-- `f20d314f4aa83947` — **low / var_declaration** — `sutra.js:221` — `accepted_compatibility_choice` — `var count = 0;`
-- `4e519d75aa0bdbae` — **low / var_declaration** — `sutra.js:222` — `accepted_compatibility_choice` — `var m;`
-- `f25a033ae1ce0a07` — **low / var_declaration** — `sutra.js:224` — `accepted_compatibility_choice` — `var global = node.re.global ? node.re : new RegExp(node.re.source, node.re.flags + 'g');`
-- `21519ea2de9b79c7` — **low / var_declaration** — `sutra.js:229` — `accepted_compatibility_choice` — `var r;`
-- `2dc5a06cfac9be2a` — **low / var_declaration** — `sutra.js:245` — `accepted_compatibility_choice` — `var lang = options.language || '';`
-- `bde3dca7de647f15` — **low / var_declaration** — `sutra.js:246` — `accepted_compatibility_choice` — `var fileName = options.file || 'example.' + (options.ext || 'txt');`
-- `1a29beef4a494ec7` — **low / var_declaration** — `sutra.js:247` — `accepted_compatibility_choice` — `var lines = String(source).replace(/\r\n/g, '\n').split('\n');`
-- `77ff3da496f53328` — **low / var_declaration** — `sutra.js:248` — `accepted_compatibility_choice` — `var findings = [];`
-- `74d85e66d5db8eec` — **low / var_declaration** — `sutra.js:250` — `accepted_compatibility_choice` — `var rule = rules[r];`
-- `3aadb3367e848f6f` — **low / var_declaration** — `sutra.js:252` — `accepted_compatibility_choice` — `var fileEnv = { path: fileName, file: fileName, text: source, line: '', code: '' };`
-- `2b3c9990d6ac7985` — **low / var_declaration** — `sutra.js:255` — `accepted_compatibility_choice` — `var env = {`
 - `a4c1252aa6d3969d` — **low / debug_output_left** — `update_manifest.py:105` — `intentional_cli_output` — `print("manifest.json is out of date — run: python3 tools/update_manifest.py")`
 - `3f36e544c619415e` — **low / debug_output_left** — `update_manifest.py:107` — `intentional_cli_output` — `print(f"manifest.json is current: {len(rows)} files, {len(langs)} languages, {words} words")`
 - `1b7903ad272b8478` — **low / debug_output_left** — `update_manifest.py:111` — `intentional_cli_output` — `print(f"manifest.json updated: {len(rows)} files, {len(langs)} languages, {words} words")`
