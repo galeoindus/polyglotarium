@@ -8,24 +8,26 @@
 <meta property="og:title" content="CUDA / OpenCL · Polyglotarium">
 <meta property="og:description" content="CUDA / OpenCL reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">15 sections · <code>references/languages/cuda-opencl.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/cuda-opencl.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>SIMT data-parallel; CUDA is C++ with <code>__global__</code>/<code>__device__</code>/<code>__shared__</code> qualifiers, OpenCL is C99 with address-space qualifiers (<code>__global</code>, <code>__local</code>, <code>__private</code>); both statically typed, neither has a GC or exceptions on the device</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. CUDA runtime API (or the lower-level driver API) plus the kernel driver; OpenCL is an ICD loader (<code>libOpenCL.so</code>) dispatching to a vendor driver. Kernels ship as PTX (JIT-compiled by the driver), SASS/cubin, or SPIR-V</p></strong></div><div class="poster-cell"><span>Hardware prerequisite</span><strong><p>An actual GPU and a matching driver. CUDA needs an NVIDIA device of the right compute capability; there is no CPU fallback. OpenCL can fall back to POCL or <code>oclgrind</code> on a CPU, which is how most CI runs it</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CUDA Toolkit (<code>nvcc</code>, cuBLAS, CUB, Thrust) driven by CMake with <code>LANGUAGES CUDA</code>; OpenCL needs only headers plus <code>-lOpenCL</code>, or SYCL via oneAPI DPC++ / AdaptiveCpp</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None native — GoogleTest or Catch2 registered with CTest, plus a CPU reference implementation to diff against</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>nvcc -Xptxas -v</code> for register/spill/shared-memory counts, <code>compute-sanitizer</code> for memory and races, <code>clang-tidy</code> on host code only</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> — no kernel-aware formatter exists; <code>.cu</code> files are usually formatted with the C++ style plus <code>KernelDefinition</code> rules</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>cuda-gdb</code> for device code; <code>compute-sanitizer</code> for faults; <code>oclgrind</code> for OpenCL device simulation; host <code>gdb</code> for the API-call sequence</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>ncu</code> (Nsight Compute, per-kernel, one launch at a time) and <code>nsys</code> (Nsight Systems, whole-application timeline)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>CUDA Toolkit ships several minor releases a year with a major roughly annually; the OpenCL spec is at 3.0 (last major revision 2020) with vendor extensions doing the interesting work — check the current release for both</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Dense linear algebra, deep-learning kernels and inference, image and signal processing, molecular dynamics and CFD, ray tracing, video encode/decode, cryptography</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>SIMT data-parallel; CUDA is C++ with <code>__global__</code>/<code>__device__</code>/<code>__shared__</code> qualifiers, OpenCL is C99 with address-space qualifiers (<code>__global</code>, <code>__local</code>, <code>__private</code>); both statically typed, neither has a GC or exceptions on the device</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No VM. CUDA runtime API (or the lower-level driver API) plus the kernel driver; OpenCL is an ICD loader (<code>libOpenCL.so</code>) dispatching to a vendor driver. Kernels ship as PTX (JIT-compiled by the driver), SASS/cubin, or SPIR-V</p></strong></div><div class="poster-cell"><span>Hardware prerequisite</span><strong><p>An actual GPU and a matching driver. CUDA needs an NVIDIA device of the right compute capability; there is no CPU fallback. OpenCL can fall back to POCL or <code>oclgrind</code> on a CPU, which is how most CI runs it</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>CUDA Toolkit (<code>nvcc</code>, cuBLAS, CUB, Thrust) driven by CMake with <code>LANGUAGES CUDA</code>; OpenCL needs only headers plus <code>-lOpenCL</code>, or SYCL via oneAPI DPC++ / AdaptiveCpp</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>None native — GoogleTest or Catch2 registered with CTest, plus a CPU reference implementation to diff against</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>nvcc -Xptxas -v</code> for register/spill/shared-memory counts, <code>compute-sanitizer</code> for memory and races, <code>clang-tidy</code> on host code only</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>clang-format</code> — no kernel-aware formatter exists; <code>.cu</code> files are usually formatted with the C++ style plus <code>KernelDefinition</code> rules</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>cuda-gdb</code> for device code; <code>compute-sanitizer</code> for faults; <code>oclgrind</code> for OpenCL device simulation; host <code>gdb</code> for the API-call sequence</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>ncu</code> (Nsight Compute, per-kernel, one launch at a time) and <code>nsys</code> (Nsight Systems, whole-application timeline)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>CUDA Toolkit ships several minor releases a year with a major roughly annually; the OpenCL spec is at 3.0 (last major revision 2020) with vendor extensions doing the interesting work — check the current release for both</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Dense linear algebra, deep-learning kernels and inference, image and signal processing, molecular dynamics and CFD, ray tracing, video encode/decode, cryptography</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>You are programming a machine with thousands of lanes that execute one instruction stream in groups — a warp of 32 on NVIDIA, a wavefront of 32 or 64 on AMD — so divergence inside the group serialises and costs the whole group&#x27;s time. Memory is a hierarchy with costs two orders of magnitude apart: registers, local memory (which is really spills into DRAM), shared memory per block, L2, global memory, and host memory across PCIe. Nothing is protected: an out-of-bounds write in a kernel corrupts another allocation or faults the context, and kernel launches are asynchronous, so errors surface at a later API call rather than at the launch. There is no stack you can unwind and no exception mechanism in device code — correctness work is bounds checks, barriers, and a CPU reference to diff against.</p>
@@ -322,16 +324,18 @@ int main(void)
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

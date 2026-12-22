@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface reconstruction 8.1.0 · Polyglotarium</title>
+<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:title" content="Interface reconstruction 8.1.0 · Polyglotarium">
+<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4c49b7">
+</head>
+<body class="site-shell">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/" class="on" aria-current="page">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Interface reconstruction 8.1.0</span></nav>
+  <h1>Interface reconstruction 8.1.0</h1>
+</section>
+<section class="wrap block doc-body"><h1>Interface reconstruction 8.1.0</h1>
+<h2 id="scope">Scope</h2>
+<p>The 8.1.0 interface pass changes the presentation layer and retrieval experience without replacing the reference corpus or adding a server-side dependency. The site remains a static build rendered by <code>tools/build_site.py</code> and served from <code>dist/</code>.</p>
+<h2 id="design-system">Design system</h2>
+<p>The shared stylesheet defines light and dark theme tokens, an indigo/teal accent system, semantic surface and text colours, a consistent spacing/radius scale, responsive containers, keyboard focus states and component-level styles. The site shell uses a sticky navigation surface, compact utility links and a mobile navigation row that remains horizontally scrollable rather than disappearing.</p>
+<p>The home page has a clear hero, concise value statement, inventory metrics, entry-point cards and a local problem router. The remaining pages share the same header, breadcrumbs, page-head, content measure, tables, code blocks, cards and footer patterns. Decorative artwork is CSS-only; there are no remote image or font dependencies in the critical path.</p>
+<h2 id="motion-and-accessibility">Motion and accessibility</h2>
+<p>Motion is limited to meaningful transitions: navigation and card hover/focus, search palette entrance, and scroll-reveal for selected content. The stylesheet contains a <code>prefers-reduced-motion</code> override that removes non-essential movement. Keyboard focus remains visible, the search palette retains its keyboard controls, and mobile navigation remains available at narrow widths.</p>
+<h2 id="search-architecture">Search architecture</h2>
+<p><code>tools/search_index.py</code> builds deterministic section-level records from approved first-party sources. <code>tools/build_site.py</code> writes <code>dist/data/library.json</code> with schema version 2. <code>tools/site.js</code> loads that static file once, applies lexical AND matching and weighted ranking over titles, headings, summaries, tags and body text, and shows a bounded excerpt. Search results link to rendered pages and section anchors. No query is sent to an external service.</p>
+<p>This is full-text lexical retrieval. It does not perform vector similarity, semantic reasoning, live web search or generative answer synthesis.</p>
+<h2 id="validation">Validation</h2>
+<p>The build and static QA validate generated pages, local links, anchors, theme contrast, reduced-motion support, mobile navigation and search-index schema, unique IDs and local destinations. Unit tests cover deterministic records, source scope, full-text fields, Sutra rule separation and technical punctuation.</p>
+<p>A manual multi-browser visual pass should still be run before public deployment. The automated environment used for this reconstruction did not permit browser navigation to the local preview, so no screenshot-based visual sign-off is claimed here.</p></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

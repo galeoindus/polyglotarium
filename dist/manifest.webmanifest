@@ -1,12 +1,12 @@
 {
   "name": "Polyglotarium",
   "short_name": "Polyglotarium",
-  "description": "A practical coding reference: 60 language guides, 14 engineering playbooks and 91 defect rules.",
+  "description": "A practical coding reference: language guides, engineering playbooks, defect rules and developer tools.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4c49b7",
   "icons": [
     {
       "src": "/assets/icon-192.png",

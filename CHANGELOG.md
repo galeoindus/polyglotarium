@@ -1,5 +1,46 @@
 # Changelog
 
+## 8.1.0 — 2026-12-22
+
+A full interface and retrieval reconstruction. The language references, playbooks
+and Sutra rules remain the source of truth; the site presentation and search
+pipeline have been upgraded around them.
+
+### Interface and interaction
+
+- Rebuilt the shared site shell with a responsive navigation system, clearer
+  information hierarchy, consistent component spacing and dedicated visual
+  treatment for the homepage, cards, tables, code, forms and search palette.
+- Introduced a coherent indigo/teal visual system, CSS-only decorative artwork,
+  clearer light/dark theme tokens and mobile layouts without adding a framework
+  or external font dependency.
+- Added restrained hover, focus, modal and scroll-reveal motion. All motion is
+  disabled or reduced when `prefers-reduced-motion` is requested.
+- Improved search result excerpts, active-result semantics, empty/error states
+  and keyboard selection while retaining the existing shortcuts.
+- Added an interactive local problem router on the home page; user-entered text
+  remains in the browser.
+
+### Search and consistency
+
+- Added a deterministic section-level full-text index for language references,
+  playbooks, Sutra rules, selected project docs, tools and evaluation prompts.
+- Added source paths, heading context, stable IDs and links to generated pages
+  and anchors. Search remains static and lexical; it does not claim semantic AI.
+- Removed duplicated manually curated search entries and corrected old rule-count
+  copy by deriving the filter placeholder from the actual Sutra inventory.
+- Aligned `VERSION`, `package.json` and README site-version metadata at 8.1.0.
+- Extended static QA to validate index schema, unique IDs, local destinations and
+  section anchors; added focused index unit tests.
+
+### Deliberate design change
+
+The 8.0.0 release removed gradients and motion as a minimalist editorial choice.
+This release intentionally changes that presentation direction in response to
+usability feedback: visual depth, subtle animation and stronger hierarchy are
+reintroduced, while readability, reduced-motion support and no external runtime
+services remain non-negotiable.
+
 ## 8.0.0 — 2026-12-21
 
 A redesign release. The content is the same library; the site around it was

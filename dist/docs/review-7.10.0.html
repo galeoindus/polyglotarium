@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyglotarium 7.10.0 review · Polyglotarium</title>
+<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:title" content="Polyglotarium 7.10.0 review · Polyglotarium">
+<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#4c49b7">
+</head>
+<body class="site-shell">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/" class="on" aria-current="page">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Polyglotarium 7.10.0 review</span></nav>
+  <h1>Polyglotarium 7.10.0 review</h1>
+</section>
+<section class="wrap block doc-body"><h1>Polyglotarium 7.10.0 review</h1>
+<p><strong>Review date:</strong> 2026-12-21 <strong>Release:</strong> 7.10.0 · <strong>Coding Master:</strong> 2.3.0</p>
+<h2 id="completed-in-this-release">Completed in this release</h2>
+<ul><li>Audited 41 version-sensitive/core language-runtime assertions across the poster and snapshot sections of the first seven principal language references, and logged 12 further long-form editorial claim corrections (Python, Rust, C, C++, .NET) against primary or standards-body documentation. Corrected overbroad statements in all seven references where discovered. The <a href="seven-language-claim-audit-7.10.0.html">claim audit</a> records claim IDs, source links and scope boundaries.</li><li>Rechecked scanner coverage and found the previous gate only ran against <code>tools/</code>. The current gate scans <code>tools/</code>, <code>polyglotarium/</code>, <code>.github/</code> and <code>skills/coding-master/scripts/</code>.</li><li>Reviewed 300 current heuristic findings individually. Their fingerprint, exact path/line/snippet, severity, disposition and rationale are preserved in <a href="scanner-triage-7.10.0.html">the finding ledger</a> and its JSON companion. Distribution: 285 low, 13 medium, 2 high. The high hits are PEM-signature detector patterns, not key material. No hit was confirmed as an exploitable vulnerability during this contextual review. This does not prove the absence of other vulnerabilities.</li><li>Expanded static HTML/CSS accessibility QA, corrected accessible labels, heading order, mobile navigation visibility and light-theme accent contrast. The static QA inspected 102 generated HTML pages and passed.</li><li>Added a manual visual/accessibility matrix for desktop, mobile, keyboard and assistive technologies. Its device/browser test rows remain explicitly <strong>NOT RUN</strong> because there was no connected interactive browser, physical device or assistive-technology session.</li></ul>
+<h2 id="validation">Validation</h2>
+<p>The release gate is <code>python3 tools/check.py</code>. It runs tests, language-reference structure checks, bundle freshness, static site build/QA, Sutra grammar/cases, JavaScript-engine parity where Node.js is available, key-shaped literal checks and the four-root scanner triage baseline. Any new or stale scanner fingerprint fails the gate pending review.</p>
+<h2 id="important-limitations">Important limitations</h2>
+<ul><li>The claim audit lists 41 core/version-sensitive assertions plus 12 long-form editorial corrections. It is not an exhaustive line-by-line proof of every paragraph or third-party tool command. Long-form toolchain commands and package recommendations are not all executed on every OS/runtime; guides distinguish them from language guarantees.</li><li>Static accessibility checks are not a manual WCAG conformance audit. Real browser rendering, hit-target measurement, keyboard/focus behaviour, forced colours, 200%/400% zoom/reflow and NVDA/VoiceOver/TalkBack verification remain outstanding.</li><li>The remaining 285 low and 13 medium heuristic scanner records are individually contextualised in the ledger; some are intentionally retained code patterns or documented heuristics. Their dispositions are not blanket suppressions, and a new source/line fingerprint will fail the gate.</li><li>No GitHub Actions run was started manually, no GitHub commit/push was performed, and no Cloudflare Pages/site deployment was performed.</li></ul></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

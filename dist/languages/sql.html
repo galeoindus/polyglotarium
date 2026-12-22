@@ -8,24 +8,26 @@
 <meta property="og:title" content="SQL · Polyglotarium">
 <meta property="og:description" content="SQL reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">20 sections · <code>references/languages/sql.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/sql.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Declarative, set-based; static per-column types enforced by the engine, with per-dialect coercion rules and no inference on stored data</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>The database server itself (PostgreSQL, MySQL/MariaDB, SQL Server, SQLite, BigQuery, Snowflake, DuckDB); the client only ships text</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>No package manager; schema changes ship as ordered migrations — Flyway, Liquibase, Alembic, dbmate, Atlas, Sqitch, <code>golang-migrate</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>pgTAP (PostgreSQL), tSQLt (SQL Server), <code>dbt test</code> for analytical models, plain assertion queries in a transaction</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>sqlfluff</code> (multi-dialect), plus engine-side <code>EXPLAIN</code> review and <code>plpgsql_check</code> for PL/pgSQL</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>sqlfluff fix</code>, <code>pgFormatter</code>, <code>sql-formatter</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>No source debugger; <code>EXPLAIN (ANALYZE, BUFFERS)</code> plus step-wise <code>SELECT count(*)</code> is the debugger</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>pg_stat_statements</code> and <code>auto_explain</code> (PG), Performance Schema (MySQL), Query Store (SQL Server)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Every application with a relational store, analytics warehouses (Snowflake, BigQuery, Redshift), BI and reporting, embedded storage on phones and desktops (SQLite), internal tooling, data pipelines</p></strong></div><div class="poster-cell"><span>Standard</span><strong><p>SQL:2023 is the current ISO standard; every engine implements a different subset plus extensions</p></strong></div><div class="poster-cell"><span>First appeared</span><strong><p>SEQUEL at IBM in 1974, SQL in Oracle 2.0 in 1979, ANSI standard in 1986, ISO in 1987</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Declarative, set-based; static per-column types enforced by the engine, with per-dialect coercion rules and no inference on stored data</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>The database server itself (PostgreSQL, MySQL/MariaDB, SQL Server, SQLite, BigQuery, Snowflake, DuckDB); the client only ships text</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>No package manager; schema changes ship as ordered migrations — Flyway, Liquibase, Alembic, dbmate, Atlas, Sqitch, <code>golang-migrate</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>pgTAP (PostgreSQL), tSQLt (SQL Server), <code>dbt test</code> for analytical models, plain assertion queries in a transaction</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>sqlfluff</code> (multi-dialect), plus engine-side <code>EXPLAIN</code> review and <code>plpgsql_check</code> for PL/pgSQL</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>sqlfluff fix</code>, <code>pgFormatter</code>, <code>sql-formatter</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>No source debugger; <code>EXPLAIN (ANALYZE, BUFFERS)</code> plus step-wise <code>SELECT count(*)</code> is the debugger</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>pg_stat_statements</code> and <code>auto_explain</code> (PG), Performance Schema (MySQL), Query Store (SQL Server)</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Every application with a relational store, analytics warehouses (Snowflake, BigQuery, Redshift), BI and reporting, embedded storage on phones and desktops (SQLite), internal tooling, data pipelines</p></strong></div><div class="poster-cell"><span>Standard</span><strong><p>SQL:2023 is the current ISO standard; every engine implements a different subset plus extensions</p></strong></div><div class="poster-cell"><span>First appeared</span><strong><p>SEQUEL at IBM in 1974, SQL in Oracle 2.0 in 1979, ANSI standard in 1986, ISO in 1987</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>SQL is declarative and set-based: you state the result you want and the planner decides how to compute it, which is why the same query text can run in 3 ms or 3 minutes depending on statistics and indexes. Types are static and column-scoped, but coercion rules differ per engine, so implicit casts are a portability trap rather than a convenience.</p>
@@ -245,16 +247,18 @@ ROLLBACK;</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

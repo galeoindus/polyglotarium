@@ -8,24 +8,26 @@
 <meta property="og:title" content="Lisp / Scheme / Racket · Polyglotarium">
 <meta property="og:description" content="Lisp / Scheme / Racket reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">19 sections · <code>references/languages/lisp-scheme-racket.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/lisp-scheme-racket.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, homoiconic, macro-extensible. Dynamically typed; Racket offers gradual typing as <code>#lang typed/racket</code>, and Common Lisp ships optional <code>declaim</code> type declarations the compiler may use</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dialect-specific. Racket CS is Chez Scheme underneath (since Racket 8.0); SBCL is a native compiler with no interpreter in the default path; Guile 3 has a JIT; Chicken compiles through C; MIT Scheme is a bytecode interpreter</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Racket: <code>raco pkg</code> plus <code>info.rkt</code>, with <code>raco make</code> for compilation. Common Lisp: Quicklisp plus ASDF (<code>asdf:load-system</code>). Scheme: implementation-specific, often nothing at all</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Racket <code>raco test</code> with <code>rackunit</code>; Common Lisp <code>asdf:test-system</code> with FiveAM or Rove; Scheme SRFI-64 (<code>test-begin</code>/<code>test-equal</code>)</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No standard one anywhere. <code>raco make</code> plus compiler warnings, SBCL&#x27;s warnings at high safety, and <code>syntax-parse</code> at compile time are what you get</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Racket <code>raco fmt</code> (package <code>fmt</code>); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>DrRacket&#x27;s stepper and <code>raco expand</code>; the SBCL debugger with numbered restarts; <code>(trace f)</code>; SLIME/SLY inspector; Guile&#x27;s <code>(debug)</code> REPL</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Racket <code>(require profile)</code> and <code>raco profile</code>; SBCL <code>sb-sprof</code>; Guile <code>(statprof)</code>; Chicken <code>-profile</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Racket ships roughly twice a year on the 8.x line; SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs as the ongoing extension channel. Check the current release of whichever implementation you target</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix&#x27;s extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken)</p></strong></div><div class="poster-cell"><span>Reading the code samples</span><strong><p>Every sample names its dialect in the fence tag: <code>racket</code>, <code>lisp</code> (SBCL/Common Lisp), or <code>scheme</code> (R7RS). Where a construct is dialect-specific the prose says so</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, homoiconic, macro-extensible. Dynamically typed; Racket offers gradual typing as <code>#lang typed/racket</code>, and Common Lisp ships optional <code>declaim</code> type declarations the compiler may use</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dialect-specific. Racket CS is Chez Scheme underneath (since Racket 8.0); SBCL is a native compiler with no interpreter in the default path; Guile 3 has a JIT; Chicken compiles through C; MIT Scheme is a bytecode interpreter</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Racket: <code>raco pkg</code> plus <code>info.rkt</code>, with <code>raco make</code> for compilation. Common Lisp: Quicklisp plus ASDF (<code>asdf:load-system</code>). Scheme: implementation-specific, often nothing at all</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Racket <code>raco test</code> with <code>rackunit</code>; Common Lisp <code>asdf:test-system</code> with FiveAM or Rove; Scheme SRFI-64 (<code>test-begin</code>/<code>test-equal</code>)</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No standard one anywhere. <code>raco make</code> plus compiler warnings, SBCL&#x27;s warnings at high safety, and <code>syntax-parse</code> at compile time are what you get</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Racket <code>raco fmt</code> (package <code>fmt</code>); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>DrRacket&#x27;s stepper and <code>raco expand</code>; the SBCL debugger with numbered restarts; <code>(trace f)</code>; SLIME/SLY inspector; Guile&#x27;s <code>(debug)</code> REPL</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Racket <code>(require profile)</code> and <code>raco profile</code>; SBCL <code>sb-sprof</code>; Guile <code>(statprof)</code>; Chicken <code>-profile</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Racket ships roughly twice a year on the 8.x line; SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs as the ongoing extension channel. Check the current release of whichever implementation you target</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix&#x27;s extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken)</p></strong></div><div class="poster-cell"><span>Reading the code samples</span><strong><p>Every sample names its dialect in the fence tag: <code>racket</code>, <code>lisp</code> (SBCL/Common Lisp), or <code>scheme</code> (R7RS). Where a construct is dialect-specific the prose says so</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Every dialect here rests on one idea: a program is a list. <code>read</code> produces data, <code>eval</code> consumes it, and a macro is an ordinary function from forms to forms that runs at compile time. That makes the language extensible without a parser generator — <code>syntax-rules</code>/<code>syntax-case</code>/<code>syntax-parse</code> in Scheme and Racket, <code>defmacro</code> with quasiquote in Common Lisp — at the price that every abstraction you build is invisible to the next reader unless it is documented.</p>
@@ -334,16 +336,18 @@ raco test -t .                           ; summary table: pass and fail counts</
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdrender  # noqa: E402
+import search_index  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "coding-master")
@@ -175,7 +176,7 @@ NAV = [
 
 def layout(title: str, body: str, root: str = ".", description: str = "", section: str = "") -> str:
     nav = "".join(
-        f'<a href="{root}{href}"{" class=\"on\"" if href == section else ""}>{esc(label)}</a>'
+        f'<a href="{root}{href}"{" class=\"on\" aria-current=\"page\"" if href == section else ""}>{esc(label)}</a>'
         for href, label in NAV
     )
     desc = esc(description or f"{SITE} — {TAGLINE}. Language references, playbooks, defect rules and tooling for people who write and fix software.")
@@ -189,40 +190,44 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <meta property="og:title" content="{esc(title)} · {SITE}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{root}/assets/style.css">
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
 <link rel="manifest" href="{root}/manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="{root}/">
-      <img src="{root}/assets/mark.svg" alt="" width="24" height="24">
-      <span>{SITE}<em>{TAGLINE}</em></span>
+    <a class="brand" href="{root}/" aria-label="Polyglotarium home">
+      <img src="{root}/assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
 <main id="main">{body}</main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>{SITE}</strong> — {esc(TAGLINE)}. Version {VERSION}. Written and checked by hand; source in <a href="{REPO}">the repository</a>.</p>
-    <p class="foot-links"><a href="{root}/docs/">Docs</a><a href="{root}/about.html">About</a><a href="{root}/languages/">All languages</a><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="{root}/">Polyglotarium <span>v{VERSION}</span></a><p>{esc(TAGLINE)}. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="{root}/docs/">Docs</a><a href="{root}/about.html">About</a><a href="{root}/languages/">All languages</a><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a><a href="{REPO}">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="{root}/assets/app.js" defer></script>
@@ -400,126 +405,107 @@ def inventory():
 def page_home(langs, playbooks, sutra, tools, evals) -> str:
     lang_cards = "".join(
         f'<a class="lang-card" href="languages/{esc(l["key"])}.html">'
-        f'<strong>{esc(l["title"])}</strong>'
-        f'<span class="lang-meta">{esc(len(l["sections"]))} sections · {esc(l["size"] // 1000)} KB</span></a>'
+        f'<span class="card-kicker">LANGUAGE</span><strong>{esc(l["title"])}</strong>'
+        f'<span class="lang-meta">{esc(len(l["sections"]))} sections · {esc(l["size"] // 1000)} KB</span>'
+        f'<span class="card-arrow" aria-hidden="true">↗</span></a>'
         for l in langs[:12]
     )
     play_cards = "".join(
-        f'<a class="doc-card" href="playbooks/{esc(p["key"])}.html"><strong>{esc(p["title"])}</strong>'
-        f'<p>{esc(p["lede"][:130])}{"…" if len(p["lede"]) > 130 else ""}</p></a>'
+        f'<a class="doc-card" href="playbooks/{esc(p["key"])}.html">'
+        f'<span class="card-kicker">PLAYBOOK · {esc(len(p["sections"]))} SECTIONS</span>'
+        f'<strong>{esc(p["title"])}</strong>'
+        f'<p>{esc(p["lede"][:145])}{"…" if len(p["lede"]) > 145 else ""}</p>'
+        f'<span class="card-arrow" aria-hidden="true">↗</span></a>'
         for p in playbooks[:6]
     )
     body = f"""
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Sixty languages, fourteen playbooks, one habit: check before you change.</p>
-    <h1>A working reference for people who fix software.</h1>
-    <p class="lede">Polyglotarium keeps what you look up in the middle of a task in one place: what a language really does, the commands its toolchain wants, the defects it keeps producing, and a short path from a symptom to the line that causes it. It is static text. No account, no tracking, nothing sent to a server.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="languages/">Open the language references</a>
-      <a class="btn" href="playbooks/">Playbooks</a>
-      <a class="btn" href="{REPO}">Source</a>
+<section class="hero hero-home">
+  <div class="wrap hero-layout">
+    <div class="hero-main">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> THE ENGINEERING KNOWLEDGE WORKSPACE</p>
+      <h1>Find the cause.<br><span class="gradient-text">Make the fix.</span></h1>
+      <p class="lede">A practical, source-aware reference for people who build and repair software. Move from an unfamiliar stack or noisy error to the right guide, the relevant defect rule, and a concrete next step.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="languages/">Explore the library <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="playbooks/">Browse playbooks</a>
+      </div>
+      <button class="hero-search search-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">
+        <span class="search-symbol" aria-hidden="true">⌕</span><span class="hero-search-copy"><strong>Search the knowledge base</strong><small>Languages, rules, playbooks, tools and docs</small></span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Your text stays in your browser</div>
     </div>
-    <div class="stats">
-      {stat(len(langs), "language references")}
-      {stat(len(playbooks), "playbooks")}
-      {stat(sutra["total"], "defect rules")}
-      {stat(len(tools["py"]) + len(tools["rust"]), "scripts and binaries")}
+    <div class="hero-visual" aria-label="Illustration of a software reference workspace">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-window">
+        <div class="visual-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>polyglotarium / workspace</span><span class="live-dot">LOCAL</span></div>
+        <div class="visual-window-body">
+          <div class="visual-label">QUERY ROUTED</div>
+          <div class="visual-query">Why is this Rust borrow rejected?</div>
+          <div class="visual-route"><span class="route-icon">01</span><div><b>Language reference</b><small>Rust · Ownership and borrowing</small></div><span class="route-state">MATCH</span></div>
+          <div class="visual-route"><span class="route-icon teal">02</span><div><b>Debugging playbook</b><small>Trace the conflicting borrow</small></div><span class="route-state">OPEN</span></div>
+          <div class="visual-code"><div><i></i><i></i><i></i><span>example.rs</span></div><code><em>let</em> value = <b>String</b>::from(<strong>"hello"</strong>);<br><em>let</em> view = &amp;value;<br><em>println!</em>("{{view}}");</code></div>
+          <div class="visual-foot"><span>3 relevant sections</span><span>Source-linked <b>↗</b></span></div>
+        </div>
+      </div>
+      <div class="floating-note note-top"><span class="note-check">✓</span><span><b>Evidence first</b><small>Search before guessing</small></span></div>
+      <div class="floating-note note-bottom"><span class="note-pulse"></span><span><b>{sutra["total"]} defect rules</b><small>Each rule includes a fix</small></span></div>
     </div>
   </div>
 </section>
 
-<section class="wrap block">
-  <h2>What is in the library</h2>
-  <div class="table-wrap"><table class="grid route">
-    <thead><tr><th>Section</th><th>What you get</th></tr></thead>
-    <tbody>
-      <tr><td><a href="languages/">Languages</a> · {len(langs)}</td><td>One page per language: a poster of the facts you need first, then snapshot, project layout, toolchain commands, the idioms that matter, the defects that language keeps producing, how to debug it, and a review checklist. Every page ends with the primary sources it was checked against.</td></tr>
-      <tr><td><a href="playbooks/">Playbooks</a> · {len(playbooks)}</td><td>The failures that are not about one language: debugging, defect classes, testing, profiling, concurrency, secrets, review, archives, porting, build systems, APK analysis.</td></tr>
-      <tr><td><a href="sutra/">Sutra</a> · {sutra["total"]} rules</td><td>A small declarative language for defects. Each rule states the shape of the problem, how bad it is, and the change that removes it.</td></tr>
-      <tr><td><a href="tools/">Tools</a></td><td>The Python scripts and Rust binaries that scan a repository, unpack an archive safely, triage findings and check the rule grammar. Standard library only.</td></tr>
-      <tr><td><a href="evals/">Evals</a> · {len(evals)}</td><td>Worked cases: a prompt, the evidence a good answer needs, and the checks it should pass. Useful when you want to see the expected standard rather than read about it.</td></tr>
-      <tr><td><a href="docs/">Docs</a></td><td>How the library is built and checked, the trust model, the language-reference policy, and the release notes.</td></tr>
-    </tbody>
-  </table></div>
+<section class="wrap stats-band" aria-label="Library statistics">
+  {stat(len(langs), "language references")}
+  {stat(len(playbooks), "engineering playbooks")}
+  {stat(sutra["total"], "Sutra defect rules")}
+  {stat(len(tools["py"]) + len(tools["rust"]), "developer tools")}
+  {stat(len(evals), "evaluation cases")}
 </section>
 
 <section class="wrap block">
-  <h2>Start from what landed on you</h2>
-  <p class="block-lede">The first useful move depends on what arrived. This is the same routing the pages themselves assume.</p>
-  <div class="table-wrap"><table class="grid route">
-    <thead><tr><th>What came in</th><th>Where it goes</th></tr></thead>
-    <tbody>
-      <tr><td>New feature, or code to write</td><td>The <a href="languages/">language reference</a> for the project's language, then the project's own build and test commands.</td></tr>
-      <tr><td>A stack trace or compiler error</td><td><a href="playbooks/debugging-playbook.html">debugging-playbook</a>, then <a href="playbooks/error-message-decoder.html">error-message-decoder</a> for the exact wording.</td></tr>
-      <tr><td>A failing test</td><td><a href="playbooks/testing-strategy.html">testing-strategy</a> — read the failure before you touch the code.</td></tr>
-      <tr><td>"Review this"</td><td><a href="playbooks/ai-era-code-review.html">ai-era-code-review</a> and <a href="playbooks/defect-taxonomy.html">defect-taxonomy</a>.</td></tr>
-      <tr><td>Slow, hot, or memory-hungry</td><td><a href="playbooks/performance-profiling.html">performance-profiling</a>, then <a href="playbooks/concurrency-and-memory.html">concurrency-and-memory</a>.</td></tr>
-      <tr><td>A security question or a leaked secret</td><td><a href="playbooks/security-and-secrets.html">security-and-secrets</a>. Rotate first, investigate second.</td></tr>
-      <tr><td>An unknown repository or archive</td><td><a href="playbooks/zip-and-repo-forensics.html">zip-and-repo-forensics</a>, then <a href="playbooks/cloning-and-studying-codebase.html">cloning-and-studying-codebase</a>.</td></tr>
-      <tr><td>An APK</td><td><a href="playbooks/apk-analysis.html">apk-analysis</a> and <code>scripts/py/cm_apk.py</code>.</td></tr>
-      <tr><td>"Port this to X"</td><td><a href="playbooks/porting-between-languages.html">porting-between-languages</a> — port behaviour, not syntax.</td></tr>
-      <tr><td>A build that will not reproduce</td><td><a href="playbooks/build-systems-and-toolchains.html">build-systems-and-toolchains</a>.</td></tr>
-    </tbody>
-  </table></div>
+  <div class="section-heading"><div><p class="section-kicker">A CLEAR WAY IN</p><h2>Start with the problem in front of you.</h2><p class="block-lede">Choose a reference area, or describe what went wrong and let the local router suggest a path.</p></div><a class="more" href="docs/">How the library works <span aria-hidden="true">→</span></a></div>
+  <div class="feature-grid">
+    <a class="feature-card feature-indigo" href="languages/"><span class="feature-icon">{{ }}</span><span class="feature-count">{len(langs)} REFERENCES</span><h3>Language guides</h3><p>Toolchains, idioms, common defects, debugging and review checklists for your stack.</p><span class="feature-link">Explore languages ↗</span></a>
+    <a class="feature-card feature-teal" href="playbooks/"><span class="feature-icon">↗</span><span class="feature-count">{len(playbooks)} PLAYBOOKS</span><h3>Engineering playbooks</h3><p>Repeatable methods for debugging, testing, security, performance and code review.</p><span class="feature-link">Open playbooks ↗</span></a>
+    <a class="feature-card feature-orange" href="sutra/"><span class="feature-icon">⌘</span><span class="feature-count">{sutra["total"]} RULES</span><h3>Sutra defect engine</h3><p>Structured defect conditions with severity, an explanation and a concrete fix.</p><span class="feature-link">Inspect rules ↗</span></a>
+    <a class="feature-card feature-blue" href="tools/"><span class="feature-icon">⌁</span><span class="feature-count">{len(tools["py"]) + len(tools["rust"])} UTILITIES</span><h3>Developer tooling</h3><p>Repository scanning, triage, safe unpacking, rule validation and agent integration.</p><span class="feature-link">View tools ↗</span></a>
+  </div>
 </section>
 
-<section class="wrap block">
-  <h2>Not sure where to start</h2>
-  <p class="block-lede">Describe the error or the task in your own words. The router suggests a guide and a language reference. Your text stays in this browser.</p>
-  <div class="router">
-    <label class="sr-only" for="routerInput">Describe the problem or coding task</label>
-    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
-    <div class="router-row">
-      <button class="btn primary" id="routerGo" type="button">Find the route</button>
-      <span class="muted" style="font-size:12.5px">Ctrl / ⌘ + Enter</span>
-    </div>
-    <div class="router-row">
-      <span class="muted" style="font-size:12px">Symptom</span>
+<section class="wrap block router-section">
+  <div class="section-heading"><div><p class="section-kicker">PROBLEM ROUTER</p><h2>Not sure where to start?</h2><p class="block-lede">Describe the error, failure or coding task. The router runs locally and suggests the next reference to open.</p></div></div>
+  <div class="router router-modern">
+    <label for="routerInput">What are you trying to solve?</label>
+    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Rust borrow checker rejects a mutable reference · Python tests are suddenly slow · audit a third-party APK"></textarea>
+    <div class="router-controls"><button class="btn primary" id="routerGo" type="button">Find my route <span aria-hidden="true">→</span></button><span class="muted">Or press Ctrl / ⌘ + Enter</span></div>
+    <div class="router-symptoms"><span class="muted">QUICK START</span>
       <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
       <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
-      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
+      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Performance</button>
       <button class="pill" type="button" data-symptom="security" aria-pressed="false">Security</button>
-      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
+      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Code review</button>
       <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
     </div>
-    <div class="router-out" id="routerOut"><p>Paste an error, a task or a file name above, or pick a symptom.</p></div>
+    <div class="router-out" id="routerOut" aria-live="polite"><p>Paste an error, a task or a file name above, or pick a quick start.</p></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All {len(langs)} →</a></div>
-  <p class="block-lede">Every reference carries the same parts in the same order, so you can jump to the one you need: poster · snapshot · project structure · toolchain · idioms · top defects · debugging · review checklist · sources.</p>
+  <div class="section-heading"><div><p class="section-kicker">LANGUAGE CATALOGUE</p><h2>Know the language. Fix the actual defect.</h2><p class="block-lede">Each reference follows a consistent structure, so the important information is where you expect it.</p></div><a class="more" href="languages/">All {len(langs)} languages →</a></div>
   <div class="lang-grid">{lang_cards}</div>
 </section>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All {len(playbooks)} →</a></div>
-  <p class="block-lede">When the problem is not the language, it is usually one of these.</p>
+  <div class="section-heading"><div><p class="section-kicker">FIELD GUIDES</p><h2>Methods for problems that cross languages.</h2><p class="block-lede">Focused playbooks for the work that repeatedly goes wrong.</p></div><a class="more" href="playbooks/">All {len(playbooks)} playbooks →</a></div>
   <div class="doc-grid">{play_cards}</div>
 </section>
 
-<section class="wrap block">
-  <div class="block-head"><h2>Defect rules</h2><a class="more" href="sutra/">Open Sutra →</a></div>
-  <p class="block-lede">{sutra["total"]} rules, each with the shape of the defect and the change that removes it. A finding nobody can act on is noise, so no rule ships without a fix.</p>
-  <div class="cols">
-    <article class="card"><h3>Conditions, not substrings</h3><p><code>when</code>, <code>and</code>, <code>unless</code>, thresholds and regular expressions. A rule describes the shape of the defect.</p></article>
-    <article class="card"><h3>A fix for every finding</h3><p>The rule carries the change that removes the problem, so the reader can fix it without asking.</p></article>
-    <article class="card"><h3>Checked by a grammar</h3><p><code>sutra_check</code> parses every rule file. A broken rule fails loudly instead of quietly matching nothing.</p></article>
-  </div>
-</section>
-
-<section class="wrap block">
-  <div class="block-head"><h2>Tooling</h2><a class="more" href="tools/">Open →</a></div>
-  <div class="cols">
-    <article class="card"><h3>{len(tools["py"])} Python scripts</h3><p>APK analysis, repository census, triage, safe unpacking, bundling and the Sutra runner — standard library only.</p></article>
-    <article class="card"><h3>{len(tools["rust"])} Rust binaries</h3><p><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code> and <code>sutra-check</code>, built with no external crates.</p></article>
-    <article class="card"><h3>{tools["defect_rules"]} pattern rules</h3><p>A plain TSV of defect patterns for the scanner, readable and editable without rebuilding anything.</p></article>
-  </div>
+<section class="wrap block closing-panel">
+  <div><p class="section-kicker">BUILT FOR VERIFIABLE WORK</p><h2>Evidence before confidence.</h2><p>References are version-aware, rules are checked by a grammar, and the browser search is being upgraded to retrieve the actual content rather than just its title.</p></div>
+  <a class="btn primary" href="docs/trust-model.html">Read the trust model ↗</a>
 </section>
 """
     return layout("Home", body, root=".", section="/",
-                  description="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.")
+                  description=f"A source-aware coding reference with {len(langs)} language guides, {len(playbooks)} playbooks, {sutra['total']} defect rules and developer tools.")
 
 
 def page_languages(langs) -> str:
@@ -552,7 +538,7 @@ def page_language(lang, langs) -> str:
     next_l = langs[idx + 1] if idx + 1 < len(langs) else None
     poster_rows, body_text = split_poster(strip_lead_heading(lang["text"]))
     if poster_rows:
-        poster = ('<section class="wrap poster-wrap"><div class="poster">' + "".join(
+        poster = ('<section class="wrap poster-wrap" id="poster"><div class="poster">' + "".join(
             f'<div class="poster-cell"><span>{esc(k)}</span><strong>{markdown(v, heading_ids=False)}</strong></div>'
             for k, v in poster_rows) + "</div></section>")
     else:
@@ -647,7 +633,7 @@ def page_sutra(sutra, diffs) -> str:
     groups_html = []
     for g in sutra["groups"]:
         rows = "".join(
-            f'<tr><td><code>{esc(r["name"])}</code></td><td>{sev_chip(r["severity"])}</td>'
+            f'<tr id="{esc(slug(r["name"]))}"><td><code>{esc(r["name"])}</code></td><td>{sev_chip(r["severity"])}</td>'
             f'<td>{esc(r["message"])}</td><td>{esc(r["fix"])}</td></tr>'
             for r in g["rules"]
         )
@@ -693,7 +679,7 @@ def page_sutra(sutra, diffs) -> str:
 <section class="wrap block">
   <h2>The rules</h2>
   <p class="block-lede">Filter by rule name, message or language.</p>
-  <input class="filter" id="ruleFilter" type="search" aria-label="Filter Sutra rules" placeholder="Filter the 89 rules…" autocomplete="off">
+  <input class="filter" id="ruleFilter" type="search" aria-label="Filter Sutra rules" placeholder="Filter the {sutra['total']} rules…" autocomplete="off">
   <p class="empty" id="ruleEmpty" hidden>No rule matches that filter.</p>
   <div class="modules">{''.join(groups_html)}</div>
 </section>
@@ -873,6 +859,7 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="seven-language-claim-audit-7.10.0.html"><strong>Seven-language claim audit</strong><span>Official sources · 2026-12-21</span><p>Claim-level evidence for the seven principal language references, with scope boundaries.</p></a>
 <a class="doc-card" href="manual-accessibility-visual-qa-7.10.0.html"><strong>Manual accessibility and visual QA</strong><span>Static pass · manual NOT RUN</span><p>Static checks passed; device/browser and assistive-technology test matrix is recorded as outstanding.</p></a>
 <a class="doc-card" href="language-reference-policy.html"><strong>Language reference policy</strong><span>Evidence and version checks</span><p>How language claims, official sources, examples and editorial review are verified.</p></a>
+<a class="doc-card" href="ui-reconstruction-8.1.0.html"><strong>Interface reconstruction</strong><span>8.1.0 · design and search</span><p>Shared design system, responsive behavior, motion, accessibility and full-text search architecture.</p></a>
 <a class="doc-card" href="trust-model.html"><strong>Runtime trust model</strong><span>Security boundaries</span><p>Permissions, sensitive paths, transcript handling, command execution and what is not sandboxed.</p></a>
 <a class="doc-card" href="security-audit.html"><strong>Security review record</strong><span>What was checked</span><p>Scope, method, measured scan results, triaged findings and the checks that were not run.</p></a>
 <a class="doc-card" href="independent-design-notes.html"><strong>Independent design notes</strong><span>Architecture research</span><p>High-level engineering principles considered from public projects, implemented independently here.</p></a>
@@ -1063,7 +1050,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v6';
+const CACHE = 'polyglotarium-v7';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
@@ -1167,6 +1154,8 @@ def main() -> None:
     write("docs/security-audit.html", page_doc("Security review record", read_text(os.path.join(ROOT, "docs", "security-audit.md"))))
     write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
     write("docs/language-reference-policy.html", page_doc("Language reference policy", read_text(os.path.join(ROOT, "docs", "language-reference-policy.md"))))
+    write("docs/ui-reconstruction-8.1.0.html", page_doc("Interface reconstruction 8.1.0", read_text(os.path.join(ROOT, "docs", "ui-reconstruction-8.1.0.md"))))
+    write("docs/review-7.10.0.html", page_doc("Polyglotarium 7.10.0 review", read_text(os.path.join(ROOT, "docs", "review-7.10.0.md"))))
     write("docs/review-7.9.0.html", page_doc("Polyglotarium 7.9.0 review", read_text(os.path.join(ROOT, "docs", "review-7.9.0.md"))))
     write("docs/security-scan-triage-7.9.0.html", page_doc("Security scan triage 7.9.0", read_text(os.path.join(ROOT, "docs", "security-scan-triage-7.9.0.md"))))
     write("docs/scanner-triage-7.10.0.html", page_doc("Scanner finding review 7.10.0", read_text(os.path.join(ROOT, "docs", "scanner-triage-7.10.0.md"))))
@@ -1192,12 +1181,12 @@ def main() -> None:
     write("manifest.webmanifest", json.dumps({
         "name": "Polyglotarium",
         "short_name": "Polyglotarium",
-        "description": "A practical coding reference: 60 language guides, 14 engineering playbooks and 91 defect rules.",
+        "description": "A practical coding reference: language guides, engineering playbooks, defect rules and developer tools.",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fbfbfd",
-        "theme_color": "#4f46e5",
+        "background_color": "#f4f6fb",
+        "theme_color": "#4c49b7",
         "icons": [
             {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -1206,40 +1195,11 @@ def main() -> None:
     }, indent=2))
     write("sw.js", SERVICE_WORKER)
 
-    items = [{"t": l["title"], "d": f"Language reference · {len(l['sections'])} sections", "href": f"/languages/{l['key']}.html", "k": "lang"} for l in langs]
-    for l in langs:
-        for sec in l["sections"]:
-            if sec.lower() == "poster":
-                continue
-            items.append({"t": f"{l['title']} · {sec}", "d": "Section", "href": f"/languages/{l['key']}.html#{slug(sec)}", "k": "lang"})
-    items += [{"t": p["title"], "d": f"Playbook · {p['key']}", "href": f"/playbooks/{p['key']}.html", "k": "pb"} for p in playbooks]
-    for g in sutra["groups"]:
-        for r in g["rules"]:
-            items.append({"t": r["name"], "d": f"Sutra rule · {r['severity']} · {g['file']}", "href": "/sutra/index.html", "k": "rule"})
-    items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
-    items.append({"t": "Polyglotarium Agent", "d": "The agent runtime", "href": "/agent/", "k": "doc"})
-    items.append({"t": "Playground", "d": "Tool · run a rule on your code", "href": "/playground/", "k": "tool"})
-    items.append({"t": "Polyglotarium Agent", "d": "The agent runtime", "href": "/agent/", "k": "doc"})
-    for d in diffs:
-        items.append({"t": d.get("title"), "d": f"Before and after · {d.get('rule')}", "href": "/sutra/diffs.html", "k": "rule"})
-    items += [{"t": t["name"], "d": "Python script", "href": "/tools/index.html", "k": "tool"} for t in tools["py"]]
-    items += [{"t": t["name"], "d": "Rust binary", "href": "/tools/index.html", "k": "tool"} for t in tools["rust"]]
-    items += [{"t": e.get("name") or f"eval {e.get('id')}", "d": "Evaluation prompt", "href": "/evals/index.html", "k": "eval"} for e in evals]
-    items += [
-        {"t": "SKILL.md", "d": "Document", "href": "/docs/skill.html", "k": "doc"},
-        {"t": "README.md", "d": "Document", "href": "/docs/readme.html", "k": "doc"},
-        {"t": "Inventory", "d": "Document", "href": "/docs/manifest.html", "k": "doc"},
-        {"t": "Install and use", "d": "Document", "href": "/docs/install.html", "k": "doc"},
-        {"t": "The repository", "d": "Document", "href": "/docs/repository.html", "k": "doc"},
-        {"t": "Contributing", "d": "Document", "href": "/docs/contributing.html", "k": "doc"},
-        {"t": "Roadmap", "d": "Document", "href": "/docs/roadmap.html", "k": "doc"},
-        {"t": "Runtime trust model", "d": "Security boundaries", "href": "/docs/trust-model.html", "k": "doc"},
-        {"t": "Security review record", "d": "What was checked", "href": "/docs/security-audit.html", "k": "doc"},
-        {"t": "Independent design notes", "d": "Architecture research", "href": "/docs/independent-design-notes.html", "k": "doc"},
-        {"t": "Export agent rules", "d": "Tool", "href": "/agent-rules.html", "k": "tool"},
-    ]
+    # Build a deterministic section-level full-text index from approved sources.
+    # The site remains fully static: the browser downloads this JSON and searches locally.
+    items = search_index.build_index(Path(ROOT))
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
-    write("data/library.json", json.dumps({"items": items}, ensure_ascii=False))
+    write("data/library.json", json.dumps({"version": 2, "items": items}, ensure_ascii=False, separators=(",", ":")))
 
     urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
     urls += [f"/languages/{l['key']}.html" for l in langs]
@@ -1247,6 +1207,7 @@ def main() -> None:
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
              "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html",
              "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html",
+             "/docs/review-7.10.0.html", "/docs/ui-reconstruction-8.1.0.html",
              "/docs/scanner-triage-7.10.0.html", "/docs/seven-language-claim-audit-7.10.0.html",
              "/docs/manual-accessibility-visual-qa-7.10.0.html"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -8,24 +8,26 @@
 <meta property="og:title" content="Julia · Polyglotarium">
 <meta property="og:description" content="Julia reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">17 sections · <code>references/languages/julia.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/julia.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multiple dispatch as the organising abstraction; imperative, functional and array-oriented styles are all idiomatic. Dynamically typed, with optional annotations that select methods and drive code generation rather than enforce anything</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No bytecode VM. Each method is JIT-compiled through LLVM to native code for the concrete argument types it is first called with. Non-moving mark-sweep GC; tasks over a thread pool sized by <code>-t</code></p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Pkg: <code>Project.toml</code> (direct deps, compat bounds) plus <code>Manifest.toml</code> (exact resolution). Precompiled <code>.ji</code> caches and, since 1.11, native <code>pkgimage</code> caches. <code>juliaup</code> for toolchains, <code>JuliaC.jl</code> for trimmed apps</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>Test</code> stdlib: <code>@testset</code>, <code>@test</code>, <code>@test_throws</code>, <code>@test_broken</code>, <code>@inferred</code>. Run with <code>Pkg.test()</code>, which builds a throwaway env from <code>test/Project.toml</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official. JET.jl for inference errors, Aqua.jl for package QA (ambiguities, unbound type params, stale deps), plus <code>--depwarn=error</code> and <code>--check-bounds=yes</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>JuliaFormatter.jl, configured by <code>.JuliaFormatter.toml</code>. Not bundled, and not the only style in circulation (Blue, SciML, YASGuide)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Debugger.jl (<code>@enter</code>, <code>@run</code>) and Infiltrator.jl (<code>@infiltrate</code>). In practice <code>@code_warntype</code> finds more bugs than the stepper</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>Profile</code> stdlib plus ProfileView.jl or PProf.jl; <code>Profile.Allocs</code> for allocation records; BenchmarkTools.jl <code>@btime</code> for timing</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly every 4-6 months, with designated LTS versions supported for about three years; patch releases as needed. Check the current release before pinning</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Scientific computing, differential equations (SciML), optimisation and energy modelling (JuMP), ML research (Flux, Lux), bioinformatics (BioJulia), geospatial (ArchGDAL), actuarial work</p></strong></div><div class="poster-cell"><span>File and entry point</span><strong><p><code>.jl</code> everywhere. A script runs top to bottom; a package is <code>src/MyPkg.jl</code> containing <code>module MyPkg ... end</code></p></strong></div><div class="poster-cell"><span>Loaded-by-default stdlibs</span><strong><p><code>Base</code>, <code>Core</code>, <code>LinearAlgebra</code>, <code>SparseArrays</code>, <code>Random</code>, <code>Statistics</code>, <code>Dates</code>, <code>Printf</code>, <code>Pkg</code>, <code>Test</code>, <code>Profile</code>, <code>Distributed</code>, <code>Serialization</code>, <code>Logging</code>, <code>TOML</code></p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multiple dispatch as the organising abstraction; imperative, functional and array-oriented styles are all idiomatic. Dynamically typed, with optional annotations that select methods and drive code generation rather than enforce anything</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>No bytecode VM. Each method is JIT-compiled through LLVM to native code for the concrete argument types it is first called with. Non-moving mark-sweep GC; tasks over a thread pool sized by <code>-t</code></p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Pkg: <code>Project.toml</code> (direct deps, compat bounds) plus <code>Manifest.toml</code> (exact resolution). Precompiled <code>.ji</code> caches and, since 1.11, native <code>pkgimage</code> caches. <code>juliaup</code> for toolchains, <code>JuliaC.jl</code> for trimmed apps</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>Test</code> stdlib: <code>@testset</code>, <code>@test</code>, <code>@test_throws</code>, <code>@test_broken</code>, <code>@inferred</code>. Run with <code>Pkg.test()</code>, which builds a throwaway env from <code>test/Project.toml</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official. JET.jl for inference errors, Aqua.jl for package QA (ambiguities, unbound type params, stale deps), plus <code>--depwarn=error</code> and <code>--check-bounds=yes</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>JuliaFormatter.jl, configured by <code>.JuliaFormatter.toml</code>. Not bundled, and not the only style in circulation (Blue, SciML, YASGuide)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Debugger.jl (<code>@enter</code>, <code>@run</code>) and Infiltrator.jl (<code>@infiltrate</code>). In practice <code>@code_warntype</code> finds more bugs than the stepper</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>Profile</code> stdlib plus ProfileView.jl or PProf.jl; <code>Profile.Allocs</code> for allocation records; BenchmarkTools.jl <code>@btime</code> for timing</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly every 4-6 months, with designated LTS versions supported for about three years; patch releases as needed. Check the current release before pinning</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Scientific computing, differential equations (SciML), optimisation and energy modelling (JuMP), ML research (Flux, Lux), bioinformatics (BioJulia), geospatial (ArchGDAL), actuarial work</p></strong></div><div class="poster-cell"><span>File and entry point</span><strong><p><code>.jl</code> everywhere. A script runs top to bottom; a package is <code>src/MyPkg.jl</code> containing <code>module MyPkg ... end</code></p></strong></div><div class="poster-cell"><span>Loaded-by-default stdlibs</span><strong><p><code>Base</code>, <code>Core</code>, <code>LinearAlgebra</code>, <code>SparseArrays</code>, <code>Random</code>, <code>Statistics</code>, <code>Dates</code>, <code>Printf</code>, <code>Pkg</code>, <code>Test</code>, <code>Profile</code>, <code>Distributed</code>, <code>Serialization</code>, <code>Logging</code>, <code>TOML</code></p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Julia&#x27;s type system is a lattice of abstract and concrete types, and a function is a generic function with many methods attached to it. <code>f(1)</code> and <code>f(1.0)</code> do not run one function with a branch — they run two different compiled methods, chosen by the concrete types of every argument. That single mechanism replaces overloading, templates, and most uses of a visitor or strategy pattern. Annotations are not checks on values; they are predicates on which method applies, and the compiler infers the rest.</p>
@@ -366,16 +368,18 @@ end</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

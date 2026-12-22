@@ -6,6 +6,7 @@ screen-reader/device testing; those require an interactive browser and real AT.
 """
 from __future__ import annotations
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import re
@@ -166,8 +167,55 @@ for theme, selector in (("light", ":root[data-theme=\"light\"]"), ("dark", ":roo
             if bg in colors and contrast(colors[fg], colors[bg]) < 4.5:
                 errors.append(f"{theme} theme contrast {fg} on {bg} is {contrast(colors[fg], colors[bg]):.2f}:1 (<4.5:1)")
 
+# The document index is a first-class generated artifact. Validate its schema,
+# stable identifiers and every in-site destination (including section anchors).
+index_file = DIST / "data" / "library.json"
+if not index_file.is_file():
+    errors.append("search index is missing: data/library.json")
+else:
+    try:
+        index_payload = json.loads(index_file.read_text(encoding="utf-8"))
+        items = index_payload.get("items") if isinstance(index_payload, dict) else None
+        if index_payload.get("version") != 2 or not isinstance(items, list):
+            errors.append("search index has an unsupported version or invalid items array")
+        else:
+            seen_ids = set()
+            for position, item in enumerate(items):
+                if not isinstance(item, dict):
+                    errors.append(f"search index item {position} is not an object")
+                    continue
+                required = ("id", "t", "d", "href", "k", "x")
+                if any(not isinstance(item.get(key), str) or not item.get(key).strip() for key in required):
+                    errors.append(f"search index item {position} is missing a required text field")
+                    continue
+                if item["id"] in seen_ids:
+                    errors.append(f"search index contains duplicate id {item['id']}")
+                seen_ids.add(item["id"])
+                url = urlsplit(item["href"])
+                if url.scheme or url.netloc or not url.path.startswith("/"):
+                    errors.append(f"search index item {item['id']} has a non-local href")
+                    continue
+                destination = DIST / unquote(url.path.lstrip("/"))
+                if destination.is_dir():
+                    destination = destination / "index.html"
+                if not destination.is_file():
+                    errors.append(f"search index item {item['id']} has a missing destination {item['href']}")
+                elif url.fragment and destination.suffix == ".html":
+                    target_page = pages.get(destination)
+                    if target_page is None:
+                        target_page = Page()
+                        try: target_page.feed(destination.read_text(encoding="utf-8"))
+                        except (OSError, UnicodeError, ValueError):
+                            errors.append(f"search index destination cannot be parsed: {item['href']}")
+                            continue
+                    if unquote(url.fragment) not in target_page.ids:
+                        errors.append(f"search index item {item['id']} has a missing anchor {item['href']}")
+    except (OSError, UnicodeError, json.JSONDecodeError, AttributeError) as exc:
+        errors.append(f"search index is invalid: {exc}")
+
 print(f"HTML pages inspected: {len(html_files)}")
-print("Checks: document metadata, main/nav landmarks, accessible names, image alt, heading sequence, skip links, local links/assets/fragments")
+print("Checks: document metadata, landmarks, accessible names, focus, headings, local links and section fragments")
+print("Search index: schema, unique IDs, local destinations and section anchors")
 print("CSS checks: visible focus, reduced motion, mobile nav availability, theme text contrast (4.5:1)")
 if errors:
     for error in errors[:120]: print("FAIL:", error)

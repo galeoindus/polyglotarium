@@ -8,24 +8,26 @@
 <meta property="og:title" content="Gleam · Polyglotarium">
 <meta property="og:description" content="Gleam reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">19 sections · <code>references/languages/gleam.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/gleam.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Functional, statically typed with whole-module inference; no typeclasses, no <code>null</code>, no exceptions, exhaustive <code>case</code>, <code>Result</code> for errors</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>BEAM (the Erlang VM) or JavaScript (Node, Deno, Bun) — chosen per package in <code>gleam.toml</code>; the compiler ships no runtime of its own</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>The <code>gleam</code> CLI (a single Rust binary) plus Hex; <code>gleam.toml</code> declares, <code>manifest.toml</code> locks</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>gleam test</code>, which calls <code>main</code> in <code>&lt;package&gt;_test</code>; <code>gleeunit</code> by default</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official; the compiler&#x27;s warnings plus <code>gleam build --warnings-as-errors</code> and <code>gleam format --check</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>gleam format</code>, built into the CLI</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>echo</code> (prints value, file and line, and returns the value); <code>gleam shell</code> for an Erlang shell with the project loaded, giving <code>:observer</code>, <code>:dbg</code>, <code>:sys</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Erlang <code>:eprof</code> / <code>:fprof</code> / <code>:timer.tc</code> through <code>gleam shell</code>; <code>node --prof</code> and the inspector on the JavaScript target</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Frequent, roughly every three weeks; latest stable 1.19.2 (12 October 2026), with 1.20 in release candidate as of December 2026</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Web services (<code>wisp</code>, <code>mist</code>), front ends (<code>lustre</code>), CLI tools, and Erlang/Elixir-adjacent back ends that want static types on the BEAM</p></strong></div><div class="poster-cell"><span>Targets</span><strong><p><code>erlang</code> (default) and <code>javascript</code>; a package can support one or both, and target-specific code is gated with <code>@target</code> or <code>if erlang { }</code></p></strong></div><div class="poster-cell"><span>Interop story</span><strong><p><code>@external</code> into Erlang or JavaScript with a hand-written type; data crosses without serialisation on the BEAM because the representations are the same</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Functional, statically typed with whole-module inference; no typeclasses, no <code>null</code>, no exceptions, exhaustive <code>case</code>, <code>Result</code> for errors</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>BEAM (the Erlang VM) or JavaScript (Node, Deno, Bun) — chosen per package in <code>gleam.toml</code>; the compiler ships no runtime of its own</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>The <code>gleam</code> CLI (a single Rust binary) plus Hex; <code>gleam.toml</code> declares, <code>manifest.toml</code> locks</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>gleam test</code>, which calls <code>main</code> in <code>&lt;package&gt;_test</code>; <code>gleeunit</code> by default</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None official; the compiler&#x27;s warnings plus <code>gleam build --warnings-as-errors</code> and <code>gleam format --check</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>gleam format</code>, built into the CLI</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>echo</code> (prints value, file and line, and returns the value); <code>gleam shell</code> for an Erlang shell with the project loaded, giving <code>:observer</code>, <code>:dbg</code>, <code>:sys</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Erlang <code>:eprof</code> / <code>:fprof</code> / <code>:timer.tc</code> through <code>gleam shell</code>; <code>node --prof</code> and the inspector on the JavaScript target</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Frequent, roughly every three weeks; latest stable 1.19.2 (12 October 2026), with 1.20 in release candidate as of December 2026</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Web services (<code>wisp</code>, <code>mist</code>), front ends (<code>lustre</code>), CLI tools, and Erlang/Elixir-adjacent back ends that want static types on the BEAM</p></strong></div><div class="poster-cell"><span>Targets</span><strong><p><code>erlang</code> (default) and <code>javascript</code>; a package can support one or both, and target-specific code is gated with <code>@target</code> or <code>if erlang { }</code></p></strong></div><div class="poster-cell"><span>Interop story</span><strong><p><code>@external</code> into Erlang or JavaScript with a hand-written type; data crosses without serialisation on the BEAM because the representations are the same</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Gleam is a statically typed functional language with whole-module type inference, no <code>null</code>, no exceptions and no typeclasses: absence is <code>Option</code>, failure is <code>Result</code>, and every <code>case</code> must be exhaustive, so the compiler rejects the errors most languages defer to run time. It compiles to Erlang for the BEAM and to JavaScript for Node, Deno and Bun, which means it inherits an existing runtime rather than shipping one — on the BEAM that is preemptive lightweight processes with per-process heaps and a generational copying GC.</p>
@@ -453,16 +455,18 @@ pub fn now_millis() -&gt; Int {
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

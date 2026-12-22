@@ -8,24 +8,26 @@
 <meta property="og:title" content="Crystal · Polyglotarium">
 <meta property="og:description" content="Crystal reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">19 sections · <code>references/languages/crystal.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/crystal.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Object-oriented with modules and mixins; statically typed by whole-program inference, with union types instead of null and macros for compile-time code generation</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code through LLVM; no VM; Boehm-Demers-Weiser conservative garbage collector</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>shards</code> with <code>shard.yml</code> (dependencies land in <code>lib/</code>); the compiler itself is the build tool</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>crystal spec</code> — the built-in <code>Spec</code> module, RSpec-style <code>describe</code> / <code>it</code> / <code>should</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Ameba (<code>ameba</code>), configured by <code>.ameba.yml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>crystal tool format</code>, with <code>--check</code> for CI; no configuration options</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>None built in — <code>crystal build --debug</code>, then gdb or lldb</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None bundled — <code>perf record</code>, Valgrind Callgrind or Instruments against a <code>--release --debug</code> binary</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly every two to three months on the 1.x line; 1.0 shipped in March 2021 — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>CLI tools, small HTTP services (Kemal, Lucky, Marten), scrapers, data munging, and internal services where Ruby ergonomics plus a single binary is the point</p></strong></div><div class="poster-cell"><span>First release</span><strong><p>2014 (Ary Borenszweig and Juan Wajnerman, Manas Technology Solutions); 1.0 in March 2021</p></strong></div><div class="poster-cell"><span>Absence model</span><strong><p><code>Nil</code> is an ordinary type in a union; a method that can return nothing returns <code>T?</code>, and the compiler refuses calls on it until narrowed</p></strong></div><div class="poster-cell"><span>Platforms</span><strong><p>Linux and macOS are the supported targets; Windows support is incomplete, and <code>--static</code> needs a musl toolchain (Alpine)</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Object-oriented with modules and mixins; statically typed by whole-program inference, with union types instead of null and macros for compile-time code generation</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code through LLVM; no VM; Boehm-Demers-Weiser conservative garbage collector</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>shards</code> with <code>shard.yml</code> (dependencies land in <code>lib/</code>); the compiler itself is the build tool</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>crystal spec</code> — the built-in <code>Spec</code> module, RSpec-style <code>describe</code> / <code>it</code> / <code>should</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Ameba (<code>ameba</code>), configured by <code>.ameba.yml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>crystal tool format</code>, with <code>--check</code> for CI; no configuration options</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>None built in — <code>crystal build --debug</code>, then gdb or lldb</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None bundled — <code>perf record</code>, Valgrind Callgrind or Instruments against a <code>--release --debug</code> binary</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Minor releases roughly every two to three months on the 1.x line; 1.0 shipped in March 2021 — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>CLI tools, small HTTP services (Kemal, Lucky, Marten), scrapers, data munging, and internal services where Ruby ergonomics plus a single binary is the point</p></strong></div><div class="poster-cell"><span>First release</span><strong><p>2014 (Ary Borenszweig and Juan Wajnerman, Manas Technology Solutions); 1.0 in March 2021</p></strong></div><div class="poster-cell"><span>Absence model</span><strong><p><code>Nil</code> is an ordinary type in a union; a method that can return nothing returns <code>T?</code>, and the compiler refuses calls on it until narrowed</p></strong></div><div class="poster-cell"><span>Platforms</span><strong><p>Linux and macOS are the supported targets; Windows support is incomplete, and <code>--static</code> needs a musl toolchain (Alpine)</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Crystal is a compiled, statically typed language with Ruby&#x27;s syntax and semantics where they can be made static. Types are almost entirely inferred, and inference is whole-program: the compiler walks every call path from <code>main</code>, instantiates each method for the concrete types it sees, and reports an error only when it has a full picture. That is why the compiler is slow and why the error messages sometimes arrive far from the mistake — and also why there is no <code>Nil</code> by accident. <code>Nil</code> is a member of a union, and calling a method on a value that might be <code>Nil</code> is a compile error, not a runtime surprise.</p>
@@ -455,16 +457,18 @@ LibC.qsort(values.to_unsafe, values.size, sizeof(Int32), cmp)</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

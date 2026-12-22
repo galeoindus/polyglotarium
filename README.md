@@ -7,7 +7,7 @@ checks them. It ships twice: as a static site, and as an agent skill called
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Site version:** 8.0.0 · **Skill version:** 2.3.0 · **Licence:** MIT
+- **Site version:** 8.1.0 · **Skill version:** 2.3.0 · **Licence:** MIT
 
 ---
 
@@ -61,17 +61,21 @@ researched and rejected.
 
 ## What the site does
 
-- **Search** — `⌘K`, `Ctrl+K` or `/` anywhere. Scoped prefixes: `lang:rust`,
-  `pb:security`, `rule:credential`, `tool:scan`, `doc:install`. Focus stays
-  inside the panel while it is open and returns to the opener when it closes.
+- **Full-text search** — `⌘K`, `Ctrl+K` or `/` anywhere. Searches section-level
+  document text, headings, tags and technical identifiers, with weighted lexical
+  ranking and contextual excerpts. Scoped prefixes: `lang:rust`, `pb:security`,
+  `rule:credential`, `tool:scan`, `doc:install`, `eval:`. Results open their source
+  section. Search runs locally against a prebuilt static JSON index; no query is
+  uploaded and no paid search or AI service is used. This is lexical retrieval,
+  not semantic or generative AI search.
 - **Problem router** — paste an error or a task on the home page and it names
   the playbook and the language to open. Client-side; nothing is uploaded.
 - **Copy buttons** on every command block.
 - **Agent rules exporter** — pick a stack at `agent-rules.html` and download an
   `AGENTS.md`.
 - **Installable and offline** — manifest, service worker, print stylesheet.
-  Visible keyboard focus, touch-sized controls, reduced-motion support and
-  responsive layouts throughout.
+  Visible keyboard focus, touch-sized controls, reduced-motion support, responsive
+  layouts, light/dark themes and restrained interaction/scroll animations throughout.
 - **Before and after** — twelve defects with the code that causes each one and
   the code that removes it, at `sutra/diffs.html`.
 - **Playground** — run any rule against your own code in the browser, at

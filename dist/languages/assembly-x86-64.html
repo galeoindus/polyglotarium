@@ -8,24 +8,26 @@
 <meta property="og:title" content="Assembly (x86-64) · Polyglotarium">
 <meta property="og:description" content="Assembly (x86-64) reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">18 sections · <code>references/languages/assembly-x86-64.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/assembly-x86-64.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, unstructured, register machine. No types: operand <em>widths</em> only (b/w/d/q); signedness is a property of each instruction</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None. An ELF process on the kernel ABI; libc is optional (<code>_start</code> plus <code>syscall</code>)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>GNU <code>as</code> or NASM plus <code>ld</code>; or emit it with <code>gcc -S</code>; <code>make</code>/<code>CMake</code> drives the build</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>No framework — a C harness comparing against a reference implementation, run from <code>make check</code> or <code>ctest</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None. <code>objdump</code>/<code>readelf</code> review, plus <code>-Wall -Wextra</code> on the C side</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard; <code>as</code> output alignment is a matter of hand layout</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> (or <code>lldb</code>) — <code>layout asm</code>, <code>layout regs</code>, <code>si</code>/<code>ni</code>, <code>x/16i $pc</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf record</code> / <code>perf report</code> / <code>perf annotate</code>; <code>perf stat</code> for counters</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>No language release. The ABI (System V AMD64 psABI, 1.0 frozen since 2018) and the toolchain (binutils twice a year, GCC annually) move separately</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Kernel threads (<code>clone</code>) over shared memory; <code>lock</code>-prefixed instructions and <code>mfence</code> are the only primitives the ISA provides</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Compiler back ends, cryptographic primitives, SIMD kernels in codecs and numeric libraries, bootloaders and kernel entry paths, JIT output, exploit analysis, reverse engineering</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, unstructured, register machine. No types: operand <em>widths</em> only (b/w/d/q); signedness is a property of each instruction</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None. An ELF process on the kernel ABI; libc is optional (<code>_start</code> plus <code>syscall</code>)</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>GNU <code>as</code> or NASM plus <code>ld</code>; or emit it with <code>gcc -S</code>; <code>make</code>/<code>CMake</code> drives the build</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>No framework — a C harness comparing against a reference implementation, run from <code>make check</code> or <code>ctest</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>None. <code>objdump</code>/<code>readelf</code> review, plus <code>-Wall -Wextra</code> on the C side</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>None standard; <code>as</code> output alignment is a matter of hand layout</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> (or <code>lldb</code>) — <code>layout asm</code>, <code>layout regs</code>, <code>si</code>/<code>ni</code>, <code>x/16i $pc</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>perf record</code> / <code>perf report</code> / <code>perf annotate</code>; <code>perf stat</code> for counters</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>No language release. The ABI (System V AMD64 psABI, 1.0 frozen since 2018) and the toolchain (binutils twice a year, GCC annually) move separately</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Kernel threads (<code>clone</code>) over shared memory; <code>lock</code>-prefixed instructions and <code>mfence</code> are the only primitives the ISA provides</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Compiler back ends, cryptographic primitives, SIMD kernels in codecs and numeric libraries, bootloaders and kernel entry paths, JIT output, exploit analysis, reverse engineering</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Machine code with names. There is no type system at all — an operand is 1, 2, 4, 8, 16, 32 or 64 bytes wide, and whether it is signed depends entirely on which instruction you pick, so <code>jl</code> and <code>jb</code> read the same flags word differently and both are correct for some data. Memory is a flat address space of bytes; the register file is 16 general-purpose registers plus 16 vector registers; the stack is memory addressed by <code>rsp</code>, with the ABI imposing the discipline the hardware does not. Concurrency is whatever the kernel gives you — there is no threading model in the language, only shared memory and the atomic prefixes you choose.</p>
@@ -253,16 +255,18 @@ int main(void) {
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

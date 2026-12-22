@@ -8,24 +8,26 @@
 <meta property="og:title" content="Ruby · Polyglotarium">
 <meta property="og:description" content="Ruby reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">17 sections · <code>references/languages/ruby.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ruby.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet <code>sig</code> blocks</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>CRuby: source is parsed (Prism since 3.4) into YARV bytecode and interpreted; YJIT compiles hot bytecode to native code and is on by default since 3.3; JRuby and TruffleRuby are alternative runtimes</p></strong></div><div class="poster-cell"><span>Current release</span><strong><p>Ruby 3.5 is the current stable series (the feature release each December); patch releases (<code>3.5.1</code>, ...) follow through the year — check ruby-lang.org for the exact version</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>RubyGems + Bundler (<code>Gemfile</code>, <code>Gemfile.lock</code>, <code>*.gemspec</code>); <code>bundle install</code>, <code>gem build</code>, <code>gem push</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Minitest (stdlib) or RSpec; <code>bin/rails test</code>, <code>bundle exec rspec</code>; <code>simplecov</code> for coverage</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>RuboCop with <code>rubocop-rails</code> and <code>rubocop-performance</code>, or the <code>standard</code> gem (RuboCop with opinions baked in)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>rubocop -a</code> for the Layout cops, <code>standardrb --fix</code>, or <code>stree write</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>the <code>debug</code> gem, a default gem since 3.1: <code>binding.break</code>, <code>rdbg</code>, attach with <code>rdbg -A</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>stackprof</code> (CPU, flamegraphs), <code>Vernier</code> (sampling, thread-aware), <code>memory_profiler</code>, <code>rack-mini-profiler</code> plus <code>bullet</code> in Rails</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>One feature release each December; two stable branches get security fixes; Rails follows with its own minor releases roughly twice a year</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Rails web applications, Sidekiq background processing, internal tooling, DevOps and provisioning scripts, static site generators (Jekyll), Chef/Homebrew-style CLIs</p></strong></div><div class="poster-cell"><span>Interop</span><strong><p>Fiddle and the C extension API for C, <code>ffi</code> for a friendlier binding, <code>rutie</code>/<code>magnus</code> for Rust, <code>jruby</code> for the JVM ecosystem</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet <code>sig</code> blocks</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>CRuby: source is parsed (Prism since 3.4) into YARV bytecode and interpreted; YJIT compiles hot bytecode to native code and is on by default since 3.3; JRuby and TruffleRuby are alternative runtimes</p></strong></div><div class="poster-cell"><span>Current release</span><strong><p>Ruby 3.5 is the current stable series (the feature release each December); patch releases (<code>3.5.1</code>, ...) follow through the year — check ruby-lang.org for the exact version</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>RubyGems + Bundler (<code>Gemfile</code>, <code>Gemfile.lock</code>, <code>*.gemspec</code>); <code>bundle install</code>, <code>gem build</code>, <code>gem push</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Minitest (stdlib) or RSpec; <code>bin/rails test</code>, <code>bundle exec rspec</code>; <code>simplecov</code> for coverage</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>RuboCop with <code>rubocop-rails</code> and <code>rubocop-performance</code>, or the <code>standard</code> gem (RuboCop with opinions baked in)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>rubocop -a</code> for the Layout cops, <code>standardrb --fix</code>, or <code>stree write</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>the <code>debug</code> gem, a default gem since 3.1: <code>binding.break</code>, <code>rdbg</code>, attach with <code>rdbg -A</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>stackprof</code> (CPU, flamegraphs), <code>Vernier</code> (sampling, thread-aware), <code>memory_profiler</code>, <code>rack-mini-profiler</code> plus <code>bullet</code> in Rails</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>One feature release each December; two stable branches get security fixes; Rails follows with its own minor releases roughly twice a year</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Rails web applications, Sidekiq background processing, internal tooling, DevOps and provisioning scripts, static site generators (Jekyll), Chef/Homebrew-style CLIs</p></strong></div><div class="poster-cell"><span>Interop</span><strong><p>Fiddle and the C extension API for C, <code>ffi</code> for a friendlier binding, <code>rutie</code>/<code>magnus</code> for Rust, <code>jruby</code> for the JVM ecosystem</p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Ruby is dynamically typed and completely object-oriented: every value is an object, every class is open, and method lookup happens at call time. <code>nil</code> is an object, <code>1.upto(3)</code> is a method call, and <code>class Foo; end</code> reopens <code>Foo</code> rather than declaring it. A misspelled method is a <code>NoMethodError</code> in production, not a compile error — which is why the test suite carries the weight a compiler carries elsewhere.</p>
@@ -376,16 +378,18 @@ bin/rails db:test:prepare test</code></pre>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

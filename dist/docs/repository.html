@@ -8,24 +8,26 @@
 <meta property="og:title" content="The repository · Polyglotarium">
 <meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/" class="on">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/" class="on" aria-current="page">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
 </section>
 <section class="wrap block doc-body"><h1>Polyglotarium</h1>
 <p>A reference library for people who write and fix software. Sixty language references, fourteen playbooks, ninety-one defect rules, and the tooling that checks them. It ships twice: as a static site, and as an agent skill called <strong>Coding Master</strong>.</p>
-<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Site version:</strong> 8.0.0 · <strong>Skill version:</strong> 2.3.0 · <strong>Licence:</strong> MIT</li></ul>
+<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Site version:</strong> 8.1.0 · <strong>Skill version:</strong> 2.3.0 · <strong>Licence:</strong> MIT</li></ul>
 <hr>
 <h2 id="what-is-in-here">What is in here</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Path</th><th>Count</th><th>What it is</th></tr></thead><tbody><tr><td><code>skills/coding-master/references/languages/</code></td><td>60 + one combined file</td><td>One reference per language, each with the same parts in the same order</td></tr><tr><td><code>skills/coding-master/references/core/</code></td><td>14</td><td>Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, secrets, review, archives, cloning, porting, build systems, error decoding, APK analysis</td></tr><tr><td><code>skills/coding-master/language/sutra/</code></td><td>91 rules</td><td>Sutra, a small declarative language for defects: condition, severity, message, fix</td></tr><tr><td><code>skills/coding-master/scripts/py/</code></td><td>8</td><td><code>cm_apk</code>, <code>sutra</code>, <code>cm_scan</code>, <code>cm_triage</code>, <code>cm_unpack</code>, <code>cm_bundle</code>, the <code>cm</code> wrapper and the MCP server — standard library only</td></tr><tr><td><code>skills/coding-master/tools/rust/</code></td><td>4 binaries</td><td><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code> — no external crates</td></tr><tr><td><code>skills/coding-master/evals/</code></td><td>10</td><td>Worked prompts, each stating what a good answer must contain</td></tr><tr><td><code>tools/build_site.py</code></td><td>1</td><td>Renders the pack into <code>dist/</code></td></tr><tr><td><code>tools/site.css</code></td><td>1</td><td>The whole stylesheet, by hand — no framework, no webfont, no build step</td></tr></tbody></table></div>
@@ -51,7 +53,7 @@ python3 -m polyglotarium.cli tools
 python3 -m polyglotarium.cli mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py</code></pre>
 <p><code>POLY_BASE_URL</code>, <code>POLY_API_KEY</code> and <code>POLY_MODEL</code> point it at any OpenAI-shaped endpoint; nothing is written to a file. <code>docs/agent.md</code> has the design, the <a href="trust-model.html">trust model</a> has the security boundaries, and the <a href="independent-design-notes.html">independent design notes</a> record what was researched and rejected.</p>
 <h2 id="what-the-site-does">What the site does</h2>
-<ul><li><strong>Search</strong> — <code>⌘K</code>, <code>Ctrl+K</code> or <code>/</code> anywhere. Scoped prefixes: <code>lang:rust</code>, <code>pb:security</code>, <code>rule:credential</code>, <code>tool:scan</code>, <code>doc:install</code>. Focus stays inside the panel while it is open and returns to the opener when it closes.</li><li><strong>Problem router</strong> — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.</li><li><strong>Copy buttons</strong> on every command block.</li><li><strong>Agent rules exporter</strong> — pick a stack at <code>agent-rules.html</code> and download an <code>AGENTS.md</code>.</li><li><strong>Installable and offline</strong> — manifest, service worker, print stylesheet. Visible keyboard focus, touch-sized controls, reduced-motion support and responsive layouts throughout.</li><li><strong>Before and after</strong> — twelve defects with the code that causes each one and the code that removes it, at <code>sutra/diffs.html</code>.</li><li><strong>Playground</strong> — run any rule against your own code in the browser, at <code>playground/</code>. No server, no upload.</li><li><strong>MCP server</strong> — <code>cm_mcp.py</code> exposes the references, the scanner and the rule engine to a coding agent over stdio.</li></ul>
+<ul><li><strong>Full-text search</strong> — <code>⌘K</code>, <code>Ctrl+K</code> or <code>/</code> anywhere. Searches section-level document text, headings, tags and technical identifiers, with weighted lexical ranking and contextual excerpts. Scoped prefixes: <code>lang:rust</code>, <code>pb:security</code>, <code>rule:credential</code>, <code>tool:scan</code>, <code>doc:install</code>, <code>eval:</code>. Results open their source section. Search runs locally against a prebuilt static JSON index; no query is uploaded and no paid search or AI service is used. This is lexical retrieval, not semantic or generative AI search.</li><li><strong>Problem router</strong> — paste an error or a task on the home page and it names the playbook and the language to open. Client-side; nothing is uploaded.</li><li><strong>Copy buttons</strong> on every command block.</li><li><strong>Agent rules exporter</strong> — pick a stack at <code>agent-rules.html</code> and download an <code>AGENTS.md</code>.</li><li><strong>Installable and offline</strong> — manifest, service worker, print stylesheet. Visible keyboard focus, touch-sized controls, reduced-motion support, responsive layouts, light/dark themes and restrained interaction/scroll animations throughout.</li><li><strong>Before and after</strong> — twelve defects with the code that causes each one and the code that removes it, at <code>sutra/diffs.html</code>.</li><li><strong>Playground</strong> — run any rule against your own code in the browser, at <code>playground/</code>. No server, no upload.</li><li><strong>MCP server</strong> — <code>cm_mcp.py</code> exposes the references, the scanner and the rule engine to a coding agent over stdio.</li></ul>
 <h2 id="use-it">Use it</h2>
 <pre><code>git clone https://github.com/galeoindus/polyglotarium.git
 cp -r polyglotarium/skills/coding-master ~/.your-agent/skills/</code></pre>
@@ -71,16 +73,18 @@ python3 tools/check.py          # everything: tests, audit, build, QA, rules, sc
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>

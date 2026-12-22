@@ -8,24 +8,26 @@
 <meta property="og:title" content="ActionScript · Polyglotarium">
 <meta property="og:description" content="ActionScript reference: toolchain, idioms, top defects, debugging and a review checklist.">
 <meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#4c49b7">
 </head>
-<body>
+<body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
+<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="../">
-      <img src="../assets/mark.svg" alt="" width="24" height="24">
-      <span>Polyglotarium<em>The coding knowledge library</em></span>
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/" class="on" aria-current="page">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
-      <button class="search-open" type="button" aria-label="Search and commands" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">Search<kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" aria-pressed="false">Theme</button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
     </div>
   </div>
 </header>
@@ -36,7 +38,7 @@
   <p class="muted" style="font-size:14px">18 sections · <code>references/languages/actionscript.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/actionscript.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Class-based, single-inheritance OO on an ECMAScript dialect; static types with opt-out (<code>*</code>, <code>dynamic</code> classes) and no generics except <code>Vector.&lt;T&gt;</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>AVM2 (ActionScript Virtual Machine 2) inside Flash Player or Adobe AIR; AS1/AS2 ran on AVM1 and is a different language</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Apache Flex SDK <code>mxmlc</code>/<code>compc</code> driven by Ant, Maven Flexmojos, or <code>asconfigc</code>; Apache Royale compiles AS3 to JavaScript</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>FlexUnit 4, run headless through its Ant task, from Flash Builder, or via <code>org.flexunit.listeners.CIListener</code> in a <code>flexunit</code> runner SWF</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No maintained linter — compiler <code>-strict</code> plus <code>-show-actionscript-warnings</code>; FlexPMD exists but is abandoned</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Flex Formatter (Eclipse plugin); otherwise convention only</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Flash Builder / FDT / IntelliJ with the debug Flash Player, <code>fdb</code> on the command line, <code>trace()</code> into <code>flashlog.txt</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Flash Builder profiler and Adobe Scout; <code>flash.sampler</code> for in-app sampling</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Flash Player is frozen: end of life 31 December 2020, content blocked from 12 January 2021, last build 32.0.0.465. AIR continues under HARMAN, which took it over in 2019 — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Maintenance only: enterprise Flex dashboards, SCORM e-learning packages, kiosk and digital-signage apps, AIR desktop tools, and game UIs that shipped before 2021</p></strong></div><div class="poster-cell"><span>Memory model</span><strong><p>AVM2 deferred reference counting plus mark-and-sweep; an object survives while anything strong points at it — a listener on a long-lived dispatcher, a running <code>Timer</code>, or a spot on the display list all count as roots</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p>Single-threaded frame-driven event loop. <code>ENTER_FRAME</code>, <code>Timer</code> and network callbacks all run on the render thread; ActionScript Workers (Flash Player 11.4, AIR 3.4) are the only real threads and communicate by message, not shared objects</p></strong></div><div class="poster-cell"><span>Language versions</span><strong><p>AS1 (Flash 5, 2000), AS2 (Flash MX 2004), AS3 (Flash Player 9, 2006, AVM2). Only AS3 is worth maintaining</p></strong></div><div class="poster-cell"><span>Editor / IDE</span><strong><p>Flash Builder, FDT, IntelliJ IDEA Ultimate, and VS Code with an AS3 extension; Apache Royale uses VS Code with <code>asconfigc</code></p></strong></div><div class="poster-cell"><span>Package registry</span><strong><p>No public registry — SWC libraries, ANE native extensions, and vendored source under <code>libs/</code></p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Class-based, single-inheritance OO on an ECMAScript dialect; static types with opt-out (<code>*</code>, <code>dynamic</code> classes) and no generics except <code>Vector.&lt;T&gt;</code></p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>AVM2 (ActionScript Virtual Machine 2) inside Flash Player or Adobe AIR; AS1/AS2 ran on AVM1 and is a different language</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Apache Flex SDK <code>mxmlc</code>/<code>compc</code> driven by Ant, Maven Flexmojos, or <code>asconfigc</code>; Apache Royale compiles AS3 to JavaScript</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>FlexUnit 4, run headless through its Ant task, from Flash Builder, or via <code>org.flexunit.listeners.CIListener</code> in a <code>flexunit</code> runner SWF</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>No maintained linter — compiler <code>-strict</code> plus <code>-show-actionscript-warnings</code>; FlexPMD exists but is abandoned</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>Flex Formatter (Eclipse plugin); otherwise convention only</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>Flash Builder / FDT / IntelliJ with the debug Flash Player, <code>fdb</code> on the command line, <code>trace()</code> into <code>flashlog.txt</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Flash Builder profiler and Adobe Scout; <code>flash.sampler</code> for in-app sampling</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Flash Player is frozen: end of life 31 December 2020, content blocked from 12 January 2021, last build 32.0.0.465. AIR continues under HARMAN, which took it over in 2019 — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Maintenance only: enterprise Flex dashboards, SCORM e-learning packages, kiosk and digital-signage apps, AIR desktop tools, and game UIs that shipped before 2021</p></strong></div><div class="poster-cell"><span>Memory model</span><strong><p>AVM2 deferred reference counting plus mark-and-sweep; an object survives while anything strong points at it — a listener on a long-lived dispatcher, a running <code>Timer</code>, or a spot on the display list all count as roots</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p>Single-threaded frame-driven event loop. <code>ENTER_FRAME</code>, <code>Timer</code> and network callbacks all run on the render thread; ActionScript Workers (Flash Player 11.4, AIR 3.4) are the only real threads and communicate by message, not shared objects</p></strong></div><div class="poster-cell"><span>Language versions</span><strong><p>AS1 (Flash 5, 2000), AS2 (Flash MX 2004), AS3 (Flash Player 9, 2006, AVM2). Only AS3 is worth maintaining</p></strong></div><div class="poster-cell"><span>Editor / IDE</span><strong><p>Flash Builder, FDT, IntelliJ IDEA Ultimate, and VS Code with an AS3 extension; Apache Royale uses VS Code with <code>asconfigc</code></p></strong></div><div class="poster-cell"><span>Package registry</span><strong><p>No public registry — SWC libraries, ANE native extensions, and vendored source under <code>libs/</code></p></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>ActionScript 3 is statically typed and class-based, but the type system has escape hatches that change the failure mode rather than the speed: a <code>*</code>-typed variable, a <code>dynamic</code> class, or an <code>as</code> cast that yields <code>null</code> turns a compile error into a runtime <code>TypeError</code> on a line far from the cause. The compiler is a whole-program optimiser, so a missing class is a link-time error — but a wrong type at a <code>*</code> boundary is nobody&#x27;s error until it runs.</p>
@@ -273,16 +275,18 @@ tail -f ~/.macromedia/Flash_Player/Logs/flashlog.txt
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>Polyglotarium</strong> — The coding knowledge library. Version 8.0.0. Written and checked by hand; source in <a href="https://github.com/galeoindus/polyglotarium">the repository</a>.</p>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a></p>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.1.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
-    <h2 id="paletteTitle" class="sr-only">Search Polyglotarium</h2>
-    <input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Search, or type lang:rust · pb:security · rule:credential · tool:scan" autocomplete="off" spellcheck="false">
-    <div class="palette-hint">↑↓ to move · Enter to open · Esc to close</div>
-    <ul id="searchResults" class="palette-results" aria-live="polite"></ul>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
 <script src="../assets/app.js" defer></script>
