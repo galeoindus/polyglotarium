@@ -191,7 +191,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="{root}/assets/style.css">
+<link rel="stylesheet" href="{root}/assets/style.css?v={VERSION}">
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
 <link rel="manifest" href="{root}/manifest.webmanifest">
@@ -230,7 +230,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
-<script src="{root}/assets/app.js" defer></script>
+<script src="{root}/assets/app.js?v={VERSION}" defer></script>
 </body>
 </html>
 """
@@ -433,20 +433,6 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
         <span class="search-symbol" aria-hidden="true">⌕</span><span class="hero-search-copy"><strong>Search the knowledge base</strong><small>Languages, rules, playbooks, tools and docs</small></span><kbd>Ctrl K</kbd>
       </button>
       <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Your text stays in your browser</div>
-    </div>
-    <div class="hero-visual" aria-label="Illustration of a software reference workspace">
-      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-      <div class="visual-window">
-        <div class="visual-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>polyglotarium / workspace</span><span class="live-dot">LOCAL</span></div>
-        <div class="visual-window-body">
-          <div class="visual-label">QUERY ROUTED</div>
-          <div class="visual-query">Why is this Rust borrow rejected?</div>
-          <div class="visual-route"><span class="route-icon">01</span><div><b>Language reference</b><small>Rust · Ownership and borrowing</small></div><span class="route-state">MATCH</span></div>
-          <div class="visual-route"><span class="route-icon teal">02</span><div><b>Debugging playbook</b><small>Trace the conflicting borrow</small></div><span class="route-state">OPEN</span></div>
-          <div class="visual-code"><div><i></i><i></i><i></i><span>example.rs</span></div><code><em>let</em> value = <b>String</b>::from(<strong>"hello"</strong>);<br><em>let</em> view = &amp;value;<br><em>println!</em>("{{view}}");</code></div>
-          <div class="visual-foot"><span>3 relevant sections</span><span>Source-linked <b>↗</b></span></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1056,7 +1042,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v7';
+const CACHE = 'polyglotarium-' + '8.2.0';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 

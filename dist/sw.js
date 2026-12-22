@@ -1,5 +1,5 @@
 /* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-v7';
+const CACHE = 'polyglotarium-' + '8.2.0';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 

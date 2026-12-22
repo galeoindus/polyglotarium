@@ -147,9 +147,9 @@ The dispositions are engineering judgments about the flagged source, not a claim
 
 ## `tools` — 188 findings
 
-- `03675f4e0212ae21` — **med / open_without_encoding** — `build_site.py:1081` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `cdf82670514070ec` — **med / open_without_encoding** — `build_site.py:1096` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `549dd1959428483c` — **low / debug_output_left** — `build_site.py:1224` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `0cb67dc720c1f7a2` — **med / open_without_encoding** — `build_site.py:1067` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `9c2445a547451463` — **med / open_without_encoding** — `build_site.py:1082` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `9065908a48851462` — **low / debug_output_left** — `build_site.py:1210` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
 - `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
 - `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
 - `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`

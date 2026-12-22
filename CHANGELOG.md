@@ -1,5 +1,34 @@
 # Changelog
 
+## 8.2.1 — 2026-12-22
+
+The 8.2.0 fixes did not reach the browser, and two more rules still read as
+underlines. Both are dealt with here.
+
+### Why the last fix did not show up
+
+- `style.css` was requested without a version in the URL, and the service worker
+  serves assets cache-first. A browser that had loaded the site before kept the
+  old stylesheet, so the underlines and the floating card were still there. The
+  stylesheet and script are now requested as `style.css?v=<version>` and
+  `app.js?v=<version>`, and the service worker cache name moves with the
+  release, so an old copy cannot be served again.
+
+### Underlines
+
+- Prose links no longer carry a text underline; they use colour and a hairline
+  that is part of the link, not a rule under the words.
+- The poster grid drew a rule under every row of text. Removed; the cells are
+  separated by spacing inside one bordered card.
+- Module headings no longer draw a rule underneath.
+
+### Floating hero
+
+- Removed the decorative hero illustration entirely — the mock workspace window,
+  the two rings behind it and the badges around it. The hero is now a single
+  column of text, and nothing on the page is positioned to float over content.
+
+
 ## 8.2.0 — 2026-12-22
 
 A correction release. Five interface faults introduced in 8.1.0 are fixed, and
