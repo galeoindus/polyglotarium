@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../assets/style.css?v=8.6.0">
+<link rel="stylesheet" href="../assets/style.css?v=8.6.1">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -41,7 +41,7 @@
   <h1>The repository</h1>
 </section>
 <section class="wrap block doc-body"><p>A reference library for people who write and fix software. Sixty language references, fourteen playbooks, ninety-one defect rules, and the tooling that checks them. It ships twice: as a static site, and as an agent skill called <strong>Coding Master</strong>.</p>
-<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Site version:</strong> 8.6.0 · <strong>Skill version:</strong> 2.3.0 · <strong>Licence:</strong> MIT</li><li><strong>Visual system:</strong> <code>docs/design-system-8.6.0.md</code> · <strong>Screenshots:</strong> <code>design-previews/</code></li></ul>
+<ul><li><strong>Read it:</strong> <a href="https://polyglotarium.pages.dev" rel="nofollow noopener">https://polyglotarium.pages.dev</a></li><li><strong>Use it as a skill:</strong> copy <code>skills/coding-master/</code> into your agent&#x27;s skills folder</li><li><strong>Site version:</strong> 8.6.1 · <strong>Skill version:</strong> 2.3.0 · <strong>Licence:</strong> MIT</li><li><strong>Visual system:</strong> <code>docs/design-system-8.6.0.md</code> · <strong>Screenshots:</strong> <code>design-previews/</code></li></ul>
 <hr>
 <h2 id="what-is-in-here">What is in here</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Path</th><th>Count</th><th>What it is</th></tr></thead><tbody><tr><td><code>skills/coding-master/references/languages/</code></td><td>60 + one combined file</td><td>One reference per language, each with the same parts in the same order</td></tr><tr><td><code>skills/coding-master/references/core/</code></td><td>14</td><td>Playbooks: debugging, defect taxonomy, static analysis, testing, profiling, concurrency, secrets, review, archives, cloning, porting, build systems, error decoding, APK analysis</td></tr><tr><td><code>skills/coding-master/language/sutra/</code></td><td>91 rules</td><td>Sutra, a small declarative language for defects: condition, severity, message, fix</td></tr><tr><td><code>skills/coding-master/scripts/py/</code></td><td>8</td><td><code>cm_apk</code>, <code>sutra</code>, <code>cm_scan</code>, <code>cm_triage</code>, <code>cm_unpack</code>, <code>cm_bundle</code>, the <code>cm</code> wrapper and the MCP server — standard library only</td></tr><tr><td><code>skills/coding-master/tools/rust/</code></td><td>4 binaries</td><td><code>cm-scan</code>, <code>cm-triage</code>, <code>cm-map</code>, <code>sutra-check</code> — no external crates</td></tr><tr><td><code>skills/coding-master/evals/</code></td><td>10</td><td>Worked prompts, each stating what a good answer must contain</td></tr><tr><td><code>tools/build_site.py</code></td><td>1</td><td>Renders the pack into <code>dist/</code></td></tr><tr><td><code>tools/site.css</code></td><td>1</td><td>The whole stylesheet, by hand — no framework, no webfont, no build step</td></tr></tbody></table></div>
@@ -76,7 +76,7 @@ python3 tools/check.py          # everything: tests, audit, build, QA, rules, sc
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.6.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.6.1</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
     <p class="foot-links"><a href="../languages/">Languages</a><a href="../frameworks/">Frameworks</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../doom/">Doom</a><a href="../evals/">Evals</a><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="https://github.com/galeoindus/polyglotarium">Source</a></p>
   </div>
 </footer>
@@ -91,6 +91,6 @@ python3 tools/check.py          # everything: tests, audit, build, QA, rules, sc
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
-<script src="../assets/app.js?v=8.6.0" defer></script>
+<script src="../assets/app.js?v=8.6.1" defer></script>
 </body>
 </html>

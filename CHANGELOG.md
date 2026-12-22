@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.6.1 — 2026-12-22
+
+Layout corrections after a browser audit at 360, 768, 1024, 1440 and 1920.
+
+- The page uses wide screens instead of staying at a 1380px column: the shell is 1560px, 1720px above 1700px, with its own type and spacing scale, so home cards grow from 333px to 415px and the language and playbook grids widen with them.
+- The article measure grows from 76ch to 86ch (92ch above 1700px) and the article plus contents column is centred at 1340–1400px, so reference text fills its column.
+- The hero preview card fills its row between 701px and 980px; it used to stop at 680px and leave a quarter of the screen empty beside it.
+- Removed the small bar that sat before the eyebrow text.
+- Doom: the conversation pane scrolls (the shell is bounded, not only minimum-sized), the Passages panel is a drawer below 980px instead of being removed, citations are grouped per answer, the view follows the finished answer, the index failure is reported as a failure, and the Hindi query bridge matches whole words.
+- Accessibility: the phone navigation wraps instead of hiding five destinations, the skip link moves focus, the search palette is a real combobox with the page behind it inert, focus stays visible, and light-theme text, buttons and fields meet WCAG AA.
+- Delivery: canonical and share tags on every page, a sitemap generated from the files written, a noindex 404, a service worker that precaches, awaits its writes and times out on a hung navigation.
+- Language references corrected against primary sources (Ruby 4.0, Kotlin 2.5, PostgreSQL 19, PHP 8.6, PowerShell 7.6, .NET 8/9 support ends, Erlang OTP 29, gforth 1.0, Groovy 6.0.1, Ballerina 2201.14, C++26 status, and others), with section order now enforced by the audit script.
+
 ## 8.6.0 — Visual system reconstruction
 
 - Rebuilt the site-wide visual system with a modern dark-first palette, optional light theme, measured spacing tokens, responsive layout grids and consistent surface hierarchy.

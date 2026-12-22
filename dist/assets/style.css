@@ -471,7 +471,9 @@ button.source-chip:hover { border-color:var(--accent); color:var(--accent); }
   .site-nav a { flex:none; }
   .hero { padding-top:54px; }
   .hero-layout { grid-template-columns:minmax(0,1fr); gap:34px; }
-  .hero-visual { width:min(100%,680px); }
+  /* The hero card fills the row it is given: at 701-980px it used to stop at
+     680px and leave a quarter of the screen empty beside it. */
+  .hero-visual { width:100%; }
   .stats-band { margin-top:28px; }
   .lang-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .two-col { grid-template-columns:minmax(0,1fr) 215px; gap:28px; }

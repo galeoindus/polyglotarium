@@ -7,7 +7,7 @@ checks them. It ships twice: as a static site, and as an agent skill called
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Site version:** 8.6.0 · **Skill version:** 2.3.0 · **Licence:** MIT
+- **Site version:** 8.6.1 · **Skill version:** 2.3.0 · **Licence:** MIT
 - **Visual system:** `docs/design-system-8.6.0.md` · **Screenshots:** `design-previews/`
 
 ---
