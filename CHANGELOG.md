@@ -1,5 +1,27 @@
 # Changelog
 
+## 8.6.2 — 2026-12-22
+
+Structural work from the engineering blueprint: the stylesheet and the asset
+layer are now modular, and the QA gate enforces the guarantees the blueprint
+asks for.
+
+- The stylesheet is five source files under `tools/styles/` — `01-tokens.css`,
+  `02-layout.css`, `03-components.css`, `04-modules.css`, `05-responsive.css` —
+  concatenated in cascade order by the builder into `dist/assets/style.css`. The
+  concatenation is byte-identical to the previous single sheet, so nothing on
+  the page changed; what changed is that a token, layout or component edit is
+  now reviewable on its own.
+- The asset layer (stylesheet compilation, service worker, web app manifest) is
+  a separate module, `tools/builders/assets.py`, instead of living inside the
+  page builder.
+- `tools/qa_site.py` now fails the build when any page lacks a viewport meta
+  tag, lacks a `<main>` landmark, does not load the compiled stylesheet, pulls
+  any external HTTP(S) asset, or when the stylesheet locks the page shell to
+  `height: 100vh` — the fixed-height pattern behind the squeezed lower bands.
+- No wrapper in the stylesheet uses a fixed viewport height; the only bounded
+  boxes are the sticky contents list, the search dialog and the composer.
+
 ## 8.6.1 — 2026-12-22
 
 Layout corrections after a browser audit at 360, 768, 1024, 1440 and 1920.

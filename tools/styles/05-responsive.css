@@ -1,0 +1,56 @@
+/* QA-compatible explicit tablet navigation and compact extract panel rules. */
+@media (max-width:850px){.site-nav{display:flex;max-width:100%;overflow-x:auto;visibility:visible;}}
+@media (max-width:560px){.doom-extract{padding:14px;}}
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.doc-body { width:100%; min-width:0; }
+.table-wrap { display:block; width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; }
+.doc-body .table-wrap table { width:max-content; min-width:720px; max-width:none; }
+
+/* On phones every destination must be visible: the nav wraps into rows
+   instead of scrolling sideways with half the links off-screen. */
+@media (max-width:700px) {
+  .site-nav { flex-wrap:wrap; overflow-x:visible; row-gap:2px; }
+  .site-nav a { flex:0 0 auto; }
+}
+
+
+/* Wide desktop: the page uses the screen instead of staying at phone scale.
+   Cards keep their four-across rhythm but each one grows with the shell. */
+@media (min-width:1500px) {
+  .wrap { width: min(var(--shell), calc(100% - 80px)); }
+  .hero { padding-top: 84px; }
+  .hero-layout { gap: 68px; }
+  .hero h1 { max-width: 13ch; }
+  .hero .lede { font-size: 1.16rem; }
+  .feature-grid { gap: 18px; }
+  .feature-card { min-height: 268px; padding: 26px; }
+  .feature-card h3 { font-size: 17px; }
+  .feature-card p { font-size: 12.5px; }
+  .lang-grid { gap: 13px; }
+  .lang-card { padding: 15px 17px; }
+  .doc-grid { gap: 16px; }
+  .stats-band { padding: 20px 12px; }
+  .stat { padding: 10px 30px; }
+}
+
+@media (min-width:1500px) {
+  :root { --measure: 86ch; }
+  /* The article and its contents column stay a readable block, centred in the
+     wider shell, instead of leaving a dead strip down the right of the page. */
+  .two-col { grid-template-columns: minmax(0, 1fr) 260px; gap: 44px; max-width: 1340px; margin-inline: auto; }
+  .doc-body p, .doc-body li { font-size: 15px; }
+  .doc-body h2 { font-size: 1.75rem; }
+}
+
+@media (min-width:1700px) {
+  :root { --shell: 1720px; --measure: 92ch; }
+  .two-col { max-width: 1400px; }
+  .doc-body p, .doc-body li { font-size: 15.5px; line-height: 1.85; }
+  .doc-body h2 { font-size: 1.85rem; }
+  body { font-size: 16px; }
+  .block { padding-top: 84px; }
+  .feature-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .feature-card { min-height: 280px; padding: 28px; }
+  .doc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .closing-panel { padding: 42px; }
+}

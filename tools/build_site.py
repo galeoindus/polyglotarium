@@ -1612,94 +1612,9 @@ def page_404() -> str:
 
 
 # ------------------------------------------------------------------- assets
-
-CSS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"))
-
-JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
-
-
-SERVICE_WORKER = """/* Polyglotarium service worker: precached shell, network-first pages,
-   stale-while-revalidate for the stylesheet, script and search index. */
-const CACHE = 'polyglotarium-__CACHE_VERSION__';
-const PRECACHE = [
-  '/',
-  '/404.html',
-  '/assets/style.css?v=__CACHE_VERSION__',
-  '/assets/app.js?v=__CACHE_VERSION__',
-  '/assets/mark.svg',
-  '/manifest.webmanifest'
-];
-const NAV_TIMEOUT = 4000;
-
-self.addEventListener('install', function (event) {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(function (c) { return c.addAll(PRECACHE); })
-      .catch(function () { /* a missing precache entry must not block install */ })
-      .then(function () { return self.skipWaiting(); })
-  );
-});
-
-self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
-  );
-});
-
-function put(req, res) {
-  // Cache writes are tied to the request lifetime, or the worker can be
-  // stopped before the write commits.
-  if (!res || !res.ok) return;
-  const copy = res.clone();
-  caches.open(CACHE).then(function (c) { return c.put(req, copy); });
-}
-
-self.addEventListener('fetch', function (event) {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-
-  if (req.mode === 'navigate') {
-    // Network first, but never wait longer than NAV_TIMEOUT for it: a captive
-    // portal or a weak link must not leave the reader on a blank page.
-    event.respondWith(new Promise(function (resolve) {
-      let settled = false;
-      const fallback = function () {
-        if (settled) return;
-        settled = true;
-        caches.match(req).then(function (hit) {
-          return hit || caches.match('/404.html') || caches.match('/');
-        }).then(resolve);
-      };
-      const timer = setTimeout(fallback, NAV_TIMEOUT);
-      fetch(req).then(function (res) {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        put(req, res);
-        resolve(res);
-      }).catch(function () { clearTimeout(timer); fallback(); });
-    }));
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then(function (hit) {
-      const network = fetch(req).then(function (res) {
-        put(req, res);
-        return res;
-      });
-      // Stale-while-revalidate: return the cached copy at once and refresh it.
-      return hit || network;
-    })
-  );
-});
-"""
-
-MARK = read_text(os.path.join(ROOT, "assets", "mark.svg"))
+# The stylesheet layers, client script, service worker and manifest live in
+# tools/builders/assets.py; the page templates stay in this module.
+from builders.assets import CSS, JS, MARK, SERVICE_WORKER, manifest as web_manifest  # noqa: E402
 
 
 def main() -> None:
@@ -1785,23 +1700,7 @@ def main() -> None:
         src = os.path.join(ROOT, "assets", icon)
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(OUT, "assets", icon))
-    write("manifest.webmanifest", json.dumps({
-        "name": "Polyglotarium",
-        "short_name": "Polyglotarium",
-        "description": "A practical coding reference: language guides, engineering playbooks, defect rules and developer tools.",
-        "id": "/",
-        "start_url": "/",
-        "scope": "/",
-        "display": "standalone",
-        "background_color": "#070b14",
-        "theme_color": "#070b14",
-        "icons": [
-            {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-            {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml"},
-        ],
-    }, indent=2))
+    write("manifest.webmanifest", json.dumps(web_manifest(), indent=2))
     write("sw.js", SERVICE_WORKER.replace("__CACHE_VERSION__", VERSION))
 
     # Build a deterministic section-level full-text index from approved sources.

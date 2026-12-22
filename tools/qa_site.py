@@ -213,10 +213,47 @@ else:
     except (OSError, UnicodeError, json.JSONDecodeError, AttributeError) as exc:
         errors.append(f"search index is invalid: {exc}")
 
+# Zero-dependency, viewport and layout guards. The site must ship with no
+# external asset, no page without a viewport meta tag or a main landmark, and no
+# stylesheet rule that locks the page shell to a fixed viewport height (that is
+# what squeezes the lower bands on a short desktop screen).
+ASSET_TAGS = ("script", "img", "source", "iframe", "video", "audio")
+LINK_ASSET_RELS = {"stylesheet", "icon", "shortcut icon", "apple-touch-icon", "manifest",
+                   "preload", "prefetch", "modulepreload"}
+TAG_RE = re.compile(r"<(link|script|img|source|iframe|video|audio)\b([^>]*)>", re.I)
+ATTR_RE = re.compile(r"""([a-zA-Z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+for file in html_files:
+    try:
+        text = file.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        continue
+    rel_name = file.relative_to(DIST)
+    if not re.search(r'<meta[^>]+name="viewport"[^>]*content="[^"]*width=device-width', text, re.I):
+        errors.append(f"{rel_name}: missing or incomplete viewport meta tag")
+    if "<main" not in text or "</main>" not in text:
+        errors.append(f"{rel_name}: missing <main> landmark")
+    if 'assets/style.css' not in text:
+        errors.append(f"{rel_name}: does not load the compiled stylesheet")
+    for tag, attrs in TAG_RE.findall(text):
+        values = {k.lower(): (a or b) for k, a, b in ATTR_RE.findall(attrs)}
+        if tag.lower() == "link":
+            rel = (values.get("rel") or "").lower().strip()
+            if rel not in LINK_ASSET_RELS:
+                continue
+            target = values.get("href") or ""
+        else:
+            target = values.get("src") or ""
+        if target.startswith("http://") or target.startswith("https://"):
+            errors.append(f"{rel_name}: external asset dependency {target}")
+
+if re.search(r"(?m)^\s*(?:html|body|\.shell|\.site-main|main|#main)\s*\{[^}]*\bheight\s*:\s*100vh", css):
+    errors.append("CSS locks the page shell to height:100vh, which squeezes lower sections on short screens")
+
 print(f"HTML pages inspected: {len(html_files)}")
 print("Checks: document metadata, landmarks, accessible names, focus, headings, local links and section fragments")
 print("Search index: schema, unique IDs, local destinations and section anchors")
-print("CSS checks: visible focus, reduced motion, mobile nav availability, theme text contrast (4.5:1)")
+print("CSS checks: visible focus, reduced motion, mobile nav availability, theme text contrast (4.5:1), no fixed viewport height")
+print("Delivery checks: viewport meta, main landmark, compiled stylesheet, zero external assets")
 if errors:
     for error in errors[:120]: print("FAIL:", error)
     if len(errors) > 120: print(f"... and {len(errors)-120} more")

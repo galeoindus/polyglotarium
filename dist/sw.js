@@ -1,11 +1,11 @@
 /* Polyglotarium service worker: precached shell, network-first pages,
    stale-while-revalidate for the stylesheet, script and search index. */
-const CACHE = 'polyglotarium-8.6.1';
+const CACHE = 'polyglotarium-8.6.2';
 const PRECACHE = [
   '/',
   '/404.html',
-  '/assets/style.css?v=8.6.1',
-  '/assets/app.js?v=8.6.1',
+  '/assets/style.css?v=8.6.2',
+  '/assets/app.js?v=8.6.2',
   '/assets/mark.svg',
   '/manifest.webmanifest'
 ];

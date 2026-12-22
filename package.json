@@ -1,8 +1,8 @@
 {
   "name": "coding-master",
   "private": true,
-  "version": "8.6.1",
-  "description": "Polyglotarium 8.6.1: reconstructed modern engineering knowledge interface, local Doom retrieval assistant, 60 language references, 14 engineering playbooks and 91 Sutra rules.",
+  "version": "8.6.2",
+  "description": "Polyglotarium 8.6.2: reconstructed modern engineering knowledge interface, local Doom retrieval assistant, 60 language references, 14 engineering playbooks and 91 Sutra rules.",
   "scripts": {
     "build": "python3 tools/build_site.py",
     "test": "python3 -m unittest discover -s tests",

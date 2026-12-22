@@ -7,7 +7,7 @@ checks them. It ships twice: as a static site, and as an agent skill called
 
 - **Read it:** https://polyglotarium.pages.dev
 - **Use it as a skill:** copy `skills/coding-master/` into your agent's skills folder
-- **Site version:** 8.6.1 · **Skill version:** 2.3.0 · **Licence:** MIT
+- **Site version:** 8.6.2 · **Skill version:** 2.3.0 · **Licence:** MIT
 - **Visual system:** `docs/design-system-8.6.0.md` · **Screenshots:** `design-previews/`
 
 ---
@@ -23,7 +23,7 @@ checks them. It ships twice: as a static site, and as an agent skill called
 | `skills/coding-master/tools/rust/` | 4 binaries | `cm-scan`, `cm-triage`, `cm-map`, `sutra-check` — no external crates |
 | `skills/coding-master/evals/` | 10 | Worked prompts, each stating what a good answer must contain |
 | `tools/build_site.py` | 1 | Renders the pack into `dist/` |
-| `tools/site.css` | 1 | The whole stylesheet, by hand — no framework, no webfont, no build step |
+| `tools/styles/` | 5 | The stylesheet in five layers — tokens, layout, components, modules, responsive — concatenated in order at build time into one file, so the browser still makes one request |
 
 ### The parts of a language reference
 

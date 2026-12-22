@@ -10,7 +10,10 @@ class DoomContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.js = (ROOT / "tools" / "doom.js").read_text(encoding="utf-8")
         cls.builder = (ROOT / "tools" / "build_site.py").read_text(encoding="utf-8")
-        cls.css = (ROOT / "tools" / "site.css").read_text(encoding="utf-8")
+        styles = ROOT / "tools" / "styles"
+        cls.css = "\n".join(
+            path.read_text(encoding="utf-8") for path in sorted(styles.glob("*.css"))
+        )
 
     def test_hindi_technical_terms_expand_to_local_search_terms(self):
         for term in ("भाषा", "कोड", "त्रुटि", "पायथन", "जावास्क्रिप्ट", "सुरक्षा"):

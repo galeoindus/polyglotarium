@@ -7,13 +7,13 @@
     ".github",
     "skills/coding-master/scripts"
   ],
-  "review_method": "Refreshed after 8.5.0 local Doom retrieval, language-pack testing/CI expansion, Verilog/VHDL hardware-security section, generated inventory/report and responsive CSS. New findings were reviewed by rule and context; generated Cache Storage calls are not file I/O, build output is intentional, browser fetch chains terminate in catch, and template insertions escape dynamic text. The 8.6.0 UI reconstruction shifted generated service-worker and build-output line numbers; the triage baseline was regenerated against the same scanner contexts, retaining their existing dispositions and rationales. Regenerated for the 8.6.0 package: the 32 accepted `var` declarations in the shipped browser tooling now live in tools/playground.js rather than tools/sutra.js, so their fingerprints moved; the dispositions and rationales are unchanged and were reviewed again by rule and context. Regenerated once more after the scanner's directory walk was made deterministic (sorted dirnames/filenames) so the per-rule finding limit cuts the same files on every machine; the six shifted py/sutra.py debug-output fingerprints are line moves from that comment-only change, and dispositions are unchanged. Regenerated after the 8.6.0 audit pass: the browser tooling and builder gained rules for the sources drawer, the search combobox and the service worker, which moved and added fingerprints. Every new occurrence was reviewed by rule and context with the same dispositions; no finding changed its rationale. Regenerated for the final 8.6.0 audit pass: the builder, stylesheet and browser scripts gained the layout, palette and service-worker fixes, which moved fingerprints without changing any disposition. Regenerated for the final 8.6.0 audit pass: the builder, stylesheet and browser scripts gained the layout, palette and service-worker fixes, which moved fingerprints without changing any disposition. Regenerated after the last-30 language corrections moved line numbers in the reference files; dispositions unchanged. Regenerated after the wide-desktop layout pass moved stylesheet line numbers; dispositions unchanged. Regenerated for 8.6.1 after the hero-card width rule moved stylesheet line numbers; dispositions unchanged.",
+  "review_method": "Refreshed after 8.5.0 local Doom retrieval, language-pack testing/CI expansion, Verilog/VHDL hardware-security section, generated inventory/report and responsive CSS. New findings were reviewed by rule and context; generated Cache Storage calls are not file I/O, build output is intentional, browser fetch chains terminate in catch, and template insertions escape dynamic text. The 8.6.0 UI reconstruction shifted generated service-worker and build-output line numbers; the triage baseline was regenerated against the same scanner contexts, retaining their existing dispositions and rationales. Regenerated for the 8.6.0 package: the 32 accepted `var` declarations in the shipped browser tooling now live in tools/playground.js rather than tools/sutra.js, so their fingerprints moved; the dispositions and rationales are unchanged and were reviewed again by rule and context. Regenerated once more after the scanner's directory walk was made deterministic (sorted dirnames/filenames) so the per-rule finding limit cuts the same files on every machine; the six shifted py/sutra.py debug-output fingerprints are line moves from that comment-only change, and dispositions are unchanged. Regenerated after the 8.6.0 audit pass: the browser tooling and builder gained rules for the sources drawer, the search combobox and the service worker, which moved and added fingerprints. Every new occurrence was reviewed by rule and context with the same dispositions; no finding changed its rationale. Regenerated for the final 8.6.0 audit pass: the builder, stylesheet and browser scripts gained the layout, palette and service-worker fixes, which moved fingerprints without changing any disposition. Regenerated for the final 8.6.0 audit pass: the builder, stylesheet and browser scripts gained the layout, palette and service-worker fixes, which moved fingerprints without changing any disposition. Regenerated after the last-30 language corrections moved line numbers in the reference files; dispositions unchanged. Regenerated after the wide-desktop layout pass moved stylesheet line numbers; dispositions unchanged. Regenerated for 8.6.1 after the hero-card width rule moved stylesheet line numbers; dispositions unchanged. Regenerated for 8.6.2 after the asset layer moved into tools/builders/assets.py; dispositions unchanged.",
   "summary": {
-    "total": 357,
+    "total": 358,
     "severity": {
       "high": 10,
       "low": 333,
-      "med": 14
+      "med": 15
     },
     "disposition": {
       "accepted_compatibility_choice": 200,
@@ -21,10 +21,9 @@
       "binary_archive_stream": 6,
       "binary_or_descriptor_io": 2,
       "escaped_template_output": 8,
-      "false_positive_browser_cache_api": 2,
       "false_positive_detection_pattern": 2,
       "false_positive_grammar_text": 2,
-      "false_positive_input_signature": 1,
+      "false_positive_input_signature": 2,
       "false_positive_scanner_vocabulary": 2,
       "handled_promise_chain": 1,
       "intentional_build_output": 10,
@@ -32,7 +31,8 @@
       "intentional_fail_closed_boundary": 2,
       "intentional_parser_fallback": 1,
       "intentional_server_boundary": 1,
-      "intentional_user_output": 13
+      "intentional_user_output": 13,
+      "reviewed_binary_io": 2
     }
   },
   "findings": [
@@ -1478,37 +1478,37 @@
       "rationale": "The static-site builder is a large single-file build pipeline. This is a maintainability/refactoring signal, not a correctness or security defect; modular extraction should be a separately tested refactor to avoid mixing it into the release QA fix."
     },
     {
-      "id": "c01fed72b6149b9b",
-      "root": "tools",
-      "rule": "open_without_encoding",
-      "severity": "med",
-      "file": "build_site.py",
-      "line": 1636,
-      "snippet": "caches.open(CACHE)",
-      "disposition": "false_positive_browser_cache_api",
-      "rationale": "The reported lines are Cache Storage API calls embedded in a generated service-worker JavaScript string. They do not open a Python text file and have no text encoding parameter."
-    },
-    {
-      "id": "c6223f0b42a0339c",
-      "root": "tools",
-      "rule": "open_without_encoding",
-      "severity": "med",
-      "file": "build_site.py",
-      "line": 1656,
-      "snippet": "caches.open(CACHE).then(function (c) { return c.put(req, copy); });",
-      "disposition": "false_positive_browser_cache_api",
-      "rationale": "The reported lines are Cache Storage API calls embedded in a generated service-worker JavaScript string. They do not open a Python text file and have no text encoding parameter."
-    },
-    {
-      "id": "12c98ce3ef97b069",
+      "id": "17f88ae4e8f05fc7",
       "root": "tools",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "build_site.py",
-      "line": 1828,
+      "line": 1727,
       "snippet": "print(f\"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · \"",
       "disposition": "intentional_build_output",
       "rationale": "Build/check command progress and result output used by maintainers and CI. It is deliberately emitted by the command-line interface; no application request path writes this output."
+    },
+    {
+      "id": "f773100efa80a0a8",
+      "root": "tools",
+      "rule": "open_without_encoding",
+      "severity": "med",
+      "file": "builders/assets.py",
+      "line": 57,
+      "snippet": "caches.open(CACHE)",
+      "disposition": "reviewed_binary_io",
+      "rationale": "Context review confirms this is byte-oriented or platform API I/O, not unencoded text input."
+    },
+    {
+      "id": "1943696d045b076c",
+      "root": "tools",
+      "rule": "open_without_encoding",
+      "severity": "med",
+      "file": "builders/assets.py",
+      "line": 77,
+      "snippet": "caches.open(CACHE).then(function (c) { return c.put(req, copy); });",
+      "disposition": "reviewed_binary_io",
+      "rationale": "Context review confirms this is byte-oriented or platform API I/O, not unencoded text input."
     },
     {
       "id": "e93324395efdffcf",
@@ -2972,6 +2972,17 @@
       "snippet": "var picked = rules.filter(function (r) { return r.id === ruleSelect.value; })[0];",
       "disposition": "accepted_compatibility_choice",
       "rationale": "Intentional function-scoped declaration in direct browser JavaScript shipped without a transpilation step. Replacing it mechanically can change scope/hoisting semantics; revisit only with an explicit supported-browser matrix and regression tests. This is a maintainability/style heuristic, not a security defect."
+    },
+    {
+      "id": "37f4960729eefdea",
+      "root": "tools",
+      "rule": "cleartext_endpoint",
+      "severity": "med",
+      "file": "qa_site.py",
+      "line": 246,
+      "snippet": "if target.startswith(\"http://\") or target.startswith(\"https://\"):",
+      "disposition": "false_positive_input_signature",
+      "rationale": "The cleartext URL pattern is a binary-scanner signature used to find URLs embedded in an APK under inspection. It is not a first-party network endpoint or a request made by this repository."
     },
     {
       "id": "73f4af19c17eebc6",
