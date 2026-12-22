@@ -1,14 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://polyglotarium.pages.dev/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/languages/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/playbooks/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/sutra/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/tools/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/evals/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/agent-rules.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/about.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/agent-rules.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/agent/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/agent.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/contributing.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/design-system-8.6.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/independent-design-notes.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/install.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/language-pack-inventory.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/language-reference-policy.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/manifest.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/manual-accessibility-visual-qa-7.10.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/readme.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/redesign-roadmap-8.5.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/release-report-8.5.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/repository.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/review-7.10.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/review-7.9.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/roadmap.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/scanner-triage-7.10.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/security-audit.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/security-scan-triage-7.9.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/seven-language-claim-audit-7.10.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/skill.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/trust-model.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/docs/ui-reconstruction-8.1.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/doom/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/evals/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/frameworks/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/abap.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/actionscript.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/ada.html</loc></url>
@@ -16,21 +39,21 @@
   <url><loc>https://polyglotarium.pages.dev/languages/ballerina.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/bash-shell.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/c.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/languages/csharp-dotnet.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/languages/cpp.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/clojure.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/cobol.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/coffeescript.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/cpp.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/crystal.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/csharp-dotnet.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/cuda-opencl.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/d-lang.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/dart-flutter.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/elixir.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/elm.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/erlang.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/languages/fsharp.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/forth.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/fortran.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/languages/fsharp.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/gleam.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/go.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/groovy-gradle.html</loc></url>
@@ -69,6 +92,7 @@
   <url><loc>https://polyglotarium.pages.dev/languages/vbnet.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/verilog-vhdl.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/languages/zig.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/playbooks/</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/ai-era-code-review.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/apk-analysis.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/build-systems-and-toolchains.html</loc></url>
@@ -83,25 +107,8 @@
   <url><loc>https://polyglotarium.pages.dev/playbooks/static-analysis-and-linting.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/testing-strategy.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playbooks/zip-and-repo-forensics.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/sutra/diffs.html</loc></url>
   <url><loc>https://polyglotarium.pages.dev/playground/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/agent/</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/skill.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/readme.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/manifest.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/install.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/repository.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/contributing.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/roadmap.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/redesign-roadmap-8.5.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/language-pack-inventory.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/release-report-8.5.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/trust-model.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/security-audit.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/independent-design-notes.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/review-7.10.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/ui-reconstruction-8.1.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/scanner-triage-7.10.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/seven-language-claim-audit-7.10.0.html</loc></url>
-  <url><loc>https://polyglotarium.pages.dev/docs/manual-accessibility-visual-qa-7.10.0.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/sutra/</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/sutra/diffs.html</loc></url>
+  <url><loc>https://polyglotarium.pages.dev/tools/</loc></url>
 </urlset>

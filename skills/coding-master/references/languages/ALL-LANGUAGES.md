@@ -231,7 +231,7 @@ abaplint --fix                     # apply the fixes abaplint knows how to make
 abaplint --format junit > out.xml  # machine-readable output for CI
 
 ## Format with the ABAP cleaner CLI (needs a saved profile)
-abap-cleaner --sourcefile src/zcl_order_service.clas.abap --profile team.cfj
+abap-cleanerc --sourcefile src/zcl_order_service.clas.abap --profile team.cfj
 abap-cleaner --sourcedir src --filepattern "*.abap" --recursive --simulate --stats
 
 ## Optional: run ABAP Unit offline through abaplint's transpiler
@@ -3120,7 +3120,7 @@ Sources: [NASM command-line documentation](https://www.nasm.us/doc/nasm02.html),
 | Formatter | `bal format` |
 | Debugger | `bal run --debug 5005` (JDWP), attached from the Ballerina VS Code extension or any JDWP client |
 | Profiler | `bal profile` — experimental; writes a flame graph to `target/bin/ProfilerOutput.html` |
-| Release cadence | Swan Lake update releases roughly twice a year (2201.13 announced 11 November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18) |
+| Release cadence | Swan Lake update releases roughly twice a year (2201.14 on 9 October 2026, after 2201.13 in November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18) |
 | Where it is used | Integration and iPaaS work: HTTP/REST and GraphQL services, connectors to SaaS and legacy systems, EDI and FHIR healthcare interfaces, event-driven glue, API gateways |
 | Memory model | JVM-managed heap, no user-visible pointers; `readonly` marks a value deeply immutable and the compiler enforces it |
 | Concurrency | Strands, cooperatively multitasked onto a thread pool; `start`/`wait`, named `worker`s, `isolated` + `lock` for shared state |
@@ -7859,7 +7859,7 @@ The compiler's variable renaming and IIFE wrapping confuse inference in places, 
 | Formatter | `clang-format` with a committed `.clang-format`; `clang-format --dry-run --Werror` as a CI gate |
 | Debugger | `gdb` or `lldb`, with ASan, UBSan, TSan and `-D_GLIBCXX_DEBUG` as the real diagnostic tools |
 | Profiler | `perf`, Intel VTune, Tracy, Valgrind Callgrind, Google Benchmark for micro-benchmarks |
-| Release cadence | ISO standard every three years: 2011, 2014, 2017, 2020, 2023; the next is C++26, in the final ISO stages at the time of writing |
+| Release cadence | ISO standard every three years: 2011, 2014, 2017, 2020, 2023; the next is C++26, whose DIS ballot did not pass in October 2026 and which went back for a further ballot, so C++23 remains the current standard |
 | Where it is used | Games and engines, HFT and low-latency services, embedded and firmware, browsers, databases, ML runtimes, operating-system components, CAD and media pipelines |
 | Current published standard | C++23, ISO/IEC 14882:2024 |
 
@@ -9668,7 +9668,7 @@ Two operational notes. The GC is conservative, so RSS grows with allocation and 
 |---|---|
 | Paradigm / type system | Static, nominally typed, class-based OO with functional features; classes, structs, records, interfaces with default members, generics reified at runtime, nullable reference types as opt-in flow analysis |
 | Runtime or VM | CoreCLR is the main managed runtime; Mono (legacy, WebAssembly), NativeAOT (no JIT, precompiled native image). As checked on 2026-12-21, .NET 11 is GA and C# 15 is its default language version |
-| Target frameworks | `net8.0` and `net10.0` are LTS, `net9.0` and `net11.0` are standard-term; `netstandard2.0`/`netstandard2.1` for library reach, `net48` for .NET Framework |
+| Target frameworks | `net10.0` is the in-support LTS and `net11.0` the current standard-term release; `net8.0` and `net9.0` ended support on 10 November 2026 — `netstandard2.0`/`netstandard2.1` for library reach, `net48` for .NET Framework |
 | Package and build tool | NuGet (`PackageReference`, central versions via `Directory.Packages.props`) over MSBuild, driven by the `dotnet` CLI |
 | Test runner | xUnit, NUnit or MSTest through `dotnet test` (VSTest or Microsoft.Testing.Platform); BenchmarkDotNet for micro-benchmarks |
 | Linter | Roslyn analyzers — CAxxxx built in, IDExxxx from the SDK, plus StyleCop and third-party rules; severities from `.editorconfig`, enforced by `dotnet build` and `dotnet format analyzers` |
@@ -9692,7 +9692,7 @@ C# is statically and nominally typed, and CLR generics retain runtime type infor
 
 "Which .NET" is really three separate questions, and conflating them is the most common source of confusion in the ecosystem.
 
-**Target framework moniker (TFM)** — what your code compiles against. `net8.0`, `net9.0`, `net10.0`, `net11.0` are the current line. Platform variants narrow the API surface and pull in workloads: `net10.0-windows`, `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-browser` (WebAssembly). `net48` is .NET Framework 4.8 — Windows-only, closed source, serviced with the OS. `netstandard2.0` and `netstandard2.1` are not runtimes; they are API contracts a library targets so several runtimes can consume it, and `netstandard2.0` is the floor if .NET Framework matters.
+**Target framework moniker (TFM)** — what your code compiles against. `net10.0` and `net11.0` are the current line; `net8.0` and `net9.0` both reached end of support on 10 November 2026, so a new project should not target them. Platform variants narrow the API surface and pull in workloads: `net10.0-windows`, `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-browser` (WebAssembly). `net48` is .NET Framework 4.8 — Windows-only, closed source, serviced with the OS. `netstandard2.0` and `netstandard2.1` are not runtimes; they are API contracts a library targets so several runtimes can consume it, and `netstandard2.0` is the floor if .NET Framework matters.
 
 **Runtime** — what executes the assembly. CoreCLR with the JIT (tiered compilation plus dynamic PGO, on by default since .NET 8) is the default. Mono survives for legacy Xamarin-era scenarios and Blazor WebAssembly. NativeAOT compiles to a native executable with no JIT: fast startup, small memory, but no `Assembly.LoadFrom`, restricted reflection, and a hard requirement for `-r <rid>`.
 
@@ -10057,26 +10057,6 @@ public sealed record OrderDto(string Id, decimal Amount, string Region, DateTime
 | Culture-sensitive `StartsWith()`/`ToUpper()` on identifiers | Turkish `i`/`İ` casing bug, or a prefix match that differs per locale | `StringComparison.OrdinalIgnoreCase` for identifiers, `CurrentCulture` for display |
 | `record` used as a mutable aggregate | `with` copies diverge silently and equality shifts under you | Records for immutable data; classes with explicit mutation for aggregates |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `CS8602: Dereference of a possibly null reference.` | NRT is on and the flow analysis cannot prove non-null | Fix the flow, or assert with `!` only where you can name the invariant |
-| `CS8618: Non-nullable property 'X' must contain a non-null value when exiting constructor.` | A `required`/non-null member is unset on some path | `required` modifier, `= string.Empty`, or `[MemberNotNull]` on the init method |
-| `CS4014: Because this call is not awaited, execution of the current method continues before the call is completed.` | A `Task` was discarded | `await` it; if intentional, assign to `_` and log failures explicitly |
-| `CS1998: This async method lacks 'await' operators and will run synchronously.` | `async` with no `await` — a pointless state machine | Remove `async`, return `Task.FromResult`/`Task.CompletedTask` |
-| `CS0246: The type or namespace name 'X' could not be found` | Missing `using`, missing `PackageReference`, or a TFM that lacks the type | `dotnet add package`, check the `using`, check the TFM supports it |
-| `NU1101: Unable to find package X` | Wrong feed, wrong casing, or an unauthenticated private feed | `dotnet nuget list source`, check `nuget.config`, `dotnet restore -v n` |
-| `System.InvalidOperationException: A second operation was started on this context instance` | Concurrent use of one `DbContext` | Scope it per request; `await` the first query before starting the second |
-| `System.ObjectDisposedException: Cannot access a disposed object` | A scoped or `using`-ed service was used after its lifetime ended | Resolve inside the scope; `IDbContextFactory` for background work |
-| `System.Threading.Tasks.TaskCanceledException: A task was canceled.` | Cancellation token fired, or an HTTP timeout surfaced as cancellation | Distinguish caller cancellation from timeout; check `HttpClient.Timeout` |
-| `System.Text.Json.JsonException: The JSON value could not be converted to X` | Shape or casing mismatch (`PascalCase` vs `camelCase`), or an enum sent as a string | `PropertyNameCaseInsensitive`, `JsonStringEnumConverter`, explicit DTOs |
-| `CS1996: Cannot await in the body of a lock statement` | `lock` compiles to `Monitor`, which is thread-affine and cannot be held across an await | `SemaphoreSlim.WaitAsync` with `try`/`finally` `Release` |
-| `NETSDK1147: ... the following workloads must be installed` | A platform TFM (`net10.0-android`, `-ios`) with no workload | `dotnet workload restore`, and pin the SDK band |
-| `NU1605: Detected package downgrade` | A direct `PackageReference` is older than a dependency requires | Bump the direct reference, or set the version centrally |
-| `InvalidOperationException: Unable to resolve service for type 'X' while attempting to activate 'Y'` | Never registered, or registered in a different container | Register it, and set `ValidateOnBuild = true` so this fails at startup |
-| `System.TypeInitializationException` | A `static` field initialiser threw; the cause is `InnerException` | Read `InnerException`, move the work out of the initialiser |
-
 ### Debugging
 
 Attach with Visual Studio or Rider ("Attach to Process"), or VS Code's C# Dev Kit using `launch.json` with `"type": "coreclr"`, `"request": "attach"`, `"processId"`. `dotnet watch run` restarts on file save and keeps the debugger attached. For production, `dotnet-dump collect -p <pid>` then `dotnet-dump analyze <file>` gives a live heap and thread snapshot with SOS commands.
@@ -10123,6 +10103,26 @@ diff a.txt b.txt | head -40                   # the type that grew, if managed
 ```
 
 If `dumpheap -stat` shows a growing managed type it is a cache or an event subscription; `gcroot <addr>` prints the retention chain, usually `static field -> ConcurrentDictionary -> your key`. If nothing managed grows, count connections: `dotnet-counters monitor -p 4711 --counters Microsoft.Data.SqlClient.EventSource` shows pool sizes, and an unbounded pool is a `SqlConnection` opened outside a `using`. Sockets are the other usual suspect — a `new HttpClient()` per call leaves `TIME_WAIT` sockets behind. The fix is structural (bounded cache, factory-managed handler chain, a dashboard on `process_working_set_bytes`), not a bigger memory limit.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `CS8602: Dereference of a possibly null reference.` | NRT is on and the flow analysis cannot prove non-null | Fix the flow, or assert with `!` only where you can name the invariant |
+| `CS8618: Non-nullable property 'X' must contain a non-null value when exiting constructor.` | A `required`/non-null member is unset on some path | `required` modifier, `= string.Empty`, or `[MemberNotNull]` on the init method |
+| `CS4014: Because this call is not awaited, execution of the current method continues before the call is completed.` | A `Task` was discarded | `await` it; if intentional, assign to `_` and log failures explicitly |
+| `CS1998: This async method lacks 'await' operators and will run synchronously.` | `async` with no `await` — a pointless state machine | Remove `async`, return `Task.FromResult`/`Task.CompletedTask` |
+| `CS0246: The type or namespace name 'X' could not be found` | Missing `using`, missing `PackageReference`, or a TFM that lacks the type | `dotnet add package`, check the `using`, check the TFM supports it |
+| `NU1101: Unable to find package X` | Wrong feed, wrong casing, or an unauthenticated private feed | `dotnet nuget list source`, check `nuget.config`, `dotnet restore -v n` |
+| `System.InvalidOperationException: A second operation was started on this context instance` | Concurrent use of one `DbContext` | Scope it per request; `await` the first query before starting the second |
+| `System.ObjectDisposedException: Cannot access a disposed object` | A scoped or `using`-ed service was used after its lifetime ended | Resolve inside the scope; `IDbContextFactory` for background work |
+| `System.Threading.Tasks.TaskCanceledException: A task was canceled.` | Cancellation token fired, or an HTTP timeout surfaced as cancellation | Distinguish caller cancellation from timeout; check `HttpClient.Timeout` |
+| `System.Text.Json.JsonException: The JSON value could not be converted to X` | Shape or casing mismatch (`PascalCase` vs `camelCase`), or an enum sent as a string | `PropertyNameCaseInsensitive`, `JsonStringEnumConverter`, explicit DTOs |
+| `CS1996: Cannot await in the body of a lock statement` | `lock` compiles to `Monitor`, which is thread-affine and cannot be held across an await | `SemaphoreSlim.WaitAsync` with `try`/`finally` `Release` |
+| `NETSDK1147: ... the following workloads must be installed` | A platform TFM (`net10.0-android`, `-ios`) with no workload | `dotnet workload restore`, and pin the SDK band |
+| `NU1605: Detected package downgrade` | A direct `PackageReference` is older than a dependency requires | Bump the direct reference, or set the version centrally |
+| `InvalidOperationException: Unable to resolve service for type 'X' while attempting to activate 'Y'` | Never registered, or registered in a different container | Register it, and set `ValidateOnBuild = true` so this fails at startup |
+| `System.TypeInitializationException` | A `static` field initialiser threw; the cause is `InnerException` | Read `InnerException`, move the work out of the initialiser |
 
 ### Testing and CI
 
@@ -11546,33 +11546,6 @@ void bump(int[] xs) { foreach (ref x; xs) x += 1; }
 | `pure` function made impure by a `writeln` left in | Compile error in a caller three modules away | Remove the debug print; `debug` blocks are stripped and do not affect purity |
 | `-release` build with `assert` doing validation | Untrusted input reaches the logic; a crash becomes corruption | `enforce` from `std.exception` for anything that validates input |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3` | An index or slice bound is wrong | Fix the bound; keep `@safe` so this stays a throw and not a read of garbage |
-| `core.exception.AssertError@source/app.d(7): unittest failure` | A `unittest` block's `assert` failed | The message is empty by default; add a string or use `-checkaction=context` |
-| `object.Exception@source/app.d(20): my message` | An uncaught exception terminated the program | Catch it, or fix the condition; the header line gives the throw site |
-| `core.exception.InvalidMemoryOperationError@(0): Invalid memory operation` | The GC was used while the GC was running, usually from a destructor | Move allocation out of destructors, or use `@nogc` there |
-| `Error: cannot implicitly convert expression ... of type int to string` | D never converts implicitly between unrelated types | `to!string(x)` from `std.conv`, or an explicit cast for a numeric conversion |
-| `Error: undefined identifier 'foo'` | Missing import, or a name not in scope | Add the `import`, or qualify it |
-| `Error: no property 'bar' for type 'Foo'` | The member does not exist, or the type is a pointer to it | Check the type: `pragma(msg, typeof(x))` is the fast answer |
-| `Error: function 'foo' is not callable using argument types (int)` | No overload matches, usually an implicit-conversion assumption | Convert at the call site with `to!T` |
-| `Error: template instance foo!int does not match template declaration` | The constraint on the template rejects the type | Read the constraint; the failing `static if` is the reason |
-| `Error: @safe function 'f' cannot call @system function 'g'` | An unsafe operation reached `@safe` code | Isolate it in a small `@trusted` wrapper with a stated reason |
-| `Error: scope variable 'x' may not be returned` | DIP1000 escape analysis: a `scope` reference outlives its owner | Return an owned copy, or drop `scope` and accept the GC |
-| `Error: module 'std.foo' is in file 'std/foo.d' which cannot be read` | The import path is wrong or a dependency is missing | Fix the `-I` paths, or `dub add` the package |
-| `Error: static assert "..." is false` | A compile-time check in a template or a library rejected the instantiation | Read the message; it is written for exactly this case |
-| `Deprecation: ...` | The feature still works but is scheduled for removal | Fix it now; `-de` turns deprecations into errors so CI notices |
-| `Error: cannot implicitly convert expression ... of type shared(int) to int` | Shared data needs an explicit, auditable transition | `core.atomic.atomicLoad`, a `synchronized` block, or message passing |
-| `Error: function 'f' is not nothrow` | A `nothrow` function calls something that can throw | Wrap the call in `try`/`catch` inside the `nothrow` function, or drop the attribute |
-| `Error: pure function 'f' cannot access mutable static data` | A `pure` function touches global state | Pass the state in, or drop `pure` and lose the optimisations |
-| `Error: escaping reference to local variable 'x'` | DIP1000: a pointer or slice outlives its stack frame | Return an owned copy, or restructure so the lifetime is visible |
-| `Error: template 'x' is not a template declaration, it is a ...` | The name resolves to something other than a template | Qualify the name, or check for a name collision with a local |
-| `Error: no identifier for declarator 'x'` | A declaration missing a name, often from a bad `mixin` expansion | Print the generated code with `pragma(msg, generatedString)` |
-| `object.Exception@...: <message>` with no trace | Built without `-g`, or the exception was caught and rethrown without context | Build with `-g`, and use `Throwable.next` chaining rather than rethrowing a new exception |
-| `Error: unable to read module 'std/x'` after a `dub` upgrade | A dependency dropped or renamed a module | Pin the dependency, then migrate; check the package's changelog |
-
 ### Debugging
 
 `dub build --build=debug` gives you `-g -debug`, which is what gdb and lldb need. Attach with `gdb ./myapp` (or `gdb --args ./myapp arg1`), `break source/app.d:42` or `break app.myfunc`, then `run`, `bt`, `frame N`, `info locals`. D's symbols are mangled but gdb understands them, so `p someVar` and `p *somePtr` work; `-gs` forces stack frames even in optimised builds, at a small cost. On Windows, `-gc` emits C-compatible debug info that the Visual Studio debugger and windbg can read.
@@ -11624,6 +11597,33 @@ ldc2 -g -fsanitize=address source/app.d -of=app-asan && ./app-asan --input repla
 AddressSanitizer turns a use-after-reallocation into an immediate report with both the free and the use stack, which is exactly the pair gdb cannot give you after the fact. Then fix the cause, not the symptom: `reserve` before the loop, or collect into a separate array, and add the `unittest` that would have caught it — a test at the boundary length (0, 1, and the exact buffer size) is the one that reproduces these.
 
 The third family is DIP1000: build with `-preview=dip1000` in CI, not just locally. `Error: scope variable 'x' may not be returned` at compile time is infinitely cheaper than a segfault, and the flag is off by default, which is why the class of bug survives in codebases that believe they are `@safe`.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3` | An index or slice bound is wrong | Fix the bound; keep `@safe` so this stays a throw and not a read of garbage |
+| `core.exception.AssertError@source/app.d(7): unittest failure` | A `unittest` block's `assert` failed | The message is empty by default; add a string or use `-checkaction=context` |
+| `object.Exception@source/app.d(20): my message` | An uncaught exception terminated the program | Catch it, or fix the condition; the header line gives the throw site |
+| `core.exception.InvalidMemoryOperationError@(0): Invalid memory operation` | The GC was used while the GC was running, usually from a destructor | Move allocation out of destructors, or use `@nogc` there |
+| `Error: cannot implicitly convert expression ... of type int to string` | D never converts implicitly between unrelated types | `to!string(x)` from `std.conv`, or an explicit cast for a numeric conversion |
+| `Error: undefined identifier 'foo'` | Missing import, or a name not in scope | Add the `import`, or qualify it |
+| `Error: no property 'bar' for type 'Foo'` | The member does not exist, or the type is a pointer to it | Check the type: `pragma(msg, typeof(x))` is the fast answer |
+| `Error: function 'foo' is not callable using argument types (int)` | No overload matches, usually an implicit-conversion assumption | Convert at the call site with `to!T` |
+| `Error: template instance foo!int does not match template declaration` | The constraint on the template rejects the type | Read the constraint; the failing `static if` is the reason |
+| `Error: @safe function 'f' cannot call @system function 'g'` | An unsafe operation reached `@safe` code | Isolate it in a small `@trusted` wrapper with a stated reason |
+| `Error: scope variable 'x' may not be returned` | DIP1000 escape analysis: a `scope` reference outlives its owner | Return an owned copy, or drop `scope` and accept the GC |
+| `Error: module 'std.foo' is in file 'std/foo.d' which cannot be read` | The import path is wrong or a dependency is missing | Fix the `-I` paths, or `dub add` the package |
+| `Error: static assert "..." is false` | A compile-time check in a template or a library rejected the instantiation | Read the message; it is written for exactly this case |
+| `Deprecation: ...` | The feature still works but is scheduled for removal | Fix it now; `-de` turns deprecations into errors so CI notices |
+| `Error: cannot implicitly convert expression ... of type shared(int) to int` | Shared data needs an explicit, auditable transition | `core.atomic.atomicLoad`, a `synchronized` block, or message passing |
+| `Error: function 'f' is not nothrow` | A `nothrow` function calls something that can throw | Wrap the call in `try`/`catch` inside the `nothrow` function, or drop the attribute |
+| `Error: pure function 'f' cannot access mutable static data` | A `pure` function touches global state | Pass the state in, or drop `pure` and lose the optimisations |
+| `Error: escaping reference to local variable 'x'` | DIP1000: a pointer or slice outlives its stack frame | Return an owned copy, or restructure so the lifetime is visible |
+| `Error: template 'x' is not a template declaration, it is a ...` | The name resolves to something other than a template | Qualify the name, or check for a name collision with a local |
+| `Error: no identifier for declarator 'x'` | A declaration missing a name, often from a bad `mixin` expansion | Print the generated code with `pragma(msg, generatedString)` |
+| `object.Exception@...: <message>` with no trace | Built without `-g`, or the exception was caught and rethrown without context | Build with `-g`, and use `Throwable.next` chaining rather than rethrowing a new exception |
+| `Error: unable to read module 'std/x'` after a `dub` upgrade | A dependency dropped or renamed a module | Pin the dependency, then migrate; check the package's changelog |
 
 ### Performance
 
@@ -14469,7 +14469,7 @@ The rules that keep this safe: only the application may declare ports (a package
 |---|---|
 | Paradigm / type system | Concurrent, functional, single-assignment, actor-shaped; dynamically typed with success types checked by Dialyzer as an opt-in static layer |
 | Runtime or VM | BEAM (ERTS): preemptive per-process scheduling, per-process generational copying GC, JIT to native code since OTP 24 on x86-64 and aarch64 |
-| Current release | OTP 28 shipped on the May 2025 train and OTP 29 is the next on the same annual schedule — check the current release at erlang.org/downloads before quoting a version |
+| Current release | OTP 29.0 shipped 13 May 2026 on the annual May train, with maintenance releases 29.1 (16 September 2026) and 29.2 (9 December 2026); check erlang.org/downloads before quoting a version |
 | Package and build tool | rebar3; dependencies from hex.pm; resolved versions pinned in `rebar.lock` |
 | Test runner | EUnit (`rebar3 eunit`) for unit tests, Common Test (`rebar3 ct`) for system tests, PropEr or QuickCheck for properties |
 | Linter | `rebar3 xref` (undefined and unused calls), `rebar3 dialyzer` (types and impossible clauses), `elvis` escript for style |
@@ -14991,18 +14991,6 @@ Put `dialyzer` after the tests: it is the slowest step, and a failing unit test 
 | Hot upgrade with changed records | Old processes crash on new tuple shapes after a reload | `code_change/3` plus `-record` versioning, or restart the process instead |
 | `os:cmd/1` with request data | Shell metacharacters execute | `open_port({spawn_executable, Path}, [{args, Args}])` |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `{badmatch, Value}` | A pattern on the left of `=` in a function body did not match | Inspect `Value`; move the pattern to the head or match and report explicitly |
-| `no function clause matching mod:f(42)` | No clause accepted that argument | Add the clause, or fix the caller — the argument names the bug |
-| `bad argument ... {badarg, [{erlang, binary_to_integer, ...}]}` | Wrong type passed to a BIF | Convert at the boundary; match `<<_/binary>>` versus a list |
-| `{noproc, {gen_server, call, [myapp_worker, ...]}}` | The server is not running or already dead | Add it to the supervision tree; check why it terminated |
-| `{timeout, {gen_server, call, [Srv, Req, 5000]}}` | No reply within the timeout: busy, deadlocked, or crashed silently | `sys:get_state/1` the server; look for a `call` cycle |
-| `{undef, [{mymod, f, [1], []}]}` | Module not loaded or function/arity missing | `code:which(mymod)`; check it is in `modules` of the `.app` file |
-| `{error, {not_started, myapp}}` at boot | A dependency is missing from `applications` in the `.app.src` | Add it there, in dependency order |
-
 ### Debugging
 
 Attach rather than reproduce: `erl -sname dbg -setcookie COOKIE -remsh myapp@host` gives you a shell inside the running node, and `observer:start()` draws the supervision tree, process count and memory so you can see which subtree is wrong before reading any code. Tracing with `dbg` needs no recompile, which is the whole point on a release you cannot rebuild.
@@ -15045,6 +15033,18 @@ The three tells:
 - `{badmatch, Value}` or `function_clause` with an argument you did not expect means the caller is wrong, not the crashing function.
 - `noproc` or `timeout` on a `call` means the process is missing from the tree or stuck in a callback, so check `sys:get_state` and the child list before touching the caller.
 - `message_queue_len` climbing while `reductions` stays flat means the consumer is starved (blocked in a call, a NIF, or IO) and adding workers will not help.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `{badmatch, Value}` | A pattern on the left of `=` in a function body did not match | Inspect `Value`; move the pattern to the head or match and report explicitly |
+| `no function clause matching mod:f(42)` | No clause accepted that argument | Add the clause, or fix the caller — the argument names the bug |
+| `bad argument ... {badarg, [{erlang, binary_to_integer, ...}]}` | Wrong type passed to a BIF | Convert at the boundary; match `<<_/binary>>` versus a list |
+| `{noproc, {gen_server, call, [myapp_worker, ...]}}` | The server is not running or already dead | Add it to the supervision tree; check why it terminated |
+| `{timeout, {gen_server, call, [Srv, Req, 5000]}}` | No reply within the timeout: busy, deadlocked, or crashed silently | `sys:get_state/1` the server; look for a `call` cycle |
+| `{undef, [{mymod, f, [1], []}]}` | Module not loaded or function/arity missing | `code:which(mymod)`; check it is in `modules` of the `.app` file |
+| `{error, {not_started, myapp}}` at boot | A dependency is missing from `applications` in the `.app.src` | Add it there, in dependency order |
 
 ### Performance
 
@@ -15206,7 +15206,7 @@ Second, read the release notes for *that* version rather than the documentation 
 | Paradigm / type system | Concatenative, stack-based, extensible; untyped — every value is a cell, and the stack-effect comment is the only signature |
 | Runtime or VM | No managed runtime: an outer interpreter that compiles colon definitions into threaded code, run by an inner interpreter (gforth forms dynamic superinstructions at run time) |
 | Package and build tool | None. Files are loaded in order with `include`/`require`; a turnkey build is `gforthmi` over an image (`*.fi`) |
-| Current release | No release, only implementations: gforth 0.7.9 (2021) is the reference free system, with Mecrisp-Stellaris, amforth, FlashForth and the commercial SwiftForth and VFX Forth on their own schedules — check the current release |
+| Current release | No release, only implementations: gforth 1.0.0 (25 October 2026) is the reference free system, with Mecrisp-Stellaris, amforth, FlashForth and the commercial SwiftForth and VFX Forth on their own schedules — check the current release |
 | Test runner | The Forth-2012 harness `ttester.fs`: `T{ ... -> ... }T`, loaded before the cases, read as a report |
 | Linter | None. `see`, `.s` and `words` are the substitute |
 | Formatter | None. The convention is one definition per block, 3–4 space indent, a stack comment on every `:` |
@@ -15663,25 +15663,6 @@ Keep the harness vendored and pinned: it is small, it changes rarely, and a test
 | `pad` used as a general buffer | the next word that uses `pad` overwrites your data | `create buf 4096 allot`, or `allocate` |
 | `throw` swallowed by a bare `catch` | an error becomes a value nobody checks | `throw` it on, or branch on the `ior` immediately |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `:12: Stack underflow` | a word consumed more cells than were pushed | read the effect comment of the word at that line |
-| `Stack overflow` | unbounded recursion, or a loop that pushes each pass | convert to a loop, check the per-iteration pushes |
-| `Undefined word` | typo, or used before definition | define earlier, `require` the file, check `words` |
-| `Interpreting a compile-only word` | `if`/`then`/`;`/`do` used outside a definition | wrap in `: ... ;` |
-| `unstructured` | `if` without `then`, or a control structure crossing a definition boundary | balance the structure in one definition |
-| `Invalid memory address` | `@`/`!` on an uninitialised, freed or misaligned address | check the variable is initialised and the address is cell-aligned |
-| `Division by zero` | `/` or `mod` with a zero divisor | guard it |
-| `Aborted` | an `abort"` fired, or `abort` was reached | read the message printed before it |
-| `No such file or directory` from `included` | the path is relative to the wrong directory, or not on the Forth path | `--path=`, or an absolute path |
-| `Attempt to use zero-length string as a name` | `create`/`:` given an empty name, usually from a parsed string | check the parser output before defining |
-| `Invalid name argument` | a definition name taken from data is not a valid word name | sanitise, or use an execution token instead |
-| `Unhandled exception` / non-zero exit from `-e` | a `throw` code reached the top level | look up the `throw` code at the failing word |
-| `Invalid memory address` right after `allot` | the buffer was written past its end | check the length against the `constant` size |
-| `Allot: dictionary overflow` | the dictionary is full | `gforthmi` with a bigger `-m`, or grow `here` at startup |
-
 ### Debugging
 
 There is no attach step worth having: the system is already running, and the loop is edit, reload the file, look at the stack. `~~` (from `debugs.fs`) prints the source line and the current stack contents without consuming anything, and it is meant to be inserted and later deleted.
@@ -15707,6 +15688,25 @@ include app.fs
 If `.s` shows one item where the effect comment promised two, the word consumed something it did not push; if it shows five, a branch left its flag. Push the arguments, call the word, read `.s`, and bisect by calling the words inside it with the same arguments. There is no watch window and no named stack trace, so the stack *is* the evidence — and a saved image (`gforthmi`) is how you get back to a known state without reloading a file that now crashes on load.
 
 A Forth "stack trace" is only a set of addresses unless the build kept names, so the stack itself is the real evidence. The three tells: a word that is correct alone but wrong when called means its stack effect differs from what the caller assumes; a value that is always the previous result means a missing `drop` or a `dup` left on the stack; a crash or hang on the second iteration means the loop left an item on the stack each pass, or `do` was used where the range can be empty.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `:12: Stack underflow` | a word consumed more cells than were pushed | read the effect comment of the word at that line |
+| `Stack overflow` | unbounded recursion, or a loop that pushes each pass | convert to a loop, check the per-iteration pushes |
+| `Undefined word` | typo, or used before definition | define earlier, `require` the file, check `words` |
+| `Interpreting a compile-only word` | `if`/`then`/`;`/`do` used outside a definition | wrap in `: ... ;` |
+| `unstructured` | `if` without `then`, or a control structure crossing a definition boundary | balance the structure in one definition |
+| `Invalid memory address` | `@`/`!` on an uninitialised, freed or misaligned address | check the variable is initialised and the address is cell-aligned |
+| `Division by zero` | `/` or `mod` with a zero divisor | guard it |
+| `Aborted` | an `abort"` fired, or `abort` was reached | read the message printed before it |
+| `No such file or directory` from `included` | the path is relative to the wrong directory, or not on the Forth path | `--path=`, or an absolute path |
+| `Attempt to use zero-length string as a name` | `create`/`:` given an empty name, usually from a parsed string | check the parser output before defining |
+| `Invalid name argument` | a definition name taken from data is not a valid word name | sanitise, or use an execution token instead |
+| `Unhandled exception` / non-zero exit from `-e` | a `throw` code reached the top level | look up the `throw` code at the failing word |
+| `Invalid memory address` right after `allot` | the buffer was written past its end | check the length against the `constant` size |
+| `Allot: dictionary overflow` | the dictionary is full | `gforthmi` with a bigger `-m`, or grow `here` at startup |
 
 ### Performance
 
@@ -16061,7 +16061,7 @@ fpm new heat-run --app           # executable crate: app/main.f90
 
  # dependencies: edit fpm.toml, then
 fpm build                        # resolves and builds [dependencies]
-fpm search sparse                # query the fpm registry
+fpm search sparse                # needs the third-party fpm-search plugin on PATH
 
  # build, run, test
 fpm build
@@ -16341,15 +16341,15 @@ The before/after of the same loop, which is the highest-return change in the lan
 
 ```fortran
 ! before: i innermost over the second index - every access a cache line apart
-do i = 1, n
-   do j = 1, m
+do j = 1, m
+   do i = 1, n
       b(j,i) = a(j,i) * 2.0_real64
    end do
 end do
 
 ! after: j innermost over the first index - streaming, and vectorisable
-do j = 1, m
-   do i = 1, n
+do i = 1, n
+   do j = 1, m
       b(j,i) = a(j,i) * 2.0_real64
    end do
 end do
@@ -16426,19 +16426,6 @@ Keep a small reference case — an analytic solution, a NumPy script, or the pre
 | `stop` called inside a library routine | kills the host program, no cleanup, no return code to the caller | return a status argument; `error stop` only in the top-level program |
 | Unchecked `info` from a LAPACK call | a singular matrix silently produces `NaN`s and the run continues | `if (info /= 0)` and handle it at the call site |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `Symbol 'x' at (1) has no IMPLICIT type` | `implicit none` is on and `x` was never declared — often a typo | declare it, or fix the spelling |
-| `Unclassifiable statement at (1)` | syntax the parser cannot place; usually a missing `&` on a continued line or a statement outside a procedure | check the continuation `&` at both ends of the line break |
-| `Fortran runtime error: Index '11' of array 'a' outside of expected range (10)` | a real out-of-bounds access, caught by `-fcheck=bounds` | fix the index; check the loop bound and the array's declared extent |
-| `Fortran runtime error: Floating point exception` | `-ffpe-trap` caught a divide by zero, invalid operation or overflow | find the zero denominator; check the expression, not the flag |
-| `Fortran runtime error: Bad value during integer read` | the input stream held something that is not an integer for that field | read as character and parse; check the record format |
-| `Explicit interface required for 'f' at (1): assumed-shape argument` | the callee is not in a module and has no interface block | move it into a module |
-| `undefined reference to 'foo_'` | link failure: the object is missing, in the wrong order, or the symbol name differs (C interop without `bind(C)`) | put the object/library after the caller; add `bind(C, name="foo")` |
-| `Cannot open module file 'heat_grid.mod' for reading` | the `.mod` directory is not on the include path, or the module failed to compile | pass the same `-J`/`-I` dir to every compilation |
-
 ### Debugging
 
 Attach with `gdb ./build/app` after compiling with `-g -O0`; `-O2` reorders and inlines, so variables read as `optimized out`. For an MPI job, `mpirun -n 4 xterm -e gdb ./app`, or `gdb -p` on the pid of the rank that hangs.
@@ -16476,6 +16463,19 @@ $2 = (0, 0, 0, 0, 0)
 gfortran emits the array descriptor, so `size(u)` and a slice both work in the debugger, which they do not in C without extra work. `bt full` then names the frame that *supplied* the bad bound — and it is nearly always the caller, not the line where the check fired.
 
 `-Warray-temporaries` names every hidden copy, and `-finit-real=snan` makes an uninitialised value announce itself as `NaN` instead of hiding as 0.0. Three tells identify the usual culprit: a value that is exactly 0.0 where a computed number should be (implicit typing or integer division); a result that changes with `-O0` vs `-O3` but is stable within one build (uninitialised memory or a race); a run that is correct at `n=100` and wrong at `n=1000` (bounds, a fixed-size scratch array, or a stack limit).
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `Symbol 'x' at (1) has no IMPLICIT type` | `implicit none` is on and `x` was never declared — often a typo | declare it, or fix the spelling |
+| `Unclassifiable statement at (1)` | syntax the parser cannot place; usually a missing `&` on a continued line or a statement outside a procedure | check the continuation `&` at both ends of the line break |
+| `Fortran runtime error: Index '11' of array 'a' outside of expected range (10)` | a real out-of-bounds access, caught by `-fcheck=bounds` | fix the index; check the loop bound and the array's declared extent |
+| `Fortran runtime error: Floating point exception` | `-ffpe-trap` caught a divide by zero, invalid operation or overflow | find the zero denominator; check the expression, not the flag |
+| `Fortran runtime error: Bad value during integer read` | the input stream held something that is not an integer for that field | read as character and parse; check the record format |
+| `Explicit interface required for 'f' at (1): assumed-shape argument` | the callee is not in a module and has no interface block | move it into a module |
+| `undefined reference to 'foo_'` | link failure: the object is missing, in the wrong order, or the symbol name differs (C interop without `bind(C)`) | put the object/library after the caller; add `bind(C, name="foo")` |
+| `Cannot open module file 'heat_grid.mod' for reading` | the `.mod` directory is not on the include path, or the module failed to compile | pass the same `-J`/`-I` dir to every compilation |
 
 ### Performance
 
@@ -19157,7 +19157,7 @@ Release hygiene: tag with semantic versions, publish the SBOM (`syft bin/app -o 
 | Release cadence | Groovy: a minor roughly yearly (5.0 in Aug 2025, 5.1.x the current patch line); Gradle: SemVer since 9.0, patch releases every couple of weeks (9.9.0 on 2026-11-06, 9.9.4 on 2026-12-10) |
 | Where it is used | Gradle build scripts and convention plugins, Jenkins pipeline definitions, Spock suites, Geb browser tests, Grails and Micronaut applications, internal DSLs over Java libraries |
 | Concurrency model | Java threads, executors and `java.util.concurrent` in code; Gradle daemon plus worker processes and parallel task execution in builds |
-| Versions worth pinning | Groovy 5.1.4 stable (JDK 11+), Groovy 6.0 in progress (JDK 17), Gradle 9.9.4 latest, Spock 2.5 (2026-10-06) |
+| Versions worth pinning | Groovy 6.0.1 stable (JDK 17+), Groovy 5.1.4 still maintained on JDK 11+, Gradle 9.9.4 latest, Spock 2.5 (2026-10-06) |
 
 ### Snapshot
 
@@ -19392,7 +19392,6 @@ gradle init --type groovy-application --dsl kotlin --project-name demo --package
 ./gradlew wrapper --gradle-version <current>   # pin it; commit gradlew + gradle-wrapper.jar
 sdk install groovy                              # standalone CLI only; Gradle brings its own Groovy
 
-## dependencies
 ## dependencies
 ./gradlew dependencyInsight --dependency guava --configuration runtimeClasspath
 
@@ -22121,7 +22120,7 @@ Sources: [W3C Markup Validation Service](https://validator.w3.org/about.html), [
 | Formatter | google-java-format, normally driven by Spotless or the Maven formatter plugin |
 | Debugger | JDWP over a socket: IDE remote attach, `jdb`, plus `jcmd`/`jstack` on a live process |
 | Profiler | JDK Flight Recorder (`jfr`) plus `jcmd`, async-profiler for CPU and allocation flame graphs, JMH for honest microbenchmarks |
-| Release cadence | A feature release every six months (March and September); every eighth release is an LTS — 17 in 2021, 21 in 2023, 25 in 2025, 29 in 2027 |
+| Release cadence | A feature release every six months (March and September); every fourth release is an LTS, i.e. every two years — 17 in 2021, 21 in 2023, 25 in 2025, 29 in 2027 |
 | Bytecode target | `--release N` sets both the class-file version and the API surface; a class file compiled for a newer JDK fails on an older runtime with `UnsupportedClassVersionError` |
 | Where it is used | Server-side services and Android (different toolchain), data platforms (Kafka, Spark, Flink, Elasticsearch), build tooling (Gradle, Maven plugins), large enterprise systems |
 
@@ -44559,21 +44558,6 @@ Notes that save an afternoon each. `--locked-mode` needs a committed `packages.l
 | `My.Settings`/`My.Computer` in a library | Cannot port to modern .NET; blocks in a service; secrets in a user-profile file | Configuration + `ILogger`; keep `My` in the WinForms project |
 | Unclosed `SqlConnection`/`DataReader` | Pool exhaustion: `Timeout expired ... obtaining a connection from the pool` | `Using` for both; never return a reader |
 
-### Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `BC30512: Option Strict On disallows implicit conversions from 'Double' to 'Integer'.` | A narrowing conversion with no explicit cast | `CInt`/`Convert.ToInt32`/`Math.Round`, and decide the rounding mode |
-| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast`, then call it |
-| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check `Imports`, then the access modifier. VB is case-insensitive, so it is never casing |
-| `BC30002: Type 'X' is not defined.` | Missing reference or `Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
-| `BC42104: Variable 'x' is used before it has been assigned a value.` | A local read on a path where it was never assigned | Assign at declaration; it is a warning, so it only fails the build if promoted |
-| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check which package version restored |
-| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed, implicit or `CInt` | `Integer.TryParse` and handle the failure |
-| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.`; `If(x, fallback)`; `Option Strict On` |
-| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable so the compiler catches it |
-| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | A COM component is unregistered, or the bitness is wrong | Register it, or set `<PlatformTarget>` to match |
-
 ### Debugging
 
 Attach with Visual Studio (Debug > Attach to Process). Edit and Continue works for VB on .NET Framework and is the fastest loop for a form or a business rule; on modern .NET it is more limited, so expect to restart. VS Code attaches through `vsdbg` with `"type": "coreclr"`, but there is no VB language service, so you get debugging and no IntelliSense.
@@ -44593,6 +44577,21 @@ Three tells:
 1. **`InvalidCastException`/`MissingMemberException` with no cast on the source line** — late binding or an implicit conversion on an `Object`, `DataRow` or COM value. Turn on `Option Strict On` and the compiler points at the line.
 2. **A value that is "sometimes wrong, never an error"** — nothing threw, so there is no stack trace. Audit conversions, comparisons and cultures, not control flow.
 3. **`COMException`/`TargetInvocationException` in the stack** — the failure is in the COM server or the reflected call. Check bitness (x86 versus x64), registration and the interop assembly version.
+
+### Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `BC30512: Option Strict On disallows implicit conversions from 'Double' to 'Integer'.` | A narrowing conversion with no explicit cast | `CInt`/`Convert.ToInt32`/`Math.Round`, and decide the rounding mode |
+| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast`, then call it |
+| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check `Imports`, then the access modifier. VB is case-insensitive, so it is never casing |
+| `BC30002: Type 'X' is not defined.` | Missing reference or `Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
+| `BC42104: Variable 'x' is used before it has been assigned a value.` | A local read on a path where it was never assigned | Assign at declaration; it is a warning, so it only fails the build if promoted |
+| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check which package version restored |
+| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed, implicit or `CInt` | `Integer.TryParse` and handle the failure |
+| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.`; `If(x, fallback)`; `Option Strict On` |
+| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable so the compiler catches it |
+| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | A COM component is unregistered, or the bitness is wrong | Register it, or set `<PlatformTarget>` to match |
 
 ### Performance
 
@@ -45353,6 +45352,20 @@ A protocol assertion fires on the cycle the protocol broke, which is worth a tho
 | Mixing `std_logic_arith` and `numeric_std` | Ambiguous operator errors, or silently different results | `numeric_std` only, everywhere |
 | Unregistered block RAM read | Distributed RAM instead of BRAM; huge LUT blowup | Register the read data (synchronous read) to infer BRAM |
 
+### Debugging
+
+There is no stack trace. The debugger is a waveform and a cycle number, and the closest thing to a breakpoint is `verilator --gdb`, which puts gdb on the generated C++ model so you can break where a signal is assigned.
+
+- `$dumpfile("wave.vcd"); $dumpvars(0, tb_top);` in the testbench, or `--trace-fst` for Verilator, `--vcd=`/`--wave=` for GHDL/NVC; then `gtkwave` or `surfer`. Find the cycle where the symptom appears and walk backwards.
+- `$display("%0t: state=%b cnt=%0d", $time, state, cnt)` — the timestamp is what aligns a log with a waveform. `$fatal`, `$error` and `$warning` carry severity and stop or continue the run.
+- `verilator --lint-only -Wall -Wno-fatal` first, always: `LATCH`, `WIDTH`, `MULTIDRIVEN`, `BLKSEQ`, `UNOPTFLAT` and `CASEINCOMPLETE` catch most defects statically, before a single cycle runs.
+- `ghdl -r --std=08 tb_top --stop-time=100us` bounds a hanging run; `--assert-level=error` makes assertions fatal.
+- `sby -f prop.sby` for a formal proof of a small property — the only way to establish "this FIFO never overflows" rather than "it did not overflow in these thousand cycles".
+- Bisect with `` `ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.
+- Synthesise and read the resource and timing report. A design that simulates correctly and misses timing is not correct.
+
+Three tells: it simulates but fails in hardware (an inferred latch, an `initial` block, or an `X` that simulation treated as `0`); `X` appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it fails only for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).
+
 ### Error decoder
 
 | Message | What it means | What to do |
@@ -45369,20 +45382,6 @@ A protocol assertion fires on the cycle the protocol broke, which is worth a tho
 | `bound check failure` / `overflow detected` (GHDL runtime) | An out-of-range index or arithmetic overflow in simulation | It is a real defect; fix the range, do not disable checks |
 | `signal 'x' has multiple drivers` (VHDL elaboration) | An unresolved type driven from two places | One driver, or a resolved type with a real resolution function |
 | `ERROR: Module 'x' referenced in module 'y' is not part of the design` (Yosys) | A missing source file or wrong `-top` | Add it to the filelist; check `hierarchy -check` |
-
-### Debugging
-
-There is no stack trace. The debugger is a waveform and a cycle number, and the closest thing to a breakpoint is `verilator --gdb`, which puts gdb on the generated C++ model so you can break where a signal is assigned.
-
-- `$dumpfile("wave.vcd"); $dumpvars(0, tb_top);` in the testbench, or `--trace-fst` for Verilator, `--vcd=`/`--wave=` for GHDL/NVC; then `gtkwave` or `surfer`. Find the cycle where the symptom appears and walk backwards.
-- `$display("%0t: state=%b cnt=%0d", $time, state, cnt)` — the timestamp is what aligns a log with a waveform. `$fatal`, `$error` and `$warning` carry severity and stop or continue the run.
-- `verilator --lint-only -Wall -Wno-fatal` first, always: `LATCH`, `WIDTH`, `MULTIDRIVEN`, `BLKSEQ`, `UNOPTFLAT` and `CASEINCOMPLETE` catch most defects statically, before a single cycle runs.
-- `ghdl -r --std=08 tb_top --stop-time=100us` bounds a hanging run; `--assert-level=error` makes assertions fatal.
-- `sby -f prop.sby` for a formal proof of a small property — the only way to establish "this FIFO never overflows" rather than "it did not overflow in these thousand cycles".
-- Bisect with `` `ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.
-- Synthesise and read the resource and timing report. A design that simulates correctly and misses timing is not correct.
-
-Three tells: it simulates but fails in hardware (an inferred latch, an `initial` block, or an `X` that simulation treated as `0`); `X` appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it fails only for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).
 
 ### Performance
 
@@ -46138,6 +46137,21 @@ try writeIt(text);
 | Reading `undefined` | Nondeterministic values, flaky tests | Initialise, or `std.mem.zeroes` when zero is meaningful |
 | Formatting into a fixed buffer | `error.NoSpaceLeft`, or truncated output | Size with `std.fmt.count`, or use an allocating writer |
 
+### Debugging
+
+Build with `-Doptimize=Debug` (or `-O Debug` for `zig build-exe`) so symbols and safety checks exist, then `gdb ./zig-out/bin/app` or `lldb ./zig-out/bin/app`; `break src/main.zig:42`, `run`, `bt`, `frame 1`, `p x` are the same commands as on C. `@breakpoint()` in source is an unconditional trap at exactly that line, which is faster than guessing a breakpoint in generated code. `-freference-trace=10` prints the comptime instantiation chain — the only practical way to read a type error inside a generic.
+
+A panic reads `thread 1234 panic: integer overflow`, then `file.zig:line:col: 0xADDR in functionName (module)`, then `???:?:?: 0xADDR in ???` for frames without symbols. The second line is the expression that trapped; the `???` frames are usually libc — read upward from the first named frame. In a ReleaseFast build there is no trace at all: a crash is a raw SIGSEGV and wrong values are silent, which is the signal to rebuild with ReleaseSafe before investigating.
+
+- `zig build test -Doptimize=ReleaseSafe` converts silent UB and overflow into panics while keeping optimisation on, so timing-dependent bugs still reproduce.
+- `std.debug.print("x={d} y={s}\n", .{ x, y })` writes to stderr, needs no `io`, and is unbuffered — the fastest instrumentation that survives release builds.
+- `std.testing.expectEqualDeep` and `expectEqualSlices` print both values on failure, which a hand-rolled comparison does not.
+- `std.testing.allocator` fails a test on any leak or double free, with the allocation's stack trace.
+- `@errorReturnTrace()` shows where an error came from when the value carries no context.
+- `valgrind ./zig-out/bin/app` catches use-after-free that safety checks cannot see; `perf record -g` then `perf report` is the default profiler on Linux.
+
+Three tells: wrong values with no panic in a `ReleaseFast` build means undefined behaviour that Debug was catching — rebuild ReleaseSafe and the panic names the line. A panic whose trace starts in `std.mem.copyForwards` or an allocator frame means a stale or wrongly sized slice. `error: unable to resolve comptime value` means a runtime value reached a comptime context — look for a missing `comptime` parameter, a field read in a type expression, or a loop that never terminates at compile time.
+
 ### Error decoder
 
 | Message | What it means | What to do |
@@ -46154,21 +46168,6 @@ try writeIt(text);
 | `panic: integer overflow` | Arithmetic exceeded the type's range in a checked build | Widen the type, or use `+%`/`std.math.mul` |
 | `panic: attempt to use null value` | `.?.` on an optional that was null | `orelse`, an `if` capture, or an explicit error return |
 | `error: root source file struct has no member named 'main'` | The file you compiled is not a program root | Pass the file with `pub fn main`, or build the library root |
-
-### Debugging
-
-Build with `-Doptimize=Debug` (or `-O Debug` for `zig build-exe`) so symbols and safety checks exist, then `gdb ./zig-out/bin/app` or `lldb ./zig-out/bin/app`; `break src/main.zig:42`, `run`, `bt`, `frame 1`, `p x` are the same commands as on C. `@breakpoint()` in source is an unconditional trap at exactly that line, which is faster than guessing a breakpoint in generated code. `-freference-trace=10` prints the comptime instantiation chain — the only practical way to read a type error inside a generic.
-
-A panic reads `thread 1234 panic: integer overflow`, then `file.zig:line:col: 0xADDR in functionName (module)`, then `???:?:?: 0xADDR in ???` for frames without symbols. The second line is the expression that trapped; the `???` frames are usually libc — read upward from the first named frame. In a ReleaseFast build there is no trace at all: a crash is a raw SIGSEGV and wrong values are silent, which is the signal to rebuild with ReleaseSafe before investigating.
-
-- `zig build test -Doptimize=ReleaseSafe` converts silent UB and overflow into panics while keeping optimisation on, so timing-dependent bugs still reproduce.
-- `std.debug.print("x={d} y={s}\n", .{ x, y })` writes to stderr, needs no `io`, and is unbuffered — the fastest instrumentation that survives release builds.
-- `std.testing.expectEqualDeep` and `expectEqualSlices` print both values on failure, which a hand-rolled comparison does not.
-- `std.testing.allocator` fails a test on any leak or double free, with the allocation's stack trace.
-- `@errorReturnTrace()` shows where an error came from when the value carries no context.
-- `valgrind ./zig-out/bin/app` catches use-after-free that safety checks cannot see; `perf record -g` then `perf report` is the default profiler on Linux.
-
-Three tells: wrong values with no panic in a `ReleaseFast` build means undefined behaviour that Debug was catching — rebuild ReleaseSafe and the panic names the line. A panic whose trace starts in `std.mem.copyForwards` or an allocator frame means a stale or wrongly sized slice. `error: unable to resolve comptime value` means a runtime value reached a comptime context — look for a missing `comptime` parameter, a field read in a type expression, or a loop that never terminates at compile time.
 
 ### Performance
 

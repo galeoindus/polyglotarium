@@ -12,7 +12,7 @@
 | Formatter | `clang-format` with a committed `.clang-format`; `clang-format --dry-run --Werror` as a CI gate |
 | Debugger | `gdb` or `lldb`, with ASan, UBSan, TSan and `-D_GLIBCXX_DEBUG` as the real diagnostic tools |
 | Profiler | `perf`, Intel VTune, Tracy, Valgrind Callgrind, Google Benchmark for micro-benchmarks |
-| Release cadence | ISO standard every three years: 2011, 2014, 2017, 2020, 2023; the next is C++26, in the final ISO stages at the time of writing |
+| Release cadence | ISO standard every three years: 2011, 2014, 2017, 2020, 2023; the next is C++26, whose DIS ballot did not pass in October 2026 and which went back for a further ballot, so C++23 remains the current standard |
 | Where it is used | Games and engines, HFT and low-latency services, embedded and firmware, browsers, databases, ML runtimes, operating-system components, CAD and media pipelines |
 | Current published standard | C++23, ISO/IEC 14882:2024 |
 

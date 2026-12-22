@@ -15,7 +15,7 @@
 | Release cadence | Groovy: a minor roughly yearly (5.0 in Aug 2025, 5.1.x the current patch line); Gradle: SemVer since 9.0, patch releases every couple of weeks (9.9.0 on 2026-11-06, 9.9.4 on 2026-12-10) |
 | Where it is used | Gradle build scripts and convention plugins, Jenkins pipeline definitions, Spock suites, Geb browser tests, Grails and Micronaut applications, internal DSLs over Java libraries |
 | Concurrency model | Java threads, executors and `java.util.concurrent` in code; Gradle daemon plus worker processes and parallel task execution in builds |
-| Versions worth pinning | Groovy 5.1.4 stable (JDK 11+), Groovy 6.0 in progress (JDK 17), Gradle 9.9.4 latest, Spock 2.5 (2026-10-06) |
+| Versions worth pinning | Groovy 6.0.1 stable (JDK 17+), Groovy 5.1.4 still maintained on JDK 11+, Gradle 9.9.4 latest, Spock 2.5 (2026-10-06) |
 
 ## Snapshot
 
@@ -250,7 +250,6 @@ gradle init --type groovy-application --dsl kotlin --project-name demo --package
 ./gradlew wrapper --gradle-version <current>   # pin it; commit gradlew + gradle-wrapper.jar
 sdk install groovy                              # standalone CLI only; Gradle brings its own Groovy
 
-# dependencies
 # dependencies
 ./gradlew dependencyInsight --dependency guava --configuration runtimeClasspath
 

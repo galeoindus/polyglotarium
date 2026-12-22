@@ -10,6 +10,9 @@
     'where which while who why will with you your').split(' ');
 
   var index = null;          // [{t,d,href,k,x,lx,tokens}]
+  var indexFailed = false;
+  var turnNo = 0;
+  var userHidSources = false;
   var postings = null;       // token -> [itemIndex]
   var idf = null;
   var loading = null;
@@ -22,6 +25,9 @@
   var sourcesBtn = document.getElementById('doomSources');
   var clearBtn = document.getElementById('doomClear');
   var filter = document.getElementById('railFilter');
+  var sourcesClose = document.getElementById('doomSourcesClose');
+  var appShell = document.querySelector('.app');
+  var narrow = window.matchMedia('(max-width:980px)');
 
   // Small, transparent Hindi-to-English query bridge. The corpus is authored in
   // English; these aliases let Hindi-speaking readers reach the same local pages.
@@ -44,8 +50,10 @@
   function tokens(text) {
     var raw = String(text || '').toLowerCase();
     var aliases = [];
-    Object.keys(HINDI_TERMS).forEach(function (term) {
-      if (raw.indexOf(term) !== -1) aliases.push(HINDI_TERMS[term]);
+    // Whole-word matching only: a substring test turned 'लोगो' (logo) into 'go'.
+    var words = raw.split(/[\s,.;:!?()\[\]{}"'/]+/).filter(Boolean);
+    words.forEach(function (word) {
+      if (HINDI_TERMS[word]) aliases.push(HINDI_TERMS[word]);
     });
     return (raw + ' ' + aliases.join(' '))
       .replace(/[^a-z0-9_+#.\-\s]/g, ' ')
@@ -76,7 +84,16 @@
         });
         return index;
       })
-      .catch(function () { index = []; postings = {}; idf = {}; return []; });
+      .catch(function () {
+        index = []; postings = {}; idf = {};
+        indexFailed = true;
+        var status = document.querySelector('.status-dot');
+        if (status) {
+          status.classList.add('is-error');
+          status.innerHTML = '<i></i> Index unavailable';
+        }
+        return [];
+      });
     return loading;
   }
 
@@ -167,26 +184,45 @@
     return n;
   }
 
-  function renderSources(results, query) {
-    sourceList.innerHTML = '';
+  // One control for both layouts: a fixed side panel on wide screens and an
+  // on-demand drawer below 980px, where the panel used to be removed entirely.
+  function setSources(open) {
+    if (!sourcePane) return;
+    sourcePane.hidden = !open;
+    if (appShell) appShell.classList.toggle('sources-open', !!open && narrow.matches);
+    if (sourcesBtn) sourcesBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  }
+
+  function sourcesOpen() {
+    return !!sourcePane && !sourcePane.hidden;
+  }
+
+  function renderSources(results, query, turnId) {
+    var empty = sourceList.querySelector('.sources-empty');
+    if (empty) empty.remove();
+    var group = el('section', 'source-group');
+    group.innerHTML = '<h3>Answer ' + turnId + '</h3>';
     if (!results.length) {
-      sourceList.appendChild(el('p', 'sources-empty', 'No passage matched. Try fewer words, or the exact error text.'));
+      group.appendChild(el('p', 'sources-empty', 'No passage matched. Try fewer words, or the exact error text.'));
+      sourceList.appendChild(group);
       return;
     }
     results.forEach(function (r, i) {
       var a = el('a', 'source-row');
       a.href = '..' + r.item.href;
       a.innerHTML = '<span class="cite">' + (i + 1) + '</span>' +
-        '<b>' + r.item.t + '</b>' +
-        '<small>' + (r.item.d || r.item.k) + '</small>' +
+        '<b>' + escapeHtml(r.item.t) + '</b>' +
+        '<small>' + escapeHtml(r.item.d || r.item.k) + '</small>' +
         '<p>' + highlight(escapeHtml(snippet(r.item, query)), query) + '</p>';
-      sourceList.appendChild(a);
+      group.appendChild(a);
     });
+    sourceList.appendChild(group);
   }
 
   function ask(query) {
     if (!query || !query.trim()) return;
     var q = query.trim();
+    var turnId = ++turnNo;
 
     var userTurn = el('div', 'turn turn-user');
     userTurn.appendChild(el('p', null, escapeHtml(q)));
@@ -201,9 +237,13 @@
       var results = score(q);
       var box = turn.querySelector('.answer');
       if (!results.length) {
-        box.innerHTML = '<p>Nothing in the library matches <b>' + escapeHtml(q) + '</b>.</p>' +
-          '<p>The index covers every language reference, playbook, defect rule and doc page on this site, so this is a real miss rather than a ranking problem. Try the exact error text, or a language name.</p>';
-        renderSources([], q);
+        box.innerHTML = indexFailed
+          ? '<p>The library index could not be loaded, so nothing could be searched.</p>' +
+            '<p>This is a delivery problem, not an empty result. Reload the page to retry.</p>'
+          : '<p>Nothing in the library matches <b>' + escapeHtml(q) + '</b>.</p>' +
+            '<p>The index covers every language reference, playbook, defect rule and doc page on this site, so this is a real miss rather than a ranking problem. Try the exact error text, or a language name.</p>';
+        renderSources([], q, turnId);
+        scrollToTurn(turn);
         return;
       }
       var extracted = extractAnswer(results, q);
@@ -221,17 +261,23 @@
           '<a class="doom-open" href="..' + r.item.href + '">Open this page</a>' +
           '</div>';
       });
-      html += '<div class="answer-meta"><span class="source-chip" id="doomChip">' + results.length +
-        ' source' + (results.length === 1 ? '' : 's') + '</span><span>Retrieved from the library files · no model call</span></div>';
+      html += '<div class="answer-meta"><button type="button" class="source-chip" id="doomChip">' + results.length +
+        ' source' + (results.length === 1 ? '' : 's') + '</button><span>Retrieved from the library files · no model call</span></div>';
       box.innerHTML = html;
-      renderSources(results, q);
-      if (sourcePane && getComputedStyle(sourcePane).display === 'none') {
-        sourcePane.style.display = '';
-        if (sourcesBtn) sourcesBtn.setAttribute('aria-pressed', 'true');
-      }
+      renderSources(results, q, turnId);
+      // Only open the pane the reader has not closed themselves.
+      if (!narrow.matches && !userHidSources) setSources(true);
+      else if (sourcesBtn) sourcesBtn.setAttribute('data-count', String(results.length));
+      scrollToTurn(turn);
       var chip = box.querySelector('#doomChip');
       if (chip) chip.addEventListener('click', function () {
-        if (sourcePane) sourcePane.scrollTop = 0;
+        setSources(true);
+        if (sourcePane) {
+          var group = sourceList.querySelectorAll('.source-group');
+          var mine = group[group.length - 1];
+          if (mine) mine.scrollIntoView({ block: 'start' });
+          sourcePane.focus({ preventScroll: true });
+        }
       });
     });
   }
@@ -264,6 +310,17 @@
     return selected;
   }
 
+  function scrollToTurn(turn) {
+    if (!turn) return;
+    // Scroll the conversation pane, not the document: the pane is the scroller.
+    var top = turn.offsetTop - thread.offsetTop;
+    if (typeof thread.scrollTo === 'function') {
+      thread.scrollTo({ top: Math.max(0, top - 12), behavior: 'smooth' });
+    } else {
+      thread.scrollTop = Math.max(0, top - 12);
+    }
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -274,6 +331,15 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = input.value;
+      if (!q.trim()) {
+        input.focus();
+        var note = document.querySelector('.composer-note');
+        if (note) {
+          note.textContent = 'Type a question first — a language, an error message or a rule name.';
+          note.classList.add('is-hint');
+        }
+        return;
+      }
       input.value = '';
       input.style.height = '';
       ask(q);
@@ -298,26 +364,66 @@
     });
   });
 
-  if (clearBtn) {
+  if (clearBtn && thread) {
     clearBtn.addEventListener('click', function () {
-      location.reload();
+      var intro = thread.querySelector('.doom-intro');
+      thread.innerHTML = '';
+      if (intro) thread.appendChild(intro);
+      if (sourceList) {
+        sourceList.innerHTML = '<p class="sources-empty">Ask a question and the passages behind the answer appear here.</p>';
+      }
+      turnNo = 0;
+      if (sourcesBtn) sourcesBtn.removeAttribute('data-count');
+      if (input) input.focus();
+      thread.scrollTop = 0;
     });
   }
 
-  if (sourcesBtn && sourcePane) {
+  if (sourcesBtn) {
     sourcesBtn.addEventListener('click', function () {
-      var hidden = getComputedStyle(sourcePane).display === 'none';
-      sourcePane.style.display = hidden ? '' : 'none';
-      sourcesBtn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      var open = !sourcesOpen();
+      userHidSources = !open;
+      setSources(open);
     });
   }
+
+  if (sourcesClose) {
+    sourcesClose.addEventListener('click', function () {
+      setSources(false);
+      if (sourcesBtn) sourcesBtn.focus();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && narrow.matches && sourcesOpen()) {
+      setSources(false);
+      if (sourcesBtn) sourcesBtn.focus();
+    }
+  });
+
+  // The drawer starts closed on small screens so it never covers an answer.
+  if (narrow.matches) setSources(false);
+  narrow.addEventListener('change', function (e) {
+    setSources(!e.matches);
+  });
 
   if (filter) {
     filter.addEventListener('input', function () {
-      var q = filter.value.toLowerCase();
+      var q = filter.value.trim().toLowerCase();
+      var shown = 0;
       document.querySelectorAll('.rail-item').forEach(function (a) {
-        a.style.display = a.textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+        var match = a.textContent.toLowerCase().indexOf(q) !== -1;
+        a.style.display = match ? '' : 'none';
+        if (match) shown += 1;
       });
+      var empty = document.getElementById('railEmpty');
+      if (!empty) {
+        empty = el('p', 'rail-empty', 'No language matches that filter.');
+        empty.id = 'railEmpty';
+        var group = document.querySelector('.rail-group');
+        if (group) group.appendChild(empty);
+      }
+      empty.hidden = shown > 0;
     });
   }
 

@@ -203,7 +203,7 @@ fpm new heat-run --app           # executable crate: app/main.f90
 
  # dependencies: edit fpm.toml, then
 fpm build                        # resolves and builds [dependencies]
-fpm search sparse                # query the fpm registry
+fpm search sparse                # needs the third-party fpm-search plugin on PATH
 
  # build, run, test
 fpm build
@@ -483,15 +483,15 @@ The before/after of the same loop, which is the highest-return change in the lan
 
 ```fortran
 ! before: i innermost over the second index - every access a cache line apart
-do i = 1, n
-   do j = 1, m
+do j = 1, m
+   do i = 1, n
       b(j,i) = a(j,i) * 2.0_real64
    end do
 end do
 
 ! after: j innermost over the first index - streaming, and vectorisable
-do j = 1, m
-   do i = 1, n
+do i = 1, n
+   do j = 1, m
       b(j,i) = a(j,i) * 2.0_real64
    end do
 end do
@@ -568,19 +568,6 @@ Keep a small reference case — an analytic solution, a NumPy script, or the pre
 | `stop` called inside a library routine | kills the host program, no cleanup, no return code to the caller | return a status argument; `error stop` only in the top-level program |
 | Unchecked `info` from a LAPACK call | a singular matrix silently produces `NaN`s and the run continues | `if (info /= 0)` and handle it at the call site |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `Symbol 'x' at (1) has no IMPLICIT type` | `implicit none` is on and `x` was never declared — often a typo | declare it, or fix the spelling |
-| `Unclassifiable statement at (1)` | syntax the parser cannot place; usually a missing `&` on a continued line or a statement outside a procedure | check the continuation `&` at both ends of the line break |
-| `Fortran runtime error: Index '11' of array 'a' outside of expected range (10)` | a real out-of-bounds access, caught by `-fcheck=bounds` | fix the index; check the loop bound and the array's declared extent |
-| `Fortran runtime error: Floating point exception` | `-ffpe-trap` caught a divide by zero, invalid operation or overflow | find the zero denominator; check the expression, not the flag |
-| `Fortran runtime error: Bad value during integer read` | the input stream held something that is not an integer for that field | read as character and parse; check the record format |
-| `Explicit interface required for 'f' at (1): assumed-shape argument` | the callee is not in a module and has no interface block | move it into a module |
-| `undefined reference to 'foo_'` | link failure: the object is missing, in the wrong order, or the symbol name differs (C interop without `bind(C)`) | put the object/library after the caller; add `bind(C, name="foo")` |
-| `Cannot open module file 'heat_grid.mod' for reading` | the `.mod` directory is not on the include path, or the module failed to compile | pass the same `-J`/`-I` dir to every compilation |
-
 ## Debugging
 
 Attach with `gdb ./build/app` after compiling with `-g -O0`; `-O2` reorders and inlines, so variables read as `optimized out`. For an MPI job, `mpirun -n 4 xterm -e gdb ./app`, or `gdb -p` on the pid of the rank that hangs.
@@ -618,6 +605,19 @@ $2 = (0, 0, 0, 0, 0)
 gfortran emits the array descriptor, so `size(u)` and a slice both work in the debugger, which they do not in C without extra work. `bt full` then names the frame that *supplied* the bad bound — and it is nearly always the caller, not the line where the check fired.
 
 `-Warray-temporaries` names every hidden copy, and `-finit-real=snan` makes an uninitialised value announce itself as `NaN` instead of hiding as 0.0. Three tells identify the usual culprit: a value that is exactly 0.0 where a computed number should be (implicit typing or integer division); a result that changes with `-O0` vs `-O3` but is stable within one build (uninitialised memory or a race); a run that is correct at `n=100` and wrong at `n=1000` (bounds, a fixed-size scratch array, or a stack limit).
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `Symbol 'x' at (1) has no IMPLICIT type` | `implicit none` is on and `x` was never declared — often a typo | declare it, or fix the spelling |
+| `Unclassifiable statement at (1)` | syntax the parser cannot place; usually a missing `&` on a continued line or a statement outside a procedure | check the continuation `&` at both ends of the line break |
+| `Fortran runtime error: Index '11' of array 'a' outside of expected range (10)` | a real out-of-bounds access, caught by `-fcheck=bounds` | fix the index; check the loop bound and the array's declared extent |
+| `Fortran runtime error: Floating point exception` | `-ffpe-trap` caught a divide by zero, invalid operation or overflow | find the zero denominator; check the expression, not the flag |
+| `Fortran runtime error: Bad value during integer read` | the input stream held something that is not an integer for that field | read as character and parse; check the record format |
+| `Explicit interface required for 'f' at (1): assumed-shape argument` | the callee is not in a module and has no interface block | move it into a module |
+| `undefined reference to 'foo_'` | link failure: the object is missing, in the wrong order, or the symbol name differs (C interop without `bind(C)`) | put the object/library after the caller; add `bind(C, name="foo")` |
+| `Cannot open module file 'heat_grid.mod' for reading` | the `.mod` directory is not on the include path, or the module failed to compile | pass the same `-J`/`-I` dir to every compilation |
 
 ## Performance
 

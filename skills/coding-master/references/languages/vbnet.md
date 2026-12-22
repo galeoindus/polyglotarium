@@ -373,21 +373,6 @@ Notes that save an afternoon each. `--locked-mode` needs a committed `packages.l
 | `My.Settings`/`My.Computer` in a library | Cannot port to modern .NET; blocks in a service; secrets in a user-profile file | Configuration + `ILogger`; keep `My` in the WinForms project |
 | Unclosed `SqlConnection`/`DataReader` | Pool exhaustion: `Timeout expired ... obtaining a connection from the pool` | `Using` for both; never return a reader |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `BC30512: Option Strict On disallows implicit conversions from 'Double' to 'Integer'.` | A narrowing conversion with no explicit cast | `CInt`/`Convert.ToInt32`/`Math.Round`, and decide the rounding mode |
-| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast`, then call it |
-| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check `Imports`, then the access modifier. VB is case-insensitive, so it is never casing |
-| `BC30002: Type 'X' is not defined.` | Missing reference or `Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
-| `BC42104: Variable 'x' is used before it has been assigned a value.` | A local read on a path where it was never assigned | Assign at declaration; it is a warning, so it only fails the build if promoted |
-| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check which package version restored |
-| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed, implicit or `CInt` | `Integer.TryParse` and handle the failure |
-| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.`; `If(x, fallback)`; `Option Strict On` |
-| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable so the compiler catches it |
-| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | A COM component is unregistered, or the bitness is wrong | Register it, or set `<PlatformTarget>` to match |
-
 ## Debugging
 
 Attach with Visual Studio (Debug > Attach to Process). Edit and Continue works for VB on .NET Framework and is the fastest loop for a form or a business rule; on modern .NET it is more limited, so expect to restart. VS Code attaches through `vsdbg` with `"type": "coreclr"`, but there is no VB language service, so you get debugging and no IntelliSense.
@@ -407,6 +392,21 @@ Three tells:
 1. **`InvalidCastException`/`MissingMemberException` with no cast on the source line** — late binding or an implicit conversion on an `Object`, `DataRow` or COM value. Turn on `Option Strict On` and the compiler points at the line.
 2. **A value that is "sometimes wrong, never an error"** — nothing threw, so there is no stack trace. Audit conversions, comparisons and cultures, not control flow.
 3. **`COMException`/`TargetInvocationException` in the stack** — the failure is in the COM server or the reflected call. Check bitness (x86 versus x64), registration and the interop assembly version.
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `BC30512: Option Strict On disallows implicit conversions from 'Double' to 'Integer'.` | A narrowing conversion with no explicit cast | `CInt`/`Convert.ToInt32`/`Math.Round`, and decide the rounding mode |
+| `BC30574: Option Strict On disallows late binding.` | Calling a member on an `Object` | Declare the real type; `DirectCast`/`TryCast`, then call it |
+| `BC30451: 'X' is not declared. It may be inaccessible due to its protection level.` | Typo, missing `Imports`, or a `Private` member | Check `Imports`, then the access modifier. VB is case-insensitive, so it is never casing |
+| `BC30002: Type 'X' is not defined.` | Missing reference or `Imports`, or a project reference not added | `dotnet add reference`, add the `Imports`, check the target framework |
+| `BC42104: Variable 'x' is used before it has been assigned a value.` | A local read on a path where it was never assigned | Assign at declaration; it is a warning, so it only fails the build if promoted |
+| `BC40056: Namespace or type specified in the Imports 'X' doesn't contain any public member` | Wrong `Imports` for the referenced assembly version | Fix the namespace; check which package version restored |
+| `System.InvalidCastException: Conversion from string "abc" to type 'Integer' is not valid.` | A runtime string-to-number conversion failed, implicit or `CInt` | `Integer.TryParse` and handle the failure |
+| `System.NullReferenceException` on a `Nothing` | A reference was never set, or a lookup returned `Nothing` | `Is Nothing` checks; `?.`; `If(x, fallback)`; `Option Strict On` |
+| `System.MissingMemberException: Public member 'X' on type 'Y' not found.` | Late binding to a member that does not exist at runtime | Type the variable so the compiler catches it |
+| `System.Runtime.InteropServices.COMException (0x80040154): Class not registered` | A COM component is unregistered, or the bitness is wrong | Register it, or set `<PlatformTarget>` to match |
 
 ## Performance
 

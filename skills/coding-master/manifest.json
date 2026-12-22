@@ -95,7 +95,7 @@
     "languages": 60,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 1013461
+    "words": 1013571
   },
   "tools": {
     "python": [
@@ -280,13 +280,13 @@
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 3194631,
-      "sha256": "1ef76eecbb46288a"
+      "bytes": 3194965,
+      "sha256": "dfa13d44dc8928c1"
     },
     {
       "path": "references/languages/abap.md",
-      "bytes": 54138,
-      "sha256": "c4792e1d8dffb7d0"
+      "bytes": 54139,
+      "sha256": "0f05ea34a6fa2d2e"
     },
     {
       "path": "references/languages/actionscript.md",
@@ -305,8 +305,8 @@
     },
     {
       "path": "references/languages/ballerina.md",
-      "bytes": 52027,
-      "sha256": "3d08bd1147820fea"
+      "bytes": 52050,
+      "sha256": "ce2bdf37fc853195"
     },
     {
       "path": "references/languages/bash-shell.md",
@@ -335,8 +335,8 @@
     },
     {
       "path": "references/languages/cpp.md",
-      "bytes": 54976,
-      "sha256": "ba1965796fa7b48e"
+      "bytes": 55055,
+      "sha256": "9575e097e751a799"
     },
     {
       "path": "references/languages/crystal.md",
@@ -345,8 +345,8 @@
     },
     {
       "path": "references/languages/csharp-dotnet.md",
-      "bytes": 54846,
-      "sha256": "3f5eeb7bf36f32d8"
+      "bytes": 55008,
+      "sha256": "d28244f5f975975f"
     },
     {
       "path": "references/languages/cuda-opencl.md",
@@ -356,7 +356,7 @@
     {
       "path": "references/languages/d-lang.md",
       "bytes": 55814,
-      "sha256": "40f79cbffd3a0451"
+      "sha256": "6ada19d296d418fd"
     },
     {
       "path": "references/languages/dart-flutter.md",
@@ -375,18 +375,18 @@
     },
     {
       "path": "references/languages/erlang.md",
-      "bytes": 49601,
-      "sha256": "e007de13f3c8019a"
+      "bytes": 49619,
+      "sha256": "69140e32bd4e399b"
     },
     {
       "path": "references/languages/forth.md",
-      "bytes": 49750,
-      "sha256": "0e49a92bba9f25c0"
+      "bytes": 49761,
+      "sha256": "25d1f46961a6cd79"
     },
     {
       "path": "references/languages/fortran.md",
-      "bytes": 49972,
-      "sha256": "94fa0c34d2c27302"
+      "bytes": 49997,
+      "sha256": "b11d573b9007ee5a"
     },
     {
       "path": "references/languages/fsharp.md",
@@ -405,8 +405,8 @@
     },
     {
       "path": "references/languages/groovy-gradle.md",
-      "bytes": 54979,
-      "sha256": "cf3260ff13cf7784"
+      "bytes": 54973,
+      "sha256": "d4be5a677cb8b5fe"
     },
     {
       "path": "references/languages/haskell.md",
@@ -425,8 +425,8 @@
     },
     {
       "path": "references/languages/java.md",
-      "bytes": 52415,
-      "sha256": "8ec913986a19d2c0"
+      "bytes": 52437,
+      "sha256": "49d5b12248a1121f"
     },
     {
       "path": "references/languages/javascript-typescript.md",
@@ -571,17 +571,17 @@
     {
       "path": "references/languages/vbnet.md",
       "bytes": 53156,
-      "sha256": "caa729ff6a96b059"
+      "sha256": "95e5e60e2d1958ec"
     },
     {
       "path": "references/languages/verilog-vhdl.md",
       "bytes": 52971,
-      "sha256": "9aa21d998ef5a545"
+      "sha256": "109e86d9af3b4df6"
     },
     {
       "path": "references/languages/zig.md",
       "bytes": 54019,
-      "sha256": "036a6b6daef27009"
+      "sha256": "c554d060e5f238aa"
     },
     {
       "path": "scripts/py/cm.py",

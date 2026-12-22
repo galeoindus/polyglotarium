@@ -58,7 +58,29 @@ def read_json(path, default=None):
         return default
 
 
+SITE_URL = "https://polyglotarium.pages.dev"
+
+
+def page_url(rel: str) -> str:
+    """The public URL of a written file: index.html is the directory URL."""
+    rel = rel.replace(os.sep, "/")
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    if rel == "index.html":
+        return "/"
+    return "/" + rel
+
+
 def write(rel: str, body: str) -> None:
+    if rel.endswith(".html") and "</head>" in body:
+        # One canonical URL and one share URL per page, added here so every
+        # template (site layout, app layout and any future one) gets them.
+        url = SITE_URL + page_url(rel)
+        tags = (f'<link rel="canonical" href="{url}">\n'
+                f'<meta property="og:url" content="{url}">\n')
+        if 'name="robots"' not in body:
+            pass
+        body = body.replace("</head>", tags + "</head>", 1)
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -132,15 +154,6 @@ def h2s(text: str):
     return [m.group(1).strip() for m in re.finditer(r"^##\s+(.+)$", clean, re.M)]
 
 
-def strip_lead_heading(text: str) -> str:
-    lines = strip_front_matter(text).split("\n")
-    while lines and not lines[0].strip():
-        lines.pop(0)
-    if lines and lines[0].startswith("# "):
-        lines.pop(0)
-    return "\n".join(lines).lstrip("\n")
-
-
 def split_poster(text: str):
     """Pull the `## Poster` table out of a reference so it can render as a card strip."""
     m = re.search(r"^##\s+Poster\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
@@ -172,6 +185,7 @@ NAV = [
     ("/sutra/", "Sutra"),
     ("/tools/", "Tools"),
     ("/doom/", "Doom"),
+    ("/evals/", "Evals"),
     ("/docs/", "Docs"),
 ]
 
@@ -199,7 +213,8 @@ def icon_svg(name: str, css_class: str = "") -> str:
     return f'<svg{klass} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{path}</svg>'
 
 
-def layout(title: str, body: str, root: str = ".", description: str = "", section: str = "") -> str:
+def layout(title: str, body: str, root: str = ".", description: str = "", section: str = "",
+           noindex: bool = False) -> str:
     nav = "".join(
         f'<a href="{root}{href}"{" class=\"on\" aria-current=\"page\"" if href == section else ""}>{icon_svg(label.lower())}<span>{esc(label)}</span></a>'
         for href, label in NAV
@@ -215,6 +230,9 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <meta property="og:title" content="{esc(title)} · {SITE}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE_URL}/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+{f'<meta name="robots" content="noindex">' if noindex else ''}
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{root}/assets/style.css?v={VERSION}">
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
@@ -237,20 +255,21 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     </div>
   </div>
 </header>
-<main id="main">{body}</main>
+<main id="main" tabindex="-1">{body}</main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <div><a class="foot-brand" href="{root}/">Polyglotarium <span>v{VERSION}</span></a><p>{esc(TAGLINE)}. Built for careful, verifiable engineering work.</p></div>
-    <p class="foot-links"><a href="{root}/languages/">Languages</a><a href="{root}/playbooks/">Playbooks</a><a href="{root}/sutra/">Sutra</a><a href="{root}/doom/">Doom</a><a href="{root}/docs/">Docs</a><a href="{REPO}">Source</a></p>
+    <p class="foot-links"><a href="{root}/languages/">Languages</a><a href="{root}/frameworks/">Frameworks</a><a href="{root}/playbooks/">Playbooks</a><a href="{root}/sutra/">Sutra</a><a href="{root}/tools/">Tools</a><a href="{root}/doom/">Doom</a><a href="{root}/evals/">Evals</a><a href="{root}/docs/">Docs</a><a href="{root}/about.html">About</a><a href="{REPO}">Source</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
     <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
     <label class="sr-only" for="searchInput">Search all references and tools</label>
-    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
     <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
-    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-labelledby="paletteTitle"></ul>
+    <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
@@ -588,8 +607,14 @@ def app_layout(title: str, body: str, description: str = "") -> str:
 <title>{esc(title)} · {SITE}</title>
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">
+<meta property="og:title" content="{esc(title)} · {SITE}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css?v={VERSION}">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#070b14">
 </head>
 <body>
@@ -612,8 +637,9 @@ def app_layout(title: str, body: str, description: str = "") -> str:
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <div class="palette-top"><div><p class="section-kicker">Search</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
     <label class="sr-only" for="searchInput">Search all references and tools</label>
-    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
-    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-labelledby="paletteTitle"></ul>
+    <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
   </div>
 </div>
@@ -634,7 +660,7 @@ def page_agent(langs, playbooks, sutra) -> str:
         for p in playbooks[:5]
     )
     body = f"""
-<main id="main" class="app">
+<main id="main" class="app" tabindex="-1">
 
   <div class="app-head">
     <div>
@@ -954,6 +980,18 @@ def page_playbook(pb, playbooks) -> str:
     return layout(pb["title"], body, root="..", section="/playbooks/")
 
 
+def demote_h1(text: str) -> str:
+    """Shift a document's leading H1 down to H2 so a page keeps one H1."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if line.startswith("# "):
+            lines[i] = "#" + line
+        break
+    return "\n".join(lines)
+
+
 def page_sutra(sutra, diffs) -> str:
     groups_html = []
     for g in sutra["groups"]:
@@ -1010,7 +1048,7 @@ def page_sutra(sutra, diffs) -> str:
 </section>
 <section class="wrap block doc-body">
   <h2>Specification</h2>
-  {markdown(strip_front_matter(sutra["spec"]))}
+  {markdown(demote_h1(strip_front_matter(sutra["spec"])))}
 </section>
 """
     return layout("Sutra", body, root="..", section="/sutra/",
@@ -1205,7 +1243,7 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
     return layout("Docs", body, root="..", section="/docs/")
 
 
-def page_doc(title, text, root="..", section="/docs/", crumb=None, strip_h1=False) -> str:
+def page_doc(title, text, root="..", section="/docs/", crumb=None, strip_h1=True) -> str:
     trail = crumb if crumb is not None else f'<a href="index.html">Docs</a> / '
     body_text = strip_lead_heading(text) if strip_h1 else strip_front_matter(text)
     # A repository file links to its siblings as docs/foo.md, which is correct on
@@ -1357,7 +1395,7 @@ def page_agent_rules(langs) -> str:
   <pre id="exportOut" class="export-out"></pre>
 </section>
 """
-    return layout("Export agent rules", body, root=".", section="/agent-rules.html")
+    return layout("Export agent rules", body, root=".", section="/tools/")
 
 
 def page_doom(langs, playbooks, sutra) -> str:
@@ -1375,10 +1413,10 @@ def page_doom(langs, playbooks, sutra) -> str:
     )
     rail_langs = "".join(
         f'<a class="rail-item" href="../languages/{esc(l["key"])}.html"><i></i><span>{esc(l["title"])}</span></a>'
-        for l in langs[:10]
+        for l in langs
     )
     body = f"""
-<main id="main" class="app doom">
+<main id="main" class="app doom" tabindex="-1">
 
   <div class="app-head">
     <div class="app-title">
@@ -1401,8 +1439,8 @@ def page_doom(langs, playbooks, sutra) -> str:
       <p>v{VERSION} · {len(langs)} references · {len(playbooks)} playbooks · {sutra["total"]} rules</p>
     </div>
     <div class="rail-search">
-      <label class="sr-only" for="railFilter">Filter documents</label>
-      <input id="railFilter" type="search" placeholder="Filter documents…" autocomplete="off">
+      <label class="sr-only" for="railFilter">Filter languages</label>
+      <input id="railFilter" type="search" placeholder="Filter languages…" autocomplete="off">
     </div>
     <div class="rail-group">
       <h3>Languages</h3>
@@ -1421,8 +1459,11 @@ def page_doom(langs, playbooks, sutra) -> str:
     </div>
   </section>
 
-  <aside class="sources" aria-label="Passages Doom used">
-    <h2>Passages</h2>
+  <aside class="sources" id="doomSourcesPane" tabindex="-1" aria-label="Passages Doom used">
+    <div class="sources-head">
+      <h2>Passages</h2>
+      <button class="sources-close" type="button" id="doomSourcesClose" aria-label="Close the passages panel">Close</button>
+    </div>
     <div id="doomSourcesList">
       <p class="sources-empty">Ask a question and the passages behind the answer appear here.</p>
     </div>
@@ -1490,7 +1531,7 @@ def page_agent_redirect() -> str:
   <p class="muted" style="font-size:var(--t1)">The design document for the agent runtime is at <a href="../docs/agent.html">docs/agent</a>; before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
 </section>
 """
-    return layout("Doom", body, root="..", section="/doom/")
+    return layout("Doom", body, root="..", section="")
 
 
 FRAMEWORKS = [
@@ -1565,7 +1606,9 @@ def page_404() -> str:
   <p><a class="btn primary" href="/languages/">Browse languages</a></p>
 </section>
 """
-    return layout("Not found", body, root="")
+    return layout("Not found", body, root="",
+                  description="That page is not in this library. Start from the language index.",
+                  noindex=True)
 
 
 # ------------------------------------------------------------------- assets
@@ -1575,10 +1618,27 @@ CSS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.c
 JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js"))
 
 
-SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
+SERVICE_WORKER = """/* Polyglotarium service worker: precached shell, network-first pages,
+   stale-while-revalidate for the stylesheet, script and search index. */
 const CACHE = 'polyglotarium-__CACHE_VERSION__';
+const PRECACHE = [
+  '/',
+  '/404.html',
+  '/assets/style.css?v=__CACHE_VERSION__',
+  '/assets/app.js?v=__CACHE_VERSION__',
+  '/assets/mark.svg',
+  '/manifest.webmanifest'
+];
+const NAV_TIMEOUT = 4000;
 
-self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(function (c) { return c.addAll(PRECACHE); })
+      .catch(function () { /* a missing precache entry must not block install */ })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(
@@ -1588,6 +1648,14 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function put(req, res) {
+  // Cache writes are tied to the request lifetime, or the worker can be
+  // stopped before the write commits.
+  if (!res || !res.ok) return;
+  const copy = res.clone();
+  caches.open(CACHE).then(function (c) { return c.put(req, copy); });
+}
+
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -1595,28 +1663,37 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== location.origin) return;
 
   if (req.mode === 'navigate') {
-    event.respondWith(
+    // Network first, but never wait longer than NAV_TIMEOUT for it: a captive
+    // portal or a weak link must not leave the reader on a blank page.
+    event.respondWith(new Promise(function (resolve) {
+      let settled = false;
+      const fallback = function () {
+        if (settled) return;
+        settled = true;
+        caches.match(req).then(function (hit) {
+          return hit || caches.match('/404.html') || caches.match('/');
+        }).then(resolve);
+      };
+      const timer = setTimeout(fallback, NAV_TIMEOUT);
       fetch(req).then(function (res) {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || caches.match('/404.html'); });
-      })
-    );
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        put(req, res);
+        resolve(res);
+      }).catch(function () { clearTimeout(timer); fallback(); });
+    }));
     return;
   }
 
   event.respondWith(
     caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/data/') === 0)) {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
+      const network = fetch(req).then(function (res) {
+        put(req, res);
         return res;
       });
+      // Stale-while-revalidate: return the cached copy at once and refresh it.
+      return hit || network;
     })
   );
 });
@@ -1712,6 +1789,7 @@ def main() -> None:
         "name": "Polyglotarium",
         "short_name": "Polyglotarium",
         "description": "A practical coding reference: language guides, engineering playbooks, defect rules and developer tools.",
+        "id": "/",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
@@ -1720,6 +1798,7 @@ def main() -> None:
         "icons": [
             {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml"},
         ],
     }, indent=2))
@@ -1731,17 +1810,18 @@ def main() -> None:
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     write("data/library.json", json.dumps({"version": 2, "items": items}, ensure_ascii=False, separators=(",", ":")))
 
-    urls = ["/", "/languages/", "/playbooks/", "/sutra/", "/tools/", "/evals/", "/docs/", "/agent-rules.html", "/about.html"]
-    urls += [f"/languages/{l['key']}.html" for l in langs]
-    urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
-    urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
-             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html", "/docs/redesign-roadmap-8.5.0.html", "/docs/language-pack-inventory.html", "/docs/release-report-8.5.0.html",
-             "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html",
-             "/docs/review-7.10.0.html", "/docs/ui-reconstruction-8.1.0.html",
-             "/docs/scanner-triage-7.10.0.html", "/docs/seven-language-claim-audit-7.10.0.html",
-             "/docs/manual-accessibility-visual-qa-7.10.0.html"]
+    # The sitemap is generated from the files that were actually written, so a
+    # new page cannot be left out of it. 404.html is excluded: it is not a page.
+    urls = []
+    for dirpath, _dirnames, filenames in os.walk(OUT):
+        for name in sorted(filenames):
+            if not name.endswith(".html") or name == "404.html":
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), OUT).replace(os.sep, "/")
+            urls.append(page_url(rel))
+    urls = sorted(set(urls))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>https://polyglotarium.pages.dev{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://polyglotarium.pages.dev/sitemap.xml\n")
 
     pages = sum(len(files) for _, _, files in os.walk(OUT))

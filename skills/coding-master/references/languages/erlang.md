@@ -6,7 +6,7 @@
 |---|---|
 | Paradigm / type system | Concurrent, functional, single-assignment, actor-shaped; dynamically typed with success types checked by Dialyzer as an opt-in static layer |
 | Runtime or VM | BEAM (ERTS): preemptive per-process scheduling, per-process generational copying GC, JIT to native code since OTP 24 on x86-64 and aarch64 |
-| Current release | OTP 28 shipped on the May 2025 train and OTP 29 is the next on the same annual schedule — check the current release at erlang.org/downloads before quoting a version |
+| Current release | OTP 29.0 shipped 13 May 2026 on the annual May train, with maintenance releases 29.1 (16 September 2026) and 29.2 (9 December 2026); check erlang.org/downloads before quoting a version |
 | Package and build tool | rebar3; dependencies from hex.pm; resolved versions pinned in `rebar.lock` |
 | Test runner | EUnit (`rebar3 eunit`) for unit tests, Common Test (`rebar3 ct`) for system tests, PropEr or QuickCheck for properties |
 | Linter | `rebar3 xref` (undefined and unused calls), `rebar3 dialyzer` (types and impossible clauses), `elvis` escript for style |
@@ -528,18 +528,6 @@ Put `dialyzer` after the tests: it is the slowest step, and a failing unit test 
 | Hot upgrade with changed records | Old processes crash on new tuple shapes after a reload | `code_change/3` plus `-record` versioning, or restart the process instead |
 | `os:cmd/1` with request data | Shell metacharacters execute | `open_port({spawn_executable, Path}, [{args, Args}])` |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `{badmatch, Value}` | A pattern on the left of `=` in a function body did not match | Inspect `Value`; move the pattern to the head or match and report explicitly |
-| `no function clause matching mod:f(42)` | No clause accepted that argument | Add the clause, or fix the caller — the argument names the bug |
-| `bad argument ... {badarg, [{erlang, binary_to_integer, ...}]}` | Wrong type passed to a BIF | Convert at the boundary; match `<<_/binary>>` versus a list |
-| `{noproc, {gen_server, call, [myapp_worker, ...]}}` | The server is not running or already dead | Add it to the supervision tree; check why it terminated |
-| `{timeout, {gen_server, call, [Srv, Req, 5000]}}` | No reply within the timeout: busy, deadlocked, or crashed silently | `sys:get_state/1` the server; look for a `call` cycle |
-| `{undef, [{mymod, f, [1], []}]}` | Module not loaded or function/arity missing | `code:which(mymod)`; check it is in `modules` of the `.app` file |
-| `{error, {not_started, myapp}}` at boot | A dependency is missing from `applications` in the `.app.src` | Add it there, in dependency order |
-
 ## Debugging
 
 Attach rather than reproduce: `erl -sname dbg -setcookie COOKIE -remsh myapp@host` gives you a shell inside the running node, and `observer:start()` draws the supervision tree, process count and memory so you can see which subtree is wrong before reading any code. Tracing with `dbg` needs no recompile, which is the whole point on a release you cannot rebuild.
@@ -582,6 +570,18 @@ The three tells:
 - `{badmatch, Value}` or `function_clause` with an argument you did not expect means the caller is wrong, not the crashing function.
 - `noproc` or `timeout` on a `call` means the process is missing from the tree or stuck in a callback, so check `sys:get_state` and the child list before touching the caller.
 - `message_queue_len` climbing while `reductions` stays flat means the consumer is starved (blocked in a call, a NIF, or IO) and adding workers will not help.
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `{badmatch, Value}` | A pattern on the left of `=` in a function body did not match | Inspect `Value`; move the pattern to the head or match and report explicitly |
+| `no function clause matching mod:f(42)` | No clause accepted that argument | Add the clause, or fix the caller — the argument names the bug |
+| `bad argument ... {badarg, [{erlang, binary_to_integer, ...}]}` | Wrong type passed to a BIF | Convert at the boundary; match `<<_/binary>>` versus a list |
+| `{noproc, {gen_server, call, [myapp_worker, ...]}}` | The server is not running or already dead | Add it to the supervision tree; check why it terminated |
+| `{timeout, {gen_server, call, [Srv, Req, 5000]}}` | No reply within the timeout: busy, deadlocked, or crashed silently | `sys:get_state/1` the server; look for a `call` cycle |
+| `{undef, [{mymod, f, [1], []}]}` | Module not loaded or function/arity missing | `code:which(mymod)`; check it is in `modules` of the `.app` file |
+| `{error, {not_started, myapp}}` at boot | A dependency is missing from `applications` in the `.app.src` | Add it there, in dependency order |
 
 ## Performance
 

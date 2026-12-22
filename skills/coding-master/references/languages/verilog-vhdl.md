@@ -455,6 +455,20 @@ A protocol assertion fires on the cycle the protocol broke, which is worth a tho
 | Mixing `std_logic_arith` and `numeric_std` | Ambiguous operator errors, or silently different results | `numeric_std` only, everywhere |
 | Unregistered block RAM read | Distributed RAM instead of BRAM; huge LUT blowup | Register the read data (synchronous read) to infer BRAM |
 
+## Debugging
+
+There is no stack trace. The debugger is a waveform and a cycle number, and the closest thing to a breakpoint is `verilator --gdb`, which puts gdb on the generated C++ model so you can break where a signal is assigned.
+
+- `$dumpfile("wave.vcd"); $dumpvars(0, tb_top);` in the testbench, or `--trace-fst` for Verilator, `--vcd=`/`--wave=` for GHDL/NVC; then `gtkwave` or `surfer`. Find the cycle where the symptom appears and walk backwards.
+- `$display("%0t: state=%b cnt=%0d", $time, state, cnt)` — the timestamp is what aligns a log with a waveform. `$fatal`, `$error` and `$warning` carry severity and stop or continue the run.
+- `verilator --lint-only -Wall -Wno-fatal` first, always: `LATCH`, `WIDTH`, `MULTIDRIVEN`, `BLKSEQ`, `UNOPTFLAT` and `CASEINCOMPLETE` catch most defects statically, before a single cycle runs.
+- `ghdl -r --std=08 tb_top --stop-time=100us` bounds a hanging run; `--assert-level=error` makes assertions fatal.
+- `sby -f prop.sby` for a formal proof of a small property — the only way to establish "this FIFO never overflows" rather than "it did not overflow in these thousand cycles".
+- Bisect with `` `ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.
+- Synthesise and read the resource and timing report. A design that simulates correctly and misses timing is not correct.
+
+Three tells: it simulates but fails in hardware (an inferred latch, an `initial` block, or an `X` that simulation treated as `0`); `X` appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it fails only for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -471,20 +485,6 @@ A protocol assertion fires on the cycle the protocol broke, which is worth a tho
 | `bound check failure` / `overflow detected` (GHDL runtime) | An out-of-range index or arithmetic overflow in simulation | It is a real defect; fix the range, do not disable checks |
 | `signal 'x' has multiple drivers` (VHDL elaboration) | An unresolved type driven from two places | One driver, or a resolved type with a real resolution function |
 | `ERROR: Module 'x' referenced in module 'y' is not part of the design` (Yosys) | A missing source file or wrong `-top` | Add it to the filelist; check `hierarchy -check` |
-
-## Debugging
-
-There is no stack trace. The debugger is a waveform and a cycle number, and the closest thing to a breakpoint is `verilator --gdb`, which puts gdb on the generated C++ model so you can break where a signal is assigned.
-
-- `$dumpfile("wave.vcd"); $dumpvars(0, tb_top);` in the testbench, or `--trace-fst` for Verilator, `--vcd=`/`--wave=` for GHDL/NVC; then `gtkwave` or `surfer`. Find the cycle where the symptom appears and walk backwards.
-- `$display("%0t: state=%b cnt=%0d", $time, state, cnt)` — the timestamp is what aligns a log with a waveform. `$fatal`, `$error` and `$warning` carry severity and stop or continue the run.
-- `verilator --lint-only -Wall -Wno-fatal` first, always: `LATCH`, `WIDTH`, `MULTIDRIVEN`, `BLKSEQ`, `UNOPTFLAT` and `CASEINCOMPLETE` catch most defects statically, before a single cycle runs.
-- `ghdl -r --std=08 tb_top --stop-time=100us` bounds a hanging run; `--assert-level=error` makes assertions fatal.
-- `sby -f prop.sby` for a formal proof of a small property — the only way to establish "this FIFO never overflows" rather than "it did not overflow in these thousand cycles".
-- Bisect with `` `ifdef ``: comment out blocks until the symptom disappears, then re-enable one at a time.
-- Synthesise and read the resource and timing report. A design that simulates correctly and misses timing is not correct.
-
-Three tells: it simulates but fails in hardware (an inferred latch, an `initial` block, or an `X` that simulation treated as `0`); `X` appears at time zero before any clock edge (an uninitialised register or two drivers on one net); it fails only for the first few cycles after reset (reset polarity, or an asynchronous deassert that releases flops on different cycles).
 
 ## Performance
 

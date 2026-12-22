@@ -6,7 +6,7 @@
 |---|---|
 | Paradigm / type system | Static, nominally typed, class-based OO with functional features; classes, structs, records, interfaces with default members, generics reified at runtime, nullable reference types as opt-in flow analysis |
 | Runtime or VM | CoreCLR is the main managed runtime; Mono (legacy, WebAssembly), NativeAOT (no JIT, precompiled native image). As checked on 2026-12-21, .NET 11 is GA and C# 15 is its default language version |
-| Target frameworks | `net8.0` and `net10.0` are LTS, `net9.0` and `net11.0` are standard-term; `netstandard2.0`/`netstandard2.1` for library reach, `net48` for .NET Framework |
+| Target frameworks | `net10.0` is the in-support LTS and `net11.0` the current standard-term release; `net8.0` and `net9.0` ended support on 10 November 2026 — `netstandard2.0`/`netstandard2.1` for library reach, `net48` for .NET Framework |
 | Package and build tool | NuGet (`PackageReference`, central versions via `Directory.Packages.props`) over MSBuild, driven by the `dotnet` CLI |
 | Test runner | xUnit, NUnit or MSTest through `dotnet test` (VSTest or Microsoft.Testing.Platform); BenchmarkDotNet for micro-benchmarks |
 | Linter | Roslyn analyzers — CAxxxx built in, IDExxxx from the SDK, plus StyleCop and third-party rules; severities from `.editorconfig`, enforced by `dotnet build` and `dotnet format analyzers` |
@@ -30,7 +30,7 @@ C# is statically and nominally typed, and CLR generics retain runtime type infor
 
 "Which .NET" is really three separate questions, and conflating them is the most common source of confusion in the ecosystem.
 
-**Target framework moniker (TFM)** — what your code compiles against. `net8.0`, `net9.0`, `net10.0`, `net11.0` are the current line. Platform variants narrow the API surface and pull in workloads: `net10.0-windows`, `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-browser` (WebAssembly). `net48` is .NET Framework 4.8 — Windows-only, closed source, serviced with the OS. `netstandard2.0` and `netstandard2.1` are not runtimes; they are API contracts a library targets so several runtimes can consume it, and `netstandard2.0` is the floor if .NET Framework matters.
+**Target framework moniker (TFM)** — what your code compiles against. `net10.0` and `net11.0` are the current line; `net8.0` and `net9.0` both reached end of support on 10 November 2026, so a new project should not target them. Platform variants narrow the API surface and pull in workloads: `net10.0-windows`, `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-browser` (WebAssembly). `net48` is .NET Framework 4.8 — Windows-only, closed source, serviced with the OS. `netstandard2.0` and `netstandard2.1` are not runtimes; they are API contracts a library targets so several runtimes can consume it, and `netstandard2.0` is the floor if .NET Framework matters.
 
 **Runtime** — what executes the assembly. CoreCLR with the JIT (tiered compilation plus dynamic PGO, on by default since .NET 8) is the default. Mono survives for legacy Xamarin-era scenarios and Blazor WebAssembly. NativeAOT compiles to a native executable with no JIT: fast startup, small memory, but no `Assembly.LoadFrom`, restricted reflection, and a hard requirement for `-r <rid>`.
 
@@ -395,26 +395,6 @@ public sealed record OrderDto(string Id, decimal Amount, string Region, DateTime
 | Culture-sensitive `StartsWith()`/`ToUpper()` on identifiers | Turkish `i`/`İ` casing bug, or a prefix match that differs per locale | `StringComparison.OrdinalIgnoreCase` for identifiers, `CurrentCulture` for display |
 | `record` used as a mutable aggregate | `with` copies diverge silently and equality shifts under you | Records for immutable data; classes with explicit mutation for aggregates |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `CS8602: Dereference of a possibly null reference.` | NRT is on and the flow analysis cannot prove non-null | Fix the flow, or assert with `!` only where you can name the invariant |
-| `CS8618: Non-nullable property 'X' must contain a non-null value when exiting constructor.` | A `required`/non-null member is unset on some path | `required` modifier, `= string.Empty`, or `[MemberNotNull]` on the init method |
-| `CS4014: Because this call is not awaited, execution of the current method continues before the call is completed.` | A `Task` was discarded | `await` it; if intentional, assign to `_` and log failures explicitly |
-| `CS1998: This async method lacks 'await' operators and will run synchronously.` | `async` with no `await` — a pointless state machine | Remove `async`, return `Task.FromResult`/`Task.CompletedTask` |
-| `CS0246: The type or namespace name 'X' could not be found` | Missing `using`, missing `PackageReference`, or a TFM that lacks the type | `dotnet add package`, check the `using`, check the TFM supports it |
-| `NU1101: Unable to find package X` | Wrong feed, wrong casing, or an unauthenticated private feed | `dotnet nuget list source`, check `nuget.config`, `dotnet restore -v n` |
-| `System.InvalidOperationException: A second operation was started on this context instance` | Concurrent use of one `DbContext` | Scope it per request; `await` the first query before starting the second |
-| `System.ObjectDisposedException: Cannot access a disposed object` | A scoped or `using`-ed service was used after its lifetime ended | Resolve inside the scope; `IDbContextFactory` for background work |
-| `System.Threading.Tasks.TaskCanceledException: A task was canceled.` | Cancellation token fired, or an HTTP timeout surfaced as cancellation | Distinguish caller cancellation from timeout; check `HttpClient.Timeout` |
-| `System.Text.Json.JsonException: The JSON value could not be converted to X` | Shape or casing mismatch (`PascalCase` vs `camelCase`), or an enum sent as a string | `PropertyNameCaseInsensitive`, `JsonStringEnumConverter`, explicit DTOs |
-| `CS1996: Cannot await in the body of a lock statement` | `lock` compiles to `Monitor`, which is thread-affine and cannot be held across an await | `SemaphoreSlim.WaitAsync` with `try`/`finally` `Release` |
-| `NETSDK1147: ... the following workloads must be installed` | A platform TFM (`net10.0-android`, `-ios`) with no workload | `dotnet workload restore`, and pin the SDK band |
-| `NU1605: Detected package downgrade` | A direct `PackageReference` is older than a dependency requires | Bump the direct reference, or set the version centrally |
-| `InvalidOperationException: Unable to resolve service for type 'X' while attempting to activate 'Y'` | Never registered, or registered in a different container | Register it, and set `ValidateOnBuild = true` so this fails at startup |
-| `System.TypeInitializationException` | A `static` field initialiser threw; the cause is `InnerException` | Read `InnerException`, move the work out of the initialiser |
-
 ## Debugging
 
 Attach with Visual Studio or Rider ("Attach to Process"), or VS Code's C# Dev Kit using `launch.json` with `"type": "coreclr"`, `"request": "attach"`, `"processId"`. `dotnet watch run` restarts on file save and keeps the debugger attached. For production, `dotnet-dump collect -p <pid>` then `dotnet-dump analyze <file>` gives a live heap and thread snapshot with SOS commands.
@@ -461,6 +441,26 @@ diff a.txt b.txt | head -40                   # the type that grew, if managed
 ```
 
 If `dumpheap -stat` shows a growing managed type it is a cache or an event subscription; `gcroot <addr>` prints the retention chain, usually `static field -> ConcurrentDictionary -> your key`. If nothing managed grows, count connections: `dotnet-counters monitor -p 4711 --counters Microsoft.Data.SqlClient.EventSource` shows pool sizes, and an unbounded pool is a `SqlConnection` opened outside a `using`. Sockets are the other usual suspect — a `new HttpClient()` per call leaves `TIME_WAIT` sockets behind. The fix is structural (bounded cache, factory-managed handler chain, a dashboard on `process_working_set_bytes`), not a bigger memory limit.
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `CS8602: Dereference of a possibly null reference.` | NRT is on and the flow analysis cannot prove non-null | Fix the flow, or assert with `!` only where you can name the invariant |
+| `CS8618: Non-nullable property 'X' must contain a non-null value when exiting constructor.` | A `required`/non-null member is unset on some path | `required` modifier, `= string.Empty`, or `[MemberNotNull]` on the init method |
+| `CS4014: Because this call is not awaited, execution of the current method continues before the call is completed.` | A `Task` was discarded | `await` it; if intentional, assign to `_` and log failures explicitly |
+| `CS1998: This async method lacks 'await' operators and will run synchronously.` | `async` with no `await` — a pointless state machine | Remove `async`, return `Task.FromResult`/`Task.CompletedTask` |
+| `CS0246: The type or namespace name 'X' could not be found` | Missing `using`, missing `PackageReference`, or a TFM that lacks the type | `dotnet add package`, check the `using`, check the TFM supports it |
+| `NU1101: Unable to find package X` | Wrong feed, wrong casing, or an unauthenticated private feed | `dotnet nuget list source`, check `nuget.config`, `dotnet restore -v n` |
+| `System.InvalidOperationException: A second operation was started on this context instance` | Concurrent use of one `DbContext` | Scope it per request; `await` the first query before starting the second |
+| `System.ObjectDisposedException: Cannot access a disposed object` | A scoped or `using`-ed service was used after its lifetime ended | Resolve inside the scope; `IDbContextFactory` for background work |
+| `System.Threading.Tasks.TaskCanceledException: A task was canceled.` | Cancellation token fired, or an HTTP timeout surfaced as cancellation | Distinguish caller cancellation from timeout; check `HttpClient.Timeout` |
+| `System.Text.Json.JsonException: The JSON value could not be converted to X` | Shape or casing mismatch (`PascalCase` vs `camelCase`), or an enum sent as a string | `PropertyNameCaseInsensitive`, `JsonStringEnumConverter`, explicit DTOs |
+| `CS1996: Cannot await in the body of a lock statement` | `lock` compiles to `Monitor`, which is thread-affine and cannot be held across an await | `SemaphoreSlim.WaitAsync` with `try`/`finally` `Release` |
+| `NETSDK1147: ... the following workloads must be installed` | A platform TFM (`net10.0-android`, `-ios`) with no workload | `dotnet workload restore`, and pin the SDK band |
+| `NU1605: Detected package downgrade` | A direct `PackageReference` is older than a dependency requires | Bump the direct reference, or set the version centrally |
+| `InvalidOperationException: Unable to resolve service for type 'X' while attempting to activate 'Y'` | Never registered, or registered in a different container | Register it, and set `ValidateOnBuild = true` so this fails at startup |
+| `System.TypeInitializationException` | A `static` field initialiser threw; the cause is `InnerException` | Read `InnerException`, move the work out of the initialiser |
 
 ## Testing and CI
 

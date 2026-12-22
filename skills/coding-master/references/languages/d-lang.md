@@ -472,33 +472,6 @@ void bump(int[] xs) { foreach (ref x; xs) x += 1; }
 | `pure` function made impure by a `writeln` left in | Compile error in a caller three modules away | Remove the debug print; `debug` blocks are stripped and do not affect purity |
 | `-release` build with `assert` doing validation | Untrusted input reaches the logic; a crash becomes corruption | `enforce` from `std.exception` for anything that validates input |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3` | An index or slice bound is wrong | Fix the bound; keep `@safe` so this stays a throw and not a read of garbage |
-| `core.exception.AssertError@source/app.d(7): unittest failure` | A `unittest` block's `assert` failed | The message is empty by default; add a string or use `-checkaction=context` |
-| `object.Exception@source/app.d(20): my message` | An uncaught exception terminated the program | Catch it, or fix the condition; the header line gives the throw site |
-| `core.exception.InvalidMemoryOperationError@(0): Invalid memory operation` | The GC was used while the GC was running, usually from a destructor | Move allocation out of destructors, or use `@nogc` there |
-| `Error: cannot implicitly convert expression ... of type int to string` | D never converts implicitly between unrelated types | `to!string(x)` from `std.conv`, or an explicit cast for a numeric conversion |
-| `Error: undefined identifier 'foo'` | Missing import, or a name not in scope | Add the `import`, or qualify it |
-| `Error: no property 'bar' for type 'Foo'` | The member does not exist, or the type is a pointer to it | Check the type: `pragma(msg, typeof(x))` is the fast answer |
-| `Error: function 'foo' is not callable using argument types (int)` | No overload matches, usually an implicit-conversion assumption | Convert at the call site with `to!T` |
-| `Error: template instance foo!int does not match template declaration` | The constraint on the template rejects the type | Read the constraint; the failing `static if` is the reason |
-| `Error: @safe function 'f' cannot call @system function 'g'` | An unsafe operation reached `@safe` code | Isolate it in a small `@trusted` wrapper with a stated reason |
-| `Error: scope variable 'x' may not be returned` | DIP1000 escape analysis: a `scope` reference outlives its owner | Return an owned copy, or drop `scope` and accept the GC |
-| `Error: module 'std.foo' is in file 'std/foo.d' which cannot be read` | The import path is wrong or a dependency is missing | Fix the `-I` paths, or `dub add` the package |
-| `Error: static assert "..." is false` | A compile-time check in a template or a library rejected the instantiation | Read the message; it is written for exactly this case |
-| `Deprecation: ...` | The feature still works but is scheduled for removal | Fix it now; `-de` turns deprecations into errors so CI notices |
-| `Error: cannot implicitly convert expression ... of type shared(int) to int` | Shared data needs an explicit, auditable transition | `core.atomic.atomicLoad`, a `synchronized` block, or message passing |
-| `Error: function 'f' is not nothrow` | A `nothrow` function calls something that can throw | Wrap the call in `try`/`catch` inside the `nothrow` function, or drop the attribute |
-| `Error: pure function 'f' cannot access mutable static data` | A `pure` function touches global state | Pass the state in, or drop `pure` and lose the optimisations |
-| `Error: escaping reference to local variable 'x'` | DIP1000: a pointer or slice outlives its stack frame | Return an owned copy, or restructure so the lifetime is visible |
-| `Error: template 'x' is not a template declaration, it is a ...` | The name resolves to something other than a template | Qualify the name, or check for a name collision with a local |
-| `Error: no identifier for declarator 'x'` | A declaration missing a name, often from a bad `mixin` expansion | Print the generated code with `pragma(msg, generatedString)` |
-| `object.Exception@...: <message>` with no trace | Built without `-g`, or the exception was caught and rethrown without context | Build with `-g`, and use `Throwable.next` chaining rather than rethrowing a new exception |
-| `Error: unable to read module 'std/x'` after a `dub` upgrade | A dependency dropped or renamed a module | Pin the dependency, then migrate; check the package's changelog |
-
 ## Debugging
 
 `dub build --build=debug` gives you `-g -debug`, which is what gdb and lldb need. Attach with `gdb ./myapp` (or `gdb --args ./myapp arg1`), `break source/app.d:42` or `break app.myfunc`, then `run`, `bt`, `frame N`, `info locals`. D's symbols are mangled but gdb understands them, so `p someVar` and `p *somePtr` work; `-gs` forces stack frames even in optimised builds, at a small cost. On Windows, `-gc` emits C-compatible debug info that the Visual Studio debugger and windbg can read.
@@ -550,6 +523,33 @@ ldc2 -g -fsanitize=address source/app.d -of=app-asan && ./app-asan --input repla
 AddressSanitizer turns a use-after-reallocation into an immediate report with both the free and the use stack, which is exactly the pair gdb cannot give you after the fact. Then fix the cause, not the symptom: `reserve` before the loop, or collect into a separate array, and add the `unittest` that would have caught it — a test at the boundary length (0, 1, and the exact buffer size) is the one that reproduces these.
 
 The third family is DIP1000: build with `-preview=dip1000` in CI, not just locally. `Error: scope variable 'x' may not be returned` at compile time is infinitely cheaper than a segfault, and the flag is off by default, which is why the class of bug survives in codebases that believe they are `@safe`.
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `core.exception.RangeError@source/app.d(12): index [5] is out of bounds for array of length 3` | An index or slice bound is wrong | Fix the bound; keep `@safe` so this stays a throw and not a read of garbage |
+| `core.exception.AssertError@source/app.d(7): unittest failure` | A `unittest` block's `assert` failed | The message is empty by default; add a string or use `-checkaction=context` |
+| `object.Exception@source/app.d(20): my message` | An uncaught exception terminated the program | Catch it, or fix the condition; the header line gives the throw site |
+| `core.exception.InvalidMemoryOperationError@(0): Invalid memory operation` | The GC was used while the GC was running, usually from a destructor | Move allocation out of destructors, or use `@nogc` there |
+| `Error: cannot implicitly convert expression ... of type int to string` | D never converts implicitly between unrelated types | `to!string(x)` from `std.conv`, or an explicit cast for a numeric conversion |
+| `Error: undefined identifier 'foo'` | Missing import, or a name not in scope | Add the `import`, or qualify it |
+| `Error: no property 'bar' for type 'Foo'` | The member does not exist, or the type is a pointer to it | Check the type: `pragma(msg, typeof(x))` is the fast answer |
+| `Error: function 'foo' is not callable using argument types (int)` | No overload matches, usually an implicit-conversion assumption | Convert at the call site with `to!T` |
+| `Error: template instance foo!int does not match template declaration` | The constraint on the template rejects the type | Read the constraint; the failing `static if` is the reason |
+| `Error: @safe function 'f' cannot call @system function 'g'` | An unsafe operation reached `@safe` code | Isolate it in a small `@trusted` wrapper with a stated reason |
+| `Error: scope variable 'x' may not be returned` | DIP1000 escape analysis: a `scope` reference outlives its owner | Return an owned copy, or drop `scope` and accept the GC |
+| `Error: module 'std.foo' is in file 'std/foo.d' which cannot be read` | The import path is wrong or a dependency is missing | Fix the `-I` paths, or `dub add` the package |
+| `Error: static assert "..." is false` | A compile-time check in a template or a library rejected the instantiation | Read the message; it is written for exactly this case |
+| `Deprecation: ...` | The feature still works but is scheduled for removal | Fix it now; `-de` turns deprecations into errors so CI notices |
+| `Error: cannot implicitly convert expression ... of type shared(int) to int` | Shared data needs an explicit, auditable transition | `core.atomic.atomicLoad`, a `synchronized` block, or message passing |
+| `Error: function 'f' is not nothrow` | A `nothrow` function calls something that can throw | Wrap the call in `try`/`catch` inside the `nothrow` function, or drop the attribute |
+| `Error: pure function 'f' cannot access mutable static data` | A `pure` function touches global state | Pass the state in, or drop `pure` and lose the optimisations |
+| `Error: escaping reference to local variable 'x'` | DIP1000: a pointer or slice outlives its stack frame | Return an owned copy, or restructure so the lifetime is visible |
+| `Error: template 'x' is not a template declaration, it is a ...` | The name resolves to something other than a template | Qualify the name, or check for a name collision with a local |
+| `Error: no identifier for declarator 'x'` | A declaration missing a name, often from a bad `mixin` expansion | Print the generated code with `pragma(msg, generatedString)` |
+| `object.Exception@...: <message>` with no trace | Built without `-g`, or the exception was caught and rethrown without context | Build with `-g`, and use `Throwable.next` chaining rather than rethrowing a new exception |
+| `Error: unable to read module 'std/x'` after a `dub` upgrade | A dependency dropped or renamed a module | Pin the dependency, then migrate; check the package's changelog |
 
 ## Performance
 

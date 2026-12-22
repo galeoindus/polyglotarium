@@ -94,14 +94,20 @@ def make_record(title, description, href, kind, text, source, heading="", tags=N
         searchable,
     ))
     stable_id = hashlib.sha256(stable_key.encode("utf-8")).hexdigest()[:16]
+    # Titles and headings are printed as plain text in the result list, so the
+    # inline markdown that authors use in headings must not survive into the UI.
+    def inline(value: str) -> str:
+        value = re.sub(r"`([^`]*)`", r"\1", value or "")
+        return re.sub(r"[*_~]{1,2}([^*_~]+)[*_~]{1,2}", r"\1", value).strip()
+
     return {
         "id": stable_id,
-        "t": title,
+        "t": inline(title),
         "d": description,
         "href": href,
         "k": kind,
         "x": searchable[:50000],
-        "h": heading,
+        "h": inline(heading),
         "s": str(source).replace("\\", "/"),
         "tags": tags or [],
     }

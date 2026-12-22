@@ -2,6 +2,7 @@
   "name": "Polyglotarium",
   "short_name": "Polyglotarium",
   "description": "A practical coding reference: language guides, engineering playbooks, defect rules and developer tools.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,6 +20,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/assets/mark.svg",

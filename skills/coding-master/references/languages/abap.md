@@ -157,7 +157,7 @@ abaplint --fix                     # apply the fixes abaplint knows how to make
 abaplint --format junit > out.xml  # machine-readable output for CI
 
 # Format with the ABAP cleaner CLI (needs a saved profile)
-abap-cleaner --sourcefile src/zcl_order_service.clas.abap --profile team.cfj
+abap-cleanerc --sourcefile src/zcl_order_service.clas.abap --profile team.cfj
 abap-cleaner --sourcedir src --filepattern "*.abap" --recursive --simulate --stats
 
 # Optional: run ABAP Unit offline through abaplint's transpiler

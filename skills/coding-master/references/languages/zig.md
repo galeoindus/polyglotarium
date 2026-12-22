@@ -414,6 +414,21 @@ try writeIt(text);
 | Reading `undefined` | Nondeterministic values, flaky tests | Initialise, or `std.mem.zeroes` when zero is meaningful |
 | Formatting into a fixed buffer | `error.NoSpaceLeft`, or truncated output | Size with `std.fmt.count`, or use an allocating writer |
 
+## Debugging
+
+Build with `-Doptimize=Debug` (or `-O Debug` for `zig build-exe`) so symbols and safety checks exist, then `gdb ./zig-out/bin/app` or `lldb ./zig-out/bin/app`; `break src/main.zig:42`, `run`, `bt`, `frame 1`, `p x` are the same commands as on C. `@breakpoint()` in source is an unconditional trap at exactly that line, which is faster than guessing a breakpoint in generated code. `-freference-trace=10` prints the comptime instantiation chain — the only practical way to read a type error inside a generic.
+
+A panic reads `thread 1234 panic: integer overflow`, then `file.zig:line:col: 0xADDR in functionName (module)`, then `???:?:?: 0xADDR in ???` for frames without symbols. The second line is the expression that trapped; the `???` frames are usually libc — read upward from the first named frame. In a ReleaseFast build there is no trace at all: a crash is a raw SIGSEGV and wrong values are silent, which is the signal to rebuild with ReleaseSafe before investigating.
+
+- `zig build test -Doptimize=ReleaseSafe` converts silent UB and overflow into panics while keeping optimisation on, so timing-dependent bugs still reproduce.
+- `std.debug.print("x={d} y={s}\n", .{ x, y })` writes to stderr, needs no `io`, and is unbuffered — the fastest instrumentation that survives release builds.
+- `std.testing.expectEqualDeep` and `expectEqualSlices` print both values on failure, which a hand-rolled comparison does not.
+- `std.testing.allocator` fails a test on any leak or double free, with the allocation's stack trace.
+- `@errorReturnTrace()` shows where an error came from when the value carries no context.
+- `valgrind ./zig-out/bin/app` catches use-after-free that safety checks cannot see; `perf record -g` then `perf report` is the default profiler on Linux.
+
+Three tells: wrong values with no panic in a `ReleaseFast` build means undefined behaviour that Debug was catching — rebuild ReleaseSafe and the panic names the line. A panic whose trace starts in `std.mem.copyForwards` or an allocator frame means a stale or wrongly sized slice. `error: unable to resolve comptime value` means a runtime value reached a comptime context — look for a missing `comptime` parameter, a field read in a type expression, or a loop that never terminates at compile time.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -430,21 +445,6 @@ try writeIt(text);
 | `panic: integer overflow` | Arithmetic exceeded the type's range in a checked build | Widen the type, or use `+%`/`std.math.mul` |
 | `panic: attempt to use null value` | `.?.` on an optional that was null | `orelse`, an `if` capture, or an explicit error return |
 | `error: root source file struct has no member named 'main'` | The file you compiled is not a program root | Pass the file with `pub fn main`, or build the library root |
-
-## Debugging
-
-Build with `-Doptimize=Debug` (or `-O Debug` for `zig build-exe`) so symbols and safety checks exist, then `gdb ./zig-out/bin/app` or `lldb ./zig-out/bin/app`; `break src/main.zig:42`, `run`, `bt`, `frame 1`, `p x` are the same commands as on C. `@breakpoint()` in source is an unconditional trap at exactly that line, which is faster than guessing a breakpoint in generated code. `-freference-trace=10` prints the comptime instantiation chain — the only practical way to read a type error inside a generic.
-
-A panic reads `thread 1234 panic: integer overflow`, then `file.zig:line:col: 0xADDR in functionName (module)`, then `???:?:?: 0xADDR in ???` for frames without symbols. The second line is the expression that trapped; the `???` frames are usually libc — read upward from the first named frame. In a ReleaseFast build there is no trace at all: a crash is a raw SIGSEGV and wrong values are silent, which is the signal to rebuild with ReleaseSafe before investigating.
-
-- `zig build test -Doptimize=ReleaseSafe` converts silent UB and overflow into panics while keeping optimisation on, so timing-dependent bugs still reproduce.
-- `std.debug.print("x={d} y={s}\n", .{ x, y })` writes to stderr, needs no `io`, and is unbuffered — the fastest instrumentation that survives release builds.
-- `std.testing.expectEqualDeep` and `expectEqualSlices` print both values on failure, which a hand-rolled comparison does not.
-- `std.testing.allocator` fails a test on any leak or double free, with the allocation's stack trace.
-- `@errorReturnTrace()` shows where an error came from when the value carries no context.
-- `valgrind ./zig-out/bin/app` catches use-after-free that safety checks cannot see; `perf record -g` then `perf report` is the default profiler on Linux.
-
-Three tells: wrong values with no panic in a `ReleaseFast` build means undefined behaviour that Debug was catching — rebuild ReleaseSafe and the panic names the line. A panic whose trace starts in `std.mem.copyForwards` or an allocator frame means a stale or wrongly sized slice. `error: unable to resolve comptime value` means a runtime value reached a comptime context — look for a missing `comptime` parameter, a field read in a type expression, or a loop that never terminates at compile time.
 
 ## Performance
 

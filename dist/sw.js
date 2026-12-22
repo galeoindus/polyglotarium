@@ -1,7 +1,24 @@
-/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
+/* Polyglotarium service worker: precached shell, network-first pages,
+   stale-while-revalidate for the stylesheet, script and search index. */
 const CACHE = 'polyglotarium-8.6.0';
+const PRECACHE = [
+  '/',
+  '/404.html',
+  '/assets/style.css?v=8.6.0',
+  '/assets/app.js?v=8.6.0',
+  '/assets/mark.svg',
+  '/manifest.webmanifest'
+];
+const NAV_TIMEOUT = 4000;
 
-self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(function (c) { return c.addAll(PRECACHE); })
+      .catch(function () { /* a missing precache entry must not block install */ })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(
@@ -11,6 +28,14 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function put(req, res) {
+  // Cache writes are tied to the request lifetime, or the worker can be
+  // stopped before the write commits.
+  if (!res || !res.ok) return;
+  const copy = res.clone();
+  caches.open(CACHE).then(function (c) { return c.put(req, copy); });
+}
+
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -18,28 +43,37 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== location.origin) return;
 
   if (req.mode === 'navigate') {
-    event.respondWith(
+    // Network first, but never wait longer than NAV_TIMEOUT for it: a captive
+    // portal or a weak link must not leave the reader on a blank page.
+    event.respondWith(new Promise(function (resolve) {
+      let settled = false;
+      const fallback = function () {
+        if (settled) return;
+        settled = true;
+        caches.match(req).then(function (hit) {
+          return hit || caches.match('/404.html') || caches.match('/');
+        }).then(resolve);
+      };
+      const timer = setTimeout(fallback, NAV_TIMEOUT);
       fetch(req).then(function (res) {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || caches.match('/404.html'); });
-      })
-    );
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        put(req, res);
+        resolve(res);
+      }).catch(function () { clearTimeout(timer); fallback(); });
+    }));
     return;
   }
 
   event.respondWith(
     caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/data/') === 0)) {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
+      const network = fetch(req).then(function (res) {
+        put(req, res);
         return res;
       });
+      // Stale-while-revalidate: return the cached copy at once and refresh it.
+      return hit || network;
     })
   );
 });

@@ -7,7 +7,7 @@
 | Paradigm / type system | Concatenative, stack-based, extensible; untyped — every value is a cell, and the stack-effect comment is the only signature |
 | Runtime or VM | No managed runtime: an outer interpreter that compiles colon definitions into threaded code, run by an inner interpreter (gforth forms dynamic superinstructions at run time) |
 | Package and build tool | None. Files are loaded in order with `include`/`require`; a turnkey build is `gforthmi` over an image (`*.fi`) |
-| Current release | No release, only implementations: gforth 0.7.9 (2021) is the reference free system, with Mecrisp-Stellaris, amforth, FlashForth and the commercial SwiftForth and VFX Forth on their own schedules — check the current release |
+| Current release | No release, only implementations: gforth 1.0.0 (25 October 2026) is the reference free system, with Mecrisp-Stellaris, amforth, FlashForth and the commercial SwiftForth and VFX Forth on their own schedules — check the current release |
 | Test runner | The Forth-2012 harness `ttester.fs`: `T{ ... -> ... }T`, loaded before the cases, read as a report |
 | Linter | None. `see`, `.s` and `words` are the substitute |
 | Formatter | None. The convention is one definition per block, 3–4 space indent, a stack comment on every `:` |
@@ -464,25 +464,6 @@ Keep the harness vendored and pinned: it is small, it changes rarely, and a test
 | `pad` used as a general buffer | the next word that uses `pad` overwrites your data | `create buf 4096 allot`, or `allocate` |
 | `throw` swallowed by a bare `catch` | an error becomes a value nobody checks | `throw` it on, or branch on the `ior` immediately |
 
-## Error decoder
-
-| Message | What it means | What to do |
-|---|---|---|
-| `:12: Stack underflow` | a word consumed more cells than were pushed | read the effect comment of the word at that line |
-| `Stack overflow` | unbounded recursion, or a loop that pushes each pass | convert to a loop, check the per-iteration pushes |
-| `Undefined word` | typo, or used before definition | define earlier, `require` the file, check `words` |
-| `Interpreting a compile-only word` | `if`/`then`/`;`/`do` used outside a definition | wrap in `: ... ;` |
-| `unstructured` | `if` without `then`, or a control structure crossing a definition boundary | balance the structure in one definition |
-| `Invalid memory address` | `@`/`!` on an uninitialised, freed or misaligned address | check the variable is initialised and the address is cell-aligned |
-| `Division by zero` | `/` or `mod` with a zero divisor | guard it |
-| `Aborted` | an `abort"` fired, or `abort` was reached | read the message printed before it |
-| `No such file or directory` from `included` | the path is relative to the wrong directory, or not on the Forth path | `--path=`, or an absolute path |
-| `Attempt to use zero-length string as a name` | `create`/`:` given an empty name, usually from a parsed string | check the parser output before defining |
-| `Invalid name argument` | a definition name taken from data is not a valid word name | sanitise, or use an execution token instead |
-| `Unhandled exception` / non-zero exit from `-e` | a `throw` code reached the top level | look up the `throw` code at the failing word |
-| `Invalid memory address` right after `allot` | the buffer was written past its end | check the length against the `constant` size |
-| `Allot: dictionary overflow` | the dictionary is full | `gforthmi` with a bigger `-m`, or grow `here` at startup |
-
 ## Debugging
 
 There is no attach step worth having: the system is already running, and the loop is edit, reload the file, look at the stack. `~~` (from `debugs.fs`) prints the source line and the current stack contents without consuming anything, and it is meant to be inserted and later deleted.
@@ -508,6 +489,25 @@ include app.fs
 If `.s` shows one item where the effect comment promised two, the word consumed something it did not push; if it shows five, a branch left its flag. Push the arguments, call the word, read `.s`, and bisect by calling the words inside it with the same arguments. There is no watch window and no named stack trace, so the stack *is* the evidence — and a saved image (`gforthmi`) is how you get back to a known state without reloading a file that now crashes on load.
 
 A Forth "stack trace" is only a set of addresses unless the build kept names, so the stack itself is the real evidence. The three tells: a word that is correct alone but wrong when called means its stack effect differs from what the caller assumes; a value that is always the previous result means a missing `drop` or a `dup` left on the stack; a crash or hang on the second iteration means the loop left an item on the stack each pass, or `do` was used where the range can be empty.
+
+## Error decoder
+
+| Message | What it means | What to do |
+|---|---|---|
+| `:12: Stack underflow` | a word consumed more cells than were pushed | read the effect comment of the word at that line |
+| `Stack overflow` | unbounded recursion, or a loop that pushes each pass | convert to a loop, check the per-iteration pushes |
+| `Undefined word` | typo, or used before definition | define earlier, `require` the file, check `words` |
+| `Interpreting a compile-only word` | `if`/`then`/`;`/`do` used outside a definition | wrap in `: ... ;` |
+| `unstructured` | `if` without `then`, or a control structure crossing a definition boundary | balance the structure in one definition |
+| `Invalid memory address` | `@`/`!` on an uninitialised, freed or misaligned address | check the variable is initialised and the address is cell-aligned |
+| `Division by zero` | `/` or `mod` with a zero divisor | guard it |
+| `Aborted` | an `abort"` fired, or `abort` was reached | read the message printed before it |
+| `No such file or directory` from `included` | the path is relative to the wrong directory, or not on the Forth path | `--path=`, or an absolute path |
+| `Attempt to use zero-length string as a name` | `create`/`:` given an empty name, usually from a parsed string | check the parser output before defining |
+| `Invalid name argument` | a definition name taken from data is not a valid word name | sanitise, or use an execution token instead |
+| `Unhandled exception` / non-zero exit from `-e` | a `throw` code reached the top level | look up the `throw` code at the failing word |
+| `Invalid memory address` right after `allot` | the buffer was written past its end | check the length against the `constant` size |
+| `Allot: dictionary overflow` | the dictionary is full | `gforthmi` with a bigger `-m`, or grow `here` at startup |
 
 ## Performance
 

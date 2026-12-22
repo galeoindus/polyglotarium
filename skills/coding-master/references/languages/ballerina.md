@@ -12,7 +12,7 @@
 | Formatter | `bal format` |
 | Debugger | `bal run --debug 5005` (JDWP), attached from the Ballerina VS Code extension or any JDWP client |
 | Profiler | `bal profile` — experimental; writes a flame graph to `target/bin/ProfilerOutput.html` |
-| Release cadence | Swan Lake update releases roughly twice a year (2201.13 announced 11 November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18) |
+| Release cadence | Swan Lake update releases roughly twice a year (2201.14 on 9 October 2026, after 2201.13 in November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18) |
 | Where it is used | Integration and iPaaS work: HTTP/REST and GraphQL services, connectors to SaaS and legacy systems, EDI and FHIR healthcare interfaces, event-driven glue, API gateways |
 | Memory model | JVM-managed heap, no user-visible pointers; `readonly` marks a value deeply immutable and the compiler enforces it |
 | Concurrency | Strands, cooperatively multitasked onto a thread pool; `start`/`wait`, named `worker`s, `isolated` + `lock` for shared state |

@@ -12,7 +12,7 @@
 | Formatter | google-java-format, normally driven by Spotless or the Maven formatter plugin |
 | Debugger | JDWP over a socket: IDE remote attach, `jdb`, plus `jcmd`/`jstack` on a live process |
 | Profiler | JDK Flight Recorder (`jfr`) plus `jcmd`, async-profiler for CPU and allocation flame graphs, JMH for honest microbenchmarks |
-| Release cadence | A feature release every six months (March and September); every eighth release is an LTS — 17 in 2021, 21 in 2023, 25 in 2025, 29 in 2027 |
+| Release cadence | A feature release every six months (March and September); every fourth release is an LTS, i.e. every two years — 17 in 2021, 21 in 2023, 25 in 2025, 29 in 2027 |
 | Bytecode target | `--release N` sets both the class-file version and the API surface; a class file compiled for a newer JDK fails on an older runtime with `UnsupportedClassVersionError` |
 | Where it is used | Server-side services and Android (different toolchain), data platforms (Kafka, Spark, Flink, Elasticsearch), build tooling (Gradle, Maven plugins), large enterprise systems |
 
