@@ -27,7 +27,7 @@
   --code-ink: #e5f2ff;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --shell: 1380px;
+  --shell: 1560px;
   --measure: 76ch;
   --wide: 88ch;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
@@ -86,7 +86,6 @@ p { margin:0 0 16px; }
   display:flex; align-items:center; gap:9px; margin:0 0 14px; color:var(--accent);
   font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
 }
-.eyebrow::before { content:""; width:22px; height:2px; background:var(--lime); border-radius:3px; }
 :root[data-theme="light"] .gradient-text { background-image:linear-gradient(100deg,var(--accent),var(--good)); }
 .gradient-text { color:var(--accent); background:linear-gradient(100deg,var(--accent),var(--lime)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
@@ -584,4 +583,46 @@ button svg, .btn svg { width:18px; height:18px; flex:none; }
 @media (max-width:700px) {
   .site-nav { flex-wrap:wrap; overflow-x:visible; row-gap:2px; }
   .site-nav a { flex:0 0 auto; }
+}
+
+
+/* Wide desktop: the page uses the screen instead of staying at phone scale.
+   Cards keep their four-across rhythm but each one grows with the shell. */
+@media (min-width:1500px) {
+  .wrap { width: min(var(--shell), calc(100% - 80px)); }
+  .hero { padding-top: 84px; }
+  .hero-layout { gap: 68px; }
+  .hero h1 { max-width: 13ch; }
+  .hero .lede { font-size: 1.16rem; }
+  .feature-grid { gap: 18px; }
+  .feature-card { min-height: 268px; padding: 26px; }
+  .feature-card h3 { font-size: 17px; }
+  .feature-card p { font-size: 12.5px; }
+  .lang-grid { gap: 13px; }
+  .lang-card { padding: 15px 17px; }
+  .doc-grid { gap: 16px; }
+  .stats-band { padding: 20px 12px; }
+  .stat { padding: 10px 30px; }
+}
+
+@media (min-width:1500px) {
+  :root { --measure: 86ch; }
+  /* The article and its contents column stay a readable block, centred in the
+     wider shell, instead of leaving a dead strip down the right of the page. */
+  .two-col { grid-template-columns: minmax(0, 1fr) 260px; gap: 44px; max-width: 1340px; margin-inline: auto; }
+  .doc-body p, .doc-body li { font-size: 15px; }
+  .doc-body h2 { font-size: 1.75rem; }
+}
+
+@media (min-width:1700px) {
+  :root { --shell: 1720px; --measure: 92ch; }
+  .two-col { max-width: 1400px; }
+  .doc-body p, .doc-body li { font-size: 15.5px; line-height: 1.85; }
+  .doc-body h2 { font-size: 1.85rem; }
+  body { font-size: 16px; }
+  .block { padding-top: 84px; }
+  .feature-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .feature-card { min-height: 280px; padding: 28px; }
+  .doc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .closing-panel { padding: 42px; }
 }
