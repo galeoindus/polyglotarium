@@ -13,7 +13,7 @@
 | Formatter | The Refactoring Browser formatter, built into the image (editor menu, `Format`) |
 | Debugger | The in-image debugger that opens on any unhandled error, plus `self halt` |
 | Profiler | `MessageTally spyOn:`, `TimeProfileBrowser`, and `timeToRun` for a single expression |
-| Release cadence | Pharo ships roughly one major release a year (Pharo 12 landed in 2024; check the current release); Squeak ships on a slower cycle; GNU Smalltalk and VisualWorks are on long, quiet cycles |
+| Release cadence | Pharo ships roughly one major release a year (Pharo 14 is the current release; check pharo.org/download); Squeak ships on a slower cycle; GNU Smalltalk and VisualWorks are on long, quiet cycles |
 | Where it is used | Research and teaching, Seaside web applications, Moose data and source analysis, Glamorous Toolkit (moldable development), long-lived financial systems on VisualWorks and GemStone/S |
 | First appeared | Smalltalk-72 at Xerox PARC; the canonical Smalltalk-80 in 1980, ANSI-standardised as INCITS 319-1998 |
 

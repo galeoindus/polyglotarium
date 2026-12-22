@@ -12,7 +12,7 @@
 | Formatter | ktlint (or ktfmt). Neither is bundled; both run as Gradle tasks |
 | Debugger | IntelliJ IDEA / Android Studio debugger over JDWP; `./gradlew run --debug-jvm` suspends before `main` on port 5005 |
 | Profiler | JFR (`-XX:StartFlightRecording`), async-profiler, IntelliJ profiler for CPU and allocations. JMH through the `kotlinx-benchmark` plugin for microbenchmarks |
-| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). 2.3.0 shipped in December 2025 and 2.3.x is the current line as of late 2026 — check the current release before bumping the plugin version |
+| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). 2.4.0 shipped in June 2026 and 2.5.0 in December 2026, so 2.5.x is the current line as of late 2026 — check the current release before bumping the plugin version |
 | Where it is used | Android UI and infrastructure, backend services on Spring Boot and Ktor, Gradle build logic (Kotlin DSL), data pipelines, and shared business logic in Kotlin Multiplatform projects |
 | File and entry point | `.kt` sources; `fun main()` at top level, compiled to a facade class named after the file (`MainKt`). `.kts` for scripts and Gradle build files |
 | Interop | Two-way with Java on the JVM (annotations, generics, checked exceptions), with Objective-C/Swift on Apple targets, and with JavaScript/TypeScript on JS |
@@ -162,7 +162,7 @@ kotlin {
     jvmToolchain(21)                        // compiles and runs on 21, regardless of JAVA_HOME
     compilerOptions {
         allWarningsAsErrors.set(true)       // warnings are defects
-        freeCompilerArgs.add("-Xjvm-default=all")
+        freeCompilerArgs.add("-jvm-default=enable")
     }
 }
 
@@ -717,6 +717,6 @@ Most Kotlin incidents that look like language bugs are version skew, so check ve
 - [Kotlin Multiplatform documentation](https://kotlinlang.org/docs/multiplatform.html)
 - [Configure a Gradle project](https://kotlinlang.org/docs/gradle-configure-project.html)
 - [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html)
-- [Kotlin API guidelines for library authors](https://kotlinlang.org/docs/api-guidelines.html)
+- [Kotlin API guidelines for library authors](https://kotlinlang.org/docs/api-guidelines-introduction.html)
 - [Kotlin releases on GitHub](https://github.com/JetBrains/kotlin/releases)
 - [kotlinx.coroutines releases](https://github.com/Kotlin/kotlinx.coroutines/releases)

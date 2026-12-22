@@ -12,7 +12,7 @@
 | Formatter | `sqlfluff fix`, `pgFormatter`, `sql-formatter` |
 | Debugger | No source debugger; `EXPLAIN (ANALYZE, BUFFERS)` plus step-wise `SELECT count(*)` is the debugger |
 | Profiler | `pg_stat_statements` and `auto_explain` (PG), Performance Schema (MySQL), Query Store (SQL Server) |
-| Release cadence | PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence |
+| Release cadence | PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025, 19 on 19 November 2026 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence |
 | Where it is used | Every application with a relational store, analytics warehouses (Snowflake, BigQuery, Redshift), BI and reporting, embedded storage on phones and desktops (SQLite), internal tooling, data pipelines |
 | Standard | SQL:2023 is the current ISO standard; every engine implements a different subset plus extensions |
 | First appeared | SEQUEL at IBM in 1974, SQL in Oracle 2.0 in 1979, ANSI standard in 1986, ISO in 1987 |

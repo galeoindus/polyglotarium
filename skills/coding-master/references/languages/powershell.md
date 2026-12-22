@@ -42,7 +42,8 @@ Two editions matter more than any other fact. `pwsh` 7.x runs on .NET and works 
 | 7.2 | Nov 2021 | LTS. `$PSStyle`, `Approve-Json` cmdlets, better `Get-Error` rendering |
 | 7.3 | Nov 2022 | `$PSNativeCommandUseErrorActionPreference` (experimental), `-Clean` on `Get-Item` |
 | 7.4 | Nov 2023 | LTS. PSResourceGet bundled, `$PSNativeCommandUseErrorActionPreference` stable, `-ProgressAction` |
-| 7.5 | Jan 2025 | `ConvertFrom-Json -DateKind`, `New-PSSession` fixes, web cmdlet updates. Check the release notes for the current stable |
+| 7.5 | Jan 2025 | `ConvertFrom-Json -DateKind`, `New-PSSession` fixes, web cmdlet updates |
+| 7.6 | 2026 | The current LTS line (7.6.6); 7.5 remains the current stable channel. Check the support-lifecycle page for the exact patch |
 
 The 5.1/7.x split in practice:
 
@@ -499,7 +500,7 @@ the filter is irrelevant. `$items.Count` on a `Get-ChildItem` result also tells 
 whether `-Recurse` is doing something reasonable — a count in the millions is the problem,
 not the `Where-Object` after it.
 
-## Execution policy and security
+## Security
 
 Execution policy is a safety guard against accidentally double-clicking a script, not a security boundary. `-ExecutionPolicy Bypass` defeats it, `-EncodedCommand` defeats it, and every real attacker knows both. Its legitimate job is to stop an unsigned script from a download directory running by accident on a managed desktop.
 

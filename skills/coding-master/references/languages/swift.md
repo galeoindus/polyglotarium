@@ -12,7 +12,7 @@
 | Formatter | `swift format` — swift-format ships inside the toolchain from Swift 6.0; `swiftlint --fix` covers a small subset |
 | Debugger | LLDB, through Xcode or `lldb .build/debug/App` |
 | Profiler | Instruments via `xcrun xctrace`: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency, Hangs |
-| Release cadence | Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.1 in spring, 6.2 in autumn), patch releases between — check the swift.org blog for the current one |
+| Release cadence | Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.2 in autumn 2025, 6.4 on 15 September 2026), patch releases between — check the swift.org blog for the current one |
 | Concurrency model | Structured concurrency: `async`/`await`, `Task`/`TaskGroup`, `actor` isolation, `Sendable`; data races are compile errors in Swift 6 language mode |
 | Memory management | ARC — the compiler inserts retain/release; reference cycles are yours to break, no collector will do it |
 | Where it is used | iOS, macOS, watchOS, tvOS, visionOS apps and frameworks; servers (Vapor, Hummingbird); command-line tools; Swift Embedded on microcontrollers |

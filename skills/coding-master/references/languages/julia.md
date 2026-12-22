@@ -134,7 +134,7 @@ Where beginners go wrong, in order of frequency:
 
 ```bash
  # Toolchains
-juliaup add 1.11 && juliaup default 1.11     # check the current release before pinning
+juliaup add 1.13 && juliaup default 1.13     # 1.13.5 is current; 1.10 is the LTS
 juliaup status && julia +1.11 --version
 
  # Create a package skeleton (Project.toml, src/, test/)

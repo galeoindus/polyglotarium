@@ -12,7 +12,7 @@
 | Formatter | Racket `raco fmt` (package `fmt`); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters |
 | Debugger | DrRacket's stepper and `raco expand`; the SBCL debugger with numbered restarts; `(trace f)`; SLIME/SLY inspector; Guile's `(debug)` REPL |
 | Profiler | Racket `(require profile)` and `raco profile`; SBCL `sb-sprof`; Guile `(statprof)`; Chicken `-profile` |
-| Release cadence | Racket ships roughly twice a year on the 9.x line (9.0 in October 2025 added parallel threads, 9.3 in July 2026); SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs and the R7RS-large editions as the ongoing extension channel. Check the current release of whichever implementation you target |
+| Release cadence | Racket ships roughly twice a year on the 9.x line (9.0 in October 2025 added parallel threads, 9.3 on 13 August 2026); SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs and the R7RS-large editions as the ongoing extension channel. Check the current release of whichever implementation you target |
 | Where it is used | Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix's extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken) |
 | Reading the code samples | Every sample names its dialect in the fence tag: `racket`, `lisp` (SBCL/Common Lisp), or `scheme` (R7RS). Where a construct is dialect-specific the prose says so |
 

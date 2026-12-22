@@ -14,7 +14,7 @@
 | Formatter | No CLI formatter; MATLAB Editor smart indent (`Ctrl+I`) is the only shipped option |
 | Debugger | `dbstop`, `dbstep`, `dbcont`, `dbquit`, editor breakpoints; Octave adds `keyboard` and `debug_on_error` |
 | Profiler | `profile on` / `profile viewer` / `profile report`; Octave `profile on` plus `profshow` |
-| Release cadence | MATLAB twice a year (`a` in spring, `b` in autumn) — R2026a is current, April 2026; Octave roughly two or three times a year — 11.3.0 on 2026-06-01 |
+| Release cadence | MATLAB twice a year (`a` in spring, `b` in autumn) — R2026b is current, autumn 2026; Octave roughly two or three times a year — 11.3.0 on 2026-06-01 |
 | Numeric core | LAPACK, BLAS, FFTW and SuiteSparse underneath both; a matrix expression calls compiled code, a scalar loop calls the interpreter |
 | Where it is used | Signal and image processing, control design, Simulink model-based development, communications, radar, computational finance, and the research prototypes that precede production C++ |
 | Version to quote in a bug report | `version` in MATLAB (e.g. `26.1.0`), `version` and `pkg list` in Octave |

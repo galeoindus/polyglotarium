@@ -41,12 +41,13 @@ The 7/8 split decides which half of the documentation applies to the code in fro
 | 8.3 | Nov 2023 | Typed class constants, `json_validate()`, dynamic class constant fetch, `#[\Override]`, `readonly` reinitialisation during `clone` |
 | 8.4 | Nov 2024 | Property hooks, asymmetric visibility (`private(set)`), `new` without parentheses when chaining, `#[\Deprecated]`, lazy objects, `request_parse_body()` |
 | 8.5 | Nov 2025 | The `\|>` pipe operator, `#[\NoDiscard]`, `array_first()`/`array_last()`, `clone with`, closures in constant expressions |
+| 8.6 | Nov 2026 | Current feature branch (8.6.0 on 19 November 2026, 8.6.1 on 17 December 2026) — check php.net/releases for what it adds |
 
 What the split means in practice:
 
 - **5.x code will not run on 7+ unedited.** `mysql_*` and `ereg` were removed in 7.0 (use `mysqli`/PDO and `preg_*`), `preg_replace` with `/e` is gone, and the "uniform variable syntax" changed how `$$foo['bar']` and `$foo->$bar['baz']` parse.
 - **7.x runs on 8.x more often than people expect, but the removals bite.** 8.0 dropped `each()`, `create_function()`, `money_format()`, `__autoload`, `$php_errormsg` and case-insensitive `define()`. `$s{0}` offsets are a parse error, not a warning.
-- **8.0 through 8.5 are forward compatible** for ordinary application code, which is why most projects run "the latest 8.x" rather than pinning a minor. Libraries declare `"php": ">=8.2"` and Composer refuses to install when the platform does not satisfy it.
+- **8.0 through 8.6 are forward compatible** for ordinary application code, which is why most projects run "the latest 8.x" rather than pinning a minor. Libraries declare `"php": ">=8.2"` and Composer refuses to install when the platform does not satisfy it.
 
 ## Upgrading between majors
 

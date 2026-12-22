@@ -414,7 +414,7 @@ Read a trace bottom-up: the last frame is where it exploded, but the frame that 
 | `InvalidAccountNonce` / `ERC20InsufficientAllowance` (OZ v5 errors) | OpenZeppelin 5 custom errors replacing string reverts | Decode by selector; the name is the message |
 | `Panic(0x11)` / `Panic(0x32)` | Checked arithmetic overflow / array index out of bounds | Guard the arithmetic; check the index against `length` |
 
-## Gas and performance
+## Performance
 
 Cost is dominated by state, then by data. A new storage slot is 20,000 gas and an overwrite of a warm slot ~2,900, against 100 for a warm `SLOAD` and 16 per non-zero calldata byte; memory expansion is quadratic, and an external call to a cold account costs 2,600 before the callee runs a single opcode. Measure with `forge test --match-contract X --gas-report` (per-function table, min/avg/median/max) and lock the numbers with `forge snapshot`, then diff snapshots in CI so a regression shows up as a diff rather than a surprise on mainnet.
 

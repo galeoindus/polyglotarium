@@ -12,7 +12,7 @@
 | Formatter | None shipped as a CLI tool. Layout is a house style enforced in code review |
 | Debugger | The DATA step debugger (`data x / debug;`), interactive sessions only; in batch you have `PUT _all_;` and `%put` |
 | Profiler | `options fullstimer;` for per-step CPU and real time; `PROC SQL _method` for the query plan; `PROC CONTENTS` for dataset size and variable widths |
-| Release cadence | Two lines. Base SAS 9.4 ships maintenance releases (9.4M9, TS1M9, generally available June 2025); Viya follows continuous delivery — a Stable version monthly as `yyyy.mm` and a Long-Term Support version about every six months |
+| Release cadence | Two lines. Base SAS 9.4 ships maintenance releases (the current delivery is 9.4M8, TS1M8); Viya follows continuous delivery — a Stable version monthly as `yyyy.mm` and a Long-Term Support version about every six months |
 | Where it is used | Regulated clinical trial reporting (CDISC SDTM/ADaM and submission tables), credit and market risk in banking, insurance pricing and reserving, national statistics agencies, and large mainframe ETL estates nobody has migrated |
 | Licence model | Commercial, per-core or per-user, with modules licensed separately (SAS/STAT, SAS/ETS, SAS/ACCESS). This is the single biggest constraint on how the language is deployed |
 | Portability | Programs are `.sas` text and SAS datasets are `.sas7bdat`, readable by pandas and R. There is no open-source implementation of the language, so code is portable only to another SAS installation |
@@ -27,7 +27,7 @@ Execution is two-layered, and both layers matter. A **DATA step** is an implicit
 
 There is no real concurrency inside a step. Parallelism comes from CAS in Viya, `PROC DS2` with `threads=`, and multi-threaded PROCs. Programs are `.sas` text files run by the `sas` binary in batch, or inside SAS Studio, Enterprise Guide, or a Viya session.
 
-Version reality as recorded on 2026-12-21: Base SAS 9.4M9 (TS1M9) went generally available in June 2025 with Standard Support running to 1 July 2030; 9.4M8 (January 2023) is supported to 1 February 2028, and 9.4M7 moved to Limited Support on 1 September 2025. Viya delivers Stable monthly and LTS roughly every six months, with Standard Support covering the current release plus three previous on either cadence — which forces a Stable customer to upgrade at least quarterly and an LTS customer at least every two years. SAS has announced that Viya releases move to a quarterly cadence in April 2027. Check the current release and the support matrix before pinning anything.
+Version reality as recorded on 2026-12-22: the SAS 9.4 release page documents 9.4M8 (TS1M8) as the current maintenance delivery, supported to 1 February 2028, and 9.4M7 moved to Limited Support on 1 September 2025; there is no generally available 9.4M9, so treat any reference to one as unverified. Viya delivers Stable monthly and LTS roughly every six months, with Standard Support covering the current release plus three previous on either cadence — which forces a Stable customer to upgrade at least quarterly and an LTS customer at least every two years. SAS has announced that Viya releases move to a quarterly cadence in April 2027. Check the current release and the support matrix before pinning anything.
 
 ## History and versions
 
@@ -39,7 +39,7 @@ What that means in practice:
 - **CAS changes the cost model.** On 9.4 the bottleneck is disk I/O and passes over data. On CAS the tables live in memory across workers, so the bottleneck becomes data movement and load time, and `PROC CAS`/CASL actions replace procedures for the heavy work.
 - **Frozen corners.** `PROC DS2`, FedSQL and `PROC FCMP` are where the language grew real types and functions; they are underused and worth knowing when you need a `decimal` or `varchar` the DATA step cannot express. Support dates drive migrations: a 9.4M7 estate on Limited Support is a security and audit finding.
 
-The practical version rule: record the SAS release, the maintenance level, and the Viya cadence version in the header comment of every program, because behaviour genuinely differs — format catalogs, UTF-8 session encoding, and CAS-enabled procedure defaults all changed across 9.4M5 through 9.4M9.
+The practical version rule: record the SAS release, the maintenance level, and the Viya cadence version in the header comment of every program, because behaviour genuinely differs — format catalogs, UTF-8 session encoding, and CAS-enabled procedure defaults all changed across 9.4M5 through 9.4M8.
 
 ## Language tour
 

@@ -95,7 +95,7 @@
     "languages": 60,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 1013571
+    "words": 1013717
   },
   "tools": {
     "python": [
@@ -280,8 +280,8 @@
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 3194965,
-      "sha256": "dfa13d44dc8928c1"
+      "bytes": 3195393,
+      "sha256": "b665846275bad42c"
     },
     {
       "path": "references/languages/abap.md",
@@ -435,28 +435,28 @@
     },
     {
       "path": "references/languages/julia.md",
-      "bytes": 51915,
-      "sha256": "afb34e2e0e572889"
+      "bytes": 51909,
+      "sha256": "5786fdd9e4650c31"
     },
     {
       "path": "references/languages/kotlin.md",
-      "bytes": 50922,
-      "sha256": "3cbd5598b9cf79dd"
+      "bytes": 50960,
+      "sha256": "e03a16985679c9eb"
     },
     {
       "path": "references/languages/lisp-scheme-racket.md",
-      "bytes": 50581,
-      "sha256": "1c680b0fe3a5b4c6"
+      "bytes": 50586,
+      "sha256": "5c0738bce0c12bc1"
     },
     {
       "path": "references/languages/lua.md",
-      "bytes": 53234,
-      "sha256": "1017288f820d1d3f"
+      "bytes": 53302,
+      "sha256": "6f51980ab0f39c6d"
     },
     {
       "path": "references/languages/matlab-octave.md",
-      "bytes": 50205,
-      "sha256": "f487e40d43c97547"
+      "bytes": 50206,
+      "sha256": "5f73430e0c103f8e"
     },
     {
       "path": "references/languages/mojo.md",
@@ -466,7 +466,7 @@
     {
       "path": "references/languages/nim.md",
       "bytes": 50401,
-      "sha256": "e5ac6c8cd446231f"
+      "sha256": "e68a90a6f9f627ec"
     },
     {
       "path": "references/languages/objective-c.md",
@@ -490,18 +490,18 @@
     },
     {
       "path": "references/languages/perl.md",
-      "bytes": 54843,
-      "sha256": "06905601ce9e306a"
+      "bytes": 54871,
+      "sha256": "ed0f76a682fddd04"
     },
     {
       "path": "references/languages/php.md",
-      "bytes": 53605,
-      "sha256": "a947dea6eb5d2b4b"
+      "bytes": 53748,
+      "sha256": "b118ac49b8cc1445"
     },
     {
       "path": "references/languages/powershell.md",
-      "bytes": 54295,
-      "sha256": "73f0c8ef184c330e"
+      "bytes": 54366,
+      "sha256": "f8af6fd2667b647f"
     },
     {
       "path": "references/languages/prolog.md",
@@ -520,8 +520,8 @@
     },
     {
       "path": "references/languages/ruby.md",
-      "bytes": 50582,
-      "sha256": "e6ec64fcc59e9a4a"
+      "bytes": 50591,
+      "sha256": "16da49f5eac74b87"
     },
     {
       "path": "references/languages/rust.md",
@@ -530,8 +530,8 @@
     },
     {
       "path": "references/languages/sas.md",
-      "bytes": 53188,
-      "sha256": "93c9f63766ac31e1"
+      "bytes": 53220,
+      "sha256": "f80cc801bae42496"
     },
     {
       "path": "references/languages/scala.md",
@@ -540,23 +540,23 @@
     },
     {
       "path": "references/languages/smalltalk.md",
-      "bytes": 54697,
-      "sha256": "10dbe942f7742ec3"
+      "bytes": 54704,
+      "sha256": "2a668857c096c5b0"
     },
     {
       "path": "references/languages/solidity.md",
-      "bytes": 53491,
-      "sha256": "e995fe75794e0c10"
+      "bytes": 53483,
+      "sha256": "be1d143faf41256e"
     },
     {
       "path": "references/languages/sql.md",
-      "bytes": 54174,
-      "sha256": "d4a8028d16fc7129"
+      "bytes": 54198,
+      "sha256": "8f61371998ac89f1"
     },
     {
       "path": "references/languages/swift.md",
-      "bytes": 53754,
-      "sha256": "983c536975e5101b"
+      "bytes": 53770,
+      "sha256": "045bf643e1dac276"
     },
     {
       "path": "references/languages/tcl-awk-sed.md",

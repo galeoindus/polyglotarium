@@ -208,6 +208,7 @@ luac -p main.lua                     # parse only, write no output file
 luac -l -p main.lua                  # disassemble: constants, locals, upvalues
 
 # package and publish
+luarocks upload myrock-1.0-1.rockspec --api-key="$LUAROCKS_API_KEY"
 
 # debug and profile
 lua -e 'local f = assert(loadfile("main.lua")); local ok, err = xpcall(f, debug.traceback); print(ok, err)'

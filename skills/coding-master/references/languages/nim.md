@@ -14,7 +14,7 @@
 | Debugger | `gdb` or `lldb` against `--debugger:native` builds; the `nim-gdb` wrapper adds Nim type printers |
 | Profiler | `--profiler:on --stackTrace:on` (nimprof) for call counts, then `perf record -g` on the generated C |
 | Concurrency model | Threads on by default since 2.0 with a shared heap and `std/isolation` for ownership transfer; `asyncdispatch` is a single-threaded event loop; `std/tasks` and `taskpools` for CPU work |
-| Release cadence | Roughly yearly majors: 2.0 (Sept 2023), 2.2 (Oct 2024), 2.4.0 (28 Oct 2026), patches every few weeks (2.4.4 on 14 Dec 2026, 2.2.16 on 13 Nov 2026) |
+| Release cadence | Roughly yearly majors: 2.0 (Sept 2023), 2.2 (Oct 2024), 2.4.0 (28 Oct 2026), patches every few weeks (2.4.4 on 14 Dec 2026, 2.2.16 on 14 Dec 2026) |
 | Where it is used | CLIs and dev tooling, embedded and systems work, game servers, web services (Jester, Prologue, Karax), anywhere a small static binary with C-level speed is wanted from high-level code |
 
 ## Snapshot

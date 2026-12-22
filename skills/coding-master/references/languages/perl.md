@@ -12,7 +12,7 @@
 | Formatter | `perltidy`, configured by `.perltidyrc` |
 | Debugger | `perl -d` (the built-in perl5db), plus `Carp::confess` for traces |
 | Profiler | `Devel::NYTProf` (`nytprofhtml`); `Devel::Cover` for coverage |
-| Release cadence | One stable feature release a year, roughly in spring (5.36 in 2022, 5.38 in 2023, 5.40 in 2024); odd minor numbers are development releases. Check the current release |
+| Release cadence | One stable feature release a year (5.36 in 2022, 5.38 in 2023, 5.40 in 2024, 5.42.0 on 3 July 2025, 5.44.0 on 15 July 2026); odd minor numbers are development releases. Check the current release |
 | Where it is used | Bioinformatics (BioPerl), sysadmin and log glue, packaging and build tooling, mail filtering (SpamAssassin), a great deal of legacy CGI and mod_perl still serving traffic |
 | Memory model | Reference counting with no cycle collector by default; `Scalar::Util::weaken` breaks cycles. Strings are bytes unless you declare an encoding |
 | Concurrency | `ithreads` copy the whole interpreter per thread and are rarely used; parallelism in practice is `fork`, `Parallel::ForkManager`, or several processes |

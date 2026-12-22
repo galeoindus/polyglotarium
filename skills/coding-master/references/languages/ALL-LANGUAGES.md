@@ -23573,7 +23573,7 @@ Where beginners go wrong, in order of frequency:
 
 ```bash
  # Toolchains
-juliaup add 1.11 && juliaup default 1.11     # check the current release before pinning
+juliaup add 1.13 && juliaup default 1.13     # 1.13.5 is current; 1.10 is the LTS
 juliaup status && julia +1.11 --version
 
  # Create a package skeleton (Project.toml, src/, test/)
@@ -24211,7 +24211,7 @@ Version claims in this file were checked against the documentation in late 2026.
 | Formatter | ktlint (or ktfmt). Neither is bundled; both run as Gradle tasks |
 | Debugger | IntelliJ IDEA / Android Studio debugger over JDWP; `./gradlew run --debug-jvm` suspends before `main` on port 5005 |
 | Profiler | JFR (`-XX:StartFlightRecording`), async-profiler, IntelliJ profiler for CPU and allocations. JMH through the `kotlinx-benchmark` plugin for microbenchmarks |
-| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). 2.3.0 shipped in December 2025 and 2.3.x is the current line as of late 2026 — check the current release before bumping the plugin version |
+| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). 2.4.0 shipped in June 2026 and 2.5.0 in December 2026, so 2.5.x is the current line as of late 2026 — check the current release before bumping the plugin version |
 | Where it is used | Android UI and infrastructure, backend services on Spring Boot and Ktor, Gradle build logic (Kotlin DSL), data pipelines, and shared business logic in Kotlin Multiplatform projects |
 | File and entry point | `.kt` sources; `fun main()` at top level, compiled to a facade class named after the file (`MainKt`). `.kts` for scripts and Gradle build files |
 | Interop | Two-way with Java on the JVM (annotations, generics, checked exceptions), with Objective-C/Swift on Apple targets, and with JavaScript/TypeScript on JS |
@@ -24361,7 +24361,7 @@ kotlin {
     jvmToolchain(21)                        // compiles and runs on 21, regardless of JAVA_HOME
     compilerOptions {
         allWarningsAsErrors.set(true)       // warnings are defects
-        freeCompilerArgs.add("-Xjvm-default=all")
+        freeCompilerArgs.add("-jvm-default=enable")
     }
 }
 
@@ -24916,7 +24916,7 @@ Most Kotlin incidents that look like language bugs are version skew, so check ve
 - [Kotlin Multiplatform documentation](https://kotlinlang.org/docs/multiplatform.html)
 - [Configure a Gradle project](https://kotlinlang.org/docs/gradle-configure-project.html)
 - [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html)
-- [Kotlin API guidelines for library authors](https://kotlinlang.org/docs/api-guidelines.html)
+- [Kotlin API guidelines for library authors](https://kotlinlang.org/docs/api-guidelines-introduction.html)
 - [Kotlin releases on GitHub](https://github.com/JetBrains/kotlin/releases)
 - [kotlinx.coroutines releases](https://github.com/Kotlin/kotlinx.coroutines/releases)
 
@@ -24938,7 +24938,7 @@ Most Kotlin incidents that look like language bugs are version skew, so check ve
 | Formatter | Racket `raco fmt` (package `fmt`); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters |
 | Debugger | DrRacket's stepper and `raco expand`; the SBCL debugger with numbered restarts; `(trace f)`; SLIME/SLY inspector; Guile's `(debug)` REPL |
 | Profiler | Racket `(require profile)` and `raco profile`; SBCL `sb-sprof`; Guile `(statprof)`; Chicken `-profile` |
-| Release cadence | Racket ships roughly twice a year on the 9.x line (9.0 in October 2025 added parallel threads, 9.3 in July 2026); SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs and the R7RS-large editions as the ongoing extension channel. Check the current release of whichever implementation you target |
+| Release cadence | Racket ships roughly twice a year on the 9.x line (9.0 in October 2025 added parallel threads, 9.3 on 13 August 2026); SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs and the R7RS-large editions as the ongoing extension channel. Check the current release of whichever implementation you target |
 | Where it is used | Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix's extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken) |
 | Reading the code samples | Every sample names its dialect in the fence tag: `racket`, `lisp` (SBCL/Common Lisp), or `scheme` (R7RS). Where a construct is dialect-specific the prose says so |
 
@@ -25867,6 +25867,7 @@ luac -p main.lua                     # parse only, write no output file
 luac -l -p main.lua                  # disassemble: constants, locals, upvalues
 
 ## package and publish
+luarocks upload myrock-1.0-1.rockspec --api-key="$LUAROCKS_API_KEY"
 
 ## debug and profile
 lua -e 'local f = assert(loadfile("main.lua")); local ok, err = xpcall(f, debug.traceback); print(ok, err)'
@@ -26496,7 +26497,7 @@ The dialect question is now as important as the version: Luau (Roblox) has types
 | Formatter | No CLI formatter; MATLAB Editor smart indent (`Ctrl+I`) is the only shipped option |
 | Debugger | `dbstop`, `dbstep`, `dbcont`, `dbquit`, editor breakpoints; Octave adds `keyboard` and `debug_on_error` |
 | Profiler | `profile on` / `profile viewer` / `profile report`; Octave `profile on` plus `profshow` |
-| Release cadence | MATLAB twice a year (`a` in spring, `b` in autumn) — R2026a is current, April 2026; Octave roughly two or three times a year — 11.3.0 on 2026-06-01 |
+| Release cadence | MATLAB twice a year (`a` in spring, `b` in autumn) — R2026b is current, autumn 2026; Octave roughly two or three times a year — 11.3.0 on 2026-06-01 |
 | Numeric core | LAPACK, BLAS, FFTW and SuiteSparse underneath both; a matrix expression calls compiled code, a scalar loop calls the interpreter |
 | Where it is used | Signal and image processing, control design, Simulink model-based development, communications, radar, computational finance, and the research prototypes that precede production C++ |
 | Version to quote in a bug report | `version` in MATLAB (e.g. `26.1.0`), `version` and `pkg list` in Octave |
@@ -27840,7 +27841,7 @@ Two structural facts about the versioning: 1.x keeps its additive promise with d
 | Debugger | `gdb` or `lldb` against `--debugger:native` builds; the `nim-gdb` wrapper adds Nim type printers |
 | Profiler | `--profiler:on --stackTrace:on` (nimprof) for call counts, then `perf record -g` on the generated C |
 | Concurrency model | Threads on by default since 2.0 with a shared heap and `std/isolation` for ownership transfer; `asyncdispatch` is a single-threaded event loop; `std/tasks` and `taskpools` for CPU work |
-| Release cadence | Roughly yearly majors: 2.0 (Sept 2023), 2.2 (Oct 2024), 2.4.0 (28 Oct 2026), patches every few weeks (2.4.4 on 14 Dec 2026, 2.2.16 on 13 Nov 2026) |
+| Release cadence | Roughly yearly majors: 2.0 (Sept 2023), 2.2 (Oct 2024), 2.4.0 (28 Oct 2026), patches every few weeks (2.4.4 on 14 Dec 2026, 2.2.16 on 14 Dec 2026) |
 | Where it is used | CLIs and dev tooling, embedded and systems work, game servers, web services (Jester, Prologue, Karax), anywhere a small static binary with C-level speed is wanted from high-level code |
 
 ### Snapshot
@@ -31885,7 +31886,7 @@ Checked December 2026. The FPC documentation set served from `freepascal.org` is
 | Formatter | `perltidy`, configured by `.perltidyrc` |
 | Debugger | `perl -d` (the built-in perl5db), plus `Carp::confess` for traces |
 | Profiler | `Devel::NYTProf` (`nytprofhtml`); `Devel::Cover` for coverage |
-| Release cadence | One stable feature release a year, roughly in spring (5.36 in 2022, 5.38 in 2023, 5.40 in 2024); odd minor numbers are development releases. Check the current release |
+| Release cadence | One stable feature release a year (5.36 in 2022, 5.38 in 2023, 5.40 in 2024, 5.42.0 on 3 July 2025, 5.44.0 on 15 July 2026); odd minor numbers are development releases. Check the current release |
 | Where it is used | Bioinformatics (BioPerl), sysadmin and log glue, packaging and build tooling, mail filtering (SpamAssassin), a great deal of legacy CGI and mod_perl still serving traffic |
 | Memory model | Reference counting with no cycle collector by default; `Scalar::Util::weaken` breaks cycles. Strings are bytes unless you declare an encoding |
 | Concurrency | `ithreads` copy the whole interpreter per thread and are rarely used; parallelism in practice is `fork`, `Parallel::ForkManager`, or several processes |
@@ -32671,12 +32672,13 @@ The 7/8 split decides which half of the documentation applies to the code in fro
 | 8.3 | Nov 2023 | Typed class constants, `json_validate()`, dynamic class constant fetch, `#[\Override]`, `readonly` reinitialisation during `clone` |
 | 8.4 | Nov 2024 | Property hooks, asymmetric visibility (`private(set)`), `new` without parentheses when chaining, `#[\Deprecated]`, lazy objects, `request_parse_body()` |
 | 8.5 | Nov 2025 | The `\|>` pipe operator, `#[\NoDiscard]`, `array_first()`/`array_last()`, `clone with`, closures in constant expressions |
+| 8.6 | Nov 2026 | Current feature branch (8.6.0 on 19 November 2026, 8.6.1 on 17 December 2026) — check php.net/releases for what it adds |
 
 What the split means in practice:
 
 - **5.x code will not run on 7+ unedited.** `mysql_*` and `ereg` were removed in 7.0 (use `mysqli`/PDO and `preg_*`), `preg_replace` with `/e` is gone, and the "uniform variable syntax" changed how `$$foo['bar']` and `$foo->$bar['baz']` parse.
 - **7.x runs on 8.x more often than people expect, but the removals bite.** 8.0 dropped `each()`, `create_function()`, `money_format()`, `__autoload`, `$php_errormsg` and case-insensitive `define()`. `$s{0}` offsets are a parse error, not a warning.
-- **8.0 through 8.5 are forward compatible** for ordinary application code, which is why most projects run "the latest 8.x" rather than pinning a minor. Libraries declare `"php": ">=8.2"` and Composer refuses to install when the platform does not satisfy it.
+- **8.0 through 8.6 are forward compatible** for ordinary application code, which is why most projects run "the latest 8.x" rather than pinning a minor. Libraries declare `"php": ">=8.2"` and Composer refuses to install when the platform does not satisfy it.
 
 ### Upgrading between majors
 
@@ -33478,7 +33480,8 @@ Two editions matter more than any other fact. `pwsh` 7.x runs on .NET and works 
 | 7.2 | Nov 2021 | LTS. `$PSStyle`, `Approve-Json` cmdlets, better `Get-Error` rendering |
 | 7.3 | Nov 2022 | `$PSNativeCommandUseErrorActionPreference` (experimental), `-Clean` on `Get-Item` |
 | 7.4 | Nov 2023 | LTS. PSResourceGet bundled, `$PSNativeCommandUseErrorActionPreference` stable, `-ProgressAction` |
-| 7.5 | Jan 2025 | `ConvertFrom-Json -DateKind`, `New-PSSession` fixes, web cmdlet updates. Check the release notes for the current stable |
+| 7.5 | Jan 2025 | `ConvertFrom-Json -DateKind`, `New-PSSession` fixes, web cmdlet updates |
+| 7.6 | 2026 | The current LTS line (7.6.6); 7.5 remains the current stable channel. Check the support-lifecycle page for the exact patch |
 
 The 5.1/7.x split in practice:
 
@@ -33935,7 +33938,7 @@ the filter is irrelevant. `$items.Count` on a `Get-ChildItem` result also tells 
 whether `-Recurse` is doing something reasonable — a count in the millions is the problem,
 not the `Where-Object` after it.
 
-### Execution policy and security
+### Security
 
 Execution policy is a safety guard against accidentally double-clicking a script, not a security boundary. `-ExecutionPolicy Bypass` defeats it, `-EncodedCommand` defeats it, and every real attacker knows both. Its legitimate job is to stop an unsigned script from a download directory running by accident on a managed desktop.
 
@@ -36420,7 +36423,7 @@ The release statements, version-specific behaviour and package-tooling claims ab
 |---|---|
 | Paradigm / type system | OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet `sig` blocks |
 | Runtime or VM | CRuby: source is parsed (Prism since 3.4) into YARV bytecode and interpreted; YJIT compiles hot bytecode to native code and is on by default since 3.3; JRuby and TruffleRuby are alternative runtimes |
-| Current release | Ruby 3.5 is the current stable series (the feature release each December); patch releases (`3.5.1`, ...) follow through the year — check ruby-lang.org for the exact version |
+| Current release | Ruby 4.0 is the current stable series (4.0.0 shipped 25 December 2025; 4.0.10 on 18 November 2026, a security release); 4.1 is in preview — check ruby-lang.org for the exact version |
 | Package and build tool | RubyGems + Bundler (`Gemfile`, `Gemfile.lock`, `*.gemspec`); `bundle install`, `gem build`, `gem push` |
 | Test runner | Minitest (stdlib) or RSpec; `bin/rails test`, `bundle exec rspec`; `simplecov` for coverage |
 | Linter | RuboCop with `rubocop-rails` and `rubocop-performance`, or the `standard` gem (RuboCop with opinions baked in) |
@@ -37905,7 +37908,7 @@ Release statements, language semantics and tool behaviour here were checked agai
 | Formatter | None shipped as a CLI tool. Layout is a house style enforced in code review |
 | Debugger | The DATA step debugger (`data x / debug;`), interactive sessions only; in batch you have `PUT _all_;` and `%put` |
 | Profiler | `options fullstimer;` for per-step CPU and real time; `PROC SQL _method` for the query plan; `PROC CONTENTS` for dataset size and variable widths |
-| Release cadence | Two lines. Base SAS 9.4 ships maintenance releases (9.4M9, TS1M9, generally available June 2025); Viya follows continuous delivery — a Stable version monthly as `yyyy.mm` and a Long-Term Support version about every six months |
+| Release cadence | Two lines. Base SAS 9.4 ships maintenance releases (the current delivery is 9.4M8, TS1M8); Viya follows continuous delivery — a Stable version monthly as `yyyy.mm` and a Long-Term Support version about every six months |
 | Where it is used | Regulated clinical trial reporting (CDISC SDTM/ADaM and submission tables), credit and market risk in banking, insurance pricing and reserving, national statistics agencies, and large mainframe ETL estates nobody has migrated |
 | Licence model | Commercial, per-core or per-user, with modules licensed separately (SAS/STAT, SAS/ETS, SAS/ACCESS). This is the single biggest constraint on how the language is deployed |
 | Portability | Programs are `.sas` text and SAS datasets are `.sas7bdat`, readable by pandas and R. There is no open-source implementation of the language, so code is portable only to another SAS installation |
@@ -37920,7 +37923,7 @@ Execution is two-layered, and both layers matter. A **DATA step** is an implicit
 
 There is no real concurrency inside a step. Parallelism comes from CAS in Viya, `PROC DS2` with `threads=`, and multi-threaded PROCs. Programs are `.sas` text files run by the `sas` binary in batch, or inside SAS Studio, Enterprise Guide, or a Viya session.
 
-Version reality as recorded on 2026-12-21: Base SAS 9.4M9 (TS1M9) went generally available in June 2025 with Standard Support running to 1 July 2030; 9.4M8 (January 2023) is supported to 1 February 2028, and 9.4M7 moved to Limited Support on 1 September 2025. Viya delivers Stable monthly and LTS roughly every six months, with Standard Support covering the current release plus three previous on either cadence — which forces a Stable customer to upgrade at least quarterly and an LTS customer at least every two years. SAS has announced that Viya releases move to a quarterly cadence in April 2027. Check the current release and the support matrix before pinning anything.
+Version reality as recorded on 2026-12-22: the SAS 9.4 release page documents 9.4M8 (TS1M8) as the current maintenance delivery, supported to 1 February 2028, and 9.4M7 moved to Limited Support on 1 September 2025; there is no generally available 9.4M9, so treat any reference to one as unverified. Viya delivers Stable monthly and LTS roughly every six months, with Standard Support covering the current release plus three previous on either cadence — which forces a Stable customer to upgrade at least quarterly and an LTS customer at least every two years. SAS has announced that Viya releases move to a quarterly cadence in April 2027. Check the current release and the support matrix before pinning anything.
 
 ### History and versions
 
@@ -37932,7 +37935,7 @@ What that means in practice:
 - **CAS changes the cost model.** On 9.4 the bottleneck is disk I/O and passes over data. On CAS the tables live in memory across workers, so the bottleneck becomes data movement and load time, and `PROC CAS`/CASL actions replace procedures for the heavy work.
 - **Frozen corners.** `PROC DS2`, FedSQL and `PROC FCMP` are where the language grew real types and functions; they are underused and worth knowing when you need a `decimal` or `varchar` the DATA step cannot express. Support dates drive migrations: a 9.4M7 estate on Limited Support is a security and audit finding.
 
-The practical version rule: record the SAS release, the maintenance level, and the Viya cadence version in the header comment of every program, because behaviour genuinely differs — format catalogs, UTF-8 session encoding, and CAS-enabled procedure defaults all changed across 9.4M5 through 9.4M9.
+The practical version rule: record the SAS release, the maintenance level, and the Viya cadence version in the header comment of every program, because behaviour genuinely differs — format catalogs, UTF-8 session encoding, and CAS-enabled procedure defaults all changed across 9.4M5 through 9.4M8.
 
 ### Language tour
 
@@ -39409,7 +39412,7 @@ These are primary documentation and release-listing entry points, not a claim th
 | Formatter | The Refactoring Browser formatter, built into the image (editor menu, `Format`) |
 | Debugger | The in-image debugger that opens on any unhandled error, plus `self halt` |
 | Profiler | `MessageTally spyOn:`, `TimeProfileBrowser`, and `timeToRun` for a single expression |
-| Release cadence | Pharo ships roughly one major release a year (Pharo 12 landed in 2024; check the current release); Squeak ships on a slower cycle; GNU Smalltalk and VisualWorks are on long, quiet cycles |
+| Release cadence | Pharo ships roughly one major release a year (Pharo 14 is the current release; check pharo.org/download); Squeak ships on a slower cycle; GNU Smalltalk and VisualWorks are on long, quiet cycles |
 | Where it is used | Research and teaching, Seaside web applications, Moose data and source analysis, Glamorous Toolkit (moldable development), long-lived financial systems on VisualWorks and GemStone/S |
 | First appeared | Smalltalk-72 at Xerox PARC; the canonical Smalltalk-80 in 1980, ANSI-standardised as INCITS 319-1998 |
 
@@ -40574,7 +40577,7 @@ Read a trace bottom-up: the last frame is where it exploded, but the frame that 
 | `InvalidAccountNonce` / `ERC20InsufficientAllowance` (OZ v5 errors) | OpenZeppelin 5 custom errors replacing string reverts | Decode by selector; the name is the message |
 | `Panic(0x11)` / `Panic(0x32)` | Checked arithmetic overflow / array index out of bounds | Guard the arithmetic; check the index against `length` |
 
-### Gas and performance
+### Performance
 
 Cost is dominated by state, then by data. A new storage slot is 20,000 gas and an overwrite of a warm slot ~2,900, against 100 for a warm `SLOAD` and 16 per non-zero calldata byte; memory expansion is quadratic, and an external call to a cold account costs 2,600 before the callee runs a single opcode. Measure with `forge test --match-contract X --gas-report` (per-function table, min/avg/median/max) and lock the numbers with `forge snapshot`, then diff snapshots in CI so a regression shows up as a diff rather than a surprise on mainnet.
 
@@ -40960,7 +40963,7 @@ The transferable lesson: this class of bug is found by adversarial doubles, neve
 | Formatter | `sqlfluff fix`, `pgFormatter`, `sql-formatter` |
 | Debugger | No source debugger; `EXPLAIN (ANALYZE, BUFFERS)` plus step-wise `SELECT count(*)` is the debugger |
 | Profiler | `pg_stat_statements` and `auto_explain` (PG), Performance Schema (MySQL), Query Store (SQL Server) |
-| Release cadence | PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence |
+| Release cadence | PostgreSQL ships a major version each autumn (17 in 2024, 18 in 2025, 19 on 19 November 2026 — check the current release); MySQL has an 8.4 LTS plus quarterly innovation releases; SQLite ships a point release every few months; SQL Server on an annual-ish cadence |
 | Where it is used | Every application with a relational store, analytics warehouses (Snowflake, BigQuery, Redshift), BI and reporting, embedded storage on phones and desktops (SQLite), internal tooling, data pipelines |
 | Standard | SQL:2023 is the current ISO standard; every engine implements a different subset plus extensions |
 | First appeared | SEQUEL at IBM in 1974, SQL in Oracle 2.0 in 1979, ANSI standard in 1986, ISO in 1987 |
@@ -41675,7 +41678,7 @@ The durable fixes are a `plan_cache_mode` setting per role, or `/*+ */`-free que
 | Formatter | `swift format` — swift-format ships inside the toolchain from Swift 6.0; `swiftlint --fix` covers a small subset |
 | Debugger | LLDB, through Xcode or `lldb .build/debug/App` |
 | Profiler | Instruments via `xcrun xctrace`: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency, Hangs |
-| Release cadence | Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.1 in spring, 6.2 in autumn), patch releases between — check the swift.org blog for the current one |
+| Release cadence | Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.2 in autumn 2025, 6.4 on 15 September 2026), patch releases between — check the swift.org blog for the current one |
 | Concurrency model | Structured concurrency: `async`/`await`, `Task`/`TaskGroup`, `actor` isolation, `Sendable`; data races are compile errors in Swift 6 language mode |
 | Memory management | ARC — the compiler inserts retain/release; reference cycles are yours to break, no collector will do it |
 | Where it is used | iOS, macOS, watchOS, tvOS, visionOS apps and frameworks; servers (Vapor, Hummingbird); command-line tools; Swift Embedded on microcontrollers |

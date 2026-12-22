@@ -6,7 +6,7 @@
 |---|---|
 | Paradigm / type system | OO-first with blocks and lambdas; dynamic and duck-typed; optional static types via RBS + Steep, or Sorbet `sig` blocks |
 | Runtime or VM | CRuby: source is parsed (Prism since 3.4) into YARV bytecode and interpreted; YJIT compiles hot bytecode to native code and is on by default since 3.3; JRuby and TruffleRuby are alternative runtimes |
-| Current release | Ruby 3.5 is the current stable series (the feature release each December); patch releases (`3.5.1`, ...) follow through the year — check ruby-lang.org for the exact version |
+| Current release | Ruby 4.0 is the current stable series (4.0.0 shipped 25 December 2025; 4.0.10 on 18 November 2026, a security release); 4.1 is in preview — check ruby-lang.org for the exact version |
 | Package and build tool | RubyGems + Bundler (`Gemfile`, `Gemfile.lock`, `*.gemspec`); `bundle install`, `gem build`, `gem push` |
 | Test runner | Minitest (stdlib) or RSpec; `bin/rails test`, `bundle exec rspec`; `simplecov` for coverage |
 | Linter | RuboCop with `rubocop-rails` and `rubocop-performance`, or the `standard` gem (RuboCop with opinions baked in) |

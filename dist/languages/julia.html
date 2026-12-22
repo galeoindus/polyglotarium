@@ -115,7 +115,7 @@ julia = &quot;1.10&quot;</code></pre>
 <ul><li><code>Pkg.add</code> into the default global environment instead of the project. It runs on their machine and cannot be reproduced on CI. Fix: <code>Pkg.activate(&quot;.&quot;)</code> first, or always launch with <code>--project=.</code>.</li><li>No <code>uuid</code>, so the package cannot be <code>dev</code>ed or depended on and <code>Pkg</code> reports <code>expected package MyPkg to exist at path ...</code> in confusing ways.</li><li><code>using</code> statements inside function bodies: a lookup per call, invisible to precompilation, and order-dependent <code>UndefVarError</code> on a cold load.</li><li>No <code>test/Project.toml</code>, so <code>Pkg.add(&quot;Aqua&quot;)</code> in the REPL promotes a test tool into the library&#x27;s real dependencies and every user installs it.</li><li>Committing <code>Manifest.toml</code> for a library — downstream resolution must stay free. For an application or an analysis repository, commit it; that is the reproducibility argument.</li><li>Hand-editing <code>Manifest.toml</code>. Use <code>Pkg.pin</code>, <code>Pkg.free</code>, <code>Pkg.update(names=[...])</code>.</li></ul>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code> # Toolchains
-juliaup add 1.11 &amp;&amp; juliaup default 1.11     # check the current release before pinning
+juliaup add 1.13 &amp;&amp; juliaup default 1.13     # 1.13.5 is current; 1.10 is the LTS
 juliaup status &amp;&amp; julia +1.11 --version
 
  # Create a package skeleton (Project.toml, src/, test/)
