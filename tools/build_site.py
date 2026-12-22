@@ -1042,7 +1042,7 @@ JS = read_text(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.js
 
 
 SERVICE_WORKER = """/* Polyglotarium service worker: network-first for pages, cache-first for assets. */
-const CACHE = 'polyglotarium-' + '8.2.0';
+const CACHE = 'polyglotarium-__CACHE_VERSION__';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 
@@ -1185,7 +1185,7 @@ def main() -> None:
             {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml"},
         ],
     }, indent=2))
-    write("sw.js", SERVICE_WORKER)
+    write("sw.js", SERVICE_WORKER.replace("__CACHE_VERSION__", VERSION))
 
     # Build a deterministic section-level full-text index from approved sources.
     # The site remains fully static: the browser downloads this JSON and searches locally.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.2.2 — 2026-12-22
+
+- The service worker cache name is now built from `VERSION` at build time. In
+  8.2.1 it was a hard-coded string, so it did not move with the release even
+  though the changelog said it did. It does now: `polyglotarium-<version>`.
+
+
 ## 8.2.1 — 2026-12-22
 
 The 8.2.0 fixes did not reach the browser, and two more rules still read as
