@@ -4,30 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Polyglotarium</title>
-<meta name="description" content="A source-aware coding reference with 60 language guides, 14 playbooks, 91 defect rules and developer tools.">
+<meta name="description" content="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.">
 <meta property="og:title" content="Home · Polyglotarium">
-<meta property="og:description" content="A source-aware coding reference with 60 language guides, 14 playbooks, 91 defect rules and developer tools.">
+<meta property="og:description" content="A working reference for people who fix software: 60 language references, 14 playbooks, 91 defect rules and the tooling that checks them.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="./assets/style.css?v=8.2.2">
+<link rel="stylesheet" href="./assets/style.css?v=8.3.0">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#4c49b7">
+<meta name="theme-color" content="#f7f7f5">
 </head>
 <body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="./" aria-label="Polyglotarium home">
-      <img src="./assets/mark.svg" alt="" width="32" height="32">
-      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
+      <img src="./assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation"><a href="./" class="on" aria-current="page">Home</a><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./tools/">Tools</a><a href="./docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
     </div>
   </div>
 </header>
@@ -35,76 +34,116 @@
 <section class="hero hero-home">
   <div class="wrap hero-layout">
     <div class="hero-main">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> THE ENGINEERING KNOWLEDGE WORKSPACE</p>
+      <p class="eyebrow">The engineering reference library</p>
       <h1>Find the cause.<br><span class="gradient-text">Make the fix.</span></h1>
-      <p class="lede">A practical, source-aware reference for people who build and repair software. Move from an unfamiliar stack or noisy error to the right guide, the relevant defect rule, and a concrete next step.</p>
+      <p class="lede">Sixty language references, fourteen playbooks and ninety-one defect rules, written for the moment you are staring at an error you did not cause. Every claim carries the source it was checked against.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="languages/">Explore the library <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="playbooks/">Browse playbooks</a>
+        <a class="btn primary" href="languages/">Open the references</a>
+        <a class="btn" href="agent/">Ask the agent</a>
       </div>
       <button class="hero-search search-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">
-        <span class="search-symbol" aria-hidden="true">⌕</span><span class="hero-search-copy"><strong>Search the knowledge base</strong><small>Languages, rules, playbooks, tools and docs</small></span><kbd>Ctrl K</kbd>
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <span class="hero-search-copy"><strong>Search the library</strong><small>Languages, playbooks, rules, tools and docs</small></span>
+        <kbd>Ctrl K</kbd>
       </button>
-      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Your text stays in your browser</div>
+      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Nothing leaves your browser</div>
     </div>
   </div>
 </section>
 
-<section class="wrap stats-band" aria-label="Library statistics">
+<div class="wrap"><div class="stats-band" aria-label="Library statistics">
   <div class="stat"><strong>60</strong><span>language references</span></div>
-  <div class="stat"><strong>14</strong><span>engineering playbooks</span></div>
-  <div class="stat"><strong>91</strong><span>Sutra defect rules</span></div>
-  <div class="stat"><strong>12</strong><span>developer tools</span></div>
-  <div class="stat"><strong>10</strong><span>evaluation cases</span></div>
-</section>
+  <div class="stat"><strong>14</strong><span>playbooks</span></div>
+  <div class="stat"><strong>91</strong><span>defect rules</span></div>
+  <div class="stat"><strong>12</strong><span>tools</span></div>
+  <div class="stat"><strong>10</strong><span>worked cases</span></div>
+</div></div>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">A CLEAR WAY IN</p><h2>Start with the problem in front of you.</h2><p class="block-lede">Choose a reference area, or describe what went wrong and let the local router suggest a path.</p></div><a class="more" href="docs/">How the library works <span aria-hidden="true">→</span></a></div>
+  <div class="block-head"><h2>Where to start</h2><a class="more" href="docs/">How the library works</a></div>
+  <p class="block-lede">Four ways in, depending on what you already know about the problem.</p>
   <div class="feature-grid">
-    <a class="feature-card feature-indigo" href="languages/"><span class="feature-icon">{ }</span><span class="feature-count">60 REFERENCES</span><h3>Language guides</h3><p>Toolchains, idioms, common defects, debugging and review checklists for your stack.</p><span class="feature-link">Explore languages ↗</span></a>
-    <a class="feature-card feature-teal" href="playbooks/"><span class="feature-icon">↗</span><span class="feature-count">14 PLAYBOOKS</span><h3>Engineering playbooks</h3><p>Repeatable methods for debugging, testing, security, performance and code review.</p><span class="feature-link">Open playbooks ↗</span></a>
-    <a class="feature-card feature-orange" href="sutra/"><span class="feature-icon">⌘</span><span class="feature-count">91 RULES</span><h3>Sutra defect engine</h3><p>Structured defect conditions with severity, an explanation and a concrete fix.</p><span class="feature-link">Inspect rules ↗</span></a>
-    <a class="feature-card feature-blue" href="tools/"><span class="feature-icon">⌁</span><span class="feature-count">12 UTILITIES</span><h3>Developer tooling</h3><p>Repository scanning, triage, safe unpacking, rule validation and agent integration.</p><span class="feature-link">View tools ↗</span></a>
+    <a class="feature-card" href="languages/">
+      <span class="feature-icon" aria-hidden="true">Aa</span>
+      <span class="feature-count">60 references</span>
+      <h3>Language guides</h3>
+      <p>Toolchain, idioms, the defects that language keeps producing, a debugging session and a review checklist.</p>
+      <span class="feature-link">Browse languages</span>
+    </a>
+    <a class="feature-card" href="playbooks/">
+      <span class="feature-icon" aria-hidden="true">◆</span>
+      <span class="feature-count">14 playbooks</span>
+      <h3>Engineering playbooks</h3>
+      <p>The failures that are not about one language: debugging method, testing, profiling, concurrency, secrets, review.</p>
+      <span class="feature-link">Open playbooks</span>
+    </a>
+    <a class="feature-card" href="sutra/">
+      <span class="feature-icon" aria-hidden="true">⌁</span>
+      <span class="feature-count">91 rules</span>
+      <h3>Defect rules</h3>
+      <p>A declarative rule language: the shape of the defect, how bad it is, and the change that removes it.</p>
+      <span class="feature-link">Read the rules</span>
+    </a>
+    <a class="feature-card" href="agent/">
+      <span class="feature-icon" aria-hidden="true">◈</span>
+      <span class="feature-count">New workspace</span>
+      <h3>The agent</h3>
+      <p>Ask a question against these documents and get an answer with the passages it came from, side by side.</p>
+      <span class="feature-link">Open the agent</span>
+    </a>
   </div>
 </section>
 
-<section class="wrap block router-section">
-  <div class="section-heading"><div><p class="section-kicker">PROBLEM ROUTER</p><h2>Not sure where to start?</h2><p class="block-lede">Describe the error, failure or coding task. The router runs locally and suggests the next reference to open.</p></div></div>
+<section class="wrap router-section">
+  <div class="block-head"><h2>Describe the problem</h2></div>
+  <p class="block-lede">Paste the error or the task. The router names the playbook and the language reference to open. It runs in this page.</p>
   <div class="router router-modern">
-    <label for="routerInput">What are you trying to solve?</label>
-    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Rust borrow checker rejects a mutable reference · Python tests are suddenly slow · audit a third-party APK"></textarea>
-    <div class="router-controls"><button class="btn primary" id="routerGo" type="button">Find my route <span aria-hidden="true">→</span></button><span class="muted">Or press Ctrl / ⌘ + Enter</span></div>
-    <div class="router-symptoms"><span class="muted">QUICK START</span>
+    <label for="routerInput">What went wrong?</label>
+    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
+    <div class="router-controls">
+      <button class="btn primary" id="routerGo" type="button">Find the route</button>
+      <span class="muted" style="font-size:var(--t1)">Ctrl / ⌘ + Enter</span>
+    </div>
+    <div class="router-symptoms">
+      <span class="muted">Symptom</span>
       <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
       <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
-      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Performance</button>
+      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
       <button class="pill" type="button" data-symptom="security" aria-pressed="false">Security</button>
-      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Code review</button>
+      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
       <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
     </div>
-    <div class="router-out" id="routerOut" aria-live="polite"><p>Paste an error, a task or a file name above, or pick a quick start.</p></div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task or a file name above, or pick a symptom.</p></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">LANGUAGE CATALOGUE</p><h2>Know the language. Fix the actual defect.</h2><p class="block-lede">Each reference follows a consistent structure, so the important information is where you expect it.</p></div><a class="more" href="languages/">All 60 languages →</a></div>
-  <div class="lang-grid"><a class="lang-card" href="languages/abap.html"><span class="card-kicker">LANGUAGE</span><strong>ABAP</strong><span class="lang-meta">23 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/actionscript.html"><span class="card-kicker">LANGUAGE</span><strong>ActionScript</strong><span class="lang-meta">22 sections · 52 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/ada.html"><span class="card-kicker">LANGUAGE</span><strong>Ada</strong><span class="lang-meta">22 sections · 52 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/assembly-x86-64.html"><span class="card-kicker">LANGUAGE</span><strong>Assembly (x86-64)</strong><span class="lang-meta">22 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/ballerina.html"><span class="card-kicker">LANGUAGE</span><strong>Ballerina</strong><span class="lang-meta">20 sections · 51 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/bash-shell.html"><span class="card-kicker">LANGUAGE</span><strong>Bash / Shell</strong><span class="lang-meta">22 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/c.html"><span class="card-kicker">LANGUAGE</span><strong>C</strong><span class="lang-meta">21 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/csharp-dotnet.html"><span class="card-kicker">LANGUAGE</span><strong>C# / .NET</strong><span class="lang-meta">19 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/cpp.html"><span class="card-kicker">LANGUAGE</span><strong>C++</strong><span class="lang-meta">22 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/clojure.html"><span class="card-kicker">LANGUAGE</span><strong>Clojure</strong><span class="lang-meta">22 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/cobol.html"><span class="card-kicker">LANGUAGE</span><strong>COBOL</strong><span class="lang-meta">22 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="lang-card" href="languages/coffeescript.html"><span class="card-kicker">LANGUAGE</span><strong>CoffeeScript</strong><span class="lang-meta">23 sections · 54 KB</span><span class="card-arrow" aria-hidden="true">↗</span></a></div>
+  <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All 60</a></div>
+  <p class="block-lede">Every reference carries the same parts in the same order, so you can jump to the one you need.</p>
+  <div class="lang-grid"><a class="lang-card" href="languages/abap.html"><strong>ABAP</strong><span class="lang-meta">23 sections</span></a><a class="lang-card" href="languages/actionscript.html"><strong>ActionScript</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/ada.html"><strong>Ada</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/assembly-x86-64.html"><strong>Assembly (x86-64)</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/ballerina.html"><strong>Ballerina</strong><span class="lang-meta">20 sections</span></a><a class="lang-card" href="languages/bash-shell.html"><strong>Bash / Shell</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/c.html"><strong>C</strong><span class="lang-meta">21 sections</span></a><a class="lang-card" href="languages/csharp-dotnet.html"><strong>C# / .NET</strong><span class="lang-meta">19 sections</span></a><a class="lang-card" href="languages/cpp.html"><strong>C++</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/clojure.html"><strong>Clojure</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/cobol.html"><strong>COBOL</strong><span class="lang-meta">22 sections</span></a><a class="lang-card" href="languages/coffeescript.html"><strong>CoffeeScript</strong><span class="lang-meta">23 sections</span></a></div>
 </section>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">FIELD GUIDES</p><h2>Methods for problems that cross languages.</h2><p class="block-lede">Focused playbooks for the work that repeatedly goes wrong.</p></div><a class="more" href="playbooks/">All 14 playbooks →</a></div>
-  <div class="doc-grid"><a class="doc-card" href="playbooks/ai-era-code-review.html"><span class="card-kicker">PLAYBOOK · 11 SECTIONS</span><strong>Reviewing Code in the AI Era</strong><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The output is fluent, consistently formatted, a…</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="doc-card" href="playbooks/apk-analysis.html"><span class="card-kicker">PLAYBOOK · 13 SECTIONS</span><strong>APK Analysis</strong><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this file is the judgement ar…</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="doc-card" href="playbooks/build-systems-and-toolchains.html"><span class="card-kicker">PLAYBOOK · 10 SECTIONS</span><strong>Build Systems and Toolchains</strong><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are diagnosable in a fixed o…</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="doc-card" href="playbooks/cloning-and-studying-codebase.html"><span class="card-kicker">PLAYBOOK · 9 SECTIONS</span><strong>Studying and Cloning a Codebase</strong><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same way — reading fi…</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="doc-card" href="playbooks/concurrency-and-memory.html"><span class="card-kicker">PLAYBOOK · 7 SECTIONS</span><strong>Concurrency and Memory</strong><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn a slow leak int…</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="doc-card" href="playbooks/debugging-playbook.html"><span class="card-kicker">PLAYBOOK · 11 SECTIONS</span><strong>Debugging Playbook</strong><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that stack trace) live in ../la…</p><span class="card-arrow" aria-hidden="true">↗</span></a></div>
+  <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All 14</a></div>
+  <p class="block-lede">When the problem is not the language, it is usually one of these.</p>
+  <div class="doc-grid"><a class="doc-card" href="playbooks/ai-era-code-review.html"><strong>Reviewing Code in the AI Era</strong><span>11 sections</span><p>A model writes plausible code fast, and plausibility is exactly what review is supposed to check. The output is fluent…</p></a><a class="doc-card" href="playbooks/apk-analysis.html"><strong>APK Analysis</strong><span>13 sections</span><p>How to open an Android package, what is inside it, and how to read what you find. The tool is scripts/py/cm_apk.py; this file is…</p></a><a class="doc-card" href="playbooks/build-systems-and-toolchains.html"><strong>Build Systems and Toolchains</strong><span>10 sections</span><p>Most &quot;it doesn&#x27;t build&quot; problems are not code problems. They are environment, dependency or cache problems, and they are…</p></a><a class="doc-card" href="playbooks/cloning-and-studying-codebase.html"><strong>Studying and Cloning a Codebase</strong><span>9 sections</span><p>Two jobs that look alike and are not: understanding someone&#x27;s project, and cloning its behaviour in new code. Both fail the same…</p></a><a class="doc-card" href="playbooks/concurrency-and-memory.html"><strong>Concurrency and Memory</strong><span>7 sections</span><p>Concurrency bugs are the ones that survive review, pass tests, and then corrupt data at 3 a.m. Memory bugs are the ones that turn…</p></a><a class="doc-card" href="playbooks/debugging-playbook.html"><strong>Debugging Playbook</strong><span>11 sections</span><p>The universal method, independent of language. Language-specific mechanics (how to attach a debugger, how to read that stack…</p></a></div>
 </section>
 
-<section class="wrap block closing-panel">
-  <div><p class="section-kicker">BUILT FOR VERIFIABLE WORK</p><h2>Evidence before confidence.</h2><p>References are version-aware, rules are checked by a grammar, and the browser search is being upgraded to retrieve the actual content rather than just its title.</p></div>
-  <a class="btn primary" href="docs/trust-model.html">Read the trust model ↗</a>
+<section class="wrap">
+  <div class="closing-panel">
+    <div>
+      <p class="section-kicker">The agent</p>
+      <h2>Ask a question, see the evidence.</h2>
+      <p>A document workspace: your question on the left, the answer with numbered citations in the middle, the passages it used on the right.</p>
+    </div>
+    <a class="btn primary" href="agent/">Open the workspace</a>
+  </div>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <div><a class="foot-brand" href="./">Polyglotarium <span>v8.2.2</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
-    <p class="foot-links"><a href="./docs/">Docs</a><a href="./about.html">About</a><a href="./languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
+    <div><a class="foot-brand" href="./">Polyglotarium <span>v8.3.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="./languages/">Languages</a><a href="./playbooks/">Playbooks</a><a href="./sutra/">Sutra</a><a href="./agent/">Agent</a><a href="./docs/">Docs</a><a href="https://github.com/galeoindus/polyglotarium">Source</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
@@ -117,6 +156,6 @@
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
   </div>
 </div>
-<script src="./assets/app.js?v=8.2.2" defer></script>
+<script src="./assets/app.js?v=8.3.0" defer></script>
 </body>
 </html>

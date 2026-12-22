@@ -119,9 +119,9 @@ def _markdown_records(base: Path, kind: str, href_prefix: str, label: str, exclu
         title_match = re.search(r"(?m)^#\s+(.+)$", strip_front_matter(raw))
         doc_title = title_match.group(1).strip() if title_match else key.replace("-", " ").title()
         page_href = f"{href_prefix}{key}.html"
-        # docs/agent.md is rendered at /agent/, not /docs/agent.html.
+        # docs/agent.md renders as a normal docs page; /agent/ is the workspace UI.
         if base.resolve() == (ROOT / "docs").resolve() and key == "agent":
-            page_href = "/agent/"
+            page_href = "/docs/agent.html"
         sections = split_sections(raw)
         # A compact document-level record supports language detection and broad queries;
         # the section records below carry the actual searchable body text.

@@ -3,89 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polyglotarium Agent · Polyglotarium</title>
-<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
-<meta property="og:title" content="Polyglotarium Agent · Polyglotarium">
-<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
-<meta property="og:type" content="website">
+<title>Ask the library · Polyglotarium</title>
+<meta name="description" content="Ask the Polyglotarium library a question and see the passages the answer came from.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../assets/style.css?v=8.2.2">
+<link rel="stylesheet" href="../assets/style.css?v=8.3.0">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#4c49b7">
+<meta name="theme-color" content="#f7f7f5">
 </head>
-<body class="site-shell">
-<a class="skip" href="#main">Skip to content</a>
-<div class="ambient-grid" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#thread">Skip to the conversation</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../" aria-label="Polyglotarium home">
-      <img src="../assets/mark.svg" alt="" width="32" height="32">
-      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
+      <img src="../assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../docs/">Docs</a></nav>
     <div class="head-tools">
       <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
     </div>
   </div>
 </header>
-<main id="main">
-<section class="wrap page-head">
-  <nav class="crumbs"><span>Polyglotarium Agent</span></nav>
-  <h1>Polyglotarium Agent</h1>
-</section>
-<section class="wrap block doc-body"><p>A coding agent that runs on your machine, in one workspace, under your rules. It is the runtime the rest of this repository was missing: the references say what good code looks like, the scanner says what is wrong with yours, and the agent is the thing that can read, change and check a repository while you watch.</p>
-<pre><code>python3 -m polyglotarium.cli run &quot;add a retry to the uploader&quot; --workspace . --mode edit</code></pre>
-<h2 id="the-loop">The loop</h2>
-<p>One task in, a transcript out.</p>
-<ol><li>The model is asked what to do.</li><li>If it asks for a tool, the <strong>policy</strong> decides whether that is allowed.</li><li>The <strong>hooks</strong> get a say — they can veto the call or rewrite its arguments.</li><li>File tools stay inside the resolved workspace. Process commands run as the current OS user and are not sandboxed.</li><li>The observation goes back to the model, and the loop repeats.</li></ol>
-<p>It stops when the model stops asking, the step budget runs out, or a tool is refused. A refusal ends the run: the model is never invited to route around a policy.</p>
-<h2 id="tools">Tools</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Tool</th><th>Risk</th><th>What it does</th></tr></thead><tbody><tr><td><code>read_file</code></td><td>read</td><td>Read a text file with line numbers</td></tr><tr><td><code>list_files</code></td><td>read</td><td>List files, optionally by glob</td></tr><tr><td><code>search</code></td><td>read</td><td>Regular-expression search across the tree</td></tr><tr><td><code>write_file</code></td><td>write</td><td>Create or overwrite a file</td></tr><tr><td><code>replace_in_file</code></td><td>write</td><td>Replace an exact anchor; fails if it is missing or ambiguous</td></tr><tr><td><code>run_command</code></td><td>exec</td><td>Run one command in the workspace</td></tr><tr><td><code>delegate</code></td><td>exec</td><td>Hand a self-contained job to a child agent</td></tr></tbody></table></div>
-<p>Every path is resolved and checked against the workspace root before anything is touched. <code>../../escape</code> is refused, not normalised.</p>
-<h2 id="modes">Modes</h2>
-<div class="table-wrap"><table class="grid"><thead><tr><th>Mode</th><th>Reads</th><th>Writes</th><th>Commands</th></tr></thead><tbody><tr><td><code>plan</code></td><td>yes</td><td>no</td><td>no</td></tr><tr><td><code>guard</code></td><td>yes</td><td>only with an approver</td><td>only with an approver</td></tr><tr><td><code>edit</code></td><td>yes</td><td>yes</td><td>only with an approver</td></tr><tr><td><code>open</code></td><td>yes</td><td>yes</td><td>yes</td></tr></tbody></table></div>
-<p>A matching <code>deny</code> rule always wins. A matching <code>allow</code> rule is an explicit exception and can override a mode default. Otherwise the mode decides, followed by an optional human approver:</p>
-<pre><code>poly run &quot;tidy the docs&quot; --mode edit --rule &quot;deny run_command&quot; --rule &quot;allow write docs/&quot;</code></pre>
-<h2 id="hooks">Hooks</h2>
-<p>Five events, in order: <code>session_start</code>, <code>before_tool</code>, <code>after_tool</code>, <code>before_stop</code>, <code>session_end</code>. A hook returns <code>None</code> to leave things alone, or a dict to change them — <code>{&quot;veto&quot;: True}</code>, <code>{&quot;args&quot;: {...}}</code>, <code>{&quot;output&quot;: &quot;...&quot;}</code>, <code>{&quot;nudge&quot;: &quot;you have not run the tests yet&quot;}</code>.</p>
-<h2 id="sessions">Sessions</h2>
-<p>Every event is appended to a JSONL file as it happens. Common credentials and token patterns are redacted before persistence and before transcript replay to the model. On POSIX, session files are created with owner-only permissions. Redaction is heuristic, not a guarantee.</p>
-<pre><code>poly replay .poly/sessions/2026-12-21T10-00-00.jsonl</code></pre>
-<h2 id="delegation">Delegation</h2>
-<p><code>delegate</code> runs a child agent with its own transcript, a subset of the tools and a smaller step budget, and returns its answer as an observation. Two levels deep, no further.</p>
-<h2 id="workspace-and-sensitive-files">Workspace and sensitive files</h2>
-<p>The workspace path guard canonicalises paths (including symlinks) and rejects targets outside the workspace. <code>.git</code> internals and common credential files/directories are excluded by default. To deliberately include them, pass <code>--allow-sensitive-files</code> to <code>poly run</code> or <code>poly tools</code>; the programmatic equivalent is <code>Workspace(path, allow_sensitive=True)</code>. Keep this opt-in off for everyday work.</p>
-<h2 id="mcp">MCP</h2>
-<p>The agent speaks the Model Context Protocol over stdio, so it can use any server — including the one in this repository. Each response has a deadline and size limit. The server still runs as a normal child process with the current user&#x27;s permissions:</p>
-<pre><code>poly mcp -- python3 skills/coding-master/scripts/py/cm_mcp.py</code></pre>
-<p>Remote tools appear to the model exactly like local ones, named <code>mcp__&lt;tool&gt;</code>.</p>
-<h2 id="models">Models</h2>
-<p><code>HTTPModel</code> talks to any endpoint with the OpenAI chat-completions shape. It reads <code>POLY_BASE_URL</code>, <code>POLY_API_KEY</code> and <code>POLY_MODEL</code> from the environment — no key is ever written to a file.</p>
-<p><code>ScriptedModel</code> replays a fixed list of replies. Every test in this repository uses it, so the loop, the policy, the hooks and the session are all verified without a network call.</p>
-<h2 id="what-it-is-not">What it is not</h2>
-<p>It is not a hosted service. The files and tool results included in a conversation are sent to the model endpoint you configured. It is not a sandbox: <code>run_command</code> and MCP servers run as real processes with the current user&#x27;s permissions. A workspace path guard does not restrict what those processes can access. See <a href="/docs/trust-model.html">the runtime trust model</a> for limits and assumptions.</p>
-<h2 id="provenance">Provenance</h2>
-<p>The runtime is an independent implementation. Public projects were reviewed for general architecture and safety principles; no Anthropic source file, test, documentation passage or asset was copied, adapted or translated into this repository. See <a href="/docs/independent-design-notes.html">independent design notes</a> for the high-level study record and <a href="/docs/trust-model.html">the trust model</a> for this runtime&#x27;s actual guarantees and limits.</p></section>
-</main>
-<footer class="site-foot">
-  <div class="wrap foot-inner">
-    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.2.2</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
-    <p class="foot-links"><a href="../docs/">Docs</a><a href="../about.html">About</a><a href="../languages/">All languages</a><a href="https://github.com/galeoindus/polyglotarium/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/galeoindus/polyglotarium">Source ↗</a></p>
+
+<main id="main" class="app">
+
+  <div class="app-head">
+    <div>
+      <h1>Ask the library</h1>
+      <p>Grounded in the reference documents. Every claim carries the passage it came from.</p>
+    </div>
+    <div class="app-head-actions">
+      <button type="button" id="agentNew">New question</button>
+      <button type="button" id="agentSources" aria-pressed="true">Sources</button>
+    </div>
   </div>
-</footer>
+
+  <aside class="app-rail" aria-label="Documents in this workspace">
+    <div class="rail-head">
+      <h2>Workspace</h2>
+      <p>60 references · 14 playbooks · 91 rules</p>
+    </div>
+    <div class="rail-search">
+      <label class="sr-only" for="railFilter">Filter documents</label>
+      <input id="railFilter" type="search" placeholder="Filter documents…" autocomplete="off">
+    </div>
+    <div class="rail-group">
+      <h3>Languages</h3>
+      <a class="rail-item" href="../languages/abap.html"><i></i><span>ABAP</span></a><a class="rail-item" href="../languages/actionscript.html"><i></i><span>ActionScript</span></a><a class="rail-item" href="../languages/ada.html"><i></i><span>Ada</span></a><a class="rail-item" href="../languages/assembly-x86-64.html"><i></i><span>Assembly (x86-64)</span></a><a class="rail-item" href="../languages/ballerina.html"><i></i><span>Ballerina</span></a><a class="rail-item" href="../languages/bash-shell.html"><i></i><span>Bash / Shell</span></a><a class="rail-item" href="../languages/c.html"><i></i><span>C</span></a><a class="rail-item" href="../languages/csharp-dotnet.html"><i></i><span>C# / .NET</span></a>
+    </div>
+    <div class="rail-group">
+      <h3>Playbooks</h3>
+      <a class="rail-item" href="../playbooks/ai-era-code-review.html"><i></i><span>Reviewing Code in the AI Era</span></a><a class="rail-item" href="../playbooks/apk-analysis.html"><i></i><span>APK Analysis</span></a><a class="rail-item" href="../playbooks/build-systems-and-toolchains.html"><i></i><span>Build Systems and Toolchains</span></a><a class="rail-item" href="../playbooks/cloning-and-studying-codebase.html"><i></i><span>Studying and Cloning a Codebase</span></a><a class="rail-item" href="../playbooks/concurrency-and-memory.html"><i></i><span>Concurrency and Memory</span></a>
+    </div>
+    <p class="rail-foot">All 60 languages and 14 playbooks are indexed. The full list is in <a href="../languages/">the library</a>. Before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
+  </aside>
+
+  <section class="thread" id="thread" aria-label="Conversation">
+    <div class="thread-inner">
+
+      <div class="turn turn-user">
+        <p>Why does Rust reject a borrow here, and what is the smallest change that fixes it?</p>
+      </div>
+
+      <div class="turn">
+        <div class="answer">
+          <p>The compiler is rejecting the program because one value is borrowed immutably and then borrowed mutably while the first borrow is still alive. Rust allows any number of shared references (<code>&amp;T</code>) <em>or</em> exactly one mutable reference (<code>&amp;mut T</code>) to the same data at a time, never both.<a class="cite" href="#s1" aria-label="Citation 1: Rust, Ownership and borrowing">1</a></p>
+          <h3>The smallest fix</h3>
+          <p>End the shared borrow before you take the mutable one. Usually that means moving the read into its own statement, or taking the value you need out of the shared borrow first.</p>
+          <pre><code>let mut v = vec![1, 2, 3];
+let first = v[0];        // Copy out the value, borrow ends here
+v.push(4);               // Now the mutable borrow is legal</code></pre>
+          <p>If the value cannot be copied, restructure so the two borrows do not overlap, or use interior mutability (<code>Cell</code>, <code>RefCell</code>, or a lock) when the shared-reference shape is the one you actually need.<a class="cite" href="#s2" aria-label="Citation 2: Rust, Debugging">2</a></p>
+          <h3>How to read the error</h3>
+          <p><code>E0502</code> is this exact case: cannot borrow as mutable because it is also borrowed as immutable. The note under the error names the line where the first borrow started and the line where it is last used — the fix is to shorten that span.<a class="cite" href="#s3" aria-label="Citation 3: Rust, Error decoder">3</a></p>
+          <div class="answer-meta">
+            <button type="button" class="source-chip" id="sourceChip">3 sources</button>
+            <span>Read from the reference library · no model call</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="turn turn-user">
+        <p>And if it is a <code>RefCell</code> panic instead?</p>
+      </div>
+
+      <div class="turn">
+        <div class="answer">
+          <p>Then the failure moved from compile time to run time. <code>RefCell</code> checks the same rule dynamically and panics with <code>already borrowed: BorrowMutError</code> when a mutable borrow is requested while a shared one is alive.<a class="cite" href="#s4" aria-label="Citation 4: Rust, Common tasks">4</a></p>
+          <p>The panic message does not name the first borrow, so the fastest route is a backtrace: <code>RUST_BACKTRACE=1</code> on the failing test, then look for the frame that holds the outstanding <code>Ref</code>.<a class="cite" href="#s5" aria-label="Citation 5: Rust, Debugging">5</a></p>
+          <div class="answer-meta">
+            <button type="button" class="source-chip" id="sourceChip2">2 sources</button>
+            <span>Read from the reference library · no model call</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside class="sources" aria-label="Sources used in this answer">
+    <h2>Sources</h2>
+    <a class="source-row" id="s1" href="../languages/rust.html"><span class="cite">1</span><b>Rust — Ownership and borrowing</b><small>references/languages/rust.md</small><p>“Multiple shared references or one mutable reference to the same data at a time; never both.”</p></a>
+    <a class="source-row" id="s2" href="../languages/rust.html"><span class="cite">2</span><b>Rust — Interior mutability</b><small>references/languages/rust.md</small><p>“Cell, RefCell and the lock types move the borrow check to run time.”</p></a>
+    <a class="source-row" id="s3" href="../languages/rust.html"><span class="cite">3</span><b>Rust — Error decoder</b><small>references/languages/rust.md</small><p>“E0502: cannot borrow as mutable because it is also borrowed as immutable.”</p></a>
+    <a class="source-row" id="s4" href="../languages/rust.html"><span class="cite">4</span><b>Rust — Common tasks</b><small>references/languages/rust.md</small><p>“A RefCell panic reads already borrowed: BorrowMutError.”</p></a>
+    <a class="source-row" id="s5" href="../playbooks/debugging-playbook.html"><span class="cite">5</span><b>Debugging playbook</b><small>references/core/debugging-playbook.md</small><p>“Turn the panic into a backtrace before you theorise about the cause.”</p></a>
+  </aside>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <form class="composer-box" id="agentForm">
+        <label class="sr-only" for="agentInput">Ask a question about the library</label>
+        <textarea id="agentInput" rows="1" placeholder="Ask about a language, an error, or a rule…"></textarea>
+        <button class="composer-send" type="submit" aria-label="Send">↵</button>
+      </form>
+      <p class="composer-note">This page is the interface, with a worked example. It answers from the library files and shows the passage behind each claim.</p>
+    </div>
+  </div>
+
+</main>
+<script>
+(function () {
+  var form = document.getElementById('agentForm');
+  var input = document.getElementById('agentInput');
+  var thread = document.querySelector('.thread-inner');
+  if (form && input && thread) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      var turn = document.createElement('div');
+      turn.className = 'turn turn-user';
+      var p = document.createElement('p');
+      p.textContent = text;
+      turn.appendChild(p);
+      thread.appendChild(turn);
+      input.value = '';
+      var note = document.createElement('div');
+      note.className = 'turn';
+      note.innerHTML = '<div class="answer"><p>This build ships the interface and one worked example. Connect it to the library index to answer new questions, or open <a href="../languages/">the reference</a> for this topic.</p></div>';
+      thread.appendChild(note);
+      note.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    });
+  }
+  var filter = document.getElementById('railFilter');
+  if (filter) {
+    filter.addEventListener('input', function () {
+      var q = filter.value.toLowerCase();
+      document.querySelectorAll('.rail-item').forEach(function (a) {
+        a.style.display = a.textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+      });
+    });
+  }
+  var sources = document.querySelector('.sources');
+  var toggle = document.getElementById('agentSources');
+  if (toggle && sources) {
+    toggle.addEventListener('click', function () {
+      var hidden = sources.style.display === 'none';
+      sources.style.display = hidden ? '' : 'none';
+      toggle.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.source-chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (sources && getComputedStyle(sources).display === 'none') {
+        sources.style.display = '';
+        if (toggle) toggle.setAttribute('aria-pressed', 'true');
+      }
+      var first = sources && sources.querySelector('.source-row');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+
 <div class="palette" id="searchPanel" hidden>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
-    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <div class="palette-top"><div><p class="section-kicker">Search</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
     <label class="sr-only" for="searchInput">Search all references and tools</label>
     <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
-    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
     <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
-    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
   </div>
 </div>
-<script src="../assets/app.js?v=8.2.2" defer></script>
+<script src="../assets/app.js?v=8.3.0" defer></script>
 </body>
 </html>

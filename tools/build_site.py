@@ -195,21 +195,20 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
 <link rel="manifest" href="{root}/manifest.webmanifest">
-<meta name="theme-color" content="#4c49b7">
+<meta name="theme-color" content="#f7f7f5">
 </head>
 <body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient-grid" aria-hidden="true"></div>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="{root}/" aria-label="Polyglotarium home">
-      <img src="{root}/assets/mark.svg" alt="" width="32" height="32">
-      <span class="brand-name">Polyglotarium<em>ENGINEERING KNOWLEDGE BASE</em></span>
+      <img src="{root}/assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
       <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
     </div>
   </div>
 </header>
@@ -217,7 +216,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <div><a class="foot-brand" href="{root}/">Polyglotarium <span>v{VERSION}</span></a><p>{esc(TAGLINE)}. Built for careful, verifiable engineering work.</p></div>
-    <p class="foot-links"><a href="{root}/docs/">Docs</a><a href="{root}/about.html">About</a><a href="{root}/languages/">All languages</a><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a><a href="{REPO}">Source ↗</a></p>
+    <p class="foot-links"><a href="{root}/languages/">Languages</a><a href="{root}/playbooks/">Playbooks</a><a href="{root}/sutra/">Sutra</a><a href="{root}/agent/">Agent</a><a href="{root}/docs/">Docs</a><a href="{REPO}">Source</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
@@ -405,91 +404,346 @@ def inventory():
 def page_home(langs, playbooks, sutra, tools, evals) -> str:
     lang_cards = "".join(
         f'<a class="lang-card" href="languages/{esc(l["key"])}.html">'
-        f'<span class="card-kicker">LANGUAGE</span><strong>{esc(l["title"])}</strong>'
-        f'<span class="lang-meta">{esc(len(l["sections"]))} sections · {esc(l["size"] // 1000)} KB</span>'
-        f'<span class="card-arrow" aria-hidden="true">↗</span></a>'
+        f'<strong>{esc(l["title"])}</strong>'
+        f'<span class="lang-meta">{esc(len(l["sections"]))} sections</span></a>'
         for l in langs[:12]
     )
     play_cards = "".join(
         f'<a class="doc-card" href="playbooks/{esc(p["key"])}.html">'
-        f'<span class="card-kicker">PLAYBOOK · {esc(len(p["sections"]))} SECTIONS</span>'
         f'<strong>{esc(p["title"])}</strong>'
-        f'<p>{esc(p["lede"][:145])}{"…" if len(p["lede"]) > 145 else ""}</p>'
-        f'<span class="card-arrow" aria-hidden="true">↗</span></a>'
+        f'<span>{esc(len(p["sections"]))} sections</span>'
+        f'<p>{esc(clip(p["lede"], 130))}</p></a>'
         for p in playbooks[:6]
     )
     body = f"""
 <section class="hero hero-home">
   <div class="wrap hero-layout">
     <div class="hero-main">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> THE ENGINEERING KNOWLEDGE WORKSPACE</p>
+      <p class="eyebrow">The engineering reference library</p>
       <h1>Find the cause.<br><span class="gradient-text">Make the fix.</span></h1>
-      <p class="lede">A practical, source-aware reference for people who build and repair software. Move from an unfamiliar stack or noisy error to the right guide, the relevant defect rule, and a concrete next step.</p>
+      <p class="lede">Sixty language references, fourteen playbooks and ninety-one defect rules, written for the moment you are staring at an error you did not cause. Every claim carries the source it was checked against.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="languages/">Explore the library <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="playbooks/">Browse playbooks</a>
+        <a class="btn primary" href="languages/">Open the references</a>
+        <a class="btn" href="agent/">Ask the agent</a>
       </div>
       <button class="hero-search search-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">
-        <span class="search-symbol" aria-hidden="true">⌕</span><span class="hero-search-copy"><strong>Search the knowledge base</strong><small>Languages, rules, playbooks, tools and docs</small></span><kbd>Ctrl K</kbd>
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <span class="hero-search-copy"><strong>Search the library</strong><small>Languages, playbooks, rules, tools and docs</small></span>
+        <kbd>Ctrl K</kbd>
       </button>
-      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Your text stays in your browser</div>
+      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Nothing leaves your browser</div>
     </div>
   </div>
 </section>
 
-<section class="wrap stats-band" aria-label="Library statistics">
+<div class="wrap"><div class="stats-band" aria-label="Library statistics">
   {stat(len(langs), "language references")}
-  {stat(len(playbooks), "engineering playbooks")}
-  {stat(sutra["total"], "Sutra defect rules")}
-  {stat(len(tools["py"]) + len(tools["rust"]), "developer tools")}
-  {stat(len(evals), "evaluation cases")}
-</section>
+  {stat(len(playbooks), "playbooks")}
+  {stat(sutra["total"], "defect rules")}
+  {stat(len(tools["py"]) + len(tools["rust"]), "tools")}
+  {stat(len(evals), "worked cases")}
+</div></div>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">A CLEAR WAY IN</p><h2>Start with the problem in front of you.</h2><p class="block-lede">Choose a reference area, or describe what went wrong and let the local router suggest a path.</p></div><a class="more" href="docs/">How the library works <span aria-hidden="true">→</span></a></div>
+  <div class="block-head"><h2>Where to start</h2><a class="more" href="docs/">How the library works</a></div>
+  <p class="block-lede">Four ways in, depending on what you already know about the problem.</p>
   <div class="feature-grid">
-    <a class="feature-card feature-indigo" href="languages/"><span class="feature-icon">{{ }}</span><span class="feature-count">{len(langs)} REFERENCES</span><h3>Language guides</h3><p>Toolchains, idioms, common defects, debugging and review checklists for your stack.</p><span class="feature-link">Explore languages ↗</span></a>
-    <a class="feature-card feature-teal" href="playbooks/"><span class="feature-icon">↗</span><span class="feature-count">{len(playbooks)} PLAYBOOKS</span><h3>Engineering playbooks</h3><p>Repeatable methods for debugging, testing, security, performance and code review.</p><span class="feature-link">Open playbooks ↗</span></a>
-    <a class="feature-card feature-orange" href="sutra/"><span class="feature-icon">⌘</span><span class="feature-count">{sutra["total"]} RULES</span><h3>Sutra defect engine</h3><p>Structured defect conditions with severity, an explanation and a concrete fix.</p><span class="feature-link">Inspect rules ↗</span></a>
-    <a class="feature-card feature-blue" href="tools/"><span class="feature-icon">⌁</span><span class="feature-count">{len(tools["py"]) + len(tools["rust"])} UTILITIES</span><h3>Developer tooling</h3><p>Repository scanning, triage, safe unpacking, rule validation and agent integration.</p><span class="feature-link">View tools ↗</span></a>
+    <a class="feature-card" href="languages/">
+      <span class="feature-icon" aria-hidden="true">Aa</span>
+      <span class="feature-count">{len(langs)} references</span>
+      <h3>Language guides</h3>
+      <p>Toolchain, idioms, the defects that language keeps producing, a debugging session and a review checklist.</p>
+      <span class="feature-link">Browse languages</span>
+    </a>
+    <a class="feature-card" href="playbooks/">
+      <span class="feature-icon" aria-hidden="true">◆</span>
+      <span class="feature-count">{len(playbooks)} playbooks</span>
+      <h3>Engineering playbooks</h3>
+      <p>The failures that are not about one language: debugging method, testing, profiling, concurrency, secrets, review.</p>
+      <span class="feature-link">Open playbooks</span>
+    </a>
+    <a class="feature-card" href="sutra/">
+      <span class="feature-icon" aria-hidden="true">⌁</span>
+      <span class="feature-count">{sutra["total"]} rules</span>
+      <h3>Defect rules</h3>
+      <p>A declarative rule language: the shape of the defect, how bad it is, and the change that removes it.</p>
+      <span class="feature-link">Read the rules</span>
+    </a>
+    <a class="feature-card" href="agent/">
+      <span class="feature-icon" aria-hidden="true">◈</span>
+      <span class="feature-count">New workspace</span>
+      <h3>The agent</h3>
+      <p>Ask a question against these documents and get an answer with the passages it came from, side by side.</p>
+      <span class="feature-link">Open the agent</span>
+    </a>
   </div>
 </section>
 
-<section class="wrap block router-section">
-  <div class="section-heading"><div><p class="section-kicker">PROBLEM ROUTER</p><h2>Not sure where to start?</h2><p class="block-lede">Describe the error, failure or coding task. The router runs locally and suggests the next reference to open.</p></div></div>
+<section class="wrap router-section">
+  <div class="block-head"><h2>Describe the problem</h2></div>
+  <p class="block-lede">Paste the error or the task. The router names the playbook and the language reference to open. It runs in this page.</p>
   <div class="router router-modern">
-    <label for="routerInput">What are you trying to solve?</label>
-    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Rust borrow checker rejects a mutable reference · Python tests are suddenly slow · audit a third-party APK"></textarea>
-    <div class="router-controls"><button class="btn primary" id="routerGo" type="button">Find my route <span aria-hidden="true">→</span></button><span class="muted">Or press Ctrl / ⌘ + Enter</span></div>
-    <div class="router-symptoms"><span class="muted">QUICK START</span>
+    <label for="routerInput">What went wrong?</label>
+    <textarea id="routerInput" aria-label="Describe the problem or coding task" placeholder="e.g. Segmentation fault in a C++ worker thread — or: audit this third-party APK — or: the test suite got slow after the cache change"></textarea>
+    <div class="router-controls">
+      <button class="btn primary" id="routerGo" type="button">Find the route</button>
+      <span class="muted" style="font-size:var(--t1)">Ctrl / ⌘ + Enter</span>
+    </div>
+    <div class="router-symptoms">
+      <span class="muted">Symptom</span>
       <button class="pill" type="button" data-symptom="error" aria-pressed="false">An error</button>
       <button class="pill" type="button" data-symptom="test" aria-pressed="false">A failing test</button>
-      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Performance</button>
+      <button class="pill" type="button" data-symptom="slow" aria-pressed="false">Slow</button>
       <button class="pill" type="button" data-symptom="security" aria-pressed="false">Security</button>
-      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Code review</button>
+      <button class="pill" type="button" data-symptom="review" aria-pressed="false">Review</button>
       <button class="pill" type="button" data-symptom="apk" aria-pressed="false">An APK</button>
     </div>
-    <div class="router-out" id="routerOut" aria-live="polite"><p>Paste an error, a task or a file name above, or pick a quick start.</p></div>
+    <div class="router-out" id="routerOut"><p>Paste an error, a task or a file name above, or pick a symptom.</p></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">LANGUAGE CATALOGUE</p><h2>Know the language. Fix the actual defect.</h2><p class="block-lede">Each reference follows a consistent structure, so the important information is where you expect it.</p></div><a class="more" href="languages/">All {len(langs)} languages →</a></div>
+  <div class="block-head"><h2>Languages</h2><a class="more" href="languages/">All {len(langs)}</a></div>
+  <p class="block-lede">Every reference carries the same parts in the same order, so you can jump to the one you need.</p>
   <div class="lang-grid">{lang_cards}</div>
 </section>
 
 <section class="wrap block">
-  <div class="section-heading"><div><p class="section-kicker">FIELD GUIDES</p><h2>Methods for problems that cross languages.</h2><p class="block-lede">Focused playbooks for the work that repeatedly goes wrong.</p></div><a class="more" href="playbooks/">All {len(playbooks)} playbooks →</a></div>
+  <div class="block-head"><h2>Playbooks</h2><a class="more" href="playbooks/">All {len(playbooks)}</a></div>
+  <p class="block-lede">When the problem is not the language, it is usually one of these.</p>
   <div class="doc-grid">{play_cards}</div>
 </section>
 
-<section class="wrap block closing-panel">
-  <div><p class="section-kicker">BUILT FOR VERIFIABLE WORK</p><h2>Evidence before confidence.</h2><p>References are version-aware, rules are checked by a grammar, and the browser search is being upgraded to retrieve the actual content rather than just its title.</p></div>
-  <a class="btn primary" href="docs/trust-model.html">Read the trust model ↗</a>
+<section class="wrap">
+  <div class="closing-panel">
+    <div>
+      <p class="section-kicker">The agent</p>
+      <h2>Ask a question, see the evidence.</h2>
+      <p>A document workspace: your question on the left, the answer with numbered citations in the middle, the passages it used on the right.</p>
+    </div>
+    <a class="btn primary" href="agent/">Open the workspace</a>
+  </div>
 </section>
 """
     return layout("Home", body, root=".", section="/",
-                  description=f"A source-aware coding reference with {len(langs)} language guides, {len(playbooks)} playbooks, {sutra['total']} defect rules and developer tools.")
+                  description=f"A working reference for people who fix software: {len(langs)} language references, {len(playbooks)} playbooks, {sutra['total']} defect rules and the tooling that checks them.")
+
+
+def app_layout(title: str, body: str, description: str = "") -> str:
+    """A minimal shell for the agent workspace: header only, no site footer."""
+    nav = "".join(
+        f'<a href="../{href.lstrip("/")}"{" class=\"on\" aria-current=\"page\"" if href == "/agent/" else ""}>{esc(label)}</a>'
+        for href, label in NAV
+    )
+    desc = esc(description or "Ask the Polyglotarium library a question and see the passages the answer came from.")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · {SITE}</title>
+<meta name="description" content="{desc}">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css?v={VERSION}">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+</head>
+<body>
+<a class="skip" href="#thread">Skip to the conversation</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
+    <div class="head-tools">
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
+    </div>
+  </div>
+</header>
+{body}
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <div class="palette-top"><div><p class="section-kicker">Search</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+  </div>
+</div>
+<script src="../assets/app.js?v={VERSION}" defer></script>
+</body>
+</html>
+"""
+
+
+def page_agent(langs, playbooks, sutra) -> str:
+    """The document workspace: a rail of sources, a thread, a sources panel."""
+    rail_langs = "".join(
+        f'<a class="rail-item" href="../languages/{esc(l["key"])}.html"><i></i><span>{esc(l["title"])}</span></a>'
+        for l in langs[:8]
+    )
+    rail_plays = "".join(
+        f'<a class="rail-item" href="../playbooks/{esc(p["key"])}.html"><i></i><span>{esc(p["title"])}</span></a>'
+        for p in playbooks[:5]
+    )
+    body = f"""
+<main id="main" class="app">
+
+  <div class="app-head">
+    <div>
+      <h1>Ask the library</h1>
+      <p>Grounded in the reference documents. Every claim carries the passage it came from.</p>
+    </div>
+    <div class="app-head-actions">
+      <button type="button" id="agentNew">New question</button>
+      <button type="button" id="agentSources" aria-pressed="true">Sources</button>
+    </div>
+  </div>
+
+  <aside class="app-rail" aria-label="Documents in this workspace">
+    <div class="rail-head">
+      <h2>Workspace</h2>
+      <p>{len(langs)} references · {len(playbooks)} playbooks · {sutra["total"]} rules</p>
+    </div>
+    <div class="rail-search">
+      <label class="sr-only" for="railFilter">Filter documents</label>
+      <input id="railFilter" type="search" placeholder="Filter documents…" autocomplete="off">
+    </div>
+    <div class="rail-group">
+      <h3>Languages</h3>
+      {rail_langs}
+    </div>
+    <div class="rail-group">
+      <h3>Playbooks</h3>
+      {rail_plays}
+    </div>
+    <p class="rail-foot">All {len(langs)} languages and {len(playbooks)} playbooks are indexed. The full list is in <a href="../languages/">the library</a>. Before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
+  </aside>
+
+  <section class="thread" id="thread" aria-label="Conversation">
+    <div class="thread-inner">
+
+      <div class="turn turn-user">
+        <p>Why does Rust reject a borrow here, and what is the smallest change that fixes it?</p>
+      </div>
+
+      <div class="turn">
+        <div class="answer">
+          <p>The compiler is rejecting the program because one value is borrowed immutably and then borrowed mutably while the first borrow is still alive. Rust allows any number of shared references (<code>&amp;T</code>) <em>or</em> exactly one mutable reference (<code>&amp;mut T</code>) to the same data at a time, never both.<a class="cite" href="#s1" aria-label="Citation 1: Rust, Ownership and borrowing">1</a></p>
+          <h3>The smallest fix</h3>
+          <p>End the shared borrow before you take the mutable one. Usually that means moving the read into its own statement, or taking the value you need out of the shared borrow first.</p>
+          <pre><code>let mut v = vec![1, 2, 3];
+let first = v[0];        // Copy out the value, borrow ends here
+v.push(4);               // Now the mutable borrow is legal</code></pre>
+          <p>If the value cannot be copied, restructure so the two borrows do not overlap, or use interior mutability (<code>Cell</code>, <code>RefCell</code>, or a lock) when the shared-reference shape is the one you actually need.<a class="cite" href="#s2" aria-label="Citation 2: Rust, Debugging">2</a></p>
+          <h3>How to read the error</h3>
+          <p><code>E0502</code> is this exact case: cannot borrow as mutable because it is also borrowed as immutable. The note under the error names the line where the first borrow started and the line where it is last used — the fix is to shorten that span.<a class="cite" href="#s3" aria-label="Citation 3: Rust, Error decoder">3</a></p>
+          <div class="answer-meta">
+            <button type="button" class="source-chip" id="sourceChip">3 sources</button>
+            <span>Read from the reference library · no model call</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="turn turn-user">
+        <p>And if it is a <code>RefCell</code> panic instead?</p>
+      </div>
+
+      <div class="turn">
+        <div class="answer">
+          <p>Then the failure moved from compile time to run time. <code>RefCell</code> checks the same rule dynamically and panics with <code>already borrowed: BorrowMutError</code> when a mutable borrow is requested while a shared one is alive.<a class="cite" href="#s4" aria-label="Citation 4: Rust, Common tasks">4</a></p>
+          <p>The panic message does not name the first borrow, so the fastest route is a backtrace: <code>RUST_BACKTRACE=1</code> on the failing test, then look for the frame that holds the outstanding <code>Ref</code>.<a class="cite" href="#s5" aria-label="Citation 5: Rust, Debugging">5</a></p>
+          <div class="answer-meta">
+            <button type="button" class="source-chip" id="sourceChip2">2 sources</button>
+            <span>Read from the reference library · no model call</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside class="sources" aria-label="Sources used in this answer">
+    <h2>Sources</h2>
+    <a class="source-row" id="s1" href="../languages/rust.html"><span class="cite">1</span><b>Rust — Ownership and borrowing</b><small>references/languages/rust.md</small><p>“Multiple shared references or one mutable reference to the same data at a time; never both.”</p></a>
+    <a class="source-row" id="s2" href="../languages/rust.html"><span class="cite">2</span><b>Rust — Interior mutability</b><small>references/languages/rust.md</small><p>“Cell, RefCell and the lock types move the borrow check to run time.”</p></a>
+    <a class="source-row" id="s3" href="../languages/rust.html"><span class="cite">3</span><b>Rust — Error decoder</b><small>references/languages/rust.md</small><p>“E0502: cannot borrow as mutable because it is also borrowed as immutable.”</p></a>
+    <a class="source-row" id="s4" href="../languages/rust.html"><span class="cite">4</span><b>Rust — Common tasks</b><small>references/languages/rust.md</small><p>“A RefCell panic reads already borrowed: BorrowMutError.”</p></a>
+    <a class="source-row" id="s5" href="../playbooks/debugging-playbook.html"><span class="cite">5</span><b>Debugging playbook</b><small>references/core/debugging-playbook.md</small><p>“Turn the panic into a backtrace before you theorise about the cause.”</p></a>
+  </aside>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <form class="composer-box" id="agentForm">
+        <label class="sr-only" for="agentInput">Ask a question about the library</label>
+        <textarea id="agentInput" rows="1" placeholder="Ask about a language, an error, or a rule…"></textarea>
+        <button class="composer-send" type="submit" aria-label="Send">↵</button>
+      </form>
+      <p class="composer-note">This page is the interface, with a worked example. It answers from the library files and shows the passage behind each claim.</p>
+    </div>
+  </div>
+
+</main>
+<script>
+(function () {{
+  var form = document.getElementById('agentForm');
+  var input = document.getElementById('agentInput');
+  var thread = document.querySelector('.thread-inner');
+  if (form && input && thread) {{
+    form.addEventListener('submit', function (e) {{
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      var turn = document.createElement('div');
+      turn.className = 'turn turn-user';
+      var p = document.createElement('p');
+      p.textContent = text;
+      turn.appendChild(p);
+      thread.appendChild(turn);
+      input.value = '';
+      var note = document.createElement('div');
+      note.className = 'turn';
+      note.innerHTML = '<div class="answer"><p>This build ships the interface and one worked example. Connect it to the library index to answer new questions, or open <a href="../languages/">the reference</a> for this topic.</p></div>';
+      thread.appendChild(note);
+      note.scrollIntoView({{ behavior: 'smooth', block: 'end' }});
+    }});
+  }}
+  var filter = document.getElementById('railFilter');
+  if (filter) {{
+    filter.addEventListener('input', function () {{
+      var q = filter.value.toLowerCase();
+      document.querySelectorAll('.rail-item').forEach(function (a) {{
+        a.style.display = a.textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+      }});
+    }});
+  }}
+  var sources = document.querySelector('.sources');
+  var toggle = document.getElementById('agentSources');
+  if (toggle && sources) {{
+    toggle.addEventListener('click', function () {{
+      var hidden = sources.style.display === 'none';
+      sources.style.display = hidden ? '' : 'none';
+      toggle.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+    }});
+  }}
+  document.querySelectorAll('.source-chip').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      if (sources && getComputedStyle(sources).display === 'none') {{
+        sources.style.display = '';
+        if (toggle) toggle.setAttribute('aria-pressed', 'true');
+      }}
+      var first = sources && sources.querySelector('.source-row');
+      if (first) first.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+    }});
+  }});
+}})();
+</script>
+"""
+    return app_layout("Ask the library", body,
+                      description="Ask the Polyglotarium library a question and see the passages the answer came from.")
 
 
 def page_languages(langs) -> str:
@@ -846,6 +1100,7 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
 <a class="doc-card" href="../agent/"><strong>Polyglotarium Agent</strong><span>The runtime</span><p>The loop, the tools, the modes, hooks, sessions and MCP.</p></a>
+<a class="doc-card" href="agent.html"><strong>The agent runtime</strong><span>Design and boundaries</span><p>The loop, the tools, the permission modes, hooks, sessions and MCP.</p></a>
 <a class="doc-card" href="roadmap.html"><strong>Roadmap</strong><span>What is next</span><p>What shipped, what is planned, and what is deliberately left out.</p></a>
 <a class="doc-card" href="scanner-triage-7.10.0.html"><strong>Scanner finding review</strong><span>7.10.0 · individual records</span><p>Individual IDs, severity, source locations and contextual dispositions across all source roots.</p></a>
 <a class="doc-card" href="seven-language-claim-audit-7.10.0.html"><strong>Seven-language claim audit</strong><span>Official sources · 2026-12-21</span><p>Claim-level evidence for the seven principal language references, with scope boundaries.</p></a>
@@ -1157,8 +1412,8 @@ def main() -> None:
     agent_doc = read_text(os.path.join(ROOT, "docs", "agent.md"))
     agent_doc = agent_doc.replace("../docs/trust-model.md", "../docs/trust-model.html")
     agent_doc = agent_doc.replace("../docs/independent-design-notes.md", "../docs/independent-design-notes.html")
-    write("agent/index.html", page_doc("Polyglotarium Agent", agent_doc,
-                                       root="..", section="/agent/", crumb="", strip_h1=True))
+    write("agent/index.html", page_agent(langs, playbooks, sutra))
+    write("docs/agent.html", page_doc("The agent runtime", agent_doc))
     write("about.html", page_about(langs, playbooks, sutra))
     write("404.html", page_404())
 

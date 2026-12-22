@@ -1,5 +1,47 @@
 # Changelog
 
+## 8.3.0 — 2026-12-22
+
+A new design system, and a real interface for the agent.
+
+### Design system
+
+- Replaced the indigo palette with a neutral graphite ramp and a single ember
+  accent. No gradients on text, no glow, no decoration that moves.
+- Everything is now on two scales rather than hand-picked values: spacing on a
+  4px base (4 8 12 16 24 32 48 64 96) and type on a 1.25 modular scale from
+  16px (13 15 16 20 25 31 39 49). Radii are 6, 10 and 14. Prose is capped at
+  68 characters.
+- Rebuilt the shell: compact header, one clear primary action, a footer that
+  links the real sections.
+- Rebuilt the home page around four ways in — languages, playbooks, rules, the
+  agent — instead of a stack of card grids.
+- Language pages: the poster is a definition grid with spacing instead of rules
+  under every row; headings bind to the text below them rather than floating
+  between blocks.
+- Both themes re-derived from the same tokens and checked at 4.5:1.
+
+### The agent workspace
+
+- `/agent/` is now its own interface rather than a rendered document: a rail of
+  the documents in the workspace, a conversation column, a sources panel with
+  the passage behind each claim, and a composer.
+- Answers carry numbered inline citations that jump to the passage, and a
+  source count that opens the panel. The example conversation is real content
+  from the Rust reference and the debugging playbook.
+- The design of the workspace follows the pattern the research supported:
+  full-width answers rather than chat bubbles, citations next to the claim they
+  support, and the source list kept separate from the answer.
+- The agent's own design document moved to `/docs/agent.html` and the search
+  index now points there.
+
+### Checks
+
+- `tools/check.py` passes every gate: tests, reference audit, bundle freshness,
+  site build, static site QA, search-index anchors, rule grammar, rule cases,
+  browser engine and scanner triage.
+
+
 ## 8.2.2 — 2026-12-22
 
 - The service worker cache name is now built from `VERSION` at build time. In

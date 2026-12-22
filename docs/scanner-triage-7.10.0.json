@@ -1464,34 +1464,34 @@
    "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
   },
   {
-   "id": "0cb67dc720c1f7a2",
+   "id": "2f21ce111c4e1799",
    "root": "tools",
    "rule": "open_without_encoding",
    "severity": "med",
    "file": "build_site.py",
-   "line": 1067,
+   "line": 1322,
    "snippet": "caches.open(CACHE).then(function (c) { c.put(req, copy); });",
    "disposition": "false_positive_browser_cache_api",
    "rationale": "The reported lines are Cache Storage API calls embedded in a generated service-worker JavaScript string. They do not open a Python text file and have no text encoding parameter."
   },
   {
-   "id": "9c2445a547451463",
+   "id": "f1df72050c318ac2",
    "root": "tools",
    "rule": "open_without_encoding",
    "severity": "med",
    "file": "build_site.py",
-   "line": 1082,
+   "line": 1337,
    "snippet": "caches.open(CACHE).then(function (c) { c.put(req, copy); });",
    "disposition": "false_positive_browser_cache_api",
    "rationale": "The reported lines are Cache Storage API calls embedded in a generated service-worker JavaScript string. They do not open a Python text file and have no text encoding parameter."
   },
   {
-   "id": "9065908a48851462",
+   "id": "d3f1ccbb768bf1b2",
    "root": "tools",
    "rule": "debug_output_left",
    "severity": "low",
    "file": "build_site.py",
-   "line": 1210,
+   "line": 1465,
    "snippet": "print(f\"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · \"",
    "disposition": "intentional_build_output",
    "rationale": "Build/check command progress and result output used by maintainers and CI. It is deliberately emitted by the command-line interface; no application request path writes this output."
