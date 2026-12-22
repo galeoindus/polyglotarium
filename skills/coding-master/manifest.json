@@ -620,8 +620,8 @@
     },
     {
       "path": "scripts/py/sutra.py",
-      "bytes": 29862,
-      "sha256": "95628afbd848824b"
+      "bytes": 30071,
+      "sha256": "f78db0be979fabed"
     },
     {
       "path": "tests/fixtures/sample-vulnerable.apk",

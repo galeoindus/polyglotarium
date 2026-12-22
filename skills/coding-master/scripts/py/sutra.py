@@ -554,9 +554,12 @@ def load_rules(paths: list[Path]) -> list[Rule]:
 
 
 def walk(root: Path):
+    # Sorted traversal keeps a scan reproducible: os.walk order is filesystem
+    # dependent, and the per-rule finding limit would otherwise cut a different
+    # set of files on every machine.
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for name in sorted(filenames):
             yield Path(dirpath) / name
 
 

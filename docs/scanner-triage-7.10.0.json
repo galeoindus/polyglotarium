@@ -7,7 +7,7 @@
     ".github",
     "skills/coding-master/scripts"
   ],
-  "review_method": "Refreshed after 8.5.0 local Doom retrieval, language-pack testing/CI expansion, Verilog/VHDL hardware-security section, generated inventory/report and responsive CSS. New findings were reviewed by rule and context; generated Cache Storage calls are not file I/O, build output is intentional, browser fetch chains terminate in catch, and template insertions escape dynamic text. The 8.6.0 UI reconstruction shifted generated service-worker and build-output line numbers; the triage baseline was regenerated against the same scanner contexts, retaining their existing dispositions and rationales. Regenerated for the 8.6.0 package: the 32 accepted `var` declarations in the shipped browser tooling now live in tools/playground.js rather than tools/sutra.js, so their fingerprints moved; the dispositions and rationales are unchanged and were reviewed again by rule and context.",
+  "review_method": "Refreshed after 8.5.0 local Doom retrieval, language-pack testing/CI expansion, Verilog/VHDL hardware-security section, generated inventory/report and responsive CSS. New findings were reviewed by rule and context; generated Cache Storage calls are not file I/O, build output is intentional, browser fetch chains terminate in catch, and template insertions escape dynamic text. The 8.6.0 UI reconstruction shifted generated service-worker and build-output line numbers; the triage baseline was regenerated against the same scanner contexts, retaining their existing dispositions and rationales. Regenerated for the 8.6.0 package: the 32 accepted `var` declarations in the shipped browser tooling now live in tools/playground.js rather than tools/sutra.js, so their fingerprints moved; the dispositions and rationales are unchanged and were reviewed again by rule and context. Regenerated once more after the scanner's directory walk was made deterministic (sorted dirnames/filenames) so the per-rule finding limit cuts the same files on every machine; the six shifted py/sutra.py debug-output fingerprints are line moves from that comment-only change, and dispositions are unchanged.",
   "summary": {
     "total": 354,
     "severity": {
@@ -1401,67 +1401,67 @@
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
     },
     {
-      "id": "e49c550697d1b2cb",
+      "id": "a601c0a22cdec14f",
       "root": "skills/coding-master/scripts",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "py/sutra.py",
-      "line": 722,
+      "line": 725,
       "snippet": "print(f\"  FAIL  {rule.id}: expected {'match' if want else 'clean'} for {line!r}\")",
       "disposition": "intentional_cli_output",
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
     },
     {
-      "id": "fb996d02bce39f82",
+      "id": "3887828dc3bf52ca",
       "root": "skills/coding-master/scripts",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "py/sutra.py",
-      "line": 723,
+      "line": 726,
       "snippet": "print(f\"{ran} cases, {failures} failed\")",
       "disposition": "intentional_cli_output",
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
     },
     {
-      "id": "b8ef9be0d7f136af",
+      "id": "e9a1e79f190ba9e8",
       "root": "skills/coding-master/scripts",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "py/sutra.py",
-      "line": 767,
+      "line": 770,
       "snippet": "print(f\"ok: {len(rules)} rules parsed from {len(rule_paths)} file(s)\")",
       "disposition": "intentional_cli_output",
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
     },
     {
-      "id": "fe3521d573249046",
+      "id": "7b6ef6054cb7b04e",
       "root": "skills/coding-master/scripts",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "py/sutra.py",
-      "line": 773,
+      "line": 776,
       "snippet": "print(f\"{r.severity:4} {r.language:12} {scope:9} {r.id}\")",
       "disposition": "intentional_cli_output",
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
     },
     {
-      "id": "bd190d77be19be0f",
-      "root": "skills/coding-master/scripts",
-      "rule": "debug_output_left",
-      "severity": "low",
-      "file": "py/sutra.py",
-      "line": 795,
-      "snippet": "print(json.dumps({\"root\": str(root), \"rules\": len(rules),",
-      "disposition": "intentional_cli_output",
-      "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
-    },
-    {
-      "id": "16e3db69c04c6e28",
+      "id": "0cbd40023fa3c8ef",
       "root": "skills/coding-master/scripts",
       "rule": "debug_output_left",
       "severity": "low",
       "file": "py/sutra.py",
       "line": 798,
+      "snippet": "print(json.dumps({\"root\": str(root), \"rules\": len(rules),",
+      "disposition": "intentional_cli_output",
+      "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
+    },
+    {
+      "id": "8bf86d018391ba47",
+      "root": "skills/coding-master/scripts",
+      "rule": "debug_output_left",
+      "severity": "low",
+      "file": "py/sutra.py",
+      "line": 801,
       "snippet": "print(render_md(findings, rules, root))",
       "disposition": "intentional_cli_output",
       "rationale": "Command-line interface output for scan, triage, bundle, unpack, APK inspection or Sutra test results (including JSON/Markdown formats). It is the documented terminal/report interface, not an accidental debug statement."
