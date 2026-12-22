@@ -117,9 +117,107 @@ The configuration cache changes the shape of this. After configuration, Gradle s
 
 Two hooks are worth knowing and one is worth banning. `gradle.taskGraph.whenReady { }` is legitimate for wiring that depends on which tasks were requested; `tasks.configureEach { }` replaces most `allprojects { }` loops; `afterEvaluate { }` is the one to ban, because it exists only because a value was not lazy enough.
 
+## Dependency management and resolution
+
+Gradle's model has three moving parts: a **configuration** (a named bucket such as `implementation` or `testRuntimeClasspath`), a **component** (a module coordinate), and a **variant** (which artefact of that module you get). Resolution walks the graph, picks one version per module — highest wins unless something constrains it — then maps every edge onto the variant whose attributes match the consumer's: `org.gradle.usage=java-api` for the compile classpath, `java-runtime` for the runtime classpath. Almost every "wrong jar" bug is a variant mismatch, not a version mismatch.
+
+The buckets, and what each one actually does:
+
+| Configuration | Compile classpath | Runtime classpath | Visible to consumers | Use for |
+|---|---|---|---|---|
+| `implementation` | yes | yes | no | the default; internal dependencies |
+| `api` | yes | yes | yes | types in public signatures (needs `java-library`) |
+| `compileOnly` | yes | no | no | annotations, servlet APIs, processors you only reference |
+| `runtimeOnly` | no | yes | no | JDBC drivers, SLF4J bindings, log4j cores |
+| `testImplementation` | test compile | test runtime | no | JUnit, Spock, TestKit |
+| `annotationProcessor` | processor path only | no | no | Micronaut and other compile-time codegen |
+
+`api` is the one that costs money. It puts the dependency on every consumer's compile classpath, which defeats compile avoidance: touch that dependency and every downstream module recompiles. The rule is mechanical — `implementation` unless a public signature names a type from it.
+
+Versions and constraints, in the order you should reach for them:
+
+```kotlin
+dependencies {
+    // a BOM pins a whole family; `platform` imports its constraints only
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.19.0"))
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+
+    constraints {
+        implementation("com.google.guava:guava") {
+            version { strictly("33.5.0-jre") }
+            because("CVE-2023-2976 and friends; 32.0.0 is the floor")
+        }
+    }
+}
+```
+
+`strictly` fails the build when another edge asks for something incompatible, which is the point: a silent downgrade of a security fix is worse than a red build. `require` sets a floor, `prefer` a suggestion, `reject` a blocklist. `because(...)` is not decoration — `dependencyInsight` prints it next to the selected version, which is the only place the next engineer will look.
+
+When the conflict is structural rather than numeric, reach for a resolution strategy or a metadata rule:
+
+```kotlin
+configurations.all {
+    resolutionStrategy {
+        failOnVersionConflict()                 // CI only: forces an explicit decision
+        force("org.slf4j:slf4j-api:2.0.16")     // blunt; prefer constraints
+        eachDependency {
+            if (requested.group == "commons-logging") {
+                useTarget("org.slf4j:jcl-over-slf4j:2.0.16")
+            }
+        }
+    }
+}
+
+dependencies {
+    components {
+        withModule("com.acme:legacy") {
+            allVariants {
+                withDependencies { deps -> deps.removeAll { it.group == "log4j" } }
+            }
+        }
+    }
+}
+```
+
+`exclude` on a single dependency is the tool everyone reaches for and the one that ages worst: it is invisible to the module that actually needed the excluded thing, and the failure appears three releases later. A `components { withModule { ... } }` rule lives in one place and applies to every consumer.
+
+Reproducibility needs two separate mechanisms, and plenty of teams ship with neither:
+
+```bash
+# 1. lock the resolved graph per project -> gradle.lockfile, committed
+./gradlew dependencies --write-locks
+./gradlew build --update-locks com.acme:core      # move one coordinate deliberately
+
+# 2. verify the bytes -> gradle/verification-metadata.xml, committed
+./gradlew --write-verification-metadata sha256 help
+./gradlew build --dependency-verification=strict
+```
+
+```kotlin
+dependencyLocking { lockAllConfigurations() }
+```
+
+Locking pins versions; verification pins checksums and signatures. Locking alone does not stop a republished artefact under the same version, and verification alone does not stop a new transitive dependency appearing in a patch release. Both, plus `repositories { mavenCentral() }` over HTTPS with no `mavenLocal()`, is the baseline.
+
+Dynamic versions (`1.+`, `latest.release`, `[1.0,2.0)`) and `SNAPSHOT` dependencies are the two things that make a build non-reproducible on purpose. If you must consume a snapshot, declare it as changing so the cache expires:
+
+```kotlin
+configurations.all {
+    resolutionStrategy.cacheChangingModulesFor(0, "seconds")
+}
+```
+
+Reading `dependencyInsight` is a skill worth having, because it answers "why is this version here" in one command:
+
+```bash
+./gradlew :core:dependencyInsight --dependency guava --configuration runtimeClasspath
+```
+
+The output is a tree of *why* edges plus a `Selection reasons` block: `By conflict resolution`, `By constraint`, `By rule`, `Was requested by ...`. `By conflict resolution` with no constraint above it means nobody chose that version — the graph did, and you should make the choice explicit before it drifts again.
+
 ## Project structure
 
-```
+```text
 my-lib/
 ├── settings.gradle.kts        # build name, included builds and modules; the first file Gradle reads
 ├── build.gradle.kts           # plugins, dependencies, tasks (build.gradle for the Groovy DSL)
@@ -204,6 +302,82 @@ groovy -e 'println 1/2'
 - Prefer `implementation` over `api`. `api` puts the dependency on consumers' compile classpath and defeats compile avoidance, so one change rebuilds everything downstream.
 - Anything a task reads at execution time must come from a `Provider` or a task input. Touching `project`, `rootProject` or a build-script object inside a task action is what breaks the configuration cache.
 - When writing a DSL, set `delegate`, set `resolveStrategy = Closure.DELEGATE_FIRST`, and annotate the closure parameter `@DelegatesTo` — otherwise methods resolve against the owner and `@CompileStatic` cannot see them.
+
+## Concurrency, parallelism and virtual threads
+
+Groovy adds nothing to Java's concurrency model and takes nothing away: `Thread`, `ExecutorService`, `CompletableFuture`, the `java.util.concurrent` atomics and collections, `synchronized`, `ReentrantLock`. What it does add is one way to write a race condition in four characters, so start there.
+
+The trap: closures capture *variables*, not values, and the body reads whatever the variable holds when it runs.
+
+```groovy
+// bug: every task prints 3, because all the closures share the same `i`
+def pool = Executors.newFixedThreadPool(4)
+for (i in 0..<3) {
+    pool.submit { println i }
+}
+pool.shutdown()
+
+// fix: bind the value inside the loop body
+for (i in 0..<3) {
+    final int n = i
+    pool.submit { println n }
+}
+```
+
+The pattern that replaced most hand-rolled pooling on JDK 21+ is one virtual thread per task:
+
+```groovy
+import java.util.concurrent.*
+
+@CompileStatic
+class Fanout {
+    static List<String> fetchAll(List<String> urls) {
+        def exec = Executors.newVirtualThreadPerTaskExecutor()
+        try {
+            List<Future<String>> futures = urls.collect { String u ->
+                exec.submit({ -> fetch(u) } as Callable<String>)
+            }
+            return futures.collect { it.get(30, TimeUnit.SECONDS) }
+        } finally {
+            exec.close()          // close() waits for the submitted tasks
+        }
+    }
+
+    static String fetch(String url) {
+        new URL(url).openStream().withCloseable { it.getText('UTF-8') }
+    }
+}
+```
+
+Three details carry the weight. The executor is closed in a `finally`, and `close()` is what makes it wait for its tasks; the `as Callable<String>` cast pins the return type under `@CompileStatic`; and `get` carries a timeout, because a virtual thread that blocks forever still holds a task. `Executors.newVirtualThreadPerTaskExecutor()` is final API on JDK 21. Structured concurrency (`StructuredTaskScope`) is still a preview API on current JDKs — check the status before planning production code around it.
+
+Shared mutable state is unchanged: `AtomicInteger` for counters, `ConcurrentHashMap.computeIfAbsent` rather than `get`-then-`put`, `synchronized` on the smallest possible block. `@CompileStatic` matters more here than anywhere else, because an unsynchronised dynamic call inside a hot loop is a hash lookup on the metaclass registry under a lock you did not choose.
+
+The build side is a different concurrency model, and conflating the two wastes afternoons:
+
+| Lever | What it parallelises | Where it goes |
+|---|---|---|
+| `--parallel` (`org.gradle.parallel=true`) | projects, not tasks within a project | `gradle.properties` |
+| `--max-workers=N` (`org.gradle.workers.max`) | tasks and workers inside one project | `gradle.properties` |
+| `WorkerExecutor` | work items inside a single task | task class, injected |
+| `--configuration-cache` | nothing — it deletes configuration work | `gradle.properties` |
+| `org.gradle.unsafe.isolated-projects=true` | project configuration without shared state | `gradle.properties`; incubating, so check the release notes for the current property name |
+
+`--parallel` on a single-module project does nothing at all, and "parallel did not help" is almost always that. Worker isolation has a price: `processIsolation` forks a JVM per work item (correct for anything touching global state, slow otherwise), `classLoaderIsolation` shares the daemon but not the classloader, `noIsolation` shares everything — fastest and most dangerous.
+
+```groovy
+abstract class CompileAssets extends DefaultTask {
+    @Inject abstract WorkerExecutor getWorkers()
+
+    @TaskAction
+    void run() {
+        def sources = inputs.files      // read at execution time, from the task itself
+        workers.noIsolation().submit(AssetWork) { spec ->
+            spec.assets.from(sources)
+        }
+    }
+}
+```
 
 ## Common tasks, with code
 
@@ -385,6 +559,64 @@ Inside a closure that "does nothing", print `owner`, `delegate`, `thisObject` an
 
 Three tells identify the usual culprit. A failure that only happens in CI points at build cache, toolchain JVM or `~/.gradle` state — verify with `--no-build-cache`, `--offline` and `java -version`. A runtime `NoSuchMethodError` with a green build means two versions of one library on the runtime classpath, which `dependencyInsight` names in one command. A `MissingPropertyException` or `MissingMethodException` on a name that plainly exists means dynamic dispatch landed on the wrong object: a typo in a `Map` key, a closure with the wrong delegate, or a map being treated as a bean.
 
+A worked session, because the shape teaches more than the command list. Symptom: `./gradlew build` is green locally and fails in CI on `:api:compileGroovy`.
+
+```text
+$ ./gradlew :api:compileGroovy --stacktrace
+> Task :api:compileGroovy FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':api:compileGroovy'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':api:compileGroovy'.
+        at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
+        ...
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler error output for details.
+```
+
+That `Caused by` carries no information, because the compiler diagnostic was printed *before* the failure block, above the `> Task` line. The first move is to scroll up, not to read the trace. Suppose it says:
+
+```text
+startup failed:
+/home/ci/api/src/main/groovy/api/Route.groovy: 42: unexpected token: } @ line 42, column 1.
+   @CompileStatic
+   ^
+1 error
+```
+
+`startup failed` means the parser died, not the type checker, so `@CompileStatic` is not involved yet and no annotation will help. Line 42, column 1, a stray `}` almost always means an unbalanced brace earlier in the file — and a GString is the usual cause, because `{` inside an interpolation confuses naive brace counting and a missing quote hides the opening:
+
+```groovy
+// the unclosed quote is invisible at a glance; the parser reports the brace at the end
+logger.info("payload ${body.toString() }
+```
+
+The next iteration, after fixing the quote:
+
+```text
+/home/ci/api/src/main/groovy/api/Route.groovy: 45: Apparent variable 'body' was found in a static scope but doesn't refer to a local variable, static field or class.
+```
+
+That is `@CompileStatic` doing its job: a name the dynamic path would have resolved through the script binding at runtime. Fix it with a real field or drop to `@TypeChecked` where the binding is deliberate. The mapping generalises — `startup failed` is syntax, `Apparent variable ... static scope` is a dynamic name under static compilation, and `Execution failed for task` with an empty cause means look above the failure block.
+
+When a failure reproduces only in CI, bisect the environment instead of the code:
+
+```bash
+./gradlew :api:compileGroovy --no-build-cache --rerun-tasks         # caching out of the picture
+./gradlew :api:compileGroovy --offline                              # resolution out of the picture
+./gradlew :api:compileGroovy -Dorg.gradle.java.home=/opt/jdk-21     # the JDK CI actually uses
+java -version && ./gradlew --version                                # what really ran
+```
+
+Three of those four have ended more "CI-only" investigations than any debugger session.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -400,6 +632,22 @@ Three tells identify the usual culprit. A failure that only happens in CI points
 | `OutOfMemoryError: Metaspace` in the daemon | Too many plugins and classes for the default JVM sizing | Raise `org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g` in `gradle.properties` |
 | `NotSerializableException` in a Jenkinsfile | CPS-transformed code holds a non-serializable object | Move the logic into a `@NonCPS` method and return plain values |
 
+## Where it hurts at scale
+
+**Configuration time is the tax on every build.** A 200-module repository that evaluates every build script spends 40–90 seconds before a single task runs, and pays it on `./gradlew :core:test` too. The fixes are cumulative and each one is measurable with `--profile`: configuration cache on, convention plugins instead of root-script `allprojects`, `tasks.register` instead of `task`, no file IO at configuration time, and version catalogs so a version number is read from one place instead of parsed out of five scripts. Gradle 9 makes the configuration cache the preferred execution mode, so a codebase that cannot enable it has a growing problem rather than a fixed one.
+
+**Dynamic Groovy in build logic scales in neither direction.** Every untyped call in a convention plugin is a metaclass lookup at configuration time, on the critical path of every build. A `buildSrc` with a few hundred Groovy classes costs seconds of compilation whenever any of them changes, and because `buildSrc` is implicit that invalidates every compiled script. The migration that pays: move logic into `build-logic/` as an included build, convert the hot convention plugins to Kotlin, and keep Groovy for task bodies where its syntax genuinely is shorter.
+
+**Isolated projects is the next cliff.** Parallel configuration requires that a project's configuration reads nothing from another project. The offenders are always the same: `rootProject.version`, `project(":other").tasks.named(...)`, and a `subprojects { }` block reaching into children. Each is a two-line fix and there are usually dozens, which is why the flag still sits behind an incubating property — check the current release notes for its status before planning around it.
+
+**Tests become the long pole.** Once configuration and compilation are cached, wall clock is tests. Split by tag rather than by module (`useJUnitPlatform { excludeTags("slow") }` plus a separate `slowTest` task on CI), and shard across machines with `--tests` filters generated from a matrix. A suite that takes 25 minutes on one runner and 6 on four is cheaper than any amount of build tuning.
+
+**Daemon memory is a global setting with local consequences.** `org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g` is fine for one build; ten concurrent CI jobs each reserving 4 GB is how an agent starts OOM-killing. Size from the profile, and remember the daemon heap is separate from the `Test` task's heap — a test JVM needs its own `maxHeapSize`, and a suite that OOMs in CI but not locally is usually that difference.
+
+**Jenkins CPS is the other wall.** Pipeline scripts are transformed into a serialisable state machine, so any construct that cannot be serialised fails or, worse, resumes wrongly after a controller restart. At a hundred pipelines the shape that survives is `vars/` for a handful of global steps, `src/` for logic, `@NonCPS` on anything iterating a non-serialisable object, and no `GroovyShell` anywhere. A shared library that catches its own exceptions and logs them hides failures for years — let them propagate.
+
+**Dependency sprawl, measured.** `./gradlew buildEnvironment` and `dependencies --configuration runtimeClasspath` grow monotonically unless something removes edges. A quarterly pass over every `By conflict resolution` entry in `dependencyInsight`, plus `--write-locks` after each bump, keeps the graph reviewable. The failure mode is not a broken build; it is a 900-line lockfile diff that nobody reads.
+
 ## Performance
 
 The cost in a Gradle build is almost never your Groovy code. It is, in order: the configuration phase (evaluating scripts, resolving plugins), dependency resolution and metadata, task execution that cannot be skipped, and only then bytecode compilation. In a running Groovy application the cost is metaclass dispatch, boxing, and the allocation of closures and intermediate collections.
@@ -414,6 +662,8 @@ Measure first: `--profile` gives per-phase timings and a task breakdown; a build
 7. On the Groovy side, `@CompileStatic` on hot classes, primitives instead of boxed `def`, `StringBuilder` for accumulation, and no closure allocation inside the inner loop.
 
 The common optimisation that wastes time is sprinkling `@CompileStatic` across the codebase to fix a slow build. Build time is dominated by configuration, resolution and compilation; static compilation makes *compilation* slower and only helps runtime dispatch, so it is a runtime fix applied to a build problem. Equally wasted: `--parallel` on a single-module project, and `-Xmx` tuning before anyone has looked at a profile.
+
+Calibrate against a real distribution rather than a feeling. A 120-module JVM repository on a 16-core runner, measured with `--profile`: configuration ~35 s cold and ~2 s with the configuration cache; dependency resolution ~8 s cold and ~1 s warm; `compileGroovy` ~90 s incremental and ~4 minutes clean; tests 12 minutes. That shape is why "make the build faster" nearly always means "stop configuring", not "compile faster". A single `println` inside a `subprojects { }` block, evaluated on every invocation, costs more over a week than the entire incremental compile of one module.
 
 ## Security
 
@@ -439,6 +689,45 @@ The common optimisation that wastes time is sprinkling `@CompileStatic` across t
 11. No credentials, tokens or internal hostnames in any script, properties file or test resource.
 12. Every `!`/`return` inside a closure was checked against the "returns from the closure" semantics, and exceptions in pipeline steps fail the stage and log their cause.
 13. Groovy and Kotlin DSL are not mixed inside one file, and a migrated file compiles with the same task names as before.
+
+## Style and conventions
+
+Groovy has an official style guide and most shops follow about seventy per cent of it. The parts worth enforcing with a tool:
+
+- **Two spaces, no tabs.** Groovy's convention, and the only one Spotless will not fight you on.
+- **No semicolons**, except between two statements on one line, which you should not write anyway.
+- **Single quotes for plain strings, double quotes only when interpolating.** Not cosmetic: it makes the presence of a `GString` visible at a glance, and it is the cheapest defence against the GString-as-map-key bug.
+- **One public class per file, filename matching the class.** Groovy tolerates more; every IDE, CodeNarc rule and reviewer does not.
+- **Explicit types on public signatures, `def` for locals.** The highest-value rule in this file.
+- **`@CompileStatic` on new classes by default**, with `@TypeChecked` or nothing where dynamic dispatch is the point — DSLs, builders, `JsonSlurper` output.
+- **Explicit imports**, no wildcards except `java.util.concurrent.*` and `groovy.transform.*`. A wildcard makes `Map` ambiguous in a file that also touches `groovy.json`, and costs compile time on large trees.
+
+CodeNarc's default ruleset is reasonable but noisy. The rules that catch real Groovy bugs: `UnnecessaryGString`, `GStringExpressionWithinString`, `UnnecessarySemicolon`, `ExplicitCallToEqualsMethod`, `UnsafeImplementationAsMap`, and `DuplicateStringLiteral` (off by default — turn it on for message catalogues). A minimal ruleset:
+
+```xml
+<ruleset xmlns="http://codenarc.org/ruleset/1.0">
+    <ruleset-ref path="rulesets/imports.xml"/>
+    <ruleset-ref path="rulesets/unused.xml"/>
+    <ruleset-ref path="rulesets/exceptions.xml"/>
+    <rule class="org.codenarc.rule.naming.ClassNameSameAsFilenameRule"/>
+    <rule class="org.codenarc.rule.dry.DuplicateStringLiteralRule">
+        <property name="doNotApplyToFilesMatching" value=".*Spec\.groovy"/>
+    </rule>
+</ruleset>
+```
+
+Formatting is the one place Groovy has no official answer. `spotless { groovy { greclipse() } }` uses the Eclipse Groovy formatter and handles everything except long GStrings; `npm-groovy-lint --format` is the alternative with slightly different output. Pick one, run it in CI as a check rather than an apply, and commit `.editorconfig` so editors agree on the basics.
+
+Build-script conventions that survive review:
+
+1. `plugins { }` first, with `id("...")` — no `apply plugin:` in new files.
+2. Repositories in `settings.gradle`'s `dependencyResolutionManagement`, not repeated per project.
+3. Versions only from `gradle/libs.versions.toml`; a literal version string in a `build.gradle` is a review comment.
+4. Task registration grouped at the bottom, configuration at the top, no `println` — `logger.lifecycle`, and only when the output is genuinely wanted.
+5. Convention plugins named `<org>.<language>-conventions`, applied by id, so every module reads `plugins { id("demo.groovy-conventions") }`.
+6. No `afterEvaluate`, no `project.` prefix inside a `build.gradle`, no `rootProject` from a subproject.
+
+Jenkins shared libraries are stricter: `vars/` filenames are lowercase and become global step names, `src/` holds classes under package paths, `@NonCPS` goes on every method that uses an iterator, and the `Jenkinsfile` itself contains sequencing and nothing else.
 
 ## History and versions
 

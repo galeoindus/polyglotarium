@@ -375,6 +375,9 @@ Waste of time: micro-optimising a function that runs once; rewriting comprehensi
 - **Cold start and import time.** A big Django or data-science import graph costs 1-3 seconds before your first line runs. Fixes: lazy imports inside functions, `python -X importtime` in CI with a budget, and keeping heavy optional dependencies behind an extra.
 - **Gunicorn/uvicorn sizing.** Sync workers: `2 x cores + 1`. Async workers: one loop per core and `--workers` equal to cores, with the DB pool sized as `workers x concurrency`, which must stay under Postgres `max_connections`. The arithmetic mistake here is the single most common production incident in Python services.
 - **Timeouts.** Every socket, HTTP client and DB call needs an explicit timeout. A missing timeout is a thread pool exhausted at 3 a.m., and Python's default is "wait forever".
+- **Dependency drift.** A service whose transitive graph is not locked breaks on a Tuesday because a maintainer published a new minor version of a library three levels down. Fixes: a committed lockfile, `uv sync --frozen` in CI, a scheduled job that upgrades one package at a time, and a test suite that runs against the resolved graph rather than against what happens to be in your venv.
+- **Observability, not print debugging.** Structured logs with a request id, a metric for database pool wait time and queue depth, and a trace id propagated through `contextvars`. The failures that page someone at scale are almost never logic errors; they are a saturated pool, a retry storm, or a timeout set to the default.
+- **Pickle and cache format churn.** Anything written with `pickle`, `joblib` or a framework's cache keyed on a class path breaks when the class moves, and the error is an `AttributeError` inside `__setstate__` rather than a clean version mismatch. Version the payload and prefer a text format at any boundary a different release will read.
 
 ## Security
 
@@ -432,9 +435,237 @@ Test the installed artefact, not just the source tree, for a library: `pip insta
 11. New tests assert concrete values and would fail if the change were reverted; empty, error and boundary cases are covered, not just the happy path.
 12. `ruff check` and `ruff format --check` pass; no new dependency added without a pin in the lockfile.
 
+## Type checking in practice
+
+Annotations are checked by two independent implementations that disagree at the edges. mypy follows PEP 484 literally: slower, stricter about inheritance and nominal types, and its `--strict` bundle is a well-defined target you can adopt file by file. pyright (the engine behind Pylance) infers more aggressively on unannotated code, understands more library patterns without stubs, and reports fewer errors on the same file. Pick one as the blocking gate in CI and run the other as advisory. Running both as blocking gates on a codebase older than a year turns every pull request into an argument about whose error is real.
+
+What `--strict` turns on, and why each flag earns its place:
+
+```bash
+mypy --strict --show-error-codes --pretty src/
+# --strict is shorthand for, among others:
+#   --disallow-untyped-defs        a def with no annotations is an error
+#   --disallow-incomplete-defs     half-annotated signatures are errors
+#   --disallow-any-generics        bare list means list[Any]; write list[str]
+#   --warn-return-any              returning Any from a typed def is an error
+#   --no-implicit-optional         def f(x: int = None) is an error
+#   --warn-unused-ignores          a stale # type: ignore is an error
+#   --strict-equality              int == str is flagged before it is a bug
+```
+
+`--warn-unused-ignores` is the flag people forget and then regret: without it, `# type: ignore` accumulates and hides the next real error on the same line. Add `--enable-error-code ignore-without-code` so every suppression must name its code, and a grep for `type: ignore` becomes an audit rather than a shrug.
+
+The codes you will meet most, and what each one is actually telling you:
+
+| Code | What it means | Usual fix |
+|---|---|---|
+| `arg-type` | The value passed does not match the parameter | Fix the caller, or widen the parameter to what is genuinely accepted |
+| `assignment` | The inferred type of the variable does not admit the new value | Annotate the variable at first assignment |
+| `union-attr` | Attribute access on an optional type without narrowing | An early `if x is None: return`, or `assert x is not None` |
+| `attr-defined` | The attribute is not on the declared type | Check the class; a `Protocol` is missing a member |
+| `no-untyped-def` | A function has no annotations | Annotate it, or exclude the module in `[[tool.mypy.overrides]]` |
+| `import-untyped` | The third-party package ships no stubs | Install the matching `types-` stub package, or declare an override block |
+| `return-value` | The returned expression has the wrong type | Usually a missing `None` branch, or a `cast` hiding a real mismatch |
+| `index` | Wrong key type for the mapping, e.g. `dict[str, int]` indexed by an `int` | Fix the key, or widen the mapping |
+| `no-any-return` | A typed function returned something inferred as `Any` | Cast at the boundary, or annotate the intermediate |
+
+Narrowing is what separates a useful annotation from decoration. `isinstance`, `is None`, truthiness, `match` with class patterns and a `TypeGuard` function all narrow; an arbitrary helper returning `bool` does not. Write the guard as a `TypeGuard` when the checker cannot see through it:
+
+```python
+from typing import Any, TypeGuard
+
+def is_str_list(val: list[Any]) -> TypeGuard[list[str]]:
+    return all(isinstance(x, str) for x in val)
+
+def join_all(items: list[Any]) -> str:
+    if is_str_list(items):          # narrows to list[str] for the rest of the block
+        return ",".join(items)
+    raise TypeError("expected strings")
+```
+
+Three habits keep a typed codebase honest. `reveal_type(x)` prints the inferred type at that point and costs nothing at runtime, so use it whenever inference surprises you. `cast(T, x)` is an assertion to the checker, not a conversion — every cast is a place where the runtime can still disagree, so keep them at deserialisation boundaries and prefer `isinstance` narrowing elsewhere. And a `TypedDict` for JSON-shaped dicts beats `dict[str, Any]`: it names the keys, and `NotRequired` marks the ones that may be absent.
+
+```python
+from typing import NotRequired, TypedDict, cast
+
+class Row(TypedDict):
+    sku: str
+    on_hand: int
+    note: NotRequired[str]
+
+def parse_row(raw: dict[str, object]) -> Row:
+    # the only cast in this module: validated here, trusted inward
+    return cast(Row, {"sku": str(raw["sku"]), "on_hand": int(raw["on_hand"])})
+```
+
+Ship `py.typed` in the package root and include it in the wheel, or downstream checkers treat the whole package as `Any` and every annotation you wrote is decorative. Stub-only distributions (`types-requests`, `types-PyYAML`) belong in a dev extra, never in runtime dependencies.
+
+## Packaging and distribution
+
+The frontend/backend split is the thing to understand before debugging a build. `pip install`, `uv sync` and `python -m build` are frontends; the backend named in `[build-system].build-backend` turns source into a wheel. hatchling, setuptools, flit-core, scikit-build-core (CMake) and maturin (Rust) are the ones you will meet. `python -m build` runs the backend in an isolated environment with only the declared build requirements installed — which is why a build that succeeds locally fails in CI: your dev venv happened to have the missing build dependency.
+
+```toml
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mypkg"
+version = "0.4.2"
+description = "Inventory shortfall reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.8,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11", "types-requests"]
+
+[project.scripts]
+mypkg = "mypkg.cli:main"
+
+[dependency-groups]          # PEP 735, resolved by uv and pip 25.1+
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mypkg"]
+```
+
+Wheel filenames encode compatibility, and reading one tells you where it will run: `mypkg-0.4.2-py3-none-any.whl` is pure Python for any interpreter and platform; `numpy-2.2.0-cp313-cp313-manylinux_2_17_x86_64.whl` is CPython 3.13 only, Linux glibc 2.17 or newer, x86-64. A `-abi3-` tag means the Stable ABI: one wheel serves 3.9 and every later version, which is why projects with C extensions reach for `Py_LIMITED_API`. `musllinux_1_2` is Alpine; `macosx_11_0_arm64` is Apple silicon. If no wheel matches, pip falls back to the sdist and compiles, which is where `ERROR: Could not build wheels for X, which is required to install pyproject.toml-based projects` comes from — almost always a missing `-dev` system header or a compiler that is not installed.
+
+For C extensions, `cibuildwheel` builds the matrix on CI and is the only practical way to publish manylinux, macOS and Windows wheels without a local toolchain for each. `auditwheel repair` bundles the shared libraries a manylinux wheel links against; skip it and the wheel fails at import on a machine with a different libssl.
+
+Publishing is three commands and one credential rule:
+
+```bash
+python -m build                          # dist/*.whl and dist/*.tar.gz
+python -m twine check dist/*             # validates metadata and the README rendering
+python -m twine upload --repository testpypi dist/*   # rehearse on TestPyPI first
+python -m twine upload dist/*            # real index; needs __token__ + API token
+uv publish                               # the uv equivalent, reads the same env var
+```
+
+Use an API token in `TWINE_USERNAME=__token__` / `TWINE_PASSWORD`, scoped per project, stored as a CI secret. A committed `.pypirc` with a live token is a credential leak, and PyPI tokens cannot be scoped down after the fact — revoke and reissue.
+
+For a private index, `--index-url` (primary) and `--extra-index-url` (additional) are environment-overridable through `PIP_INDEX_URL` and `PIP_EXTRA_INDEX_URL`. `--extra-index-url` has a known dependency-confusion exposure: a package of the same name on the public index can win. Prefer a single index that proxies upstream, and pin hashes (`--require-hashes` with a fully pinned requirements file) for anything that matters.
+
+Version constraints worth having an opinion about: `~=1.4.2` allows `1.4.x` only, `>=1.4,<2` allows any 1.x, `==1.4.2` is for an application lockfile and never for a library. Libraries declare lower bounds and let the application pin; applications pin exactly, in the lockfile, and nowhere else.
+
+## Data and numerics
+
+Floats are binary fractions and the surprises are structural, not mysterious. `0.1 + 0.2 == 0.3` is `False` because none of the three is representable; `round(2.675, 2)` is `2.67` because 2.675 is stored slightly below it; `sum([0.1] * 10) == 1.0` is `False`. Compare with `math.isclose(a, b, rel_tol=1e-9)` and never with `==`.
+
+Money gets `decimal.Decimal` built from a string, or integer minor units. Building it from a float reintroduces the error you were avoiding:
+
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+PAISE = Decimal("0.01")
+unit = Decimal("249.99")                  # from str, never Decimal(249.99)
+qty = 3
+total = (unit * qty).quantize(PAISE, rounding=ROUND_HALF_UP)   # Decimal('749.97')
+
+# integer minor units, the other defensible choice
+unit_paise = 24999
+total_paise = unit_paise * qty            # 74997; format at the edge only
+```
+
+`Decimal` defaults to `ROUND_HALF_EVEN`, which is correct for statistics and wrong for invoices that a customer will re-add by hand — set the rounding explicitly at the boundary rather than relying on the context default. `float` in a database column named `amount` is a defect you will find in the reconciliation report, not in the code review.
+
+NumPy's scalar types are not the builtins and the difference shows up in `isinstance` and in equality. `isinstance(np.int64(1), int)` is `False` on 64-bit Linux, so a `json.dumps` of a dict containing one raises `TypeError: Object of type int64 is not JSON serializable`; convert with `.item()` or `int(...)`. `np.float32(0.1) == 0.1` is `False` because 32 bits cannot hold the same value as 64. `np.nan != np.nan` is `True` by IEEE 754, so `nan in [np.nan]` is `False` and `array == np.nan` is all-`False`; use `np.isnan` or `np.isclose(..., equal_nan=True)`.
+
+Time is the other place correctness quietly leaves. `datetime.now()` is naive and means "whatever the box thinks local time is". `datetime.now(timezone.utc)` is aware. Comparing the two raises `TypeError: can't compare offset-naive and offset-aware datetimes`, and serialising a naive datetime with `.isoformat()` produces a string that a consumer in another zone will misread by hours.
+
+```python
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+stamp = datetime.now(timezone.utc)                      # store this
+local = stamp.astimezone(ZoneInfo("Asia/Kolkata"))      # render this
+assert local.utcoffset() == timedelta(hours=5, minutes=30)
+parsed = datetime.fromisoformat("2026-12-22T09:15:00+05:30")   # 3.11+ accepts Z too
+```
+
+Store UTC, convert at the edges, and put the zone in the database column name if the column is local. Day arithmetic across a DST boundary is not `timedelta(days=1)`: use `dateutil.relativedelta` or the zone's own rules, and remember that a local time can be ambiguous or nonexistent (`fold=1` disambiguates).
+
+For tabular work, pandas and polars fail differently and the difference is worth knowing. pandas infers `object` dtype for mixed strings, silently upcasts integers to floats when a `NaN` appears, and aligns on index during assignment, so `df[mask]["col"] = 1` writes to a temporary and does nothing — that is the `SettingWithCopyWarning`, and the fix is `.loc[mask, "col"] = 1`. polars is strict: a schema mismatch raises, there is no index, and `null` is distinct from `NaN`. Either way, pass `dtype=`/`schema=` on read so a column of ZIP codes or account numbers does not lose its leading zeros to integer inference.
+
+## Async in production
+
+One `asyncio.run()` per process. Calling it inside a running loop raises `RuntimeError: asyncio.run() cannot be called from a running event loop`, which is the standard Jupyter and pytest-asyncio complaint; the answer is to `await` the coroutine, not to install `nest_asyncio`.
+
+Structure beats `gather` for anything with more than one failure mode. `asyncio.TaskGroup` (3.11+) cancels its siblings when one task raises and re-raises as an `ExceptionGroup`; `asyncio.gather(..., return_exceptions=True)` collects everything and makes you sort the results yourself. Both are legitimate; the first is what you want for "all of these must succeed", the second for "report which of these failed".
+
+```python
+import asyncio, logging
+
+log = logging.getLogger("worker")
+
+async def fetch(client, url: str, sem: asyncio.Semaphore) -> str:
+    async with sem:
+        async with asyncio.timeout(10):        # 3.11+
+            resp = await client.get(url)
+            resp.raise_for_status()
+            return resp.text
+
+async def main(urls: list[str]) -> None:
+    sem = asyncio.Semaphore(8)                 # bounded concurrency, not unbounded fan-out
+    async with httpx.AsyncClient() as client:
+        async with asyncio.TaskGroup() as tg:
+            tasks = [tg.create_task(fetch(client, u, sem)) for u in urls]
+    log.info("fetched %d", len(tasks))
+```
+
+Every network call needs a timeout, and `asyncio.timeout` around the await is the only form that also covers a slow DNS lookup and a server that accepts the connection then says nothing. A client-level `timeout=` covers the socket read; the two are complementary, not alternatives.
+
+Cancellation is not an exception you may swallow. `asyncio.CancelledError` inherits from `BaseException` precisely so `except Exception` does not eat it, and a `try/except` that catches it and returns normally leaves the task in a state the loop did not expect. Wrap only the cleanup you must run, and re-raise. `asyncio.shield(coro)` protects a critical section from a cancellation that is already in flight — a database commit, a file rename.
+
+Graceful shutdown is a signal handler, a cancel, and an await:
+
+```python
+async def serve() -> None:
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        loop.add_signal_handler(sig, stop.set)      # POSIX only; Windows needs signal.signal
+    worker = asyncio.create_task(consume())
+    await stop.wait()
+    worker.cancel()
+    with contextlib.suppress(asyncio.CancelledError):
+        await worker
+```
+
+Sizing: the default thread executor behind `asyncio.to_thread` has `min(32, os.cpu_count() + 4)` workers, and a database pool smaller than your concurrency starves tasks invisibly — they wait for a connection with no timeout and the service looks hung. Set `pool_size >= concurrency`, give connection acquisition its own timeout, and monitor pool wait time rather than average latency, which hides it.
+
+Detecting a blocking call inside a coroutine is a one-flag change: `asyncio.run(main(), debug=True)` turns on slow-callback warnings, and `loop.slow_callback_duration = 0.05` lowers the threshold so a 60 ms `requests.get` shows up with its source line. `PYTHONASYNCIODEBUG=1` does the same for a process you cannot edit. uvloop is a drop-in faster loop on Linux and macOS; it changes timing, so benchmark rather than assuming, and skip it where you depend on the stdlib loop's exact scheduling.
+
+## Cross-version compatibility
+
+Supporting more than one interpreter is a constraint on syntax and on the standard library, and the two are tracked differently. `requires-python` in `pyproject.toml` is the machine-readable statement; the `python_requires` metadata it generates is what pip enforces, so a wheel that claims 3.9 must actually import on 3.9.
+
+The features that force a floor, in the order they usually bite: `match` statements and `X | Y` in annotations at runtime (3.10), `ExceptionGroup` and `except*` plus `asyncio.TaskGroup` and `tomllib` (3.11), PEP 695 `type` aliases and generic syntax (3.12), `Path.walk` (3.12), `itertools.batched` (3.12), the removal of the last distutils remnants (3.12). `from __future__ import annotations` makes `X | Y` safe in annotations on 3.7+, but not in `isinstance()` calls or in a `TypeAlias` assignment evaluated at runtime — those still need `typing.Union`.
+
+```python
+import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:                       # imported by the checker, never at runtime
+    from mypkg.protocols import Sink
+
+if sys.version_info >= (3, 12):
+    from itertools import batched
+else:
+    def batched(it, n):
+        it = iter(it)
+        while chunk := tuple(__import__("itertools").islice(it, n)):
+            yield chunk
+```
+
+A matrix in CI is the only way to keep the claim true. Run the suite on the oldest and newest supported minor versions at minimum, plus one free-threaded build if you claim to support it. `tox` and `nox` generate that matrix locally; `uv` can do it with `uv run --python 3.9 pytest` per version, and `cibuildwheel` does it for compiled extensions. Add `-W error::DeprecationWarning` on the newest version so a deprecation becomes a failure while the fix is cheap, and read `What's New` for the version you are about to adopt before adopting it rather than after.
+
 ## Primary sources and version checks
 
-The release statements and core language/runtime semantics above were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported interpreter matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee or security behaviour, check the exact version in use and record it in the review. If an official source moves, find its current canonical replacement rather than substituting a third-party summary.
+The release statements and core language/runtime semantics above were checked against the official sources below on 2026-12-21. Third-party tool recommendations are workflow choices, not normative language requirements; confirm their current CLI options and supported interpreter matrix against the versions pinned by the project. Before relying on a version-sensitive command, API, compiler flag, runtime guarantee or security behaviour, check the exact version in use and record it in the review. If an official source moves, find its current canonical replacement rather than substituting a third-party summary. Two entries below are normative rather than descriptive: the PEP for any behaviour change, and the packaging guide for anything that affects what ends up in a wheel. Cite the PEP number in a review comment instead of a blog post.
 
 - [Python documentation](https://docs.python.org/3/)
 - [What's New in Python (per-release change log)](https://docs.python.org/3/whatsnew/index.html)

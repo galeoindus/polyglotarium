@@ -430,6 +430,8 @@ The three tells. `NoSuchElementException` with `None.get` or `head of empty list
 | `Scala signature ... contains version numbers that do not match` / `bad constant pool index` | Binary incompatibility between Scala minors, or a stale incremental cache | `sbt clean compile`; align `scalaVersion` |
 | `ExceptionInInitializerError` with a `Caused by` | An `object` or `lazy val` failed during initialisation, or two depend on each other | Break the cycle; make the dependency a constructor parameter |
 | `java.lang.StackOverflowError` in a recursive function | The recursion is not in tail position, so `@tailrec` never applied | Rewrite as a loop or accumulate; verify with `@tailrec` |
+| `type mismatch; found: X, required: Y` after adding `given` | Two instances in scope, or the inferred type widened at an earlier step | Annotate the intermediate `val`; pass the instance explicitly with `using` |
+| `java.lang.NoClassDefFoundError: scala/...` at runtime only | A dependency compiled against a different Scala binary version, or a `Provided` scope missing at run time | `sbt evicted`; check the artifact suffix (`_2.13` vs `_3`) |
 | `sbt: <name> is not a valid command` | A plugin command never added to `project/plugins.sbt` | Add the plugin, reload, rerun |
 
 ## Performance
@@ -471,6 +473,34 @@ jobs:
       - run: sbt evicted
 ```
 
+A property test is where MUnit alone runs out: it states the invariant and lets the framework find the counterexample.
+
+```scala
+import org.scalacheck.Prop.forAll
+import org.scalacheck.Gen
+
+class MoneyProps extends munit.ScalaCheckSuite:
+  override def scalaCheckTestParameters =
+    super.scalaCheckTestParameters.withMinSuccessfulTests(500)
+
+  property("addition is commutative within one currency") {
+    forAll(Gen.posNum[Long], Gen.posNum[Long]) { (a, b) =>
+      assertEquals(
+        Money(a, Currency.INR) + Money(b, Currency.INR),
+        Money(b, Currency.INR) + Money(a, Currency.INR)
+      )
+    }
+  }
+
+  property("mismatched currencies always fail") {
+    forAll(Gen.posNum[Long]) { a =>
+      assert((Money(a, Currency.INR) + Money(a, Currency.USD)).isLeft)
+    }
+  }
+```
+
+`munit.ScalaCheckSuite` pulls in ScalaCheck through `munit-scalacheck`, and the shrinking is what makes the failure useful: it reports the smallest `(a, b)` that breaks the law, not the first random one. Write the property for the laws you actually rely on — commutativity, round-trip of encode/decode, idempotence of a normaliser — because those are the assertions a fixture-based suite never makes.
+
 Add, in proportion to risk: `sbt +test` to run the whole `crossScalaVersions` matrix (this is the only reliable check that a cross-built library actually compiles on both), `sbt dependencyCheck` or a dependency scanner for CVEs, and a coverage gate if the team has agreed on one. Keep `Test/compile` separate from `test` in the log so a compile failure is distinguishable from a test failure.
 
 ## Where it hurts at scale
@@ -491,6 +521,197 @@ Add, in proportion to risk: `sbt +test` to run the whole `crossScalaVersions` ma
 - **Predictable randomness for tokens.** `scala.util.Random` is a seeded PRNG. Fix: `java.security.SecureRandom`.
 - **Default or committed Play secrets.** `play.http.secret.key` from dev config, or `application.secret` in the repo, forges session cookies and signed tokens. Fix: inject from the environment or a secrets manager per environment, and fail startup when absent.
 - **Trust-all TLS.** A custom `TrustManager` or `HostnameVerifier` that accepts anything removes the only protection against interception. Fix: remove it; pin only with a rotation plan.
+
+## Collections and data pipelines
+
+The collection library is where most Scala code lives, and where most of the accidental cost lives. The one fact to hold onto: **the default collections are strict**. `map`, `filter` and `+` build a new collection immediately, so a five-step chain allocates five collections. `.view` or `.iterator` makes the chain lazy; the first is for collections you index afterwards, the second for streams you consume once.
+
+Choosing the type:
+
+| Type | Use when | Cost to know |
+|---|---|---|
+| `List` | head/tail recursion, prepend-heavy building | O(n) indexing and `length`; `list(n)` is O(n) |
+| `Vector` | random access, large immutable sequences | effectively constant-time index, higher constant factor than `Array` |
+| `ArraySeq` / `Array` | numeric or byte work | `Array` is mutable and `==` compares identity, not contents |
+| `Map` / `Set` | membership and keyed lookup | immutable `Map` with more than 4 entries is a hash trie; small ones are specialised |
+| `LazyList` | infinite or expensive-to-generate sequences | memoises evaluated elements, which is a leak if you retain the head |
+| `Queue` | FIFO in a pure pipeline | `enqueue`/`dequeue`, amortised constant time |
+
+The pipeline operations that replace loops people write by hand:
+
+```scala
+final case class Txn(id: Long, acct: String, minor: Long, currency: String)
+
+val txns: List[Txn] = load()
+
+// one pass, one map: total per account, and the count, without groupBy + mapValues
+val totals: Map[String, Long] =
+  txns.groupMapReduce(_.acct)(_.minor)(_ + _)
+
+// partition instead of two filters (one traversal, two results)
+val (big, small) = txns.partition(_.minor > 1_000_00)
+
+// collect is filter + map in one step, and total on the defined cases
+val inr: List[Long] = txns.collect { case t if t.currency == "INR" => t.minor }
+
+// iterator keeps intermediates out of memory
+val topAccts: List[String] =
+  txns.iterator
+    .filter(_.minor > 0)
+    .map(_.acct)
+    .distinct
+    .take(10)
+    .toList
+
+// groupBy on a huge collection materialises every group; count first
+println(s"${totals.size} accounts, ${big.size} large txns, ${inr.size} INR, $topAccts")
+```
+
+Three traps in that snippet's neighbourhood. `groupBy(...).mapValues(...)` in 2.13 returns a *view* over the original map — the values are recomputed on every access, and the intermediate is not garbage-collected until the view is. Use `groupMap`/`groupMapReduce`, or call `.view.mapValues(...).toMap`. `toMap` on a collection with duplicate keys silently keeps the last one, so a `groupBy(...).map { case (k, v) => k -> v.size }.toMap` is safe while `xs.map(x => x.id -> x).toMap` on non-unique ids is data loss. And `sortBy` needs an `Ordering`, which for a tuple of `Option` values sorts `None` first — usually not what a report wants.
+
+Ordering is a type class, so a custom one is a `given` rather than a comparator:
+
+```scala
+given Ordering[Txn] = Ordering.by(t => (t.minor, t.id)).reverse
+val newestFirst = txns.sorted
+```
+
+For Spark and Flink, the same idioms are the wrong ones: the collection API is local and a `groupBy` over a distributed dataset is a shuffle. There, `reduceByKey`/`groupByKey` (Spark) or `keyBy`/`window` (Flink) are the vocabulary, and a `collect()` on a large dataset is an out-of-memory waiting to happen. The Scala you write is the same language; the cost model is not.
+
+## Effect systems in practice
+
+`Future` is a fine concurrency primitive and a poor effect system: it starts eagerly, has no cancellation, no resource safety, and no way to describe a program without running it. Cats Effect (`IO`) and ZIO fix exactly those four things, and choosing one is an organisation-level decision because the type spreads through every signature.
+
+The model in one paragraph: an `IO[A]`/`ZIO[R, E, A]` is a *description* of a program. Nothing happens until the runtime interprets it at `unsafeRunSync`/`IOApp`/`ZIOAppDefault`. Composition is `flatMap`, so the whole program is a value you can retry, timeout, race, or run with a different configuration without touching the code. Fibers are the unit of concurrency — millions per JVM, scheduled onto a small pool sized to the CPU count, with automatic yielding at effect boundaries.
+
+```scala
+import cats.effect.{IO, IOApp, Resource}
+import cats.effect.implicits.*        // adds parTraverseN to any collection
+import cats.effect.std.Semaphore
+import scala.concurrent.duration.*
+
+object Fetch extends IOApp.Simple:
+  // Resource: acquire and release are paired, including on cancellation
+  def client: Resource[IO, org.http4s.Client[IO]] =
+    org.http4s.ember.client.EmberClientBuilder.default[IO].build
+
+  def one(c: org.http4s.Client[IO], sem: Semaphore[IO], url: String): IO[String] =
+    sem.permit.use { _ =>                       // bound concurrency at the permit
+      c.expect[String](url).timeout(3.seconds)  // timeout is a combinator, not a thread
+    }
+
+  def run: IO[Unit] =
+    client.use { c =>
+      for
+        sem  <- Semaphore[IO](16)
+        urls  = (1 to 200).map(i => s"https://example.com/item/$i").toList
+        body <- urls.parTraverseN(8)(one(c, sem, _))   // bounded fan-out
+        _    <- IO.println(s"fetched ${body.size} bodies")
+      yield ()
+    }
+```
+
+What that snippet demonstrates, and why each piece exists:
+
+- `Resource` replaces `try/finally` and survives cancellation. A client built without it leaks connections when a fiber is cancelled mid-request, and you find out at the file-descriptor limit.
+- `Semaphore` and `parTraverseN` both bound concurrency; using both is belt and braces, and either alone is correct. What is *not* correct is `parTraverse` over 10,000 items against a service with a 100-connection limit.
+- `.timeout` cancels the fiber, which is why it works on any effect and not only on network calls.
+- `IOApp.Simple` installs the runtime, handles SIGTERM, and gives you a fiber dump on shutdown.
+
+The ZIO equivalent is the same shape with different names: `ZIO.acquireRelease`, `Ref`, `Queue`, `Semaphore`, `foreachPar` with `.withParallelism(n)`, and `ZIOAppDefault`. ZIO's distinguishing feature is the environment type `R`: dependencies are declared in the effect type and provided at the edge (`ZLayer`), which is dependency injection checked by the compiler. Cats Effect does the same job with constructor parameters and `Resource`, which is less magic and more boilerplate.
+
+Where teams get hurt:
+
+- **Two effect types in one codebase.** `Future` returning code wrapped in `IO.fromFuture` at every call site is the worst of both worlds. Convert at the boundary once, then stay in one system.
+- **`unsafeRunSync()` in library code.** It belongs in `main` and in tests, nowhere else; anywhere else it blocks a fiber's thread and defeats cancellation.
+- **Unbounded `parTraverse`.** The single most common production incident in effect-system codebases: 50,000 concurrent requests because the combinator is convenient.
+- **Retries without jitter and without a bound.** `retryN(10)` against a dependency that is down turns a brownout into an outage. Use a bounded schedule with exponential backoff and jitter, and make the operation idempotent first.
+- **`Ref` for state that must be consistent with a side effect.** `Ref.modify` is atomic, but a `Ref` plus a database write is not a transaction; the ordering has to be designed.
+
+## Interop with Java
+
+Scala runs on the JVM and calls Java directly, which is the main reason it won its niche. The friction points are small in number and each has one correct answer.
+
+**Collections.** Since 2.13, `scala.jdk.CollectionConverters` replaces the old `JavaConverters`/`JavaConversions`. `.asScala` and `.asJava` are views — they wrap, they do not copy — so a mutation through the Java side is visible on the Scala side.
+
+```scala
+import scala.jdk.CollectionConverters.*
+
+val jlist: java.util.List[String] = List("a", "b").asJava      // wrapper, not a copy
+val back: List[String] = jlist.asScala.toList                   // toList forces a copy
+val jmap: java.util.Map[String, Int] = Map("a" -> 1).asJava
+```
+
+`JavaConverters` and `JavaConversions` are deprecated and gone in Scala 3; a `value asJava is not a member of` error is almost always a stale import of one of them.
+
+**`null`.** Java returns it everywhere and Scala's types do not mention it. Wrap at the boundary, once: `Option(javaThing.maybeValue())`, and `Option(javaThing.getItems).map(_.asScala.toList).getOrElse(Nil)` for collections, because Java returns `null` rather than an empty collection in more APIs than you would expect.
+
+**Varargs and SAMs.** Scala passes a sequence to a Java vararg with `: _*` (Scala 2) or `*` (Scala 3): `String.format("%s", args*)`. A Java functional interface accepts a Scala lambda directly (SAM conversion), and a Scala lambda does *not* convert to a Java interface that has more than one abstract method — which is what `does not conform to ... multiple non-overriding abstract methods` means.
+
+**Checked exceptions.** Scala has none, so a Java method declaring `throws IOException` is called without a `try`. That is convenient and it means the checked-ness disappears from the type; if you are publishing a Scala API to Java callers, annotate with `@throws[IOException]` so the Java side compiles.
+
+**Java serialization.** Do not use it, on either side. It is the standard deserialisation RCE vector, it breaks whenever a class changes, and it is what `ObjectInputStream` gives you. JSON with an explicit schema, or a binary format with a schema (Protobuf, Avro), is the answer in both languages.
+
+**Packaging.** A fat jar assembled with `sbt-assembly` must handle `META-INF/services` files, which multiple jars provide and a naive merge overwrites: use `assembly / assemblyMergeStrategy` with `MergeStrategy.concat` for `META-INF/services/*`, and `discard` for signature files (`*.SF`, `*.DSA`), or the jar fails with `Invalid signature file digest`. If the target platform is Java 9+, be aware that the module system and sbt's classpath model are not friends; most projects stay on the classpath and that is fine.
+
+## Metaprogramming and derivation
+
+Scala 3's metaprogramming is three features with three different costs, and knowing which one you are using matters.
+
+**`inline`** is the cheap one: a method marked `inline` is expanded at the call site, so constants fold and a `transparent inline` can return a more precise type than its declared one.
+
+```scala
+inline def assertPositive(inline n: Int): Int =
+  inline if n > 0 then n else scala.compiletime.error("must be positive")
+
+val ok = assertPositive(5)        // compiles
+// val bad = assertPositive(-1)   // compile error: must be positive
+```
+
+`scala.compiletime.error` fires during compilation, so the check costs nothing at runtime. `constValue`, `summonInline` and `constValueTuple` are the other members of this family, and they are how a `Tuple` can be summed without reflection.
+
+**`derives`** is type-class derivation through `scala.deriving.Mirror`, which the compiler synthesises for case classes, enums and sealed traits. This is why `derives` works for `Eq`, `Show`, `Encoder`, `Decoder` and `Codec` but not for arbitrary type classes — the type class needs a `derived` given that consumes a `Mirror`.
+
+What that looks like at the call site is one line, because the library already wrote the `Mirror` walk:
+
+```scala
+import io.circe.Codec
+
+// circe's given Codec.AsObject is inline and Mirror-based; this is the whole definition
+final case class Payment(id: Long, minor: Long, currency: String) derives Codec.AsObject
+```
+
+Reading the labels yourself is the small, safe piece of `Mirror` work that application code does need:
+
+```scala
+import scala.compiletime.constValueTuple
+import scala.deriving.Mirror
+
+inline def labelsOf[A](using m: Mirror.ProductOf[A]): String =
+  constValueTuple[m.MirroredElemLabels].toString     // "(id,minor,currency)" at compile time
+
+@main def show(): Unit = println(labelsOf[Payment])
+```
+
+That is honest about the difficulty: a full hand-written derivation recurses through `Mirror` with `summonInline` and `summonAll`, handles sums and products separately, and gets the `Tuple` type-level mapping right — which is why libraries (circe, Magnolia, Iron, jsoniter-scala) own that code and why `derives` in application code almost always means `derives Codec, Eq, Show` from a library rather than a home-grown walk.
+
+**Macros** (quotes and splices: `'{ ... }` and `${ ... }`) are the expensive one: they run in the compiler, they need `-Xcheck-macros` in development to catch a malformed tree at expansion time rather than at use, and a macro's error messages are notoriously unhelpful. Rules: a macro should be the last resort after `inline`, `given` and a code generator; it must be in a separate compilation unit from its use; and it should be tested with `scala.compiletime.testing.typeCheckErrors` so the failure message is asserted too.
+
+The practical guidance: use `inline` freely, use `derives` when a library provides it, and treat writing a macro as a project of its own with an owner. The Scala 2 equivalent (`blackbox`/`whitebox` macros, `scala.reflect`) does not carry over — a codebase migrating to Scala 3 keeps its macros on 2.13 or rewrites them.
+
+## Style and conventions
+
+- **Annotate public signatures.** An inferred return type on a public method leaks the implementation, changes the binary signature when the body changes, and makes the API harder to read in the IDE. Locals stay inferred.
+- **`final case class`, `sealed trait` or `enum`.** `final` on a case class is not needed for correctness but documents that it is not a base class; `sealed` is what makes `match` exhaustiveness work.
+- **One dialect per module.** Scala 3 `enum`/`given`/`extension` and Scala 2 `implicit`/`implicit class` in the same file is a maintenance trap even where it compiles. If a module is 2.13 for Spark, write 2.13 throughout.
+- **Braces or indentation, but pick per project.** Scala 3 allows both, and `-no-indent` forces braces. Mixed style in one file is worse than either.
+- **100 columns, `scalafmt` defaults otherwise.** A `.scalafmt.conf` with `version` pinned is the whole configuration most projects need; an unpinned version means CI and a laptop format differently.
+- **No `return`, no `var` outside a `while` loop, no `null` in Scala code.** Each has one legitimate use and a hundred illegitimate ones.
+- **`Option` at the edge of every Java call**, not in the middle of a domain model that has a better type for absence (`enum` with an explicit `Unknown` case is often more honest than `Option`).
+- **Effect types in signatures, not `Future` plus `Await`.** If the codebase is on Cats Effect or ZIO, `Await.result` in production code is a defect.
+- **Test names are sentences**, `test("rejects a negative amount")`, and a test per behaviour rather than per method. MUnit's `assertEquals` with `clues(...)` gives a diff that names the field.
+- **`sbt-tpolecat` or an explicit `scalacOptions` block, not neither.** The compiler's warnings are the linter; a project with no `-Werror` and no `-Wunused` is a project where dead imports and unused parameters accumulate silently.
+- **Documentation comments on public API only.** `/** ... */` with a one-line summary, `@param` where the meaning is not obvious, and a runnable example for anything with a non-trivial contract.
 
 ## Review checklist
 

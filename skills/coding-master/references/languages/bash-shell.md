@@ -197,6 +197,46 @@ For a file whose lines may contain anything, `mapfile -t lines < "$file"` is fas
 
 **Write output with `printf`, not `echo`.** `echo` interprets `-n`, `-e` and backslashes differently across shells and builds, and it mangles any value beginning with `-`. `printf '%s\n' "$x"` is exact everywhere, and `printf '%q'` shell-quotes a value for reuse.
 
+**Arrays, `$@`, and the two characters that decide everything.** `"$@"` expands to the positional parameters as separate words, each preserved exactly; `"$*"` joins them with the first character of `IFS`; unquoted `$@` re-splits every argument on whitespace and globs it. A wrapper script that writes `$@` instead of `"$@"` silently mangles every filename with a space in it, and one that writes `"$*"` turns three arguments into one.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# forward every argument untouched, including empty ones
+exec real-tool --flag "$@"
+```
+
+Arrays repay the small amount of syntax. `arr=(a b c)`, `arr+=(d)` appends, `"${arr[@]}"` is every element as a word, `"${arr[@]:1:2}"` is a slice, `${#arr[@]}` is the count, `${!arr[@]}` is the index list. Associative arrays (`declare -A`, bash 4) iterate in an unspecified order, so sort the keys before printing them if the output is compared. Deleting an element leaves the index gap — `${arr[@]}` skips it, `${#arr[@]}` counts what is left, and `${!arr[@]}` shows the surviving indices.
+
+**`IFS` splits, and it is a global.** Changing it affects every subsequent `read` and `for` in the shell. Split inside the command that needs it rather than around it:
+
+```bash
+IFS=, read -ra fields <<< "$line"      # no subshell, IFS scoped to this command
+printf '%s\n' "${fields[1]}"
+```
+
+`<<<` is a herestring, so no pipe and no subshell — which is why `fields` survives. The same trick with a pipe (`printf ... | { IFS=, read -ra fields; }`) loses the array with the subshell unless `shopt -s lastpipe` is on and job control is off.
+
+**Globs are expanded by the shell, before the command runs.** `*.log` in an argument position is replaced by the matching filenames, sorted by locale; that is why `for f in ./*.log` is correct and `for f in $(ls *.log)` is not. `globstar` makes `**` recursive, `dotglob` includes dotfiles, `extglob` enables `+(a|b)` inside `[[ ]]` and `case`.
+
+**`printf` is the output primitive.** `printf -v var '%s' "$x"` assigns without a fork, `printf '%(%Y-%m-%d)T' -1` formats the current time without calling `date` (bash 4.2), `printf '%q'` shell-quotes a value so it can be re-read by a shell, and `${var@Q}` does the same inside an expansion.
+
+```bash
+v=$'a b\tc'
+printf '%q\n' "$v"        # $'a b\tc'
+echo "${v@Q}"             # $'a b\tc'
+printf -v stamp '%(%Y-%m-%dT%H:%M:%S)T' -1
+```
+
+**Arithmetic has a trap at the front door.** `$(( ... ))` treats a leading zero as octal, so `$((08))` fails with `08: value too great for base (error token is "08")` — exactly the shape of a date field like `2024-08-09` split on `-`. Force base ten with `10#`:
+
+```bash
+month=08
+echo $(( 10#$month + 1 ))     # 9; plain $((month)) is a syntax error
+```
+
+Integer only, 64-bit signed, and division truncates toward zero. Anything with a decimal point is `awk` or `bc`, or a different language.
+
 ## errexit and error handling
 
 `set -e` does not mean "exit on any error". It means "exit when a command fails, except in the places the shell deliberately ignores failure", and the list of exceptions is longer than most people expect. Per the bash manual, the shell does not exit if the failing command is part of the command list following `while` or `until`, part of the test in `if` or `elif`, part of an `&&` or `||` list except the final command, any command in a pipeline but the last, or a command whose status is inverted with `!`.
@@ -250,6 +290,59 @@ Note that this trap prints and continues by default — it does not exit. `set -
 
 `set -e` also does not propagate into command substitutions in bash before 4.4 unless `shopt -s inherit_errexit` is set, so `x=$(false; echo hi)` succeeds quietly in older bash. If you depend on that, set the option and test on the oldest bash you support.
 
+**The exception nobody expects: a function called in a condition ignores `errexit` entirely.** It is not just the failing command that is exempt — the whole body of the function runs with `set -e` disabled while it is being tested by `if`, `while`, `until`, `&&` or `||`. Verified on bash 5.2:
+
+```bash
+set -e
+f() { false; echo "still inside f"; }
+if f; then echo "condition true"; fi
+# output: still inside f
+#         condition true
+```
+
+`false` inside `f` did not stop anything, and `f` returned the status of its last command, so the condition was true. This is documented behaviour and it is the reason a `check_*` function that returns early is more reliable than one that relies on `set -e`:
+
+```bash
+# fragile: the caller's set -e cannot help, and the body keeps going after a failure
+check_env() { [[ -n ${DB_URL:-} ]] && [[ -n ${API_KEY:-} ]]; }
+
+# honest: fail loudly inside, and say which variable is missing
+check_env() {
+  local v
+  for v in DB_URL API_KEY; do
+    [[ -n ${!v:-} ]] || { printf '%s is not set\n' "$v" >&2; return 1; }
+  done
+}
+```
+
+**Subshells and command substitution.** `( ... )` inherits `set -e`; `$( ... )` does not, unless `shopt -s inherit_errexit` (bash 4.4) is on. Without it, `x=$(false; echo hi)` succeeds and `x` is `hi`. Set the option at the top of any script whose command substitutions do more than one thing, and test on the oldest bash you support.
+
+**Lists change the meaning of a failure.** `set -e` does not exit when the failing command is part of an `&&` or `||` list other than the last one — verified: `false && true` and `false || true` both continue. That is what makes `cmd || true` a deliberate way to ignore a status, and why `if ! cmd; then die; fi` is clearer than relying on `set -e` to catch it.
+
+**A `local` assignment masks the status.** `local x=$(cmd)` returns the status of `local`, not of `cmd`, so a failure inside the substitution disappears — and under `set -e` the script keeps going. Declare and assign separately, which ShellCheck reports as SC2155:
+
+```bash
+local x
+x=$(cmd) || return 1
+```
+
+**`ERR` traps and `set -e` are two mechanisms, and only one exits.** `trap ... ERR` runs on the same failures that `set -e` acts on, but the trap itself does not exit — `set -e` does. With `set -E` the trap is inherited by functions, subshells and command substitutions, which is what makes it fire at the point of failure rather than at the top level. If you want the trap to be the whole error handler, exit from inside it explicitly:
+
+```bash
+set -Eeuo pipefail
+on_err() {
+  local rc=$?
+  printf 'FAILED rc=%d at %s:%d in %s: %s\n' \
+    "$rc" "${BASH_SOURCE[0]}" "${BASH_LINENO[0]}" "${FUNCNAME[1]:-main}" "$BASH_COMMAND" >&2
+  exit "$rc"
+}
+trap on_err ERR
+```
+
+`$BASH_COMMAND` is the text of the command that failed and `${FUNCNAME[1]}` is the function that was running — both more useful than `$LINENO` alone. One caveat: inside `bash -c`, `BASH_SOURCE` is unset, so under `set -u` the handler itself dies; use `${BASH_SOURCE[0]:-}`.
+
+**Pipelines.** `pipefail` makes a pipeline fail if any stage fails, which is right almost always — but it also means `cmd | head` fails when `head` exits early and `cmd` gets `SIGPIPE`. That is the one case where the non-zero status is expected, so handle it explicitly rather than dropping `pipefail`.
+
 ## Portability: bash, sh, dash
 
 The question is never "does this run in bash" but "which shell will actually execute this". A script with `#!/bin/sh` on Debian runs under `dash`; the same file on Alpine runs under BusyBox `ash`; on macOS it runs under bash 3.2 in POSIX mode. All three will reject different things.
@@ -286,6 +379,57 @@ fi
 - Never rely on `sh` being bash, and never "fix" a `sh` script by adding bash syntax — the error appears only on the machines whose `/bin/sh` is not bash, which is most of them. Check with `readlink -f /bin/sh`.
 - `#!/bin/bash` is wrong on systems where bash lives at `/usr/local/bin/bash` (BSD) — `#!/usr/bin/env bash` is the portable form, at the cost of trusting `PATH`. For a privileged script, prefer the absolute path and verify it.
 - `echo` is not portable in its handling of `-e` and backslashes; `printf` is. `test`/`[` differs on some edge cases; `[[` does not exist outside bash/ksh/zsh.
+
+## Signals, traps and process control
+
+A shell script is a process supervisor whether or not it meant to be. The signals that matter: `SIGTERM` (asked to stop), `SIGINT` (Ctrl-C), `SIGHUP` (terminal closed), `SIGQUIT`, `SIGKILL` (cannot be caught), `SIGPIPE` (a reader went away), `SIGCHLD` (a child finished). `SIGKILL` and `SIGSTOP` are the two you cannot trap, which is why cleanup must be idempotent: the machine can always be killed between your check and your write.
+
+Traps run *between* commands, not during them. If the script is in the middle of a foreground `sleep 60` when `SIGTERM` arrives, the shell runs the handler once the foreground command returns — and the child usually receives the same signal from the terminal at the same time, because it is in the same process group.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+declare -a workers=()
+stop() {
+  printf 'terminating %d worker(s)\n' "${#workers[@]}" >&2
+  if (( ${#workers[@]} )); then
+    kill -TERM -- "${workers[@]}" 2>/dev/null || true
+    wait || true            # collect them; their non-zero status is expected
+  fi
+  exit 143                  # 128 + 15, the conventional TERM status
+}
+trap stop TERM INT
+
+for f in ./*.in; do
+  worker "$f" &
+  workers+=("$!")
+done
+wait
+```
+
+Four details in twelve lines. `kill -TERM -- "${workers[@]}"` signals each pid; `--` stops a pid being read as an option. `wait || true` is required under `set -e`, because a worker killed by a signal exits non-zero and the trap would otherwise abort before finishing. `exit 143` propagates the signal as a status, so a parent script or a supervisor sees a termination rather than a success. And `trap` replaces any earlier handler for the same signal, so set it once, near the top.
+
+**Ignored signals are inherited across `exec`.** `trap '' TERM` is not the same as `trap - TERM`: the empty handler means "ignore", the ignore survives into every child the shell starts, and the child cannot be stopped politely either. In a container that manifests as a pod that takes the full grace period and then gets `SIGKILL`. Use `trap - TERM` to restore the default.
+
+**Subshells reset traps to default**, except the ignored ones: a `( ... )` block does not inherit your `EXIT` handler, so cleanup registered in the parent runs once, in the parent.
+
+**Be PID 1 properly.** In a container the entrypoint script is PID 1, and PID 1 has signals it did not install treated specially — a shell that does not trap `SIGTERM` can ignore it entirely, and the runtime waits out its grace period before killing the container. The fix is to not be the parent at all:
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+# ... setup, then hand the process over: same pid, signals go straight to the app
+exec "$@"
+```
+
+`exec` replaces the shell image with the command, so the app is PID 1 and receives `SIGTERM` directly. A script that runs `"$@"` and then waits is the version that needs a trap and a `wait`, and gets both wrong about half the time.
+
+**Waiting and statuses.** `wait` with no arguments waits for every child and returns 0; `wait "$pid"` waits for one and returns its status; `wait -n` (bash 4.3) returns the status of the next child to finish; `wait -n -p var` (bash 5.1) also stores that child's pid in `var`, which is how you implement a bounded worker pool without polling. `kill -0 "$pid"` tests whether a process exists without signalling it, and `jobs -p` lists the current shell's children.
+
+**Timeouts.** `timeout` from coreutils is the right tool and is not part of the shell: `timeout 10 cmd` sends `TERM` after ten seconds, `timeout -s KILL 10 cmd` sends `KILL` instead, and `timeout -s TERM -k 5 10 cmd` sends `TERM` at ten seconds and `KILL` five seconds later if it is still alive. Exit status 124 means the timeout fired, which is distinguishable from the command's own failure — verified: `timeout -s TERM -k 1 0.2 sleep 5` returns 124.
+
+**Zombies and orphans.** A child that exits stays a zombie until its parent waits for it; a script that forks in a loop without `wait` accumulates them until it exits, and the symptom is a `ps` full of `[worker] <defunct>` — a missing `wait`, not a kernel problem.
 
 ## Idioms that matter
 
@@ -414,6 +558,55 @@ retry() {
 retry 5 curl -fsSL --max-time 10 -o /dev/null https://example.com/health
 ```
 
+## Text processing with the standard toolbox
+
+Most "I need a script" problems are one filter away from being a one-liner, and the difference between a script that takes four seconds and one that takes four minutes is usually how many processes it starts per line. The toolbox, in rough order of usefulness: `awk`, `sed`, `sort`, `uniq`, `cut`, `tr`, `join`, `comm`, `xargs`, `jq`.
+
+**`awk` for anything with columns, aggregation or conditional output.** It is a complete programming language with an implicit read loop, and it replaces most `while read` loops.
+
+```bash
+# sum a column, grouped by a key (tab-separated output)
+awk -F, '{ sum[$1] += $2 } END { for (k in sum) printf "%s\t%s\n", k, sum[k] }' data.csv
+
+# print the header and any line over 500 bytes
+awk 'NR == 1 || length($0) > 500' access.log
+
+```
+
+`NR` is the line number across all files, `FNR` resets per file, `NF` is the field count, `$0` is the whole line, `OFS`/`FS` set the output and input separators. `-F,` on a CSV is wrong the moment a quoted field contains a comma — that is the point at which you use `python3 -c` with the `csv` module, not a cleverer regex.
+
+**`sed` for line edits**, with `-E` for extended regex and `-i` for in-place. The `-i` flag is the classic portability trap: GNU `sed -i` takes no argument, BSD/macOS `sed -i` requires a backup suffix (`sed -i '' ...`). Write `sed -i.bak` and delete the backup, which works on both.
+
+```bash
+sed -E 's/^(GET|POST) +([^ ]+).*/\2/' access.log     # keep the path
+tr -d '\r' < dos.txt > unix.txt                       # strip CRLF, no sed needed
+```
+
+**`sort` before `uniq` before `comm`.** `uniq` collapses only adjacent duplicates, `comm` needs both inputs sorted, and `sort -k2,2n` sorts a numeric column numerically (`9` before `10`, otherwise not).
+
+```bash
+cut -d, -f2 data.csv | sort | uniq -c | sort -rn | head
+comm -23 <(sort a.txt) <(sort b.txt)      # lines only in a.txt
+comm -13 <(sort a.txt) <(sort b.txt)      # lines only in b.txt
+sort -t, -k3,3n -k1,1 data.csv            # numeric on field 3, then field 1
+```
+
+**`jq` for JSON**, with `-r` for raw strings (no quotes), `-e` to make the exit status meaningful, and `-s` to slurp a stream into an array. `jq -e` is what turns a filter into an assertion in a CI step.
+
+```bash
+jq -r '.items[] | select(.ok) | .id' resp.json
+jq -e '.items | length > 1' resp.json > /dev/null || { echo 'too few items' >&2; exit 1; }
+jq -r '[.items[] | .id] | @csv' resp.json
+```
+
+**`xargs` to batch and parallelise**, with `-0` reading NUL-separated input (which is the only safe separator for filenames), `-n` for arguments per invocation, `-P` for parallelism, and `-r` so an empty input does not run the command once with no arguments (GNU only).
+
+```bash
+find . -name '*.log' -print0 | xargs -0 -r -n 50 -P "$(nproc)" gzip --
+```
+
+**When to leave the toolbox.** The moment you need to parse a real format — JSON with error handling, CSV with quoting, XML, a binary protocol — `python3 -c` is shorter and correct. A pipeline of four tools that mostly works on the sample file is the most expensive script to own, because it fails on the input that matters.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -505,6 +698,62 @@ One number to keep in mind: a `fork`+`exec` on Linux costs on the order of a mil
 - **`chmod 777` and world-writable directories** — any local user can replace your script or its data. Fix: `chmod 750` on scripts and directories, `600` on config and key files.
 - **`PATH` trust** — a script that calls `python3` or `tar` by bare name can be hijacked by an earlier directory on `PATH`. Fix: absolute paths in privileged scripts, and `PATH=/usr/bin:/bin` set explicitly at the top.
 - **`sudo` inside a script that reads user-controlled paths** — a symlink swap between check and use escalates to root. Fix: resolve with `realpath`, re-check ownership, and keep privileged sections minimal.
+
+## Interactive shell, startup files and options
+
+The file that configures your shell depends on how the shell was started, and the reason this matters in operations is that **scripts read neither `~/.bashrc` nor `~/.profile`**. A `PATH` entry or an exported variable that you added to `~/.bashrc` is present in your terminal and absent in cron, in systemd, in a CI step and in a container.
+
+| Invocation | Files read |
+|---|---|
+| Interactive login (ssh, `bash -l`, a TTY login) | `/etc/profile`, then the first of `~/.bash_profile`, `~/.bash_login`, `~/.profile` |
+| Interactive non-login (a new terminal tab) | `/etc/bash.bashrc` on Debian/Ubuntu, then `~/.bashrc` |
+| Non-interactive (a script, `bash -c`) | `$BASH_ENV` if it is set; otherwise nothing |
+| `sh` in POSIX mode | `/etc/profile`, and `$ENV` for interactive use |
+
+The conventional arrangement is `~/.bash_profile` sourcing `~/.bashrc`, so a login shell gets both; on Debian, `~/.profile` also sources `~/.bashrc` when the shell is interactive. If a value must exist for a script, put it in the script, in the unit file, or in the container's environment — not in a dotfile.
+
+**Options worth setting once**, in `~/.bashrc` for interactive use and explicitly in scripts that want them:
+
+```bash
+shopt -s globstar            # ** matches recursively (bash 4)
+shopt -s nullglob            # no match expands to nothing, not the pattern
+shopt -s failglob            # no match is an error instead
+shopt -s dotglob             # * includes dotfiles
+shopt -s extglob             # +(a|b), !(x) inside [[ ]] and case
+shopt -s histappend          # append rather than overwrite history on exit
+set -o noclobber             # > refuses to overwrite; >| overrides
+set -o vi                    # or -o emacs
+```
+
+`nullglob` and `failglob` are two answers to the same question — is "no matches" normal or exceptional? Choose deliberately: `nullglob` for a cleanup loop over optional files, `failglob` for a build step that must find its inputs.
+
+**Aliases or functions.** An alias is textual substitution performed when a line is *read*, so one defined after the line it affects does nothing, and aliases are off in non-interactive shells unless `shopt -s expand_aliases`. Functions are the right tool for anything with arguments or control flow.
+
+**The prompt.** `PS1` escapes worth knowing: `\u` user, `\h` host, `\w` working directory, `\j` jobs, `\!` history number, `\$` `#` for root and `$` otherwise, and `\[ \]` around non-printing sequences so readline computes line length correctly. `PS4` is the `set -x` prefix, and `PROMPT_COMMAND` runs before each prompt — the standard place to print the previous command's `$?`, which is otherwise gone by the time you look.
+
+**Finding what will actually run.** `type -a python3` lists every match in order, `command -v` prints the path or nothing, `hash -r` clears the remembered path table, `enable -n` disables a builtin. These answer most "why does it run the other one" questions, which are usually a stale `PATH` entry or a function shadowing a binary.
+
+**Start clean when testing.** `--norc --noprofile` skips the dotfiles and `--posix` gives the `sh` mode — the honest way to check a script that will run in a bare container: `env -i PATH=/usr/bin:/bin bash --norc --noprofile ./bin/backup`.
+
+## Style and conventions
+
+`shfmt -i 2 -ci -sr` decides whitespace; everything below is what it cannot decide.
+
+**Structure.** `bin/` parses arguments and calls one function; `lib/` holds functions that take arguments, touch no globals except declared `readonly` constants, and return their result on stdout with their status as the exit code. A library function that `cd`s, sets `IFS`, or writes to a fixed path is a function nobody else can call safely. `main "$@"` at the bottom of the entry point makes the script sourceable for tests and gives one place where the whole program starts.
+
+**Names.** `snake_case` for functions and variables, `UPPER_SNAKE` for exported and `readonly` constants, `_leading_underscore` for file-internal functions. A variable holding a list is an array and its name is plural.
+
+**Every function opens with `local` and closes with an explicit status.** Bash variables are global by default, and the classic bug is a loop counter in a helper overwriting the caller's. `local -r` for values that must not change, `local -i` for integers, `local -a`/`-A` for arrays — the declarations double as documentation of the type.
+
+**Errors go to stderr, data goes to stdout, and the exit code carries the outcome.** The `log`/`die` pair from the skeleton under "Common tasks" is the whole vocabulary; `die "message" 64` for a usage error, `2` for a missing input. `64` is `EX_USAGE` from `sysexits.h`, while git uses `129` — match the tool you are imitating rather than inventing a scheme.
+
+**Prefer `[[ ]]`, `(( ))`, `printf` and parameter expansion** to `[`, `expr`, `echo` and `sed`: builtins do not fork, and they have no quoting traps in their own syntax. Keep functions under about thirty lines — a shell function that needs a section header should be a script, and a script that needs sections should be Python.
+
+**Comment the why, never the what.** Every `# shellcheck disable=` gets a reason on the same line or the line above — an unexplained disable is how a real bug gets waved through.
+
+**Idempotence is a requirement.** Running a deploy twice must leave the same state and report the same success: `mkdir -p`, `rm -f`, "create if absent", and a `--dry-run` that shares the code path with the real run.
+
+**Exit statuses are an API.** `0` success, non-zero failure, a distinct code per failure class a caller will branch on. A script that returns `1` for everything forces its caller to parse stderr.
 
 ## Review checklist
 

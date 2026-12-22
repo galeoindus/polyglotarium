@@ -12,7 +12,7 @@
 | Formatter | ktlint (or ktfmt). Neither is bundled; both run as Gradle tasks |
 | Debugger | IntelliJ IDEA / Android Studio debugger over JDWP; `./gradlew run --debug-jvm` suspends before `main` on port 5005 |
 | Profiler | JFR (`-XX:StartFlightRecording`), async-profiler, IntelliJ profiler for CPU and allocations. JMH through the `kotlinx-benchmark` plugin for microbenchmarks |
-| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). Check the current release before bumping the plugin version |
+| Release cadence | Language releases roughly every four to six months on a `2.x` line, with the K2 compiler as the default since 2.0 (May 2024). 2.3.0 shipped in December 2025 and 2.3.x is the current line as of late 2026 — check the current release before bumping the plugin version |
 | Where it is used | Android UI and infrastructure, backend services on Spring Boot and Ktor, Gradle build logic (Kotlin DSL), data pipelines, and shared business logic in Kotlin Multiplatform projects |
 | File and entry point | `.kt` sources; `fun main()` at top level, compiled to a facade class named after the file (`MainKt`). `.kts` for scripts and Gradle build files |
 | Interop | Two-way with Java on the JVM (annotations, generics, checked exceptions), with Objective-C/Swift on Apple targets, and with JavaScript/TypeScript on JS |
@@ -70,6 +70,40 @@ inline fun measure(block: () -> Unit): Long {
 }
 ```
 
+## Java interop in detail
+
+Java interop is not a feature you opt into; it is the ground the language stands on. Four things decide whether the boundary is pleasant or a source of production incidents.
+
+**Platform types are the hole in null safety.** A Java method's return type is `String!` — assignable to both `String` and `String?`, with no check either way. The fix is on the Java side: `@Nullable`/`@NonNull` (JSpecify, JetBrains, AndroidX, or a `@NullMarked` package). Since 2.3.20 the compiler also honours Vert.x's `@Nullable` and Java's `@Unmodifiable`/`@UnmodifiableView` for collections. Where you cannot annotate, declare the Kotlin side nullable and validate once at the edge.
+
+**Declaration-site variance replaces use-site wildcards.** `List<out T>` in Kotlin compiles to `List<? extends T>` for a Java caller; `Comparator<in T>` to `<? super T>`. When a Java signature needs a wildcard Kotlin would not generate, `@JvmSuppressWildcards` and `@JvmWildcard` are the override, and `MutableList<Foo>` in a parameter becomes invariant `List<Foo>` — which is the usual cause of "Java cannot call this method".
+
+**Read-only is a Kotlin concept, not a runtime one.** `List<String>` is `java.util.List` at run time; Java code can `add` to it and get away with it until something else breaks. Public APIs that must not be mutated take `List` in Kotlin and defensively copy at the boundary when the caller is Java.
+
+**Annotations decide what the Java caller sees.**
+
+```kotlin
+class Rates @JvmOverloads constructor(
+    @JvmField val base: String,
+    private val timeoutMs: Long = 2_000,
+) {
+    companion object {
+        @JvmStatic fun default(): Rates = Rates("EUR")     // no Companion. indirection
+        @JvmField val EMPTY = Rates("")
+    }
+
+    @Throws(IOException::class)                             // a real checked exception in Java
+    @JvmName("fetchRate")                                   // avoid a clash after erasure
+    fun fetch(pair: String): Double = 1.0
+}
+
+@JvmInline value class RateId(val raw: String)              // methods get name-mangled
+```
+
+From Java, `RateId` methods appear as `getRaw-<hash>()` because the compiler mangles names to avoid clashes with the underlying type. `@JvmInline value class` is free in Kotlin and awkward in Java, so keep value classes out of a Java-facing API surface, or accept the mangled names.
+
+Two more: a `fun interface` is a SAM type, so `RateSource { pair -> ... }` works from Java as a lambda; and `-Xjvm-default=all` makes interface methods with bodies compile to real `default` methods instead of a `DefaultImpls` class — since 2.2 the equivalent is the default `-jvm-default=enable` mode, and the difference matters the day Java code implements your interface. Kotlin classes are `final` by default — a Java framework that subclasses or proxies them (Spring AOP, Hibernate) needs `all-open` or `open`, and that is a design decision, not a compiler setting.
+
 ## Project structure
 
 ```text
@@ -87,7 +121,20 @@ app/
 └── build/                          compiled output and reports; never committed
 ```
 
-A Multiplatform project replaces `src/main/kotlin` with source sets:
+A Multiplatform project replaces `src/main/kotlin` with source sets, and the platform folders hold only what differs:
+
+```text
+shared/
+├── build.gradle.kts
+└── src/
+    ├── commonMain/kotlin/        code every target compiles; no java.*, no threads, no files
+    ├── androidMain/kotlin/       actual implementations and Android-only dependencies
+    ├── iosMain/kotlin/
+    ├── jvmMain/kotlin/
+    ├── jsMain/kotlin/
+    ├── commonTest/kotlin/        runs on every target; keep it fast and platform-free
+    └── jvmTest/kotlin/           JUnit, MockK, Testcontainers: the fast inner loop
+```
 
 The four placements beginners get wrong:
 
@@ -221,6 +268,8 @@ class PriceCache(private val client: HttpClient, private val scope: CoroutineSco
 ```
 
 `StateFlow.update {}` is atomic and takes a lambda, so two coroutines updating concurrently cannot lose a write the way `value = value + x` can.
+
+**Two: never block the thread you are on.** A dispatcher has a fixed number of threads; a `Thread.sleep`, a blocking JDBC call or a `runBlocking` inside a coroutine occupies one of them while doing nothing. On `Dispatchers.Default` that is `max(2, cores)` threads, so a handful of blocked coroutines stops the pool, and the work they are waiting for never gets a thread. `withContext(Dispatchers.IO)` for anything blocking, a bounded `newFixedThreadPoolContext` for a downstream with its own limit, and `runBlocking` only at the outermost edge of `main` or a test.
 
 **Three: timeouts and failures are part of the type of the work.** `withTimeout` throws `TimeoutCancellationException` (a `CancellationException`, so it propagates like cancellation), while `withTimeoutOrNull` returns null — pick deliberately, because the first one cancels siblings in a `coroutineScope` and the second does not.
 
@@ -412,6 +461,68 @@ jobs:
 
 Cache is handled by `setup-gradle`, which keys on the wrapper checksum and the catalog. Add `--configuration-cache` to CI builds once the build is clean; it makes repeat builds markedly faster and fails loudly on tasks that read the environment.
 
+## Ecosystem and libraries
+
+The JVM ecosystem is inherited whole, so the interesting choice is which Kotlin-first library to put on top of it. The table is what a new service or app actually pulls in.
+
+| Need | Library | Note |
+|---|---|---|
+| HTTP server | Ktor, Spring Boot, http4k, Javalin | Ktor is coroutine-native; Spring Boot has first-class Kotlin support but a blocking core |
+| HTTP client | Ktor Client, OkHttp, Retrofit | Retrofit for typed Android APIs, Ktor Client when you already use Ktor |
+| JSON | kotlinx-serialization, Moshi, Jackson | Serialization is compile-time and multiplatform; Jackson when a Java stack already uses it |
+| Database | Exposed, jOOQ, JDBI, Hibernate/JPA | Exposed is a Kotlin DSL over JDBC; jOOQ gives type-safe SQL for a real schema |
+| Connection pool | HikariCP | Still the default; size it to the database, not to the thread count |
+| Functional data types | Arrow-kt | `Either`, `Raise`, typed error handling; adopt one style, not both Arrow and exceptions |
+| Dates and time | kotlinx-datetime, java.time | `java.time` is correct on the JVM; `kotlinx-datetime` is the multiplatform answer |
+| Testing | kotlin.test, JUnit 5, Kotest, MockK, Turbine | MockK handles `final` classes and coroutines where Mockito needs workarounds |
+| DI | Koin, Dagger/Hilt, Kodein | Koin is runtime and simple; Hilt is compile-time and enforced |
+| Build logic | Gradle Kotlin DSL, `buildSrc`, convention plugins | Build logic in Kotlin is the reason `build.gradle.kts` exists |
+| Android UI | Compose, Coil, Room, Navigation | Compose compiler version must match the Kotlin version |
+| Multiplatform | Compose Multiplatform, Ktor, SQLDelight, Koin | Check the target list before adding anything to `commonMain` |
+
+Two ecosystem facts worth internalising. **Version alignment is the recurring failure**: Kotlin, `kotlinx-coroutines`, `kotlinx-serialization`, the Compose compiler and the Kotlin Gradle plugin are coupled, and the compatibility table in the release notes is the only reliable source. A mismatched Compose compiler fails with a message naming neither library. **Kotlin libraries are usually thin wrappers over Java ones**, which is good — you inherit the documentation, the security patches and the operational knowledge — but it also means the Kotlin wrapper's release cadence lags the Java library's, and the wrapper is what your build pins.
+
+For a KMP library, the target list is part of its API. A dependency published only for JVM, Android and iOS cannot go in `commonMain` of a project that also builds `wasmJs`; the failure appears at link time on the target you test least. Check the published targets on the artifact page before adding the dependency, not after CI goes red.
+
+## Serialization and data contracts
+
+`kotlinx.serialization` is the default because it is compile-time: the plugin generates a serializer per class, there is no reflection at run time, and it works on Kotlin/Native and JS where reflection does not exist. The alternative, Jackson with `jackson-module-kotlin`, works but needs the module registered and a no-arg path or defaults for every property — a data class without defaults fails on a missing field, which is the trap that produces `MissingKotlinParameterException` in production but not in tests.
+
+```kotlin
+// build.gradle.kts
+plugins { kotlin("jvm") version "2.3.20"; kotlin("plugin.serialization") version "2.3.20" }
+dependencies { implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0") }  // check the current release
+```
+
+```kotlin
+@Serializable
+sealed interface Event {
+    @Serializable @SerialName("trade") data class Trade(
+        val pair: String, val qty: Double, val at: Long,
+    ) : Event
+    @Serializable @SerialName("heartbeat") data class Heartbeat(val at: Long) : Event
+}
+
+val json = Json {
+    ignoreUnknownKeys = true      // forward compatibility: a new server field does not break you
+    encodeDefaults = false        // keep the wire small; be explicit when you need the field
+    explicitNulls = false         // omit nulls rather than writing "field": null
+    classDiscriminator = "type"   // sealed polymorphism needs a discriminator key
+}
+
+fun parse(line: String): Event = json.decodeFromString(line)
+fun render(e: Event): String = json.encodeToString(e)
+```
+
+Four rules that keep a schema stable across releases:
+
+- **Add, never repurpose.** A new property with a default value is backward and forward compatible; changing the meaning of an existing name is not, and no serializer setting saves you.
+- **Rename with `@SerialName`, not by editing the class.** `@SerialName("qty") val quantity: Double` lets the Kotlin name improve while the wire format stays put.
+- **Make a newly required field optional in the decoder first.** Deploy the reader with a default, then start writing the field.
+- **Reuse the `Json` instance.** Constructing one per call re-reads configuration; a `Json` is immutable and thread-safe, so a single `val` at the top of the module is correct and cheaper.
+
+`decodeFromStream`/`encodeToStream` avoid materialising the whole document for large payloads, and `JsonElement` is the escape hatch when the shape is genuinely unknown — parse to a tree, inspect, then decode the parts you recognise. A test that feeds a payload with an extra unknown field and asserts it still decodes is the single most valuable test in a service that talks to someone else's API.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -444,6 +555,36 @@ java -Dkotlinx.coroutines.debug -jar app.jar              # name coroutines in t
 jcmd $PID JFR.start duration=60s filename=rec.jfr        # then open in JMC or IntelliJ
 ```
 
+### A debugging session: the request that never returns
+
+Symptom: `POST /rates` hangs under load, no error, no log line, and a restart clears it for an hour. The service is Ktor with a `Dispatchers.IO` call to a slow upstream.
+
+```bash
+$ jcmd 4812 Thread.print > threads.txt
+$ grep -A3 'DefaultDispatcher-worker' threads.txt | head -40
+"DefaultDispatcher-worker-7" #31 daemon prio=5 os_prio=0 cpu=12.41ms
+   java.lang.Thread.State: TIMED_WAITING (parking)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(BlockingCoroutine.java:88)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(BuildersKt.java:59)
+        at com.acme.rates.RateService.load(RateService.kt:41)
+```
+
+`runBlocking` inside a `suspend` function, on a dispatcher thread, waiting for a child coroutine that is queued behind it on the same pool. `Dispatchers.Default` has `max(2, cores)` threads; every hung request holds one, and once they are all held nothing else runs — including the coroutines the blocked threads are waiting for. The pool is deadlocked against itself, which is why restarting helps and why the load test that ran with one request at a time never caught it.
+
+```kotlin
+// before: blocks a dispatcher thread waiting for a coroutine on that same dispatcher
+suspend fun load(pair: String): Double = runBlocking {
+    withContext(Dispatchers.Default) { upstream.get(pair) }
+}
+
+// after: no bridge, no extra thread, cancellation propagates
+suspend fun load(pair: String): Double = withContext(Dispatchers.IO) { upstream.get(pair) }
+```
+
+The rest of the session is confirming there is no second cause. `-Dkotlinx.coroutines.debug` puts `@coroutine#N` in every frame so you can tell the 200 live requests apart; a JFR recording (`jcmd $PID JFR.start duration=60s filename=rec.jfr`) shows the pool pinned at 100% of its threads with almost no CPU — blocked, not busy. `jstack -l` confirms no lock ownership, so it is not a `synchronized` deadlock. Adding a `CoroutineName("rate-$pair")` at the entry point and logging `job.children.count()` when a request exceeds its SLA turns the next occurrence into one grep.
+
+The regression test is the important artefact: fire 64 concurrent requests through `runTest` with a `StandardTestDispatcher` and assert all complete within a virtual-time budget. It fails in milliseconds against the old code, which is what a load test in staging never did.
+
 Three tells that identify the usual culprit:
 
 - A coroutine that never completes usually has no `join`/`await` on its `Job`, or runs on a single-threaded dispatcher that something else is blocking.
@@ -471,6 +612,38 @@ Cost on the JVM concentrates in allocation and GC churn, boxing of primitives in
 
 Measure first: a JFR recording or an async-profiler flame graph of a realistic run, plus allocation profiling. Microbenchmarks need JMH through the `kotlinx-benchmark` plugin — a `measureTimeMillis` loop measures JIT warm-up and dead-code elimination.
 
+### Before and after: the shape that makes it fast
+
+Two refactors that recur in Kotlin code review. Neither is a micro-optimisation; both change the structure.
+
+**Numeric loops over boxed collections.** `List<Int>` is a `List<Integer>` at run time, so every element is an object, every read is an unboxing, and the list itself is a chain of nodes.
+
+```kotlin
+// before: boxed, allocating, cache-hostile
+fun total(values: List<Int>): Long = values.fold(0L) { acc, v -> acc + v }
+
+// after: primitive array, no boxing, no iterator
+fun total(values: IntArray): Long {
+    var acc = 0L
+    for (v in values) acc += v
+    return acc
+}
+```
+
+The signature change is the whole point: an `IntArray` cannot be boxed, and the compiler emits a counted loop. On a million elements this is a several-fold difference in time and a large one in allocation, which is what shows up as GC pressure in a service rather than as a slow function.
+
+**Eager pipelines over streaming data.** `map`/`filter` on a `List` builds a list per step; `Sequence` builds one object per element and nothing per step. For a 10-element list, the list version is faster. For a 10-million-row CSV it is the difference between 2 GB of retained garbage and a few hundred kilobytes of live data.
+
+```kotlin
+// before: three intermediate lists
+val ids = rows.map { it.id }.filter { it.startsWith("A") }.distinct()
+
+// after: one pass, one element in flight
+val ids = rows.asSequence().map { it.id }.filter { it.startsWith("A") }.distinct().toList()
+```
+
+Two caveats keep this honest. `Sequence` costs an object allocation and a virtual call per element, so on small collections it is slower — measure before converting a hot path that is not actually large. And `inline` collection functions (`forEach`, `map` on arrays, `use`) already avoid the lambda allocation, which is why "make everything `inline`" is not the win people expect: the win is removing boxing and intermediate collections, not the lambda object.
+
 Wins, in order:
 
 1. Fix the N+1 query or the per-item remote call; batch it. Nothing else competes with this.
@@ -483,6 +656,25 @@ Wins, in order:
 8. Only then tune the JVM (collector choice, heap sizing), confirmed against GC logs.
 
 The common waste of time: adding `inline` to every function "for speed" and micro-benchmarking without JMH. Inlining mostly helps small higher-order functions; elsewhere it increases bytecode size and can make things slower.
+
+## History and versions
+
+| Version | Date | What changed practice |
+|---|---|---|
+| 1.0 | Feb 2016 | First stable release; Android adoption starts here |
+| 1.1 | Mar 2016 | Coroutines arrive as an experimental feature with a compiler flag |
+| 1.3 | Oct 2018 | Coroutines stable; `Flow` and structured concurrency become usable in production |
+| 1.4 | Aug 2020 | `fun interface` SAM conversion, `@JvmInline value class` (experimental), trailing commas |
+| 1.5 | May 2021 | Value classes and `@JvmRecord` stable; unsigned integer types stable |
+| 1.6 | Jun 2022 | New Kotlin/Native memory manager (no more freezing), K2 compiler available as an alpha |
+| 1.9 | Jul 2023 | K2 beta; the compiler frontend rewrite that made 2.0 possible |
+| 2.0 | May 2024 | K2 is the default compiler; the Compose compiler moves into the Kotlin repository |
+| 2.1 | Nov 2024 | K2-only language features start shipping; `when` guards previewed |
+| 2.3 | Dec 2025 | Unused return value checker, explicit backing fields, Kotlin/JVM support for Java 25, Gradle 9 compatibility |
+
+The versioning model is worth knowing because it constrains upgrades more than the compiler does. `languageVersion` and `apiVersion` are set per module, so a library can keep emitting 1.9-compatible metadata while the project compiles with 2.3 — that is how the ecosystem migrated to K2 without a flag day. Features move Experimental → Beta → Stable over several releases, and a feature marked `@ExperimentalStdlibApi` or `-X…` opt-in is a promise that its shape may change, not that it is unsafe.
+
+Practical rules: pin the Kotlin Gradle plugin version in the catalog and bump it deliberately, one release at a time, reading the "what's new" page for the target version; run `./gradlew build` with `allWarningsAsErrors` before bumping, because deprecations become errors two releases later; and treat the Compose compiler, coroutines and serialization versions as part of the same upgrade unit. As of late 2026 the 2.3.x line is current — check the current release before pinning, and check the compatibility table for the Compose compiler rather than assuming it tracks the language.
 
 ## Where it hurts at scale
 
@@ -516,6 +708,8 @@ The common waste of time: adding `inline` to every function "for speed" and micr
 12. Tests cover the failure path — timeout, null, empty, cancellation — not just the happy path.
 
 ## Primary sources and version checks
+
+Most Kotlin incidents that look like language bugs are version skew, so check versions before debugging behaviour: the Kotlin Gradle plugin version in `gradle/libs.versions.toml`, the compiler your IDE is using (a separate setting in IntelliJ and Android Studio), the coroutines and serialization versions, and the Compose compiler. The compatibility table in the release notes is the authority for the last two. Everything here was checked against the documentation in late 2026; where a behaviour arrived in a specific release, the text names it.
 
 - [Kotlin documentation home](https://kotlinlang.org/docs/home.html)
 - [Kotlin releases and what's new](https://kotlinlang.org/docs/releases.html)

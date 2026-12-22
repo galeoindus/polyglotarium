@@ -120,6 +120,57 @@ end Counter;
 
 Every call into `Tally` is mutually exclusive by construction. There is no lock to forget and no way to read `Sum` without the guard.
 
+## Numerics, money and fixed point
+
+Ada gives you three numeric worlds and expects you to pick one deliberately.
+
+| Kind | Declaration | Arithmetic | Use for |
+|---|---|---|---|
+| Integer types | `type Qty is range 0 .. 1_000;` | exact, checked | counts, identifiers, anything discrete |
+| Ordinary fixed point | `type Volt is delta 0.001 range -10.0 .. 10.0;` | binary `Small`, exact within the delta | physical units, DSP, hardware scaling |
+| Decimal fixed point | `type Money is delta 0.01 digits 15;` | decimal `Small`, exact, rounds on conversion | currency, invoices, anything a human reads |
+| Floating point | `Float`, `Long_Float`, `Long_Long_Float` | IEEE binary, approximate | measurement, geometry, anything after a `sqrt` |
+
+The decimal fixed-point type is the one people do not expect in a compiled language, and it is why Ada needs no money library:
+
+```ada
+with Ada.Text_IO;
+with Ada.Text_IO.Editing;
+
+procedure Invoice is
+   type Money is delta 0.01 digits 11;      --  9 integer digits, 2 decimals
+
+   Net : constant Money := 1_234.56;
+begin
+   Ada.Text_IO.Put ("net ");
+   Ada.Text_IO.Editing.Put
+     (Net, Ada.Text_IO.Editing.To_Picture ("ZZZ,ZZZ,ZZ9.99"));
+   Ada.Text_IO.New_Line;
+end Invoice;
+```
+
+The picture has to be able to hold every value of the type: `To_Picture` raises `Picture_Error` if the string cannot accommodate the full range of `Money`, so a `digits 11` type with a six-integer-digit picture fails at elaboration rather than at the first large invoice.
+
+VAT is where the type system earns its keep. Fixed point times fixed point is **not** defined by the language — the result would need a type whose `Small` is the product of the two `Small` values, and no compiler will invent one. What compiles is fixed point times a universal integer, then division:
+
+```ada
+   Rate_Pct : constant := 18;                       -- universal integer, no type
+   Vat      : constant Money := Net * Rate_Pct / 100;
+   Gross    : constant Money := Net + Vat;
+```
+
+The multiplication by a universal integer is exact, and the division rounds to the nearest representable `Money` value. That is the behaviour tax wants, and it is why real Ada money code is written as "scale by an integer, divide last".
+
+Things that bite:
+
+- **`delta` too coarse.** `type Money is delta 0.1 digits 10;` cannot represent paise at all; every assignment rounds and the error accumulates across a report. Choose `delta` from the smallest unit the domain has, not from the display format.
+- **Mixing `Float` and fixed point.** There is no implicit conversion in either direction, and `Money (Some_Float)` truncates toward zero rather than rounding. Convert through `Long_Float` and round explicitly, or keep the whole calculation in fixed point.
+- **`'Image` is not a format.** In Ada 2012, `Integer'Image (7)` is `" 7"` with a leading space; Ada 2022 changed it to `"7"`. A column that lines up under one compiler and not the other is this, not the font. Use `Ada.Text_IO.Integer_IO.Put` with an explicit `Width`, or `Ada.Text_IO.Editing` for money, or define `Put_Image` (Ada 2022) for a type you own.
+- **Overflow in an intermediate.** `A * B / C` can overflow inside `A * B` even when the final result fits. Divide first where the domain allows, or compute in a wider type and convert into a constrained subtype so the check lands on the conversion.
+- **`'Small` is a representation attribute, not a range.** Two fixed-point types with the same `delta` are still different types, and a conversion between them rounds. Writing the conversion once in a named function is cheaper than auditing it at every call site.
+
+`Ada.Numerics.Big_Numbers.Big_Integers` (Ada 2022) covers the case no machine type is wide enough: `Big_Integer` with `To_Big_Integer`/`To_Integer` conversions, which is what an identifier or a hash wants when it will not fit in 64 bits.
+
 ## Project structure
 
 ```text
@@ -276,6 +327,103 @@ or
 end select;
 ```
 
+## Before and after: parsing untrusted input
+
+A field device posts one line per measurement: `count=12`. The first version is the one everybody writes.
+
+```ada
+-- BEFORE
+procedure Handle_Line (Line : String) is
+   Eq : constant Natural := Ada.Strings.Fixed.Index (Line, "=");
+   N  : constant Integer := Integer'Value (Line (Eq + 1 .. Line'Last));
+begin
+   Total := Total + N;
+end Handle_Line;
+```
+
+Four defects, all of which are exceptions at run time and none of which is caught:
+
+1. `Index` returns 0 when the separator is absent, so `Eq + 1` is 1 and the slice is the whole line — `"abc"` reaches `'Value` and raises `Constraint_Error`.
+2. `'Value` accepts a leading sign and surrounding spaces but nothing else: `"12 "` is fine, `"1 2"` raises, `"1e3"` raises.
+3. A value that fits the syntax but not the type (`"99999999999999999999"`) raises `Constraint_Error` from the conversion, not from the arithmetic, so the traceback points at the wrong place.
+4. Nothing bounds the line length, so a large request is copied before it fails.
+
+The rewrite makes the failure a value instead of an exception, so the caller decides what to do:
+
+```ada
+with Ada.Strings;          use Ada.Strings;
+with Ada.Strings.Fixed;
+
+package Line_Parsing is
+   type Status is (Ok, Missing_Separator, Empty_Value, Not_A_Number, Out_Of_Range);
+
+   Max_Digits : constant := 9;      -- largest count accepted, 999_999_999
+
+   function Parse_Count (Line : String; Value : out Natural) return Status;
+end Line_Parsing;
+
+package body Line_Parsing is
+   function Parse_Count (Line : String; Value : out Natural) return Status is
+      Eq : constant Natural := Ada.Strings.Fixed.Index (Line, "=");
+   begin
+      Value := 0;
+
+      if Eq = 0 then
+         return Missing_Separator;
+      end if;
+
+      declare
+         Tail : constant String :=
+           Ada.Strings.Fixed.Trim (Line (Eq + 1 .. Line'Last), Both);
+         Buf  : String (1 .. Max_Digits);
+         Len  : Natural := 0;
+      begin
+         if Tail'Length = 0 then
+            return Empty_Value;
+         elsif Tail'Length > Max_Digits then
+            return Out_Of_Range;
+         end if;
+
+         for C of Tail loop
+            if C not in '0' .. '9' then
+               return Not_A_Number;
+            end if;
+            Len := Len + 1;
+            Buf (Len) := C;
+         end loop;
+
+         Value := Natural'Value (Buf (1 .. Len));
+         return Ok;
+      end;
+   exception
+      when Constraint_Error =>
+         return Out_Of_Range;
+   end Parse_Count;
+end Line_Parsing;
+```
+
+Three things changed in kind rather than in style: the separator is checked before it is used as an index; the length is bounded *before* any digits are copied, so no allocation scales with the request; and the conversion is wrapped so a remaining `Constraint_Error` becomes `Out_Of_Range` instead of a terminated process.
+
+Building `Buf (1 .. Len)` from validated digits only is deliberate: `'Value` then cannot see a stray character, and the constrained slice is what `'Value` needs.
+
+The test covers the boundaries, which is where the defects were:
+
+```ada
+procedure Check_Parse (T : in out AUnit.Test_Cases.Test_Case'Class) is
+   pragma Unreferenced (T);
+   V : Natural;
+begin
+   Assert (Parse_Count ("count=12", V) = Ok and then V = 12, "happy path");
+   Assert (Parse_Count ("count=", V) = Empty_Value, "empty value");
+   Assert (Parse_Count ("count", V) = Missing_Separator, "no separator");
+   Assert (Parse_Count ("count=1x", V) = Not_A_Number, "trailing junk");
+   Assert (Parse_Count ("count=1234567890", V) = Out_Of_Range, "one digit too many");
+   Assert (Parse_Count ("count=999999999", V) = Ok, "the largest accepted value");
+end Check_Parse;
+```
+
+The last two lines are the point: one digit too many is rejected and the largest accepted value still parses. A test that checks only `12` passes against both versions.
+
 ## Idioms that matter
 
 - **Put the contract in the `.ads` spec, the implementation in the `.adb` body.** A client can only `with` the spec, so the spec is the API and the body is free to change. Anything a caller needs and is not in the spec does not exist.
@@ -308,6 +456,11 @@ end select;
 | Circular `with` between specs | compile error, and no flag will fix it | break the cycle with a spec-only child, a generic formal parameter, or a callback |
 | Task rendezvous that nobody accepts | deadlock, or `TASKING_ERROR` when a task dies mid-call | use `select ... or delay`/`or else` with a timeout; check task termination |
 | `'Image` output used as a formatted field | alignment changes between Ada 2012 and Ada 2022 | format explicitly with a width, do not trim `'Image` |
+| `'Value` on untrimmed input | `CONSTRAINT_ERROR` on `"12 "` or on a line carrying a trailing CR from a Windows file | `Ada.Strings.Fixed.Trim` first, then validate every character |
+| Unconstrained array parameter copied at each call | the profile shows `memcpy` dominating a routine that "only reads" | take a constrained subtype, or `aliased` plus an access value |
+| A `case` that lost its `others` before an enumeration grew | `PROGRAM_ERROR : case statement failed` on a value a library added | keep the compiler's completeness check; never write `when others` over an enumeration |
+| A potentially blocking call inside a protected operation | compile error, and the workaround that moves it out reintroduces the race | use an `entry` with a barrier for the blocking case, not a function |
+| An access value to a local object escaping its frame | `STORAGE_ERROR`, or a value that changes when the frame is reused | return a copy or a container element; `Unchecked_Access` is the tell |
 
 ## Debugging
 
@@ -322,6 +475,71 @@ An unhandled exception gives the exception name, the unit, the line, and — bec
 - `gnatprove -P hello.gpr --mode=prove` on the suspect package either proves the contracts or names the exact unproved condition — often faster than reproducing the failing input.
 
 Three tells that identify the usual culprit: a `CONSTRAINT_ERROR` on a line whose logic is obviously right (the subtype is too narrow, or a default `Integer` sum overflowed — check the types, not the statement); a program that works under the IDE and fails in the release build (checks suppressed, a different elaboration order, or uninitialised scalars that `-gnatVa` would have caught); a failure that appears only under load or with more tasks (a race on unprotected state, or a rendezvous with no matching `accept`).
+
+## A debugging session, step by step
+
+A nightly report dies at 02:10 with a traceback and no useful message:
+
+```text
+raised CONSTRAINT_ERROR : report.adb:57 divide by zero
+```
+
+1. **Read the check name, not the exception name.** `CONSTRAINT_ERROR` alone means "a check fired"; the suffix says which. `divide by zero` is arithmetic, `range check failed` is a subtype, `index check failed` is a bound, `length check failed` is a slice or a string assignment, `discriminant check failed` is a variant record. Each leads to a different first question.
+
+2. **Rebuild with symbols and assertions**, because the release profile may have inlined the line away:
+
+```bash
+gprbuild -P report.gpr -g -O0 -cargs:Ada -gnata -gnatwa -gnatVa -gnatE
+```
+
+3. **Reproduce under gdb**, with the same input the job used:
+
+```text
+$ gdb ./bin/report
+(gdb) break report.adb:57
+Breakpoint 1 at 0x40a1c2: file report.adb, line 57.
+(gdb) run < /var/data/nightly.csv
+Breakpoint 1, report.process (rows=...) at report.adb:57
+57            Pct := Done * 100 / Total;
+(gdb) print Done
+$1 = 1000
+(gdb) print Total
+$2 = 0
+(gdb) bt
+#0  report.process (rows=...) at report.adb:57
+#1  report.run at report.adb:31
+#2  report at report.adb:12
+```
+
+`Total` is zero because that day's input file was empty. The statement is correct; the domain is not.
+
+4. **Ask why the type allowed a zero denominator.** `Total` is a plain `Natural`, so zero is legal and nothing in the declaration says the division requires otherwise. That is the actual defect, and it is fixed in the type or the contract rather than with an `if`:
+
+```ada
+   subtype Nonzero_Count is Positive;
+
+   function Percentage (Done : Natural; Total : Nonzero_Count) return Percent
+     with Pre  => Done <= Total,
+          Post => Percentage'Result in Percent;
+```
+
+Now a call site cannot pass zero without a check of its own, and `gnatprove` proves the division safe instead of the nightly job discovering it.
+
+5. **Find the siblings before closing it.** `grep -rn "100 /" src/` finds the copy-paste, and `-gnatwa` would not have warned about any of them, because this is a domain problem rather than a language one.
+
+A second session, for the failure gdb is genuinely needed for — a hang with two tasks:
+
+```text
+(gdb) info tasks
+   ID       TID P-ID Pri State                  Name
+*   1 7ffff7f8    0  48 Running                main_task
+    2 7ffff6a0    1  46 Accept Statement       worker
+    3 7ffff5d0    1  46 Entry Call             feeder
+```
+
+`feeder` is blocked in an entry call that `worker` will never accept, because `worker` is waiting on an entry nobody calls. `info tasks` names the state and the entry, which is most of the diagnosis; `thread apply all bt` then shows the source line of each. The fix is a `select ... or delay` so the cycle breaks with an error instead of a hang, and the design fix is that the rendezvous graph must be acyclic — a review question, not a debugging one.
+
+A third, cheaper technique before either: compile the suspect unit with `-gnatG` and read the expanded source. Each implicit check becomes a visible call, so a line carrying three checks becomes three lines and the traceback's line number points at the one that fired.
 
 ## Error decoder
 
@@ -349,7 +567,99 @@ Wins, in order:
 3. **Avoid element copies in containers.** Use `Constant_Indexing`/`Variable_Indexing` and `Update_Element`/`Query_Element` rather than `V := C (I)` and `C (I) := V` on large elements.
 4. **Take allocations out of the loop.** `Bounded_Vectors` and `Bounded_Maps` never touch the heap; for many small objects of one type, a storage pool beats `new` per object.
 5. **Pass large arrays without copying.** Use a constrained subtype for the parameter, or `aliased` plus an access value; an unconstrained `in` array of a definite type can be copied at the call.
+Two measurements settle most arguments here. First, what the checks cost:
+
+```bash
+gprbuild -P app.gpr -cargs -O2 -largs -o bin/app_checked
+gprbuild -P app.gpr -cargs -O2 -gnatp -largs -o bin/app_unchecked
+hyperfine './bin/app_checked < input.txt' './bin/app_unchecked < input.txt'
+```
+
+The typical result on integer-heavy code is 0–8 %; on a tight fixed-point kernel with a check per operation it can reach 2x. Either number is worth knowing, and neither justifies shipping `-gnatp` on a whole program.
+
+Second, where the copies are. `perf record -g ./bin/app && perf report` sorts by self time and shows `memcpy` frames when a parameter is copied at each call — the fix is a constrained parameter, not a faster loop. For container-heavy code, `perf stat` on the same binary before and after a change tells you whether the cache behaviour moved, which is often the real difference between two implementations that look identical in the source.
+
 The waste of time: **`-gnatp` (suppress all checks) as a first performance step.** It buys a few percent on ordinary code and removes the property you chose Ada for: the failing value becomes a wrong answer or memory corruption instead of an exception with a line number. Fix the copying and the allocations first, and never ship a whole program built with checks off.
+
+## SPARK in practice
+
+SPARK is a subset of Ada with a contract language strong enough to be proved rather than tested. It is not a separate compiler: `gnatprove` analyses the same source GNAT compiles, and `pragma SPARK_Mode (On)` on a package declares that everything inside is in the subset — the compiler then rejects what is not.
+
+The workflow has two halves and they answer different questions:
+
+| Mode | Question | Cost |
+|---|---|---|
+| `--mode=flow` | can every read be traced to a write, and is every object initialised? | seconds; run it on everything |
+| `--mode=prove` | can every check, `Pre`, `Post` and invariant be proved for all inputs? | minutes to hours; run it on the units that carry risk |
+
+`--level=0` to `--level=4` sets how much proof is attempted: 0 is flow analysis only, and the higher levels add absence of run-time errors, then proof of the contracts. Most projects stop at level 2 on business logic and level 4 on the kernels the certification credits.
+
+A package that proves in seconds:
+
+```ada
+package Bounded_Counters with SPARK_Mode is
+   Max : constant := 1_000;
+   subtype Count is Natural range 0 .. Max;
+
+   type Counter is record
+      Value : Count := 0;
+   end record;
+
+   function Add (C : Counter; N : Count) return Counter
+     with Pre  => C.Value <= Max - N,
+          Post => Add'Result.Value = C.Value + N;
+end Bounded_Counters;
+
+package body Bounded_Counters with SPARK_Mode is
+   function Add (C : Counter; N : Count) return Counter is
+   begin
+      return (Value => C.Value + N);
+   end Add;
+end Bounded_Counters;
+```
+
+The run looks like this (the exact wording shifts between gnatprove releases, the shape does not):
+
+```text
+$ gnatprove -P hello.gpr --mode=prove --level=2 --report=all
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+bounded_counters.adb:13:27: info: postcondition proved
+bounded_counters.adb:13:27: info: range check proved
+Summary logged in obj/gnatprove/gnatprove.out
+```
+
+Delete the `Pre` and the same command reports, at the same line:
+
+```text
+bounded_counters.adb:13:27: medium: overflow check might fail, in Add, in "Value => C.Value + N" (e.g. when N = 1000 and C.Value = 1000)
+```
+
+That message is the whole value of the tool: it names an input that breaks the code. The fix is normally a `Pre` that makes the input unrepresentable, not a defensive `if`.
+
+What SPARK cannot do, and the workaround:
+
+- **No access types** and no `Unchecked_Deallocation`. Data structures are arrays, records, and `Ada.Containers`, whose bodies are themselves proved.
+- **No general exception handling** in proved code; errors come back as a `Status` enumeration or a discriminated record. That constraint is why SPARK code looks old-fashioned, and it is why it does not crash.
+- **Tasking only under the Ravenscar profile** — static tasks, protected objects without entry queues, no dynamic task creation. Certifiable avionics code is written to it.
+- **No recursion** without a terminating variant; `pragma Subprogram_Variant` gives the prover the decreasing expression it needs.
+
+Loop invariants are where the effort goes. One that is too strong is unprovable, one that is too weak does not carry the fact you need after the loop, and the practical technique is to write the invariant for the last iteration and let the prover name what is missing:
+
+```ada
+function Sum (A : Nat_Array) return Natural is
+   Total : Natural := 0;
+begin
+   for I in A'Range loop
+      pragma Loop_Invariant (Total <= Natural'Last - A (I));
+      Total := Total + A (I);
+   end loop;
+   return Total;
+end Sum;
+```
+
+That invariant only bounds the addition. Proving `Total` equals the sum of the prefix needs a ghost function — the point at which a proof becomes a specification exercise and someone has to decide whether the property is worth owning.
 
 ## Testing and CI
 
@@ -458,6 +768,8 @@ Where it does not hurt: memory safety, the type system, tasking, and the fact th
 12. A test exists for each range boundary the change introduces — the value just outside the subtype, not only the typical one.
 
 ## Primary sources and version checks
+
+Version questions resolve in three places. The Ada Reference Manual (the `Ada 2022 Reference Manual` on the Ada Resource Association site, and the older manuals for 2012 and 2005) is the authority on what the language guarantees rather than what a compiler happens to do. The GNAT User's Guide covers the switches, and the GNAT Reference Manual covers the implementation-defined attributes and pragmas. Alire's crate index records which compiler each crate pins, which is how you find out why a build works on one machine and not another. `gnat --version` and `alr --version` answer what you actually have in front of you.
 
 - [AdaCore documentation](https://www.adacore.com/documentation)
 - [GNAT User's Guide (GCC online docs)](https://gcc.gnu.org/onlinedocs/gnat_ugn/)

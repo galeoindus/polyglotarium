@@ -476,7 +476,225 @@ Rscript -e 'devtools::check_win_devel()'   # Windows, on CRAN's builder
 11. `lintr::lint_package()` and `styler::style_pkg()` are clean, and `R CMD check --as-cran` has no `WARNING` or `NOTE` you have not read.
 12. No `eval(parse())`, no `paste()`-built shell command or SQL, and no secret in a tracked file.
 
+## Object systems: S3, S4, R6, S7
+
+Four systems coexist and each is the right answer somewhere. Knowing which one a package uses tells you how to extend it and what will break when you do.
+
+**S3** is dispatch on the `class` attribute, nothing more. `print(x)` looks for `print.foo` where `foo` is `class(x)[[1]]` (or the second element for a `c("foo", "bar")` class vector), falls back to `print.default` if it finds nothing, and `NextMethod()` continues down the chain. There is no formal definition: the class is a string attribute and an object can claim any class it likes, which is why `structure(list(a = 1), class = "myclass")` is a complete S3 object.
+
+```r
+new_paise <- function(x = double()) {
+  stopifnot(is.double(x), !anyNA(x))
+  structure(x, class = c("paise", "numeric"))
+}
+
+format.paise <- function(x, ...) paste0("INR ", format(unclass(x) / 100, nsmall = 2))
+print.paise   <- function(x, ...) { print(format(x), quote = FALSE); invisible(x) }
+```
+
+Register the methods in `NAMESPACE` with `S3method(print, paise)` — roxygen's `@export` on `print.paise` does that for you. A method defined but not registered works when the package is attached and fails when it is only loaded, which is exactly the failure mode that never reproduces on your machine.
+
+**S4** adds formal classes, typed slots, multiple dispatch and validity checking. It is verbose and it is what Bioconductor is built on, so if you are extending a Bioconductor class you write S4.
+
+```r
+setClass("Inventory",
+  slots = c(items = "data.frame", label = "character"),
+  prototype = list(items = data.frame(), label = "unnamed"),
+  validity = function(object) {
+    if (nrow(object@items) && !all(c("sku", "on_hand") %in% names(object@items)))
+      return("items must have sku and on_hand columns")
+    TRUE
+  })
+
+setGeneric("shortfall", function(object) standardGeneric("shortfall"))
+setMethod("shortfall", "Inventory", function(object) {
+  pmax(0, object@items$reorder_point - object@items$on_hand)
+})
+```
+
+Access slots with `@` (or `slot()`), never `attr()`. `validity` runs on `new()` and on `validObject()`, not on every slot assignment, so a mutated slot can leave an invalid object — that is the sharp edge of S4 relative to R6.
+
+**R6** is an environment with a class attribute and methods, so it has reference semantics: `b <- a` shares the same object and `b$set(1)` is visible through `a`. That is the right choice for a stateful client, a connection pool, a cache, or anything you would write as a class in Python.
+
+```r
+Counter <- R6::R6Class("Counter",
+  public = list(
+    initialize = function(start = 0L) { private$n <- as.integer(start); invisible(self) },
+    bump = function(by = 1L) { private$n <- private$n + by; invisible(self) },
+    value = function() private$n
+  ),
+  private = list(n = 0L)
+)
+
+c1 <- Counter$new(10L); c2 <- c1; c2$bump()
+c1$value()   # 11 — same object, not a copy
+```
+
+`clone(deep = FALSE)` is the shallow copy and is what you want most of the time; `deep = TRUE` copies the fields recursively and is a different operation from what `copy-on-modify` does to a list. R6 objects are not serialisable in a useful way and do not survive `saveRDS()`/`readRDS()` with their methods intact unless you re-create them, which matters for anything cached.
+
+**S7** is the newer formal system (the S7 package, 0.2.x since 2025; check the current release for what has stabilised) and it is designed to be S3-compatible with formal properties. `new_class()` declares properties with types and a validator, `new_generic()` plus `method()` declares dispatch, and `@` reads properties. Its appeal is that an S7 class still has a `class` attribute S3 code can dispatch on, so adoption is incremental rather than a rewrite. It is not yet the default choice for new packages that must run on older R.
+
+For vector classes — the case where you want `length`, `[`, `c()` and arithmetic to behave — the tool is **vctrs**, not S3 by hand. `new_vctr()`, `vec_ptype2()` and `vec_cast()` give you size and type stability, and `[` and `c()` then work because vctrs implements them for you.
+
+```r
+new_paise <- function(x = double()) vctrs::new_vctr(x, class = "vctrs_paise")
+vec_ptype2.vctrs_paise.vctrs_paise <- function(x, y, ...) new_paise()
+vec_cast.double.vctrs_paise <- function(x, to, ...) vctrs::vec_data(x)
+format.vctrs_paise <- function(x, ...) paste0("INR ", format(vctrs::vec_data(x) / 100, nsmall = 2))
+```
+
+The rule that keeps a codebase readable: one object system per package, stated in the README. Mixing S4 and R6 in the same class hierarchy produces objects where `identical()` is false for equal values and `str()` tells you nothing useful.
+
+## Modelling and statistics workflow
+
+The formula interface is the spine: `y ~ x1 + x2`, `y ~ .` for everything else, `y ~ x1 * x2` for main effects plus interaction, `y ~ x1:x2` for the interaction alone, `y ~ poly(x, 2)` for a quadratic, `y ~ s(x)` in `mgcv` for a smooth. `I()` escapes arithmetic inside a formula: `y ~ I(x^2)` is a squared term, `y ~ x^2` is not.
+
+```r
+fit <- lm(value_paise ~ shortfall + factor(region), data = items)
+summary(fit)                    # coefficients, standard errors, R-squared
+confint(fit)                    # 95% intervals, the part people forget to report
+broom::tidy(fit)                # one row per coefficient: term, estimate, std.error, p.value
+broom::glance(fit)              # one row per model: r.squared, adj.r.squared, AIC, nobs
+broom::augment(fit)             # the input rows plus .fitted, .resid, .hat, .cooksd
+```
+
+`broom::tidy()` is what makes model output testable: a data frame you can `expect_equal()` against, filter, and join. The base alternative is `coef(summary(fit))`, a matrix whose column names differ between model classes.
+
+Missing values in a model are handled by `na.action`, whose default `na.omit` silently drops whole rows — a model fitted on 800 of 1000 rows because one predictor had 200 `NA`s is a result nobody can reproduce. Check it explicitly:
+
+```r
+nrow(model.frame(fit))     # rows the model actually used
+sum(!stats::complete.cases(items))   # rows that were dropped
+```
+
+`contrasts()` decides how factors enter: treatment contrasts by default, so the first level is the intercept and every coefficient is a difference from it. Relevel deliberately with `relevel(f, ref = "control")` or `forcats::fct_relevel()`, and set the option once per session rather than per call: `options(contrasts = c("contr.sum", "contr.poly"))` for sum-to-zero coding, which is what you want for an ANOVA-style interpretation.
+
+The tidymodels route formalises the same work into three objects, and it is worth it the moment you have more than one model to compare:
+
+```r
+library(tidymodels)
+set.seed(2026)
+split <- initial_split(items, prop = 0.8, strata = region)
+
+rec <- recipe(value_paise ~ shortfall + region, data = training(split)) |>
+  step_log(value_paise, offset = 1) |>
+  step_normalize(all_numeric_predictors()) |>
+  step_zv(all_predictors())            # drop zero-variance columns, which break lm()
+
+mod <- linear_reg() |> set_engine("lm")
+
+wf <- workflow() |> add_recipe(rec) |> add_model(mod)
+res <- fit_resamples(wf, bootstraps(training(split), 25), control = control_resamples(save_pred = TRUE))
+collect_metrics(res)                   # rmse, rsq with the resample spread
+final <- last_fit(wf, split)           # fit on train, score once on test
+```
+
+Two rules that prevent most modelling defects. First, every preprocessing step that learns a parameter (centring, scaling, imputation, PCA) must live in the recipe, not in the data frame before the split — otherwise the test set leaks into the training transform and the reported metric is optimistic. Second, record the seed and the resampling scheme next to the number; a metric without its split cannot be reproduced.
+
+Diagnostics are not optional and are cheap: `plot(fit)` gives residuals versus fitted, a normal QQ plot, scale-location and leverage; `car::vif(fit)` flags collinearity above about 5; `performance::check_model(fit)` puts the set on one page. For mixed models, `lme4::lmer(y ~ x + (1 | group))` and `performance::icc()` answer "how much of the variance is between groups", which is usually the actual question.
+
+## Shiny, Quarto and pipeline tooling
+
+Three delivery surfaces, three different failure modes.
+
+**Shiny** is a reactive graph: an input changes, every expression that reads it invalidates, and the outputs recompute. The whole discipline is about not recomputing what did not change.
+
+```r
+library(shiny)
+
+modReportUI <- function(id) {
+  ns <- NS(id)
+  tagList(selectInput(ns("region"), "Region", choices = NULL), tableOutput(ns("tbl")))
+}
+
+modReportServer <- function(id, items) {
+  moduleServer(id, function(input, output, session) {
+    updateSelectInput(session, "region", choices = sort(unique(items$region)))
+
+    filtered <- reactive({
+      req(input$region)                       # stops the graph when input is NULL
+      items[items$region == input$region, , drop = FALSE]
+    })
+
+    output$tbl <- renderTable(head(filtered(), 20))
+  })
+}
+```
+
+`req()` is the single most valuable function in Shiny: without it, an expression runs on the first flush with a `NULL` input and produces an error the user sees before they have clicked anything. `isolate()` breaks a dependency you do not want; `bindCache()` memoises an output against its inputs and is the first performance move for a slow plot; `debounce()` on a text input stops a query per keystroke. Modules (`moduleServer`) are how an app past a few hundred lines stays debuggable — the `id` namespacing is not optional, and forgetting `ns()` is the commonest Shiny bug. `shinytest2` records and replays a session, which is the only practical regression test for a reactive graph.
+
+**Quarto** is the reporting surface. `_quarto.yml` names the project type and outputs; `quarto render` builds; `quarto preview` watches. Set `freeze: auto` so a document whose inputs have not changed is not re-executed — on a 40-minute report this is the difference between a usable and an unusable loop. Parameterise rather than copy: `params:` in the YAML plus `quarto render report.qmd -P region:west`, read inside as `params$region`. `quarto check` validates the installation before you blame the document.
+
+**Pipelines** are `{targets}`, and it earns the dependency the first time an analysis takes an hour. `_targets.R` declares targets and their dependencies; `tar_make()` builds only what is stale, keyed on the code and the upstream objects rather than on timestamps.
+
+```r
+library(targets)
+list(
+  tar_target(raw, readr::read_csv("data/raw/inventory.csv", col_types = readr::cols())),
+  tar_target(clean, clean_inventory(raw)),
+  tar_target(report, reorder_report(clean), format = "qs"),
+  tar_target(write, readr::write_csv(report, "output/reorder.csv"), format = "file")
+)
+```
+
+`tar_read(report)` pulls a result without rebuilding; `tar_invalidate(report)` forces the next run to redo it; `tar_visnetwork()` shows the graph and what is out of date. The `format = "file"` target is the one that makes a written artefact a first-class dependency, so a downstream step re-runs when the file changes. `tar_make()` in CI on a cold cache is the reproducibility claim made concrete.
+
+For an HTTP endpoint over the same functions, `plumber` is a few annotations on an existing `R/` file:
+
+```r
+#* Return the shortfall report for a region
+#* @param region:character
+#* @get /report
+function(region = "west") {
+  reorder_report(read_inventory(here::here("data/raw/inventory.csv")))
+}
+# plumber::pr("plumber.R") |> plumber::pr_run(port = 8000)
+```
+
+Plumber runs single-threaded per process by default, so concurrency comes from processes behind a proxy, and every handler must be safe to run in a fresh R session with no state carried over.
+
+## R in production: containers, APIs and CI
+
+An R deployment is an R version, a package library, and the system libraries those packages link against. Pin all three or the image is not reproducible.
+
+```dockerfile
+FROM rocker/r-ver:4.6.0
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libcurl4-openssl-dev libssl-dev libxml2-dev libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY renv.lock renv.lock
+COPY renv/activate.R renv/activate.R
+RUN Rscript -e 'renv::restore(repos = c(PPM = "https://packagemanager.posit.co/cran/2026-11-01"), prompt = FALSE)'
+COPY . .
+CMD ["Rscript", "scripts/run.R"]
+```
+
+`rocker/r-ver` is a bare R on Debian; `rocker/rstudio` adds the IDE, which you do not want in production. The dated Posit Package Manager URL is what makes the build deterministic: it serves the CRAN state as of that date, with Linux binaries, so `renv::restore()` installs instead of compiling. Building from source on every deploy is the usual reason an R image takes twenty minutes.
+
+Sizing: R is single-threaded, so one container is one core for R code, plus whatever BLAS threads you allow. Set `OMP_NUM_THREADS=1` and `R_MAX_VSIZE` deliberately; a container with a 2 GB limit and a default BLAS thread count will be OOM-killed during a matrix operation and the log will say nothing. `parallelly::availableCores()` respects cgroup limits on recent versions, but check it rather than trusting it.
+
+CI, with the actions the R community maintains:
+
+```yaml
+# .github/workflows/check.yml
+- uses: r-lib/actions/setup-r@v2
+  with: { r-version: 'release', use-public-rspm: true }
+- uses: r-lib/actions/setup-r-dependencies@v2
+  with: { extra-packages: any::rcmdcheck }
+- uses: r-lib/actions/check-r-package@v2
+  with: { args: 'c("--no-manual", "--as-cran")', error-on: '"warning"' }
+```
+
+`error-on: '"warning"'` is the line that matters: CRAN will reject a package with a `WARNING`, so failing the build on one locally is the only way to find out before submission. Run the matrix on `release`, `oldrel-1` and `devel` at minimum; a package that only checks on `release` will break on the next April release and you will hear about it from a user.
+
+Logging in a batch job: `logger::log_info()` and `logger::log_layout()` write timestamped lines to stderr with a level threshold from an environment variable, which is what a log aggregator expects. `message()` alone has no level and no timestamp. For anything long-running, write a heartbeat line per iteration and a `sessionInfo()` at start and end — the post-mortem is always "which version was that, and where did it stop".
+
+Health and shutdown: a plumber or Shiny process should expose a `/health` route that touches nothing but memory, and handle `SIGTERM` by finishing the current request and exiting — `parallel::mcparallel` children are killed with the parent, so an in-flight `mclapply` dies mid-write unless the write is atomic (`write_csv` to a temp path plus `file.rename`).
+
 ## Primary sources and version checks
+
+The release statements, version-specific behaviour and package-tooling claims above were checked against the official sources below on 2026-12-22. CRAN's repository policy, not this file, is the normative document for what a package may do, and `R CMD check --as-cran` is the executable form of that policy. Before relying on a version-sensitive function, argument default, RNG behaviour or check note, confirm the R version in use (`R --version`, `sessionInfo()`) and the package versions in `renv.lock`, then record both in the artefact the result ships with. When a manual moves, follow the current link from the CRAN manuals index rather than trusting a cached copy of a section number. Two entries are normative: the repository policy governs submission, and `Writing R Extensions` governs what a package may put where, so cite the section when a check note is disputed.
 
 - [R manuals (R-lang, R-exts, R-ints, R-data)](https://cran.r-project.org/manuals.html)
 - [Writing R Extensions](https://cran.r-project.org/doc/manuals/r-release/R-exts.html)

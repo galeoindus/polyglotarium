@@ -30,6 +30,8 @@ Concurrency is either one program per transaction (a batch step, or a CICS task)
 
 The language rewards a specific discipline: read the copybook, test the file status, size the picture from the domain, round where the business rule rounds, and set `RETURN-CODE`.
 
+Every program is four divisions in a fixed order — `IDENTIFICATION`, `ENVIRONMENT`, `DATA`, `PROCEDURE` — and the `DATA DIVISION` is where the language lives: `FILE SECTION` describes records as they sit on disk, `WORKING-STORAGE SECTION` is the program's static memory, `LINKAGE SECTION` describes the caller's memory without owning any, and `LOCAL-STORAGE SECTION` is the per-invocation area that COBOL 2002 added and that new subprograms should use. Data items are numbered levels, not types: `01` is a whole record, `05` a field inside it, `88` a condition name on a field.
+
 ## History and versions
 
 | Edition | What it established |
@@ -161,6 +163,8 @@ On z/OS the same build is a JCL job, and the JCL is part of the artefact:
 //OUTFILE DD DSN=PROD.PAYROLL.OUTPUT,DISP=(NEW,CATLG,DELETE),
 //            SPACE=(CYL,(10,5),RLSE)
 ```
+
+`-std=` deserves more than a warning flag. GnuCOBOL ships several dialects — `default`, `cobol85`, `cobol2002`, `cobol2014`, `ibm`, `mf`, `rm`, `acu`, `bs2000` — and the choice changes the reserved word list, the arithmetic limits, the default `USAGE` of a `PIC`, and how file status codes are interpreted. Compile with `-std=cobol85` to find out whether the program is really portable to a mainframe, and with `-std=default` for a build you will actually ship, but do not switch dialects in the middle of a release: a program that compiled cleanly under one dialect can change behaviour under another with no source change, which is exactly what GnuCOBOL 3.2's release notes warn about.
 
 ## Idioms that matter
 
@@ -391,6 +395,9 @@ jobs:
 | `COMP-3` field with a non-numeric byte | `S0C7` abend on the first `ADD`/`MOVE` of that record | validate with `IF field IS NUMERIC` before arithmetic; find the record that produced it |
 | Subscript out of range on a table | `S0C4` protection exception, or a corrupted neighbour field | bound the index before the `OCCURS` lookup; enable runtime subscript checks |
 | `STOP RUN` inside a subprogram | the caller and all pending units terminate | `GOBACK` |
+| Nested `IF` with a period instead of `END-IF` | an `ELSE` binds to the wrong `IF`, so a branch runs when it should not | explicit `END-IF` on every `IF`, one period at the end of the paragraph |
+| Negative amount moved into an unsigned picture | the sign is dropped silently and a refund becomes a charge | `PIC S9(...)` on every item that can be negative, and a range check after the `MOVE` |
+| `STRING` without `ON OVERFLOW` | the receiving field is truncated mid-field with no diagnostic | `STRING ... WITH POINTER ... ON OVERFLOW` and check the pointer against the field length |
 
 ## Debugging
 
@@ -409,6 +416,37 @@ A COBOL "stack trace" is usually a completion code, not a call chain. `S0C7` is 
 
 Three tells: a total of exactly zero with a clean return code means the file was never opened or the loop never ran — `FILE STATUS` ignored; every amount off by a factor of ten or a hundred is a `V` position or a `COMP-3`-versus-`DISPLAY` mismatch; an abend on the same record number every run is one malformed input record, and the `S0C7`/`S0C4` name tells you which class.
 
+A session for the defect that has no exception at all — a total that is wrong by a small amount. The program ends with `RETURN-CODE 0`, the report looks plausible, and only reconciliation notices.
+
+```bash
+$ cobc -x -free -g -debug -I copy src/PAYSUM.cbl -o bin/paysum
+$ COB_SET_TRACE=1 ./bin/paysum < test/data/one_bad.dat 2>&1 | head -40
+Source trace mode
+Line: 41 Statement: OPEN
+...
+Line: 63 Statement: COMPUTE
+Line: 64 Statement: MOVE
+Line: 67 Statement: DISPLAY
+```
+
+The trace says which paragraphs ran and in what order; it does not say what the values were. Add one `DISPLAY` at the boundary rather than ten in the middle:
+
+```cobol
+           DISPLAY "REC=" EMP-ID " RATE=" EMP-RATE " HRS=" EMP-HOURS
+                   " PAY=" WS-PAY " TOTAL=" WS-TOTAL-PAY
+```
+
+That one line usually ends the investigation, because the wrong field is visible immediately: `RATE=0125000` where you expected `01250.00` is a copybook with the `V` in the wrong position, and `HRS=004` where you expected `040` is a `PIC 9(3)` field read from a record that is two bytes short.
+
+For a hang or an abend, `gdb ./bin/paysum` with a breakpoint on the paragraph's generated C function works because `-g` puts the COBOL source in the line table: `break PAYSUM.cbl:63`, then `print ws_total_pay` (the generated names are lowercased and hyphen-free). For a corrupt record, stop guessing about the layout and look at the bytes:
+
+```bash
+$ head -c 133 test/data/one_bad.dat | od -c | head -8
+0000000   0   0   0   0   0   0   0   1   A   D   A       L   O   V
+```
+
+Then count the positions against the copybook with a ruler, literally: byte 9 is where `EMP-NAME` starts if `EMP-ID` is `PIC X(8)`, and if the name starts at byte 10 in the file, the copybook is wrong or the file has a one-byte prefix.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -421,6 +459,70 @@ Three tells: a total of exactly zero with a clean return code means the file was
 | `cobc: error: 'WS-TOTAL' is not defined` | the item is not declared, or is declared after the paragraph that uses it, or the copybook was not found | check the `COPY` path (`-I`/`COBCPY`) and the declaration order |
 | `S322` | the step exceeded its time limit, usually an infinite `PERFORM UNTIL` | check the loop's terminating condition; raise `TIME=` only after understanding why |
 | `libcob: error: module not found` | the `CALL` target was compiled with `-x` instead of `-m`, or is not on `COB_LIBRARY_PATH` | build the callee with `-m`, and set `COB_LIBRARY_PATH=bin` |
+| `cobc: error: syntax error, unexpected ...` at a line that looks correct | almost always a missing period at the end of the previous sentence | look one paragraph up; a paragraph is not finished until the period |
+| `S013` | an `OPEN` failed: a missing `DD`, a data set that does not exist, or a `DCB` that does not match the file | check the `SELECT ... ASSIGN TO` name against the JCL `DD` name, then the record format and length |
+| `libcob: error: PROGRAM-ID 'CALCINT' not found` | the `CALL` target is not on `COB_LIBRARY_PATH`, or was built with `-x` instead of `-m` | build with `-m`, and export `COB_LIBRARY_PATH=bin` |
+
+## Decimal arithmetic in depth
+
+The arithmetic model is the reason COBOL still runs ledgers, and it is also the source of the cent-level errors that fail reconciliation a month later. Every operation is defined on decimal values with a fixed scale, computed exactly in an intermediate result, and then stored into the receiver's picture — and the store is where precision is lost.
+
+| `USAGE` | Declaration for `S9(7)V99` | Bytes | What the storage actually is |
+|---|---|---|---|
+| `DISPLAY` (default) | `PIC S9(7)V99` | 10 | one byte per digit, sign overpunched into the last digit; `V` occupies nothing |
+| `COMP-3` | `PIC S9(7)V99 COMP-3` | 5 | packed decimal, two digits per byte, sign in the low nibble: `ceil((7+2+1)/2)` |
+| `COMP` / `COMP-4` | `PIC S9(7)V99 COMP` | 4 | binary integer scaled by 100; the scale is a promise, not a property of the bytes |
+| `COMP-5` | `PIC S9(7)V99 COMP-5` | 4 | native binary with the full range of the hardware type; no truncation to the `PIC` digits |
+| `COMP-1` | `COMP-1` (no `PIC`) | 4 | single-precision binary floating point |
+| `COMP-2` | `COMP-2` (no `PIC`) | 8 | double-precision binary floating point |
+| `COMP-X` | `PIC 9(9) COMP-X` | 4 | unsigned binary, no sign, no scale |
+
+The formula worth memorising: packed decimal needs `ceil((digits + 1) / 2)` bytes, where the `+1` is the sign nibble. `S9(5)V99 COMP-3` is `ceil(8/2) = 4` bytes; `S9(7)V99 COMP-3` is 5.
+
+Two rules explain almost every rounding defect. **Excess low-order digits are truncated toward zero on the store, and that is not a size error** — `ON SIZE ERROR` fires only when high-order digits would be lost, so an amount that silently loses its cents runs to completion with `RETURN-CODE 0`. **`ROUNDED` rounds half away from zero**, which is the standard's rule and is what an accountant expects; the 2002 standard's `ROUNDED MODE IS` clause lets you choose `NEAREST-EVEN`, `TOWARD-GREATER` or `PROHIBITED`, and GnuCOBOL implements it, but the default is the one in every existing program.
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ROUNDING.
+      *> cobc -x -free ROUNDING.cbl -o rounding
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-PRINCIPAL   PIC S9(9)V99    COMP-3 VALUE 100000.00.
+       01  WS-RATE        PIC S9(3)V9(6)   COMP-3 VALUE 0.072500.
+       01  WS-TRUNC       PIC S9(9)V99    COMP-3.
+       01  WS-ROUND       PIC S9(9)V99    COMP-3.
+       01  WS-DRIFT       PIC S9(9)V99    COMP-3 VALUE ZERO.
+       01  WS-I           PIC 9(3)        COMP-3.
+       01  WS-OUT         PIC -(9)9.99.
+       PROCEDURE DIVISION.
+       0000-MAIN.
+           COMPUTE WS-TRUNC = WS-PRINCIPAL * WS-RATE / 12
+           COMPUTE WS-ROUND ROUNDED = WS-PRINCIPAL * WS-RATE / 12
+           MOVE WS-TRUNC TO WS-OUT
+           DISPLAY "truncated: " WS-OUT
+           MOVE WS-ROUND TO WS-OUT
+           DISPLAY "rounded:   " WS-OUT
+      *>     monthly postings, truncated, accumulate the drift
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
+               COMPUTE WS-TRUNC = WS-PRINCIPAL * WS-RATE / 12
+               ADD WS-TRUNC TO WS-DRIFT
+           END-PERFORM
+           MOVE WS-DRIFT TO WS-OUT
+           DISPLAY "12 x truncated = " WS-OUT
+      *>     the same twelve postings, rounded before they are added
+           MOVE ZERO TO WS-DRIFT
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 12
+               COMPUTE WS-ROUND ROUNDED = WS-PRINCIPAL * WS-RATE / 12
+               ADD WS-ROUND TO WS-DRIFT
+           END-PERFORM
+           MOVE WS-DRIFT TO WS-OUT
+           DISPLAY "12 x rounded   = " WS-OUT
+           GOBACK.
+```
+
+The output is the whole argument in four lines: `604.16` truncated against `604.17` rounded, and twelve truncated postings totalling `7249.92` against `7250.04` for the rounded one — twelve cents a year per account, which on a million accounts is a reconciliation break somebody spends a week on.
+
+Three more facts about the model. **Intermediate precision is not the receiver's precision**: `WS-PRINCIPAL * WS-RATE / 12` is evaluated with enough digits to hold the product before the final store, so writing it as `COMPUTE A = B * C` and `COMPUTE A = B * C / 12` gives different results — the first rounds to `A`'s picture, the second does not. **A binary `COMP` item with a `V` is a scaled integer**, so `COMP` arithmetic is exact until it is stored into a picture with fewer digits, and `COMP-5` is the dangerous one because it takes the full machine range and therefore never triggers the size error you were relying on. **Division has its own statement** for a reason: `DIVIDE A BY B GIVING Q REMAINDER R` gives the quotient and remainder explicitly, and `COMPUTE R = FUNCTION MOD(A, B)` is the modern spelling.
 
 ## Performance
 
@@ -433,6 +535,10 @@ Cost in COBOL is dominated by I/O, then by CPU per record. A sequential job read
 5. **Avoid `STRING`/`UNSTRING` and reference modification in the innermost loop.** They are among the slowest verbs in the runtime; build the key once and reuse it.
 
 The waste of time: **shaving `PIC` widths to save storage.** Packing a `PIC 9(7)` down to `PIC 9(6)` saves a byte on DASD that costs nothing, while risking a silent truncation that costs a reconciliation. If a job is slow, the record count and the block size are the levers, not the field widths.
+
+Two numbers decide the diagnosis before any code changes. **EXCPs per thousand records** tells you whether the job is I/O bound: if the block size is small, EXCPs scale with records and the CPU time is a rounding error next to the channel time. **CPU seconds per thousand records** tells you whether the procedure division is the problem: a stable, high number that does not move when you increase the block size means the loop itself is expensive, usually a linear `SEARCH`, a `STRING` in the innermost paragraph, or `DISPLAY` writing to `SYSOUT` once per record.
+
+`DISPLAY` is the one that surprises people. Writing a line to `SYSOUT` per record turns a 40-second job into a 40-minute one, because each `DISPLAY` is a formatted write to a spool data set. Gate the detail lines behind a `WS-DEBUG-FLAG` set from `PARM`, and never leave an unconditional `DISPLAY` inside a per-record paragraph.
 
 ## Security
 
@@ -461,17 +567,116 @@ GnuCOBOL is designed for this: it compiles COBOL to C and links against `libcob`
 
 `USING BY REFERENCE` (the default) passes an address, so the C side must take a pointer and must not assume NUL termination — COBOL strings are space-padded fixed-width, and a `PIC X(20)` holding `"ada"` is `"ada"` followed by seventeen spaces. Use `BY VALUE` for scalars and `BY CONTENT` when the callee must not modify the caller's copy.
 
-From the C side, calling a GnuCOBOL module means linking against `libcob` and initialising the runtime:
-
 From the C side, calling a GnuCOBOL module means linking against `libcob`, calling `cob_init(argc, argv)` once before anything else, and then `cob_call("PAYSUM", 0, NULL)` by `PROGRAM-ID`. Get the order wrong and the first COBOL statement dereferences an uninitialised runtime.
 
 The standard COBOL call interface also exposes system services you would otherwise reimplement: `CBL_GET_CURRENT_DATE`, `CBL_AND`/`CBL_OR`, and the `CBL_` file routines. On z/OS the equivalents are LE services and `EXEC CICS`/`EXEC SQL` rather than C calls, and the interop boundary is usually a queue or a DB2 table rather than a function call.
+
+## Batch, JCL and operations
+
+In production a COBOL program is not a process you start, it is a step in a job that a scheduler submitted, and the JCL around it is as much part of the artefact as the source. The step's return code is the interface to everything downstream: the next step's `COND`, the scheduler's alerting, the operator's run book, and the audit trail.
+
+| Return code | Meaning | What the next step should do |
+|---|---|---|
+| 0 | success | run |
+| 4 | warning, output usable | run, but the scheduler should raise a low-severity ticket |
+| 8 | error, output suspect | do not feed downstream; do not update the ledger |
+| 12 | severe error, step failed | stop the job |
+| 16 | terminal error | stop the job and page somebody |
+| `S0C7`/`S0C4`/`S322` | abend, not a return code | the step did not complete; the restart point matters |
+
+A job with the pieces that matter — a generation data group for output, a condition on the downstream step, and a sort that only runs if the load worked:
+
+```jcl
+//PAYRUN  JOB (ACCT,BILL),'PAYROLL MONTHLY',CLASS=A,MSGCLASS=X,
+//             NOTIFY=&SYSUID,REGION=0M
+//*
+//STEP010 EXEC PGM=PAYSUM,PARM='2026-12'
+//STEPLIB DD DSN=PROD.LOADLIB,DISP=SHR
+//EMPFILE DD DSN=PROD.EMP.MASTER(0),DISP=SHR
+//OUTFILE DD DSN=PROD.PAY.REGISTER(+1),DISP=(NEW,CATLG,DELETE),
+//            SPACE=(CYL,(50,10),RLSE),
+//            DCB=(RECFM=FB,LRECL=133,BLKSIZE=0)
+//*
+//STEP020 EXEC PGM=SORT,COND=(4,LT,STEP010)
+//SORTIN  DD DSN=PROD.PAY.REGISTER(0),DISP=SHR
+//SORTOUT DD DSN=PROD.PAY.SORTED(+1),DISP=(NEW,CATLG,DELETE),
+//            SPACE=(CYL,(50,10),RLSE)
+//SYSIN   DD *
+  SORT FIELDS=(1,8,CH,A)
+/*
+```
+
+`COND=(4,LT,STEP010)` means "skip this step if STEP010's return code was less than 4", so a warning still runs the sort and an error does not. The older form `COND=(0,NE)` at step level is the same test written less legibly, and `COND=ONLY` runs a step only after a failure — that is the shape of a notification or cleanup step.
+
+`DISP=(NEW,CATLG,DELETE)` is the detail that saves a rerun: on normal end the data set is catalogued, on an abend it is deleted, so a rerun does not find a half-written file and a `(+1)` generation is not consumed by garbage.
+
+Three operational facts that decide whether the batch is maintainable:
+
+- **Control totals belong in the program, not in a spreadsheet.** Count the records read, count the records written, sum the amounts, and compare against a total carried in the input trailer or against the previous run. A mismatch sets `RETURN-CODE 8` and prints both numbers. Without this, a truncated input file produces a clean, small, wrong payroll.
+- **A job must be restartable or idempotent.** Either the whole step can run again with the same result (write to a new GDG generation, never append to an existing one), or it checkpoints — `CALL "CBL_CHECK_FILE_EXIST"`-style guards, a restart record with the last processed key, `RESTART=` on the `EXEC` statement for the scheduler's benefit. A step that appends on every run is a step that doubles the ledger when the operator reruns it after an 8.
+- **Sort order is not what you think.** `SORT FIELDS=(1,8,CH,A)` on a mainframe compares EBCDIC bytes; the same file moved to a Linux box and sorted with `sort` compares ASCII, and the two orders differ for letters, digits versus letters, and every special character. Any job that relies on the sort order for matching must either sort on the platform that consumes it or normalise the keys.
 
 ## Where it hurts at scale
 
 - **Copybooks are the API and they have no versioning.** Two hundred programs share `EMPREC`, and a field added in the middle shifts every subsequent offset in every program that did not recompile. Mitigation is discipline plus tooling: append new fields at the end, keep a layout hash in the record header, and recompile the world on every copybook change rather than trusting incremental builds.
 - **The procedure division has no scoping.** Paragraph names are global within the program, `PERFORM` can reach any of them, and there is no module boundary inside a 5000-line program. The only defence is small programs and `CALL` between them.
 - **Testing is golden-file testing.** There is no assertion library in the language and no fixture framework, so coverage is whatever the fixture set happens to include. The fixtures become the specification, which is fine until nobody updates them.
+- **There is no unit of reuse below `CALL`.** A copybook shares data, not behaviour, so the same validation is written into nine programs and diverges in three of them. The only honest fixes are a called subprogram with a copybook interface, or a code generator — and a code generator is what most shops end up with, checked in, versioned and reviewed like source.
+
+## Modernisation and migration
+
+Sooner or later somebody asks what it would cost to move the COBOL off the mainframe, and the honest answer starts with which of four things they actually mean: rehost (same code, different machine), refactor (same behaviour, new structure), rewrite (new code), or replace (new product). Only the first is a infrastructure project; the other three are business projects with an infrastructure component.
+
+| Approach | What changes | Where it goes wrong |
+|---|---|---|
+| Rehost — GnuCOBOL on Linux, Micro Focus/Rocket Enterprise Server, LzLabs, TmaxSoft OpenFrame, cloud mainframe-emulation services | the machine and the scheduler; source stays COBOL | EBCDIC collation, JCL semantics, CICS transactionality and VSAM performance characteristics are all subtly different |
+| Refactor — extract business rules into services, keep COBOL for I/O | the boundary; COBOL calls out and is called | the extracted rules and the COBOL drift because there is no single test oracle |
+| Rewrite — new Java or Go service per function | everything | the edge cases in 40 years of accumulated `IF`s are the specification, and nobody wrote them down |
+| Replace — buy a package | the product | data migration and the reporting that grew around the old files |
+
+The mechanics that actually decide the outcome:
+
+- **Copybooks do not map to JSON.** `REDEFINES`, `OCCURS DEPENDING ON`, `COMP-3`, level-88 names and implied decimal points have no direct equivalent. Generate the mapping from the copybook with a tool rather than by hand, version the generated schema alongside the copybook, and convert packed decimal to a *string* with an explicit scale, not to a float — a `PIC S9(7)V99` read as a JSON number loses the trailing zero and the type.
+- **EBCDIC and ASCII sort differently.** Every key comparison, every `SORT`, every indexed read whose order the program depends on changes meaning across the boundary. Test with data that has letters, digits and punctuation in the same field, not just numeric keys.
+- **Run both systems in parallel and diff the output, byte for byte, for several cycles.** Golden-file comparison is the only regression test that covers behaviour nobody documented. Compare control totals as well as records: the totals catch the case where both systems are wrong in the same way.
+- **Keep the transaction boundary on the mainframe while anything is dual-running.** A CICS transaction that becomes a REST call plus a DB2 update loses its unit of work unless the service owns the same commit scope.
+- **The scheduler is the integration point nobody budgets for.** Jobs that ran in dependency order through JCL now run through Airflow, Control-M or a cloud scheduler; the `COND` semantics, the restart points and the generation data sets all have to be re-expressed, and a missed dependency shows up as an intermittent wrong total rather than as a failed job.
+
+## Style and conventions
+
+Most COBOL you will meet is 30 years old and was formatted for a terminal 80 columns wide, so the conventions are about making a 3000-line procedure division navigable rather than about elegance. Where a shop has a standard, follow it exactly; where it does not, these are the ones that survive review.
+
+| Element | Convention | Example |
+|---|---|---|
+| Paragraph name | a number and a verb phrase, in steps of 100 so inserts fit | `2000-PROCESS-RECORD`, `2100-CHECK-LIMITS` |
+| Section name | number and a noun, ending `-SECTION` | `3000-REPORT-SECTION` |
+| Working storage | `WS-` prefix, group before its members | `WS-TOTAL-PAY`, `WS-TOTAL` |
+| Linkage | `LK-` prefix | `LK-HOURS` |
+| File record area | the copybook's own prefix, no `WS-` | `EMP-RECORD`, `EMP-ID` |
+| File status | the file name plus `-STATUS`, always `PIC X(2)` | `WS-EMP-STATUS` |
+| Switch or flag | `-FLAG` with an 88-level for the test | `WS-EOF-FLAG`, `88 WS-EOF VALUE "Y"` |
+
+Formatting rules that are load-bearing rather than decorative. **Division headers, section headers, paragraph names and level-01 items start in Area A (columns 8–11); every other statement and every level-02-and-deeper item starts in Area B (12–72).** Code outside those areas is a syntax error at best and a silently truncated line at column 72 at worst — the classic defect is a long `DISPLAY` whose literal is cut mid-word in production but not in the test, because the test line happened to be shorter. **Terminate every sentence with a period**, and put the period only where the sentence ends: a period after `END-IF` closes the paragraph, which is not the same as closing the `IF`. **Use the explicit scope terminators** — `END-IF`, `END-PERFORM`, `END-EVALUATE`, `END-READ`, `END-COMPUTE` — because the period form is how a nested `IF` acquires a dangling `ELSE`.
+
+```cobol
+      *> The shape a reviewed paragraph has: one entry, one exit, no GO TO,
+      *> explicit terminators, and every failure sets RETURN-CODE.
+       2000-PROCESS-RECORD.
+           IF EMP-ID = SPACES OR EMP-ID = LOW-VALUES
+               DISPLAY "PAYSUM: blank id at record " WS-COUNT
+               MOVE 8 TO RETURN-CODE
+           ELSE
+               EVALUATE TRUE
+                   WHEN EMP-HOURS > WS-MAX-HOURS
+                       PERFORM 2100-FLAG-OVERTIME
+                   WHEN EMP-HOURS = ZERO
+                       CONTINUE
+                   WHEN OTHER
+                       PERFORM 2200-ACCUMULATE
+               END-EVALUATE
+           END-IF
+           .
+```
 
 ## Review checklist
 
@@ -486,6 +691,9 @@ The standard COBOL call interface also exposes system services you would otherwi
 9. Every table index is bounded before the `OCCURS` reference, and every `SEARCH` has an `AT END` action.
 10. `RETURN-CODE` is set non-zero on every failure path, and the program does not `STOP RUN` from a subprogram.
 11. Comparisons pair numeric with numeric and alphanumeric with alphanumeric, with matching `USAGE`, and the change was tested against a file at the real record length and volume, including the maximum-length record and one malformed record.
+12. Every copybook used by the program is the one the writer of the file uses, is versioned, and has been checked against a hex dump of a real record rather than against a document.
+13. Every division, section and paragraph is reachable, and no paragraph falls through into the next one; every `PERFORM` has an explicit `END-PERFORM` or a `THRU` range that is exactly one paragraph.
+14. The program is restartable: a second run of the same step produces the same output, or it checkpoints, and it never appends to a file it wrote on the previous run.
 
 ## Primary sources and version checks
 

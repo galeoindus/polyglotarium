@@ -26,6 +26,35 @@ Values are immutable and persistent, with structural sharing in `Dict`, `Set` an
 
 The honest framing: Elm is deliberately small, and that is both the product and the limit. What it does well is state machines, decoding untrusted JSON into typed values, and refactors that the compiler carries for you. What it does not do is a large ecosystem, generic abstraction, synchronous interop, or a fast release cadence. It is also not a way to incrementally adopt types inside a React app — an Elm app owns its DOM subtree and talks to the outside world through flags and ports only.
 
+## History and versions
+
+The language has been effectively frozen since 2019, which changes how you read the version number: a package's `elm.json` constraint tells you almost nothing about whether it still works, because there has been nothing to break it.
+
+| Version | Date | What it changed that still matters |
+|---|---|---|
+| Elm 0.16 | 2015 | The architecture was `StartApp`; effects came from a signals library, not from values |
+| Elm 0.17 | May 2016 | The rewrite: signals replaced by `Cmd`/`Sub`, `Html.program`, the architecture as it exists now |
+| Elm 0.18 | November 2016 | API cleanup on top of 0.17, `Html.programWithFlags` settled, the guide rewritten |
+| Elm 0.19 | August 2018 | `native` JavaScript interop removed, `elm-package.json` replaced by `elm.json`, `elm install` moved into the compiler, dead-code elimination |
+| Elm 0.19.1 | June 2019 | Bug fixes and core package updates; the last release that changed the language |
+
+Everything written before 0.19 that uses `Native.*` modules or `elm-package.json` is archaeology, and everything written after 0.19 is current. That is the practical benefit of a frozen language: a five-year-old `elm/core` package still compiles, so an unmaintained dependency is a maintenance risk rather than an immediate breakage.
+
+Two things to check before assuming anything newer exists. The compiler repository's releases page is the only source of truth for the binary; `package.elm-lang.org` shows the current `elm/core` version, which tracks the compiler. And the tooling around the language — `elm-test`, `elm-format`, `elm-review`, `elm-language-server` — is versioned independently in `package.json`, so pin all four and let `npm ci` install exactly those.
+
+```json
+{
+  "devDependencies": {
+    "elm": "0.19.1-6",
+    "elm-test": "0.19.1-revision12",
+    "elm-format": "0.8.8",
+    "elm-review": "2.13.2"
+  }
+}
+```
+
+Those are the versions to replace with whatever your `npm view` reports today; the point is the shape, not the numbers. An unpinned `elm` in `devDependencies` is a build that changes without a commit, because the npm package downloads a compiler binary at install time.
+
 ## Language tour
 
 **Everything is a function value, and application is by juxtaposition.** `add 1 2` calls `add` with two arguments. Functions are curried, so `add 1` is a function waiting for the second argument — which is why partial application is free and why `|>` reads so well.
@@ -63,6 +92,182 @@ type Status
 **`Maybe` and `Result`** are ordinary custom types in `elm/core` with `map`, `andThen`, `withDefault` and `map2` through `map8`; `List.head : List a -> Maybe a` rather than an exception. **No loops, only recursion and folds** — self-recursion in tail position is optimised, mutual recursion is not.
 
 **Modules** are files, with `exposing` controlling the public surface; an unused import is a compiler warning.
+
+## The Elm Architecture in depth
+
+Four program shapes, and the choice is a capability decision rather than a style one.
+
+| Constructor | `init`/`update` return | Gives you | Costs you |
+|---|---|---|---|
+| `Browser.sandbox` | bare `Model` | nothing async | no `Cmd`, no `Sub` — a toy shape |
+| `Browser.element` | `( Model, Cmd Msg )` | flags in, one DOM node | no URL, no history |
+| `Browser.document` | `( Model, Cmd Msg )` | sets the document title and page body | still no URL |
+| `Browser.application` | `( Model, Cmd Msg )` | URL, history, internal link interception | must handle `UrlRequest` and `UrlChange` |
+
+**A complete routed application**, which is the shape most real apps need. Routing is a parser over `Url.Url`, and the URL is part of the model — not a string you read once at startup.
+
+```elm
+module Main exposing (main)
+
+import Browser
+import Browser.Navigation as Nav
+import Html exposing (Html, a, div, h1, li, text, ul)
+import Html.Attributes exposing (href)
+import Html.Events exposing (onClick)
+import Url
+import Url.Parser as Parser exposing ((</>), Parser, int, s)
+
+type Route
+    = Home
+    | Invoice Int
+    | NotFound
+
+routeParser : Parser (Route -> a) a
+routeParser =
+    Parser.oneOf
+        [ Parser.map Home Parser.top
+        , Parser.map Invoice (s "invoices" </> int)
+        ]
+
+toRoute : Url.Url -> Route
+toRoute url =
+    Maybe.withDefault NotFound (Parser.parse routeParser url)
+
+type alias Model =
+    { key : Nav.Key
+    , url : Url.Url
+    , route : Route
+    , visits : Int
+    }
+
+type Msg
+    = ClickedLink Browser.UrlRequest
+    | ChangedUrl Url.Url
+    | Incremented
+
+init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
+init _ url key =
+    ( { key = key, url = url, route = toRoute url, visits = 0 }, Cmd.none )
+
+update : Msg -> Model -> ( Model, Cmd Msg )
+update msg model =
+    case msg of
+        ClickedLink (Browser.Internal url) ->
+            ( model, Nav.pushUrl model.key (Url.toString url) )
+
+        ClickedLink (Browser.External href_) ->
+            ( model, Nav.load href_ )
+
+        ChangedUrl url ->
+            ( { model | url = url, route = toRoute url, visits = model.visits + 1 }, Cmd.none )
+
+        Incremented ->
+            ( { model | visits = model.visits + 1 }, Cmd.none )
+
+view : Model -> Browser.Document Msg
+view model =
+    { title =
+        case model.route of
+            Invoice id -> "Invoice " ++ String.fromInt id
+            _ -> "Invoices"
+    , body =
+        [ div []
+            [ ul []
+                [ li [] [ a [ href "/" ] [ text "home" ] ]
+                , li [] [ a [ href "/invoices/42" ] [ text "invoice 42" ] ]
+                ]
+            , case model.route of
+                Home -> h1 [] [ text "home" ]
+                Invoice id -> h1 [] [ text ("invoice " ++ String.fromInt id) ]
+                NotFound -> h1 [] [ text "not found" ]
+            ]
+        ]
+    }
+
+main : Program () Model Msg
+main =
+    Browser.application
+        { init = init
+        , view = view
+        , update = update
+        , subscriptions = \_ -> Sub.none
+        , onUrlRequest = ClickedLink
+        , onUrlChange = ChangedUrl
+        }
+```
+
+Two details that catch people. `Browser.Internal` links must go through `Nav.pushUrl` — returning `Cmd.none` on an internal link gives you a URL bar that changes with a page that does not. And `Nav.pushUrl` never reaches your `update` unless the runtime delivers the `UrlChange`, so a test of `update` asserts on the `Cmd` you built, not on the navigation.
+
+**Effects compose as data.** `Cmd.batch` for several at once, `Cmd.map` to lift a child's command into the parent's `Msg`, and `Task` for sequencing. The boundary: build `Task` values inside a module, and convert to a `Cmd` only where a message is produced.
+
+```elm
+type Msg
+    = Saved (Result Http.Error ())
+
+save : Model -> Cmd Msg
+save model =
+    Http.post
+        { url = "/api/notes"
+        , body = Http.jsonBody (encodeNote model.draft)
+        , expect = Http.expectWhatever Saved
+        }
+
+-- two effects, one message each, both fire on the same click
+saveAndLog : Model -> Cmd Msg
+saveAndLog model =
+    Cmd.batch [ save model, logDraft model.draft ]
+```
+
+`Http.expectWhatever` takes the `Result` and ignores the body, which is right for a `204`. `Http.expectString`, `expectJson` and `expectBytes` are the other three; there is no "fire and forget", because every request must produce a message or its failure disappears.
+
+**Subscriptions are a function of the model, evaluated every cycle.** That is the whole lifecycle: return one and it starts, return `Sub.none` and it stops. No cleanup call, no unsubscribe, and no listener that outlives the widget — as long as the model actually reflects whether the widget is open.
+
+```elm
+subscriptions : Model -> Sub Msg
+subscriptions model =
+    case model.page of
+        Live ->
+            Sub.batch
+                [ Time.every 5000 Polled
+                , Browser.Events.onResize Resized
+                , Browser.Events.onKeyDown (Decode.map KeyPressed keyDecoder)
+                ]
+
+        Idle ->
+            Sub.none
+```
+
+A subscription whose identity changes every cycle is a restart every cycle: `Time.every 5000 Polled` is stable, but if the interval came from a field that the poll itself updates, the timer resets forever and never fires.
+
+**Nested components have a protocol, and it is three maps.** A child exposes its own `Msg`, `Model`, `update`, `view` and `subscriptions`; the parent wraps each one. Miss a map and the symptom is a child whose click does nothing or whose effect runs against the wrong model.
+
+```elm
+type alias Child =
+    { draft : Draft.Model }
+
+type Msg
+    = DraftMsg Draft.Msg
+
+update : Msg -> Model -> ( Model, Cmd Msg )
+update msg model =
+    case msg of
+        DraftMsg childMsg ->
+            let
+                ( newDraft, childCmd ) =
+                    Draft.update childMsg model.draft
+            in
+            ( { model | draft = newDraft }, Cmd.map DraftMsg childCmd )
+
+view : Model -> Html Msg
+view model =
+    Html.map DraftMsg (Draft.view model.draft)
+
+subscriptions : Model -> Sub Msg
+subscriptions model =
+    Sub.map DraftMsg (Draft.subscriptions model.draft)
+```
+
+The alternative to nesting is not nesting: a single model, a single `Msg` type and pure helper functions per feature. For most apps that is the better shape, and it is why `Msg` constructors read as an event log rather than as component names.
 
 ## Project structure
 
@@ -376,6 +581,71 @@ type alias Model =
 - **No comments that restate the code.** Elm's types carry most of the intent; a comment earns its place by explaining a decision or a protocol quirk.
 - **`exposing (..)` in `Main` only.** Everywhere else, list what you export — an explicit list is the module's API.
 
+## DOM, accessibility and styling
+
+Elm owns its subtree, so everything the browser platform does through the DOM has to be expressed as an attribute, a message or a task. That is a constraint and also why accessibility is easier to keep honest here than in a codebase that mutates nodes.
+
+**Attributes are typed, and untyped escape hatches exist.** `Html.Attributes.attribute "aria-label" "Pay"` passes any name through, and `Html.Attributes.property "value" (Encode.string v)` sets a DOM property rather than an attribute — which is what a controlled input needs.
+
+```elm
+view : Model -> Html Msg
+view model =
+    Html.form [ Html.Events.onSubmit Submitted ]
+        [ Html.label [ Html.Attributes.for "amount" ] [ text "Amount in paise" ]
+        , Html.input
+            [ Html.Attributes.id "amount"
+            , Html.Attributes.type_ "number"
+            , Html.Attributes.value (String.fromInt model.amount)
+            , Html.Events.onInput AmountChanged
+            , Html.Attributes.attribute "inputmode" "numeric"
+            , Html.Attributes.attribute "aria-describedby" "amount-help"
+            ]
+            []
+        , Html.p [ Html.Attributes.id "amount-help" ] [ text "Whole rupees only" ]
+        , Html.button [ Html.Attributes.type_ "submit" ] [ text "Pay" ]
+        ]
+```
+
+`onSubmit` calls `preventDefault` for you, so the page does not reload; what it cannot do is stop the browser from navigating on a link you rendered, which is why user-supplied `href` values need scheme validation before they reach the attribute.
+
+**Focus is a task, not a side effect.** `Browser.Dom.focus` takes an element `id` and returns `Task Error ()`; run it with `Task.attempt` so a missing node becomes a message rather than a silent no-op.
+
+```elm
+type Msg
+    = Focused (Result Browser.Dom.Error ())
+    | OpenedDialog
+
+update : Msg -> Model -> ( Model, Cmd Msg )
+update msg model =
+    case msg of
+        OpenedDialog ->
+            ( { model | dialogOpen = True }, Task.attempt Focused (Browser.Dom.focus "dialog-title") )
+
+        Focused (Ok ()) ->
+            ( model, Cmd.none )
+
+        Focused (Err _) ->
+            ( { model | dialogOpen = False }, Cmd.none )
+```
+
+A modal that does not move focus into itself, trap Tab inside it, and restore focus on close is unusable with a keyboard and invisible to a screen reader. All three are explicit work in Elm: the focus call, an `onKeyDown` subscription that handles Tab, and a stored `Maybe id` to return to.
+
+**Long lists want keys.** `Html.Keyed.node` takes `( String, Html msg )` pairs and matches nodes by key across renders instead of by position, which is the difference between a reordered row keeping its input state and losing it.
+
+```elm
+rows : List Row -> Html Msg
+rows items =
+    Html.Keyed.node "ul"
+        []
+        (List.map (\item -> ( String.fromInt item.id, rowView item )) items)
+```
+
+**Styling has three routes.** `Html.Attributes.style "color" "#333"` inlines a value and bypasses every cascade rule, which is fine for one-off layout and unmaintainable for a design system. `rtfeldman/elm-css` gives typed properties and generates a stylesheet at build time, so media queries and pseudo-classes are available. `mdgriffith/elm-ui` replaces `Html` with a layout DSL — `Element.row [ spacing 12 ] [ ... ]` — which produces inline styles, so no cascade and no CSS file, at the cost of a separate element vocabulary and no access to pseudo-selectors.
+
+Whichever you pick, keep the accessibility attributes in one place. A `Button.view : List (Attribute msg) -> List (Html msg) -> Html msg` wrapper that always sets `type_ "button"` prevents the classic form bug where a button inside a form submits it.
+
+**Never render user content as markup.** Elm escapes text nodes, so `Html.text userInput` is safe. `Html.Attributes.property "innerHTML" (Encode.string userInput)` is the one line that reintroduces every XSS the type system was protecting you from, and `elm-review`'s `NoUnsafe`-style rules exist to catch it.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -454,6 +724,86 @@ Elm tests are unusually cheap to write because the things worth testing — `upd
 - **`elm-test --fuzz 500`** in CI raises the sample size; the default is 100, which is fine locally and thin for a money-related decoder.
 
 The CI order that catches the most for the least: `elm-format --validate`, `elm-review`, `elm-test`, `elm make --optimize` — the slowest last, and it catches `Debug.*` plus dead code.
+
+## Build, deploy and hosting
+
+The output is static files, so deployment is a web server problem rather than a runtime one. The build is where the discipline goes.
+
+**The sequence, cheapest failure first:**
+
+```bash
+set -euo pipefail
+
+npm ci
+npx elm-format src/ tests/ --validate
+npx elm-review
+npx elm-test --fuzz 200
+elm make src/Main.elm --output=dist/elm.js --optimize
+
+# content-hash the bundle so it can be cached forever
+HASH="$(sha256sum dist/elm.js | cut -c1-12)"
+mv dist/elm.js "dist/elm.${HASH}.js"
+sed -i "s|elm.js|elm.${HASH}.js|g" dist/index.html
+
+gzip -9 -k "dist/elm.${HASH}.js"
+brotli -q 11 -k "dist/elm.${HASH}.js" 2>/dev/null || true
+```
+
+`--optimize` and `--debug` are mutually exclusive: `--debug` adds the time-travel instrumentation and `--optimize` refuses to build at all if `Debug.log` or `Debug.todo` remains in the source. That refusal is the feature — it is why a release build cannot ship a `Debug.todo` to a user.
+
+**`index.html` is yours, and it is the only HTML in the project.**
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoices</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="elm.js"></script>
+    <script>
+      const app = Elm.Main.init({
+        node: document.getElementById("root"),
+        flags: { apiBase: "/api" },
+      });
+    </script>
+  </body>
+</html>
+```
+
+`flags` must match the program's flags type exactly; a mismatch is a decode failure at boot with a blank page, not a warning.
+
+**Caching and routing at the server.** Two rules: the hashed bundle is immutable and cacheable for a year, and `index.html` is not cached at all, or a deploy leaves users on an old app calling a new API. `Browser.application` also needs the server to return `index.html` for unknown paths, since `/invoices/42` is a client route with no file behind it.
+
+```nginx
+server {
+    root /var/www/app;
+    index index.html;
+
+    location ~* ^/elm\.[0-9a-f]+\.js$ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        types { } default_type application/javascript;
+        gzip_static on;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+**Sizes.** A small app's compiled bundle lands in the tens of kilobytes gzipped and a large one can pass 200 KB, because every used function from `elm/core`, `elm/html` and `elm/browser` is included and dead-code elimination only removes what is genuinely unreachable. Measure with `ls -l` after gzip rather than guessing, and if the number matters, the lever is fewer dependencies, not a different compiler flag.
+
+**Reproducibility.** `elm-stuff/` is a cache and a build input at the same time: `elm make` downloads packages into it on first run, so a CI job with an empty cache needs network access to `package.elm-lang.org`. Set `ELM_HOME` to a cached directory and you get both the package cache and reproducible resolution. A corrupt `elm-stuff/` produces errors that name the wrong module — `rm -rf elm-stuff` before debugging them.
+
+**Hosting is interchangeable.** Any static host works: object storage behind a CDN, Netlify, GitHub Pages, or nginx as above. GitHub Pages needs the `base` path handled if the app is not at the domain root, because `Browser.application` parses the full path into your route parser — mount under a subdirectory and `Parser.top` no longer matches `/repo-name/`.
 
 ## Performance
 

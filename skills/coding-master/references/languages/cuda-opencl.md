@@ -46,6 +46,10 @@ clinfo --list                                # one line per device, fastest sani
 ls /etc/OpenCL/vendors/                      # installed ICDs
 ```
 
+Two more environments that break in their own way. **WSL2** exposes the GPU through `/dev/dxg` with a Windows driver; `nvidia-smi` works, `nvcc` works, but `cuda-gdb` does not, and the display watchdog applies so a long kernel dies with `the launch timed out and was terminated`. **Containers** need the NVIDIA Container Toolkit: `docker run --gpus all` (or `--gpus '"device=0,1"'`), with `NVIDIA_VISIBLE_DEVICES` and `NVIDIA_DRIVER_CAPABILITIES=compute,utility` set. A container with the toolkit but no `--gpus` flag sees no device at all, and `nvidia-smi` inside it prints `Failed to initialize NVML: Unknown Error` — that is a runtime-configuration failure, not a driver failure.
+
+The version relationship that causes the most confusion: **the driver supports a maximum CUDA runtime; the toolkit requires a minimum driver.** `nvidia-smi`'s header shows the first number, `nvcc --version` shows the toolkit, and `cudaErrorInsufficientDriver` means the second exceeded the first. Check the toolkit release notes for the current minimum-driver table rather than trusting a blog post.
+
 ## Project structure
 
 ```text
@@ -62,6 +66,16 @@ data/                       small fixed inputs, so tests are reproducible
 ```
 
 Beginners put kernels in `.cpp` files, which the host compiler then rejects with "`__global__` function cannot be called from host" or a link error — `nvcc` only treats `.cu` as device code. Second slip: leaving `CMAKE_CUDA_ARCHITECTURES` unset, so the binary targets a default architecture and dies at runtime with "no kernel image is available". Third: declaring a `__global__` function in a header included from a `.cpp` without separable compilation (`CUDA_SEPARABLE_COMPILATION ON`), which links fine on one machine and fails on the next. Fourth: no CPU reference path, so the only test is "does it run", which passes on every race and half the bounds bugs.
+
+One structural point that is specific to CUDA: the architecture list is part of the source contract. A kernel compiled for `sm_80` will not run on a `sm_90` card unless the fatbin contains a compatible entry (PTX for JIT, or a matching SASS target), and the failure is `no kernel image is available for execution on the device` at launch, not at build. Ship a fat binary that includes PTX for forward compatibility plus SASS for the architectures you actually deploy:
+
+```cmake
+set(CMAKE_CUDA_ARCHITECTURES "80;86;89;90")   # one SASS per arch
+# or, for a shippable binary that also runs on future cards:
+# nvcc --generate-code arch=compute_90,code=compute_90 ...
+```
+
+`-arch=native` is right for local development and wrong for a release artefact: it targets the card in the build machine, and a CI runner with no GPU resolves `native` to nothing useful.
 
 ## Toolchain
 
@@ -350,6 +364,13 @@ The `if (i < n)` guard exists because `global` is padded up to a multiple of `lo
 | `-use_fast_math` enabled globally | Tiny numeric differences that break tests or reproducibility | Apply per translation unit, and only where the accuracy budget allows |
 | Non-deterministic float atomics | Results differ between identical runs | Fixed-order reduction tree, or accept and document the tolerance |
 | Kernel that works on the dev box, fails on the target GPU | `no kernel image`, or a resource-limit failure on a smaller SM | Pin `CMAKE_CUDA_ARCHITECTURES` to the oldest supported card and test on it |
+| Kernel launched with the default stream inside a library | Silent serialisation against every other stream in the process | Use an explicit `cudaStream_t`, and compile with `--default-stream per-thread` if you own the whole binary |
+| `cudaMalloc` in a hot loop | The launch timeline shows gaps; every allocation synchronises the device | Allocate once outside the loop, or use `cudaMallocAsync` with a memory pool |
+| `cudaMemcpyAsync` from pageable host memory | It is synchronous, whatever the name says | `cudaHostAlloc`/`cudaHostRegister` for pinned memory, then `cudaMemcpyAsync` |
+| Shared memory declared larger than the static limit | Launch fails, or the kernel silently uses local memory | `extern __shared__` plus the size as the third launch parameter, or `cudaFuncSetAttribute` |
+| `float` accumulation over millions of elements | Sum drifts from the reference; `n=1e6` and `n=1e7` disagree | Accumulate in `double`, or use a pairwise/Kahan tree |
+| Occupancy computed from block size alone | Half the theoretical bandwidth, no obvious cause | `cudaOccupancyMaxActiveBlocksPerMultiprocessor` with the real register and smem numbers |
+| Kernel reading a `__device__` global it never initialised | Correct on one driver, garbage on another | `cudaMemcpyToSymbol` at startup, or pass the value as a parameter |
 
 ## Debugging
 
@@ -368,6 +389,28 @@ A device stack trace is short and tells you the kernel name, the `blockIdx`/`thr
 The three tells: the error appears at an API call unrelated to the kernel that caused it (an asynchronous fault reported late — add a sync after every launch and it moves to the right place); results are correct for `n` a multiple of the block size and wrong otherwise (index maths, not logic); results change between runs with no code change (a race, or float atomics whose order is not fixed).
 
 One more that wastes days: the process dies with `the launch timed out and was terminated` only when a display is attached. That is the driver watchdog, not your kernel being wrong — split the work, or test on a compute-only device.
+
+### A worked session: an illegal memory access
+
+Symptom: the app runs fine at `n = 1024` and dies at `n = 100000` with `an illegal memory access was encountered`, reported at a `cudaMemcpy` three calls after the launch.
+
+```bash
+compute-sanitizer --tool memcheck ./app --n 100000
+```
+
+```text
+========= Invalid __global__ write of size 4 bytes
+=========     at 0x0 in reduce_kernel(const float *, float *, int)
+=========     by thread (255,0,0) in block (390,0,0)
+=========     Address 0x7f2a1c000000 is out of bounds
+=========     and is 1,024 bytes after the nearest allocation at 0x7f2a1bfffc00 of size 4,096,000 bytes
+```
+
+Read that block in order: the *kind* of access (a write, not a read), the thread and block that did it, and the offset past the end of the allocation. `block 390` with `thread 255` and a 256-thread block means global index `390 * 256 + 255 = 100095`, against `n = 100000` — so the guard is missing or the grid maths is off by a block. With `grid` capped at 1024 and a grid-stride loop, the loop bound is correct and the bug is the store after it; the classic version is `out[threadIdx.x]` in a final reduction where `threadIdx.x >= nwarps`.
+
+Two habits from this: run `memcheck` before reading the kernel, and re-run it after every index change. `racecheck` is the companion for the other half — shared-memory hazards show up as results that differ between identical runs, and `racecheck` prints both conflicting accesses and the threads that made them.
+
+`synccheck` catches the third family, the one that produces hangs rather than wrong numbers: a barrier reached by some threads and not others. A kernel that hangs on one GPU and finishes on another is that bug, not a driver problem.
 
 ## Error decoder
 
@@ -389,6 +432,14 @@ One more that wastes days: the process dies with `the launch timed out and was t
 | `CL_INVALID_WORK_GROUP_SIZE` (OpenCL) | Global size is not a multiple of the local size, or the kernel has `reqd_work_group_size` | Pad the global size up, and mask out the extra work items |
 | `CL_BUILD_PROGRAM_FAILURE` (OpenCL) | The kernel source failed to compile at runtime | Read `clGetProgramBuildInfo(..., CL_PROGRAM_BUILD_LOG, ...)` — the message is only there |
 | `undefined reference to clCreateBuffer` | The ICD loader is not linked | Add `-lOpenCL` and install the vendor ICD (`clinfo` should list a device) |
+| `cudaErrorDevicesUnavailable` | All devices are busy, or `CUDA_VISIBLE_DEVICES` masks them out | Check the environment and `nvidia-smi` for exclusive-mode processes |
+| `CUDA error: operation not permitted when stream is capturing` | A synchronising API (`cudaMalloc`, `cudaMemcpy`, a blocking call) inside a graph capture | Allocate before capture, use `cudaMemcpyAsync` on the captured stream |
+| `cudaErrorMemoryAllocation` at a plausible size | Fragmentation, or a limit from `cudaDeviceSetLimit` / the container's memory cap | Free intermediates, use a pool, check `cudaMemGetInfo` |
+| `ptxas error: Entry function 'x' uses too much shared data` | Static shared memory above the per-block limit | `extern __shared__` with a dynamic size, or a smaller tile |
+| `identifier "__shfl_down_sync" is undefined` | Compiled as C++ host code, or an old toolkit | The file must be `.cu`, and the mask argument is required on Volta and later |
+| `CL_OUT_OF_RESOURCES` (OpenCL) | Workgroup too large for the device, or too many registers | Query `CL_DEVICE_MAX_WORK_GROUP_SIZE`, shrink the local size |
+| `CL_INVALID_MEM_OBJECT` (OpenCL) | A buffer from another context, or a stale handle after release | Create buffers from the same context; check every `clRelease*` |
+| `No OpenCL platforms found` with `clinfo` empty | The loader is installed and no ICD is | Install a vendor ICD or POCL; check `/etc/OpenCL/vendors/*.icd` |
 
 ## Performance
 
@@ -404,6 +455,35 @@ Wins, in order:
 6. **Tune occupancy deliberately** — `__launch_bounds__`, register caps, and a block size from the occupancy API; sometimes 50% occupancy with more ILP beats 100% with spills.
 7. **Overlap copy and compute** with streams and pinned host memory, and keep the transfer count small.
 8. **Use the libraries** (cuBLAS, CUB, CUTLASS, Thrust) — a hand-written reduction or GEMM is usually both slower and less correct than the tuned one.
+
+Roofline, in the form you can compute on a napkin. Arithmetic intensity is FLOPs per byte of DRAM traffic; a datacentre part with ~2 TB/s of HBM and ~60 TFLOP/s of fp32 has a ridge point near 30 FLOP/byte. Below the ridge you are bandwidth-bound and the only things that matter are coalescing, transaction size and reuse; above it you are compute-bound and instruction mix, FMA count and divergence matter. `ncu`'s Speed-of-Light section gives you both percentages directly, which is why it is the first screen to open.
+
+Before and after, on the one-line change that most often turns a bandwidth-bound kernel from 30% to 90% of peak:
+
+```cuda
+// before: thread i touches element i*4 — each warp request spans 512 bytes
+// for 4-byte elements, so the hardware issues 4 sectors per 32 bytes used
+__global__ void scale_bad(const float* in, float* out, int n)
+{
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n / 4) out[i * 4] = in[i * 4] * 2.0f;
+}
+
+// after: consecutive threads touch consecutive addresses; one 128-byte
+// transaction per warp, and the vector type does four elements per thread
+__global__ void scale_good(const float4* __restrict__ in, float4* __restrict__ out, int n4)
+{
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n4)
+    {
+        float4 v = in[i];
+        v.x *= 2.0f; v.y *= 2.0f; v.z *= 2.0f; v.w *= 2.0f;
+        out[i] = v;
+    }
+}
+```
+
+Read it in `ncu` under Memory Workload Analysis: `Sectors per request` near 4 is ideal for a 32-thread warp reading 4-byte values, and 16 means you fetch four times the data you use. Neither that number nor the hit rates can be inferred from the source or the wall clock.
 
 The common waste of time is chasing 100% occupancy as an end in itself. A bandwidth-bound kernel that already saturates DRAM gains nothing from more resident warps, and pushing occupancy by cutting registers often introduces spills that cost more than the latency hiding buys. Read the stall reasons first: if the stall is "long scoreboard" and DRAM is at 90%, the answer is a better access pattern, not more threads.
 
@@ -422,6 +502,124 @@ Second waste of time: benchmarking a kernel that includes the H2D copy in a loop
 
 Porting CUDA to OpenCL is mechanical but tedious: `threadIdx.x` becomes `get_local_id(0)`, `blockIdx.x` becomes `get_group_id(0)`, `__shared__` becomes `__local`, `__syncthreads()` becomes `barrier(CLK_LOCAL_MEM_FENCE)`, `atomicAdd` becomes `atomic_add`, and vector types become `float4` with `vload4`. The concepts map; the ergonomics do not. Porting to SYCL via AdaptiveCpp keeps the C++ and lets you target CUDA, HIP and CPU from one source, at the cost of an extra translation layer in every profiling session.
 
+A porting checklist that keeps you honest, in the order the bugs appear: index mapping (`threadIdx`/`blockIdx`/`blockDim`/`gridDim` to `get_local_id`/`get_group_id`/`get_local_size`/`get_num_groups`), barrier (`__syncthreads()` to `barrier(CLK_LOCAL_MEM_FENCE)`), address spaces on every pointer parameter, warp-level intrinsics (OpenCL has no portable shuffle — you either use `intel_sub_group_shuffle`/`__shfl` extensions or restructure through local memory), atomics (a smaller, differently-typed set), and the launch shape (OpenCL rejects a non-uniform global size instead of masking for you). Port the CPU reference first and keep it: it is the only thing that will tell you the port is wrong rather than the original.
+
+## Memory management in practice
+
+The allocator is a synchronising call, and that one fact explains most of the strange gaps in a first GPU timeline. `cudaMalloc` and `cudaFree` serialise the device, so an allocation inside a loop turns an asynchronous pipeline into stop-and-go. Three replacements, in order of how much work they are:
+
+- **Allocate once, reuse.** Hoist every allocation out of the loop and size it for the largest input you accept. This is the version that works everywhere.
+- **`cudaMallocAsync` with a memory pool** (CUDA 11.2 and later). It takes a stream, does not synchronise, and the pool reuses freed blocks; `cudaMemPoolSetAttribute` tunes the release threshold so the pool stops handing memory back to the driver between iterations.
+- **A hand-rolled arena.** One large allocation, a bump pointer, a reset per iteration. Forty lines, and the allocator leaves your profile.
+
+```cuda
+cudaMemPool_t pool;
+int dev = 0;
+cudaDeviceGetDefaultMemPool(&pool, dev);
+uint64_t threshold = UINT64_MAX;                 // never release to the OS
+cudaMemPoolSetAttribute(pool, cudaMemPoolAttrReleaseThreshold, &threshold);
+
+float* buf = nullptr;
+cudaMallocAsync(&buf, bytes, stream);
+kernel<<<grid, block, 0, stream>>>(buf, n);
+cudaFreeAsync(buf, stream);                      // freed in stream order, not now
+```
+
+**Unified memory** (`cudaMallocManaged`) is the other half of the story and a trap when used without thinking. The pointer is valid on both sides, which is genuinely convenient for a struct with pointers inside it; the cost is a page fault on first touch, and on a discrete GPU that fault migrates the page over PCIe. A kernel that touches memory in a different order from the host's write order can end up several times slower than an explicit copy. `cudaMemPrefetchAsync(ptr, bytes, device, stream)` before the launch, and back to `cudaCpuDeviceId` before the host reads, is what makes it competitive. Without prefetch you have replaced one predictable copy with thousands of unpredictable faults.
+
+**Pinned host memory** is not optional if you want overlap. `cudaMemcpyAsync` from pageable memory is synchronous — the driver stages it through an internal pinned buffer — so the "async" in the name buys nothing. `cudaHostAlloc(&h, bytes, cudaHostAllocDefault)`, or `cudaHostRegister` on an existing buffer, makes it genuinely asynchronous at the cost of host memory that cannot be swapped. Pin once, reuse, and do not pin gigabytes: it degrades the whole machine.
+
+Alignment and width are the last two rules. `float4` and `double2` loads require 16-byte alignment; a `cudaMalloc` result is 256-byte aligned, but a pointer *into* the buffer is not, and `misaligned address` at runtime is the symptom. Sizes need 64-bit arithmetic before they reach the allocator: `n * sizeof(T)` computed in `int` overflows at 2 GB, which is a plausible tensor size, an undersized allocation, and a heap overwrite on the device.
+
+## Streams, events and overlap
+
+A stream is an in-order queue; work in different streams may run concurrently. Overlapping copy with compute reduces to putting them in different streams and giving the copy pinned memory to read from.
+
+- The **legacy default stream** synchronises with all blocking streams. A launch with no stream argument goes there, so a library that forgets a stream silently serialises the whole process. `nvcc --default-stream per-thread` gives one default stream per host thread, which is usually what a library wants; state the choice in the build files rather than relying on a default.
+- `cudaStreamCreateWithFlags(&s, cudaStreamNonBlocking)` keeps a stream out of legacy-default synchronisation.
+- `cudaMemcpyAsync(..., stream)` is asynchronous only with pinned host memory and only off the legacy default stream.
+- Events are the only correct way to time a kernel: record on either side, synchronise, read `cudaEventElapsedTime`. Wall-clock timing around a launch measures the launch, which returns immediately.
+- `cudaStreamWaitEvent` expresses a dependency across streams without a host sync — the primitive under any chunked pipeline.
+- **Graphs** answer launch overhead: capture once, replay. A 3-microsecond kernel with 2 microseconds of launch cost becomes one graph launch. `cudaStreamBeginCapture`, `cudaStreamEndCapture`, `cudaGraphInstantiate`, `cudaGraphLaunch`.
+
+```cuda
+cudaEvent_t start, stop;
+cudaEventCreate(&start);
+cudaEventCreate(&stop);
+
+cudaEventRecord(start, stream);
+reduce_kernel<<<grid, block, 0, stream>>>(d_in, d_sum, n);
+cudaEventRecord(stop, stream);
+cudaEventSynchronize(stop);
+
+float ms = 0.0f;
+cudaEventElapsedTime(&ms, start, stop);
+printf("kernel %.3f ms -> %.1f GB/s\n", ms, (2.0 * n * sizeof(float)) / (ms * 1e6));
+```
+
+The overlap skeleton, which is where bandwidth numbers usually double:
+
+```cuda
+const int chunks = 4;
+cudaStream_t s[4];
+for (int i = 0; i < chunks; ++i)
+    cudaStreamCreateWithFlags(&s[i], cudaStreamNonBlocking);
+
+for (int i = 0; i < chunks; ++i)
+{
+    size_t off = (size_t)i * chunkElems;
+    cudaMemcpyAsync(d_in + off, h_in + off, chunkBytes, cudaMemcpyHostToDevice, s[i]);
+    kernel<<<grid, block, 0, s[i]>>>(d_in + off, d_out + off, chunkElems);
+    cudaMemcpyAsync(h_out + off, d_out + off, chunkBytes, cudaMemcpyDeviceToHost, s[i]);
+}
+
+for (int i = 0; i < chunks; ++i) cudaStreamSynchronize(s[i]);
+```
+
+Confirm the overlap in `nsys profile -o p ./app && nsys stats p.nsys-rep`: the copy row and the kernel row should intersect in the timeline. If they do not, the host buffer is pageable, every transfer is on one stream, or something synchronised between them without you noticing.
+
+OpenCL's equivalent is `cl_command_queue` with `CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE` and explicit event wait lists per enqueue; kernel timing needs `CL_QUEUE_PROFILING_ENABLE` at creation, or `clGetEventProfilingInfo` returns `CL_PROFILING_INFO_NOT_AVAILABLE`.
+
+## Numerical accuracy and reproducibility
+
+A kernel that agrees with the CPU reference to six digits and disagrees in the seventh is normal, and the cause is almost never the hardware.
+
+1. **FMA contraction.** `a * b + c` becomes one fused multiply-add by default (`--fmad=true`): faster, and more accurate per operation, but a different result from a reference compiled without contraction. For bit-identical behaviour use `__fadd_rn(__fmul_rn(a, b), c)` to force both roundings, or compile the reference with contraction on too.
+2. **`-use_fast_math`** is not one flag: it implies `--prec-div=false`, `--prec-sqrt=false`, `--ftz=true` and `--fmad=true`. Denormals flush to zero, division becomes a reciprocal approximation, `sqrt` stops being correctly rounded. On well-scaled inputs that is a 10-20% win; on an accumulation of tiny increments it changes the answer.
+3. **Atomic order.** `atomicAdd` from many blocks completes in a run-dependent order, so a float sum is not reproducible on identical input. No flag fixes that; it is a property of the reduction.
+
+Reproducibility is therefore a design decision. In increasing cost: fix the reduction order (per-thread partials, a fixed tree, one final pass); accumulate in `double` even when the inputs are `float`; or accept non-determinism and write a tolerance-based test that says so.
+
+```cuda
+// deterministic within a block: the shuffle tree has a fixed order
+__device__ float block_sum(float v, float* smem)
+{
+    const int lane = threadIdx.x & 31;
+    const int warp = threadIdx.x >> 5;
+    for (int off = 16; off > 0; off >>= 1) v += __shfl_down_sync(0xffffffffu, v, off);
+    if (lane == 0) smem[warp] = v;
+    __syncthreads();
+
+    const int nwarps = (blockDim.x + 31) >> 5;
+    v = (threadIdx.x < nwarps) ? smem[threadIdx.x] : 0.0f;
+    if (warp == 0)
+        for (int off = 16; off > 0; off >>= 1) v += __shfl_down_sync(0xffffffffu, v, off);
+    return v;
+}
+
+// long accumulations: per-thread partial in double, then reduce and one atomicAdd
+__global__ void sum_accurate(const float* __restrict__ in, double* out, int n)
+{
+    double acc = 0.0;
+    for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += blockDim.x * gridDim.x)
+        acc += static_cast<double>(in[i]);
+    // block-reduce in double, then a single atomicAdd per block
+}
+```
+
+Tolerance must be stated, not implied. `EXPECT_NEAR(gpu, cpu, 1e-4 * std::abs(cpu))` is a test; `EXPECT_FLOAT_EQ` on a million-element sum is a coin flip. And the reference has to be better than the thing it checks — accumulate the CPU reference in `double`, or you have a second opinion rather than an oracle.
+
+Two hardware facts worth knowing before blaming your code: TF32 is the default for fp32 matmuls on tensor cores from Ampere onward, with a ~10-bit mantissa, so an unexpected precision loss in a matmul is usually that (cuBLAS exposes the mode); and `float` has 24 bits of mantissa, so 16,777,216 is the last integer where `x + 1 != x` — a counter accumulated in `float` stops counting at plausible sizes.
 ## Security
 
 - **Out-of-bounds device writes.** A wrong index in a kernel writes into whatever allocation follows in device memory, silently corrupting another tenant's or another subsystem's data; there is no per-allocation protection. Fix: bounds checks on every access, 64-bit size arithmetic, and `compute-sanitizer --tool memcheck` in CI.
@@ -447,8 +645,13 @@ Porting CUDA to OpenCL is mechanical but tedious: `threadIdx.x` becomes `get_loc
 11. `-use_fast_math` and any `--prec-*` relaxation are scoped to the files that need them and documented, since they change numerical results.
 12. Any secret material in device memory is zeroed before free, and untrusted input never reaches `cuModuleLoad` or `clBuildProgram`.
 13. The build has a documented behaviour when no device is present — a clear error, or a CPU path — rather than a segfault at `cudaSetDevice`.
+14. Every kernel has a documented arithmetic intensity or a stated reason it is bandwidth-bound, and the claim is backed by an `ncu` Speed-of-Light screenshot in the PR.
+15. Streams are explicit, the default stream is not relied on, and pinned memory is used for every transfer the timeline says matters.
+16. Numerical tolerance is written down next to the test, and the reference implementation accumulates in a wider type than the kernel under test.
 
 ## Primary sources and version checks
+
+Version statements in this file describe the toolkit and driver behaviour as of late 2026; check the current release notes before relying on any of them. Kernel semantics, launch limits and driver ceilings move with every toolkit minor, and a flag that is a preview in one release is the default in the next. Where a claim here matters to your build, confirm it against the official source and record the toolkit, driver and architecture in the review.
 
 - [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/)

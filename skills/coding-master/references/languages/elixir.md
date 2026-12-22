@@ -25,6 +25,45 @@ Two honest caveats up front. The type system is dynamic: the compiler's newer in
 
 Code is compiled to BEAM bytecode by `mix` and shipped as an OTP release. It is used for Phoenix applications, real-time systems over channels and LiveView, IoT and embedded with Nerves, and high-concurrency backends.
 
+## History and versions
+
+Elixir's version matters in two directions at once: the language, and the OTP it runs on. A feature you read about may need both. Dates below are release dates; check the changelog for the detail before you quote it in a design doc.
+
+| Version | Date | What it changed that still matters |
+|---|---|---|
+| Elixir 1.0 | September 2014 | The first stable release; `mix`, `ExUnit`, protocols and behaviours were already there |
+| Elixir 1.5 | July 2017 | `@impl true` on callbacks, the `Calendar` modules, `Exception.blame` for readable errors |
+| Elixir 1.6 | January 2018 | `mix format` and `.formatter.exs`, `defguard`, `DynamicSupervisor`, `@deprecated` |
+| Elixir 1.7 | July 2018 | `__STACKTRACE__` in `catch`/`rescue`, `Logger` metadata, `:logger` integration |
+| Elixir 1.9 | June 2019 | `mix release` in core, replacing Distillery; the `Config` module and `config/runtime.exs` |
+| Elixir 1.11 | October 2020 | `Application.compile_env/3`, `is_struct/1`, logger handlers replacing backends |
+| Elixir 1.12 | May 2021 | Stepped ranges (`1..10//2`), `Mix.install/2` for single-file scripts |
+| Elixir 1.14 | September 2022 | `dbg/2` pipelines, `PartitionSupervisor` for partitioning a process across cores |
+| Elixir 1.15 | June 2023 | Charlists inspected and written as `~c"..."`, handler-based logging as the default |
+| Elixir 1.17 | June 2024 | Gradual set-theoretic types: the compiler now infers and reports type mismatches |
+| Elixir 1.18 | December 2024 | Type checking extended to function calls; a built-in `JSON` module alongside `Jason` |
+| OTP 24 | May 2021 | The JIT (BEAM-as-Erlang compiler to native code) on x86-64, then ARM64 |
+| OTP 27 | May 2024 | Native `:json` module, `:tprof`, and multiple trace sessions |
+
+Two things this table is good for. When a blog post says "just use `config/runtime.exs`", it is post-1.9 material — before that, releases read config from `REPLACE_OS_VARS` and the answer was different. And when someone proposes a type-checking story, the honest answer is that 1.17 onwards catches provable mismatches at compile time, Dialyzer catches whole-program success typing, and neither is a static type system; the two together plus pattern matching at every boundary is the actual practice.
+
+`mix.exs` should pin both sides explicitly, because the compiler and the VM are separate upgrade decisions:
+
+```elixir
+def project do
+  [
+    app: :my_app,
+    version: "0.4.0",
+    elixir: "~> 1.17",
+    elixirc_options: [warnings_as_errors: Mix.env() != :dev],
+    start_permanent: Mix.env() == :prod,
+    deps: deps()
+  ]
+end
+```
+
+`elixir: "~> 1.17"` means 1.17 or newer within 1.x, which is what you want for a library; `"~> 1.17.0"` would cap at 1.18 and is what you want for an application you have actually tested. And `elixirc_options: [warnings_as_errors: true]` in test and prod makes the compiler's unreachable-clause and unused-variable warnings into build failures, which is the cheapest quality gate in the ecosystem.
+
 ## Language tour
 
 **Pattern matching everywhere.** `=` matches the left pattern against the right value and binds what is unbound. `{:ok, user} = Repo.insert(changeset)` is an assertion: a mismatch raises `MatchError` with the value printed.
@@ -72,6 +111,119 @@ What the runtime gives you, and what it costs.
 **Distribution is a design decision, not a default.** Nodes cluster over EPMD and a shared cookie, with no authentication beyond that cookie and no encryption unless you add it. A cluster gives you `:global`, `Registry`, `Horde` and process placement; it also gives you split-brain, so pick a topology deliberately.
 
 **What the BEAM does not give you:** backpressure (a mailbox is unbounded by default), flow control across a cluster, strong consistency, or fast numeric computing. Those are library or architecture problems.
+
+## OTP in practice
+
+The supervision tree is the application's architecture, and it is the file most reviewers skim. Get the shape right and failures localise; get it wrong and one crash takes the node down or a stuck process takes the queue with it.
+
+**A tree with the pieces most services need.** Order matters only in that later children may call earlier ones during their own `init/1`.
+
+```elixir
+defmodule MyApp.Application do
+  use Application
+
+  @impl true
+  def start(_type, _args) do
+    children = [
+      MyApp.Repo,
+      {Phoenix.PubSub, name: MyApp.PubSub},
+      {Registry, keys: :unique, name: MyApp.JobRegistry},
+      {Task.Supervisor, name: MyApp.TaskSupervisor},
+      {DynamicSupervisor, name: MyApp.JobSupervisor, strategy: :one_for_one,
+       max_children: 5_000},
+      {MyApp.Cache, []},
+      MyAppWeb.Endpoint
+    ]
+
+    Supervisor.start_link(children,
+      strategy: :one_for_one,
+      max_restarts: 10,
+      max_seconds: 5,
+      name: MyApp.Supervisor
+    )
+  end
+end
+```
+
+`max_restarts`/`max_seconds` is the circuit breaker: more than ten restarts of the same child in five seconds and the supervisor gives up and takes its parent with it, which is correct — a child crash-looping is not going to heal.
+
+**A worker that does its slow work after `start_link` returns.** `init/1` runs inside the supervisor's start, so anything slow there blocks every later child and the supervisor's own timeout. `handle_continue/2` is the fix, not a `spawn`.
+
+```elixir
+defmodule MyApp.Job do
+  use GenServer, restart: :transient
+
+  require Logger
+
+  def start_link(args), do: GenServer.start_link(__MODULE__, args)
+
+  @impl true
+  def init(args) do
+    Process.flag(:trap_exit, true)
+    {:ok, %{id: args.id, step: :queued}, {:continue, :run}}
+  end
+
+  @impl true
+  def handle_continue(:run, state) do
+    result = MyApp.Work.perform(state.id)
+    {:stop, :normal, %{state | step: {:done, result}}}
+  end
+
+  @impl true
+  def terminate(reason, state) do
+    Logger.warning("job ended", id: state.id, step: inspect(state.step), reason: inspect(reason))
+    :ok
+  end
+end
+```
+
+`:transient` means restart on abnormal exit but not on `:normal`, which is exactly the semantics of a one-shot job. `:temporary` would mean never restart — right for fire-and-forget work where a retry belongs in the queue, not the supervisor. `Process.flag(:trap_exit, true)` is what makes `terminate/2` run on a supervisor shutdown; without it, a killed process never gets to clean up.
+
+```elixir
+{:ok, pid} = DynamicSupervisor.start_child(MyApp.JobSupervisor, {MyApp.Job, %{id: id}})
+```
+
+**One process per key, without a global lock.** `Registry` plus a `:via` name gives you serialisation per entity and a clean answer to "two requests for the same account arrived at once".
+
+```elixir
+defmodule MyApp.AccountWorker do
+  use GenServer
+
+  def child_spec(%{account_id: id} = arg) do
+    %{id: {__MODULE__, id}, start: {__MODULE__, :start_link, [arg]}, restart: :temporary}
+  end
+
+  def start_link(%{account_id: id} = arg) do
+    GenServer.start_link(__MODULE__, arg, name: {:via, Registry, {MyApp.JobRegistry, id}})
+  end
+
+  @impl true
+  def init(arg), do: {:ok, arg}
+end
+
+# callers block behind one worker per account, and different accounts run in parallel
+def run(account_id) do
+  case Registry.lookup(MyApp.JobRegistry, account_id) do
+    [{pid, _}] -> GenServer.call(pid, :run, 30_000)
+    [] -> {:error, :not_running}
+  end
+end
+```
+
+**Choosing a strategy.** `:one_for_one` is the default and almost always right: siblings are independent. `:rest_for_one` is for a chain where a later child depends on an earlier one — a connection pool that must restart when its configuration owner restarts. `:one_for_all` is for a group that only makes sense together, and it is a blunt instrument that turns one bad child into a full-group restart storm.
+
+**Shutdown is a timeout, and it is short.** The default `shutdown: 5000` gives `terminate/2` five seconds before `:brutal_kill`. A `GenServer` that flushes a buffer in `terminate/2` needs that budget raised explicitly (`shutdown: 30_000`), and one that owns an ETS table does not need it at all — the table dies with the process regardless.
+
+**Instrument the tree, do not guess at it.** `:telemetry.span/3` around the unit of work gives you duration and outcome per call, which is what turns "the API is slow" into "the pricing call at p99 is 2.4 s".
+
+```elixir
+def handle_event(event, payload) do
+  :telemetry.span([:my_app, :job], %{event: event}, fn ->
+    result = do_work(payload)
+    {result, %{outcome: :ok}}
+  end)
+end
+```
 
 ## Project structure
 
@@ -379,6 +531,73 @@ Practices that keep an Elixir suite honest:
 
 CI order: `mix format --check-formatted`, `mix compile --warnings-as-errors`, `mix credo --strict`, `mix test`, then `mix dialyzer` with a cached PLT, then `mix hex.audit` and `mix deps.audit`. Put the fast checks first so a style failure reports in seconds rather than after the suite.
 
+## Phoenix and LiveView
+
+Phoenix is a request pipeline plus a channel layer; LiveView is a process per connected browser tab that re-renders on the server and ships a diff. Both reward keeping the boundary between web code and domain code explicit.
+
+**Contexts are the boundary.** `MyApp.Billing` exposes functions that take and return domain structs; the controller translates HTTP into those calls and the result into a response. A controller that builds an `Ecto.Query` is a controller that cannot be tested without the web layer.
+
+```elixir
+defmodule MyAppWeb.InvoiceController do
+  use MyAppWeb, :controller
+
+  alias MyApp.Billing
+
+  def show(conn, %{"id" => id}) do
+    case Billing.fetch_invoice(id, conn.assigns.current_scope) do
+      {:ok, invoice} -> render(conn, :show, invoice: invoice)
+      {:error, :not_found} -> conn |> put_status(:not_found) |> json(%{error: "not found"})
+      {:error, :forbidden} -> conn |> put_status(:forbidden) |> json(%{error: "forbidden"})
+    end
+  end
+end
+```
+
+**The pipeline is a list of plugs** and it is where auth, body parsing and rate limiting belong, not inside actions:
+
+```elixir
+pipeline :api do
+  plug :accepts, ["json"]
+  plug :fetch_session
+  plug MyAppWeb.AuthPlug
+  plug Plug.Telemetry, event_prefix: [:my_app, :plug]
+end
+```
+
+**LiveView lifecycle, and the trap in it.** `mount/3` runs twice: once for the static HTTP render and once over the WebSocket. `connected?/1` distinguishes them, and it is the only correct place to decide whether to open a subscription or start a timer, because doing it unconditionally in the disconnected pass wastes the work and can double-subscribe.
+
+```elixir
+defmodule MyAppWeb.InvoiceLive.Index do
+  use MyAppWeb, :live_view
+
+  @impl true
+  def mount(_params, _session, socket) do
+    if connected?(socket), do: MyApp.Billing.subscribe()
+
+    {:ok, stream(socket, :invoices, MyApp.Billing.list_invoices())}
+  end
+
+  @impl true
+  def handle_event("delete", %{"id" => id}, socket) do
+    :ok = MyApp.Billing.delete_invoice(id)
+    {:noreply, stream_delete(socket, :invoices, %MyApp.Billing.Invoice{id: id})}
+  end
+
+  @impl true
+  def handle_info({:invoice_created, invoice}, socket) do
+    {:noreply, stream_insert(socket, :invoices, invoice, at: 0)}
+  end
+end
+```
+
+`stream/4` is the answer for any list that can grow: the assigns hold a stream reference, not the collection, so a thousand rows are not kept in socket state and re-diffed on every event. It needs `phx-update="stream"` on the container and a stable `id` per item. Without streams, every LiveView list is a memory line item — a few hundred kilobytes per socket times a hundred thousand sockets is a capacity plan, not a detail.
+
+**Where LiveView is the wrong tool.** Anything with heavy client-side state and no server round trip (a drawing canvas, a spreadsheet, an offline-capable form) fights the model. Anything with per-keystroke server work needs `phx-debounce` and `phx-throttle` on the input or the socket becomes a load generator. And a page that must work with JavaScript disabled is not a LiveView page — the static render exists but nothing is interactive until the socket connects.
+
+**PubSub and Presence.** `MyAppWeb.Endpoint.subscribe("invoices")` from a process, `Phoenix.PubSub.broadcast/3` from anywhere; `Phoenix.Presence` tracks who is connected with a CRDT so two nodes converge without a coordinator. Subscribe in `connected?` only, unsubscribe is automatic when the process dies — which is why the process-per-tab model is safe.
+
+**Uploads** go through `allow_upload/3` with an explicit `:max_entries`, `:max_file_size` and an `accept:` list of MIME types, then `consume_uploaded_entries/3` in the event handler. Validating in the browser is a convenience; validating `entry.client_type` and `entry.client_size` server-side is the control.
+
 ## Performance
 
 The cost is rarely CPU in your Elixir code: it is a blocked process serialising a queue, unbounded concurrency, an N+1 query, or data copying you did not see (`++` on a growing list, a sub-binary pinning a large parent, `Enum` materialising a stream). Measure by finding the slow process first (`:recon`, `:observer`, mailbox lengths), then the slow function (`mix profile.fprof`, `:eprof`, `:tprof`), then the query (Ecto telemetry, `Repo` logs).
@@ -430,6 +649,84 @@ Two ecosystem facts: Hex is small and mostly high quality, so an abandoned packa
 **`System.cmd/3`** runs a program with an argument list and no shell, which is what you want; `:os.cmd/1` goes through a shell and any interpolated string into it is injectable.
 
 **Protocols as an extension point.** `defimpl Jason.Encoder, for: MyStruct` and `defimpl String.Chars` let your types work with the ecosystem without wrappers; `defimpl Inspect` makes logs readable.
+
+## Data modelling with Ecto
+
+Ecto is not an ORM: a schema is a description of a row, a changeset is a validated set of changes, and a query is a data structure you compose before it reaches the database.
+
+**Schemas describe, changesets decide.**
+
+```elixir
+defmodule MyApp.Billing.Invoice do
+  use Ecto.Schema
+  import Ecto.Changeset
+
+  schema "invoices" do
+    field :number, :string
+    field :amount_paise, :integer
+    field :status, Ecto.Enum, values: [:draft, :issued, :paid, :void], default: :draft
+    field :issued_at, :utc_datetime_usec
+    belongs_to :customer, MyApp.Accounts.Customer
+    has_many :lines, MyApp.Billing.InvoiceLine
+    timestamps(type: :utc_datetime_usec)
+  end
+
+  def changeset(invoice, attrs) do
+    invoice
+    |> cast(attrs, [:number, :amount_paise, :issued_at])
+    |> validate_required([:number, :amount_paise])
+    |> validate_number(:amount_paise, greater_than: 0)
+    |> unique_constraint(:number)
+    |> foreign_key_constraint(:customer_id)
+    |> check_constraint(:amount_paise, name: :amount_positive)
+  end
+end
+```
+
+`unique_constraint` and `check_constraint` do nothing on their own — they translate a database error into a changeset error, and they only work if the database actually has that unique index or check constraint. A changeset with `unique_constraint(:number)` and a migration without the index is a race that will bite under load and never in tests.
+
+**Migrations own the invariants.** Constraints and indexes belong in the migration, and on a large table an index needs `CONCURRENTLY` outside a transaction:
+
+```elixir
+defmodule MyApp.Repo.Migrations.AddNumberIndex do
+  use Ecto.Migration
+
+  @disable_ddl_transaction true
+  @disable_migration_lock true
+
+  def change do
+    create unique_index(:invoices, [:number], concurrently: true)
+    create constraint(:invoices, :amount_positive, check: "amount_paise > 0")
+  end
+end
+```
+
+**Several writes that must all land: `Ecto.Multi`.** It names each step so the failure tells you which one broke, and it runs in one transaction.
+
+```elixir
+def issue(invoice, actor) do
+  Ecto.Multi.new()
+  |> Ecto.Multi.update(:invoice, Ecto.Changeset.change(invoice, status: :issued, issued_at: DateTime.utc_now()))
+  |> Ecto.Multi.insert(:audit, %MyApp.Audit.Entry{action: "issued", actor_id: actor.id})
+  |> Ecto.Multi.run(:notify, fn _repo, %{invoice: inv} -> MyApp.Mailer.invoice_issued(inv) end)
+  |> MyApp.Repo.transaction()
+end
+```
+
+`Multi.run/3` inside a transaction is where side effects go wrong: the mailer has already sent when a later step rolls back. Either put the effect after the transaction commits, or make it idempotent and driven from the audit row.
+
+**Big reads.** `Repo.stream/2` inside a transaction for exports; `preload` for associations, never a lookup per row; `select` only the columns you use, because `Repo.all` of a schema with a large `text` column is a memory event.
+
+```elixir
+MyApp.Repo.transaction(fn ->
+  MyApp.Repo.stream(from i in MyApp.Billing.Invoice, where: i.status == :paid, select: {i.number, i.amount_paise})
+  |> Stream.chunk_every(1_000)
+  |> Stream.each(&write_csv_chunk/1)
+  |> Stream.run()
+end, timeout: :infinity)
+```
+
+**Time is UTC in the database.** `:utc_datetime_usec` everywhere, `DateTime.utc_now()` in code, and conversion to a zone at the presentation boundary only. A `NaiveDateTime` that crosses into business logic is a bug that appears once a year, in the one week when the offset changes, and nobody can reproduce it.
 
 ## Security
 

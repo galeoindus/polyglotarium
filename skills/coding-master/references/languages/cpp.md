@@ -104,7 +104,7 @@ Call it with a `std::vector<std::string>` and it compiles; call it with a `std::
 
 ## Project structure
 
-```
+```text
 project/
   CMakeLists.txt            build; use CMakePresets.json for flag sets
   CMakePresets.json         named configurations (debug, release, asan, tsan)
@@ -211,6 +211,63 @@ add_subdirectory(tests)
 ```
 
 `CMAKE_CXX_EXTENSIONS OFF` matters more than it looks: with extensions on, GCC and Clang accept `gnu++20` features such as variable-length arrays and statement expressions, and the code then fails on MSVC or under `-pedantic`.
+
+### Presets, so the flags live in one place
+
+`CMakePresets.json` is the answer to "which flags did I use last time". It is versioned with the code, it is read by `cmake --preset`, and it keeps the sanitizer configuration out of your shell history.
+
+```json
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "20",
+        "CMAKE_CXX_EXTENSIONS": "OFF",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    { "name": "debug",   "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "release", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" } },
+    { "name": "asan",    "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all"
+      } },
+    { "name": "tsan",    "inherits": "debug",
+      "cacheVariables": { "CMAKE_CXX_FLAGS": "-fsanitize=thread" } }
+  ],
+  "buildPresets": [
+    { "name": "asan",   "configurePreset": "asan" },
+    { "name": "tsan",   "configurePreset": "tsan" },
+    { "name": "release","configurePreset": "release" }
+  ]
+}
+```
+
+```bash
+cmake --preset asan && cmake --build --preset asan -j"$(nproc)"
+ctest --preset debug
+```
+
+`-fno-sanitize-recover=all` is the flag that matters in CI: by default UBSan prints a diagnostic and carries on, so the job goes green with undefined behaviour in the log.
+
+### Flags that change the binary's meaning
+
+| Flag | Effect | Trap |
+|---|---|---|
+| `-std=c++20` vs `gnu++20` | strict ISO vs GNU extensions | extensions compile here and fail on MSVC |
+| `-fno-exceptions` | removes exception support | `std::vector::at`, `std::stoi` and every allocation path change behaviour |
+| `-fno-rtti` | removes `dynamic_cast`/`typeid` | `dynamic_cast` becomes a compile error; `typeid` still compiles in some places |
+| `-D_GLIBCXX_ASSERTIONS` | bounds checks in libstdc++ containers | safe to ship; small cost, no ABI change |
+| `-D_GLIBCXX_DEBUG` | full debug containers | changes container layout — never link with a normal TU |
+| `-static-libstdc++ -static-libgcc` | no libstdc++ dependency | no shared security updates for the standard library |
+| `-march=native` | target the build machine's ISA | the binary crashes with `Illegal instruction` on any older CPU; never ship it |
 
 ## Build, ABI and linking
 
@@ -403,6 +460,10 @@ The operational rule: if a bug disappears when you rebuild with `-O0`, you found
 | Exception escaping a destructor | `terminate called` — immediate abort | destructors `noexcept`; catch and log inside |
 | ODR violation: a non-`inline` definition in a header | `multiple definition` at link, or two behaviours at runtime | `inline`/`constexpr`, or move the definition to a `.cpp` |
 | Static initialisation order fiasco | crash before `main`, or a half-built global | function-local statics (Meyers singleton), not globals |
+| Data race on a plain `int` shared between threads | wrong results only under load, or a TSan report in CI and nothing locally | `std::atomic`, a mutex, or move ownership into one thread |
+| `std::async` used as a thread pool | work serialises, latency climbs with the number of "concurrent" tasks | a real pool, or `std::jthread` per long-lived worker |
+| Cancellation that never arrives | shutdown hangs on a blocking `pop`/`recv` | close the queue or use a stop-aware wait, not just `stop_requested()` |
+| Header that is not self-contained | `error: 'vector' was not declared` in a file that did not change | include what you use; run the self-contained-header probe in CI |
 
 ## Debugging
 
@@ -425,6 +486,62 @@ perf record -g ./app && perf report
 
 The three tells that identify the usual culprit: **`AddressSanitizer: heap-use-after-free` naming a `shared_ptr`/`unique_ptr` destructor** means something kept a non-owning pointer past the owner's lifetime; **a crash only inside a range-`for` or after a `push_back`** is iterator or reference invalidation from a reallocation; **TSan reporting a read/write pair on the same address from two threads** means a missing lock or atomic — and a "works on my machine, fails in CI" flake in C++ is a race far more often than anything else.
 
+### A worked session
+
+The symptom: a release build segfaults once an hour under load, and the debug build has never crashed.
+
+1. **Reproduce under a sanitizer before reading any code.** A crash that only appears optimised is UB, a race, or an uninitialised read; the sanitizer names which.
+
+```bash
+$ c++ -std=c++20 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -Iinclude src/*.cpp -o build/app_san
+$ ./build/app_san --replay traffic.log
+```
+
+```text
+==41217==ERROR: AddressSanitizer: heap-use-after-free on address 0x604000000010
+READ of size 8 at 0x604000000010 thread T0
+    #0 0x4f2b1b in Report::total() const src/report.cpp:42
+    #1 0x4f2a90 in main src/main.cpp:17
+0x604000000010 is located 0 bytes inside of 48-byte region [0x604000000010,0x604000000040)
+freed by thread T0 here:
+    #0 0x7f2c1a in operator delete(void*) (/lib/libasan.so+0x...)
+    #1 0x4f29e0 in std::default_delete<Report>::operator()(...) 
+    #2 0x4f2880 in main src/main.cpp:14
+previously allocated by thread T0 here:
+    #0 0x7f2b40 in operator new(unsigned long)
+    #1 0x4f27d0 in main src/main.cpp:12
+SUMMARY: AddressSanitizer: heap-use-after-free src/report.cpp:42 in Report::total() const
+```
+
+2. **Read the report in the right order.** The first frame is where the bad access happened — `report.cpp:42`, `Report::total()`. The interesting frames are the two allocation stacks at the bottom: `freed by` at `main.cpp:14` and `allocated by` at `main.cpp:12`. The bug is the gap between them.
+
+```cpp
+// main.cpp
+12    auto report = std::make_unique<Report>(cfg);   // owner
+13    Renderer renderer;
+14    renderer.set_report(std::move(report));        // ownership transferred
+15    ...
+17    std::cout << report->total() << '\n';         // reads the moved-from pointer
+```
+
+3. **Recognise the shape.** `report` is a `unique_ptr` that was moved into `renderer`, so `report` is now null and `renderer` owns it — but line 17 still dereferences the local. The debug build "works" because `-O0` leaves the stale pointer readable; the optimised build either elides the object or reuses the storage.
+
+4. **Fix the ownership, not the symptom.** Either keep the `unique_ptr` and pass a reference:
+
+```cpp
+auto report = std::make_unique<Report>(cfg);
+Renderer renderer;
+renderer.set_report(*report);                       // borrows, does not own
+std::cout << report->total() << '\n';
+```
+
+or move it and read through the new owner. What you must not do is add a `.get()` before the move to keep a raw pointer — that is the same bug with an extra step, and ASan will find it again next quarter.
+
+5. **Gate it.** Add the ASan preset to CI, and run the test suite through it. A suite that passes only under `-O0` is not a passing suite.
+
+When ASan is clean and the crash remains, the next tool depends on the shape: TSan if there are threads, `valgrind --tool=memcheck` if the build is a debug one and ASan is unavailable, and `gdb -batch -ex run -ex 'bt full' -ex 'info threads'` to see which thread died and what it was holding. `catch throw` is the one to remember for exception bugs, because by the time a `catch` runs, the stack that threw is gone.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -438,6 +555,9 @@ The three tells that identify the usual culprit: **`AddressSanitizer: heap-use-a
 | `terminate called after throwing an instance of 'std::runtime_error'` + `what():` | an exception reached a `noexcept` boundary or was never caught | `catch throw` in gdb; add a handler at the thread entry point |
 | `std::bad_alloc` | genuinely out of memory, or a huge size from an overflowed computation | check the size arithmetic before allocating; use `.at()`/bounds checks |
 | `undefined reference to std::__cxx11::basic_string...` | libstdc++ dual-ABI mismatch between objects | build every dependency with the same `_GLIBCXX_USE_CXX11_ABI` |
+| `error: use of deleted function 'std::unique_ptr<...>::unique_ptr(const ...&)'` | copying something that is move-only | `std::move` at the transfer point, or take by reference |
+| `error: static assertion failed: ...` | a `static_assert`, a concept, or a library constraint rejected the type | read the assertion message first — it is written for this case |
+| `error: constexpr evaluation operation count exceeds limit` | GCC's constexpr budget (33554432 by default) was hit | move the work out of the header; raise `-fconstexpr-ops-limit=` only if you must |
 
 ## Performance
 
@@ -447,11 +567,23 @@ Measure with `perf record -g` for the hot function, then `perf stat` to classify
 
 1. **Algorithm and data structure.** `unordered_map` instead of `map` when you do not need order; a flat sorted `vector` plus `lower_bound` beats both for small N and cache locality.
 2. **Data layout.** `vector<T>` of values, not `vector<unique_ptr<T>>`; struct-of-arrays when you scan one field over millions of rows. This is the biggest single win in most C++ code.
-4. **Cut allocations.** Arena/`std::pmr::monotonic_buffer_resource` for a request-scoped graph; a pool for fixed-size nodes; `small_vector`-style inline storage for the common small case.
+3. **Cut allocations.** Arena/`std::pmr::monotonic_buffer_resource` for a request-scoped graph; a pool for fixed-size nodes; `small_vector`-style inline storage for the common small case.
 
 Compile time is the other performance axis, and on a large codebase it is the one people actually feel. `-ftime-trace` (Clang) writes a JSON profile you can open in `chrome://tracing` and shows which headers cost the most; precompiled headers, `extern template`, forward declarations in headers, and a unity build for CI all cut wall time. The waste is turning on `-O3` everywhere to feel faster: it costs compile time and often slows the binary by increasing code size.
 
 The waste of time: rewriting a hot loop with manual SIMD intrinsics, or reaching for `-Ofast`/`-ffast-math`, before `perf` shows the loop is compute-bound. On typical C++ business logic the loop is memory-bound, the intrinsics change nothing, and `-ffast-math` silently breaks NaN comparisons and reproducibility.
+
+### Measuring the layout question
+
+Data layout is the biggest lever in C++, so it is the one worth measuring rather than arguing about. Write two Google Benchmark cases over the same data, one as array-of-structs and one as struct-of-arrays, both wrapping the accumulator in `benchmark::DoNotOptimize` so the optimiser cannot delete the loop. Then confirm the mechanism with the hardware counters rather than assuming it:
+
+```bash
+perf stat -e cycles,instructions,cache-misses,cache-references ./build/bench --benchmark_filter=sum
+```
+
+If `cache-misses` per element drops by roughly the ratio of the struct size to the field size, the win is bandwidth and the SoA version is the answer. If it does not, the loop is compute-bound and layout is not your problem — go back to the algorithm. That check takes one command and prevents the most common wasted week in C++ optimisation: restructuring data for a bottleneck that was never memory.
+
+Compile time deserves the same treatment. `-ftime-trace` writes a Chrome trace per translation unit; open it in `chrome://tracing` or `perfetto` and the widest bars are the headers you should remove. In practice the top three are usually `<iostream>`, a heavy framework header, and a `std::string`-heavy utility every file includes for one function.
 
 ## Security
 
@@ -517,6 +649,201 @@ jobs:
 
 The one dependency decision that ages badly is adopting a framework whose build system is its own world (older Boost.Build setups, some game engines). Every extra build system in a tree is one more thing CI has to reproduce exactly.
 
+## Concurrency and the memory model
+
+C++ gives you threads, atomics and a formal memory model, and it gives you no safety net: a data race is undefined behaviour, not a stale read. Two threads touching the same non-atomic object, at least one writing, is UB — the optimiser is allowed to assume it never happens, and it will.
+
+`std::thread` needs `-pthread` on GCC and Clang, at both compile and link time. Missing it on the link line produces `undefined reference to pthread_create` on older glibc, and silent success on newer ones, which is worse.
+
+```cpp
+#include <condition_variable>
+#include <mutex>
+#include <optional>
+#include <queue>
+
+template <class T>
+class BlockingQueue {
+public:
+    explicit BlockingQueue(std::size_t capacity) : cap_(capacity) {}
+
+    void push(T value) {
+        std::unique_lock lock(m_);
+        not_full_.wait(lock, [this] { return q_.size() < cap_ || closed_; });
+        if (closed_) return;
+        q_.push(std::move(value));
+        not_empty_.notify_one();
+    }
+
+    std::optional<T> pop() {
+        std::unique_lock lock(m_);
+        not_empty_.wait(lock, [this] { return !q_.empty() || closed_; });
+        if (q_.empty()) return std::nullopt;      // closed and drained
+        T value = std::move(q_.front());
+        q_.pop();
+        not_full_.notify_one();
+        return value;
+    }
+
+    void close() {
+        { std::lock_guard lock(m_); closed_ = true; }
+        not_empty_.notify_all();
+        not_full_.notify_all();
+    }
+
+private:
+    std::mutex m_;
+    std::condition_variable not_empty_, not_full_;
+    std::queue<T> q_;
+    std::size_t cap_;
+    bool closed_ = false;
+};
+```
+
+Four things in that class are load-bearing. `wait` takes a predicate, which is the only way to survive spurious wakeups. `notify_one` after `pop` rather than before, so the woken producer does not immediately block again. `close()` sets the flag under the lock and then notifies **both** condition variables, because a worker blocked on `pop` and a producer blocked on `push` are waiting for different predicates. And `pop` returning `std::optional` makes shutdown a value, not an exception.
+
+`std::jthread` (C++20) joins on destruction and carries a `std::stop_token`, which removes the "forgot to join" class of bug:
+
+```cpp
+#include <stop_token>
+#include <thread>
+
+std::jthread worker([&queue](std::stop_token st) {
+    while (!st.stop_requested()) {
+        if (auto item = queue.pop()) process(*item);
+    }
+});
+// scope exit: request_stop(), then join()
+```
+
+The token alone is not enough, because `pop()` blocks. Cancellation needs both a stop request and `queue.close()`, and that is the general shape of cancellation in C++: there is no preemption, so every blocking point has to be told to give up.
+
+### Ordering, in one table
+
+Atomics default to `std::memory_order_seq_cst`, which is correct and the slowest. The other orders are only usable when you can state what you are publishing.
+
+| Order | On a store | On a load | Use |
+|---|---|---|---|
+| `relaxed` | no ordering, atomicity only | same | counters, statistics, flags read only by `exchange`/CAS loops |
+| `release` | no earlier access moves after it | illegal | publish data written before the store |
+| `acquire` | illegal | no later access moves before it | read data published by a release store |
+| `acq_rel` | both | both | read-modify-write operations |
+| `seq_cst` | total order across all threads | total order | default; use when you cannot argue the others |
+
+```cpp
+std::atomic<bool> ready{false};
+int payload = 0;
+
+// producer thread
+payload = 42;                                   // plain store
+ready.store(true, std::memory_order_release);   // publishes everything above it
+
+// consumer thread
+if (ready.load(std::memory_order_acquire)) {
+    assert(payload == 42);                      // guaranteed visible
+}
+```
+
+Change both to `relaxed` and the assert can fire, on x86, in production. This is the one place where "it worked in testing" is worthless evidence.
+
+Two more facts worth having. `std::async` is not a thread pool: the standard lets the implementation defer the call to `future::get`, and the returned future blocks in its destructor, so `std::async` in a loop serialises. And false sharing is real — two `std::atomic<int>` members in one struct share a cache line and ping-pong between cores; `std::hardware_destructive_interference_size` gives the padding, but its value is not stable across translation units, so pad with a literal 64 and a comment.
+
+## Modules, headers and translation units
+
+The preprocessor is why C++ builds are slow, and everything in this section is a way of managing it.
+
+- **`#pragma once` or an include guard, never neither.** `#pragma once` is supported by every compiler in use and is shorter; the guard is portable and works over network filesystems where inode comparison fails. Either is fine; a header with neither is a bug that only shows up when it is included twice through different paths.
+- **A header must be self-contained**: it includes everything it uses and compiles alone. The probe loop in the project-structure section checks that mechanically, and it is worth putting in CI because the failure is otherwise a missing-include error in a file the author never touched.
+- **Forward-declare to cut the graph.** A header that needs only `class Widget;` and a reference should not include `widget.hpp`. Every include you remove from a widely-used header is a rebuild removed from every file that includes it.
+- **`extern template` stops re-instantiation.** `extern template class std::vector<Big>;` in the header plus an explicit instantiation in one `.cpp` keeps N translation units from each generating the same code.
+- **PIMPL trades a pointer for rebuilds.** Moving private members into an opaque `struct Impl` means changing them does not recompile clients. Worth it on a public library boundary, waste on an internal class.
+- **`<iostream>` has a static initialiser.** Including it pulls in `std::ios_base::Init`, which runs before `main` in every translation unit that includes it. `#include <iosfwd>` in headers and `<iostream>` only in `main.cpp` is the standard fix.
+
+### C++20 modules, honestly
+
+Modules replace textual inclusion with semantic import, which removes the preprocessor from the equation and makes builds parallel and order-independent. The language support is done; the tooling is not, and that gap is the practical fact.
+
+```cpp
+// src/words.cppm
+module;                       // global module fragment: includes live here
+#include <string_view>
+#include <vector>
+
+export module words;
+
+export namespace project {
+std::vector<std::string_view> split_words(std::string_view text);
+}
+```
+
+```cpp
+// src/main.cpp
+import words;
+#include <iostream>           // legal, but prefer a header unit or std module
+
+int main() {
+    for (auto w : project::split_words("the quick brown fox"))
+        std::cout << w << '
+';
+}
+```
+
+```cmake
+add_library(project_words)
+target_sources(project_words PUBLIC FILE_SET CXX_MODULES FILES src/words.cppm)
+```
+
+Where the support stands, and check the current release before planning around it: MSVC is the most complete (VS 2019 16.8 and later), Clang has modules from 16/17 with CMake 3.28 or newer driving it, and GCC arrived later and is still catching up on the standard library module. `import std;` needs a pre-built standard library module that many distributions do not ship, so `#include` in the global module fragment stays the portable choice.
+
+Two rules that avoid most pain: a module interface unit's name must match its position in the build graph, and the BMI (the compiled module artefact) is tied to the exact compiler version — so a cached build directory from a different compiler is not reusable, and CI must not share one.
+
+## Compile-time programming
+
+`constexpr` is the feature that replaced most template metaprogramming, and it is the one to reach for first: a `constexpr` function is readable, debuggable, and evaluated at compile time only when the context demands it.
+
+```cpp
+#include <array>
+#include <cstddef>
+
+// The loop is executed by the compiler.
+constexpr auto make_squares() {
+    std::array<int, 16> table{};
+    for (std::size_t i = 0; i < table.size(); ++i)
+        table[i] = static_cast<int>(i * i);
+    return table;
+}
+
+constexpr auto squares = make_squares();
+static_assert(squares[7] == 49, "table generation is wrong");
+```
+
+`static_assert` needs a message before C++17 and does not after; keep the message anyway.
+
+Concepts put the requirement in the signature, which is the difference between one error at the call site and a wall inside the implementation:
+
+```cpp
+#include <concepts>
+
+template <class T>
+concept FixedWidthInteger =
+    std::integral<T> && !std::same_as<T, bool> && (sizeof(T) <= 8);
+
+template <FixedWidthInteger T>
+constexpr T clamp_to_byte(T v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+```
+
+C++20 added `consteval` for functions that must be evaluated at compile time, and `constinit` for variables that must be constant-initialised without being `const` — the fix for the static initialisation order fiasco. C++23 added `if consteval`, which is how a function branches on whether it is being constant-evaluated:
+
+```cpp
+constexpr int scaled(int n) {
+    if consteval { return n * 2; }        // C++23; use std::is_constant_evaluated() on C++20
+    return runtime_scaled(n);
+}
+```
+
+The cost is paid at build time. A deeply recursive `constexpr` evaluation hits a compiler limit, not a language one — GCC's default operation budget is 33554432 (`-fconstexpr-ops-limit=`), and the error names it. Template instantiation depth has its own cap (`-ftemplate-depth=`). When a build slows after a constexpr change, move the computation out of the header rather than raising the limit.
+
+Reflection (P2996) would make most of this section obsolete by letting a program inspect its own types at compile time. It is targeted at C++26 and is not available in any shipping standard library at the time of writing — check the WG21 papers rather than any summary, including this one.
+
 ## Review checklist
 
 1. No raw `new`/`delete`; every resource's lifetime is expressed by a type (`unique_ptr`, `shared_ptr`, container, RAII wrapper).
@@ -529,6 +856,12 @@ The one dependency decision that ages badly is adopting a framework whose build 
 8. Destructors are `noexcept` and cannot throw; no exception crosses a C ABI boundary.
 9. No virtual calls from constructors or destructors.
 10. Size and index arithmetic is checked before it reaches an allocation, and `.at()` guards input-derived indices.
+11. Every shared mutable object is behind a mutex, an atomic, or owned by exactly one thread — and the claim is written down.
+12. Every blocking wait has a documented wake-up and a documented way to stop.
+13. Atomics that are not `seq_cst` carry a comment stating what they publish or consume.
+14. No `-march=native` and no `-ffast-math` in a shipped configuration.
+15. New headers are self-contained, and any new `constexpr` work is bounded enough not to slow the build measurably.
+16. The change passes the ASan preset, not only the debug build.
 
 ## Primary sources and version checks
 
@@ -539,3 +872,6 @@ The release and standard statements in this reference were checked against the o
 - [WG21 papers and meeting index](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/)
 - [CMake documentation — presets, targets and `target_*` commands](https://cmake.org/documentation/)
 - [Clang documentation — sanitizers, `clang-tidy`, `clang-format`](https://clang.llvm.org/docs/)
+- [GCC online documentation — `-std=` options, constexpr limits, sanitizer flags](https://gcc.gnu.org/onlinedocs/)
+- [cppreference — language and library reference with per-standard revision markers](https://en.cppreference.com/w/)
+- [C++ Core Guidelines — the rules the review checklist is derived from](https://isocpp.github.io/CppCoreGuidelines/)

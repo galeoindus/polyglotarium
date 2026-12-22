@@ -18,20 +18,8 @@
     });
   });
 
-  /* Progressive reveal: motion is decorative only; content remains visible
-     when IntersectionObserver is unavailable or reduced motion is requested. */
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var revealNodes = [].slice.call(document.querySelectorAll('.block, .stats-band, .feature-card, .lang-card, .doc-card, .closing-panel'));
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
-    revealNodes.forEach(function (node) { node.classList.add('reveal'); revealObserver.observe(node); });
-  }
+  /* No scroll-reveal: content is visible from the first paint. */
+
 
   /* ------------------------------------------------------- language filter */
   var filter = document.getElementById('langFilter');

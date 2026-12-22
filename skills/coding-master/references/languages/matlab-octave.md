@@ -292,6 +292,114 @@ means = accumarray(group(:), values(:), [nGroups 1], @mean, NaN);
 counts = accumarray(group(:), 1, [nGroups 1]);
 ```
 
+## Numerics, precision and integer classes
+
+Everything is a `double` until you say otherwise, and that default is usually right — but the places where it is wrong fail silently, so they are worth knowing by name.
+
+**The floating-point facts you need.** `eps` is 2.220446049250313e-16, the gap at 1.0; `eps(x)` is the gap at `x`. `realmax` is 1.7976931348623157e+308, and `realmin` is the smallest *normalised* positive double. Integers are exact only to 2^53 (9007199254740992), so a database ID, a nanosecond timestamp or a 64-bit hash carried as a double loses digits without warning. Print with `format long g` (15 significant digits) when verifying anything numeric; the default 4-decimal display hides exactly the errors you are looking for.
+
+**Comparisons.** `NaN == NaN` is false and `NaN ~= NaN` is true, so `x(x == NaN)` is always empty and `if (x == NaN)` is never taken. Use `isnan`, `isfinite`, `isinf`, and `isequaln` when you need equality that treats NaN as equal to itself — which is what `assert`-style test code and `unique`-style deduplication want. Two computed floats are equal only by accident: `0.1 + 0.2 == 0.3` is false, and `abs(a - b) <= tol * max(abs(a), abs(b))` is the comparison you meant. `ismembertol` and `uniquetol` exist for exactly this and are routinely forgotten.
+
+**Integer classes saturate, silently.** This is the defect that costs the most money in this language:
+
+```matlab
+>> int8(127) + int8(1)
+ans = int8
+    127                      % saturated, no warning, no overflow flag
+>> int8(200)
+ans = int8
+    127                      % saturated on conversion, not wrapped
+>> int32(3) / int32(2)
+ans = int32
+    2                        % integer division rounds, it does not promote
+>> int8(1.7)
+ans = int8
+    2                        % rounds to nearest, not truncates
+```
+
+`intmax` and `intmin` give the bounds per class, `class(x)` names the class, and `cast(x, "like", y)` converts to `y`'s class in one call. The rule that keeps code out of trouble: do arithmetic in `double`, store in the integer class. Convert at the boundary in both directions, and note that `double(int64(x))` is lossy above 2^53 — for 64-bit identifiers the honest options are keeping them as `int64` (no arithmetic beyond `==` and `~=`) or as `string` (no arithmetic at all, correct comparison).
+
+**Bitwise operations need integer inputs.** `bitand`, `bitor`, `bitxor`, `bitshift`, `bitcmp` all error on a `double` that is not integral, which is the language forcing the distinction rather than guessing. `dec2bin`, `hex2dec` and `typecast` are the conversion escape hatches; `typecast` reinterprets bytes without changing them and is the only way to see the bit pattern of a float.
+
+**Rounding and remainders.** `round` rounds half away from zero (`round(2.5)` is 3, `round(-2.5)` is -3), `fix` truncates toward zero, `floor` and `ceil` go down and up. Since R2014b `round(x, n)` rounds to `n` digits, which replaces the `round(x*100)/100` dance and its float error. `mod(a, b)` takes the sign of `b`; `rem(a, b)` takes the sign of `a`: `mod(-1, 3)` is 2 and `rem(-1, 3)` is -1. Wrap-around indexing wants `mod`; a remainder from a division wants `rem`. Getting this backwards produces an off-by-one that only appears for negative inputs, which is to say in production.
+
+**`:` versus `linspace`.** The colon operator is the right tool for a range and the wrong tool when the *count* matters. `0:0.1:1` produces 11 elements and the arithmetic is done with a correction so the last value lands on 1, but a step that does not divide the interval still yields a shorter vector than the formula predicted — `1:0.3:2` has four elements, not four-and-a-bit. `linspace(a, b, n)` fixes the endpoints and the count, and is the correct choice for anything that feeds an FFT, a plot axis, or an interpolation grid.
+
+**Precision as a design decision.** `single` halves the memory and roughly doubles throughput on memory-bound code, at about 7 significant digits. For an image pipeline or a neural network that is free performance; for a control loop accumulating over hours it is a bug. `whos` reports bytes per variable, and it is the first command to run when the failure is "out of memory" rather than "wrong answer". A `double` array of 1e8 elements is 800 MB before any temporary; a `single` copy is 400 MB; a `sparse` version of a mostly-zero matrix is often a few MB. Choose deliberately and write the choice down, because the next person will otherwise "fix" it.
+
+## Files and data interchange
+
+The file layer is where portability and correctness both leak, and the MATLAB answers are not the Octave answers.
+
+**`.mat` is not a format, it is a family.** `save("out.mat", "x")` writes a compressed v7 file; `save("out.mat", "x", "-v7.3")` writes HDF5, which is the only version that can hold a variable above 2 GB and the only one that can be partially loaded. `matfile("big.mat", "Writable", true)` then gives you `m.x(1:1000, :)` without loading the array, which is the difference between working and not on large data. Octave reads v7 and earlier; for Octave to read your file, write `-mat7-binary` from Octave or `-v7` from MATLAB, and never `-v7.3`, which needs HDF5 support Octave does not ship.
+
+**Tabular text.** The modern path is one call each way:
+
+```matlab
+opts = detectImportOptions("data.csv");
+opts.VariableTypes(3) = "datetime";     % the column the detector got wrong
+T = readtable("data.csv", opts);
+writetable(T, "out.csv");
+
+M = readmatrix("numbers.csv");          % numeric block, no table overhead
+writematrix(M, "out.csv", "Delimiter", "tab");
+C = readcell("messy.csv");              % everything as text, nothing coerced
+```
+
+`detectImportOptions` guesses, and the guesses that matter are the ones about dates, leading zeros in identifiers (`"007"` becomes 7), and columns with mixed content (which become `NaN` unless you set `TreatAsMissing`). Read the first ten rows yourself and pin the types explicitly; a pipeline that silently turns an account number into a float is a data-loss bug with a long tail.
+
+**JSON.** `jsonencode` and `jsondecode` (R2016b+) round-trip through `struct`, `cell` and numeric arrays. The asymmetries are the ones that hurt: a JSON object becomes a struct, so keys that are not valid MATLAB identifiers cannot be reached with dot syntax — index with `s.("weird-key")`; a JSON array of objects becomes a struct *array*, which is column-oriented and breaks `jsonencode` on the way back if the array was empty; and JSON `null` becomes `[]`, so "absent" and "empty" are the same value after decoding. Where the shape matters, decode into `struct` and validate field presence explicitly rather than trusting the round trip.
+
+**Streaming and hand-rolled parsing.** `fileread` for a whole small file, `fopen`/`fgetl`/`fclose` for a loop, `textscan` with an explicit format for anything large, and `dir` plus `fullfile` for paths:
+
+```matlab
+files = dir(fullfile(root, "**", "*.csv"));       % recursive glob, R2016b+
+for k = 1:numel(files)
+    p = fullfile(files(k).folder, files(k).name);
+    fid = fopen(p, "r", "n", "UTF-8");
+    assert(fid > 0, "cannot open %s", p);
+    c = onCleanup(@() fclose(fid));
+    header = fgetl(fid);
+    % ...
+end
+```
+
+Text encoding is the trap in that snippet. MATLAB's default character encoding became UTF-8 in R2020a; before that it followed the platform locale, and `feature("DefaultCharacterSet")` reports what you are actually on. Files with a byte-order mark, or written on Windows in CP-1252, will produce a first field with an invisible character in front of it — the classic `'ï»¿id'` header that fails every `strcmp`.
+
+**Octave's side.** `csvread` and `dlmread` are the old interface (both still work and both are limited to numeric data); `textscan` is the same as MATLAB's; `jsondecode` and `jsonencode` arrived in Octave 7 (2022) and are worth checking per release; `save -mat7-binary out.mat x` is the interchange default; and spreadsheet reading lives in the `io` package (`pkg load io`), not the core. A `.m` file that reads `.xlsx` with `readtable` is MATLAB-only, full stop.
+
+## MEX, C and hardware
+
+Four ways out of the interpreter, in increasing order of commitment.
+
+**MEX: C called as a function.** `mex -setup C++` picks a compiler once per machine; `mex mymex.c` produces `mymex.mexa64` on Linux, `.mexw64` on Windows, `.mexmaca64` on Apple Silicon — `mexext` prints the suffix for the current platform. The entry point is fixed:
+
+```c
+#include "mex.h"
+
+void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
+{
+    if (nrhs != 1 || !mxIsDouble(prhs[0]))
+        mexErrMsgIdAndTxt("mymex:badInput", "expected one double array");
+
+    mwSize n = mxGetNumberOfElements(prhs[0]);
+    const double *in = mxGetPr(prhs[0]);
+    plhs[0] = mxCreateDoubleMatrix(1, n, mxREAL);
+    double *out = mxGetPr(plhs[0]);
+    for (mwSize i = 0; i < n; ++i) out[i] = in[i] * 2.0;
+}
+```
+
+`-R2018a` switches to the interleaved-complex API, where `mxGetPr`/`mxGetPi` are replaced by `mxGetComplexDoubles` and a single interleaved buffer; the old split-complex API still works but is deprecated, and mixing the two in one session is the kind of error that produces plausible wrong numbers. Column-major order is the rule inside a MEX file exactly as it is outside: `mxGetPr` gives you the flat buffer down columns, so `in[i]` is `in(i+1)` in MATLAB terms.
+
+**Octave's equivalent.** `mkoctfile --mex mymex.c` builds the same `mexFunction` and produces `mymex.mex`; `mkoctfile myoct.cc` builds an `.oct` file whose entry point is `DEFUN_DLD`. A MEX file built against MATLAB headers will not load in Octave, and vice versa — the ABI is not shared, which is the single most common "port" failure.
+
+**Shared libraries without compiling a binding.** `loadlibrary("libfoo", "foo.h")` plus `calllib("libfoo", "foo_init", ...)` calls a plain C library through `libffi`. It is slower per call and awkward with structs, but it needs no compiler on the target machine, which is what makes it usable for a one-off integration.
+
+**Python, `parfor`, and the GPU.** `pyenv` reports the interpreter, `py.importlib.import_module("numpy")` imports, `py.list`/`py.dict` convert, and `pyrunfile` (R2022a+) runs a `.py` file and returns its variables. Conversion is per element and slow, so the rule is the same as everywhere: cross the boundary once with an array, not once per element. `parfor` with `parpool` gives you processes, `spmd` gives you explicit per-worker code, `parfeval` gives you futures, and `gpuArray` moves an array to the device where `.*`, `mtimes`, `pagefun` and `arrayfun` run as kernels — `gather` brings it back, and an accidental `gather` inside a loop is the usual reason GPU code is slower than the CPU version.
+
+**Code generation.** `codegen` (MATLAB Coder) turns a supported subset of the language into C, and `coder.ceval` lets that generated code call your own C functions. The subset excludes cell arrays of mixed types, dynamic field names, `eval`, most of the object system, and any function whose size cannot be determined statically — which is why "we'll generate the C later" is a constraint on how you write the MATLAB today, not a step at the end.
+
 ## Idioms that matter
 
 - Preallocate before every loop that assigns by index; assign whole columns rather than elements.
@@ -341,6 +449,10 @@ Then branch on `isOctave()` for the handful of places that genuinely differ — 
 - Two-space or four-space indent, consistently — `Ctrl+I`/`Ctrl+A` reindents the selection, and it is the only formatter available.
 - Prefer `"` strings for new code in MATLAB (R2017a+), `'` char arrays at any API boundary that expects char. In code that must run on Octave, use `'` everywhere.
 - Name the units in the variable: `timeoutSec`, `distanceM`, `freqHz`. There is no type system to catch a millisecond passed where seconds were meant.
+- Put the help text directly under the `function` line, before any code: `help movingAvg` prints it, and it is the only documentation a caller sees at the prompt. One-sentence summary first, blank line, then the detail.
+- `end` every block, even where it is optional — `if`, `for`, `while`, `function`, `classdef`. Omitting it compiles, and makes every subsequent diff ambiguous about which block it closes.
+- Continue long lines with `...`, and never break a matrix literal across lines without it; smart indent will not save you from a missing continuation, it will just move the error somewhere less obvious.
+- Suppress a Code Analyzer warning only with a reason on the same line (`%#ok<NASGU>`, `%#ok<AGROW>`), and a comment saying why. A file of unexplained pragmas is a file where the analyser has been switched off by degrees.
 
 ## Testing and CI
 
@@ -409,6 +521,38 @@ Octave's `test()` runs `%!test` blocks plus `%!assert`, `%!error`, `%!warning`, 
 
 The three tells: a shape mismatch (print `size()` of both operands — "Matrix dimensions must agree" and "Assignment has more non-singleton rhs dimensions" are the same bug); a shadowed name (`which -all` shows two files, or a variable named after a function); and a comparison that can never be true (NaN, float equality, or `char` compared elementwise).
 
+### A debugging session, start to finish
+
+The report is "the batch run gives wrong numbers on the customer's data, no error, one column". Wrong-but-not-crashing narrows the search enormously, and the sequence below is the one that works.
+
+```matlab
+>> dbstop if naninf          % or `dbstop if error` for a hard failure
+>> runBatch("customer_data")
+```
+
+Execution stops at the first NaN or Inf. `dbstack` shows the call chain; `whos` shows every variable's class, size and bytes — read the *class* column, because that is where this class of bug lives:
+
+```matlab
+K>> class(t.Temp), max(t.Temp), intmax(class(t.Temp))
+ans =
+    'int16'
+ans =
+       32767
+ans =
+       32767
+```
+
+The column arrived from the database as `int16` and has been summed ever since; it saturated at 32767 the moment the running total crossed it, and every later addition was a no-op. Nothing errors, nothing warns, and the plot looks plausible because saturation is a plateau, not a spike. The fix is at the boundary, not in the loop:
+
+```matlab
+t.Temp = double(t.Temp);          % once, where the data enters
+assert(all(t.Temp <= 1e6), "unexpected magnitude in Temp");
+```
+
+Two more moves when the class is not the answer. `which -all mean` shows every file that could be answering a call, and two lines of output there means a shadowed builtin or a stale copy on the path. And `size()` of both operands immediately before the operation that looks wrong separates a shape bug from an arithmetic one — "Matrix dimensions must agree" and "Assignment has more non-singleton rhs dimensions than non-singleton subscripts" are the same defect reported at two different lines.
+
+The fourth tell, on top of the three in the section above: a number that is *stable* but wrong, and a variable whose class is not `double`. Silent saturation, `single` precision where the data needed 53 bits, and an integer division that rounded are all this shape, and all of them are found by reading `class` and `intmax` rather than by stepping through code.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -433,8 +577,8 @@ Wins in order:
 1. Vectorise the inner loop into array operations. A matrix expression calls compiled BLAS; a loop calls the interpreter once per element. This is where the 10-100x lives.
 2. Preallocate every array that a loop writes into, and assign whole columns rather than elements.
 3. Respect column-major order — make the innermost loop the first index, and operate on columns of a matrix rather than rows.
-5. Use `sparse` for matrices that are mostly zero, and `single` precision when the data does not need 53 bits; both cut memory traffic, which is the real bottleneck for large arrays.
-6. Keep data in memory in one array instead of a cell array of small arrays, and use `containers.Map` or a sorted vector with `ismember` instead of a linear `strcmp` search over a cell array.
+4. Use `sparse` for matrices that are mostly zero, and `single` precision when the data does not need 53 bits; both cut memory traffic, which is the real bottleneck for large arrays.
+5. Keep data in memory in one array instead of a cell array of small arrays, and use `containers.Map` or a sorted vector with `ismember` instead of a linear `strcmp` search over a cell array.
 
 The optimisation that is a waste of time: replacing a `for` loop with `arrayfun`/`cellfun`/`bsxfun` to "vectorise" it. `arrayfun` is a loop with extra call overhead (often slower), and `bsxfun` has been redundant since implicit expansion arrived in R2016b. Neither changes the complexity; only a real array expression or a compiled kernel does.
 
@@ -465,11 +609,11 @@ A second waste: measuring with `tic`/`toc` around a single call. The first call 
 6. Inputs validated with an `arguments` block, `narginchk`, or `validateattributes` at every public function.
 7. No `eval`/`evalin`/`assignin`; dynamic dispatch via function handles or `str2func` with a checked name.
 8. Functions live in files named after them, or in `+pkg` folders; no `addpath` calls buried in scripts.
-10. Unit tests cover empty, `NaN`, scalar, and matrix-shaped inputs, and assert error identifiers rather than "some error".
-11. Resources released via `onCleanup`; no `clear all` and no `global` in library code.
-12. Anything claimed as an optimisation has a `profile` report or a `timeit` comparison behind it.
-13. Any code that must run under Octave stays inside the portability table: no `arguments`, no `string`, no `matlab.unittest`, and a `%!test` path that CI actually executes.
-14. Every toolbox function in the diff is named in the licensing note for the project.
+9. Unit tests cover empty, `NaN`, scalar, and matrix-shaped inputs, and assert error identifiers rather than "some error".
+10. Resources released via `onCleanup`; no `clear all` and no `global` in library code.
+11. Anything claimed as an optimisation has a `profile` report or a `timeit` comparison behind it.
+12. Any code that must run under Octave stays inside the portability table: no `arguments`, no `string`, no `matlab.unittest`, and a `%!test` path that CI actually executes.
+13. Every toolbox function in the diff is named in the licensing note for the project.
 
 ## History and versions
 

@@ -423,6 +423,76 @@ pub fn email_is_trimmed_test() {
 }
 ```
 
+## Concurrency and OTP in practice
+
+On the BEAM, concurrency is not a library feature bolted onto the language: a process is a few hundred bytes of heap and a mailbox, the scheduler preempts on reduction count, and one process crashing cannot corrupt another. Gleam's job is to put types on that model, and `gleam/otp` is the part you actually use.
+
+An actor is a process with a typed message union. The message type is the protocol, so an actor that accepts `Add(Int)` and `Get(reply_to: Subject(Int))` cannot be sent anything else — the compiler rejects it at the call site, which is a guarantee Erlang and Elixir cannot give you.
+
+```gleam
+import gleam/erlang/process
+import gleam/otp/actor
+
+pub type Message {
+  Add(Int)
+  Get(reply_to: process.Subject(Int))
+  Stop
+}
+
+fn handle(message: Message, count: Int) -> actor.Next(Int, Message) {
+  case message {
+    Add(n) -> actor.continue(count + n)
+    Get(reply_to) -> {
+      process.send(reply_to, count)
+      actor.continue(count)
+    }
+    Stop -> actor.stop()
+  }
+}
+
+pub fn start() -> Result(actor.Started(Int, Message), actor.StartError) {
+  actor.new(0)
+  |> actor.on_message(handle)
+  |> actor.start
+}
+
+pub fn increment(counter, n: Int) -> Nil {
+  actor.send(counter, Add(n))
+}
+
+// request/reply with a deadline: a wedged actor fails the caller instead of hanging it
+pub fn read(counter) -> Result(Int, Nil) {
+  actor.call(counter, with: fn(reply_to) { Get(reply_to) }, timeout: 5_000)
+}
+```
+
+`actor.send` is fire-and-forget and returns `Nil` — there is no delivery guarantee to a dead process, and no error to check, because sending to a dead pid is legal and silent. `actor.call` is the request/reply form and its timeout is mandatory: without one, a caller blocks forever behind an actor that is stuck on a slow call of its own. That is the shape of most BEAM outages — one serialisation point, then a queue, then a timeout cascade.
+
+Supervision is how a crash becomes a restart instead of an incident. A supervisor owns children and a strategy: `OneForOne` restarts only the failed child, `OneForAll` restarts all of them when one dies, `RestForOne` restarts the failed child and everything started after it. The choice is a statement about dependencies — a cache and the process that owns its ETS table must be `RestForOne`, because restarting the owner alone leaves readers pointing at a dead table. Wiring is three lines with `gleam/otp/static_supervisor`, and the helper that turns an `actor.new` builder into a child specification has been renamed across `gleam_otp` minors: copy it from hexdocs for the version you pinned rather than from a blog post.
+
+Long-running work belongs in a `gleam/otp/task`, not in the actor that received the message:
+
+```gleam
+import gleam/otp/task
+
+pub fn report() -> Result(String, Nil) {
+  task.async(fn() { expensive_query() })
+  |> task.await(30_000)
+}
+```
+
+A `task` is a process, so a panic in it does not take down the caller — it takes down the task, and `await` returns `Error(Nil)` when the task died or the timeout fired. That is the difference between "this request failed" and "this service fell over", and it is why blocking work inside a request handler is a defect rather than a style preference: the handler's process is the unit of latency for everyone queued behind it.
+
+Shared read-heavy state belongs in ETS, not behind an actor's mailbox. An actor serialises every read through one process; an ETS table with `read_concurrency` lets thousands of processes read in parallel, with one owner process holding the table and restarting it on crash. The rule of thumb: a mailbox is for writes and for state with invariants; a table is for lookups.
+
+Three failure modes worth recognising by shape:
+
+- **Growing mailbox, flat CPU.** One actor is doing blocking work (a synchronous HTTP call, a big list operation) and its queue is climbing. `:observer.start()` shows which process; `:sys.get_state/1` shows what it holds.
+- **Restart loop.** A supervisor restarts a child that dies immediately on start — usually a bad config value or a missing table. BEAM's default intensity (a few restarts in a few seconds) eventually gives up and takes the supervisor with it, which surfaces as a crashed application rather than a slow one.
+- **Timeout cascade.** One slow dependency, then every caller's timeout fires at once and the retries arrive in a burst. The fix is backpressure at the boundary — a bounded queue and a fast rejection — not a longer timeout.
+
+On the JavaScript target none of this exists. There is one thread, no preemption, and `task.async` runs on the same event loop, so a `while` loop that never yields freezes the tab or the server. Code that is correct on the BEAM is not automatically correct on JavaScript, and concurrency is the largest place the two diverge.
+
 ## Testing and CI
 
 `gleam test` compiles the package and its `test/` modules, then calls `main` in `<package>_test.gleam`. `gleeunit` runs every `pub fn` ending in `_test` and reports failures with the assertion that failed. Assertions come from `gleeunit/should`: `should.equal`, `should.be_true`, `should.fail`, `should.contain`.
@@ -458,6 +528,74 @@ jobs:
 ```
 
 Two CI notes. Pin the compiler version explicitly — an unpinned `gleam` means a new release can turn a green build red on a Monday, and the compiler's warnings do change between minors. And `gleam deps download` before `gleam build` makes the dependency step visible in the log; when a Hex resolution fails, that is the step you want to read.
+
+## Style and conventions
+
+The formatter is the arbiter of layout, so the conventions that matter are the ones it does not decide: naming, module boundaries, and how errors are shaped.
+
+- **`snake_case` for functions, variables and module names; `PascalCase` for types and constructors.** `pub fn parse_port`, `pub type PortError`, `Line(sku:, quantity:)`.
+- **Module names follow the path.** `src/my_app/user_store.gleam` is `my_app/user_store`. Underscores in file names are fine; hyphens are not.
+- **`pub` is a decision, not a default.** Everything public is API you cannot change without a major version. Helpers stay private, and `internal_modules` in `gleam.toml` marks whole subtrees as "not for consumers" so the compiler enforces it.
+- **Errors are custom types, never `String`.** `pub type ValidationError { EmptyName MissingEmail(String) }` matches and maps to a status code; `Error("invalid")` gets parsed with `string.contains` six months later.
+- **Label boolean and numeric arguments at the call site.** `list.fold(over: xs, from: 0, with: f)` is readable; `resize(list, true, 3)` is not. Gleam allows labelled arguments in the definition and requires them at the call site, which makes a two-boolean function legible by construction.
+- **`use` at the top of the function, never buried in a `case`.** The point of `use` is that the happy path reads linearly; a `use` inside a branch is a nested callback with nicer syntax.
+- **Pipes for transformations, `case` for decisions.** Three or more stages is a pipe; a `case` in the middle of a pipe is usually a named function waiting to be extracted.
+- **`////` for module and function docs**, `//` for the reason behind a line. Doc comments are what `gleam docs build` publishes to Hex, so a public function without one is undocumented on hexdocs.
+- **Name the domain, not the type.** `pub fn charge(card, paise)` beats `pub fn process(x, y)`; `unit_paise` beats `amount` when there are three currencies in the codebase.
+- **One responsibility per module, and the module name should be a noun or a verb phrase** — `order`, `pricing`, `parse_csv` — not `utils`, `helpers` or `common`.
+
+A module with the shape the conventions produce:
+
+```gleam
+//// Parsing and validation for order lines arriving from the CSV import.
+////
+//// Every function here is total: bad input becomes an `Error`, never a panic.
+
+import gleam/int
+import gleam/string
+
+pub type Line {
+  Line(sku: String, quantity: Int, unit_paise: Int)
+}
+
+pub type LineError {
+  WrongFieldCount(found: Int)
+  BadQuantity(raw: String)
+  EmptySku
+}
+
+/// Parses one CSV row. The header row must be dropped by the caller.
+pub fn parse_row(row: String) -> Result(Line, LineError) {
+  case string.split(row, ",") {
+    [sku, quantity, unit_paise] -> {
+      let sku = string.trim(sku)
+      use quantity <- result.try(parse_quantity(quantity))
+      use unit_paise <- result.try(parse_paise(unit_paise))
+      case sku {
+        "" -> Error(EmptySku)
+        _ -> Ok(Line(sku:, quantity:, unit_paise:))
+      }
+    }
+    fields -> Error(WrongFieldCount(list.length(fields)))
+  }
+}
+
+fn parse_quantity(raw: String) -> Result(Int, LineError) {
+  case int.parse(string.trim(raw)) {
+    Ok(n) if n > 0 -> Ok(n)
+    _ -> Error(BadQuantity(raw))
+  }
+}
+
+fn parse_paise(raw: String) -> Result(Int, LineError) {
+  case int.parse(string.trim(raw)) {
+    Ok(n) if n >= 0 -> Ok(n)
+    _ -> Error(BadQuantity(raw))
+  }
+}
+```
+
+Two details in that snippet are idiomatic rather than incidental. The `use ... <- result.try(...)` chain keeps the success path at one indentation level while every failure short-circuits to the same `Result` type — no `try` block, no exception, and the error type is in the signature. And `case int.parse(...) { Ok(n) if n > 0 -> ...; _ -> ... }` is the compact form of "parse and validate": the `_` is acceptable here because the scrutinee is a standard-library `Result` whose shape will not grow, which is exactly the case where a catch-all is not hiding anything.
 
 ## Top defects
 
@@ -517,6 +655,38 @@ Three tells:
 2. **`{case_clause, X}` or `function_clause`** — data arrived in a shape no pattern covers, usually from Erlang/JS interop or from JSON decoded too loosely.
 3. **A timeout with a healthy CPU graph and a growing mailbox** — one actor is doing blocking work; `:observer.start()` shows which process's queue is climbing, and `:sys.get_state/1` shows what it is holding.
 
+A worked session on a failing test, because `gleam test` output is terse by design and the useful part is knowing where to look next. Symptom: a green suite on a laptop, one red test in CI, on the JavaScript target only.
+
+```bash
+gleam test
+# 1 test failed
+#   my_app_test.negative_quantity_test
+#     expected Ok(Error(NegativeQuantity("A-1"))), got Ok(Ok(0))
+
+gleam test --target javascript --runtime node
+# same failure — so it is not the target
+```
+
+The test called `pricing.total([Line("A-1", 0, 100)], 0)` and expected a rejection; it got a total of zero. Reading `pricing.total`, the guard is `list.try_find(lines, fn(line) { line.quantity <= 0 })` — which should have found the line. Unless the list is not what the test thinks it is.
+
+```gleam
+// a scratch module, run with: gleam run -m my_app/debug
+import gleam/io
+import my_app/pricing
+import my_app/pricing.{Line}
+
+pub fn main() {
+  let lines = [Line("A-1", 0, 100)]
+  io.debug(lines)                       // [Line("A-1", 0, 100)] — the shape is right
+  io.debug(pricing.total(lines, 0))     // Ok(0)
+  io.debug(list.try_find(lines, fn(l) { l.quantity <= 0 }))  // Error(Nil)?!
+}
+```
+
+`list.try_find` returning `Error(Nil)` for a list whose only element matches means the predicate is not being applied to the element the code thinks. In this case the constructor was positional in one place and labelled in another: `Line(sku: "A-1", quantity: 0, unit_paise: 100)` in the test file, `Line("A-1", 0, 100)` in the scratch module — same thing, so the real cause was upstream: `pricing.total` had been refactored to take `List(Line)` of *validated* lines, and the validation that rejected zero quantities had moved to a caller that the test bypassed. The test was asserting behaviour the function no longer had, and it passed locally because a stale `build/` still held the previous module.
+
+`gleam clean` before re-running is the two-minute habit that would have ended the session at the first line. Two other tells from that afternoon: when a test fails on one target only, the first command is `gleam test --target javascript --runtime node` when the red run was on the BEAM, to prove the divergence is the target and not the machine. And when a `case` seems to take the wrong branch, `io.debug` the scrutinee before the `case` — Gleam's exhaustive matching means the wrong branch is nearly always the wrong value, not the wrong pattern.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -549,6 +719,54 @@ Measure first with `:timer.tc` around the suspect function, then `:eprof` or `:f
 7. On the JavaScript target, keep large collections as iterators or streams, and avoid rebuilding whole arrays per step.
 
 The waste of time: micro-tuning pattern matches, or hand-writing tail-recursive loops that `list.fold` already compiles to. The allocator, the mailbox and the query dominate; the shape of the recursion does not.
+
+## Ecosystem and libraries
+
+Gleam's own ecosystem is small and the BEAM's is thirty years old, so the honest map has two halves: what is written in Gleam, and what you reach through `@external`.
+
+| Problem | Package | Notes |
+|---|---|---|
+| Standard library | `gleam_stdlib` | `list`, `string`, `int`, `float`, `result`, `option`, `dict`, `json`, `dynamic`, `bit_array`, `string_builder`, `uri` |
+| OTP | `gleam_otp` | `actor`, `task`, `supervisor`, `static_supervisor` |
+| Erlang primitives | `gleam_erlang` | `process`, `os`, `application`, `atom`; BEAM-only |
+| HTTP server | `wisp` (handlers and middleware), `mist` (the actual server) | `wisp` gives you `Request`/`Response` values and routing helpers; `mist` is a Gleam HTTP server on the BEAM |
+| HTTP client | `gleam_httpc`, `gleam_fetch` | `httpc` wraps Erlang's `httpc`; `gleam_fetch` wraps the JS `fetch` API |
+| HTTP types | `gleam_http` | `Request`, `Response`, `Method`, `Status` shared by the client and server packages |
+| JSON | `gleam_json`, `thoas` | `gleam_json` for encoding and decoding with the stdlib decoders; `thoas` for a decoder-combinator style |
+| Front end | `lustre` | MVU framework with a virtual DOM; runs on the JavaScript target |
+| Postgres | `gleam_pgo` (or `pog`) | Typed queries over the Postgres wire protocol, no NIF |
+| SQLite | `sqlight` | NIF-backed, so it is BEAM-only and pins your build to a C toolchain |
+| Files and paths | `simplifile`, `filepath` | `simplifile` for reads and writes, `filepath` for joins and normalisation |
+| CLI arguments | `argv`, `glint` | `argv` parses; `glint` builds the command tree and help text |
+| Testing | `gleeunit`, `gleeunit/should` | Any `pub fn` ending in `_test` is a test |
+| Property tests | `gleam_qcheck`-style ports, or Erlang's `proper` via `@external` | Check Hex for the maintained one; the space moves |
+| Dev tooling | `gleam_community` packages, `glentities` | Assorted small utilities; read the source, they are short |
+
+Two structural facts about this list. First, most of the packages are small: `gleam_stdlib` is a few thousand lines, and reading the source of a dependency is normal and takes twenty minutes — do it, because the type signatures do not tell you whether a function copies a large binary. Second, the BEAM half of the world is reachable but untyped: `:cowboy`, `:telemetry`, `:jsx`, `:ssl`, Ecto and Phoenix are all callable, each through a hand-written `@external` declaration whose type you assert and whose failures arrive as `badarg` at run time.
+
+```gleam
+// The shape of every wrapper you will write over an Erlang library:
+// a typed declaration, then one small function that is the only caller.
+import gleam/bit_array
+import gleam/bool
+
+@external(erlang, "crypto", "strong_rand_bytes")
+fn strong_rand_bytes(size: Int) -> BitArray
+
+/// A URL-safe random token. Refuses anything shorter than 16 bytes.
+pub fn token(bytes: Int) -> Result(String, Nil) {
+  use <- bool.guard(when: bytes < 16, return: Error(Nil))
+  strong_rand_bytes(bytes)
+  |> bit_array.base64_url_encode(False)
+  |> Ok
+}
+```
+
+The `@external` is private and one function calls it; that is what keeps a `badarg` out of the domain. The type on the declaration is an assertion, not a check — `strong_rand_bytes` returns a binary, and if a future OTP release changed that, the compiler would still believe the annotation.
+
+Judging a Hex package: does it build on both targets if you claim both, does it use a NIF (which means a C compiler at build time and a BEAM-only artifact), is it maintained against the compiler version you pinned, and does its API return `Result` rather than panicking. A package whose functions panic on bad input moves the crash into your process, which is the opposite of what the type system was for.
+
+The gap worth naming: there is no Gleam equivalent of Rails or Phoenix, and no ORM. `wisp` plus `mist` plus `gleam_pgo` gives you a service and you write the glue — perhaps two hundred lines, which is the point. Anything larger you would be borrowing from Elixir anyway, and then the type boundary is yours to maintain.
 
 ## Where it hurts at scale
 
@@ -602,6 +820,60 @@ The rules that keep this safe:
 - **Guard by target.** `if erlang { }` and `if javascript { }` blocks and `@target(erlang)` on a function keep BEAM-only code out of a JS build, so a package can support both without `#if`-style noise.
 - **Elixir libraries work the same way.** `@external(erlang, "Elixir.MyApp.Helpers", "run")` calls an Elixir module; the arguments are Erlang terms, so a Gleam `String` is a binary and a Gleam record is a tuple with an atom tag.
 - **Callbacks cross both ways.** `gleam/erlang/process` gives you `Subject(msg)` as a typed handle to a process mailbox, which is how Erlang code can call back into a Gleam actor without either side knowing the other's types.
+
+## Deployment and releases
+
+`gleam export erlang-shipment` produces a release directory: compiled BEAM files, the dependency applications, `bin/my_app` and an `entrypoint.sh`. It is not a single binary — the ERTS is not bundled — so your container ships an Erlang runtime or depends on the image's.
+
+```bash
+gleam export erlang-shipment
+ls build/erlang-shipment
+# bin/  entrypoint.sh  lib/  releases/
+./build/erlang-shipment/entrypoint.sh run     # start
+./build/erlang-shipment/entrypoint.sh eval 'my_app@main.hello()'
+```
+
+A two-stage image that keeps the build toolchain out of the runtime:
+
+```dockerfile
+FROM erlang:27-alpine AS build
+RUN apk add --no-cache git build-base
+COPY --from=ghcr.io/gleam-lang/gleam:v1.19.2 /gleam /usr/local/bin/gleam
+WORKDIR /app
+COPY gleam.toml manifest.toml ./
+RUN gleam deps download
+COPY src ./src
+COPY test ./test
+RUN gleam export erlang-shipment
+
+FROM erlang:27-alpine
+WORKDIR /app
+COPY --from=build /app/build/erlang-shipment ./
+ENV RELEASE_COOKIE=change-me-before-deploy
+EXPOSE 8000
+ENTRYPOINT ["/app/entrypoint.sh", "run"]
+```
+
+Four operational rules that the BEAM punishes you for ignoring:
+
+1. **The distribution cookie is a root credential.** A node with a known cookie and a reachable distribution port accepts `:rpc` from anyone, which is remote code execution. Set `RELEASE_COOKIE` from a secret, never the default, and do not publish port 4369 (epmd) or the distribution port outside the pod.
+2. **Configuration comes from the environment at start-up, not from a compiled-in file.** Read it once in `main`, validate it into a typed record, and fail loudly — a missing database URL should stop the release, not surface as a `badarg` on the first request.
+3. **Health checks need a real endpoint.** A BEAM node answers TCP long before the supervision tree is up; expose a `/healthz` handler in `wisp` that reports readiness, and point the orchestrator at that rather than at the port.
+4. **Logs go to stdout as one line per event.** The Erlang logger writes to stderr by default with multi-line reports; configure a single-line formatter, or your log aggregator will split every crash report into twenty events.
+
+For the JavaScript target the artifact is different in kind:
+
+```bash
+gleam export javascript
+# build/dev/javascript/my_app/ holds ESM modules
+npx esbuild build/dev/javascript/my_app/my_app.mjs \
+  --bundle --minify --platform=node --format=esm --outfile=dist/app.mjs
+node dist/app.mjs
+```
+
+`gleam export javascript` writes modules, not a bundle; you still need a bundler for a Node deploy or a browser build, and `esbuild` is the one the Gleam templates use. `gleam.toml`'s `[javascript] runtime = "node" | "deno" | "bun"` decides what the generated code assumes about the host, and getting it wrong produces an `import` that resolves on one runtime and not another.
+
+Two release-hygiene items. Pin the compiler in the image (`v1.19.2` above, not `latest`) so a rebuild six months from now compiles the same source with the same rules. And keep `manifest.toml` in the build context — `gleam deps download` resolves exactly what it says, which is the only thing standing between you and a surprise minor of `gleam_stdlib` on deploy day.
 
 ## Review checklist
 

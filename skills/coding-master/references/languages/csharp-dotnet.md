@@ -162,6 +162,22 @@ dotnet build-server shutdown
 
 `ContinuousIntegrationBuild=true` is not cosmetic: it normalises paths in the PDB so builds are reproducible and source-link resolves.
 
+The rest of the CLI surface you actually use:
+
+```bash
+dotnet new list                                   # installed templates, short names
+dotnet new globaljson --sdk-version 11.0.100 --roll-forward latestPatch
+dotnet new buildprops && dotnet new packagesprops && dotnet new tool-manifest
+dotnet workload list && dotnet workload restore
+dotnet tool restore                               # from .config/dotnet-tools.json — commit it
+dotnet nuget locals all --clear                   # the fix for a corrupt package cache
+dotnet package search Serilog --take 5            # .NET 9+ CLI search, no browser
+dotnet package list --include-transitive --vulnerable
+dotnet sdk check                                  # which installed bands are out of support
+```
+
+Commit `.config/dotnet-tools.json` instead of installing tools globally on each agent: it pins `dotnet-ef` the way `global.json` pins the SDK, and `dotnet tool restore` is one CI line. `dotnet sdk check` is the command people forget — it lists each SDK and runtime band with its support end date, which answers "why are we still on a version that stopped getting patches".
+
 ## Language tour
 
 **Records.** `record` (reference type) and `record struct` (value type) generate value equality, `Deconstruct`, `with` expressions and a readable `ToString`.
@@ -201,6 +217,21 @@ static double Area(Shape s) => s switch
 **Spans** — `Span<T>`, `ReadOnlySpan<T>`, `Memory<T>` — are `ref struct`s: stack-only, not storable in class fields, not boxable, not usable across an `await` (C# 13 allows them as locals in async methods provided they do not cross one). They are the difference between parsing a 4 KB header with zero allocations and allocating six strings.
 
 **Source generators** emit code at compile time; `System.Text.Json` source generation is the case that matters because it makes AOT viable. Generated code is build output and belongs in `obj/`.
+
+**Collections, and what each one costs.** `List<T>` for a growable array, `Dictionary<TKey,TValue>` for lookup, `ImmutableArray<T>` when a snapshot must not change under a reader, `FrozenDictionary<K,V>` for read-mostly data built once, `ConcurrentDictionary<K,V>` for shared mutable state, `PriorityQueue<TElement,TPriority>` for schedulers. `Collection<T>` and `ReadOnlyCollection<T>` add a wrapper and rarely earn it; expose `IReadOnlyList<T>` over a private `List<T>`. `Count` is O(1) on the concrete types and O(n) on `IEnumerable<T>`, which re-enumerates.
+
+**Parameter passing.** `ref`, `out`, `in` (read-only reference, avoids a copy for large structs), `ref readonly` returns, and `scoped` (C# 11) to stop a `ref struct` escaping. Static abstract interface members then enable generic maths that compiles once per type and inlines:
+
+```csharp
+public static T Sum<T>(ReadOnlySpan<T> values) where T : INumber<T>
+{
+    T total = T.Zero;
+    foreach (var v in values) total += v;
+    return total;
+}
+```
+
+**Exceptions, `Result`, and when to throw.** Throw for programmer error and unrecoverable state; return a result type for expected failures. .NET has no built-in `Result<T>`, so pick one convention per layer. `Exception.StackTrace` is null until thrown, so log the object, not `ex.Message`.
 
 ## Common tasks, with code
 
@@ -294,6 +325,40 @@ dotnet build -warnaserror && dotnet test && dotnet run --project src/Orders -- o
 
 Bind configuration with `ValidateDataAnnotations()` and `ValidateOnStart()` so bad options fail at startup rather than as a null dereference on request 400.
 
+A minimal API endpoint with typed results, validation and a `CancellationToken`:
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http.HttpResults;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddProblemDetails();
+builder.Services.AddSingleton(TimeProvider.System);
+var app = builder.Build();
+app.UseExceptionHandler();
+
+app.MapPost("/orders", async Task<Results<Created<OrderDto>, ValidationProblem>> (
+    CreateOrderRequest req, IOrderStore store, TimeProvider clock, CancellationToken ct) =>
+{
+    var errors = new Dictionary<string, string[]>();
+    if (req.Amount <= 0) errors["amount"] = ["must be positive"];
+    if (string.IsNullOrWhiteSpace(req.Region)) errors["region"] = ["required"];
+    if (errors.Count > 0) return TypedResults.ValidationProblem(errors);
+
+    var order = await store.CreateAsync(req, clock.GetUtcNow(), ct);
+    return TypedResults.Created($"/orders/{order.Id}", order);
+});
+app.Run();
+
+public sealed record CreateOrderRequest(
+    [property: Range(0.01, 1_000_000)] decimal Amount,
+    [property: Required, MaxLength(8)] string Region);
+
+public sealed record OrderDto(string Id, decimal Amount, string Region, DateTimeOffset Placed);
+```
+
+`TypedResults` rather than `Results` gives the handler a concrete return type: testable without an HTTP client, and OpenAPI infers the shape. `AddProblemDetails()` with `UseExceptionHandler()` turns an unhandled exception into an RFC 9457 body rather than a bare 500. Under AOT or trimming, serialisation must be source-generated — `[JsonSerializable(typeof(OrderDto))]` on a `partial class ApiJson : JsonSerializerContext`, inserted into `TypeInfoResolverChain`. Skip it and there is no compile error: trimming drops the reflection metadata, the app starts, and the first serialisation throws `NotSupportedException: Metadata for type 'OrderDto' was not provided`.
+
 ## Idioms that matter
 
 - Put `<Nullable>enable</Nullable>`, `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, `<AnalysisLevel>latest-recommended</AnalysisLevel>` and `<ImplicitUsings>enable</ImplicitUsings>` in `Directory.Build.props` once. Per-project settings drift; a props file makes the guarantee uniform and reviewable in one diff.
@@ -324,6 +389,11 @@ Bind configuration with `ValidateDataAnnotations()` and `ValidateOnStart()` so b
 | `catch (Exception) { }` or `throw ex;` | Failure invisible in logs, or a stack trace that starts at the handler | Log with the exception object, then `throw;` — never `throw ex;` |
 | Shared `static` mutable state, or one `Random` instance | Test bleed between cases; duplicated or corrupt results under concurrency | Scoped services via DI; `Random.Shared` for non-crypto, `RandomNumberGenerator` for crypto |
 | Captive dependency (scoped into singleton) | `ObjectDisposedException` on the second request, or cross-request data | Resolve per scope, or inject `IServiceScopeFactory` and create a scope |
+| `IOptions<T>` captured in a field | A config reload never reaches the service; tests cannot override it | `IOptionsMonitor<T>` for reloadable settings |
+| `static JsonSerializerOptions` mutated after first use | `InvalidOperationException: ... instance is already frozen` | Configure once at construction; never touch `.Converters` after |
+| Unbounded `IMemoryCache` used as a cache | Working set climbs for hours, then an OOM kill with a flat managed heap | `SetSizeLimit` plus per-entry `Size`, or `HybridCache` with a policy |
+| Culture-sensitive `StartsWith()`/`ToUpper()` on identifiers | Turkish `i`/`İ` casing bug, or a prefix match that differs per locale | `StringComparison.OrdinalIgnoreCase` for identifiers, `CurrentCulture` for display |
+| `record` used as a mutable aggregate | `with` copies diverge silently and equality shifts under you | Records for immutable data; classes with explicit mutation for aggregates |
 
 ## Error decoder
 
@@ -339,6 +409,11 @@ Bind configuration with `ValidateDataAnnotations()` and `ValidateOnStart()` so b
 | `System.ObjectDisposedException: Cannot access a disposed object` | A scoped or `using`-ed service was used after its lifetime ended | Resolve inside the scope; `IDbContextFactory` for background work |
 | `System.Threading.Tasks.TaskCanceledException: A task was canceled.` | Cancellation token fired, or an HTTP timeout surfaced as cancellation | Distinguish caller cancellation from timeout; check `HttpClient.Timeout` |
 | `System.Text.Json.JsonException: The JSON value could not be converted to X` | Shape or casing mismatch (`PascalCase` vs `camelCase`), or an enum sent as a string | `PropertyNameCaseInsensitive`, `JsonStringEnumConverter`, explicit DTOs |
+| `CS1996: Cannot await in the body of a lock statement` | `lock` compiles to `Monitor`, which is thread-affine and cannot be held across an await | `SemaphoreSlim.WaitAsync` with `try`/`finally` `Release` |
+| `NETSDK1147: ... the following workloads must be installed` | A platform TFM (`net10.0-android`, `-ios`) with no workload | `dotnet workload restore`, and pin the SDK band |
+| `NU1605: Detected package downgrade` | A direct `PackageReference` is older than a dependency requires | Bump the direct reference, or set the version centrally |
+| `InvalidOperationException: Unable to resolve service for type 'X' while attempting to activate 'Y'` | Never registered, or registered in a different container | Register it, and set `ValidateOnBuild = true` so this fails at startup |
+| `System.TypeInitializationException` | A `static` field initialiser threw; the cause is `InnerException` | Read `InnerException`, move the work out of the initialiser |
 
 ## Debugging
 
@@ -363,6 +438,29 @@ Three tells that identify the usual culprit:
 3. Frames alternate between your `foreach`/`ToList` and `Microsoft.EntityFrameworkCore.Query.*` dozens of times — N+1 lazy loading; the fix is a projection or `.Include`, not a faster loop.
 
 SOS commands worth knowing: `clrstack -a`, `dumpheap -stat` (first thing to run for a leak), `dumpasync`, `syncblk` (the answer to "why is it hung"), `gcroot <addr>`.
+
+### A worked session: memory climbing in a container
+
+Symptom: the pod is OOM-killed every few hours and the logs say nothing.
+
+```bash
+dotnet-counters monitor -p 4711 --counters System.Runtime,Microsoft.AspNetCore.Hosting
+#   cpu-usage 12%  working-set 1.4 GB  gc-heap-size 82 MB  gen-0-gc-count rising
+```
+
+A managed heap flat at 82 MB while the working set climbs means the growth is not managed objects. That comparison alone saves an hour: it rules out an object cache and points at native memory — connection pools, sockets, TLS buffers. Two branches:
+
+```bash
+dotnet-dump collect -p 4711 -o live.dmp && dotnet-dump analyze live.dmp
+#   > dumpheap -stat     # confirm no managed type is growing
+#   > dumpasync          # tasks parked, and on what
+#   > syncblk            # threads blocked rather than leaking
+dotnet-gcdump collect -p 4711 -o a.gcdump     # then again ten minutes later
+dotnet-gcdump report a.gcdump > a.txt && dotnet-gcdump report b.gcdump > b.txt
+diff a.txt b.txt | head -40                   # the type that grew, if managed
+```
+
+If `dumpheap -stat` shows a growing managed type it is a cache or an event subscription; `gcroot <addr>` prints the retention chain, usually `static field -> ConcurrentDictionary -> your key`. If nothing managed grows, count connections: `dotnet-counters monitor -p 4711 --counters Microsoft.Data.SqlClient.EventSource` shows pool sizes, and an unbounded pool is a `SqlConnection` opened outside a `using`. Sockets are the other usual suspect — a `new HttpClient()` per call leaves `TIME_WAIT` sockets behind. The fix is structural (bounded cache, factory-managed handler chain, a dashboard on `process_working_set_bytes`), not a bigger memory limit.
 
 ## Testing and CI
 
@@ -433,8 +531,155 @@ Wins in the order they usually pay:
 7. Stream instead of buffer: `IAsyncEnumerable<T>`, `JsonSerializer.DeserializeAsyncEnumerable`, response compression for large JSON.
 8. Only then micro-optimise, and only with a BenchmarkDotNet harness you keep in the repo.
 
+Before and after on the allocation pattern every parser has: `Split` plus substrings versus one span pass.
+
+```csharp
+// before: 4 allocations per line — the Split array, the substrings, the parsed strings
+public static (string Host, int Port) Parse(string line)
+{
+    var parts = line.Split(':');
+    return (parts[0], int.Parse(parts[1]));
+}
+
+// after: no intermediate allocation, and explicit about what it rejects
+public static (string Host, int Port) Parse(ReadOnlySpan<char> line)
+{
+    var colon = line.LastIndexOf(':');
+    if (colon <= 0 || colon == line.Length - 1)
+        throw new FormatException($"expected host:port, got '{line}'");
+
+    var portSpan = line[(colon + 1)..];
+    if (!int.TryParse(portSpan, out var port) || port is < 1 or > 65535)
+        throw new FormatException($"bad port '{portSpan}'");
+
+    return (line[..colon].ToString(), port);
+}
+```
+
+A million lines is a million fewer `string` objects and one gen-0 collection instead of a dozen. The final `ToString()` is deliberate: the host escapes as a `string` because something stores it, so the allocation happens once rather than four times. Judge it with `[MemoryDiagnoser]` — `Allocated` is the number that moves, not the nanoseconds.
+
 The optimisation that is a waste of time: hand-converting `List<T>` to arrays, swapping `foreach` for indexed `for`, or pooling small short-lived objects "to reduce GC". Short-lived small allocations die in gen 0 and cost a pointer bump; the measurement noise from these rewrites exceeds the gain, and the pooled version usually introduces a lifetime bug that costs more than the microseconds it saved.
 
+## Dependency injection and lifetimes
+
+Three lifetimes, one rule: a service must never capture a service that will be disposed before it.
+
+| Lifetime | Registration | One instance per | Disposed by |
+|---|---|---|---|
+| Singleton | `AddSingleton<T>()` | process | the host, at shutdown |
+| Scoped | `AddScoped<T>()` | HTTP request or explicit `CreateScope()` | the scope, when it ends |
+| Transient | `AddTransient<T>()` | each resolution | the scope that resolved it |
+
+`DbContext` and anything holding request state are scoped; stateless collaborators, caches and `IOptions` wrappers are singleton; `HttpClient` is never a singleton you `new` and never a transient you construct per call — `AddHttpClient<TClient>()` gives a typed client over a pooled handler.
+
+The classic defect is a singleton taking a scoped dependency. In Development the host validates scopes and you get `System.InvalidOperationException: Cannot consume scoped service 'MyApp.Infrastructure.AppDbContext' from singleton 'MyApp.Api.OutboxWorker'.` In Production `ValidateScopes` defaults to `false`, so the graph resolves and the root provider hands out an instance that lives for the process: cross-request state, a `DbContext` shared by concurrent requests, and `A second operation was started on this context instance` under load. Set it explicitly rather than trusting the environment default:
+
+```csharp
+builder.Host.UseDefaultServiceProvider(o =>
+{
+    o.ValidateScopes = true;    // default true only in Development
+    o.ValidateOnBuild = true;   // every registered graph constructible at startup
+});
+
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IOrderStore, EfOrderStore>();
+builder.Services.AddHttpClient<IRatesClient, RatesClient>(c =>
+{
+    c.BaseAddress = new Uri("https://rates.example.invalid/");
+    c.Timeout = TimeSpan.FromSeconds(5);
+});
+builder.Services.AddOptions<PaymentOptions>()
+    .Bind(builder.Configuration.GetSection("Payments"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+```
+
+Background work runs outside any request scope, so it creates one through `IServiceScopeFactory`: `await using var scope = scopes.CreateAsyncScope();` then `scope.ServiceProvider.GetRequiredService<IOrderStore>()` per iteration. `CreateAsyncScope` matters — a scope holding an `IAsyncDisposable` throws `InvalidOperationException: 'X' type only implements IAsyncDisposable` when disposed synchronously. Never put a `using` on a service you resolved from the container; the container owns it. Keyed registrations (since .NET 8) cover two implementations of one interface without a factory: `AddKeyedScoped<IStore, PostgresStore>("pg")` with `[FromKeyedServices("pg")]` on the parameter.
+
+## Concurrency and parallelism
+
+The thread pool is shared, and its scheduling assumes work items finish quickly. Nearly everything that degrades at scale in an ASP.NET Core service degrades by occupying a pool thread while waiting for something else.
+
+- `lock` (which is `Monitor`) for short CPU-only critical sections over a `private readonly object _gate = new();`. Never lock on `this`, a `Type` or a `string` — those are reachable from outside and a foreign lock can deadlock you. `await` inside `lock` is `CS1996`: the compiler stopping you from releasing a thread-affine lock on another thread.
+- `SemaphoreSlim(1, 1)` with `await WaitAsync()` and `Release()` in `finally` for the async equivalent. It is not reentrant, so a helper re-entering the same semaphore inside the critical section deadlocks.
+- `Interlocked.Increment`/`Add`/`CompareExchange` for counters and single-word state; `Volatile.Read`/`Write` for a flag. A compound read-modify-write is never atomic, and `long`/`double` are not guaranteed atomic on every platform.
+- `Channel<T>` for producer/consumer. `Channel.CreateBounded<T>(new BoundedChannelOptions(512) { FullMode = BoundedChannelFullMode.Wait })` gives backpressure; an unbounded channel is a memory leak with a queue API.
+- `Parallel.ForEachAsync(items, new ParallelOptions { MaxDegreeOfParallelism = 8 }, body)` for bounded parallel I/O. `Task.WhenAll` over ten thousand tasks is not parallelism, it is ten thousand continuations queued at once.
+- `await Task.WhenAll(...)` rethrows the first exception, not an `AggregateException`; the rest are only reachable through the task objects.
+- `Task.Run` inside a request handler moves work to another pool thread and buys nothing. `ThreadPool.SetMinThreads` is a plaster over blocking calls that hides starvation until the next spike.
+
+```csharp
+using System.Threading.Channels;
+
+var channel = Channel.CreateBounded<Work>(new BoundedChannelOptions(512)
+{
+    FullMode = BoundedChannelFullMode.Wait,
+});
+
+var producers = Enumerable.Range(0, 2).Select(p => Task.Run(async () =>
+{
+    for (var i = 0; i < 5_000; i++)
+        await channel.Writer.WriteAsync(new Work(p, i));
+}));
+
+var consumers = Enumerable.Range(0, 4).Select(_ => Task.Run(async () =>
+{
+    await foreach (var item in channel.Reader.ReadAllAsync())
+        Process(item);
+}));
+
+await Task.WhenAll(producers);
+channel.Writer.Complete();
+await Task.WhenAll(consumers);
+
+static void Process(Work w) => Thread.SpinWait(10);
+record struct Work(int Producer, int Index);
+```
+
+`ConcurrentDictionary.GetOrAdd` runs the factory more than once under contention — documented, not a bug. If the factory has side effects (an insert, a charge, an HTTP call), use `Lazy<T>` values with `LazyThreadSafetyMode.ExecutionAndPublication`. The dictionary also does not make your values thread-safe: an atomic map of mutable `List<T>` is still a data race.
+
+## Data access with EF Core
+
+`DbContext` is three things at once — a unit of work, an identity map and a change tracker. It is not thread-safe, it is not a connection, and its lifetime should be one request or one explicit unit of work.
+
+1. **Project.** `Select(o => new OrderDto(...))` issues one statement with the columns you need. `Include` then mapping in memory fetches every column of every table and produces a cartesian explosion across two or more collections.
+2. **`AsNoTracking()` on read paths.** Tracking exists so `SaveChanges` can diff; a read-only query that tracks allocates a snapshot per entity.
+3. **`AsSplitQuery()` when including two or more collections**, trading one wide join for a few narrow queries. Measure both — the answer depends on row counts.
+4. **Never let `IQueryable<T>` escape the data layer.** A caller adding `.Where` composes onto a query you thought was bounded, and the SQL you reviewed is not the SQL that runs.
+5. **`ExecuteUpdateAsync`/`ExecuteDeleteAsync` for bulk writes** — one statement, bypassing the tracker, so entities already loaded will not reflect the change.
+6. **Migrations are a deployment step.** `Database.Migrate()` at boot races when two replicas start together and needs DDL rights the app should not hold. Generate an idempotent script in the pipeline and run it as a job.
+
+```csharp
+public sealed class EfOrderStore(AppDbContext db) : IOrderStore
+{
+    public async Task<IReadOnlyList<OrderDto>> RecentAsync(string region, int take, CancellationToken ct) =>
+        await db.Orders
+            .AsNoTracking()
+            .Where(o => o.Region == region)
+            .OrderByDescending(o => o.Placed)
+            .Take(take)
+            .Select(o => new OrderDto(o.Id, o.Amount, o.Region, o.Placed))
+            .ToListAsync(ct);
+
+    public async Task<OrderDto> CreateAsync(CreateOrderRequest req, DateTimeOffset now, CancellationToken ct)
+    {
+        var order = new Order { Id = Guid.NewGuid(), Amount = req.Amount, Region = req.Region, Placed = now };
+        db.Orders.Add(order);
+        await db.SaveChangesAsync(ct);
+        return new OrderDto(order.Id.ToString("n"), order.Amount, order.Region, order.Placed);
+    }
+}
+```
+
+Optimistic concurrency needs a token the database maintains: `[Timestamp] public byte[] RowVersion { get; set; } = [];` maps to `rowversion` on SQL Server, while PostgreSQL uses `modelBuilder.Entity<Order>().UseXminAsConcurrencyToken()`. A conflict surfaces as `DbUpdateConcurrencyException`, whose `Entries` names the losing row — return 409 rather than retrying blindly.
+
+```bash
+dotnet ef migrations add AddOrderRowVersion -p src/MyApp.Infrastructure -s src/MyApp.Api
+dotnet ef migrations script --idempotent -p src/MyApp.Infrastructure -s src/MyApp.Api -o artifacts/migrate.sql
+dotnet ef migrations has-pending-model-changes -p src/MyApp.Infrastructure -s src/MyApp.Api
+```
+
+`has-pending-model-changes` (EF Core 8+) is the CI gate for a model edited without a migration; without it the failure arrives as a runtime `InvalidOperationException: The model backing the context has changed`, or a silently missing column. Log SQL while diagnosing, never permanently: `LogTo(Console.WriteLine)` with `EnableSensitiveDataLogging()` belongs in Development only, because parameters are frequently personal data.
 ## Security
 
 - **Insecure deserialisation.** `BinaryFormatter` (removed or blocked on modern .NET) and Newtonsoft's `TypeNameHandling.All`/`Auto` let an attacker name the type to instantiate, which is remote code execution. Fix: `System.Text.Json` with concrete DTOs; if you must accept polymorphic payloads, use an explicit allow-list discriminator, never `TypeNameHandling`.

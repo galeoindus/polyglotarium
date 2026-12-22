@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Solidity</span></nav>
   <h1>Solidity</h1>
-  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/solidity.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/solidity.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">22 sections · <code>references/languages/solidity.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/solidity.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Contract-oriented, statically typed, ABI-defined boundaries; 256-bit unsigned/signed ints, <code>bytes32</code>, no floats, no <code>null</code>, no exceptions in the host sense</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>EVM — a 256-bit stack machine, 1024-deep stack, one persistent key-value store of 32-byte slots; L2s run the same bytecode on their own VM</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>Foundry (<code>forge</code>, git submodules, <code>foundry.toml</code>) or Hardhat (npm + solc-js); <code>solc</code> alone for a single file</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>forge test</code> (unit, fuzz, invariant, fork); <code>npx hardhat test</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>Slither (security and dataflow), solhint (style), <code>forge lint</code> in recent Foundry</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>forge fmt</code>; <code>prettier-plugin-solidity</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>forge test --debug</code> step debugger; Remix; <code>cast run</code> to replay a real transaction</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>forge test --gas-report</code>, <code>forge snapshot</code>, <code>hardhat-gas-reporter</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>0.8.x has been the line since December 2020, with several patch releases a year; check the current release before pinning a compiler</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>DeFi (AMMs, lending, perps), tokens and ERC-20/721/1155, DAOs and governance, bridges, rollups and L2 system contracts, NFT marketplaces, on-chain identity</p></strong></div><div class="poster-cell"><span>First appeared</span><strong><p>Designed by Gavin Wood in 2014, first implemented by Christian Reitwiessner; 0.1 in 2015, 0.8 (checked arithmetic by default) in December 2020</p></strong></div><div class="poster-cell"><span>Deployment target</span><strong><p>Any EVM chain: Ethereum mainnet, Arbitrum, Optimism, Base, Polygon, BNB Chain, plus private and app-chain deployments</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Contract-oriented, statically typed, ABI-defined boundaries; 256-bit unsigned/signed ints, <code>bytes32</code>, no floats, no <code>null</code>, no exceptions in the host sense</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>EVM — a 256-bit stack machine, 1024-deep stack, one persistent key-value store of 32-byte slots; L2s run the same bytecode on their own VM</strong></div><div class="poster-cell"><span>Package and build tool</span><strong>Foundry (<code>forge</code>, git submodules, <code>foundry.toml</code>) or Hardhat (npm + solc-js); <code>solc</code> alone for a single file</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>forge test</code> (unit, fuzz, invariant, fork); <code>npx hardhat test</code></strong></div><div class="poster-cell"><span>Linter</span><strong>Slither (security and dataflow), solhint (style), <code>forge lint</code> in recent Foundry</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>forge fmt</code>; <code>prettier-plugin-solidity</code></strong></div><div class="poster-cell"><span>Debugger</span><strong><code>forge test --debug</code> step debugger; Remix; <code>cast run</code> to replay a real transaction</strong></div><div class="poster-cell"><span>Profiler</span><strong><code>forge test --gas-report</code>, <code>forge snapshot</code>, <code>hardhat-gas-reporter</code></strong></div><div class="poster-cell"><span>Release cadence</span><strong>0.8.x has been the line since December 2020, with several patch releases a year; check the current release before pinning a compiler</strong></div><div class="poster-cell"><span>Where it is used</span><strong>DeFi (AMMs, lending, perps), tokens and ERC-20/721/1155, DAOs and governance, bridges, rollups and L2 system contracts, NFT marketplaces, on-chain identity</strong></div><div class="poster-cell"><span>First appeared</span><strong>Designed by Gavin Wood in 2014, first implemented by Christian Reitwiessner; 0.1 in 2015, 0.8 (checked arithmetic by default) in December 2020</strong></div><div class="poster-cell"><span>Deployment target</span><strong>Any EVM chain: Ethereum mainnet, Arbitrum, Optimism, Base, Polygon, BNB Chain, plus private and app-chain deployments</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Solidity compiles to EVM bytecode: a 256-bit stack machine with a single persistent key-value store of 32-byte slots and no garbage collector, so every storage write is a priced, permanent act. Types are static and there are no floats, no <code>null</code>, and no exceptions in the host sense — failure is a revert that unwinds the whole call frame and refunds unused gas.</p>
@@ -59,6 +59,7 @@ abstract contract Pausable {
 
 contract Oracle is Pausable, IPriceFeed {
     error Stale(uint256 updatedAt);
+    error Unauthorized(address caller);
 
     address public immutable admin;
     uint256 public price;
@@ -116,6 +117,7 @@ optimizer_runs = 200
 via_ir = false
 fuzz = { runs = 1024 }
 invariant = { runs = 256, depth = 64 }</code></pre>
+<p>Two structural rules survive audits. Production code lives under <code>src/</code> and nothing else does — an auditor&#x27;s scope is the deployed bytecode, so every file in <code>src/</code> that is not deployed is a line they must read and you must justify. And interfaces live in their own files (<code>src/interfaces/IVault.sol</code>) rather than at the top of the implementation, because the interface is the ABI you publish and the implementation is the thing you replace; an upgrade should not touch the interface file at all. The <code>test/</code> tree mirrors <code>src/</code> one-for-one (<code>src/Vault.sol</code> → <code>test/Vault.t.sol</code>), so a reviewer can see at a glance which contract has no test. Keep <code>script/</code> idempotent and per-environment: one file per chain, addresses read from the environment, so a re-run on a fresh chain reproduces the same layout.</p>
 <p>Beginners put mocks and helpers under <code>src/</code> so they get audited, counted against the 24 KB limit and deployed; put them in <code>test/</code> or <code>src/mocks/</code> with an explicit exclusion. The second common slip is writing a test file named <code>VaultTest.sol</code> — forge only runs files matching <code>*.t.sol</code>, so the test silently never executes. Third: hand-rolling <code>require</code>-based access control and token transfers instead of importing OpenZeppelin, which is both a correctness and an audit-cost problem.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code># create a project
@@ -162,6 +164,7 @@ forge inspect Vault storage-layout    # slot-by-slot map — check before upgrad
 npm init -y &amp;&amp; npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
 npx hardhat init &amp;&amp; npx hardhat compile &amp;&amp; npx hardhat test
 npx hardhat node                      # local chain</code></pre>
+<p>The toolchain decision is worth making once, deliberately. Foundry if your tests are about the EVM — fuzz, invariants, forked state, cheatcodes — because tests are Solidity and can call internal functions through a harness and assert on storage directly. Hardhat if they are about your JavaScript/TypeScript client, because the plugin ecosystem (TypeChain bindings, <code>hardhat-deploy</code> for named deployments, <code>hardhat-verify</code> for multi-explorer verification) is where the integration value is. Running both is normal at scale: Foundry for the security suite, Hardhat for deployment scripting and client integration. What is not negotiable either way is a pinned <code>solc</code> and a committed lockfile, because the artefact hash is the only link between the audit and the chain.</p>
 <p>Foundry compiles with native <code>solc</code> and runs tests in Solidity, so tests can <code>vm.prank</code>, <code>vm.deal</code>, <code>vm.warp</code> and read storage directly; Hardhat compiles with <code>solc-js</code> and runs tests in JavaScript, which wins when the thing under test is your SDK. Many teams run both — Foundry for fuzz and invariants, Hardhat for deployment scripting and bindings.</p>
 <h2 id="the-evm-and-gas">The EVM and gas</h2>
 <p>Understanding the machine explains both the bugs and the bills. The stack is 1024 slots deep and only the top 16 are addressable by <code>DUP</code>/<code>SWAP</code>, which is exactly what &quot;stack too deep&quot; means.</p>
@@ -295,6 +298,7 @@ contract VaultTest is Test {
     }
 }</code></pre>
 <p>Recurring tasks, with the shortest correct form:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Task</th><th>Shortest correct form</th></tr></thead><tbody><tr><td>Read an ERC-20 balance safely</td><td><code>IERC20(t).balanceOf(who)</code> — never <code>t.balanceOf(who)</code> on an untyped address</td></tr><tr><td>Send ETH and know it worked</td><td><code>(bool ok,) = to.call{value: v}(&quot;&quot;); if (!ok) revert TransferFailed();</code></td></tr><tr><td>Move tokens in</td><td><code>SafeERC20.safeTransferFrom(t, from, address(this), amount)</code>, then check the balance delta</td></tr><tr><td>Round a share price down</td><td><code>assets * totalSupply() / totalAssets()</code> with <code>mulDiv</code> to avoid the intermediate overflow</td></tr><tr><td>Reject a stale oracle</td><td><code>if (block.timestamp - updatedAt &gt; MAX_STALENESS) revert Stale(updatedAt);</code></td></tr><tr><td>Bound a loop over caller data</td><td><code>if (n &gt; MAX_BATCH) revert TooMany();</code> before the <code>for</code></td></tr><tr><td>Read a storage struct cheaply</td><td><code>Item storage it = items[id];</code> then <code>it.qty</code> — a <code>memory</code> copy costs a full slot read per field</td></tr><tr><td>Emit an audit trail</td><td><code>emit X(a, b, c);</code> with at most three <code>indexed</code> fields</td></tr><tr><td>Compare two strings</td><td><code>keccak256(bytes(a)) == keccak256(bytes(b))</code> — <code>==</code> on <code>string</code> is not defined</td></tr><tr><td>Hash a struct for signing</td><td><code>keccak256(abi.encode(TYPEHASH, f1, f2))</code>, then wrap in the EIP-712 digest</td></tr><tr><td>Get the caller&#x27;s ETH value</td><td><code>msg.value</code>, and remember it is per call frame, not per function</td></tr><tr><td>Make a value immutable</td><td><code>uint256 public immutable fee;</code> set in the constructor</td></tr><tr><td>Prevent re-entry on a view</td><td>read the guard from storage in the view too, or price from a source that cannot be mid-update</td></tr></tbody></table></div>
 <h2 id="top-defects">Top defects</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Reentrancy</td><td>Funds drain in one tx; the attacker&#x27;s contract calls back before your balance update lands</td><td>Checks-effects-interactions; <code>nonReentrant</code>; update balances before the transfer</td></tr><tr><td>Read-only reentrancy</td><td>A view function returns a stale price mid-callback and a third-party protocol is drained</td><td>Compute prices from a source that cannot be mid-update, or add a guard the views also check</td></tr><tr><td>Missing access control</td><td>Anyone calls <code>setOwner</code>, <code>withdraw</code>, <code>initialize</code></td><td>Modifier on every privileged function; <code>_disableInitializers()</code> on the implementation</td></tr><tr><td>Uninitialised proxy</td><td>Implementation contract taken over, then upgraded through</td><td>Constructor calls <code>_disableInitializers()</code>; initialise in the same tx as the deploy</td></tr><tr><td>Integer wrap in <code>unchecked</code></td><td>Balance goes to <code>2**256-1</code> or a huge number</td><td>Keep 0.8 checked arithmetic; audit every <code>unchecked</code> block by hand</td></tr><tr><td>Division before multiplication</td><td>Fee or share rounds to zero; dust accumulates in the contract</td><td>Multiply first, divide last; round in the protocol&#x27;s favour and document the direction</td></tr><tr><td>Precision loss in share maths</td><td>First depositor steals from the next via donation and rounding</td><td>Virtual shares/assets offset (ERC-4626 pattern), or minimum initial deposit</td></tr><tr><td>Unchecked low-level <code>call</code></td><td>Transfer silently fails and state moves anyway</td><td><code>(bool ok, ) = to.call{value: v}(&quot;&quot;); require(ok)</code>; <code>SafeERC20</code> for tokens</td></tr><tr><td>Non-standard ERC-20s</td><td><code>transfer</code> returns nothing (USDT) or takes a fee, so accounting drifts</td><td><code>SafeERC20</code>; measure the balance delta, not the requested amount</td></tr><tr><td><code>delegatecall</code> to a user-supplied target</td><td>Attacker runs arbitrary code in your storage context and takes everything</td><td>Allow-list targets; never let a parameter choose the implementation</td></tr><tr><td>Storage layout collision in upgrades</td><td>Upgraded contract reads garbage into a critical slot</td><td>Append-only layout, storage gaps, <code>forge inspect storage-layout</code> diff in CI</td></tr><tr><td>Oracle manipulation</td><td>A spot price read from a thin pool is moved in one tx</td><td>TWAP over a window, multiple sources, sanity bounds and staleness checks</td></tr><tr><td>Signature replay and malleability</td><td>The same signed approval is reused, on another chain or twice</td><td>EIP-712 domain with <code>chainid</code> + verifying contract, per-signer nonce, reject high-<code>s</code>, never trust <code>ecrecover</code> returning zero</td></tr><tr><td><code>tx.origin</code> authorisation</td><td>A phishing contract relays the victim&#x27;s call</td><td><code>msg.sender</code> always</td></tr><tr><td>Stale assumptions about opcodes</td><td><code>selfdestruct</code> no longer deletes code (EIP-6780); gas costs changed across forks</td><td>Re-check against the target EVM version; avoid <code>selfdestruct</code> entirely</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
@@ -331,8 +335,8 @@ contract VaultInvariantTest is Test {
             token.mint(u, 1_000e18);
             vm.prank(u);
             token.approve(address(vault), type(uint256).max);
-            targetContract(address(vault));
         }
+        targetContract(address(vault));
     }
 
     function invariant_SharesBackedByAssets() public view {
@@ -359,9 +363,170 @@ forge inspect Vault storage-layout &gt; /tmp/new-layout.txt   # diff against the
 <p>After 0.8, the release notes that actually change code you write:</p>
 <ul><li><strong>0.8.4</strong> — custom errors, cheaper and ABI-decodable.</li><li><strong>0.8.8</strong> — <code>override</code> no longer needed when implementing an interface function.</li><li><strong>0.8.13</strong> — <code>using ... for</code> on user-defined value types and global functions.</li><li><strong>0.8.17</strong> — <code>memory-safe</code> assembly annotation. <strong>0.8.20</strong> — default EVM target becomes Shanghai, so <code>PUSH0</code> appears in bytecode and chains without it reject the contract. <strong>0.8.22</strong> — file-level <code>using</code>. <strong>0.8.24</strong> — transient storage via <code>tstore</code>/<code>tload</code> (EIP-1153) on Cancun, and <code>require(cond, CustomError())</code>. Later 0.8.x releases are mostly codegen, <code>mcopy</code> usage and optimizer work; check the current release for the exact patch.</li></ul>
 <p>EVM-version coupling is the trap: a compiler that targets Cancun emits opcodes Shanghai-only chains (and every pre-Cancun L2) cannot execute, and the deploy fails or the contract reverts at runtime. Set <code>evm_version</code> to the oldest chain you deploy to, not to the newest one you can compile for.</p>
+<h2 id="abi-encoding-and-calldata">ABI, encoding and calldata</h2>
+<p>The ABI is the contract&#x27;s real interface, and most integration bugs are encoding bugs rather than logic bugs. Every external call is: a 4-byte selector (the first four bytes of <code>keccak256</code> of the canonical signature) followed by 32-byte words of arguments. Static types occupy one word each; dynamic types (<code>bytes</code>, <code>string</code>, arrays) occupy one word holding a byte offset to a length-prefixed payload.</p>
+<pre><code>// selector: 0xa9059cbb, from keccak256(&quot;transfer(address,uint256)&quot;)[0:4]
+bytes4 sel = bytes4(keccak256(&quot;transfer(address,uint256)&quot;));</code></pre>
+<p>Four encoders, and using the wrong one is how signatures get forged:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Encoder</th><th>Padding</th><th>Use it for</th></tr></thead><tbody><tr><td><code>abi.encode(a, b)</code></td><td>32-byte words, offsets for dynamic types</td><td>hashing structs, <code>call</code> payloads, anything decoded later</td></tr><tr><td><code>abi.encodePacked(a, b)</code></td><td>none — arguments are packed tight</td><td>hashing <em>fixed-width</em> values only, e.g. <code>keccak256(abi.encodePacked(a, b))</code> for two addresses</td></tr><tr><td><code>abi.encodeWithSelector(sel, args)</code></td><td>as <code>encode</code></td><td>building a low-level call without a typed interface</td></tr><tr><td><code>abi.encodeCall(IFoo.f, (args))</code></td><td>as <code>encode</code>, selector checked at compile time</td><td>the safe default for low-level calls</td></tr></tbody></table></div>
+<p><code>encodePacked</code> with two dynamic types is ambiguous: <code>encodePacked(&quot;a&quot;, &quot;bc&quot;)</code> and <code>encodePacked(&quot;ab&quot;, &quot;c&quot;)</code> produce the same bytes, so a signature over that hash can be replayed with different inputs. Hash each dynamic value separately first, or use <code>encode</code>.</p>
+<p>Decoding is where untyped calls go wrong:</p>
+<pre><code>error BadReturnData();
+error CallFailed(bytes reason);
+
+function callAndDecode(address target, bytes memory data) internal returns (uint256) {
+    (bool ok, bytes memory ret) = target.call(data);
+    if (!ok) {
+        // bubble the callee&#x27;s revert data up unchanged, so the outer trace is readable
+        assembly (&quot;memory-safe&quot;) { revert(add(ret, 0x20), mload(ret)) }
+    }
+    if (ret.length &lt; 32) revert BadReturnData();
+    return abi.decode(ret, (uint256));
+}</code></pre>
+<p>Two habits worth having. Check <code>ret.length</code> before <code>abi.decode</code>, because a contract that returns nothing (USDT-style) or returns a <code>bool</code> where you expect a <code>uint256</code> will otherwise decode garbage or revert with a bare panic. And when the target is a typed interface, <code>staticcall</code> plus <code>abi.decode</code> is still fine, but <code>IFoo(target).f()</code> gives you the type check for free and is what a reviewer prefers.</p>
+<p>EIP-712 typed data is the same encoding with a domain prefix, and getting the domain wrong is the classic cross-chain replay:</p>
+<pre><code>bytes32 constant DOMAIN_TYPEHASH =
+    keccak256(&quot;EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)&quot;);
+bytes32 constant ORDER_TYPEHASH =
+    keccak256(&quot;Order(address maker,uint256 amount,uint256 nonce,uint256 deadline)&quot;);
+
+struct Order { address maker; uint256 amount; uint256 nonce; uint256 deadline; }
+
+function domainSeparator() public view returns (bytes32) {
+    return keccak256(abi.encode(
+        DOMAIN_TYPEHASH, keccak256(&quot;Vault&quot;), keccak256(&quot;1&quot;), block.chainid, address(this)
+    ));
+}
+
+function hashOrder(Order memory o) internal pure returns (bytes32) {
+    return keccak256(abi.encode(ORDER_TYPEHASH, o.maker, o.amount, o.nonce, o.deadline));
+}
+
+function digest(Order memory o) internal view returns (bytes32) {
+    return keccak256(abi.encodePacked(&quot;\x19\x01&quot;, domainSeparator(), hashOrder(o)));
+}</code></pre>
+<p>The struct field order in <code>ORDER_TYPEHASH</code> must match the struct declaration exactly, and the type name must match the struct name; a mismatch produces a digest the off-chain signer never signed, and the failure looks like &quot;signature invalid&quot; on every request. <code>cast hash-zero</code>, <code>cast wallet sign</code> and <code>forge test --debug</code> are how you check a digest against a viem or ethers signer before shipping.</p>
+<p>Finally, <code>msg.data</code> is the whole calldata and <code>msg.sig</code> its first four bytes — the two things a proxy <code>fallback</code> needs to forward a call without knowing its shape.</p>
+<h2 id="working-with-token-standards">Working with token standards</h2>
+<p>Most Solidity is token plumbing, and the standards are looser than their names suggest.</p>
+<p><strong>ERC-20.</strong> <code>decimals()</code> is not part of the original standard and varies: 18 for most, 6 for USDC and USDT, 8 for WBTC. Never hard-code <code>1e18</code>; read <code>decimals()</code> once and cache it in an <code>immutable</code>. Four behaviours break naive integrations: a <code>transfer</code> that returns nothing instead of <code>true</code> (USDT on mainnet), a fee taken on transfer so the recipient receives less than the amount, a rebasing balance that changes without a transfer, and a <code>transfer</code> that returns <code>false</code> rather than reverting. <code>SafeERC20</code> handles the first and fourth; only a balance-delta measurement handles the second and third.</p>
+<pre><code>error FeeOnTransferUnsupported(uint256 sent, uint256 received);
+
+function pullExact(IERC20 token, address from, uint256 amount) internal {
+    uint256 before = token.balanceOf(address(this));
+    token.safeTransferFrom(from, address(this), amount);
+    uint256 received = token.balanceOf(address(this)) - before;
+    if (received != amount) revert FeeOnTransferUnsupported(amount, received);
+}</code></pre>
+<p><strong>ERC-721.</strong> <code>safeTransferFrom</code> calls <code>onERC721Received</code> on the recipient if it is a contract, which is a reentrancy vector into anything that mints or transfers in the hook. <code>ownerOf</code> reverts for a nonexistent token, <code>balanceOf</code> does not; use <code>ownerOf</code> when the token may not exist and handle the revert. <code>tokenURI</code> may be unbounded in size and may revert — never call it on-chain from a hot path.</p>
+<p><strong>ERC-1155.</strong> Batch transfers move several ids in one call, and the receiver hook is <code>onERC1155Received</code>/<code>onERC1155BatchReceived</code>. A contract that accepts 1155s without implementing the hook reverts the transfer, so a marketplace that uses <code>safeTransferFrom</code> will fail on a wallet contract that only handles 721.</p>
+<p><strong>ERC-4626.</strong> The share maths is where value leaks. Two rules: round in the vault&#x27;s favour at every step (<code>previewDeposit</code> down, <code>previewRedeem</code> down, <code>previewMint</code> up, <code>previewWithdraw</code> up), and offset the first-depositor inflation attack with virtual shares and assets rather than a minimum deposit.</p>
+<pre><code>// the OZ 5 virtual-offset pattern, abbreviated
+function _convertToShares(uint256 assets, Math.Rounding rounding) internal view returns (uint256) {
+    return assets.mulDiv(totalSupply() + 10 ** _decimalsOffset(), totalAssets() + 1, rounding);
+}</code></pre>
+<p>Without the offset, an attacker deposits 1 wei, donates a large amount directly to the vault, and the next depositor&#x27;s shares round to zero while their assets stay in the pool.</p>
+<p><strong>EIP-2612 permit and Permit2.</strong> A <code>permit</code> signature sets an allowance in one transaction, which is convenient and dangerous: the signature is valid until its <code>deadline</code> and its <code>nonce</code> is used, so a permit sitting in a mempool is a claim ticket. Always check <code>deadline</code>, always use the token&#x27;s own <code>nonces(owner)</code>, and never accept a permit whose <code>spender</code> is not <code>address(this)</code>.</p>
+<p><strong>WETH.</strong> Sending ETH to a contract triggers <code>receive()</code> with a 2,300-gas stipend, which is not enough to write storage. If your <code>receive()</code> writes state, use <code>selfdestruct</code>-free patterns and prefer WETH (<code>deposit</code>/<code>withdraw</code>) so the accounting is one code path instead of two.</p>
+<h2 id="deployment-and-release-engineering">Deployment and release engineering</h2>
+<p>A deploy is a sequence with a checkpoint at every step, and the failure modes are all &quot;half deployed&quot;.</p>
+<pre><code># 1. build and size check — EIP-170 is a hard wall at 24,576 bytes
+forge build --sizes
+
+# 2. dry run: simulates and prints the trace, sends nothing
+forge script script/Deploy.s.sol:Deploy --rpc-url $RPC_URL
+
+# 3. broadcast, then verify in the same command
+forge script script/Deploy.s.sol:Deploy \
+  --rpc-url $RPC_URL --broadcast --verify --account deployer --slow
+
+# 4. verification failed or the script died mid-way: resume, do not redeploy
+forge script script/Deploy.s.sol:Deploy --rpc-url $RPC_URL --broadcast --resume
+
+# 5. post-deploy assertions
+cast code $VAULT --rpc-url $RPC_URL | head -c 40          # must not be 0x
+cast call $VAULT &quot;totalAssets()(uint256)&quot; --rpc-url $RPC_URL
+cast call $VAULT &quot;asset()(address)&quot; --rpc-url $RPC_URL
+cast storage $VAULT 0 --rpc-url $RPC_URL                  # confirm slot 0 is what you think</code></pre>
+<p>The script itself should take its sender from the CLI, not from an environment variable:</p>
+<pre><code>// script/Deploy.s.sol
+import {Script, console} from &quot;forge-std/Script.sol&quot;;
+import {Vault} from &quot;../src/Vault.sol&quot;;
+import {IERC20} from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;
+
+contract Deploy is Script {
+    function run() external returns (Vault vault) {
+        address asset = vm.envAddress(&quot;ASSET&quot;);
+        vm.startBroadcast();                 // sender comes from --account or --ledger
+        vault = new Vault(IERC20(asset));
+        vm.stopBroadcast();
+        console.log(&quot;Vault deployed at&quot;, address(vault));
+    }
+}</code></pre>
+<p><code>--slow</code> waits for each transaction to be mined before sending the next, which costs a minute and saves you from a nonce race on a congested chain. <code>--resume</code> is the important one: a script that broadcast three of five transactions and then failed on verification must not be re-run from the top, or you deploy a second copy of everything.</p>
+<p>Deterministic addresses come from CREATE2, and they are how you get a contract at the same address on every chain:</p>
+<pre><code>forge create src/Vault.sol:Vault --rpc-url $RPC_URL --account deployer \
+  --constructor-args $ASSET --salt $(cast keccak &quot;vault-v1&quot;)
+cast compute-address --nonce 0 $DEPLOYER     # predict a CREATE address</code></pre>
+<p>The salt must be identical across chains and the deployer must be the same address, which means a fresh EOA per environment breaks determinism — use the same deployer key (a multisig or a deterministic smart account) or accept different addresses per chain.</p>
+<p>Key handling, in order of preference: a hardware wallet (<code>--ledger</code>, <code>--trezor</code>), an encrypted keystore (<code>cast wallet import deployer --interactive</code>, then <code>--account deployer</code>), a KMS-backed signer for CI, and never a plaintext private key in an environment variable in a CI system whose logs are readable by the team. If a key has ever been in an env var, treat it as compromised and rotate.</p>
+<p>The release checklist that matters after the bytecode lands:</p>
+<ol><li>Ownership transferred to a multisig, or <code>renounceOwnership</code> called deliberately, in a transaction that is visible in the deploy log.</li><li>Any proxy admin is a timelock, and the implementation constructor called <code>_disableInitializers()</code>.</li><li><code>forge inspect &lt;Contract&gt; storage-layout</code> saved next to the release tag, so the next upgrade has something to diff.</li><li>Source verified on the explorer the users actually read, with the exact compiler and optimizer settings from <code>foundry.toml</code>.</li><li>The deployed bytecode&#x27;s <code>keccak256</code> matches the local artefact (<code>cast code</code> piped through <code>cast keccak</code>), which is the only proof the audited commit is the deployed one.</li></ol>
+<h2 id="a-debugging-session">A debugging session</h2>
+<p>An invariant test fails in CI and nobody touched the vault logic. The session, in order.</p>
+<pre><code>$ forge test --match-contract VaultInvariantTest -vv
+[FAIL: invariant_SharesBackedByAssets()] (runs: 256, calls: 6144)
+    [Sequence] (original: 4, shrunk: 1)
+        sender=0x00000000000000000000000000000000000003C4
+        addr=[src/mocks/FeeToken.sol:FeeToken]0x2e2347... 
+        calldata=deposit(uint256) args=[1000000000000000000]</code></pre>
+<p>One call breaks the property, which is the whole point of shrinking: <code>totalShares() &lt;= totalAssets()</code> fails after a single deposit, on the fee-charging token the invariant suite deploys as one of its targets. The token takes 1% on every transfer.</p>
+<pre><code>forge test --match-test invariant_SharesBackedByAssets -vvvv 2&gt;&amp;1 | head -40</code></pre>
+<pre><code>  [7251] Vault::deposit(1000000000000000000)
+    ├─ emit Deposited(user: 0x...03C4, assets: 1000000000000000000, shares: 1000000000000000000)
+    ├─ [2523] FeeToken::transferFrom(0x...03C4, Vault: [0x2e23...], 1000000000000000000)
+    │   ├─ emit Transfer(from: 0x...03C4, to: Vault: [0x2e23...], value: 990000000000000000)
+    │   └─ ← [Return] true
+    └─ ← [Return] 1000000000000000000</code></pre>
+<p>Read the two event payloads against each other: the vault credited <code>1000e18</code> shares and logged <code>1000e18</code> of assets, while the token moved <code>990e18</code>. <code>totalAssets()</code> is <code>asset.balanceOf(address(this))</code>, so it now reports <code>990e18</code> against <code>1000e18</code> shares and the invariant is right to fail. The trace did not need the step debugger — it needed the two numbers side by side, which is why <code>-vvvv</code> (decoded events and arguments) beats <code>-vv</code> (pass/fail) for anything involving amounts.</p>
+<p>The cause is an assumption in <code>deposit</code>: that the amount requested equals the amount received. This is not a rounding bug, and no <code>mulDiv</code> or virtual offset fixes it.</p>
+<pre><code>// before: shares priced off the requested amount
+function deposit(uint256 assets) external nonReentrant returns (uint256 shares) {
+    if (assets == 0) revert ZeroAmount();
+    uint256 supply = totalShares;
+    uint256 free = totalAssets();
+    shares = supply == 0 ? assets : assets * supply / free;
+    totalShares = supply + shares;
+    sharesOf[msg.sender] += shares;
+    emit Deposited(msg.sender, assets, shares);
+    asset.safeTransferFrom(msg.sender, address(this), assets);
+}
+
+// after: price off what actually arrived, and record that number
+function deposit(uint256 assets) external nonReentrant returns (uint256 shares) {
+    if (assets == 0) revert ZeroAmount();
+    uint256 supply = totalShares;
+    uint256 free = totalAssets();
+
+    asset.safeTransferFrom(msg.sender, address(this), assets);   // interaction first
+    uint256 received = totalAssets() - free;                     // what actually landed
+    if (received == 0) revert ZeroAmount();
+
+    shares = supply == 0 ? received : received * supply / free;
+    if (shares == 0) revert ZeroAmount();
+
+    totalShares = supply + shares;                               // effects after
+    sharesOf[msg.sender] += shares;
+    emit Deposited(msg.sender, received, shares);
+}</code></pre>
+<p>Note what the fix costs: the transfer now precedes the effects, which is the ordering this file otherwise tells you to avoid. That is why <code>nonReentrant</code> on the entry point is not optional here, and why the honest alternative is a <code>_pullExact</code> helper that returns the delta so the effects can still be written before any external call the caller can observe. Pick one and write down why.</p>
+<p>Then re-run the suite with the counterexample pinned as a unit test, and keep the fee token in the invariant target list:</p>
+<pre><code>forge test --match-contract VaultInvariantTest --invariant-runs 512 --invariant-depth 128
+forge test --match-test testFuzz_RoundTripNeverProfits --fuzz-runs 20000</code></pre>
+<p>The transferable lesson: this class of bug is found by adversarial doubles, never by a well-behaved mock. Fee-on-transfer, rebasing, non-returning and 6-decimal tokens belong in the invariant suite from day one, because production will hand you all four and the unit tests will stay green through every one of them.</p>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://docs.soliditylang.org/">Solidity documentation</a></li><li><a href="https://docs.soliditylang.org/en/latest/080-breaking-changes.html">Solidity 0.8 breaking changes</a></li><li><a href="https://github.com/ethereum/solidity/releases">Solidity compiler releases</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-170">EIP-170: contract code size limit</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-1153">EIP-1153: transient storage</a></li><li><a href="https://book.getfoundry.sh/">Foundry Book</a></li><li><a href="https://docs.openzeppelin.com/contracts/5.x/">OpenZeppelin Contracts documentation</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#the-evm-and-gas">The EVM and gas</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#gas-and-performance">Gas and performance</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#upgradeability-and-proxies">Upgradeability and proxies</a><a href="#review-checklist">Review checklist</a><a href="#history-and-versions">History and versions</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#the-evm-and-gas">The EVM and gas</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#gas-and-performance">Gas and performance</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#upgradeability-and-proxies">Upgradeability and proxies</a><a href="#review-checklist">Review checklist</a><a href="#history-and-versions">History and versions</a><a href="#abi-encoding-and-calldata">ABI, encoding and calldata</a><a href="#working-with-token-standards">Working with token standards</a><a href="#deployment-and-release-engineering">Deployment and release engineering</a><a href="#a-debugging-session">A debugging session</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="smalltalk.html">← Smalltalk</a><a class="next" href="sql.html">SQL →</a></nav></section>
 </main>

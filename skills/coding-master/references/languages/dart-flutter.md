@@ -26,6 +26,27 @@ You build AOT for release and JIT for hot reload, which is why a debug build is 
 
 Version facts that change what you write: null safety is sound since 2.12 and the `--no-sound-null-safety` escape hatch is gone; records, patterns and sealed classes arrived in 3.0; `Isolate.run` in 2.19; the formatter changed to tall style in 3.7; `dart:html` is deprecated in favour of `package:web` and `dart:js_interop`; the `macro` experiment was paused, so `build_runner` codegen is still the answer.
 
+## History and versions
+
+Half the Dart material on the internet predates null safety and will not compile against a current SDK, so the version a snippet was written for is part of the snippet. Dates below are release dates; confirm minor details against the changelog before quoting them.
+
+| Version | Date | What it changed that still matters |
+|---|---|---|
+| Dart 1.0 | November 2013 | Optional typing, unsound; almost everything was assignable to almost everything |
+| Dart 2.0 | August 2018 | Strong mode became the only mode, `new` became optional, the type system got teeth |
+| Dart 2.12 / Flutter 2.0 | March 2021 | Sound null safety. `String?` became a distinct type and the unsound escape hatch was removed |
+| Dart 2.15 | December 2021 | Isolate groups, which made `Isolate.spawn` cheap enough to use per task rather than per app |
+| Dart 2.17 | May 2022 | Enhanced enums with members, super parameters, named arguments in any position |
+| Dart 3.0 / Flutter 3.10 | May 2023 | Records, patterns, switch expressions, `sealed`/`final`/`base`/`interface` class modifiers, `dart:js_interop` |
+| Dart 3.3 | 2024 | Extension types: zero-cost wrappers with a distinct static type |
+| Dart 3.4 | May 2024 | The `macro` experiment; later paused, so `build_runner` remains the codegen answer |
+| Dart 3.7 | February 2025 | The tall-style formatter, selected by the language version in `pubspec.yaml` |
+| Dart 3.8 | 2025 | Null-aware elements in collection literals; a trailing comma no longer forces a split |
+
+Two consequences worth planning for. A `pubspec.yaml` pinned at `sdk: '>=2.17.0 <3.0.0'` cannot use records, and one stale package pins the whole application to that language version — bump the constraint and run `dart fix --apply` rather than hand-rewriting call sites. And because the 3.7 formatter rewrites essentially every file, do that upgrade as its own commit with no logic changes, and add the commit to `.git-blame-ignore-revs` so `git blame` still points at the author rather than at the reformat.
+
+The Flutter side moves faster and drags the framework along with the SDK. Flutter 3.0 (May 2022) made Material 3 the default theme and previewed Impeller; Impeller became the default renderer on iOS in 3.10 (May 2023) and on Android in 3.27 (December 2024), which retired a whole class of shader-compilation jank and a matching set of workarounds. `WillPopScope` was deprecated in favour of `PopScope` in 3.12 (August 2023); `textScaleFactor` was replaced by `TextScaler` in 3.16 (November 2023). When a tutorial tells you to add `MaterialApp(useMaterial3: true)`, it is pre-3.16 material and the flag is now the default.
+
 ## The Dart language
 
 Everything here applies to server code, CLIs and the pure logic that should be testable without a widget tree.
@@ -82,6 +103,137 @@ Flutter's model is three trees. **Widgets** are immutable descriptions, cheap an
 **Navigation** means a router (`go_router`, or the imperative `Navigator`) with declared routes, deep links and typed arguments. The old `Navigator.push(MaterialPageRoute(...))` still works but does not survive a web refresh without extra plumbing.
 
 **Platform integration** is a plugin over a method channel, a `dart:ffi` binding, or a platform view. Platform views are the expensive option: each composites a native surface, so a list of them scrolls badly.
+
+## State management, in practice
+
+The framework ships `setState` and `InheritedWidget`; everything above that is a library opinion. Three properties matter regardless of which one you pick: state has exactly one owner, reads are narrow enough that a keystroke does not rebuild the page, and the state type makes illegal combinations unrepresentable.
+
+The shape below is Riverpod because it is compile-checked and testable without a widget tree. The same structure works in Bloc with events in place of methods — the discipline, not the package, is the point.
+
+**The state is a sealed type, not a bag of flags.**
+
+```dart
+sealed class CartState {
+  const CartState();
+}
+
+final class CartLoading extends CartState {
+  const CartLoading();
+}
+
+final class CartReady extends CartState {
+  const CartReady(this.lines);
+  final List<CartLine> lines;
+  int get totalPaise => lines.fold(0, (sum, line) => sum + line.unitPaise * line.qty);
+}
+
+final class CartFailed extends CartState {
+  const CartFailed(this.message);
+  final String message;
+}
+```
+
+**The controller owns the transitions and nothing else** — no `BuildContext`, no navigation, no formatting.
+
+```dart
+final cartRepositoryProvider = Provider<CartRepository>(
+  (ref) => throw UnimplementedError('override in main()'),
+);
+
+final cartControllerProvider =
+    AsyncNotifierProvider<CartController, CartState>(CartController.new);
+
+class CartController extends AsyncNotifier<CartState> {
+  @override
+  Future<CartState> build() async {
+    try {
+      return CartReady(await ref.read(cartRepositoryProvider).lines());
+    } on Object catch (error) {
+      return CartFailed('$error');
+    }
+  }
+
+  Future<void> remove(String sku) async {
+    final previous = state.valueOrNull;
+    if (previous is! CartReady) return;
+    state = AsyncData(CartReady([
+      for (final line in previous.lines)
+        if (line.sku != sku) line,
+    ]));
+    try {
+      await ref.read(cartRepositoryProvider).remove(sku);
+    } on Object {
+      state = AsyncData(previous);   // put back exactly what was on screen
+      rethrow;
+    }
+  }
+}
+```
+
+**The widget watches one derived number, so it rebuilds for that number only.**
+
+```dart
+class CartBadge extends ConsumerWidget {
+  const CartBadge({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final totalPaise = ref.watch(
+      cartControllerProvider.select(
+        (async) => switch (async.valueOrNull) {
+          CartReady(:final totalPaise) => totalPaise,
+          _ => null,
+        },
+      ),
+    );
+    if (totalPaise == null) return const SizedBox.shrink();
+    return Text(formatPaise(totalPaise));
+  }
+}
+```
+
+**The test drives the controller with no widget pumped at all.**
+
+```dart
+class _FailingRepo implements CartRepository {
+  @override
+  Future<List<CartLine>> lines() async =>
+      [const CartLine(sku: 'A1', qty: 1, unitPaise: 49900)];
+
+  @override
+  Future<void> remove(String sku) async => throw StateError('offline');
+}
+
+test('a failed remove rolls the optimistic update back', () async {
+  final container = ProviderContainer(
+    overrides: [cartRepositoryProvider.overrideWithValue(_FailingRepo())],
+  );
+  addTearDown(container.dispose);
+
+  await container.read(cartControllerProvider.future);
+  final before = container.read(cartControllerProvider).valueOrNull! as CartReady;
+  expect(before.totalPaise, 49900);
+
+  await expectLater(
+    container.read(cartControllerProvider.notifier).remove('A1'),
+    throwsA(isA<StateError>()),
+  );
+
+  final after = container.read(cartControllerProvider).valueOrNull! as CartReady;
+  expect(after.totalPaise, 49900, reason: 'optimistic removal was rolled back');
+});
+```
+
+Choosing between the four that teams actually use:
+
+| Option | State shape | Read granularity | Test story | Where it stops fitting |
+|---|---|---|---|---|
+| `setState` | fields on a `State` | whole widget subtree | needs `pumpWidget` | two screens need the same value |
+| `provider` + `ChangeNotifier` | mutable class, `notifyListeners` | `context.watch` rebuilds the reader | instantiate the notifier | notifiers grow into a god object |
+| `flutter_bloc` | events in, immutable states out | `BlocBuilder` with `buildWhen` | `blocTest` without a tree | boilerplate per trivial action |
+| `flutter_riverpod` | providers, sealed state | `select` and `ref.watch` at the leaf | `ProviderContainer` overrides | team does not learn the provider graph |
+
+Four rules that hold in all four: side effects belong in `ref.listen`/`BlocListener`, not in `build`; a notifier never touches `Navigator` or `ScaffoldMessenger` directly, it exposes a state the widget reacts to; override the repository provider in `main()` so tests and flavors differ by injection rather than by `if`; and dispose anything a notifier creates — a `StreamSubscription` in a `StateNotifier` outlives the screen unless `ref.onDispose` cancels it.
 
 ## Project structure
 
@@ -347,6 +499,95 @@ final name = switch (user.profile) {
 - **Document the why in `///`; let the name carry the what.** "Retries twice because the gateway returns 503 during settlement" beats restating the signature.
 - **Every `ignore:` carries a reason and a ticket**, or the lint baseline rots.
 - **Keep `analysis_options.yaml` stricter than the default** with `strict-casts`, `strict-inference`, `strict-raw-types`.
+- **Prefer a sealed state plus a `switch` over a set of `bool` flags.** `isLoading`, `hasError` and `isEmpty` admit combinations that cannot happen and force defensive branches into every widget that reads them.
+- **Name a test for the behaviour, not the widget.** `'applies the 10% discount above 500 rupees'` survives a refactor; `'test CartPage'` is a placeholder.
+- **Public API means `///` and a documented parameter.** `dart doc` output is what another team reads before deciding to depend on your package, and an undocumented `bool` parameter is a support ticket.
+
+## Accessibility and internationalisation
+
+Both are cheap if designed in and expensive to retrofit, because both change layout, not just strings.
+
+**Semantics is the accessibility tree the platform reads.** Flutter builds one automatically from text and standard widgets, which is why a plain `TextButton(child: Text('Pay'))` needs nothing. It goes wrong when the control is an `IconButton` with no label, an image carrying meaning, or a tappable `Container`.
+
+```dart
+IconButton(
+  onPressed: _addToCart,
+  icon: const Icon(Icons.add_shopping_cart),
+  tooltip: 'Add to cart',            // tooltip also feeds the semantics label
+)
+
+// A composite row that should be announced as one item, not four fragments:
+MergeSemantics(
+  child: ListTile(
+    title: Text(line.sku),
+    subtitle: Text(formatPaise(line.totalPaise)),
+    trailing: IconButton(
+      onPressed: () => _remove(line.sku),
+      icon: const Icon(Icons.delete_outline),
+      tooltip: 'Remove ${line.sku}',
+    ),
+  ),
+)
+```
+
+Assert it in a test rather than trusting a screenshot:
+
+```dart
+testWidgets('the add button is reachable by name', (tester) async {
+  final handle = tester.ensureSemantics();
+  await tester.pumpWidget(const CartApp());
+
+  expect(find.bySemanticsLabel('Add to cart'), findsOneWidget);
+
+  await tester.tap(find.bySemanticsLabel('Add to cart'));
+  await tester.pump();
+  expect(find.text('1 item'), findsOneWidget);
+  handle.dispose();
+});
+```
+
+The non-negotiables: a tap target of at least 48 by 48 logical pixels (44 points on iOS) via `MaterialTapTargetSize` or padding; text contrast of 4.5:1 for body copy and 3:1 for large text; meaning never carried by colour alone, so an overdue invoice says "overdue" and does not just turn red; and layout that survives `MediaQuery.textScalerOf(context).scale(1.0)` at 2.0. Since Flutter 3.16 that is `TextScaler`, and `MediaQuery.textScaleFactorOf` is deprecated — a hardcoded `height:` on a `TextStyle` combined with 2.0 scaling clips descenders in Devanagari and Tamil, so prefer `height: null` plus `StrutStyle` where alignment matters.
+
+**Localisation runs through `gen-l10n`.** One `l10n.yaml` at the project root, one `.arb` file per locale under `lib/l10n/`, and generated `AppLocalizations` in the build:
+
+```yaml
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+```
+
+```json
+{
+  "@@locale": "en",
+  "cartItemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@cartItemCount": {
+    "description": "Badge on the cart tab",
+    "placeholders": { "count": { "type": "int" } }
+  }
+}
+```
+
+```dart
+MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,   // en, hi, ta, ...
+  home: const CartPage(),
+);
+
+// in a widget
+Text(AppLocalizations.of(context).cartItemCount(lines.length))
+```
+
+Plurals go in the message, never in Dart, because Hindi has one/other, Tamil has one/other, and English is not the general case. Dates, numbers and money go through `intl` with an explicit locale rather than the device default, so a screenshot from a QA phone in `en_US` does not render `₹1,23,456.00` as `INR 123,456.00`:
+
+```dart
+final inr = NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 2);
+final day = DateFormat.yMMMd('en_IN').format(instant.toLocal());
+```
+
+For right-to-left locales, use the directional widgets and never hardcode a side: `EdgeInsetsDirectional.only(start: 16)`, `AlignmentDirectional.centerStart`, `TextAlign.start`, and `Icons.arrow_back` mirrored automatically by `Directionality`. A codebase that used `left`/`right` everywhere needs a grep, not a bug report. Fonts are the other half: a Devanagari or Tamil fallback must be declared, because the platform font may not cover it and the fallback glyph is a box.
 
 ## Top defects
 
@@ -431,6 +672,64 @@ void main() {
 - **`pumpAndSettle` hangs on an infinite animation.** A timeout there means a looping animation or an unresolved future; use explicit `pump(Duration(...))`.
 
 CI ordering: format check, analyze, tests, then a release build — formatting first means a style failure reports in seconds. Cache `.dart_tool` and `~/.pub-cache`, and pin the Flutter version: `channel: stable` alone means a green build can go red because a release shipped overnight.
+
+## Release engineering
+
+A debug build and a release build differ in more than speed: AOT versus JIT, tree-shaken icons, obfuscated symbols, R8 on Android, and a signing identity. Everything below is the release path, and every one of it needs to be reproducible on a clean machine.
+
+**Version numbers.** `version: 2.4.1+241` in `pubspec.yaml` is name plus build number. The build number must increase monotonically for every upload — Play rejects a duplicate `versionCode`, App Store Connect rejects a duplicate build. Prefer deriving it from CI: `flutter build appbundle --build-name=2.4.1 --build-number="$GITHUB_RUN_NUMBER"`.
+
+**Signing, kept out of the repository.**
+
+```bash
+keytool -genkey -v -keystore ~/keys/upload.jks -keyalg RSA \
+  -keysize 2048 -validity 10000 -alias upload
+```
+
+```text
+# android/key.properties — gitignored, present only in CI secrets
+storeFile=/home/runner/keys/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+`android/app/build.gradle` reads that file into a `signingConfigs.release` block and falls back to debug signing only when the file is absent, so a local build still works and a CI build without secrets fails loudly instead of shipping debug-signed.
+
+**Build sequence for an Android release**, in the order that surfaces problems earliest:
+
+```bash
+flutter clean
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+dart format --set-exit-if-changed lib test
+dart analyze --fatal-infos --fatal-warnings
+flutter test --coverage
+flutter build appbundle --release \
+  --flavor prod -t lib/main_prod.dart \
+  --dart-define-from-file=config/prod.json \
+  --obfuscate --split-debug-info=build/symbols
+flutter build appbundle --analyze-size --target-platform android-arm64
+```
+
+`--dart-define-from-file` reads a JSON map at build time, which is the supported way to vary an API base URL per flavor without editing Dart. It is compiled into the binary, so it carries configuration and never a secret.
+
+`--obfuscate` renames symbols, so stack traces from production are unreadable until the `build/symbols` directory is uploaded to the crash reporter — Sentry, Crashlytics, whatever you use. Keep the symbols for every shipped build number; a release without its symbols turns a five-minute fix into a guessing game. On iOS the equivalent build is `flutter build ipa --release --obfuscate --split-debug-info=build/symbols --export-method app-store`, which needs an `ExportOptions.plist` describing the distribution method and team.
+
+**Flavors** are the mechanism for staging versus production. Each flavor needs an entry in the Android product flavors and an Xcode scheme of the same name, plus one entry point per flavor, such as `lib/main_staging.dart`:
+
+```bash
+flutter run --flavor staging -t lib/main_staging.dart
+flutter build apk --flavor staging -t lib/main_staging.dart
+```
+
+Two flavors with one entry point is a mistake that shows up as a staging build pointing at production, because the URL was chosen by `if` inside `main` and the `--dart-define` was forgotten.
+
+**Rollout.** Play requires an AAB for new apps, and the target API level requirement moves roughly once a year — check the current requirement rather than assuming last year's number still passes. Ship to an internal track first, then a staged rollout at 5 percent, then 20, then 100, watching the crash-free rate and ANR rate between steps. A staged rollout is the only rollback mechanism Play gives you for a bad build, since the version code cannot be reused.
+
+**Web and desktop.** `flutter build web --release --wasm` produces the WebAssembly build where the packages support it; without `--wasm` you get the JavaScript build, which is the safe default. Serve with `Cache-Control: max-age=31536000, immutable` on the hashed assets and no caching on `index.html`, or users will run a stale app against a new API. For desktop, macOS needs the app notarised and hardened-runtime signed before it will launch on a machine that downloaded it.
+
+**What to keep reproducible:** pin the Flutter version in CI by tag rather than `channel: stable`, commit `pubspec.lock`, cache `~/.pub-cache` and `.dart_tool`, and record `flutter doctor -v` output in the build log. A green build that goes red overnight without a commit is a toolchain that moved.
 
 ## Performance
 

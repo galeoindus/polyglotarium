@@ -269,6 +269,10 @@ Everything a `PythonObject` touches costs a refcount and a dynamic dispatch, and
 - Docstrings on every public declaration; `mojo doc` turns them into documentation, so a missing docstring is a missing page.
 - Prefer `comptime` parameters over runtime flags for anything that selects an algorithm, and name the parameter for what it selects (`width`, `dt`, `block_size`), not for how it is used.
 - Keep `def main()` thin: parse arguments, call a typed function, print. Anything with logic goes in an importable module so it can be tested without running `main`.
+- Docstrings use the section form the doc generator understands — a one-line summary, then `Args:`, `Returns:` and `Raises:` blocks. `mojo doc` silently drops what it cannot parse, so a malformed section is a missing page nobody notices until release.
+- File names are `snake_case.mojo` and match the module. A package's `__init__.mojo` re-exports what the package offers rather than defining it, so the public surface is one file long and reviewable.
+- Trailing commas wherever `mojo format` allows them, so adding an argument to a call is a one-line diff instead of two.
+- No `print` debugging and no debug-only `-D` flag left in a diff. Use the debugger, and put anything you would have printed into a `test_` function where it runs in CI.
 
 ## Testing and CI
 
@@ -324,6 +328,10 @@ Small, and honest about it. What exists:
 
 What does not exist yet, and should shape your design: a mature third-party library ecosystem, a package registry with dependency resolution and version constraints worth the name, a formatter-agnostic linting culture, a profiler with a UI, and a body of Stack Overflow answers. Anything you build will spend its first week binding to C or Python.
 
+How to judge a Mojo library before you depend on it, since there is no registry metadata to lean on: does it pin a compiler version (a `pixi.toml` or `recipe.yaml` carrying `mojo ==x.y.z`), does its test suite run in CI with `-D ASSERT=all`, and does it wrap a C or Python dependency you would have to ship anyway? Two of those three answered well is the bar. Anything that tracks latest will break on your next toolchain bump, and anything without tests in CI is a file, not a library.
+
+The dependency strategy that holds for the next year: standard library first, C library through the FFI second, Python package third, and your own vendored copy of anything small enough to read in an afternoon. Vendoring a 300-line C header beats taking a dependency that pins a compiler you do not use.
+
 ## Interop and FFI
 
 Three directions, each with its own rules.
@@ -333,6 +341,186 @@ Three directions, each with its own rules.
 **Python from Mojo.** `Python.import_module` loads a module into an in-process CPython, `PythonObject` wraps the result, and every attribute access or call is dynamic and may raise. `Python.add_to_path` changes module resolution for the whole process, which is a security decision, not a convenience.
 
 **Mojo from Python.** 1.3 rewrote this documentation: Mojo modules can be imported into Python and their functions and methods called, which is the practical adoption path — keep the application in Python, move the kernel to Mojo, and call it. The performance boundary is exactly the call, so batch the work.
+
+## Ownership, references and lifetimes
+
+The ownership model is the part of Mojo that has no Python analogue and no C++ analogue either, so it is worth reading once properly rather than learning from error messages.
+
+Every value has exactly one owner. The compiler destroys it at its **last use**, not at the end of the enclosing scope, which is why a debugger so often reports a variable as unavailable. Copy versus move is written down: `^` transfers ownership, `.copy()` duplicates, and a plain `var b = a` compiles only for types that opted into `ImplicitlyCopyable` — `Int`, `Float64`, `Bool`, `String`, `SIMD` and the other cheap scalars. For everything else the compiler stops and makes you choose, which is the type system doing its job: a silent deep copy of a `List` is the bug you did not see.
+
+A struct opts into being usable at all by conforming to lifecycle traits:
+
+| Trait | What it adds | You write |
+|---|---|---|
+| `Movable` | assignment and return by transfer | `__moveinit__(out self, deinit move: Self)` |
+| `Copyable` | `.copy()`, and implies `Movable` | `__copyinit__(out self, existing: Self)` |
+| `Deinitable` | a destructor | `__del__(deinit self)` |
+| `ImplicitlyCopyable` | plain `var b = a` compiles | nothing — this is a promise, not a mechanism |
+
+A struct holding a raw allocation needs all three written out, because nothing can be synthesised for a pointer:
+
+```mojo
+struct Buffer(Movable, Deinitable):
+    var data: UnsafePointer[Float32]
+    var len: Int
+
+    def __init__(out self, len: Int):
+        self.len = len
+        self.data = alloc[Float32](len)      # uninitialised, owned by this struct
+
+    def __moveinit__(out self, deinit move: Self):
+        self.data = move.data^               # take the pointer, leave the source empty
+        self.len = move.len
+
+    def __del__(deinit self):
+        self.data.free()                     # runs exactly once, at last use
+```
+
+The `deinit move: Self` argument is how a move constructor receives a value whose destructor will not run; the `^` on each field is how you take ownership out of it. Forget the `^` and the field is copied — for a pointer that is a double free, and for a `List` it is a compile error, which is the better outcome. The exact spelling of the pointer type — `UnsafePointer` versus `Pointer`, and the mutability origin in the type parameter — moved during 1.x; check the current release against your installed compiler if the struct does not parse.
+
+**Argument conventions are the API contract.** Five spellings, and reading a signature tells you what the callee can do to your value:
+
+| Convention | Meaning | Cost at the call site |
+|---|---|---|
+| no keyword (or `imm`) | immutable borrow | nothing, no copy, read-only |
+| `mut` | mutable borrow | nothing, but the value is exclusively borrowed for the call |
+| `var` | owned value, transferred in | the caller's binding is consumed |
+| `out` | the return slot, uninitialised on entry | the caller provides storage |
+| `deinit` | consumed, destructor not run by the caller | the value is gone |
+
+```mojo
+def total(values: Span[Int]) -> Int:          # borrowed: no copy, no transfer
+    var s = 0
+    for v in values:
+        s += v
+    return s
+
+def scale_in_place(mut values: List[Float32], k: Float32):   # mutable borrow
+    for i in range(len(values)):
+        values[i] *= k
+
+def consume(var payload: List[Int]) -> Int:   # ownership transferred
+    return len(payload^)                       # and passed on, not copied
+```
+
+`Span[T]` is the borrowable view of a contiguous run of `T` — the parameter type for anything that reads a buffer and does not own it. Reaching for `List[T]` in a read-only signature is the most common beginner signature in the language: it forces the caller to hand over ownership or copy, for no reason. Take `Span` to read, `mut Span` to write in place, and `var List` only when you are keeping the value.
+
+**Returning a reference.** A getter that does not copy returns a reference with an origin naming where the referent lives:
+
+```mojo
+struct Grid(Movable):
+    var cells: List[Int]
+
+    def __getitem__(self, i: Int) -> ref [self] Int:
+        return self.cells[i]
+```
+
+The `[self]` origin is the compiler's proof that the reference cannot outlive the `Grid`. Drop it and you get a dangling reference at run time rather than an error at compile time. The `ref [origin]` spelling is the 1.x form and has moved between releases — check the current release against your installed compiler if the parse fails on it.
+
+**Three rules that prevent most ownership bugs.** Do not borrow a value across a call that can invalidate it: `var r = ref_of(xs[0])` then `xs.append(...)` is a dangling reference, and the compiler will catch it if you let it. Use `_ = x^` to discard a value deliberately, which documents intent where a silent drop would look like a mistake. And do not fight the "use of uninitialized value" error with a `.copy()`; it is telling you the value was already transferred, and the fix is to restructure the function so each value has one path out.
+
+## Parallelism and GPU kernels
+
+Nothing in the language syntax says "thread". Parallelism is three library functions and a device context, and the design constraint that makes them usable is that each work item must be independent.
+
+```mojo
+from algorithm import parallelize, vectorize
+from sys.info import simd_width_of
+
+def fill_squares(out: Span[Int]):
+    def body(i: Int):
+        out[i] = i * i
+    parallelize[body](len(out))          # one work item per index, across cores
+```
+
+`parallelize[body](n)` calls `body(i)` for every `i` in `0..n`, distributing work items over the cores available. Because each item writes only `out[i]`, there is no race by construction. The moment two items touch the same location you need an atomic (`std.atomics`) or a different decomposition, and the compiler will not warn you — the data race is a library-level property, not a language one.
+
+SIMD is the inner-loop tool and the width is a compile-time parameter:
+
+```mojo
+def saxpy(out: Span[Float32], x: Span[Float32], a: Float32):
+    def body[width: Int](i: Int):
+        out.simd_store[width](i, x.simd_load[width](i) * a)
+
+    vectorize[body, simd_width_of[DType.float32]()](len(out))
+```
+
+`vectorize` splits `len(out)` into `width`-lane chunks, calls the body once per chunk with the chunk's start index, and handles the remainder — which is the part hand-written code gets wrong. The body receives `width` as a compile-time parameter so `simd_load` and `simd_store` monomorphise to the right instruction with no runtime branch. The closure syntax for a parameterised nested function has changed across 1.x; if the parse fails, check the current release's `algorithm` documentation rather than guessing.
+
+The usual composition is `parallelize` outside, `vectorize` inside: threads across the outer dimension, lanes across the inner. Two things to get right. Work items must be large enough to pay for the scheduling, so parallelise over rows of a matrix rather than over individual elements of a short one. And a nested `parallelize` inside a `parallelize` is not free — measure before you nest.
+
+**GPU.** Kernels are functions launched through a device context, not a language construct:
+
+```mojo
+# sketch: the GPU surface tracks the MAX release, not the Mojo release.
+# Import paths and the launch spelling move — check the current release.
+def add_one(n: Int, out: UnsafePointer[Float32]):
+    var i = block_idx.x * block_dim.x + thread_idx.x
+    if i < n:
+        out[i] = out[i] + 1.0
+```
+
+The three facts that matter more than the spelling. Bounds checks are **off by default on GPU**, so the `if i < n` guard above is the check, not a formality — an over-large grid reads past the buffer silently and produces wrong results or a device fault. Grid and block dimensions must be derived from the input shape and clamped, never hard-coded to a size that happened to work. And `barrier()` inside a block plus a device-wide `sync()` before you stop the clock; a host timer around an enqueue measures queueing, not work.
+
+```bash
+mojo build --target-accelerator sm_90 main.mojo -o build/app-gpu
+mojo run -D ASSERT=all test/test_kernels.mojo      # assertions back on, including GPU
+nsys profile --stats=true ./build/app-gpu
+ncu --set full ./build/app-gpu                     # one kernel, in detail
+```
+
+Assertions on CPU are on by default and off on GPU, which means a GPU test suite that never re-enables them is testing a different program from the one your CPU tests cover. `-D ASSERT=all` is the flag that closes that gap, and it is the single most valuable line in a Mojo CI file.
+
+## Packaging, environments and deployment
+
+Mojo has no registry of its own weight, so a project's dependency story is a conda environment plus whatever you vendor. The manifest is the contract.
+
+```toml
+# pixi.toml
+[project]
+name = "my-project"
+channels = ["https://conda.modular.com/max/", "conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+mojo = "==1.3.0"
+python = "3.12.*"
+
+[tasks]
+test = "mojo run -D ASSERT=all test/test_kernels.mojo"
+fmt = "mojo format src test"
+```
+
+Exact pinning (`==1.3.0`) rather than a range is the right default while 1.x is additive-but-moving: the compiler decides what your code means, and a floating pin means a Tuesday afternoon where nothing builds. If you also use MAX, pin it in the same manifest — MAX 26.8 carries Mojo 1.3, so the two version numbers are a pair, not independent choices.
+
+Distribution is a conda package built with `rattler-build` from a recipe that precompiles the package:
+
+```yaml
+# conda.recipe/recipe.yaml
+context:
+  version: "1.3.0"
+
+package:
+  name: my-pkg
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  script:
+    - mojo precompile src/my_pkg -o $PREFIX/lib/mojo/my_pkg.mojoc
+
+requirements:
+  run:
+    - mojo ==1.3.0
+```
+
+`mojo precompile` writes a `.mojoc` that is locked to the compiler that produced it — faster startup for consumers, and a hard failure after any toolchain bump, so rebuild it in the same step that bumps the compiler. Pin a commit SHA in `source` for anything you ship, and treat the recipe as a supply-chain artefact: a conda package can run arbitrary code at install time, which is exactly why the recipe is worth reviewing line by line.
+
+`mojo build` produces a native binary that does **not** embed Python packages. A binary that imports Python at run time needs the CPython it will find, so either ship the environment alongside the binary or keep the Python surface out of the shipped path. The failure looks like `ModuleNotFoundError` from CPython at run time, thrown from a program that compiled perfectly, and it is the most common deployment surprise in the language.
+
+Configuration splits along the same line. `-D name=value` is a build-time define read through `std.sys.defines`, visible in the build command and able to change code generation; environment variables are read at run time and change behaviour after the fact. A service should get its paths and credentials from the environment and its algorithm selection from defines, and neither should be read through the other's mechanism.
 
 ## Top defects
 
@@ -379,6 +567,34 @@ The three tells that identify the usual culprit:
 1. `v x` reports `<variable not available>` — the value was destroyed after its last use, which is the ownership model working, not a debugger bug. Move the breakpoint earlier or hold a reference to keep it alive.
 2. A breakpoint on a small function never resolves — it was inlined at the optimised level. Rebuild with `-O0` or break on a line in the caller instead.
 3. `Assert Error: index N is out of bounds, valid range is 0 to M` with no frame of yours in the trace — the index was computed one call up from a length you can see; check the `len()`, slice or `cap` arithmetic there, and remember negative indices are no longer accepted.
+
+### A debugging session, start to finish
+
+The report is "the binary aborts on some inputs, with an index error, but not under `mojo run`". That asymmetry is the first clue: `mojo run` builds at a different optimisation level than the shipped artefact, so the line numbers and the inlining both differ.
+
+```bash
+mojo --version                      # 1.3.0 — the first line of any bug report
+mojo build -O0 -g main.mojo -o build/app-debug
+mojo debug build/app-debug
+#   (lldb) run -- --input bad.json
+#   Assert Error: index 512 is out of bounds, valid range is 0 to 511
+#   (lldb) bt
+#   * frame #0: app`histogram_bin(...) at main.mojo:41
+#   (lldb) v n_bins
+#   (lldb) v idx
+```
+
+Two values, one comparison, and the bug is visible: `idx` is 512 and `n_bins` is 512, so the last bucket is one past the end. The trace names `main.mojo:41` because the binary was built with `-g`; a crash from an optimised build gives you a symbol and no line, which is why the rebuild is step one.
+
+When the variable instead reports `<variable not available>`, that is not a debugger defect — the value was destroyed after its last use, which is the ownership model. Move the breakpoint earlier, or bind the value to a name that is used again after the point you want to inspect. When a breakpoint on a small function never resolves, it was inlined; break on a line in the caller, or rebuild at `-O0`.
+
+For an unhandled error rather than a crash, the message is `Unhandled exception caught during execution: <text>` and the stack may be empty. Re-run with `MODULAR_DEBUG=stack-trace-on-error` set, which asks the runtime to capture one:
+
+```bash
+MODULAR_DEBUG=stack-trace-on-error ./build/app --input bad.json
+```
+
+The three tells, in the order they pay: an `Assert Error` whose index is one past a length you can compute one frame up; a value that is `<variable not available>` because ownership already consumed it; and a difference between `mojo run` and the shipped binary, which is almost always the optimisation level or a `-D` define that the release build set and the local run did not. Print `mojo build --print-effective-target` when the difference smells like the target rather than the code.
 
 ## Error decoder
 

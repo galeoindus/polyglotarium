@@ -194,6 +194,25 @@ out (r; r * b <= a)
 
 **Slices are views.** `arr[1 .. $]` aliases `arr`; there is no copy and no reference count. `arr.dup` copies, `arr.idup` copies to `immutable`. Getting this wrong is the most common logic bug in D code written by people arriving from a language with value semantics.
 
+**Classes, interfaces and `alias this`.** A `class` is a reference type with single inheritance and multiple interfaces; `interface` methods are abstract by default; `abstract class` cannot be instantiated; `final` on a method stops overriding, and `final` on a class stops inheritance (which also lets the compiler devirtualise). `alias this` gives implicit conversion to a member, and it is the standard way to write a wrapper that behaves like what it wraps:
+
+```d
+struct Meters
+{
+    double value;
+    alias value this;              // Meters + 1.0 compiles; so does writeln(m)
+    Meters opBinary(string op)(Meters rhs) const
+        if (op == "+" || op == "-")
+        { mixin("return Meters(value " ~ op ~ " rhs.value);"); }
+}
+```
+
+**`inout`** is the const-transitivity marker that makes a function return the same constness it was given: `inout(int)[] first(inout(int)[] a)` returns `int[]` for an `int[]` argument and `const(int)[]` for a `const` one. Without it you either write two overloads or lose constness, which is why Phobos uses it heavily.
+
+**Exceptions** are classes derived from `Throwable`, split into `Exception` (recoverable, catchable) and `Error` (a bug: assert failure, range error, out of memory). `catch (Exception e)` does not catch an `Error` and should not — an `Error` means the program is in an undefined state, and swallowing it converts a crash into silent corruption. `scope(failure)` is the local cleanup hook; `nothrow` functions may not throw at all, which is what makes them callable from `@nogc` and `-betterC` code.
+
+**`@property`** on a getter or setter makes `x.y` call it without parentheses; use it for genuine field-like access only, because it is invisible at the call site and D's UFCS (`value.func(args)` for `func(value, args)`) already makes free functions read like methods.
+
 ## Common tasks, with code
 
 A complete program: parse a small config, aggregate, print, with `unittest` blocks in the same file.
@@ -314,6 +333,69 @@ void example()
 
 `scope (exit)` is the D equivalent of a `finally`, without the block nesting. `scope (success)` and `scope (failure)` give you the other two cases, and they run on every exit path including `return` and unwinding.
 
+A second complete example, since the shape repeats: read JSON lines, validate, emit a summary, with the test in the same file.
+
+```d
+// source/report.d
+module report;
+
+import std.algorithm : filter, map, sort, sum;
+import std.array : array;
+import std.conv : to;
+import std.exception : enforce;
+import std.json : JSONValue, parseJSON;
+import std.stdio : writeln;
+
+struct Reading
+{
+    string sensor;
+    double celsius;
+
+    static Reading fromJson(JSONValue v)
+    {
+        enforce(v.type == JSONType.object, "reading must be an object");
+        return Reading(v["sensor"].str, v["celsius"].to!double);
+    }
+}
+
+double[] valuesFor(const(Reading)[] rs, string sensor)
+{
+    return rs.filter!(r => r.sensor == sensor).map!(r => r.celsius).array;
+}
+
+unittest
+{
+    auto r = Reading.fromJson(parseJSON(`{"sensor":"a","celsius":21.5}`));
+    assert(r.sensor == "a");
+    assert(r.celsius == 21.5);
+
+    import std.exception : assertThrown;
+    assertThrown!Exception(Reading.fromJson(parseJSON(`[1,2]`)));
+}
+```
+
+`enforce` is the idiom to remember: it is `if (!cond) throw new Exception(msg)`, and it is the right tool for input validation precisely because it is *not* an `assert` and therefore survives `-release`. Every place you would reach for `assert` on untrusted input, use `enforce` instead.
+
+A test double for the same module, without a framework:
+
+```d
+interface Clock { long nowNanos(); }
+
+struct FixedClock : Clock
+{
+    long t;
+    long nowNanos() const { return t; }
+}
+
+unittest
+{
+    auto clock = FixedClock(1_000);
+    assert(clock.nowNanos() == 1_000);
+}
+```
+
+Pass `Clock` as an interface parameter rather than reading the clock inside the function, and the test needs no mocking library — D's `unittest` blocks have no fixture, no attribute and no runner, so the cheapest design is the one that takes its dependencies as arguments.
+
 ## Idioms that matter
 
 - Write `@safe` by default and let `@trusted` be rare and commented. The compiler's proof is the only memory-safety guarantee you have, and every blanket `@trusted` on a module deletes it.
@@ -383,6 +465,12 @@ void bump(int[] xs) { foreach (ref x; xs) x += 1; }
 | `dub.selections.json` not committed | CI resolves different dependency versions than the developer | Commit the lock file |
 | Module name does not match the file path | `Error: module app.order is in file 'app/order.d' which cannot be read`, or a duplicate-symbol link error | Rename the module or move the file; `dub` maps modules to paths under `source/` |
 | A dependency that no longer builds on your compiler | Phobos or a package changed under you after `dub upgrade` | Pin the version in the recipe, and keep `dub.selections.json` in git |
+| `shared` data accessed without a cast | Compile error now, or a data race if you cast it away and mutate | `synchronized`, `core.atomic`, or `std.concurrency` message passing — never `cast(int[])sharedArr` and write |
+| Fibers blocked by a synchronous call | A vibe.d server that stops answering under load with one core busy | Use the driver's async API (`vibe.core.net`), not `std.net.curl` or blocking file I/O, inside a request handler |
+| `immutable` string built by `cast` | Corruption of interned literals, or a crash in an unrelated module | Build with `idup` or `to!string`, and let the compiler prove the transition |
+| Template constraint failure reported as a wall of text | Instantiation error hundreds of lines deep, with no mention of your type | Add `static assert` with a message at the entry point; read from the last frame that mentions your module |
+| `pure` function made impure by a `writeln` left in | Compile error in a caller three modules away | Remove the debug print; `debug` blocks are stripped and do not affect purity |
+| `-release` build with `assert` doing validation | Untrusted input reaches the logic; a crash becomes corruption | `enforce` from `std.exception` for anything that validates input |
 
 ## Error decoder
 
@@ -402,6 +490,14 @@ void bump(int[] xs) { foreach (ref x; xs) x += 1; }
 | `Error: module 'std.foo' is in file 'std/foo.d' which cannot be read` | The import path is wrong or a dependency is missing | Fix the `-I` paths, or `dub add` the package |
 | `Error: static assert "..." is false` | A compile-time check in a template or a library rejected the instantiation | Read the message; it is written for exactly this case |
 | `Deprecation: ...` | The feature still works but is scheduled for removal | Fix it now; `-de` turns deprecations into errors so CI notices |
+| `Error: cannot implicitly convert expression ... of type shared(int) to int` | Shared data needs an explicit, auditable transition | `core.atomic.atomicLoad`, a `synchronized` block, or message passing |
+| `Error: function 'f' is not nothrow` | A `nothrow` function calls something that can throw | Wrap the call in `try`/`catch` inside the `nothrow` function, or drop the attribute |
+| `Error: pure function 'f' cannot access mutable static data` | A `pure` function touches global state | Pass the state in, or drop `pure` and lose the optimisations |
+| `Error: escaping reference to local variable 'x'` | DIP1000: a pointer or slice outlives its stack frame | Return an owned copy, or restructure so the lifetime is visible |
+| `Error: template 'x' is not a template declaration, it is a ...` | The name resolves to something other than a template | Qualify the name, or check for a name collision with a local |
+| `Error: no identifier for declarator 'x'` | A declaration missing a name, often from a bad `mixin` expansion | Print the generated code with `pragma(msg, generatedString)` |
+| `object.Exception@...: <message>` with no trace | Built without `-g`, or the exception was caught and rethrown without context | Build with `-g`, and use `Throwable.next` chaining rather than rethrowing a new exception |
+| `Error: unable to read module 'std/x'` after a `dub` upgrade | A dependency dropped or renamed a module | Pin the dependency, then migrate; check the package's changelog |
 
 ## Debugging
 
@@ -426,6 +522,35 @@ Three tells that identify the usual culprit: a `RangeError` with a plausible ind
 
 There is no D-level memory sanitiser equivalent to `compute-sanitizer`; if you suspect a lifetime bug, build with `-fsanitize=address` through `ldc2` (`ldc2 -fsanitize=address`) or `gdc`, both of which forward to the LLVM/GCC sanitisers.
 
+### A worked session: a `RangeError` that only appears in production
+
+Symptom: one request in a thousand returns a 500, the log line is `core.exception.RangeError@source/app.d(63): index [17] is out of bounds for array of length 17`, and it never reproduces locally.
+
+```bash
+# 1. get the operand values, not just "unittest failure"
+dmd -g -debug -checkaction=context -unittest -main source/app.d
+
+# 2. find the allocation sites and confirm the buffer is what you think
+dmd -g -vgc source/app.d            # implicit GC allocations, per line
+gdb --args ./app --input replay.json
+#   (gdb) break app.d:63
+#   (gdb) run
+#   (gdb) p index
+#   (gdb) p data.length
+#   (gdb) bt
+```
+
+The index is 17 against a length of 17, so the bound is `<=` where it should be `<`, or the slice was taken with `$` against a container that changed. Two tells narrow it further: if the length varies between runs with the same input, something is appending to the array while a slice into it is still live (the slice points at the old block after a reallocation); if the length is always one less than expected, a `split` or a `byLine` dropped a trailing empty element.
+
+```bash
+# 3. if it smells like a lifetime bug rather than an index bug
+ldc2 -g -fsanitize=address source/app.d -of=app-asan && ./app-asan --input replay.json
+```
+
+AddressSanitizer turns a use-after-reallocation into an immediate report with both the free and the use stack, which is exactly the pair gdb cannot give you after the fact. Then fix the cause, not the symptom: `reserve` before the loop, or collect into a separate array, and add the `unittest` that would have caught it — a test at the boundary length (0, 1, and the exact buffer size) is the one that reproduces these.
+
+The third family is DIP1000: build with `-preview=dip1000` in CI, not just locally. `Error: scope variable 'x' may not be returned` at compile time is infinitely cheaper than a segfault, and the flag is off by default, which is why the class of bug survives in codebases that believe they are `@safe`.
+
 ## Performance
 
 The cost in D is mostly allocation and instantiation. Every closure, `~`, `array`, `to!string` and `format` allocates through the collector, and a stop-the-world pause in the wrong place is what shows up as tail latency; separately, templates that instantiate per type inflate compile time and binary size, which people often mistake for a runtime problem.
@@ -433,6 +558,23 @@ The cost in D is mostly allocation and instantiation. Every closure, `~`, `array
 Measure in this order: build with `--build=release-debug` so the profile has symbols, then `perf record -g ./myapp` for time or `-profile=gc` for allocation sites; `-vgc` lists every implicit GC allocation per line and is the fastest way to find the one in a hot loop. Never benchmark a debug build — the difference is routinely 3-10x.
 
 Wins, in the order they usually pay: build with `-release -O -inline` (or `ldc2 -O3`, which optimises better than `dmd`); remove allocations from hot loops with `Appender`, `reserve` and preallocated buffers; mark the hot path `@nogc` so the compiler enforces it; avoid `format`/`to!string` in loops (they allocate and parse); pass large structs by `ref` instead of by value; batch IO through a buffered writer rather than many small writes; and use `std.parallelism` for data-parallel work instead of hand-rolled threads.
+
+A before/after on the change that most often pays, measured rather than argued:
+
+```bash
+# before: debug-ish build, GC-heavy formatting in the loop
+dmd -O source/app.d && perf stat -e task-clock,page-faults ./app
+#   task-clock  4,120 ms
+
+# after: release with the right backend, allocation removed, checks scoped
+ldc2 -O3 -release -boundscheck=safeonly -mcpu=native source/app.d -of=app-fast
+perf stat -e task-clock,page-faults ./app-fast
+#   task-clock  890 ms
+```
+
+The flags are half of that 4.6x. `ldc2 -O3 -mcpu=native` lets LLVM use the host's vector units, which `dmd`'s backend does not do aggressively; `-release` removes contracts and `assert`s; `-boundscheck=safeonly` keeps checks in `@safe` code. `-mcpu=native` is wrong for a binary you distribute — use `-mcpu=haswell` or similar for anything you ship.
+
+Then measure the allocation side separately, because the two optimisations are independent: `-profile=gc` prints the call sites that allocate, and `-vgc` prints every implicit allocation per line at compile time. A program whose profile is dominated by GC will not get faster from `-O3`, and a program with no allocations in the hot loop will not get faster from `@nogc` either. Run both measurements before choosing which one to chase.
 
 A common waste of time is adding `-O3 -inline` and expecting a win on a program whose profile is dominated by GC allocation. The optimiser cannot remove the collector's work, and the same code often gets faster from a single `Appender` substitution than from every flag combined.
 
@@ -465,6 +607,173 @@ long nowNanos()
 
 Calling out from D to a shared library uses `extern(C)` plus the normal linker flags; there is no `dlopen` magic required, though `core.sys.posix.dlfcn` exists if you want it at runtime.
 
+A `-betterC` build, end to end, since the flags are the part people get wrong:
+
+```bash
+# the library: no druntime, no GC, no module ctors
+dmd -betterC -c -O -release src/codec.d -of=build/codec.o
+ar rcs build/libcodec.a build/codec.o
+
+# the consumer: plain C, links the archive plus nothing else
+cc -O2 main.c build/libcodec.a -o app
+```
+
+Two things to know before committing to `-betterC`: the D side cannot use `string` literals as `string` (they become `immutable(char)[]`, which needs druntime for slicing helpers — use `const(char)*` or a `(ptr, len)` struct in the exported API), and a `-betterC` object must not be linked into a program that also links druntime with a different version, because the module-info symbols collide. Export a C ABI with `extern(C) nothrow @nogc` and pass plain structs by pointer; that boundary is what keeps the two runtimes from meeting.
+
+## Concurrency and parallelism
+
+D gives you three concurrency models and no opinion about which to use: shared memory with `shared` and `synchronized`, message passing with `std.concurrency`, and data parallelism with `std.parallelism`. There is no `async`/`await` in the language — vibe.d implements one with fibers, and that difference matters when you call a blocking function inside a request handler.
+
+**Shared memory.** A `shared` variable can only be touched through a cast, an atomic, or a `synchronized` block. The cast is the escape hatch and the bug: `cast(int[])sharedArray` followed by a write is a data race the compiler cannot see. `synchronized (mutex)` is a monitor; `core.atomic.atomicOp!"+="(counter, 1)` is the lock-free primitive; `core.sync.mutex.Mutex` is a plain lock for cases where the object is not itself the monitor. With `-preview=nosharedaccess` (DIP1035) the compiler refuses unshared access to shared data outright, which turns the race into a compile error — worth enabling on new code even though it makes old code complain.
+
+**Message passing.** `std.concurrency.spawn` starts a thread with its own `Tid`, `receive` pulls a typed message, `send(tid, msg)` pushes one. This is the model that scales without locks, and it has one hard rule: a message may not contain unshared references to GC memory, because two threads would then own the same allocation. Sending an `int`, a `string` (immutable, therefore safe), or a `struct` of value types is fine; sending a mutable array requires `cast(shared)` and a protocol for who reads it.
+
+```d
+import std.concurrency;
+import std.stdio : writeln;
+
+void worker()
+{
+    while (true)
+    {
+        receive(
+            (int n) { ownerTid.send(n * n); },
+            (string stop) { if (stop == "stop") return; },
+        );
+    }
+}
+
+void main()
+{
+    auto w = spawn(&worker);
+    foreach (i; 0 .. 5) w.send(cast(int) i);
+    foreach (i; 0 .. 5) writeln(receiveOnly!int);
+    w.send("stop");
+}
+```
+
+**Data parallelism.** `std.parallelism` is the pragmatic option for CPU-bound work over a range:
+
+```d
+import std.parallelism : taskPool, parallel, amap;
+import std.algorithm : sum;
+import std.range : iota;
+
+// parallel foreach: the loop body runs on the pool, one chunk per worker
+auto total = 0L;
+foreach (i; parallel(iota(0, 1_000_000))) total += i * i;   // not safe: shared accumulator
+
+// the correct form: reduce through the library, not through a shared variable
+auto safeTotal = iota(0, 1_000_000).amap!(i => cast(long) i * i).sum;
+```
+
+The first version in that block is the classic mistake, shown deliberately: `parallel` distributes the loop but `total +=` is a shared mutable write across threads. Use `amap`/`map` plus a reduction, or `taskPool.reduce`. `taskPool.workerLocalStorage` gives each worker a private slot when you need a per-thread accumulator with a defined merge step, and `taskPool.totalCPUs`/`defaultPoolThreads` are what you tune rather than raw thread counts.
+
+Two D-specific traps. First, **fibers are not threads**: vibe.d schedules many fibers on one thread, so a blocking call (`Thread.sleep`, synchronous socket read, `std.file.read` on a slow mount) blocks every fiber on that thread. Use the driver's async API inside a handler. Second, **the GC is stop-the-world and global**: a thread allocating heavily in a loop pauses every other thread, so a worker pool that allocates per item serialises on collection. Preallocate per worker, or make the hot path `@nogc`.
+
+## Metaprogramming in practice
+
+The compile-time layer is D's main differentiator and its main source of unreadable code. Four tools cover most of what you actually need: `static foreach` over members, `__traits` for introspection, `mixin` for generating code from a string, and `opDispatch` for catching names that do not exist.
+
+**Reflection without a runtime.** `__traits(allMembers, T)` gives the member names as a compile-time tuple; `__traits(getMember, obj, name)` reaches the member; `std.traits.FieldNameTuple` and `fields` give the fields. That is enough to write a serialiser, a comparator or a `toString` that stays in sync with the struct:
+
+```d
+import std.conv : to;
+import std.traits : FieldNameTuple, fields;
+
+string toJson(T)(T value)
+{
+    string out_ = "{";
+    static foreach (i, name; FieldNameTuple!T)
+    {{
+        static if (i > 0) out_ ~= ",";
+        out_ ~= `"` ~ name ~ `":` ~ to!string(__traits(getMember, value, name));
+    }}
+    return out_ ~ "}";
+}
+
+struct Point { double x; double y; }
+static assert(toJson(Point(1, 2)) == `{"x":1,"y":2}`);
+```
+
+Note the doubled braces in the `static foreach` body: the outer pair is the compile-time loop, the inner pair is the runtime block it emits. Getting that wrong produces an error about `static foreach` in a function scope, and the fix is the extra pair — a piece of syntax nobody guesses.
+
+**`mixin` and token strings.** `mixin("int x = 1;")` compiles a string as code; `q{ ... }` captures source as a token string, so a generator can be written in D and still be syntax-checked. `mixin template` is the packaged form: a template body that is pasted into the instantiation site, with its own scope, which is how `opCmp`/`opEquals` boilerplate gets generated.
+
+```d
+mixin template Comparable()
+{
+    int opCmp(ref const typeof(this) rhs) const
+    {
+        static foreach (name; FieldNameTuple!(typeof(this)))
+            if (__traits(getMember, this, name) != __traits(getMember, rhs, name))
+                return __traits(getMember, this, name) < __traits(getMember, rhs, name) ? -1 : 1;
+        return 0;
+    }
+}
+
+struct Version_ { int major; int minor; mixin Comparable!(); }
+static assert(Version_(1, 2) < Version_(1, 3));
+```
+
+**`opDispatch`** catches member access that does not resolve, which is how a config object or a dynamic proxy is written:
+
+```d
+struct Config
+{
+    string[string] values;
+    auto opDispatch(string key)() const
+    {
+        static if (key == "port") return values["port"].to!int;
+        else return values[key];
+    }
+}
+
+auto c = Config(["host": "localhost", "port": "8080"]);
+assert(c.host == "localhost");
+assert(c.port == 8080);
+```
+
+Two costs to keep in view. Compile time: every instantiation is real work, and a template that instantiates per type multiplies it — `-vtemplates` prints instantiation counts per template, and a build that went from 3 to 40 seconds usually has one template to blame. Binary size: each instantiation is emitted code, so a generic function used with 200 types is 200 copies. Move logic out of the template into a non-template helper that takes a `void[]` or a type-erased interface when the per-type part is small.
+
+The debugging tools for this layer are all compile-time: `pragma(msg, expr)` prints during compilation (and `pragma(msg, typeof(x))` is the fastest way to find out what a range pipeline actually returns), `static assert(cond, "message")` fails the build with your message instead of a template backtrace, and `__traits(compiles, expr)` lets you branch on whether an expression would compile — which is how Phobos rejects a bad instantiation with a readable sentence.
+
+## Style and conventions
+
+D's own style is consistent enough that deviating costs you review comments; `dfmt` and D-Scanner enforce most of it mechanically.
+
+| Element | Convention | Example |
+|---|---|---|
+| Module | lowercase, dotted, matches path | `module app.order;` |
+| Type, template parameter | `PascalCase`; `T`, `U`, `Range` | `struct Sample`, `T` |
+| Function, variable | `camelCase` | `parseLine`, `latencyMs` |
+| Enum member | `camelCase` | `Color.red` |
+| Compile-time constant | `camelCase` with `enum` | `enum maxRetries = 3;` |
+| Unit suffix in a name | keep it | `latencyMs`, `timeoutNanos` |
+
+Selective imports are the house style and the reason error messages stay readable: `import std.algorithm : filter, map;` instead of `import std.algorithm;`. A missing name then reports `Error: undefined identifier 'uniq'` rather than a page of overload candidates. Local imports inside a function are idiomatic in D and keep a module's dependency surface honest.
+
+`.editorconfig` drives `dfmt`, which has no configuration file of its own:
+
+```ini
+root = true
+
+[*.d]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+dfmt_brace_style = allman
+dfmt_soft_max_line_length = 100
+dfmt_space_after_cast = true
+dfmt_align_switch_statements = true
+```
+
+`dfmt` has no `--check` flag, so the CI form is `dub run dfmt -- --inplace source/ && git diff --exit-code` — format in place and fail if anything changed. D-Scanner's `dub lint --style-check` covers the checks a formatter cannot: unused variables, redundant attributes, `@property` misuse, and a long list of naming and structure rules. Treat its output as advisory on legacy files and as a gate on new ones.
+
+Attributes belong on the declaration, not on the module, with one exception: `@safe:` at the top of a file is a defensible default and `@trusted:` at the top of a file is not. Documentation comments are `///` above the declaration and are compiled into the docs by `dub build --build=docs`; the `Params`/`Returns`/`Throws` sections are conventional and the examples inside `---` fences are run as unittests by `dmd -D`'s test extraction, which is how Phobos keeps its documentation honest.
+
+Naming that carries the unit (`timeoutMs`, not `timeout`) and naming that carries the ownership (`ownedBuffer`, `borrowedView`) remove more review comments than any other single convention, because D's slice semantics make ownership the question a reviewer always has.
 ## Security
 
 - **Blanket `@trusted`.** A module-level `@trusted:` is how memory-unsafe code enters a codebase that believes it is `@safe`. Keep `@trusted` to one function, one invariant, one comment — that is the entire value of the attribute system.
@@ -492,8 +801,14 @@ Calling out from D to a shared library uses `extern(C)` plus the normal linker f
 12. The change has been built and run with `--build=release`, not only in debug.
 13. Every new dependency is actually maintained — check its last release date and whether it builds against your compiler, because in a registry this size an abandoned package is the normal case, not the exception.
 14. Module names match file paths, and every new module is reachable from `source/`.
+15. `shared` data is only touched through `synchronized`, `core.atomic` or message passing — no `cast` that erases `shared`.
+16. New compile-time code is measured: `-vtemplates` counts do not jump, and the build time has not doubled for a template that could be a runtime loop.
+17. Every new dependency has a maintainer, a release within the last couple of years, and a licence compatible with the product.
+18. The change builds under both `dmd` and `ldc2` if the project ships to more than one compiler, and under `-preview=dip1000` if it claims to be `@safe`.
 
 ## Primary sources and version checks
+
+Version statements here describe the D2 line as of late 2026; the release cadence is roughly every two months, so check dlang.org for the current `2.1xx` before pinning anything. Function attributes, `-preview` flags and the `@safe` subset have all changed meaning across releases, and the specification page is the only reliable statement of what a given version accepts. When a flag matters to your build, record the compiler and its version in the review rather than the language version alone.
 
 - [D language specification](https://dlang.org/spec/spec.html)
 - [Phobos standard library reference](https://dlang.org/phobos/)

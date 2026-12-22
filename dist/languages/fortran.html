@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Fortran</span></nav>
   <h1>Fortran</h1>
-  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/fortran.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/fortran.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">23 sections · <code>references/languages/fortran.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/fortran.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, array-oriented, procedural; modules and full OO since F2003. Static, nominal typing with explicit numeric <code>kind</code> parameters</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None — native code from gfortran, ifx/ifort, nvfortran, flang or nagfor. Coarrays need a runtime library; MPI is external</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>fpm</code> with <code>fpm.toml</code> (fortran-lang); CMake, Meson or plain Make for legacy trees</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>fpm test</code> — one program per file in <code>test/</code>; <code>test-drive</code> for assertions, <code>vegetables</code> for a fuller harness</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>gfortran -Wall -Wextra -Wimplicit-interface -Wconversion-extra -Wsurprising</code>; <code>fortitude</code> for style rules</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>fprettify</code> or <code>findent</code> (both work on fixed and free form)</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> with <code>-g -O0</code> (gfortran emits array descriptors, so slices print); DDT or Linaro DDT for HPC</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>gprof</code> (<code>-pg</code>), <code>perf record</code>, Intel VTune, Nsight Systems, <code>scorep</code> for MPI/OpenMP tracing</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>The ISO standard moves every 5–8 years: F2008, F2018, then Fortran 2023 (ISO/IEC 1539-1:2023). Compilers lag the standard by years — check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Numerical simulation, climate and weather models, computational chemistry, finite elements, CFD, and the kernels under BLAS, LAPACK, SciPy and NetCDF</p></strong></div><div class="poster-cell"><span>Array storage</span><strong><p>Column-major, 1-based by default, with a descriptor carrying bounds and strides for assumed-shape dummies</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Imperative, array-oriented, procedural; modules and full OO since F2003. Static, nominal typing with explicit numeric <code>kind</code> parameters</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>None — native code from gfortran, ifx/ifort, nvfortran, flang or nagfor. Coarrays need a runtime library; MPI is external</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>fpm</code> with <code>fpm.toml</code> (fortran-lang); CMake, Meson or plain Make for legacy trees</strong></div><div class="poster-cell"><span>Current release</span><strong>Fortran 2023 (ISO/IEC 1539-1:2023) is the current standard; compiler support is partial and lagging, so record the exact compiler and <code>-std=</code> you built with — check the current release</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>fpm test</code> — one program per file in <code>test/</code>; <code>test-drive</code> for assertions, <code>vegetables</code> for a fuller harness</strong></div><div class="poster-cell"><span>Linter</span><strong><code>gfortran -Wall -Wextra -Wimplicit-interface -Wconversion-extra -Wsurprising</code>; <code>fortitude</code> for style rules</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>fprettify</code> or <code>findent</code> (both work on fixed and free form)</strong></div><div class="poster-cell"><span>Debugger</span><strong><code>gdb</code> with <code>-g -O0</code> (gfortran emits array descriptors, so slices print); DDT or Linaro DDT for HPC</strong></div><div class="poster-cell"><span>Profiler</span><strong><code>gprof</code> (<code>-pg</code>), <code>perf record</code>, Intel VTune, Nsight Systems, <code>scorep</code> for MPI/OpenMP tracing</strong></div><div class="poster-cell"><span>Release cadence</span><strong>The ISO standard moves every 5–8 years: F2008, F2018, then Fortran 2023 (ISO/IEC 1539-1:2023). Compilers lag the standard by years — check the current release</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Numerical simulation, climate and weather models, computational chemistry, finite elements, CFD, and the kernels under BLAS, LAPACK, SciPy and NetCDF</strong></div><div class="poster-cell"><span>Array storage</span><strong>Column-major, 1-based by default, with a descriptor carrying bounds and strides for assumed-shape dummies</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Fortran is statically typed but freely converting. <code>real(real32)</code> and <code>real(real64)</code> are distinct types, yet an expression mixing them promotes to the wider one without a word, and assigning a <code>real</code> to an <code>integer</code> is legal and truncates. Nothing warns unless you ask (<code>-Wconversion-extra</code>), which is why silent precision loss is the language&#x27;s characteristic numerical bug.</p>
@@ -115,6 +115,36 @@ end program main</code></pre>
 <p>The features that matter in that listing, and why:</p>
 <ul><li><code>implicit none (type, external)</code> is the F2018 form and is strictly stronger than <code>implicit none</code>: it also requires an explicit interface for every procedure called, so a mistyped subroutine name is a compile error rather than an undefined external symbol at link time.</li><li><code>real(real64)</code> from <code>iso_fortran_env</code> is the portable way to say &quot;8 bytes&quot;. <code>real*8</code> is a nonstandard extension some compilers reject; <code>selected_real_kind(15,307)</code> belongs in one module, not scattered.</li><li><code>type ... contains procedure</code> gives you methods; <code>class(grid_t)</code> in the dummy makes it polymorphic. <code>select type (x =&gt; obj)</code> and <code>select rank</code> are the dispatch tools.</li><li><code>allocate(mold=...)</code> (F2003) copies shape, bounds and type from another array — the right way to make a workspace that matches.</li><li><code>associate</code> binds a name to an expression for the duration of a block; it is not a copy and it does not create a pointer.</li><li><code>error stop &quot;message&quot;</code> (F2008) terminates with a nonzero status and prints the message; use it only in a <code>program</code>, never in a library routine.</li><li><code>pure</code> on <code>grid_mean</code> is a promise of no side effects, which is what lets the compiler call it from a <code>do concurrent</code> and vectorise it.</li></ul>
 <p>The syntax that still surprises people: array sections are <code>a(:, 2)</code> and <code>a(2:n:2)</code>, the lower bound is 1 unless declared otherwise, <code>a(i,j)</code> is <code>i</code> contiguous, <code>%</code> is the component selector, and a <code>do</code> loop&#x27;s variable is <code>integer</code> and must not be assigned inside the loop.</p>
+<h2 id="fortran-2023-support-and-how-to-check-it">Fortran 2023 support and how to check it</h2>
+<p>The standard and the compilers are two different facts, and reviews conflate them constantly. Fortran 2023 was published as ISO/IEC 1539-1:2023; no compiler implements all of it, several implement parts of it behind <code>-std=f2023</code>, and the only support matrix that stays true is the one you generate from your own toolchain.</p>
+<p>Start by recording what you built with — this is F2008 and works everywhere:</p>
+<pre><code>program build_info
+  use, intrinsic :: iso_fortran_env, only: compiler_version, compiler_options
+  implicit none
+  print &#x27;(a)&#x27;, compiler_version()
+  print &#x27;(a)&#x27;, compiler_options()
+end program build_info</code></pre>
+<pre><code>gfortran -std=f2018 build_info.f90 -o build_info &amp;&amp; ./build_info
+ # GNU Fortran (GCC) 13.2.0
+ # -std=f2018</code></pre>
+<p>Then probe each feature you intend to use, one tiny program per feature, in CI. A feature probe fails to compile on a compiler that lacks it, which is exactly the signal you want and is worth more than any table:</p>
+<pre><code>! probe_reduce.f90 - F2023 do concurrent with a reduction clause
+program probe_reduce
+  implicit none
+  integer :: i, total
+  total = 0
+  do concurrent (i = 1:10) reduce(+:total)
+     total = total + i
+  end do
+  if (total /= 55) error stop &quot;reduce gave the wrong answer&quot;
+  print &#x27;(a,i0)&#x27;, &#x27;ok: &#x27;, total
+end program probe_reduce</code></pre>
+<pre><code>for f in probe_*.f90; do
+  gfortran -std=f2023 -fsyntax-only &quot;$f&quot; &amp;&amp; echo &quot;PASS $f&quot; || echo &quot;FAIL $f&quot;
+done</code></pre>
+<p>The F2023 features most likely to matter, in the order people reach for them: <code>do concurrent</code> locality and reduction specs (<code>local</code>, <code>local_init</code>, <code>shared</code>, <code>reduce</code>), <code>typeof</code> and <code>classof</code> for declaring a variable of another&#x27;s type, <code>split</code> and <code>tokenize</code> for string work, <code>selected_logical_kind</code>, conditional arguments (passing an <code>optional</code> dummy as an actual argument when it is absent), and the revised <code>system_clock</code>. Everything in F2018 — <code>select rank</code>, assumed-rank <code>a(..)</code>, <code>implicit none (type, external)</code>, events, teams, <code>random_init</code> — is the safer floor today.</p>
+<p>Practical advice: write to F2018 with <code>-std=f2018</code> and let the compiler reject anything newer. It costs nothing, it is portable across gfortran, ifx, flang and nvfortran, and it stops a feature that only one compiler has from becoming a load-bearing part of your build. Reach for F2023 only where it removes real code — <code>do concurrent</code> reductions and <code>typeof</code> are the two that do.</p>
+<p>For the current state of any given feature, the compiler&#x27;s own status pages are the source: the gfortran manual lists what is implemented per standard, ifx ships release notes per version, and <code>flang-new</code> tracks the standard closely. Check those rather than a blog post, and re-check after every compiler upgrade.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>heat-solver/
 ├── fpm.toml              # crate name, version, dependencies, build flags
@@ -133,46 +163,46 @@ end program main</code></pre>
 <p>The commonest misplacements:</p>
 <ol><li>A module in <code>app/</code> or defined in the same file as the <code>program</code>. Nothing else can <code>use</code> it, so every consumer re-declares the interface by hand — which is exactly the class of bug modules exist to prevent.</li><li>A file named <code>heat_kinds.f90</code> containing <code>module kinds</code>. <code>fpm</code> requires the file name to match the module name, and a mismatch produces a confusing &quot;cannot find module&quot; error.</li><li>Committing <code>build/</code> and the <code>.mod</code> files, which then go stale and shadow freshly compiled interfaces.</li></ol>
 <h2 id="toolchain">Toolchain</h2>
-<pre><code># create a project
+<pre><code> # create a project
 fpm new heat-solver --lib        # library crate: src/, test/, fpm.toml
 fpm new heat-run --app           # executable crate: app/main.f90
 
-# dependencies: edit fpm.toml, then
+ # dependencies: edit fpm.toml, then
 fpm build                        # resolves and builds [dependencies]
 fpm search sparse                # query the fpm registry
 
-# build, run, test
+ # build, run, test
 fpm build
 fpm run --profile release -- --nx 128      # args after -- go to the program
 fpm test                                   # builds and runs every program in test/
 fpm install --prefix ~/.local              # install executables on PATH
 
-# same thing by hand, no fpm
+ # same thing by hand, no fpm
 gfortran -std=f2018 -J build/mod -I build/mod -c src/heat_kinds.f90 -o build/kinds.o
 gfortran -std=f2018 -J build/mod -I build/mod -c src/heat_grid.f90  -o build/grid.o
 gfortran -std=f2018 -I build/mod build/kinds.o build/grid.o app/main.f90 -o build/app
 
-# development build: every check on, no optimisation
+ # development build: every check on, no optimisation
 gfortran -std=f2018 -J build/mod -I build/mod -g -O0 \
   -fcheck=all -ffpe-trap=invalid,zero,overflow -fbacktrace -finit-real=snan \
   -Wall -Wextra -Wimplicit-interface -Wconversion-extra -Wsurprising \
   src/*.f90 app/main.f90 -o build/app
 
-# type-check / lint without producing objects
+ # type-check / lint without producing objects
 gfortran -std=f2018 -fsyntax-only -Wall -Wextra -Wimplicit-interface src/*.f90
 
-# format
+ # format
 fprettify -i 3 --strict-indent -r src/ app/ test/
 findent -i3 -w3 &lt; src/heat_grid.f90 &gt; /tmp/heat_grid.f90
 
-# release build with a tuned BLAS
+ # release build with a tuned BLAS
 gfortran -std=f2018 -O3 -march=native -J build/mod -I build/mod \
   src/*.f90 app/main.f90 -o build/app -lopenblas -llapack
 
-# debug
+ # debug
 gdb ./build/app
 
-# profile
+ # profile
 gfortran -O2 -pg src/*.f90 app/main.f90 -o build/app &amp;&amp; ./build/app &amp;&amp; gprof ./build/app gmon.out
 perf record -g ./build/app &amp;&amp; perf report</code></pre>
 <p>An <code>fpm.toml</code> that carries the checks and the dependencies:</p>
@@ -238,6 +268,44 @@ end program solve_system</code></pre>
 <p>Which routine for which job:</p>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Task</th><th>Routine</th><th>Notes</th></tr></thead><tbody><tr><td>Dense <code>A x = b</code></td><td><code>dgesv</code></td><td>LU with partial pivoting; destroys <code>A</code></td></tr><tr><td>Symmetric positive definite solve</td><td><code>dposv</code> / <code>dpotrf</code></td><td>Cholesky; half the work, more stable for SPD</td></tr><tr><td>Eigenvalues, Hermitian complex</td><td><code>zheev</code></td><td>The one to use for quantum-chemistry matrices</td></tr><tr><td>Matrix multiply</td><td><code>dgemm</code></td><td><code>C = alpha*A*B + beta*C</code>, transposes as flags</td></tr></tbody></table></div>
 <p>For a modern Fortran-native layer over these, <code>stdlib</code> (fortran-lang) has <code>stdlib_linalg</code> with <code>solve</code>, <code>eig</code>, <code>svd</code> and <code>lstsq</code> that already handle the interfaces and the <code>info</code> checks.</p>
+<h2 id="floating-point-and-numerical-accuracy">Floating point and numerical accuracy</h2>
+<p><code>real(real64)</code> is IEEE 754 binary64 with the usual 53-bit significand and 11-bit exponent, and the language exposes the constants you need to reason about it: <code>epsilon(x)</code> (the gap to 1.0), <code>tiny(x)</code>, <code>huge(x)</code>, <code>spacing(x)</code> (the ULP at <code>x</code>), <code>digits(x)</code>, <code>precision(x)</code>, <code>range(x)</code>, <code>nearest(x, s)</code> and <code>exponent(x)</code>. Write tolerances in those terms rather than as a hardcoded <code>1.0e-6</code>, which is meaningless for a value of 1.0e9.</p>
+<pre><code>pure logical function close_enough(a, b, ulps) result(ok)
+  use, intrinsic :: iso_fortran_env, only: real64
+  real(real64), intent(in) :: a, b
+  integer, intent(in), optional :: ulps
+  real(real64) :: tol
+  integer :: k
+  k = 8; if (present(ulps)) k = ulps
+  tol = real(k, real64) * max(spacing(abs(a)), spacing(abs(b)))
+  ok = abs(a - b) &lt;= tol
+end function close_enough</code></pre>
+<p>Catastrophic cancellation is the bug this catches: subtracting two nearly equal numbers keeps the absolute error and destroys the relative one. Summing a million small terms in a long double-ish loop is the other classic — the running sum stops growing once it is larger than the next term by more than the significand can represent, and the rest of the input silently vanishes.</p>
+<p><code>sum(a)</code> is not compensated, so a large array of mixed magnitudes loses low-order bits. When the answer is a total that has to reconcile, sum with compensation:</p>
+<pre><code>pure function neumaier_sum(a) result(s)
+  use, intrinsic :: iso_fortran_env, only: real64
+  real(real64), intent(in) :: a(:)
+  real(real64) :: s, c, t
+  integer :: i
+  s = 0.0_real64; c = 0.0_real64
+  do i = 1, size(a)
+     t = s + a(i)
+     if (abs(s) &gt;= abs(a(i))) then
+        c = c + ((s - t) + a(i))
+     else
+        c = c + ((a(i) - t) + s)
+     end if
+     s = t
+  end do
+  s = s + c
+end function neumaier_sum</code></pre>
+<p>Neumaier&#x27;s variant handles a term larger than the running sum, which plain Kahan does not. It costs about four extra flops per element and it is the difference between a total that reconciles and one that does not.</p>
+<p>NaN and infinity are detectable, and the detection is worth having:</p>
+<pre><code>use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_is_nan, &amp;
+     ieee_value, ieee_quiet_nan, ieee_get_rounding_mode, ieee_round_type</code></pre>
+<ul><li><code>ieee_is_nan(x)</code> is the portable test; <code>x /= x</code> also works and is optimised away under <code>-ffast-math</code>, which is precisely the trap.</li><li><code>-finit-real=snan</code> fills uninitialised reals with a <em>signalling</em> NaN, so under <code>-ffpe-trap=invalid</code> the first use traps with a line number instead of propagating a quiet NaN through a hundred iterations. <code>-finit-real=nan</code> gives a quiet one and does not trap; use <code>snan</code> in development.</li><li><code>-ffpe-trap=invalid,zero,overflow</code> turns the three arithmetic faults into a runtime error with a backtrace. Do not add <code>underflow</code> unless you enjoy stopping on denormals.</li><li><code>real128</code> on x86-64 is real quad precision via libquadmath: correct, roughly 10–50x slower per operation, and not vectorised. Use it to validate a <code>real64</code> kernel, not to ship one.</li></ul>
+<p>Reproducibility is a separate axis from accuracy. <code>-O3 -march=native</code> allows FMA contraction, so <code>a*b+c</code> becomes one fused operation with a single rounding instead of two — a <em>better</em> answer that differs in the last bits from the scalar build. <code>-ffp-contract=off</code> pins it, <code>-fno-fast-math</code> keeps association and NaN semantics intact, and either is worth setting when two builds have to agree bit for bit. <code>-ffast-math</code> gives up all of that for single-digit percent, and it also silently disables the compiler&#x27;s own <code>ieee_*</code> handling.</p>
+<p>The three questions to ask of any numerical kernel in review: what is the condition number of this operation, what happens on the first NaN, and what is the reference the test compares against.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
 <ul><li><strong><code>implicit none (type, external)</code> in every unit</strong> — without it a mistyped name is not an error: it becomes a new <code>real</code> initialised to zero, and the wrong answer is silent.</li><li><strong>Use <code>newunit=</code> for file units</strong> — a hard-coded unit 10 collides with the library that also chose 10; <code>newunit=</code> is negative and can never clash.</li><li><strong>Declare kinds once, in a module, from <code>iso_fortran_env</code></strong> — <code>use iso_fortran_env, only: real64, int32</code>. <code>real*8</code> is a nonstandard extension that some compilers reject, and <code>selected_real_kind(15, 307)</code> belongs in one place, not scattered.</li><li><strong>Put every procedure in a module, never <code>external</code></strong> — a module gives the compiler an explicit interface, which is mandatory for assumed-shape arrays, optional arguments and keyword calls, and which is what makes an argument mismatch a compile error.</li><li><strong>Take arrays as assumed-shape <code>a(:)</code>, derive the size from the array</strong> — <code>size(a)</code>, <code>lbound(a,1)</code>, <code>ubound(a,1)</code> instead of a separate <code>n</code> dummy that can disagree with reality.</li><li><strong>First index innermost in every loop</strong> — <code>a(i,j)</code> is contiguous in <code>i</code>. Reversing the order turns a streaming access into one cache line per element.</li><li><strong>Prefer <code>allocatable</code> to <code>pointer</code></strong> — allocatable arrays deallocate automatically, cannot alias, and keep the compiler free to vectorise; <code>pointer</code> blocks optimisation and can dangle.</li><li><strong>Declare <code>intent(in|out|inout)</code> on every dummy argument</strong> — it documents the contract, turns an accidental write to an input into a compile error, and lets the compiler pass by reference safely.</li><li><strong>Check <code>iostat=</code> and <code>stat=</code> everywhere</strong> — Fortran has no exceptions. An unchecked <code>open</code> or <code>read</code> either aborts the program or leaves the target variable holding its previous value.</li><li><strong>Never initialise a local in its declaration unless you want it <code>save</code>d</strong> — <code>integer :: count = 0</code> gives the variable static storage and it keeps its value between calls. That is the single most common source of order-dependent test failures.</li><li><strong>Compare reals with a tolerance, and never under <code>-ffast-math</code></strong> — <code>abs(a-b) &lt;= tol*max(abs(a),abs(b))</code>; fast-math assumes no NaNs and reassociates freely, so both the comparison and your NaN sentinels stop working.</li><li><strong>Use <code>pure</code> and <code>elemental</code> liberally</strong> — purity forbids side effects, which is what lets the compiler parallelise, vectorise and reorder calls to your function.</li></ul>
 <h2 id="common-tasks-with-code">Common tasks, with code</h2>
@@ -293,6 +361,21 @@ end subroutine read_series</code></pre>
   end interface
 end module c_glue</code></pre>
 <p><code>value</code> is what makes the argument pass by value like C; without it the C function receives a pointer and the call is silently wrong.</p>
+<p>The before/after of the same loop, which is the highest-return change in the language:</p>
+<pre><code>! before: i innermost over the second index - every access a cache line apart
+do i = 1, n
+   do j = 1, m
+      b(j,i) = a(j,i) * 2.0_real64
+   end do
+end do
+
+! after: j innermost over the first index - streaming, and vectorisable
+do j = 1, m
+   do i = 1, n
+      b(j,i) = a(j,i) * 2.0_real64
+   end do
+end do</code></pre>
+<p>Identical results, often 5–20x apart in time, and the second version is the one the compiler can turn into a vector move. The whole-array form <code>b = a * 2.0_real64</code> expresses the same thing and leaves the loop order to the compiler, which is why it is the form to prefer when the operation is elementwise.</p>
 <h2 id="testing-and-ci">Testing and CI</h2>
 <p><code>fpm test</code> runs every program in <code>test/</code>; a nonzero exit status is a failure, so <code>error stop</code> is the assertion primitive.</p>
 <p><code>test-drive</code> gives you named cases and a summary instead of one process per assertion:</p>
@@ -338,23 +421,81 @@ fpm run --profile release</code></pre>
 <p>Attach with <code>gdb ./build/app</code> after compiling with <code>-g -O0</code>; <code>-O2</code> reorders and inlines, so variables read as <code>optimized out</code>. For an MPI job, <code>mpirun -n 4 xterm -e gdb ./app</code>, or <code>gdb -p</code> on the pid of the rank that hangs.</p>
 <p>A Fortran stack trace from <code>-fbacktrace</code> gives you the call chain, the source line, and — for array errors — the offending index and the declared bounds. Read it bottom-up: the innermost frame is where the check fired, but the bug is usually the frame that supplied the argument. An <code>undefined reference to &#x27;foo_&#x27;</code> is a link problem, not a runtime one: the trailing underscore is the compiler&#x27;s name mangling.</p>
 <ul><li><code>-fcheck=all -ffpe-trap=invalid,zero,overflow -fbacktrace</code> on every development build. This converts silent out-of-bounds and NaN propagation into a line number.</li><li><code>gdb</code>: <code>break heat_grid.f90:57</code>, <code>run</code>, <code>print a(1:5)</code>, <code>print size(a)</code>, <code>info locals</code>, <code>bt full</code>. gfortran emits array descriptors, so slices and <code>size()</code> work in the debugger.</li><li>For a wrong number, print the intermediate at the suspect line and compare against a NumPy or MATLAB reference of the same formula — the disagreement is almost always index order, a 1-vs-0 base, or a precision assumption.</li><li>For a hang, <code>gdb -p</code> then <code>thread apply all bt</code>: an OpenMP hang shows every thread parked inside the runtime barrier, which means one iteration diverged.</li></ul>
+<p>A session on a wrong number, in the order that finds it fastest:</p>
+<pre><code>$ gfortran -std=f2018 -g -O0 -fcheck=all -ffpe-trap=invalid,zero,overflow \
+    -fbacktrace -J build/mod -I build/mod src/*.f90 app/main.f90 -o build/app-debug
+$ ./build/app-debug
+At line 57 of file src/heat_grid.f90
+Fortran runtime error: Index &#x27;65&#x27; of array &#x27;u&#x27; outside of expected range (64)</code></pre>
+<p>That is <code>-fcheck=bounds</code> doing its job: a line number, the offending index and the declared extent. In <code>gdb</code> on the same build:</p>
+<pre><code>(gdb) break heat_grid.f90:57
+(gdb) run
+(gdb) print size(u)
+$1 = 64
+(gdb) print u(1:5,1)
+$2 = (0, 0, 0, 0, 0)
+(gdb) info locals
+(gdb) bt full</code></pre>
+<p>gfortran emits the array descriptor, so <code>size(u)</code> and a slice both work in the debugger, which they do not in C without extra work. <code>bt full</code> then names the frame that <em>supplied</em> the bad bound — and it is nearly always the caller, not the line where the check fired.</p>
 <p><code>-Warray-temporaries</code> names every hidden copy, and <code>-finit-real=snan</code> makes an uninitialised value announce itself as <code>NaN</code> instead of hiding as 0.0. Three tells identify the usual culprit: a value that is exactly 0.0 where a computed number should be (implicit typing or integer division); a result that changes with <code>-O0</code> vs <code>-O3</code> but is stable within one build (uninitialised memory or a race); a run that is correct at <code>n=100</code> and wrong at <code>n=1000</code> (bounds, a fixed-size scratch array, or a stack limit).</p>
 <h2 id="performance">Performance</h2>
 <p>The cost in Fortran is almost never arithmetic — it is memory traffic and the compiler&#x27;s freedom to vectorise. Measure first with <code>perf stat</code> (cache misses, IPC) or <code>gprof</code>/<code>perf record</code> for the hot routine; a loop at 1 IPC with high LLC misses is a layout problem, not a floating-point problem. Always time the release build: <code>-O0</code> measurements rank the wrong functions.</p>
 <p>Wins, in order of return:</p>
 <ol><li><strong>Fix the loop order.</strong> Innermost over the first index. This alone is frequently a 10x win and requires no flags.</li><li><strong>Remove array temporaries.</strong> <code>-Warray-temporaries</code>, then restructure the call or mark the dummy <code>contiguous</code>. Hidden copies in a hot loop are the second-biggest single cost.</li><li><strong>Make interfaces explicit and pass assumed-shape arrays.</strong> Explicit interfaces let the compiler inline, check and vectorise; <code>external</code> procedures cannot be optimised across.</li><li><strong>Use BLAS/LAPACK for linear algebra.</strong> <code>matmul</code> is not competitive with a tuned GEMM; <code>-fexternal-blas</code> routes <code>matmul</code> to it, and an explicit <code>dgemm</code> call is better still.</li><li><strong><code>-O3 -march=native</code>.</strong> Vectorisation and AVX-512 width. Verify numerics afterwards — <code>-march=native</code> changes FMA contraction, so the last digits move.</li><li><strong>Parallelise with OpenMP over independent iterations</strong>, then check scaling rather than assuming it: memory-bound loops stop scaling at a few cores.</li></ol>
 <p>The waste of time: <strong><code>-ffast-math</code> (or <code>-Ofast</code>) as a first performance step.</strong> It changes association, assumes no NaNs, and can disable the compiler&#x27;s own error checks; on a well-structured kernel it buys single-digit percent while destroying reproducibility and making NaN-based debugging impossible. Fix layout and temporaries first, and only enable fast-math for a specific kernel after a numerical comparison against the strict build.</p>
+<h2 id="parallelism-openmp-coarrays-and-do-concurrent">Parallelism: OpenMP, coarrays and do concurrent</h2>
+<p>Three mechanisms, three different problems. Pick by whether the parallel unit is a loop, an image, or a process on another machine.</p>
+<p><strong>OpenMP</strong> is the pragmatic one for a shared-memory loop:</p>
+<pre><code>subroutine dot_omp(a, b, s)
+  use, intrinsic :: iso_fortran_env, only: real64
+  implicit none (type, external)
+  real(real64), intent(in)  :: a(:), b(:)
+  real(real64), intent(out) :: s
+  integer :: i
+
+  s = 0.0_real64
+  !$omp parallel do default(none) shared(a, b) reduction(+:s)
+  do i = 1, size(a)
+     s = s + a(i) * b(i)
+  end do
+  !$omp end parallel do
+end subroutine dot_omp</code></pre>
+<p>Build with <code>-fopenmp</code>, control with <code>OMP_NUM_THREADS</code>. Three rules that catch nearly every OpenMP bug in Fortran: <code>default(none)</code> forces you to classify every variable, so a forgotten <code>private</code> becomes a compile error rather than a wrong answer; the loop variable is automatically private, so listing it is noise; and any scratch array or temporary index inside the loop body <strong>must</strong> be in <code>private(...)</code> or two threads write the same slot and the answer changes with the thread count.</p>
+<p>Reductions are not reproducible: the order of combination depends on the schedule, so <code>s</code> differs in the last bits between runs and between core counts. That is fine for physics and fatal for a regression test that compares bit for bit — pin <code>OMP_NUM_THREADS=1</code> in the reference test, or compare with a tolerance.</p>
+<p>The other performance realities: memory-bound loops stop scaling at a few cores, so measure before adding threads; first-touch decides which NUMA node owns the pages, so initialise an array in parallel if it will be read in parallel; and two threads writing adjacent elements of the same cache line (false sharing) can cost more than the parallelism gains.</p>
+<p><strong>Coarrays</strong> put the parallel unit in the language. <code>-fcoarray=single</code> compiles them as one image; <code>-fcoarray=lib</code> with OpenCoarrays and MPI gives you real images, run with <code>cafrun -n 4 ./app</code>.</p>
+<pre><code>program co_sum
+  implicit none
+  integer :: i, me, n
+  integer :: partial[*]
+
+  me = this_image(); n = num_images()
+  partial = me * 10
+  sync all                                    ! everyone has written partial
+  if (me == 1) then
+     do i = 1, n
+        print &#x27;(a,i0,a,i0)&#x27;, &#x27;image &#x27;, i, &#x27; contributed &#x27;, partial[i]
+     end do
+  end if
+  sync all
+end program co_sum</code></pre>
+<p><code>sync all</code> is a barrier, <code>sync images([...])</code> is a pairwise one, <code>critical</code> is a global lock, and <code>error stop</code> on any image terminates the whole job. Coarrays are elegant for halo exchange and awkward for anything with irregular communication — the moment you need a gather, you are writing MPI with worse error messages. Most production HPC code stays on MPI through the <code>mpi_f08</code> module, which gives explicit interfaces for every routine.</p>
+<p><strong><code>do concurrent</code></strong> is a promise, not a directive: you assert that iterations are independent and the compiler may do what it likes. F2023 adds <code>local</code>, <code>local_init</code>, <code>shared</code> and <code>reduce</code> so the promise can be made precisely. Support is uneven — several compilers currently treat it as a hint and generate serial code — so measure rather than assume, and never put an impure procedure call inside one.</p>
+<p><strong>GPU offload</strong> is a fourth door: <code>nvfortran -acc</code> with <code>!$acc parallel loop</code> and <code>!$acc data copyin(a) copyout(c)</code>, or OpenMP target directives on the compilers that support them. The data movement is the whole problem; a kernel that is 10x faster on the device loses to the copy if the array crosses the bus on every call.</p>
 <h2 id="interop-and-ffi">Interop and FFI</h2>
 <p><code>iso_c_binding</code> (F2003) is the standard door to C and it is the only one worth using.</p>
 <ul><li><code>bind(C, name=&quot;foo&quot;)</code> on an interface block or a procedure gives the exact C symbol; without it gfortran appends an underscore (<code>foo_</code>) and the link fails or, worse, binds to the wrong thing.</li><li><code>use iso_c_binding</code> for the kinds: <code>c_int</code>, <code>c_double</code>, <code>c_size_t</code>, <code>c_int64_t</code>, <code>c_char</code>, <code>c_bool</code>, <code>c_ptr</code>, <code>c_funptr</code>.</li><li><code>value</code> on a dummy makes it pass by value, which is what a C prototype means. Omitting it is the classic silent bug: C reads the argument as a pointer.</li><li><code>character(kind=c_char)</code> arrays are not C strings; a C string is NUL-terminated and a Fortran character has a length. Either pass <code>c_char</code> arrays with an explicit NUL or use <code>c_null_char</code> and a helper.</li><li><code>c_loc(a)</code> / <code>c_f_pointer(p, f, [n])</code> convert between Fortran arrays and <code>c_ptr</code>. <code>c_loc</code> requires a <code>target</code> or <code>pointer</code> array, contiguous, and interoperable.</li><li>Callbacks: a <code>bind(C)</code> procedure with <code>type(c_funptr), value</code> lets C hold a pointer to a Fortran procedure; the Fortran side must be <code>bind(C)</code> too, or the call crashes.</li></ul>
 <p>The reverse direction — C calling Fortran — needs the Fortran procedure to be <code>bind(C)</code> and to take only interoperable arguments. <code>gfortran -fc-prototypes-external</code> prints C prototypes for your externals, which is the fastest way to check a header by hand.</p>
 <h2 id="security">Security</h2>
 <ul><li><strong>Out-of-bounds writes from explicit-shape dummies.</strong> A release build has no bounds checking, so <code>a(n+1)</code> corrupts adjacent memory. Fix: assumed-shape dummies, <code>-fcheck=bounds</code> in CI, and a sanitizer build (<code>-fsanitize=address</code>).</li><li><strong>Integer overflow in size arithmetic.</strong> <code>n*m*8</code> in a default <code>integer</code> (4 bytes) overflows and under-allocates, then the copy overruns. Fix: compute sizes in <code>int64</code> from <code>iso_fortran_env</code> and check against <code>huge()</code>.</li><li><strong>Format-string injection.</strong> Passing a user-supplied string as the <code>fmt=</code> of a <code>write</code> executes format descriptors, including repeat counts and <code>T</code>/<code>TL</code> positioning that can move the record pointer. Fix: never take <code>fmt</code> from input; use list-directed or a fixed format and pass data as arguments.</li><li><strong><code>execute_command_line</code> with a constructed string.</strong> Shell metacharacters in a filename become commands. Fix: avoid it entirely, or validate against an allowlist and quote with a fixed, escaped builder.</li><li><strong>C interop size and kind mismatch.</strong> <code>iso_c_binding</code> <code>c_int</code> versus a C <code>long</code>, or <code>size_t</code> mapped to <code>integer(4)</code>, silently truncates and produces a short copy. Fix: <code>c_size_t</code>, <code>c_int64_t</code>, and a static assertion on <code>storage_size</code>.</li><li><strong><code>-ffast-math</code> in a validation path.</strong> NaN/Inf sentinels and <code>x /= x</code> checks stop working, so corrupt input passes the guard. Fix: compile input validation and physics guards without fast-math.</li><li><strong>Unvalidated array extents read from a file or header.</strong> <code>allocate(a(n))</code> on an attacker-controlled <code>n</code> exhausts memory or overflows. Fix: bounds-check <code>n</code> against a documented maximum before allocating.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<ul><li>Free form, <code>.f90</code> extension, lowercase keywords, <code>end do</code> / <code>end if</code> / <code>end subroutine name</code> rather than bare <code>end</code>. Three-space indent is the <code>fprettify</code> default and the de facto standard in fortran-lang projects; 100 columns, with <code>&amp;</code> at both ends of a continuation.</li><li><code>implicit none (type, external)</code> in every program unit, no exceptions. It is two lines shorter than debugging a typo that became a zero-valued <code>real</code>.</li><li>Every module is <code>private</code> by default with an explicit <code>public ::</code> list. A module&#x27;s public surface is its API, and <code>use heat</code> pulling in forty private helpers is a namespace you did not agree to.</li><li>Names: <code>snake_case</code> for modules and procedures, <code>CamelCase</code> ending in <code>_t</code> for derived types (<code>grid_t</code>, <code>SolverConfig_t</code> is the outlier — pick one and stop). Files are named after the module they contain, which <code>fpm</code> requires and hand-written makefiles should too.</li><li>Literal kinds are suffixes: <code>1.0_real64</code>, <code>0_int32</code>, <code>100_int64</code>. A bare <code>1.0</code> is default <code>real</code>, which is 4 bytes on every compiler you will meet and is the language&#x27;s most expensive silent assumption.</li><li><code>intent(in|out|inout)</code> on every dummy, and <code>result(...)</code> on any function whose name would otherwise shadow a local.</li><li>Units go in the variable name — <code>temp_k</code>, <code>dt_s</code>, <code>mass_kg</code>, <code>count</code> — because the language cannot express them and the reviewer cannot guess them.</li><li>No <code>common</code>, <code>equivalence</code>, <code>entry</code>, <code>goto</code>, arithmetic <code>if</code>, <code>pause</code>, or <code>data</code> in new code. They are legal, they are in every codebase from 1985, and none of them can be checked by the compiler.</li><li><code>error stop</code> only in a <code>program</code>. A library routine returns a status argument; killing the host program from inside a solver is how a batch job loses six hours of work.</li><li>Prefer <code>write(*, &#x27;(a,f10.4)&#x27;)</code> over list-directed <code>print *</code> for anything that is logged or parsed. List-directed output changes with the compiler&#x27;s default width.</li><li>Document with <code>!&gt;</code> doxygen comments above each public procedure; FORD turns them into a site, and a numerical routine with no stated units and no stated tolerance is a routine nobody can validate.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li><code>implicit none</code> present in every program unit, every dummy argument has <code>intent</code>, and all procedures live in modules (no new <code>external</code>, <code>common</code>, <code>equivalence</code> or <code>entry</code>).</li><li>Numeric kinds come from <code>iso_fortran_env</code> or one shared kinds module — no <code>real*8</code>, no bare <code>real</code> in a numerical kernel.</li><li>Loop nests iterate the first array index innermost.</li><li>Every <code>open</code>, <code>read</code>, <code>write</code>, <code>allocate</code> and <code>deallocate</code> checks <code>iostat=</code>/<code>stat=</code> and handles the failure.</li><li>No local variable initialised in its declaration unless <code>save</code> semantics are intended and documented.</li><li>Arrays are assumed-shape (<code>a(:)</code>), and sizes are derived from the array rather than passed separately.</li><li>Development build with <code>-fcheck=all -ffpe-trap=... -finit-real=snan</code> passes, and CI runs it.</li><li>No array temporary in a hot loop (<code>-Warray-temporaries</code> clean), and <code>allocatable</code> used in place of <code>pointer</code> where possible.</li><li>Any OpenMP loop has <code>private</code>/<code>reduction</code> on every per-iteration variable, and the absence of cross-iteration dependencies is stated, not assumed.</li><li>Real comparisons use a tolerance; no <code>-ffast-math</code> on a path whose results are validated.</li><li>Every BLAS/LAPACK call has an explicit interface and its <code>info</code> checked, and a known case is compared against an independent reference (NumPy, analytic solution, previous version) with the delta recorded.</li><li>The build states the compiler and the standard it targets (<code>gfortran 13 -std=f2018</code>), because &quot;Fortran&quot; alone names no language.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
+<p>Record the compiler, not just the standard. <code>gfortran --version</code>, <code>ifx --version</code> and the <code>compiler_version()</code> call above are the only way to know what a given build will accept, and the gfortran manual&#x27;s per-standard status list is the honest answer to &quot;is this feature available&quot; — more honest than any summary table, including the one in this file. J3 and WG5 publish the standards documents and the interpretation requests that clarify them, which is what you need when a compiler and your reading of the standard disagree. For the numerical libraries, the Netlib reference pages name every argument and every <code>info</code> code, and they are more reliable than a wrapper&#x27;s documentation.</p>
 <ul><li><a href="https://fortran-lang.org/learn/">Fortran-lang learn pages</a></li><li><a href="https://stdlib.fortran-lang.org/">Fortran-lang standard library (stdlib)</a></li><li><a href="https://fpm.fortran-lang.org/">fpm, the Fortran package manager</a></li><li><a href="https://gcc.gnu.org/onlinedocs/gfortran/">gfortran manual</a></li><li><a href="https://gcc.gnu.org/fortran/">GCC Fortran project page</a></li><li><a href="https://j3-fortran.org/">J3, the US Fortran standards committee</a></li><li><a href="https://wg5-fortran.org/">WG5, the ISO Fortran working group</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#array-semantics">Array semantics</a><a href="#blas-and-lapack">BLAS and LAPACK</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#error-decoder">Error decoder</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#fortran-2023-support-and-how-to-check-it">Fortran 2023 support and how to check it</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#array-semantics">Array semantics</a><a href="#blas-and-lapack">BLAS and LAPACK</a><a href="#floating-point-and-numerical-accuracy">Floating point and numerical accuracy</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#error-decoder">Error decoder</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#parallelism-openmp-coarrays-and-do-concurrent">Parallelism: OpenMP, coarrays and do concurrent</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#style-and-conventions">Style and conventions</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="forth.html">← Forth</a><a class="next" href="gleam.html">Gleam →</a></nav></section>
 </main>

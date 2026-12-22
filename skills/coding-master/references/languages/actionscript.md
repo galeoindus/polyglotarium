@@ -107,6 +107,81 @@ package com.example.app.model {
 
 `EventDispatcher` is not an interface you can substitute — a class that needs to be observable either extends it or implements `IEventDispatcher` by delegating to an internal dispatcher. Delegation is the right choice when the class already has a superclass, because AS3 has no multiple inheritance.
 
+## Display list and rendering model
+
+Everything visible in a SWF is a node in one tree rooted at the `Stage`. The tree is retained-mode: you add objects, set properties, and the runtime decides when to rasterise. There is no draw call to issue and no explicit repaint to request.
+
+```text
+Stage (one per SWF; stageWidth, stageHeight, frameRate, quality)
+└── Main (document class, extends Sprite)
+    ├── header:HeaderView            (Sprite)
+    │   ├── title:TextField
+    │   └── closeButton:SimpleButton
+    └── body:OrderListView           (Sprite)
+        └── rows:Vector.<OrderRow>   (each a Sprite with its own children)
+```
+
+The rules that follow from that model, and what happens when you break them:
+
+| Rule | Consequence of breaking it |
+|---|---|
+| `stage` is `null` until the object is added | `#1009` in a constructor that reads `stage.stageWidth` |
+| Children render in child order, back to front | z-order bugs that look like "the wrong panel is on top" |
+| `visible = false` skips rendering but keeps the object in the tree — rooted, still ticking | leaks that look like rendering bugs |
+| `removeChild` detaches but does not dispose | a detached view with a running `Timer` keeps firing |
+| A property write is cheap but invalidates the parent's bounds | setting `width` per frame on 500 rows re-measures the subtree |
+| `cacheAsBitmap` reuses the raster **only while nothing changes** | on an animated object it re-rasterises every frame and is slower |
+
+The frame loop has three hooks, and picking the wrong one is a design decision rather than a style preference:
+
+```actionscript
+// 1. ENTER_FRAME — every frame, before rendering. The general-purpose tick.
+addEventListener(Event.ENTER_FRAME, onTick);
+
+// 2. EXIT_FRAME — after rendering. For work that must not delay the frame.
+addEventListener(Event.EXIT_FRAME, onAfterRender);
+
+// 3. RENDER — the last chance to draw; fires when the frame is invalidated.
+addEventListener(Event.RENDER, onRender);
+```
+
+One ticker with many subscribers keeps update order deterministic and teardown trivial:
+
+```actionscript
+package com.example.app.core {
+    public class Ticker {
+        private static var _subs:Vector.<ITicked> = new Vector.<ITicked>();
+        private static var _running:Boolean = false;
+
+        public static function add(t:ITicked):void {
+            if (_subs.indexOf(t) >= 0) return;
+            _subs.push(t);
+            if (!_running) {
+                _running = true;
+                Main.stageRef.addEventListener(Event.ENTER_FRAME, onFrame);
+            }
+        }
+
+        public static function remove(t:ITicked):void {
+            var i:int = _subs.indexOf(t);
+            if (i >= 0) _subs.splice(i, 1);
+        }
+
+        private static function onFrame(e:Event):void {
+            // iterate a copy: a subscriber may remove itself while ticking
+            var snapshot:Vector.<ITicked> = _subs.slice();
+            for each (var t:ITicked in snapshot) t.tick();
+        }
+    }
+}
+```
+
+Two lines in that snippet are load-bearing. Iterating `_subs.slice( )` instead of `_subs` stops a `remove` inside `tick( )` from skipping the next subscriber — the classic bug in every hand-rolled observer list. And `add` is idempotent, so a view that re-registers on `ADDED_TO_STAGE` after being re-added does not tick twice.
+
+Frame budget arithmetic, because "it feels slow" is not a number: at `frameRate = 24` you have 41.7 ms per frame, at 30 you have 33.3 ms, at 60 you have 16.7 ms. If one handler takes 25 ms, the app cannot hold 30 fps, and AVM2 stretches the frame instead of dropping it — which is why a slow SWF looks like slow motion rather than like stutter.
+
+Clipping is worth knowing about because it is the cheap alternative to the display tree: `scrollRect` clips a subtree without adding a mask object, `mask` costs a render pass, and both are cheaper than removing and re-adding hundreds of children on a scroll.
+
 ## Project structure
 
 ```text
@@ -231,6 +306,135 @@ private var _cache:Dictionary = new Dictionary(true);
 
 Without the `true`, the dictionary is a strong root and every cached object leaks.
 
+## Before and after: a leaking view
+
+The bug report is always the same shape: "after I open and close the detail panel a few times the app crawls, and the sound keeps playing after I close it."
+
+```actionscript
+// BEFORE — every line here is a retained reference
+package com.example.app.view {
+    import flash.display.Sprite;
+    import flash.events.Event;
+    import flash.events.TimerEvent;
+    import flash.media.SoundChannel;
+    import flash.text.TextField;
+    import flash.utils.Timer;
+    import com.example.app.model.OrderModel;
+
+    public class OrderView extends Sprite {
+        private var _model:OrderModel;
+        private var _timer:Timer;
+        private var _channel:SoundChannel;
+        private var _label:TextField;
+
+        public function OrderView(model:OrderModel) {
+            _model = model;
+            _model.addEventListener(OrderModel.CHANGED, onModelChanged);
+            addEventListener(Event.ENTER_FRAME, onTick);
+            _timer = new Timer(1000);
+            _timer.addEventListener(TimerEvent.TIMER, onTimer);
+            _timer.start();
+            _channel = new BeepSound().play();
+            stage.addEventListener(Event.RESIZE, onResize);   // stage is null here
+        }
+
+        private function onModelChanged(e:Event):void { _label.text = String(_model.total); }
+        private function onTick(e:Event):void { rotation += 0.5; }
+        private function onTimer(e:TimerEvent):void { _label.text = "" + new Date(); }
+        private function onResize(e:Event):void { x = (stage.stageWidth - width) / 2; }
+    }
+}
+```
+
+Four independent leaks and one crash. The model holds the view through the listener; the `Timer` holds the view through its own listener and keeps running; the `ENTER_FRAME` listener keeps the view on the render list; the `SoundChannel` keeps playing; and `stage` is `null` in the constructor, so the `RESIZE` line throws `#1009` and everything after it never runs.
+
+```actionscript
+// AFTER — one lifecycle, one dispose path
+package com.example.app.view {
+    import flash.display.Sprite;
+    import flash.events.Event;
+    import flash.events.TimerEvent;
+    import flash.media.SoundChannel;
+    import flash.text.TextField;
+    import flash.utils.Timer;
+    import com.example.app.model.OrderModel;
+
+    public class OrderView extends Sprite {
+        private var _model:OrderModel;
+        private var _timer:Timer;
+        private var _channel:SoundChannel;
+        private var _label:TextField;
+        private var _disposed:Boolean = false;
+
+        public function OrderView(model:OrderModel) {
+            _model = model;
+            addEventListener(Event.ADDED_TO_STAGE, onAdded);
+            addEventListener(Event.REMOVED_FROM_STAGE, onRemoved);
+        }
+
+        private function onAdded(e:Event):void {
+            _label = new TextField();
+            addChild(_label);
+
+            _model.addEventListener(OrderModel.CHANGED, onModelChanged);
+            _channel = new BeepSound().play();
+
+            _timer = new Timer(1000);
+            _timer.addEventListener(TimerEvent.TIMER, onTimer);
+            _timer.start();
+
+            stage.addEventListener(Event.RESIZE, onResize);
+            onModelChanged(null);
+        }
+
+        private function onRemoved(e:Event):void {
+            dispose();
+        }
+
+        public function dispose():void {
+            if (_disposed) return;
+            _disposed = true;
+
+            removeEventListener(Event.ADDED_TO_STAGE, onAdded);
+            removeEventListener(Event.REMOVED_FROM_STAGE, onRemoved);
+
+            if (_model) _model.removeEventListener(OrderModel.CHANGED, onModelChanged);
+            if (_timer) { _timer.stop(); _timer.removeEventListener(TimerEvent.TIMER, onTimer); _timer = null; }
+            if (_channel) { _channel.stop(); _channel = null; }
+            if (stage) stage.removeEventListener(Event.RESIZE, onResize);
+            if (_label && _label.parent) removeChild(_label);
+            _label = null;
+            _model = null;
+        }
+
+        private function onModelChanged(e:Event):void { if (_label) _label.text = String(_model.total); }
+        private function onTimer(e:TimerEvent):void { if (_label) _label.text = "" + new Date(); }
+        private function onResize(e:Event):void { x = (stage.stageWidth - width) / 2; }
+    }
+}
+```
+
+The `_disposed` guard matters because `dispose( )` is reachable twice — once from `REMOVED_FROM_STAGE`, once from the owner's teardown — and the second pass would dereference what the first nulled. Guarding each nullable field matters for the same reason: teardown runs in an order you did not design.
+
+Proving the leak, instead of arguing about it, takes four lines in a debug player:
+
+```actionscript
+// open and close the view 50 times, then force a sweep
+for (var i:int = 0; i < 50; i++) {
+    var v:OrderView = new OrderView(model);
+    addChild(v);
+    removeChild(v);
+    v.dispose();
+    v = null;
+}
+System.gc();
+trace("after 50 cycles: " + System.totalMemory);
+```
+
+Against the before-code the number climbs by roughly a view's worth per cycle; against the after-code it settles. `System.gc( )` only works in a debug player, which is exactly why this measurement belongs in a test harness and not in production.
+
+Two retained references that are easy to miss because neither is a listener: a `Loader` whose content was added with `addChild(loader)` keeps the loaded SWF alive until `loader.unloadAndStop( )`, and a `BitmapData` referenced from a static cache is never collected at all.
+
 ## Idioms that matter
 
 - Type every variable, parameter and return value. `*` is not "flexible", it is "this error will happen at runtime with a line number that does not point at the cause".
@@ -268,6 +472,12 @@ Without the `true`, the dictionary is a strong root and every cached object leak
 | Class code calling `gotoAndPlay` on its own timeline | logic depends on frame numbers; breaks when art changes | explicit state machine in the class, frames as output only |
 | Mutable `static` state shared across loaded modules | two modules disagree about the singleton, order-dependent bugs | pass dependencies in, or scope state to the module's application domain |
 | `removeChild` without stopping sound or video | audio keeps playing after the view closes | `SoundChannel.stop( )`, `NetStream.close( )` in teardown |
+| `BitmapData` never disposed | CPU/GPU memory held after the view closes; `#1000` after enough cycles | `bitmapData.dispose( )` in teardown, then null the reference |
+| A font used but not embedded | text renders as nothing, or as boxes, on a machine without that font | `[Embed(source="f.ttf", fontName="AppFont", mimeType="application/x-font-truetype")]` plus `Font.registerFont( )` |
+| `Loader` content left loaded after `removeChild` | the loaded SWF and its classes stay in memory and its handlers keep firing | `loader.unloadAndStop(true)` and null the loader |
+| A loaded SWF in the same application domain redefining a class | two versions of a singleton; order-dependent behaviour | load into a child `ApplicationDomain`, or version the class name |
+| A module writing `stage.frameRate` | every animation in the host app changes speed | never write `frameRate` from a module; read it and work with the value |
+| `width`/`height` assigned per frame on a container | bounds invalidation every frame; the subtree is re-measured | size once, or clip with `scrollRect` instead |
 
 ## Debugging
 
@@ -296,6 +506,51 @@ tail -f ~/.macromedia/Flash_Player/Logs/flashlog.txt
 ```
 
 The three tells: `#1009` during construction or first render is a lifecycle problem (stage, children, or an asset not yet loaded); memory that climbs after closing a view is a listener, timer or display-list reference holding the object; a build that works in the IDE and fails in the browser is a sandbox or policy problem (`#2048`, `#2148`), not a code problem.
+
+## A debugging session, step by step
+
+Support reports that the order list goes blank after the user opens a detail panel and closes it. No dialog, no log line — the panel simply stops updating.
+
+1. **Rebuild with symbols first.** Without `-debug=true` there are no line numbers, and every later step is guesswork.
+
+```bash
+mxmlc -debug=true -verbose-stacktraces=true -source-path src -output build/app-debug.swf src/Main.as
+```
+
+2. **Install the catch-all before reproducing.** An uncaught error in an event handler is swallowed by the runtime and reported nowhere unless something listens:
+
+```actionscript
+loaderInfo.uncaughtErrorEvents.addEventListener(
+    UncaughtErrorEvent.UNCAUGHT_ERROR, onUncaught);
+
+private function onUncaught(e:UncaughtErrorEvent):void {
+    trace("UNCAUGHT: " + e.error);
+    if (e.error is Error) trace((e.error as Error).getStackTrace());
+}
+```
+
+3. **Reproduce with the log tailing.** `flashlog.txt` now contains a real stack:
+
+```text
+TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at com.example.app.view::OrderView/onTimer()[C:\work\app\src\com\example\app\view\OrderView.as:96]
+```
+
+4. **Read the frame, not just the line.** `OrderView/onTimer` at line 96 is the `_label.text` assignment; `_label` is `null` because `dispose( )` nulled it, while the `Timer` that calls it is still running. The listener was never removed, so the timer holds a strong reference to a view that no longer has children.
+
+5. **Confirm with the heap rather than by inspection.** Run the 50-cycle loop from the previous section, call `System.gc( )`, and print `System.totalMemory` each cycle. If the number does not return to its baseline, something is rooted. `flash.sampler.startSampling( )` followed by `getMemberNames( )` lists live instances by class, which is the fastest way to see that 50 `OrderView` objects still exist while zero are on the display list.
+
+6. **Fix the owner, not the callback.** Null-checking inside `onTimer` hides the bug and leaves the timer running forever. The fix is `_timer.stop( )` plus `removeEventListener` on the dispose path.
+
+7. **Add the regression.** A FlexUnit test that constructs the view, dispatches `REMOVED_FROM_STAGE` and asserts the flag is not enough; assert the collaborator was actually unsubscribed, by exposing a listener count on the model or by counting dispatches after disposal.
+
+The three tells, restated as a decision procedure:
+
+- The trace names a class you wrote and a line you can read — a logic or lifecycle bug; fix it there.
+- The trace names a framework class and stops — the fault is in your callback, and the framework frame is where it surfaced.
+- There is no trace at all — nothing is listening; install `UncaughtErrorEvent` and rebuild with `-debug`.
+
+For a memory question specifically, Scout gives a timeline of `System.totalMemory` and GC runs against a live SWF, which separates "leaks steadily" from "allocates in spikes and collects" — two problems with completely different fixes. For a rendering question, the Flash Builder profiler's frame-time view separates time in ActionScript from time in the renderer, and that split decides whether you are optimising code or the scene graph.
 
 ## Error decoder
 
@@ -330,6 +585,21 @@ Wins, in order:
 6. Turn off hit-testing you do not need: `mouseEnabled = false` and `mouseChildren = false` on decorative containers.
 7. For hundreds of sprites, move rendering to Stage3D (Starling) or bitmap the sprites; the classic display list will not hold the frame budget.
 8. Move CPU-heavy work to a Worker and hand results back by message, so the render thread keeps its frame time.
+
+A measurement harness worth keeping in the repo, because it turns "slow" into a number:
+
+```actionscript
+import flash.utils.getTimer;
+
+private function measure(label:String, fn:Function, iterations:int = 100):void {
+    var t0:int = getTimer();
+    for (var i:int = 0; i < iterations; i++) fn();
+    var ms:Number = (getTimer() - t0) / iterations;
+    trace(label + ": " + ms.toFixed(3) + " ms/iter, heap " + System.totalMemory);
+}
+```
+
+Run it in the player you ship. A number from a release build and a number from a debug build differ by enough to reverse a decision, because `-debug=true` disables inlining and adds scope-chain bookkeeping to every call.
 
 The optimisation that is usually a waste of time: `cacheAsBitmap = true` on anything that scales, rotates or changes every frame — the cache is re-rasterised each frame, ends up slower than direct rendering, and silently blurs the art. Micro-tuning declarations (`const` instead of `var`, `int` instead of `Number`) is the other one: measurable only in a tight numeric loop, and it makes the code worse.
 
@@ -398,6 +668,27 @@ The practical FFI warning: everything above except `ExternalInterface` is a one-
 - Local storage in the clear: `.sol` files are readable by any process on the machine. Keep tokens out of them, and in AIR use `flash.data.EncryptedLocalStore` for anything secret.
 - `trace( )` of personal data lands in `flashlog.txt` on any debug player and stays there. Set `-omit-trace-statements=true` in release builds and route logging through a wrapper that redacts.
 
+## Migrating off Flash
+
+Four exits exist, and the choice is decided by what the app actually uses, not by how much of it there is.
+
+| Route | Keeps | Costs | Use when |
+|---|---|---|---|
+| Ruffle (WASM emulator) | the SWF, unmodified | AVM2 coverage is incomplete; no ANE, limited Stage3D, restricted socket APIs | a kiosk or training module that must run in a browser with no code change |
+| Apache Royale | the AS3 language and much of the MXML | the Flex component set is re-implemented (Jewel, Express); slow release cadence | a Flex app with a live team and no appetite for a rewrite |
+| HARMAN AIR | the code, the runtime, the packaging | desktop and mobile only; the SDK is licensed and commercial use needs an agreement — check the current terms | an AIR desktop tool, or anything needing the filesystem or SQLite |
+| Rewrite to HTML/JS | nothing but the requirements | the whole budget, plus the requirement archaeology nobody scheduled | a customer-facing app, or anything that must run on a phone |
+
+The work itself is inventory, in this order:
+
+1. **Count what the SWF uses.** `swfdump -a build/app.swf` lists the ABC blocks and the classes each references. Anything under `flash.data.*` or `flash.filesystem.*` pins you to AIR. Anything using `Stage3D`, `NetStream` or `Camera` rules out Ruffle.
+2. **Separate logic from view.** The classes that touch `flash.display` are the ones that cannot be reused; a model layer built on `EventDispatcher` with no display imports ports to TypeScript close to mechanically. If that layer does not exist, extracting it is the first deliverable of the migration, not a nice-to-have.
+3. **Move data out of `.sol` files before the new client ships.** `SharedObject` has no equivalent and no migration path; a one-time export to JSON through a debug build is the only way to keep users' local state.
+4. **Rewrite the embed boundary.** `ExternalInterface` becomes `window.postMessage` or a direct call, and every value that crossed as an untyped object must be validated on the JavaScript side, because the browser will not type-check it for you.
+5. **Keep the old build reproducible while the new one is built.** Pin the Flex SDK and the player in a container image, tag the release, and keep the ability to build the SWF until the last user is off it. An estate that cannot rebuild its own binary cannot fix a security issue in it either.
+
+The trap in all four routes is the same: a half-migrated app runs two runtimes and two event models, and state that used to live in one place now lives in two. Sequence by feature, ship each behind a flag, and delete the old path in the same release that turns the flag on.
+
 ## Where it hurts at scale
 
 The honest position: this is a platform in long-term maintenance, and the maintainer's problems are not the ones the language was designed around.
@@ -441,6 +732,8 @@ What still works well: the display list is a genuinely good immediate-mode-ish s
 13. `Dictionary` caches use weak keys where the cache is meant to be collectable.
 
 ## Primary sources and version checks
+
+Check the AIR SDK release notes and the Royale release page before relying on any feature above; both projects move without a public roadmap, so every date in this file is a snapshot rather than a promise. The Flash Player end-of-life notice is the authority on what no longer runs in a browser, and it is the page to quote when someone proposes "just put it back in the browser". For anything already in production, the version that matters is the one baked into your build container, not the newest one published.
 
 - [AIR SDK documentation](https://airsdk.dev/docs/)
 - [AIR SDK from HARMAN](https://airsdk.harman.com/)

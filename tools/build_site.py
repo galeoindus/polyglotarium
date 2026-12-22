@@ -447,8 +447,6 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
           <div class="visual-foot"><span>3 relevant sections</span><span>Source-linked <b>↗</b></span></div>
         </div>
       </div>
-      <div class="floating-note note-top"><span class="note-check">✓</span><span><b>Evidence first</b><small>Search before guessing</small></span></div>
-      <div class="floating-note note-bottom"><span class="note-pulse"></span><span><b>{sutra["total"]} defect rules</b><small>Each rule includes a fix</small></span></div>
     </div>
   </div>
 </section>
@@ -532,6 +530,14 @@ def page_languages(langs) -> str:
                   description=f"{len(langs)} programming-language references: toolchain, idioms, top defects, debugging and review checklist.")
 
 
+def strip_para(html_fragment: str) -> str:
+    """A poster value is inline text: drop the paragraph wrapper markdown adds."""
+    frag = html_fragment.strip()
+    if frag.startswith("<p>") and frag.endswith("</p>") and frag.count("<p>") == 1:
+        return frag[3:-4]
+    return frag
+
+
 def page_language(lang, langs) -> str:
     idx = [l["key"] for l in langs].index(lang["key"])
     prev_l = langs[idx - 1] if idx > 0 else None
@@ -539,7 +545,7 @@ def page_language(lang, langs) -> str:
     poster_rows, body_text = split_poster(strip_lead_heading(lang["text"]))
     if poster_rows:
         poster = ('<section class="wrap poster-wrap" id="poster"><div class="poster">' + "".join(
-            f'<div class="poster-cell"><span>{esc(k)}</span><strong>{markdown(v, heading_ids=False)}</strong></div>'
+            f'<div class="poster-cell"><span>{esc(k)}</span><strong>{strip_para(markdown(v, heading_ids=False))}</strong></div>'
             for k, v in poster_rows) + "</div></section>")
     else:
         poster = ""

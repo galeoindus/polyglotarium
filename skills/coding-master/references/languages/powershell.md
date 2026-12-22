@@ -72,6 +72,55 @@ PS> Get-Item . | Get-Member -MemberType Property | Select-Object -First 4 Name, 
 
 **Type accelerators and casts.** `[int]`, `[string]`, `[datetime]`, `[pscustomobject]`, `[hashtable]`, `[pscredential]`, `[regex]`, `[xml]`, `[ordered]`. A cast that fails throws; `[int]::TryParse($s, [ref]$n)` returns a boolean instead.
 
+**`$_`, `$PSItem` and the automatic variables.** Inside a script block `$_` (alias
+`$PSItem`) is the current pipeline item, `$PSBoundParameters` is a dictionary of exactly
+the parameters the caller passed, `$args` holds unbound positional arguments, and
+`$input` is the enumerator of everything the pipeline sent to a non-`process` function.
+`$PSCmdlet` is the real cmdlet object and is where `ShouldProcess`, `ThrowTerminatingError`
+and `WriteObject` live.
+
+**`begin` / `process` / `end` is what streaming looks like.** The same function written
+two ways behaves differently:
+
+```powershell
+# buffers everything: the caller sees output only after the last item
+function Get-Slow { param([Parameter(ValueFromPipeline)]$Item) $Item | ForEach-Object { $_ } }
+
+# streams: one object out per object in, and memory stays flat
+function Get-Fast {
+    [CmdletBinding()]
+    param([Parameter(ValueFromPipeline)]$Item)
+    begin   { $n = 0 }
+    process { $n++; [pscustomobject]@{ Item = $Item; Index = $n } }
+    end     { Write-Verbose "processed $n item(s)" }
+}
+```
+
+`1..1000000 | Get-Fast` stays under a few megabytes; the first version builds the whole
+set first. If a function has a `process` block, PowerShell calls it once per item and the
+pipeline is genuinely streaming — that is the only thing that makes `| Select-Object
+-First 10` stop early.
+
+**`switch` is a loop, not a branch.** `switch ($x) { 1 { 'one' } {$_ -gt 5} { 'big' } default { 'other' } }`
+evaluates every matching clause unless you `break`, supports `-Regex`, `-Wildcard`,
+`-Exact`, `-CaseSensitive` and `-File` (which switches over the lines of a file), and on
+7.0+ supports `-Parallel`. `continue` inside a `switch` skips to the next input item;
+`break` exits the whole switch. This trips up anyone arriving from C.
+
+**Classes are real .NET-ish types, with caveats.** `class Widget { [string]$Name; hidden [int]$Cache; static [int]$Count = 0; Widget([string]$n) { $this.Name = $n } [string] ToString() { return $this.Name } }`.
+A class defined in a `.psm1` is *not* exported by `Import-Module`; consumers need
+`using module ./MyModule.psm1` at the top of their script, which is a parse-time
+directive. Classes cannot be reloaded in a session — an edit needs a new `pwsh` — which is
+why module development with classes is painful and why many modules stick to functions
+plus `[pscustomobject]`.
+
+**Exceptions.** `try { } catch [System.IO.IOException] { } catch { } finally { }` matches
+on the .NET exception type; `throw "message"` wraps a string in a `RuntimeException` with
+no useful type, so `throw [System.ArgumentException]::new('bad path', 'Path')` is what a
+reusable function should do. `trap { }` is the script-level equivalent and is best
+avoided in new code. `$ErrorActionPreference = 'Stop'` only converts *non-terminating*
+errors; a native executable never raises one at all, which is why `$LASTEXITCODE` exists.
+
 ## Project structure
 
 ```text
@@ -310,6 +359,44 @@ pwsh -NoProfile -NonInteractive -Command {
 
 `-NonInteractive` makes a mandatory parameter prompt fail instead of hanging the agent. `-NoProfile` removes the agent's profile from the equation, and a CI job that passes only with a profile loaded is a job that will fail on the next image. Run the matrix on both `pwsh` and, if you claim 5.1 support, `powershell.exe` on a Windows runner — a `#Requires -Version 7.0` script will fail loudly there, which is the point.
 
+**Pester 5 mechanics that decide whether a suite is real.** `BeforeDiscovery` runs in the
+discovery pass and is where data for `-ForEach` must be computed; `BeforeAll` runs once
+per block at run time and is where modules get imported. `Mock` replaces a command inside
+the block's scope, and `Should -Invoke` asserts on the call — with `-Times` and
+`-ParameterFilter` when the argument matters:
+
+```powershell
+Describe 'Remove-Widget' {
+    BeforeAll {
+        Import-Module "$PSScriptRoot/../MyModule/MyModule.psd1" -Force
+    }
+
+    Context 'when the API rejects the delete' {
+        BeforeAll {
+            Mock Invoke-RestMethod -MockWith { throw 'HTTP 500' }
+        }
+
+        It 'surfaces a terminating error' {
+            { Remove-Widget -Name 'alpha' -Confirm:$false } | Should -Throw
+        }
+
+        It 'calls the API exactly once' {
+            Remove-Widget -Name 'alpha' -Confirm:$false -ErrorAction SilentlyContinue
+            Should -Invoke Invoke-RestMethod -Times 1 -Exactly
+        }
+    }
+}
+```
+
+`-Confirm:$false` is needed on any function using `SupportsShouldProcess`, or the test
+hangs on a prompt. `Should -Invoke` only sees calls made inside the same `Describe`, which
+is why the `Mock` lives in a `BeforeAll` in that block and not at file scope.
+
+`-CodeCoverage ./MyModule/Public/*.ps1` on `Invoke-Pester` gives a line-level report with
+no extra tooling; the number that matters is uncovered *branches* in the public functions,
+not the total percentage. `Set-ItResult -Skipped -Because 'needs a Windows agent'` is how
+a platform-specific test stays in the suite instead of being deleted.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -369,6 +456,14 @@ The three tells that identify the usual culprit: output that is empty rather tha
 | `A positional parameter cannot be found that accepts argument 'x'` | too many positional arguments, or a missing parameter name | name the parameters |
 | `Cannot find path '...' because it does not exist` | `-LiteralPath` on a missing file, or a relative path from the wrong directory | `Test-Path` first, and anchor with `$PSScriptRoot` |
 | `The argument "..." is not recognized as the name of a script file` | `-File` given a directory, or a quoting problem in the call | pass the full `.ps1` path and quote it |
+| `Cannot validate argument on parameter 'Environment'. The argument "dev" does not belong to the set` | `[ValidateSet]` is case-insensitive but the value is genuinely absent | check the set; `-Environment 'Dev'` |
+| `Cannot process argument transformation on parameter 'Path'. Cannot convert value to type System.String` | an array or `$null` reached a scalar parameter | pass one value, or make the parameter `[string[]]` |
+| `The specified module 'X' was not loaded because no valid module file was found in any module directory` | the module is not installed for this user/edition, or `$env:PSModulePath` is wrong | `Get-Module -ListAvailable X`, `Install-PSResource X -Scope CurrentUser` |
+| `A drive with the name 'HKLM' does not exist` | the registry provider is not loaded (Linux/macOS, or a constrained endpoint) | `Import-Module Microsoft.PowerShell.Management`, or do not assume Windows providers |
+| `Cannot overwrite variable Error because it is read-only or constant` | assigning to an automatic variable | rename the variable; `$Error`, `$Host`, `$PWD` and `$PID` are reserved |
+| `Access to the path 'C:\x' is denied` | the account lacks the right, or the file is locked by another process | `Test-Path`, check the identity with `whoami /all`, look for the locking process |
+| `The term 'X' is not recognized ... Did you mean 'Y'?` on a module you wrote | the function is not in `FunctionsToExport` | fix the manifest, `Import-Module -Force` |
+| `ConvertTo-Json: The maximum depth ... exceeded` | nesting deeper than `-Depth` | pass `-Depth 32`; the object was truncated, not the JSON |
 
 ## Performance
 
@@ -382,6 +477,27 @@ Cost is per-object pipeline overhead and repeated provider or network calls, not
 6. Drop to .NET for hot loops — `[System.IO.File]::ReadAllLines()`, `[regex]::Matches()` — because the method call skips cmdlet binding entirely.
 
 The optimisation that wastes time: replacing `ForEach-Object` with a `foreach` statement, or shaving `Where-Object` into `.Where{}`, in a script whose runtime is one `Get-ChildItem -Recurse` over a network share or one API call per item. The pipeline overhead is real but small; the enumeration or round trip is what actually costs.
+
+**Measuring without a profiler.** `Measure-Command` around a stage, or a stopwatch when
+you need per-item numbers:
+
+```powershell
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+$items = Get-ChildItem -LiteralPath C:\data -File -Recurse
+"enumerate: $($sw.ElapsedMilliseconds) ms, $($items.Count) files"
+$sw.Restart()
+$old = $items | Where-Object { $_.Length -gt 1MB }
+"where-object: $($sw.ElapsedMilliseconds) ms, $($old.Count) kept"
+$sw.Restart()
+$new = $items.Where({ $_.Length -gt 1MB })
+"intrinsic .Where: $($sw.ElapsedMilliseconds) ms"
+```
+
+Three numbers to have before optimising anything: how long the enumeration takes, how
+many objects reach the pipeline, and how many survive the filter. If the first dominates,
+the filter is irrelevant. `$items.Count` on a `Get-ChildItem` result also tells you
+whether `-Recurse` is doing something reasonable — a count in the millions is the problem,
+not the `Where-Object` after it.
 
 ## Execution policy and security
 
@@ -406,6 +522,241 @@ Real controls, in order of value:
 - **Script block logging and transcription.** Without them there is no forensic record of what ran. Enable by policy and centralise the logs.
 - **Remoting.** `Enter-PSSession` to arbitrary hosts with full admin credentials spreads a compromise laterally. Use JEA endpoints, `-ConfigurationName` and separate admin accounts.
 - **`Remove-Item`/`Set-Acl` on user-supplied paths.** A crafted path or a junction redirects a destructive operation. Gate with `SupportsShouldProcess`, test with `-WhatIf`, and check the resolved path against a known prefix with `[System.IO.Path]::GetFullPath()`.
+
+## Remoting, jobs and runspaces
+
+Four mechanisms, and picking the wrong one is most of the confusion:
+
+| Mechanism | Boundary | Cost per item | Gets objects back |
+|---|---|---|---|
+| `Invoke-Command -ComputerName x` | WinRM/SSH to another host | New connection per call unless a session is reused | Deserialised objects |
+| `Invoke-Command -Session $s` | One reused PSSession | Lowest per call | Deserialised objects |
+| `Start-Job` | A child `pwsh` process | Process start, ~1 s | Deserialised objects |
+| `ForEach-Object -Parallel` (7.0+) | A runspace in the same process | Thread start, ~100 ms | Live objects, unordered |
+| Runspace pool (5.1 and 7) | N runspaces in one process | Pool creation once | Live objects |
+
+**Serialisation is the thing that surprises people.** Anything crossing a remoting or job
+boundary is serialised to CLIXML and comes back as a `Deserialized.*` object: properties
+survive, methods do not. `(Invoke-Command -ComputerName srv1 { Get-Process -Id 4 }) | Get-Member`
+shows `Deserialized.System.Diagnostics.Process`, and calling `.Kill()` on it fails. Pass
+data, not objects.
+
+**`$using:` is mandatory and narrow.** In `Invoke-Command -ScriptBlock { }` and
+`ForEach-Object -Parallel`, a local variable is invisible unless written `$using:name`;
+the value is captured and serialised at call time, so mutating it inside does not affect
+the caller. `$using:` cannot appear in a nested function definition or a string that is
+later evaluated.
+
+```powershell
+# 7.0+: parallel, bounded, unordered output
+$names = 'web01', 'web02', 'db01'
+$results = $names | ForEach-Object -Parallel {
+    [pscustomobject]@{
+        Host = $_
+        Free = (Get-PSDrive C).Free
+        When = (Get-Date).ToString('o')
+    }
+} -ThrottleLimit 8
+
+$results | Sort-Object Host | Format-Table -AutoSize
+```
+
+The default `-ThrottleLimit` for `-Parallel` is 5, and each parallel branch is a fresh
+runspace with none of your functions, modules or `$ErrorActionPreference` — that is why
+the script block usually starts with `Import-Module` or inlines everything it needs.
+
+**The 5.1-compatible version, a runspace pool.** Worth keeping in the toolbox because it
+works on both editions and gives real control over the worker count:
+
+```powershell
+$iss = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault()
+$pool = [runspacefactory]::CreateRunspacePool(1, 8, $iss, $Host)
+$pool.Open()
+$jobs = foreach ($n in $names) {
+    $ps = [powershell]::Create().AddScript({
+        param($name) [pscustomobject]@{ Host = $name; Free = (Get-PSDrive C).Free }
+    }).AddArgument($n)
+    $ps.RunspacePool = $pool
+    [pscustomobject]@{ PS = $ps; Handle = $ps.BeginInvoke() }
+}
+$out = foreach ($j in $jobs) { $j.PS.EndInvoke($j.Handle); $j.PS.Dispose() }
+$pool.Close(); $pool.Dispose()
+$out | Format-Table -AutoSize
+```
+
+`BeginInvoke`/`EndInvoke` rather than `Invoke` is what makes it concurrent; calling
+`Invoke` inside the loop runs them one at a time and is the classic version of this bug.
+
+**The double-hop problem.** Credentials authenticated to `srv1` are not delegated to
+`srv2`, so `Invoke-Command -ComputerName srv2` from inside a session on `srv1` fails with
+`Access is denied` or `The user name or password is incorrect`. The fixes, in order of
+preference: do the second hop from a scheduled task on the target; use resource-based
+constrained delegation on the target's computer object; or run the whole job on one host.
+CredSSP works and is a security downgrade — it hands your plaintext credentials to the
+intermediate server — so it should be a documented exception, not a default.
+
+**JEA, for anything exposed.** `New-PSSessionConfigurationFile -SessionType RestrictedRemoteServer
+-VisibleCmdlets Get-Widget -LanguageMode NoLanguage -RunAsVirtualAccount` then
+`Register-PSSessionConfiguration` gives a constrained endpoint where the caller cannot
+run arbitrary script, only the listed commands. `-LanguageMode NoLanguage` matters: with
+`FullLanguage` the endpoint is a shell with extra steps.
+
+Errors worth recognising: `WinRM cannot complete the operation` is a firewall, listener
+or trust problem (`Test-WSMan srv1`, `winrm quickconfig`); `The WS-Management service
+cannot process the request` is usually a bad `-Credential` or an unregistered
+configuration name; and `Cannot find the computer` on 7+ usually means `-HostName` (SSH)
+was intended rather than `-ComputerName` (WinRM).
+
+## Configuration management and DSC
+
+Desired State Configuration is the only configuration-management story Microsoft ships in
+the box, and its state is genuinely confusing because there are three generations.
+
+**DSC v1 (Windows PowerShell 5.1)** is the one most fleets run. A `Configuration` block
+compiles to a MOF file, and the Local Configuration Manager applies it:
+
+```powershell
+Configuration WebTier {
+    param([string[]]$ComputerName = 'localhost')
+
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+
+    Node $ComputerName {
+        WindowsFeature IIS {
+            Name   = 'Web-Server'
+            Ensure = 'Present'
+        }
+
+        File AppRoot {
+            DestinationPath = 'C:\inetpub\app'
+            SourcePath      = 'C:\build\app'
+            Type            = 'Directory'
+            Ensure          = 'Present'
+            Recurse         = $true
+            DependsOn       = '[WindowsFeature]IIS'
+        }
+
+        Service W3SVC {
+            Name        = 'W3SVC'
+            State       = 'Running'
+            StartupType = 'Automatic'
+            DependsOn   = '[WindowsFeature]IIS'
+        }
+    }
+}
+
+WebTier -ComputerName 'web01', 'web02' -OutputPath C:\dsc\webtier
+Start-DscConfiguration -Path C:\dsc\webtier -Wait -Verbose -Force
+Test-DscConfiguration -Path C:\dsc\webtier -Detailed   # what still differs
+```
+
+`Test-DscConfiguration` is the command that makes DSC worth using: it reports per-resource
+`InDesiredState` without changing anything, which is your drift check in a nightly job.
+`Get-DscConfigurationStatus` gives the history of the last apply and whether it was
+`Initial`, `Consistency` or a `RebootRequired`.
+
+**The edition trap.** The compile and apply cmdlets (`Configuration`, `Start-DscConfiguration`,
+`Get-DscConfiguration`) live in Windows PowerShell. PowerShell 7.2+ ships a
+`PSDesiredStateConfiguration` compatibility module with the *authoring* pieces only, so a
+7.x pipeline that compiles a configuration still needs `powershell.exe` to apply it. In
+practice: author in 7, compile and apply with `powershell.exe -NoProfile -File
+./apply.ps1`, and pin the version in your CI image. Check the current release notes before
+assuming a 7.x-only DSC workflow.
+
+## Interop: .NET, native commands and COM
+
+**The whole .NET framework is one `[Type]::Member` away.** `[System.IO.Path]::GetTempPath()`,
+`[System.Net.Dns]::GetHostEntry($host)`, `[System.Text.RegularExpressions.Regex]::Matches($s, $p)`,
+`[System.Diagnostics.Stopwatch]`, `[System.Security.Cryptography.SHA256]::Create()`. This
+is the correct answer to "PowerShell has no function for X" — it usually has a type.
+
+```powershell
+# an inline C# type, compiled at runtime (needs no SDK)
+Add-Type -TypeDefinition @'
+public static class Disk {
+    public static long Free(string drive) {
+        return new System.IO.DriveInfo(drive).AvailableFreeSpace;
+    }
+}
+'@
+[Disk]::Free('C')
+```
+
+`Add-Type` compiles with the .NET compiler in-process; `Add-Type -Path ./lib/Thing.dll`
+loads an assembly you already built, and `[Reflection.Assembly]::LoadFrom()` is the same
+thing with worse errors. The first `Add-Type` in a session costs a second or two, and a
+type name that already exists in the session cannot be redefined without a new process.
+
+**Calling native executables is where quoting goes wrong.** Three rules:
+
+- Prefer the call operator with an array-free simple form and let PowerShell build the
+  command line: `git -C $repo status --porcelain`. Do not build a string and `Invoke-Expression` it.
+- `$PSNativeCommandArgumentPassing` (7.3+) controls the new correct behaviour; `Legacy`
+  reproduces the old broken quoting on Windows, `Standard` is the default on non-Windows.
+  If an argument containing quotes reaches `git.exe` mangled, that variable is the reason.
+- `--%` stops parsing for the rest of the line, which is the escape hatch for a legacy
+  tool with its own quoting rules: `msiexec.exe --% /i "C:\path with spaces\x.msi" /qn`.
+
+```powershell
+$out = & git -C $repo log --oneline -n 5 2>&1
+if ($LASTEXITCODE -ne 0) { throw "git log failed: $out" }
+$out
+```
+
+`2>&1` on a native command merges its stderr into the success stream as strings (on 7.2+
+they are `ErrorRecord` objects when `$PSNativeCommandUseErrorActionPreference` is on).
+`Start-Process -ArgumentList` takes an array and joins it with spaces with no quoting, so
+paths with spaces need explicit quotes inside the array — the single most common
+`Start-Process` bug. And `[Console]::OutputEncoding = [Text.Encoding]::UTF8` is what makes
+native UTF-8 output readable on a Windows console; without it, accented characters become
+mojibake.
+
+**JSON.** `ConvertFrom-Json` gives `PSCustomObject` (`.key`), `-AsHashtable` (6.0+) gives a
+dictionary (`['key']`), and `ConvertTo-Json` truncates at `-Depth 2` by default — a nested
+object silently becomes a string. Always pass `-Depth 10` or more when the input is not
+yours:
+
+```powershell
+$cfg = Get-Content ./appsettings.json -Raw | ConvertFrom-Json -AsHashtable
+$cfg.logging.logLevel.Default = 'Debug'
+$cfg | ConvertTo-Json -Depth 32 | Set-Content ./appsettings.json -Encoding utf8NoBOM
+```
+
+**COM, Windows only.** `New-Object -ComObject Excel.Application` works on 5.1 and on 7.x on
+Windows; it does not exist on Linux or macOS. COM objects are not garbage collected
+deterministically, so a loop that opens a workbook per item leaks handles until the
+process dies: call `[System.Runtime.InteropServices.Marshal]::ReleaseComObject($obj)` and
+`[GC]::Collect()` in a `finally`. For anything new, prefer the .NET library
+(`ImportExcel`, `OpenXml`) over COM.
+
+## Where it hurts at scale
+
+**Startup dominates short scripts.** A bare `pwsh -NoProfile -Command 'exit'` costs roughly
+0.4–1 s depending on the image, and a module import adds more. That is irrelevant for an
+interactive session and fatal for a script invoked once per file in a loop of 5 000. The
+fixes: keep the loop inside one PowerShell process, avoid `Import-Module` inside the loop,
+and if you must shell out per item, use a small compiled tool or `ForEach-Object -Parallel`
+with the module imported once per runspace.
+
+**`ConvertTo-Json` truncation is data loss, not a formatting issue.** The default `-Depth`
+is 2, and anything deeper becomes a type-name string with no error. A config round-trip
+through `ConvertFrom-Json | ConvertTo-Json` without `-Depth` is the most common way a
+pipeline quietly mangles a document. Set `-Depth 32` and treat the absence of `-Depth` in
+a diff as a review finding.
+
+**Serialisation at every boundary.** Jobs, remoting and `Start-ThreadJob` all copy objects;
+a 50 000-object result over WinRM is tens of megabytes of CLIXML and minutes of CPU on both
+ends. Return the aggregate (`Measure-Object`, `Group-Object`) rather than the collection.
+
+**`+=` is quadratic and looks harmless.** A 20 000-iteration `$results += $item` copies the
+array every time; use `[System.Collections.Generic.List[object]]::new()` with `.Add()`, or
+emit into the pipeline and let the caller collect.
+
+**Directory enumeration on a network share.** `Get-ChildItem -Recurse` against a DFS share
+is a round trip per directory; `-Filter` helps because the provider pushes it down, while
+`Where-Object` does not. `[System.IO.Directory]::EnumerateFiles` is faster still, and
+`robocopy /L /S` is faster again for a pure inventory. If a script takes eight minutes on a
+share and two seconds locally, the enumeration is the script.
 
 ## Review checklist
 

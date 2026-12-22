@@ -533,6 +533,274 @@ Layers worth having, cheapest first: lint on every push; every self-checking tes
 11. Both simulation and synthesis have been run on this diff, and the resource and timing reports were read — not just "it compiles".
 12. Constraints were updated for any new clock, port or crossing introduced by the change.
 
+## Clock-domain crossing, in detail
+
+Everything else in this file can be caught by a simulator. CDC cannot. Metastability is a physical probability, not a logic state, and no amount of simulation time establishes that a crossing is safe — only a synchroniser plus a constraint does.
+
+**Single bit: two flops, nothing else on the net.**
+
+```systemverilog
+module cdc_bit_sync (
+  input  logic clk_dst,
+  input  logic rst_dst_n,
+  input  logic d_async,
+  output logic q_sync
+);
+  (* ASYNC_REG = "TRUE" *) logic meta, sync;   // Xilinx: keep both in one slice, no retiming
+  // Quartus equivalent: (* altera_attribute = "-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS" *)
+
+  always_ff @(posedge clk_dst or negedge rst_dst_n) begin
+    if (!rst_dst_n) begin
+      meta <= 1'b0;
+      sync <= 1'b0;
+    end else begin
+      meta <= d_async;
+      sync <= meta;
+    end
+  end
+
+  assign q_sync = sync;
+endmodule
+```
+
+Two flops give a mean time between failures that is exponential in the settling time available: `MTBF = exp(t_settle / tau) / (T0 * f_clk * f_data)`. `tau` and `T0` are process constants from the vendor's library, so the useful version of that formula is the vendor's CDC report, not a hand calculation. Three flops are for very fast destination clocks or very high toggle rates; a third flop costs one cycle and nothing else, which is why safety-critical flows specify it.
+
+**Multi-bit: never bit-by-bit.** Two flops per bit does not synchronise a bus. Bit 0 and bit 7 arrive on different cycles and the receiver samples a value that never existed — a torn word, once in millions of cycles, and invisible to every test you will write.
+
+Three legitimate options, in order of preference:
+
+1. **Gray code, when only one bit changes per increment.** A counter crossing a domain as gray code is safe with two flops per bit, because at most one bit is in flight at any edge. Convert back to binary in the destination domain:
+
+```systemverilog
+  // source domain: gray-coded pointer, one bit changes per increment
+  assign gray_src = (bin_src >> 1) ^ bin_src;
+  // destination domain: two flops per bit, then decode
+  always_ff @(posedge clk_dst) begin
+    gray_meta <= gray_src;
+    gray_sync <= gray_meta;
+  end
+  assign bin_dst = gray_to_bin(gray_sync);   // prefix XOR, combinational
+```
+
+2. **A handshake, for arbitrary data at low rate.** Toggle a request bit, synchronise it, capture the bus in the destination domain once the request is seen, then toggle an acknowledge bit back. The bus is stable for many cycles around the capture, so it does not need synchronising — only the single control bit does.
+
+```systemverilog
+  // source: hold data stable, toggle req, wait for ack_sync
+  always_ff @(posedge clk_src or negedge rst_src_n) begin
+    if (!rst_src_n) begin
+      req <= 1'b0; data_reg <= '0;
+    end else if (send && !busy) begin
+      data_reg <= payload;      // stable until ack returns
+      req      <= ~req;
+    end
+  end
+  assign busy = (req != ack_sync);
+```
+
+3. **An asynchronous FIFO, for streams.** Dual-port memory with gray-coded read and write pointers, each synchronised into the other domain, and full/empty computed from the pointer comparison. Write this once per organisation or instantiate the vendor's FIFO IP; a hand-rolled async FIFO with a wrong `full` condition is a silent data-loss bug that only appears at full bandwidth.
+
+**Reset is a crossing too.** Asynchronous assert, synchronous deassert, per destination clock:
+
+```systemverilog
+module reset_sync (
+  input  logic clk, input logic arst_n, output logic srst_n
+);
+  (* ASYNC_REG = "TRUE" *) logic [1:0] sync;
+  always_ff @(posedge clk or negedge arst_n) begin
+    if (!arst_n) sync <= 2'b00;
+    else         sync <= {sync[0], 1'b1};
+  end
+  assign srst_n = sync[1];
+endmodule
+```
+
+**Constrain every crossing, and check the report.** `set_clock_groups -asynchronous` stops the tool from trying to time two unrelated clocks against each other; `set_max_delay -datapath_only` on the synchroniser input bounds the routing so the data arrives well inside one destination period. Then read the CDC report — `report_cdc` in Vivado, the Timing Analyzer CDC view in Quartus — and confirm every crossing is either synchronised or explicitly waived with a written reason. A waiver without a reason in the commit message is how a metastability bug ships.
+
+## Formal verification and property checking
+
+Simulation shows that a design works for the cycles you ran. Formal shows that a property holds for all reachable states, or gives you a counterexample trace where it does not. For FIFO depth, handshake liveness, state-machine reachability and arbiter fairness, formal is both cheaper and stronger than a testbench.
+
+**The property belongs in the RTL's own file or a bound file, not in the testbench.** Concurrent assertions (SVA) evaluate on every clock, not only when the bench happens to check.
+
+```systemverilog
+module fifo_props #(parameter int unsigned DEPTH = 16) (
+  input logic clk, rst_n,
+  input logic wr_en, full, rd_en, empty,
+  input logic [$clog2(DEPTH):0] count
+);
+  default clocking cb @(posedge clk); endclocking
+  default disable iff (!rst_n);
+
+  // safety: never write when full, never read when empty
+  p_no_overflow: assert property (wr_en |-> !full);
+  p_no_underflow: assert property (rd_en |-> !empty);
+
+  // safety: count stays in range — this is the property a hand-rolled FIFO breaks
+  p_count_range: assert property (count <= DEPTH);
+
+  // liveness-ish: after a write to an empty FIFO, it is no longer empty next cycle
+  p_write_visible: assert property ((wr_en && empty && !full) |=> !empty);
+
+  // covers: prove the interesting states are reachable at all
+  c_full:  cover property (full);
+  c_empty: cover property (empty);
+
+  // environment assumption: the bench or the real upstream never drives both at once
+  a_exclusive: assume property (!(wr_en && rd_en));
+endmodule
+```
+
+```systemverilog
+// bind it to the DUT so it lives in tb/assertions/ and never reaches synthesis
+bind sync_fifo fifo_props #(.DEPTH(DEPTH)) u_props (.*);
+```
+
+**Running it with SymbiYosys.** One `.sby` file per property set, checked into the repo:
+
+```ini
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+cover: mode cover
+depth: 30
+
+[engines]
+smtbmc
+
+[script]
+read -formal rtl/pkg/bus_pkg.sv
+read -formal rtl/sync_fifo.sv
+read -formal tb/assertions/fifo_props.sv
+prep -top sync_fifo
+```
+
+```bash
+sby -f fifo.sby            # writes fifo_prove/ and fifo_cover/ with logs and a VCD on failure
+```
+
+`mode bmc` checks only up to `depth`; `mode prove` adds temporal induction, which proves unbounded behaviour when it succeeds and is inconclusive when it does not. Start at `depth: 20` and raise it — a counterexample at depth 3 is a real bug, an inconclusive proof at depth 200 is a sign the property needs an invariant (`assume` on unreachable states, or a helper assertion that constrains the search).
+
+**Other checks worth wiring up:**
+
+- **Equivalence.** `equiv_make gold.v gate.v equiv; equiv_simple; equiv_status -assert` in Yosys proves a rewritten or retimed netlist is functionally identical to the original. This is how you accept an optimisation pass or a manual pipelining change.
+- **Mutation coverage** with `mcy`: it flips bits in the RTL and reports which mutations your properties fail to catch. A design with 60% mutation coverage has properties that look thorough and are not.
+- **GHDL with PSL** for VHDL: `ghdl -a --std=08 --psl rtl/fifo.vhd` and put the property in a comment, `-- psl assert always (wr_en -> not full);`, then `ghdl -r --psl tb_top`. VHDL-2008 also has native `assert` with `severity` and `--assert-level=error` to make a failure fatal.
+- **Verilator** supports a useful subset of SVA with `--assert`; if it rejects a property, that is a hint the property uses a construct the tool cannot check, not that it is wrong. Keep the full set for a four-state simulator.
+
+The rule that keeps this honest: every property you write must be able to fail. A `cover property` that never hits and an assertion that passes on an empty trace are both evidence of nothing. Check the cover counters before you trust the proof.
+
+## Interfaces, buses and protocol structure
+
+A twenty-signal port list repeated at every instantiation is where port-map bugs live. SystemVerilog interfaces name the bundle once, and `modport` fixes the direction per role.
+
+```systemverilog
+interface axis_if #(parameter int unsigned W = 32) (input logic clk, input logic rst_n);
+  logic [W-1:0] tdata;
+  logic         tvalid;
+  logic         tready;
+  logic         tlast;
+
+  modport source (output tdata, tvalid, tlast, input tready, input clk, input rst_n);
+  modport sink   (input  tdata, tvalid, tlast, output tready, input clk, input rst_n);
+
+  // protocol rules live with the bundle
+  property p_valid_stable;
+    @(posedge clk) disable iff (!rst_n) (tvalid && !tready) |=> (tvalid && $stable(tdata));
+  endproperty
+  assert property (p_valid_stable) else $error("tdata changed while stalled");
+endinterface
+```
+
+```systemverilog
+module axis_passthrough #(parameter int unsigned W = 32) (
+  axis_if.sink   s,
+  axis_if.source m
+);
+  assign m.tdata  = s.tdata;
+  assign m.tvalid = s.tvalid;
+  assign m.tlast  = s.tlast;
+  assign s.tready = m.tready;
+endmodule
+```
+
+The valid/ready rules that make a stream protocol work, and that lint and formal both check:
+
+- **A source must not wait for `tready` to assert `tvalid`.** A combinatorial path from ready to valid turns the whole chain into one long combinational loop through every stage.
+- **A sink may wait for `tvalid` before asserting `tready`**, but the ready path must still be registerable; a sink that computes ready from deep state creates a long path back to every upstream source.
+- **Data must stay stable while `tvalid && !tready`.** This is the assertion above, and it is the one a stall-and-retry implementation always breaks.
+- **`tlast` travels with the data**, never generated independently, or a packet boundary lands on the wrong beat.
+
+When the ready path is the critical path, insert a register slice. The one-entry skid below is the standard AXI register slice: it breaks both the forward valid/data path and the backward ready path, at the cost of one cycle of latency and one beat of storage.
+
+```systemverilog
+module axis_reg_slice #(parameter int unsigned W = 32) (
+  input  logic clk, rst_n,
+  input  logic [W-1:0] s_tdata, input logic s_tvalid, output logic s_tready,
+  output logic [W-1:0] m_tdata, output logic m_tvalid, input logic m_tready
+);
+  logic [W-1:0] buf_data;
+  logic         buf_valid, buf_ready;
+
+  assign s_tready = buf_ready;
+  assign m_tvalid = s_tvalid | buf_valid;
+  assign m_tdata  = buf_valid ? buf_data : s_tdata;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      buf_valid <= 1'b0;
+      buf_data  <= '0;
+      buf_ready <= 1'b1;
+    end else if (m_tready) begin
+      buf_ready <= 1'b1;                      // downstream took the beat, slot free
+    end else if (s_tvalid && !buf_valid) begin
+      buf_data  <= s_tdata;                   // downstream stalled, capture the beat
+      buf_valid <= 1'b1;
+      buf_ready <= 1'b0;
+    end else if (buf_valid) begin
+      buf_ready <= 1'b0;
+    end
+  end
+endmodule
+```
+
+The bypass on `m_tdata` (`buf_valid ? buf_data : s_tdata`) is what makes it a one-beat buffer rather than a two-beat FIFO, and it is the line reviewers miss: without it the slice adds a cycle to every beat and halves throughput on a full-rate stream.
+
+For anything bigger than a stream — AXI4, AHB, PCIe — the bundle belongs in a package of interfaces plus a set of protocol assertions bound into every instantiation, and the transaction-level checking belongs in a UVM agent or a `cocotb` scoreboard. Re-implementing the protocol checker per testbench is how two teams disagree about what "correct" means.
+
+## Style and conventions
+
+RTL is read far more often than written, and it is read by people debugging a board at 2 a.m. Conventions exist to make the shape of the hardware visible in the text.
+
+**Naming.**
+
+- Lower `snake_case` for signals, ports and modules: `wr_ptr`, `sync_fifo`, `axi_reg_slice`. Modules and entities get a short domain prefix so `rg` finds the family (`axis_`, `ddr_`, `crc_`).
+- `UPPER_SNAKE` for `parameter` and `localparam` — `WIDTH`, `DEPTH`, `PTRW`. Existing code in this file follows that; keep it consistent within a project rather than converting half of it.
+- Active-low signals end in `_n` or `_b`: `rst_n`, `cs_n`. Never `rstn`, never `resetbar`, never `RESET_N` in one file and `rst_n` in the next.
+- Clocks are `clk` plus a domain: `clk`, `clk_axi`, `clk_ddr`. A clock named `clock_200m` documents a frequency the tool cannot check; name the domain instead.
+- VHDL ports carry direction suffixes when the entity has many: `data_i`, `valid_i`, `ready_o`. It is redundant with the mode and it saves a lookup on every port map.
+- `gen_` prefix on `generate` blocks, `u_` on instances, `q`/`d` suffixes on registered output and its input when both exist.
+
+**Layout.**
+
+- One module or entity-architecture pair per file, and the filename matches the module or entity name exactly. `rg -l 'module sync_fifo'` then `rg -l 'sync_fifo'` both work; a file called `utils.sv` containing four modules breaks every tool that assumes otherwise.
+- ANSI port lists only, one port per line, grouped with a blank line per logical bundle (clock/reset, then each interface). No `input a, b, c;` lines in the body — that is Verilog-95 style and it is where port-direction typos hide.
+- Two-space indent, spaces not tabs, `begin`/`end` on their own lines even for one statement. A single-statement `if` without `begin` is where the latch gets added.
+- `` `default_nettype none `` first, `` `default_nettype wire `` last. This one line turns an implicit net from a silent 1-bit wire into a compile error.
+- Widths as literals only in testbenches. In RTL, every width is a `localparam`; `8'd0` inside a parameterised module is a bug waiting for the parameter to change.
+- Use `'0` and `'1` for fill values in SystemVerilog; they take the width of the assignment target and cannot be truncated.
+
+**Comments and lint.**
+
+- A three-line header on every module: what it does, its latency in cycles, and the reset style. Latency is the number a system integrator needs and the one nobody documents.
+- Waive lint with the reason on the same line: `// verilator lint_off WIDTH` … `// verilator lint_on WIDTH`, or `// verilator lint_off WIDTH ; justification: data is sign-extended by design`. A waiver with no reason gets reverted in review.
+- Never disable a whole check class project-wide. `-Wno-LATCH` is a decision that latch inference is acceptable, and it never is.
+- Comments explain the hardware, not the syntax. `// registered output, one cycle latency` is worth writing; `// assign q to d` is not.
+
+**What to read first in a diff.** The port list (any width or direction change is an interface break), then the reset branch of every `always_ff` (a missing reset on a control register is a power-on bug), then every `if`/`case` for a branch that does not assign its output, then the `localparam` block (a changed width propagates everywhere). A diff that touches only the middle of an `always` block and not the port list or the parameters is usually a one-line fix; one that touches all four needs a full regression.
+
 ## Primary sources and version checks
 
 - [Verilator User's Guide](https://verilator.org/guide/latest/)

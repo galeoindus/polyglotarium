@@ -347,6 +347,60 @@ For anything you cannot reproduce under a debugger, catch at the boundary and re
 
 The three tells. `Match_failure` pointing at a match that looks exhaustive means the value came from a `.mli` that widened the type, or from a `Marshal`/`Obj.magic` path: fix the producer, not the match. `Stack_overflow` as the very first thing that happens, before any output, is a non-tail recursive function over a large list, usually `@`-based append or a hand-written `map`. RSS growing steadily while your own code allocates nothing obvious is a global `Hashtbl`, a memo table, or a closure capturing a large array and keeping it alive; `Gc.stat` before and after the suspicious call tells you whether it is heap growth or just fragmentation, and `memtrace` names the call site.
 
+A worked session on a `Stack_overflow` that appears only on real input:
+
+```text
+$ OCAMLRUNPARAM=b dune exec myproj -- big.log
+Fatal error: exception Stack_overflow
+Raised at Stdlib__List.append in file "list.ml", line 63, characters 11-28
+Called from Myproj.Report.flatten in file "lib/report.ml", line 88, characters 21-45
+Called from Dune__exe__Main.(fun) in file "bin/main.ml", line 12, characters 2-31
+```
+
+Read bottom-up: `main.ml:12` calls `flatten`, and `flatten` is inside `List.append`. Line 88 is the culprit:
+
+```ocaml
+let rec flatten rows = match rows with
+  | [] -> []
+  | r :: rest -> r @ flatten rest     (* non-tail: the append is the last operation *)
+```
+
+`@` is not tail-recursive in its first argument and `flatten` is not tail-recursive in its second, so the stack grows with the number of rows and the trace is a single frame repeated. The fix is to stop building with `@`:
+
+```ocaml
+let flatten rows = List.concat_map Fun.id rows
+```
+
+`List.concat_map` is tail-recursive and linear. If you need to keep the hand-written shape, build reversed and reverse once:
+
+```ocaml
+let flatten rows =
+  let rec go acc = function
+    | [] -> List.rev acc
+    | r :: rest -> go (List.rev_append r acc) rest
+  in
+  go [] rows
+```
+
+`[@tailcall]` on `go` makes the compiler reject the version that is not actually a tail call, which is how you keep this from regressing:
+
+```ocaml
+let rec go acc = function
+  | [] -> List.rev acc
+  | r :: rest -> (go [@tailcall]) (List.rev_append r acc) rest
+```
+
+The other half of the session is confirming the diagnosis before changing code. `dune utop lib` and calling `flatten` on a 10-element list works, on a 100,000-element list overflows, and the trace names the same frame twice — that is a non-tail recursion, not a deep data structure. If the trace had shown a repeated alternation of two functions, the fix would be the same but the culprit would be mutual recursion, which needs the same accumulator treatment on both sides.
+
+For an allocation problem the session looks different: `OCAMLRUNPARAM=b,v=0x400` logs major-heap collections with their sizes, and `memtrace` attributes the allocation to a call site:
+
+```text
+$ OCAMLRUNPARAM=b,v=0x400 dune exec myproj -- big.log 2>&1 | head -3
+[$major] ... allocated_words=1048576 ...
+```
+
+A million words per collection with a report that is a few hundred rows means something is building an intermediate structure per row, and the trace above is the usual answer: `@` allocates a copy of its left argument on every call.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -362,6 +416,50 @@ The three tells. `Match_failure` pointing at a match that looks exhaustive means
 | `Fatal error: exception Stack_overflow` | non-tail recursion, or a genuinely enormous depth | accumulator plus `[@tailcall]`, or an explicit stack |
 | `Fatal error: exception Invalid_argument "compare: functional value"` | polymorphic compare reached a closure or a cyclic value | explicit comparator; never structurally compare functions |
 | `Signature mismatch: ... Values do not match: val x : int is not included in val x : string` | the `.mli` and `.ml` disagree | make them agree in the same commit; the `.mli` is the contract |
+
+## The standard library, and what replaces it
+
+The stdlib is small on purpose, and knowing its edges saves a dependency. What is in it and worth using:
+
+| Need | Module | Detail worth knowing |
+|---|---|---|
+| Files | `In_channel`, `Out_channel` | `In_channel.with_open_bin path In_channel.input_all` is the whole read-a-file idiom since 4.14; it closes on exception |
+| Sequences | `Seq` | lazy, no allocation for the intermediate steps; `Seq.t` is what `List.to_seq` gives you |
+| Growable array | `Dynarray` | 5.2 and later; amortised push with `Dynarray.add_last` |
+| Unboxed floats | `Float.Array` | stores raw doubles; a `float list` boxes every element |
+| Maps and sets | `Map.Make`, `Set.Make` | persistent, balanced, comparator supplied by the functor |
+| Hash tables | `Hashtbl` | `Hashtbl.Make` for a specialised hash and equal on hot paths |
+| Formatting | `Printf`, `Format` | `Format` for anything that must reflow or pretty-print; `%a` with a printer is how you print your own types |
+| Errors | `Result`, `Option` | `Result.bind`, `Option.value ~default`, `Option.fold` |
+| Cleanup | `Fun.protect`, `Fun.id` | `~finally` runs on exception and on normal return |
+| Timing | `Sys.time`, `Unix.gettimeofday` | `Sys.time` is CPU time; wall clock comes from `Unix` |
+
+What it deliberately lacks, and the package that fills it: `Base`/`Core` (Jane Street's replacement stdlib, with `Map` and `List` that never raise), `containers` (a lighter, drop-in stdlib extension), `yojson` for JSON, `cmdliner` for CLI parsing with generated man pages, `logs` for structured logging, `lwt`/`eio` for concurrency, `re` for regular expressions (the stdlib has `Str`, which is a thin wrapper over an ancient engine and not what you want).
+
+Mixing stdlib and `Base` in one project is the single most common source of confusion, because `List.map` means two different functions with two different orderings of arguments in some cases and different exception behaviour in others. Pick one per project, put it in the `.opam` `depends`, and write it down.
+
+Three habits that keep the stdlib from hurting:
+
+- `Pervasives` was renamed `Stdlib` in 4.07; if you see `open Pervasives`, the code predates that and probably predates a lot else.
+- The partial functions are the ones to avoid, not the module: `List.hd`, `List.nth`, `Option.get`, `Array.get`, `String.get` outside a proven bound, `Hashtbl.find`. Their `_opt` variants return an option and cost nothing.
+- `Stdlib.compare` is polymorphic and slow, and raises `Invalid_argument` on closures. On a comparator passed to `Map.Make` or a sort, write `Int.compare` or a two-line function; the compiler will inline it and the type checker will stop you comparing the wrong thing.
+
+Reading a file, the before/after that appears in every codebase that grew up before 4.14:
+
+```ocaml
+(* before: manual close, easy to leak on the exception path *)
+let read path =
+  let ic = open_in_bin path in
+  let n = in_channel_length ic in
+  let s = really_input_string ic n in
+  close_in ic;
+  s
+
+(* after: closes on every path, no length bookkeeping *)
+let read path = In_channel.with_open_bin path In_channel.input_all
+```
+
+`input_all` reads to EOF instead of trusting `in_channel_length`, which is wrong for anything that is not a regular file: a pipe reports 0 and a `/proc` entry reports a size that is not the size you will read.
 
 ## Performance
 
@@ -448,6 +546,72 @@ let () = assert (with_answers [ ("name", "ada") ] (fun () -> ask "name") = "ada"
 
 An `effect` pattern in a `match` is a deep handler: it stays installed for the whole computation, and unhandled effects are forwarded to the enclosing handler, which is what makes handlers compose. The same thing is available as a record passed to `Effect.Deep.try_with` with `retc`, `exnc` and `effc` fields, and that form works on 5.0 and later; the `match ... with effect` syntax needs 5.3. Continuations are one-shot, so resuming one twice raises `Effect.Continuation_already_resumed`, and an effect with no handler raises `Effect.Unhandled` at the `perform`, because OCaml does not statically track which effects are handled. Eio is the library that turned this into a usable direct-style I/O stack, and it is what new concurrent OCaml code should reach for.
 
+## ppx and metaprogramming
+
+A ppx is a compiler plugin that rewrites the AST between parsing and type checking. It is not a macro system: the rewriter runs as a separate executable that the compiler driver invokes, it sees untyped syntax, and it cannot inspect types. That constraint is why ppx-based deriving is limited to structural information and why anything type-directed needs `[@@deriving]` on the type definition itself.
+
+The wiring is one line in the dune stanza:
+
+```lisp
+(library
+ (name myproj)
+ (libraries yojson)
+ (preprocess (pps ppx_deriving.show ppx_deriving.eq)))
+```
+
+`(pps ...)` names the rewriters; dune builds them, runs them, and caches the result. The attributes they respond to are ordinary syntax:
+
+```ocaml
+type user = {
+  id : int;
+  name : string;
+  email : string option;
+} [@@deriving show, eq]
+```
+
+`[@@deriving show, eq]` generates `pp_user` (for `Format`) and `equal_user`. The generated code is ordinary OCaml, visible with `-dsource`, and that is the first thing to do when deriving does something surprising: add `-dsource` to the stanza's flags and read the code the compiler actually saw.
+
+```lisp
+(flags (:standard -dsource))
+```
+
+The four ppx families worth knowing:
+
+| ppx | What it gives you | Cost |
+|---|---|---|
+| `ppx_deriving` | `show`, `eq`, `ord`, `map`, `fold` from a type definition | one rewriter pass, generated code is readable |
+| `ppx_yojson_conv` / `ppx_sexp_conv` | JSON and s-expression converters with a schema | the converters are the schema; a field rename is a wire change |
+| `ppx_inline_test` | `let%test` inside the module it tests | tests live next to the code, run by `dune runtest` |
+| `ppx_expect` | `let%expect_test` with output compared inline | the expected output is checked in, so a diff review is the test review |
+
+Writing one is less work than it looks, with ppxlib doing the plumbing:
+
+```ocaml
+(* ppx/hello.ml *)
+open Ppxlib
+
+let ext =
+  Extension.declare "hello" Extension.Context.expression
+    Ast_pattern.(pstr nil)
+    (fun ~loc ~path:_ -> Ast_builder.Default.estring ~loc "hello")
+
+let () =
+  Driver.register_transformation "hello" ~rules:[ Context_free.Rule.extension ext ]
+```
+
+```lisp
+(ppx_rewriter
+ (name hello)
+ (kind ppx_rewriter)
+ (libraries ppxlib))
+```
+
+After that, `[%hello]` in any module that preprocesses with this rewriter expands to the string `"hello"`. `Extension.declare` takes the name, the syntactic context, a pattern describing the payload and a function building the replacement AST; `Ast_builder.Default.estring ~loc` constructs a node with the right location so errors and warnings point at the original source.
+
+What goes wrong with ppx, in order of frequency: a version skew between the ppx binary and `ppxlib` (`dune build` reports an AST version mismatch, and the fix is `opam update && opam upgrade ppxlib` across the switch, not in one package); a rewriter that captures names and breaks hygiene, which shows up as a strange type error in generated code; build times that double because every module now runs three rewriters; and an attribute that is silently ignored because the ppx that owns it is not in `(pps ...)` — the compiler warns about unused attributes, so `-w +a` catches it.
+
+The practical rule: derive for `show`, `eq` and serialisation, hand-write anything on a hot path (the derived `equal` uses polymorphic compare and the derived `compare` is structural), and keep the number of distinct ppx in a project small enough that a compiler upgrade is an afternoon.
+
 ## Testing and CI
 
 `dune runtest` (or `dune test`) runs every `(test ...)` stanza plus any `(rule (alias runtest) ...)`. Alcotest is the default choice for unit tests, OUnit2 for older trees, QCheck when the property is the point:
@@ -491,6 +655,84 @@ The rules that prevent the crashes: `CAMLparam`/`CAMLreturn` on every function t
 
 Serialisation across a process boundary is `Marshal` at your peril (see Security), `yojson` or `bin_prot` in practice. For the JavaScript target, js_of_ocaml compiles bytecode to JS and Melange compiles OCaml to JS modules that look like ordinary npm packages; both work with dune, and both mean the FFI is now a JS object rather than a C pointer.
 
+## A project from nothing to a release binary
+
+The whole path, in the order you run it, with the file that makes each step work.
+
+```bash
+opam switch create myproj 5.5.2
+eval $(opam env)
+opam install -y dune ocamlformat utop alcotest cmdliner
+dune init proj myproj
+cd myproj
+opam install . --deps-only -y
+dune build
+dune exec myproj
+```
+
+`dune init proj` writes `dune-project`, `bin/dune`, `bin/main.ml`, `lib/dune`, `lib/myproj.ml` and `test/`. The first edit is the interface, because a module without a `.mli` has no boundary:
+
+```ocaml
+(* lib/myproj.mli *)
+val run : unit -> int
+(** [run ()] is the process exit status. *)
+```
+
+`val run : unit -> int` plus a `bin/main.ml` of `let () = exit (Myproj.run ())` gives you a testable entry point: everything real lives behind `run`, and the test binary calls it without touching `Sys.argv`.
+
+A cram test is the cheapest way to lock down CLI behaviour. Add a `test/cli/run.t` and let dune diff the transcript:
+
+```text
+  $ myproj --help
+  myproj [--verbose] FILE
+  Exit codes: 0 ok, 64 usage, 1 error
+  [0]
+  $ myproj missing.txt
+  myproj: missing.txt: No such file or directory
+  [1]
+```
+
+```lisp
+(cram
+ (deps %{bin:myproj}))
+```
+
+The `  $ command` lines are the input, everything else is expected stdout, and `[1]` is the expected exit status. `dune runtest` fails with a diff when the output changes, and `dune promote` accepts the new output — which is why the transcript belongs in review, not in a separate document.
+
+CI, with the matrix that catches the failures that matter:
+
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ocaml: ["5.4.0", "5.5.2"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml }}
+      - run: opam install . --deps-only --with-test -y
+      - run: opam exec -- dune build @all @fmt
+      - run: opam exec -- dune runtest
+      - run: opam lint
+```
+
+Two compiler versions, because a stdlib change between them shows up as a type error rather than as a runtime surprise. `@fmt` rather than `dune fmt`, because `dune fmt` rewrites files and CI should fail instead of fixing.
+
+Shipping: `dune build --profile release` (which turns off `-g`, sets `-O3` on a flambda switch, and stops the dev-profile default of treating warnings as errors). For a binary that runs on a machine with no opam, static linking is a switch option, not a flag:
+
+```bash
+opam switch create 5.5.2+static 5.5.2 --packages=ocaml-option-static
+dune build --profile release
+ldd _build/default/bin/main.exe    # "not a dynamic executable" is the goal
+```
+
+The result is a few megabytes and no runtime dependencies, which is why MirageOS unikernels and CLI tools written in OCaml both fit in a scratch container. Add `opam pin add myproj . --yes` to make the working copy installable from another switch, and `opam lock .` to write the `.opam.locked` file that makes a rebuild reproducible six months later.
+
 ## Where it hurts at scale
 
 - Build times are fine per module and grow with functor instantiation: the same functor applied at twenty types compiles twenty copies, and flambda makes that worse before it makes the code faster.
@@ -508,6 +750,42 @@ Serialisation across a process boundary is `Marshal` at your peril (see Security
 - Path traversal. `Filename.concat` only joins and happily produces `../../etc/passwd`; resolve with `Unix.realpath` and check the result is still under the intended root.
 - TLS clients left unconfigured. Several OCaml HTTP and TLS stacks require you to supply the CA store and verification explicitly, and a client built with verification off accepts any certificate. Assert verification is on and test against a known-bad certificate.
 - Integer overflow in size arithmetic. `int` is 63-bit and wraps silently, so a length from an untrusted header can go negative and pass a `< max` check. Compute sizes in `Int64` and bounds-check before allocating.
+
+## Style and conventions
+
+OCaml style is mostly settled by tooling, which is a relief: `ocamlformat` decides layout, and the compiler decides what is a warning. The decisions left to you:
+
+- `ocamlformat` with a committed `.ocamlformat` and a pinned `version=` field. `profile=conventional` is the default look; `profile=janestreet` is denser and used by Jane Street's own code. A missing `version=` is an error, and a mismatch between the installed binary and the file stops the build, which is the intended behaviour: formatting is not a matter of local preference.
+- snake_case for values, types and record fields; `Capitalized` for modules, constructors and functor parameters. A file `user_store.ml` defines `User_store`; dune applies the capitalisation, so the file name is the module name and renaming a file renames a module.
+- One module per file, one concern per module, and an `.mli` for every module that other modules use. Modules used by exactly one other module can skip the interface and stay internal to a library.
+- `open` is a tool with a cost: an `open` at the top of a file changes what every name means, so it is either `open Myproj.Core` (a project module you own) or nothing. `let open X in` inside an expression is the scoped version and is always acceptable.
+- Type annotations where inference is not obvious to a reader: function arguments with the same type, empty lists, and anything involving a polymorphic variant. Nowhere else.
+- Error policy in one sentence at the top of the library's `.mli`: "expected failures are `Error (`Msg ...)`, everything else raises". `[> `Msg of string ]` is the convention because it composes with `Fmt`, `Cmdliner` and `Logs`.
+- Doc comments are `(** ... *)` directly before the declaration and are compiled into odoc; `(**/**)` hides everything below it, which is how a module documents its public part and stops.
+- No `Obj.magic`, no `Marshal` on external data, no `unsafe_to_string` outside a buffer you own. These are the three that turn a type error into a memory bug, and a reviewer should reject them without discussion.
+
+A module that states all of it in twenty lines:
+
+```ocaml
+(** Read and validate the service configuration. *)
+
+type t = { name : string; port : int }
+
+val load : string -> (t, [> `Msg of string ]) result
+(** [load path] parses the file at [path]. Returns [Error (`Msg msg)] with a
+    message naming the offending key; never raises for a malformed file. *)
+
+val default_port : int
+(** Port used when the file omits one. *)
+```
+
+The warning policy is the other half of style, and it belongs in `dune` rather than in a shell script:
+
+```lisp
+(flags (:standard -w +a-4-9-40-41-42-44-45-70))
+```
+
+`+a` enables every warning, the `-` list turns off the noisy structural ones (4 fragile match, 9 missing record field, 40-42 constructor and label disambiguation, 44-45 open shadowing, 70 missing interface). On an existing codebase start with `+`, fix what it finds, then flip `+` to `@` in CI so the remaining set is fatal. The warnings you must never disable: 8 (non-exhaustive match), 26/27 (unused variable), 32 (unused value), 33 (unused open), 37 (unused constructor). Those five are how the compiler tells you that a refactor left something behind.
 
 ## Review checklist
 

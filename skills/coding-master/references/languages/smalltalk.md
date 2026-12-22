@@ -67,9 +67,25 @@ Cascades send several messages to one receiver: `Transcript cr; show: 'x'; flush
 
 Class-side methods are ordinary methods on the metaclass. `MyClass new` is a send to `MyClass`; `MyClass class` is the metaclass. Class variables (`classVariableNames:`) are process-wide mutable state and are the single most common cause of test pollution — prefer an explicit registry you pass in.
 
+Exceptions are ordinary objects and the handler is a block argument:
+
+```smalltalk
+[ InventoryItem sku: 'X' quantity: -1 price: 2 ] 
+    on: Error 
+    do: [ :ex | Transcript showln: 'rejected: ', ex messageText. nil ].
+
+[ file readStreamDo: [ :s | s upToEnd ] ]
+    on: FileDoesNotExist 
+    do: [ :ex | ex return: '' ].
+```
+
+`on:do:` takes an exception class — or an `ExceptionSet` of several — plus the handler block that receives the signal as its argument; `ensure:` runs on every exit, `ifCurtailed:` only when the block is unwound by a signal, and `ex return: x` answers `x` from the protected block instead of unwinding to the sender. `retry` re-runs the protected block, `resume:` continues from the signal point — that last one is how the debugger's Proceed works, and it is the reason a `resume:` in production code can leave an object half-updated.
+
+Define your own signals as `Error` subclasses and signal them with `signal:` plus an argument; a `MyDomainError new messageText: 'sku blank'; signal` is catchable, loggable and testable, where a bare `self error: 'sku blank'` is not.
+
 ## Project structure
 
-```
+```text
 src/                              all source, Tonel format, committed to git
 src/MyApp-Core/                   one folder per package
 src/MyApp-Core/MyClass.class.st   one file per class
@@ -150,6 +166,10 @@ zip -r app.zip MyApp.image MyApp.changes pharo
 ```
 
 Two operational notes that bite in production. `eval --save` writes the image to disk, so a CI step that loads a baseline must use `--save` or the next step sees an empty image. And `--no-quit` is what keeps a headless service alive after evaluating the start expression — without it the VM exits cleanly the moment the expression returns, which looks like an instant crash.
+
+The toolchain is the thinnest part of this ecosystem and it is worth saying plainly: there is no batch linter and no batch formatter in the standard Pharo image, so a CI job cannot enforce style the way `gofmt` or `black` would. What it *can* enforce is the load and the test run — a build that fails on any `onWarningLog` output during the Metacello load, and a suite that fails on any `TestFailure` or `Error`. Style stays a review concern. If you need machine-checked rules, Renraku is loadable and exposes a programmatic API, so a small script can run the rules headless and emit a report; it is not the default path and the rule set is opinionated, which is why most teams run it over changed packages only.
+
+Two more asymmetries worth knowing before you wire up CI. `eval --save` mutates the image file you hand it, so never point two jobs at the same `Pharo.image` — copy it per job or they race to overwrite the same artefact. And the CLI handlers (`test`, `st`, `eval`, `save`) are themselves loaded from packages, so a stripped-down image can be missing them entirely; `./pharo Pharo.image --help` lists what this particular image actually supports, which is faster than debugging a "command not found" in a 400-line CI log.
 
 ## The image and the live-debugging model
 
@@ -301,6 +321,8 @@ Transcript showln: (w items at: 'B-2').                 "an InventoryItem(B-2 x1
 Smalltalk snapshot: false andQuit: true
 ```
 
+Three notes on the code above. The class-creation expression (`Object subclass: #InventoryItem instanceVariableNames: ...`) is the *programmatic* form used in a script or a file-in; in the browser you use the class template and the same information ends up in the Tonel file. Do not mix both in one package — a class defined twice gives `MCMergeOrLoadWarning` on the next load, and the resolution dialog is where beginners lose an afternoon. Second, `printOn:` is what `Transcript show:`, the inspector and every log line call, so keep it short, total, and unable to raise on a partially initialised object. Third, `=` and `hash` above use `sku` alone: that is the identity of a line item in this domain, and if you later allow the same sku at two prices you must change both methods in the same commit, because a `Set` built before the change will not rehash itself.
+
 The four you will write most often: `(NeoJSONReader on: s readStream) next` to parse JSON, `String streamContents: [ :s | (NeoJSONWriter on: s) nextPut: dict ]` to emit it, `'a/b.txt' asFileReference readStreamDo: [ :s | s upToEnd ]` to read a file, and `Smalltalk os environment at: 'DB_URL' ifAbsent: [ 'sqlite://local' ]` to read configuration.
 
 ## Top defects
@@ -350,7 +372,7 @@ Reproducing a production failure is the awkward part: the failing image is gone,
 | `doesNotUnderstand: #bar` | older dialect spelling of the same error | same |
 | `KeyNotFound` / `key not found` | `at:` on a missing key | `at:ifAbsent:`, `at:ifAbsentPut:` |
 | `SubscriptOutOfBounds: 0` | 1-based collection indexed from 0 | use `1` for the first element, `size` for the last |
-| `Improper store into indexable object` | `at:put:` past the size of a fixed-size `String`/`ByteArray` | build a new one (`copyReplaceAll:`, `,`) instead of storing past `size` |
+| `Improper store into indexable object` | a value of the wrong width is being stored into a fixed-width indexable (`ByteArray`, `WordArray`, `Float64Array`) — e.g. a `Character` or a `String` into a `ByteArray` | convert first (`asByteArray`, `asString`); note that `at:put:` *past* `size` raises `SubscriptOutOfBounds`, not this |
 | `Instances of Foo are not indexable` | `at:` on something that is not a collection | inspect the receiver; often a nil or a single object where a collection was expected |
 | `BlockCannotReturn` | `^` in a block whose home method already returned | return a value from the block, not from the method |
 | `ZeroDivide` | division by zero | guard the denominator |
@@ -486,6 +508,247 @@ Smalltalk-72 and Smalltalk-76 were Xerox PARC research systems; Smalltalk-80 (19
 Squeak began at Apple in 1996, moved through Disney and into the open-source community, and is the ancestor of Pharo. Pharo forked from Squeak in 2008 with a stated goal of a clean, tooling-first image; Pharo 1.0 shipped in 2010 and the project has shipped roughly one major release a year since, with Pharo 12 in 2024 — check the current release before pinning a download URL.
 
 Version-sensitive things to check per project rather than assume: the image/VM pairing (Pharo 11 and later need a matching Cog/Spur VM, and a newer image on an older VM fails at boot with a version mismatch); `Zinc` and `NeoJSON` now in the core image, so a load script that works on 12 fails on 9; `FileReference` replacing the older `FileDirectory` API that Squeak tutorials still use; `assert:equals:` being Pharo/Squeak SUnit where older SUnit has only `assert:description:`; and Tonel versus `.mcz`, where Monticello still loads but only Tonel diffs in git.
+
+## Style and conventions
+
+Smalltalk has no keywords to hide behind, so the selector *is* the documentation and the style guide is mostly about selector grammar. A keyword selector reads as a sentence with its arguments in place: `addSku:quantity:at:` says what it does at the call site, `setSkuQtyPrice:` does not. Argument names go inside the selector, never abbreviated to single letters beyond the conventional `aString`, `anInteger`, `aCollection`, `aBlock`.
+
+| Selector shape | Convention | Example |
+|---|---|---|
+| Getter | same name as the instance variable, no `get` prefix | `quantity` |
+| Setter | `name:` answering `self` | `quantity: anInteger` |
+| Predicate | `is`/`has`/`can`/`should` prefix, answer a `Boolean` | `isExpired`, `hasStock` |
+| Conversion | `as` prefix, answers a new object | `asByteArray`, `asSortedCollection` |
+| Enumeration | `do:`, `collect:`, `select:` and friends, never a hand-rolled loop | `items inject: 0 into: aBlock` |
+| Construction | class-side `key:value:` answering a configured instance | `InventoryItem sku:quantity:price:` |
+| Testing | `test` prefix, one behaviour per method | `testTotalValueSumsLineItems` |
+
+Method categories are the table of contents of a class in the browser, and in Tonel they become `{ #category : #accessing }` lines in the file, so they are also what a reviewer sees in the diff. Four categories cover most classes: `accessing`, `operations`, `printing`, `private`. Put genuinely internal methods in `private` — it is a naming convention with no enforcement, which is exactly why a reviewer can trust it to mean "do not call this from another package".
+
+Packages carry a prefix and a layer: `Warehouse-Core`, `Warehouse-Persistence`, `Warehouse-Tests`. The suffix `-Tests` is not decoration: a Metacello baseline loads `Core` into production images and `Tests` only into CI images, and that split is what keeps SUnit out of the deployed memory.
+
+Formatting is mechanical — run the Refactoring Browser formatter (editor menu, `Format`, or `Cmd-Shift-F` depending on your keymap) and commit the result. House settings that survive contact with a team: tabs for indentation (the browser's default), 100 columns, one blank line between methods, no trailing whitespace. Comments are double-quoted and explain *why*; a comment that restates the selector is noise in a language where the selector already reads as a sentence.
+
+```smalltalk
+"before: abbreviations, a boolean flag parameter, no category discipline"
+InventoryItem >> upd: q p: pr f: b
+    quantity := q.
+    unitPrice := pr.
+    b ifTrue: [ quantity := 0 ].
+    ^ self
+
+"after: intent in the selector, one operation per method, early return"
+InventoryItem >> quantity: anInteger
+    quantity := anInteger.
+    ^ self
+
+InventoryItem >> unitPrice: aNumber
+    unitPrice := aNumber.
+    ^ self
+
+InventoryItem >> clearStock
+    ^ self quantity: 0
+```
+
+Two habits that keep the image honest. First, use `ifTrue:`/`ifFalse:` blocks for conditions and never `&`/`|` on booleans — `&` evaluates both sides and does not short-circuit, so `index <= size & (self at: index) isEmpty` raises on the boundary. Second, prefer an early return over nesting: `self items ifEmpty: [ ^ 0 ]` then the body flat, rather than four levels of `ifFalse:`.
+
+Tests get the same treatment: `testValueMultipliesPriceByQuantity` rather than `testValue`, `setUp` creating only what the test needs, and no shared mutable fixture across tests — a class variable in a test class is how a suite becomes order-dependent.
+
+## Interop and FFI
+
+Smalltalk talks to the outside world over four boundaries, and they cost very differently. In order of preference: a serialisation boundary (JSON, STON, protobuf) over a socket or HTTP; a database driver (`P3`, `SQLite3`, `PG`); a subprocess with a text protocol; and native FFI, which is last because a bug there is a VM crash rather than an exception.
+
+The serialisation boundary is the one you should reach for. `NeoJSON` and `STON` both round-trip through `Stream`, so a service call is a few lines and no FFI:
+
+```smalltalk
+| client response |
+client := ZnClient new
+    url: 'https://api.example.com/items';
+    accept: ZnMimeType applicationJson;
+    yourself.
+response := NeoJSONReader fromString: client get.
+^ response at: 'items' ifAbsent: [ #() ]
+```
+
+FFI is for a library that has no HTTP face: a crypto primitive, a hardware SDK, a legacy C++ core. In Pharo the shape is a `FFILibrary` subclass per shared object, with the module name per platform and one method per C function:
+
+```smalltalk
+FFILibrary subclass: #LibC
+    instanceVariableNames: ''
+    classVariableNames: ''
+    package: 'Warehouse-FFI'.
+
+LibC class >> uniqueInstance
+    ^ self new
+
+LibC >> unixModuleName [ ^ 'libc.so.6' ]
+LibC >> macModuleName  [ ^ '/usr/lib/libc.dylib' ]
+LibC >> win32ModuleName [ ^ 'msvcrt.dll' ]
+
+LibC >> strlen: aString
+    ^ self ffiCall: #( size_t strlen(String aString) )
+
+LibC >> getpid
+    ^ self ffiCall: #( int getpid() )
+```
+
+Types in the signature are C types written as selectors of `ExternalType`: `char`, `int`, `long`, `size_t`, `float`, `double`, `void *`. A `String` argument marshals to `char *`; a `ByteArray` marshals to `void *`; an `ExternalAddress` is a raw pointer you own the lifetime of. Structs need a class:
+
+```smalltalk
+ExternalStructure subclass: #TimeVal
+    instanceVariableNames: ''
+    classVariableNames: ''
+    package: 'Warehouse-FFI'.
+
+TimeVal class >> fields
+    ^ #( (tv_sec 'long') (tv_usec 'long') )
+
+TimeVal class >> externalType
+    ^ ExternalType struct: self
+```
+
+Four rules, each learned from a crash dump:
+
+- **Keep a reference to every buffer you pass.** The GC does not know the C library holds a pointer into your `ByteArray`; a scavenge moves or frees it and the next C write corrupts memory. Assign the buffer to a temporary that is still live at the call.
+- **`size_t` is 64-bit, `int` is not.** Declaring a length as `int` on a 64-bit VM truncates above 2 GB and, more often, misaligns the stack frame so the following argument is garbage.
+- **Never free memory you did not allocate.** A pointer returned by `malloc` inside the library is freed by that library, or leaks; there is no `free` you should call on a `String` you passed in.
+- **A segfault is not an exception.** The VM dies, writes a crash dump next to the image (`Pharo.crash.dmp` on Linux), and you read it with `gdb pharo Pharo.crash.dmp`. Reproduce with a minimal `eval` before touching the calling code.
+
+For a subprocess, `LibC uniqueInstance` exposes the C `system`/`popen` family; check the actual methods in your image rather than trusting a tutorial, because the wrapper names have moved between releases. Whatever you use, capture stdout through a stream and set a timeout — a child that waits on stdin hangs the whole green-thread scheduler.
+
+## Concurrency and processes
+
+Pharo's concurrency is green threads inside one OS process: `Process` objects scheduled by `Processor` at fixed priorities, preempted only at message sends and loop back-edges. There is no shared-memory parallelism in the default VM, so a CPU-bound loop occupies one core and starves everything at or below its priority.
+
+| Priority accessor | Rough value | Use for |
+|---|---|---|
+| `Processor lowestPriority` | 10 | idle housekeeping |
+| `Processor userBackgroundPriority` | 20 | background work that must not disturb the UI |
+| `Processor userSchedulingPriority` | 40 | default for `fork` |
+| `Processor userInterruptPriority` | 60 | short interrupt handlers, never long work |
+| `Processor timingPriority` | 80 | `Delay` and timers |
+
+Exact numbers are an implementation detail of the image; read `Processor class` comments before depending on them. What matters is that a `[ ... ] forkAt: Processor userInterruptPriority` running a long loop stops the UI, the network and the `Delay` scheduler — the classic "the image froze" bug.
+
+```smalltalk
+"a worker process that survives an exception and cleans up"
+[ [ true ] whileTrue: [
+      | job |
+      job := queue next.                 "blocks until an item arrives"
+      [ self handle: job ] on: Error do: [ :ex | self log: ex ].
+      Processor yield ] ]
+    forkAt: Processor userBackgroundPriority
+    named: 'warehouse-worker'.
+```
+
+Synchronisation primitives, in the order you should consider them:
+
+- `Semaphore` — `wait`/`signal`, `critical:` for a mutual-exclusion block. Cheap and sufficient for most shared state.
+- `Monitor` — reentrant mutual exclusion with `critical:`; use it when a guarded method calls another guarded method, because a plain `Semaphore` deadlocks on re-entry.
+- `SharedQueue` — the right hand-off between a producer and a consumer; it blocks on `next` and never loses an item.
+- `Mutex` and `Promise`/`TaskIt` — the higher-level layer; `[ ... ] future` gives you a value you can `await`, with the exception captured and re-signalled on the waiting side.
+
+Two things bite in production. First, `Delay` only fires if some process yields to the scheduler, so `(Delay forSeconds: 5) wait` inside a tight loop with no sends can overshoot badly; put a `Processor yield` in hot loops. Second, an exception inside a forked block dies silently with the process unless you handle it — `fork` gives you no supervisor, so every long-lived process needs a top-level `on: Error do:` that logs and continues, plus an `ensure:` for cleanup.
+
+For a timeout around a blocking call, `valueWithin:onTimeout:` is the standard tool and it terminates the forked process for you:
+
+```smalltalk
+[ self fetchRemote ] valueWithin: 5 seconds onTimeout: [ nil ]
+```
+
+Do not build your own timeout with a `Delay` and a shared flag; you will leak the process and the flag will race.
+
+## A debugging session, step by step
+
+A worked example, because the debugger workflow is the part that no other language teaches you.
+
+The symptom: `Warehouse totalValue` returns 16 after three `addSku:` calls that should total 21.
+
+1. Put a breakpoint where the wrong number is produced. In `Warehouse>>totalValue`, insert `self halt` before the `^`.
+2. Run the snippet from a workspace. The debugger opens on the `halt`, with the receiver, `self` (the `Warehouse`), shown in the inspector pane.
+3. Inspect `items` from the debugger's variable pane (right-click, `Inspect`). It is a `Dictionary` with **two** entries: `'A-1'` and `'B-2'`. Expected three.
+4. Open the `'A-1'` entry and read `quantity`. It is 2, not 7 — so the second `addSku:` did not increase the existing item.
+5. In the stack pane, click the `addSku:quantity:at:` frame. Its temporaries show `item` as `nil` on the second call, which means `items at: 'A-1' ifAbsent: [ nil ]` answered `nil` even though the key was present.
+6. The tell: `at:ifAbsent:` on a `Dictionary` with a **nil value stored** answers `nil`, and the code cannot distinguish "absent" from "present with a nil value". Here the first call stored `nil` because `add:` answers `anItem` but `addSku:` was assigning `item := self add: item` in an earlier revision — the object went in, the answer was lost.
+7. Fix the real cause, not the symptom: use `includesKey:` to test presence, and keep the value non-nil.
+
+```smalltalk
+Warehouse >> addSku: aString quantity: anInteger at: aNumber
+    | item |
+    item := (items includesKey: aString)
+        ifTrue: [ items at: aString ]
+        ifFalse: [ InventoryItem sku: aString quantity: 0 price: aNumber ].
+    item increaseBy: anInteger.
+    items at: aString put: item.
+    ^ item
+```
+
+8. Press `Restart` on the `totalValue` frame after recompiling `addSku:`. The frame re-runs against the same live objects and now answers 21 — no need to rebuild the fixture.
+9. `Proceed` out, then immediately commit through Iceberg. The image now differs from the repository, and that difference is the only thing standing between you and a reproducible build.
+10. Add the regression test before you move on:
+
+```smalltalk
+WarehouseTest >> testAddingSameSkuAccumulatesQuantity
+    | w |
+    w := Warehouse new.
+    w addSku: 'A-1' quantity: 2 at: 3.
+    w addSku: 'A-1' quantity: 5 at: 3.
+    self assert: (w items at: 'A-1') quantity equals: 7.
+    self assert: w totalValue equals: 21
+```
+
+For a performance question rather than a correctness one, the same session starts with `MessageTally spyOn: [ ... ]` instead of `self halt`. The report is a tree of percentage, time, and message tally per method — read the **leaf** percentages, because the top of the tree is only your entry point. A 60% leaf in `Dictionary>>at:` with a slow `hash` means the fix is in your key object, not in the collection.
+
+## Packaging and dependency management
+
+Metacello is the dependency manager and a *baseline* is the manifest. The baseline is a class named `BaselineOf<Project>`, living in a package of exactly that name, with a `baseline:` method that declares packages, external dependencies and load groups.
+
+```smalltalk
+BaselineOf subclass: #BaselineOfWarehouse
+    instanceVariableNames: ''
+    classVariableNames: ''
+    package: 'BaselineOfWarehouse'.
+
+BaselineOfWarehouse >> baseline: spec
+    <baseline>
+    spec for: #common do: [
+        spec
+            configuration: 'NeoJSON';
+            repository: 'github://svenvc/NeoJSON:master/repository'.
+
+        spec
+            package: 'Warehouse-Core';
+            package: 'Warehouse-Persistence' with: [ spec requires: #('Warehouse-Core' 'NeoJSON') ];
+            package: 'Warehouse-Tests' with: [ spec requires: #('Warehouse-Core') ].
+
+        spec
+            group: 'default' with: #('Warehouse-Core' 'Warehouse-Persistence');
+            group: 'tests' with: #('Warehouse-Tests');
+            group: 'deploy' with: #('default') ]
+```
+
+Load it with a group name, never with "everything":
+
+```bash
+# production image: no tests, no mocks
+./pharo Pharo.image eval --save "Metacello new baseline: 'Warehouse'; repository: 'github://acme/warehouse:v1.4.2/src'; load: 'deploy'"
+
+# CI image: production plus tests
+./pharo Pharo.image eval --save "Metacello new baseline: 'Warehouse'; repository: 'tonel://./src'; load: 'tests'"
+```
+
+The tag in the repository URL (`:v1.4.2`) is the lockfile. Without a tag you get `master` at whatever commit it happened to be, and the bytecode you audited is not the bytecode you deploy. Tag every release, and record the tag in the deploy artefact next to the image.
+
+Four rules that keep the graph sane:
+
+- **The baseline package name must match the class name.** `BaselineOfWarehouse` in `Warehouse-Core` cannot be resolved for load order; Metacello loads the baseline package first and will not find it.
+- **No cycles between packages.** `Core` must not require `Persistence`. If it does, the dependency is a class you have not extracted yet.
+- **`requires:` is per package, `group:` is per audience.** Declaring the audience in groups (`deploy`, `tests`, `dev`) is what makes a CI image different from a production image without a second baseline.
+- **A version method, not a moving target, for your own dependents.** If other projects load your baseline, add `BaselineOfWarehouse class >> version ^ '1.4.2'` so `Metacello new baseline: 'Warehouse'; repository: ...; version: '1.4.2'` resolves deterministically.
+
+Iceberg is the git front end, and the one setting that matters is the format: **Tonel**, not `.mcz`. Tonel gives one file per class, per-method diffs, and a merge story; `.mcz` is a zip of a binary snapshot that git can only store, not merge. Set it once per repository (Iceberg repository settings, `src/.properties` with `{ #format : #tonel }`) and check it in, or a new contributor will produce a hundred binary blobs on their first commit.
+
+The `.project` file and `.properties` are what make the checkout self-describing: keep both in `src/`, and a fresh clone can be loaded by a single `Metacello new baseline: ...; repository: 'tonel://./src'; load` with no manual package selection.
 
 ## Primary sources and version checks
 

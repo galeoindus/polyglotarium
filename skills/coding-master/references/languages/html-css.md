@@ -46,6 +46,54 @@ Then, per element, inheritance and the `initial` / `inherit` / `unset` / `revert
 
 Values that need registration: a custom property is an untyped token stream until `@property` gives it a `syntax`, an `initial-value` and `inherits`. Registration is what makes it animatable and what makes an invalid value fall back to the initial value instead of poisoning every consumer.
 
+Three additions to the language change how a stylesheet is organised, and all three are in current engines — check Baseline before you build a design system that must last five years on them.
+
+**Nesting.** A rule may contain rules. `&` refers to the parent selector and is optional in most positions, so the discipline is to write it whenever the meaning is not obvious:
+
+```css
+.card {
+  padding: 1rem;
+
+  .title { margin-block: 0 0.5rem; }            /* .card .title */
+  &.is-open { border-color: oklch(60% 0.2 250); }  /* .card.is-open — & cannot be dropped here */
+  & > .footer { border-block-start: 1px solid; }   /* .card > .footer */
+  &:hover, &:focus-within { outline: 2px solid; }
+
+  @media (width >= 40rem) { display: grid; }     /* at-rules nest too */
+}
+```
+
+The trap is specificity: nesting resolves like `:is(parent)`, so a nested rule is *at least* as specific as its parent. `.card { .title { ... } }` is (0,2,0), not (0,1,0), and no amount of nesting gets you back down to a single class. Nest two levels deep and you have rebuilt the specificity war you were trying to escape, which is why the rule is one level of nesting for state and children, and `@layer` for everything structural.
+
+**`@scope`** confines a rule set to a subtree, with an optional lower bound:
+
+```css
+@scope (.card) to (.card__body) {
+  img { border-radius: 0.5rem; }        /* only inside .card, but not inside its body */
+}
+```
+
+Inside a scope, *proximity* is compared after specificity and before source order, so the rule from the nearest ancestor scope wins. That is the property media queries never had: a component's own rules beat a distant parent's without `!important`.
+
+**`@property`** registers a custom property with a type, so the engine can validate it, give it a fallback, and interpolate it:
+
+```css
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.badge {
+  --angle: 0deg;
+  background: conic-gradient(from var(--angle), oklch(70% 0.2 250), oklch(70% 0.2 20));
+  transition: --angle 400ms;
+}
+.badge:hover { --angle: 180deg; }        /* animates only because it is registered */
+```
+
+Unregistered, `--angle` is an opaque token stream: it cannot be transitioned, and an invalid value poisons every declaration that consumes it — which is why one broken theme variable blanks half a page.
+
 ## Project structure
 
 ```text
@@ -132,6 +180,33 @@ npx playwright codegen http://localhost:5173    # record a selector-stable test
 
 Vite is a dev-server and build wrapper, not a requirement: a static site that is four HTML files and one CSS file should be served by any static server and needs none of it. Reach for the bundler when you need hashed filenames for cache busting, a minifier, or a TypeScript/JSX step — not because a tutorial started that way.
 
+The build, spelled out as scripts rather than as a list of commands someone remembers. This is the no-framework version — Lightning CSS for the stylesheet, esbuild for the module graph, a small Node script for the HTML — and it produces hashed filenames so the cache headers can be `immutable`:
+
+```json
+{
+  "scripts": {
+    "clean": "rm -rf dist",
+    "css": "lightningcss --bundle --minify --targets '>=0.25%, last 2 versions, not dead' css/app.css -o dist/assets/app.css",
+    "js": "esbuild js/main.js --bundle --minify --format=esm --target=es2022 --outdir=dist/assets",
+    "html": "node scripts/html.mjs",
+    "build": "npm run clean && npm run css && npm run js && npm run html",
+    "check": "stylelint \"**/*.css\" && html-validate \"**/*.html\" && npm run build && playwright test"
+  }
+}
+```
+
+`--targets` is the same browser list stylelint and Playwright should be reading, and it is the only place a browser version belongs. Verify the artefact, not the dev server, because that is the thing users download:
+
+```bash
+npm run build
+find dist -type f \( -name '*.css' -o -name '*.js' \) -exec sh -c \
+  'printf "%-44s %7s gz\n" "$1" "$(gzip -c "$1" | wc -c)"' _ {} \;
+curl -sI http://localhost:4173/assets/app.css | grep -i cache-control
+npx playwright test --project=chromium                        # run the suite against dist/
+```
+
+A realistic budget for a content site: 40 KB gzipped CSS, 60 KB gzipped JavaScript, 150 KB for the hero image, and nothing render-blocking except one stylesheet. Put the numbers in CI as an assertion — `test $(gzip -c dist/assets/app.css | wc -c) -lt 40960` — because a budget nobody checks is a wish, and print styles, `prefers-reduced-motion` blocks and `@supports` fallbacks all land in that same file.
+
 ## Idioms that matter
 
 - Set `box-sizing: border-box` on `*, *::before, *::after` first. With `content-box`, padding and border add to the declared width, so every width you calculate by hand is wrong by the padding.
@@ -149,6 +224,40 @@ Vite is a dev-server and build wrapper, not a requirement: a static site that is
 - `text-wrap: balance` on headings (limited to a handful of lines by the engine) and `text-wrap: pretty` on body copy remove orphan words without touching the markup; `color-mix()` and `oklch()` make a palette derivable instead of hand-picked: `color-mix(in oklch, var(--brand) 20%, white)`.
 - Custom properties inherit, are not validated at parse time, and cannot be animated until registered with `@property`.
 - Set `scroll-margin-top` on anything that is a link target, or a sticky header will cover the heading you just scrolled to.
+
+Before and after, for the two idioms that pay for themselves immediately.
+
+A card grid in the float era, which is still in a lot of production CSS:
+
+```css
+/* before: floats, magic percentages, a clearfix, and a breakpoint for every stop */
+.card { float: left; width: 31.5%; margin: 0 2.75% 2.75% 0; }
+.card:nth-child(3n) { margin-right: 0; }
+.row::after { content: ""; display: table; clear: both; }
+@media (max-width: 60rem) { .card { width: 48%; } .card:nth-child(3n) { margin-right: 2.75%; } }
+@media (max-width: 40rem) { .card { width: 100%; margin-right: 0; } }
+```
+
+```css
+/* after: one declaration, correct at every width, no clearfix, no nth-child */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+```
+
+The float version fails in four ways the grid version cannot: a fifth card wraps under the wrong column, `nth-child` fights dynamically inserted cards, the percentages sum to more than 100 on fractional pixels, and a long word in one card sets the width of all of them.
+
+The same shape appears in the specificity fight, and `@layer` is the fix rather than a stronger selector:
+
+```css
+/* before: escalation that outlives its author */
+.page--compact .sidebar .card { padding: 0.25rem; }
+.card { padding: 0.75rem !important; }   /* where the file stops being editable */
+
+/* after: order declared once, intent stated once */
+@layer reset, base, layout, components, utilities;
+@layer components { .card { padding: 1rem; } .card--compact { padding: 0.5rem; } }
+```
+
+A layer order is independent of file order, so a later file adding `@layer components` cannot beat `utilities`. The cascade was never the problem; unstated intent was.
 
 ## Common tasks, with code
 
@@ -283,6 +392,77 @@ test('dialog is keyboard-dismissable', async ({ page }) => {
 });
 ```
 
+## Forms, validation and the constraint API
+
+HTML forms are the one place the platform does real work with no JavaScript: a `form` with `action` and `method` submits, validates and navigates on its own. Everything below is about keeping that working while adding polish.
+
+The constraint validation API is what the browser runs on submit, on `input.checkValidity()` and on `form.reportValidity()`: `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch`, `badInput`, `customError`, rolled up into `validity.valid`. The attributes that drive it are `required`, `type`, `pattern` (implicitly anchored — `pattern="[0-9]{6}"` matches the whole value), `minlength`, `maxlength`, `min`, `max`, `step` and `accept`.
+
+Two behaviours surprise people. `:invalid` matches immediately on load, so an empty `required` field is styled as an error before the user has typed anything; `:user-invalid` only matches after interaction or a submit attempt, and is the selector you want for red borders. And `form.submit()` bypasses validation entirely — `form.requestSubmit()` is the one that runs it, fires `submit`, and honours the submitter button.
+
+```html
+<form id="signup" action="/signup" method="post" novalidate>
+  <fieldset>
+    <legend>Account</legend>
+
+    <p class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email"
+             required aria-describedby="email-error">
+      <span class="error" id="email-error" role="alert"></span>
+    </p>
+
+    <p class="field">
+      <label for="otp">One-time code</label>
+      <input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code"
+             pattern="[0-9]{6}" required aria-describedby="otp-error">
+      <span class="error" id="otp-error" role="alert"></span>
+    </p>
+  </fieldset>
+  <button type="submit">Create account</button>
+</form>
+```
+
+```js
+const form = document.getElementById('signup');
+
+function messageFor(el) {
+  const v = el.validity;
+  if (v.valueMissing) return 'This field is required.';
+  if (v.typeMismatch && el.type === 'email') return 'Use the form name@example.com.';
+  if (v.patternMismatch) return el.dataset.patternMessage ?? 'Use the format shown.';
+  if (v.tooShort) return `Use at least ${el.minLength} characters.`;
+  return 'Check this value.';
+}
+
+function showError(el, message) {
+  const slot = document.getElementById(el.getAttribute('aria-describedby'));
+  slot.textContent = message;
+  el.setAttribute('aria-invalid', String(Boolean(message)));
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  form.querySelectorAll('[aria-describedby]').forEach((el) => showError(el, ''));
+
+  if (!form.checkValidity()) {
+    const firstBad = form.querySelector(':invalid');
+    showError(firstBad, messageFor(firstBad));
+    firstBad.focus();          // move focus to the failure, do not just colour it
+    return;
+  }
+  // FormData covers every named, enabled control — unchecked boxes and disabled
+  // fields are absent, not false, so the server must treat absence as "unset".
+  fetch(form.action, { method: 'POST', body: new FormData(form) });
+});
+```
+
+The accessibility rules matter more than the styling: error text sits in a node referenced by `aria-describedby` and carries `role="alert"` so it is announced when it appears, focus moves to the first invalid control, `aria-invalid` is set and cleared, and the label is a real `label for`, never a placeholder. `autocomplete` tokens (`email`, `one-time-code`, `current-password`, `cc-number`, `address-line1`) are what let a browser or a password manager fill the form correctly, and `inputmode` picks the keyboard on mobile without changing the input type.
+
+Never treat client validation as validation. The same rules must exist server-side, because `novalidate`, a `fetch` from a script, or curl bypasses everything above. Turn off `novalidate` only when you have your own error UI — with `novalidate` absent the browser shows its own bubble, which cannot be styled, is not announced consistently, and disappears on blur.
+
+Two smaller wins: `<fieldset>` plus `<legend>` groups radios so a screen reader announces the group with each option, and `step="any"` on a number input whose values are not whole numbers, or the browser rejects `1.5` with a `stepMismatch` nobody can explain.
+
 ## Layout and the cascade in practice
 
 Which layout mode applies: normal flow for prose; flexbox for one axis with content-sized children (`gap` works, `margin: auto` on a child absorbs free space); grid for two axes, overlap, named lines and areas, with `subgrid` letting a card's rows align to its siblings' rows; absolute positioning for overlays and decoration only; float only for wrapping text around a figure.
@@ -292,6 +472,43 @@ The three classic failures and what the engine is actually doing: a flex child w
 Worth knowing by name: `aspect-ratio` for media boxes, `object-fit: cover` instead of background-image hacks, `inset: 0` for full-bleed overlays, `position: sticky` with a `top` value and no `overflow: hidden` on any ancestor, `gap` in flexbox, `place-items`, `minmax()`, and `auto-fit` versus `auto-fill` (`auto-fit` collapses empty tracks so items stretch; `auto-fill` keeps them, leaving empty columns).
 
 Viewport units: `svh` is the small viewport (browser chrome visible), `lvh` the large, `dvh` the dynamic one that changes as chrome animates and therefore re-lays-out during scroll on some engines. `100vh` on a phone puts content under the address bar; `min-height: 100svh` is usually the right compromise for a full-screen hero.
+
+## Progressive enhancement and browser support
+
+Nothing in this reference ships to one browser. The decision for each feature is one of four, and making it explicitly is cheaper than discovering it in a bug report from a three-year-old Android WebView.
+
+| Feature class | Strategy | Why |
+|---|---|---|
+| Layout and visual polish (`grid`, `:has()`, container queries, `oklch()`) | Additive — write the simple fallback first, then override inside `@supports` | A missing feature degrades to a plainer page, never a broken one |
+| Behaviour (`dialog`, `details`, `popover`, `inert`) | Use the element, add a small polyfill only if the fallback is unusable | The platform version is better tested than yours |
+| Syntax-level language features (`@layer`, `@scope`, nesting) | Design around them for old targets, never transpile | No tool can faithfully downlevel a cascade layer |
+| JavaScript API | Polyfill with `core-js` only if the code path is essential; otherwise feature-detect | Polyfills cost bytes on every load for a shrinking minority |
+
+Feature detection, in the two forms that exist:
+
+```css
+@supports (container-type: inline-size) {
+  .card { container-type: inline-size; }
+  @container (min-width: 30rem) { .card__body { flex-direction: row; } }
+}
+```
+
+```js
+if ('showModal' in HTMLDialogElement.prototype) {
+  dialog.showModal();
+} else {
+  location.href = '/filters';           // the no-JS, no-dialog path still works
+}
+if (CSS.supports('selector(:has(*))')) { document.documentElement.classList.add('has-support'); }
+```
+
+The browser list is a build input, not an opinion: `npx browserslist "defaults, not ie 11"` prints the exact versions a target string resolves to, and `--coverage` gives the audience share it covers. Below 95%, the target is wrong, not the CSS.
+
+A `<script type="module">` is ignored by every engine that cannot parse it, which is the modern replacement for `nomodule` gymnastics: ship one module build, and let a `<noscript>` block or a plain form handle the rest. Content and navigation must work with JavaScript off — not as a moral position but because a failed script tag, an ad blocker and a corporate proxy all produce the same page.
+
+One thing not to polyfill: features with layout semantics (`subgrid`, `@layer`, `@scope`, container queries) cannot be emulated by a PostCSS plugin — `postcss-preset-env` rewrites syntax, it does not implement behaviour, so a "polyfilled" cascade layer silently changes which rule wins.
+
+The honest position: pick one Baseline target, write the fallback for the two or three features that carry layout, and stop reading caniuse tables for `gap` in flexbox.
 
 ## Accessibility basics
 
@@ -350,6 +567,38 @@ document.documentElement.scrollWidth > document.documentElement.clientWidth;  //
 
 The tells that identify the usual culprit. The rule is present in Styles but struck through, so a later duplicate or a higher-specificity selector won — the winner is listed above it. The page scrolls sideways but nothing looks wide — an unbroken string, or a flex child with `min-width: auto`. A `z-index` has no effect at all — the element is not positioned and not a flex/grid item, so `z-index` does not apply, or an ancestor created a stacking context with `transform`, `filter`, `will-change` or `contain`. A style "works in the browser but not on the phone" — a `@media` query with a range syntax the target engine does not support, or a device toolbar that is not actually emulating the CSS pixel ratio.
 
+A session, because the sequence is the transferable part. The report: "on an iPhone SE the invoice table scrolls sideways and the page jumps."
+
+1. Reproduce at the reported size before reading code: device toolbar at 375 by 667, or `npx playwright screenshot --viewport-size=375,667 http://localhost:5173/invoices.png`. Confirm the scrollbar in the built page, not just in dev — the dev server serves unminified CSS and the bug may live in the build.
+2. Find the element that is actually wider than the viewport, rather than guessing which one it is:
+
+```js
+[...document.querySelectorAll('body *')]
+  .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+  .map((el) => `${el.tagName.toLowerCase()}.${el.className} right=${Math.round(el.getBoundingClientRect().right)}`)
+  .slice(0, 10);
+// ["table.invoice-table right=612", "div.table-wrap right=612", ...]
+```
+
+The outermost offender is usually the container; the innermost is the cause. Here the table is 612 px wide inside a 375 px viewport, and `.table-wrap` has `overflow-x: auto` — so the scroll should have been contained, and is not.
+3. Ask the layout engine why the container is not clipping: select `.table-wrap`, check the Computed pane for `overflow-x`. It reads `visible`. The stylesheet says `overflow-x: auto`, so something later won. The Styles pane lists both rules and strikes through the loser — a global `@layer reset { .table-wrap { overflow: visible } }`-style reset, or more often `.table-wrap { overflow: visible !important }` from a print stylesheet that was never scoped.
+4. Confirm the cascade, not the file: `getComputedStyle($0).overflowX` gives `visible`, and the Styles pane shows the winner with a file and line. That is the whole diagnosis; the rest is a one-line fix — remove the `!important`, or move the print rules into `@media print`.
+5. Check the second symptom separately, because two reports are usually two defects. "The page jumps" is CLS: the Performance panel with "Layout shifts" recorded, or the Rendering drawer's Layout Shift Regions overlay, which flashes the shifted area. The shift is the logo image with no `width`/`height`, so the header grows by 40 px after the image loads and everything below it moves.
+6. Fix, then lock it in a test, because the same table will be copied into the next page:
+
+```js
+test('invoices table scrolls inside its wrapper, not the page', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/invoices');
+  const pageOverflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(pageOverflow).toBeLessThanOrEqual(1);
+  await expect(page.locator('.table-wrap')).toHaveCSS('overflow-x', 'auto');
+});
+```
+
+The transferable parts: reproduce at the reported width in the built artefact, find the offender with a measurement rather than an eye, read the cascade in the Styles pane instead of re-reading the file, and treat each symptom as its own defect until proven otherwise.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -395,6 +644,58 @@ A common waste of time is optimising selector performance — "deep selectors ar
 - **No `frame-ancestors` / `X-Frame-Options`** allows clickjacking — your page framed invisibly under a decoy. Send `frame-ancestors 'none'` unless embedding is a feature.
 - **`postMessage` without an origin check** accepts commands from any frame. Always compare `event.origin` against an allowlist before acting on `event.data`.
 - **Sensitive fields without `autocomplete` hints and a form posting over HTTP** leak credentials to the network and to the password manager. Use `autocomplete="current-password"`, HTTPS only, and never put tokens in URLs.
+
+## Email HTML
+
+Email is HTML from 2003 running on engines that make 2003 look modern, and it is worth one page in a reference because the same team usually owns it.
+
+The constraints are load-bearing. Outlook on Windows renders with Word's engine: no `flex`, no `grid`, unreliable `float`, no `max-width` on a `div`, no `background-image` without VML. Gmail strips `<style>` in some contexts and the `<head>` in others, so styles must be inlined. Many clients ignore `rem`, `@media` is unreliable outside a few, and every client has its own dark-mode inversion that rewrites your colours.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your invoice</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f5;">
+  <!-- preheader: the grey line in the inbox list, hidden in the body -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+    Invoice 4471 for December is ready to download.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f5;">
+    <tr><td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+               style="width:600px;max-width:600px;background:#ffffff;border-radius:8px;">
+          <tr>
+            <td style="padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#18181b;">
+              <h1 style="margin:0 0 16px;font-size:22px;">Invoice 4471</h1>
+              <p style="margin:0 0 16px;">December is ready to download.</p>
+              <a href="https://acme.example/invoices/4471" style="display:inline-block;padding:12px 20px;background:#1d4ed8;color:#fff;text-decoration:none;">Download the PDF</a>
+            </td>
+          </tr>
+        </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+```
+
+Rules that hold across clients: tables for structure with `role="presentation"` so the accessibility tree does not announce a layout grid; a fixed 600 px container with `width` *and* `max-width` on the inner table; inline styles on every element that needs one, with a `<style>` block only as a progressive enhancement for the clients that honour it; absolute `https://` URLs for every image and link, since there is no base URL; `alt` text on every image because most clients block images by default; a plain-text alternative that a human wrote; and `color` plus `background-color` set together, or dark mode inverts one without the other and the button becomes white on white.
+
+Conditional comments are the only way to target Outlook, and they are ordinary HTML comments to everyone else:
+
+```html
+<!--[if mso]>
+<table role="presentation" width="600"><tr><td>
+<![endif]-->
+```
+
+Test in the real clients, not in a browser: Outlook Windows, Gmail app on Android and iOS, Apple Mail, and one corporate filter. Litmus or Email on Acid batch it; free test accounts do it slowly. "It renders in Chrome" is not a claim about any email client.
+
+The one structural rule: keep the email template separate from the web template. Sharing a component library across the two means every web change breaks the email, and every email constraint (`table`, inline styles) infects the site.
 
 ## Review checklist
 

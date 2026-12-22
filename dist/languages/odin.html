@@ -35,17 +35,17 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Odin</span></nav>
   <h1>Odin</h1>
-  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/odin.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/odin.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">23 sections · <code>references/languages/odin.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/odin.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, procedural, data-oriented; static and strong; explicit integer widths; <code>distinct</code> types; no traits, no operator overloading, no exceptions, no methods</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None. AOT native through LLVM, linked with clang, plus a small runtime (<code>base:runtime</code>) and an implicitly threaded <code>context</code> value</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>odin</code> CLI only. One directory is one package; no build tool, no dependency manager (<code>-collection:name=path</code> plus vendored source)</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>odin test .</code> runs <code>@(test)</code> procedures taking a single <code>^testing.T</code> from <code>core:testing</code></p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>odin check</code> plus the <code>-vet</code> family: <code>-vet-unused</code>, <code>-vet-shadowing</code>, <code>-vet-style</code>, <code>-vet-tabs</code>, <code>-vet-using-stmt</code>, <code>-strict-style</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>odinfmt</code>, shipped with the <code>ols</code> language server; <code>odin strip-semicolon</code> removes stray semicolons</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>gdb or lldb on a <code>-debug</code> build; <code>-sanitize:address</code> for heap errors</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>None built in. <code>perf</code>, Tracy (<code>vendor:tracy</code>), Superluminal or Instruments on an <code>-o:speed -debug</code> build</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Monthly <code>dev-YYYY-MM</code> snapshots; December 2026 is <code>dev-2026-12</code>; pre-1.0, breaking changes listed per release</p></strong></div><div class="poster-cell"><span>C interop</span><strong><p>First class: <code>foreign import</code>, <code>proc &quot;c&quot;</code>, C-compatible struct layout, <code>cstring</code>, <code>#link_name</code>, <code>#packed</code>, <code>transmute</code></p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>OS threads from <code>core:thread</code>, <code>core:sync</code> primitives; no async/await, no green threads, no language channels</p></strong></div><div class="poster-cell"><span>Memory model</span><strong><p>Manual. Allocators are values passed to <code>make</code>/<code>new</code>; <code>context.allocator</code> and <code>context.temp_allocator</code> are ambient defaults; every type has a zero value</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Games and game tooling (raylib, SDL, Vulkan, D3D12 via <code>vendor:</code>), emulators, editors, audio software, CLI tools, freestanding targets</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Imperative, procedural, data-oriented; static and strong; explicit integer widths; <code>distinct</code> types; no traits, no operator overloading, no exceptions, no methods</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>None. AOT native through LLVM, linked with clang, plus a small runtime (<code>base:runtime</code>) and an implicitly threaded <code>context</code> value</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>odin</code> CLI only. One directory is one package; no build tool, no dependency manager (<code>-collection:name=path</code> plus vendored source)</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>odin test .</code> runs <code>@(test)</code> procedures taking a single <code>^testing.T</code> from <code>core:testing</code></strong></div><div class="poster-cell"><span>Linter</span><strong><code>odin check</code> plus the <code>-vet</code> family: <code>-vet-unused</code>, <code>-vet-shadowing</code>, <code>-vet-style</code>, <code>-vet-tabs</code>, <code>-vet-using-stmt</code>, <code>-strict-style</code></strong></div><div class="poster-cell"><span>Formatter</span><strong><code>odinfmt</code>, shipped with the <code>ols</code> language server; <code>odin strip-semicolon</code> removes stray semicolons</strong></div><div class="poster-cell"><span>Debugger</span><strong>gdb or lldb on a <code>-debug</code> build; <code>-sanitize:address</code> for heap errors</strong></div><div class="poster-cell"><span>Profiler</span><strong>None built in. <code>perf</code>, Tracy (<code>vendor:tracy</code>), Superluminal or Instruments on an <code>-o:speed -debug</code> build</strong></div><div class="poster-cell"><span>Release cadence</span><strong>Monthly <code>dev-YYYY-MM</code> snapshots; December 2026 is <code>dev-2026-12</code>; pre-1.0, breaking changes listed per release</strong></div><div class="poster-cell"><span>C interop</span><strong>First class: <code>foreign import</code>, <code>proc &quot;c&quot;</code>, C-compatible struct layout, <code>cstring</code>, <code>#link_name</code>, <code>#packed</code>, <code>transmute</code></strong></div><div class="poster-cell"><span>Concurrency</span><strong>OS threads from <code>core:thread</code>, <code>core:sync</code> primitives; no async/await, no green threads, no language channels</strong></div><div class="poster-cell"><span>Memory model</span><strong>Manual. Allocators are values passed to <code>make</code>/<code>new</code>; <code>context.allocator</code> and <code>context.temp_allocator</code> are ambient defaults; every type has a zero value</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Games and game tooling (raylib, SDL, Vulkan, D3D12 via <code>vendor:</code>), emulators, editors, audio software, CLI tools, freestanding targets</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
-<p>Odin is statically typed, garbage-collector-free and deliberately small: a package is a directory, a procedure is <code>name :: proc(...) -&gt; T</code>, and there are no classes, traits, exceptions or operator overloading to learn. The design brief on the project&#x27;s own FAQ is simplicity, minimality and orthogonality — &quot;the entire language specification should be possible to be memorized by a mere mortal&quot; — and it borrows in stated order from Pascal, C, Go, Oberon-2, Newsqueak and GLSL. [cite:92464098]</p>
+<p>Odin is statically typed, garbage-collector-free and deliberately small: a package is a directory, a procedure is <code>name :: proc(...) -&gt; T</code>, and there are no classes, traits, exceptions or operator overloading to learn. The design brief on the project&#x27;s own FAQ is simplicity, minimality and orthogonality — &quot;the entire language specification should be possible to be memorized by a mere mortal&quot; — and it borrows in stated order from Pascal, C, Go, Oberon-2, Newsqueak and GLSL.</p>
 <p>Memory is explicit. An allocator is a value you pass to <code>make</code>, <code>new</code>, <code>append</code>, <code>delete</code> and the container operations, with <code>context.allocator</code> and <code>context.temp_allocator</code> as ambient defaults. Every type has a zero value, so &quot;uninitialised&quot; is not a state the language has — an empty struct is indistinguishable from a real one, and absence has to be modelled with <code>(value, ok)</code> or <code>Maybe(T)</code>.</p>
 <p>Failure is data. Procedures return <code>(value, ok)</code> or <code>(value, Error)</code> last, and <code>or_return</code>, <code>or_else</code>, <code>or_continue</code>, <code>or_break</code> and <code>#optional_ok</code> make that ergonomic. There is no <code>try</code>, no <code>catch</code>, no unwinding: <code>panic()</code> traps, it does not throw. Concurrency is OS threads from <code>core:thread</code> with <code>core:sync</code> primitives — no async/await, no green threads, no scheduler — and <code>context</code> is per-scope, so a worker starts with the parent&#x27;s context <em>value</em> copied at spawn time, not a live link to it.</p>
 <p><code>odin build</code> on a directory compiles every <code>.odin</code> file there as one package through LLVM and links with clang. There is no incremental compilation of your own code and no build tool: the Makefile in the repository <em>is</em> the build, and every <code>odin run</code> is a full rebuild. That is why compile speed is a feature the project markets rather than an accident.</p>
-<p>Releases are monthly snapshots named <code>dev-YYYY-MM</code>, and the language is pre-1.0. Each snapshot&#x27;s notes carry a <code>BREAKING Changes</code> heading: <code>dev-2026-12</code>, for instance, makes sorting stable with comparators required to be strict weak orders and parses <code>-define:NAME=VALUE</code> according to the <code>#config</code> default&#x27;s type. [cite:6336696e] Pin a snapshot in CI, record it, and read those notes before bumping.</p>
+<p>Releases are monthly snapshots named <code>dev-YYYY-MM</code>, and the language is pre-1.0. Each snapshot&#x27;s notes carry a <code>BREAKING Changes</code> heading: <code>dev-2026-12</code>, for instance, makes sorting stable with comparators required to be strict weak orders and parses <code>-define:NAME=VALUE</code> according to the <code>#config</code> default&#x27;s type. Pin a snapshot in CI, record it, and read those notes before bumping.</p>
 <h2 id="language-tour">Language tour</h2>
 <p>Declarations are name-first, <code>:</code> for a typed variable, <code>::</code> for a compile-time constant or procedure, and there are no prototypes.</p>
 <pre><code>package main
@@ -109,7 +109,7 @@ Vector :: struct { x, y: f64 }                     // visible to importers
 @(private) internal_scale :: proc(v: Vector, k: f64) -&gt; Vector { ... }  // package only
 @(private=&quot;file&quot;) scratch: [1024]u8                                     // this file only</code></pre>
 <p>There is no <code>export</code> keyword and no header. A package&#x27;s API is its file-scope names minus the <code>@(private)</code> ones, which makes it discoverable with <code>odin doc</code> — and means <code>@(private)</code> discipline is all that stands between you and a 400-symbol public surface.</p>
-<p>Dependency management is deliberately manual; the FAQ&#x27;s own answer to &quot;how do I manage my code without a package manager&quot; is that you vendor it. [cite:92464098] In practice: a <code>vendor/</code> directory imported after <code>-collection:vendor=./vendor</code>, a git submodule pinned to a commit plus a <code>-collection:</code> entry, or a single-file drop-in library. Nothing pins versions, so your supply chain is the commit hashes you record — and two dependencies vendoring different versions of the same C library collide at link time, where the fix is to unify the vendor tree rather than bump a lockfile.</p>
+<p>Dependency management is deliberately manual; the FAQ&#x27;s own answer to &quot;how do I manage my code without a package manager&quot; is that you vendor it. In practice: a <code>vendor/</code> directory imported after <code>-collection:vendor=./vendor</code>, a git submodule pinned to a commit plus a <code>-collection:</code> entry, or a single-file drop-in library. Nothing pins versions, so your supply chain is the commit hashes you record — and two dependencies vendoring different versions of the same C library collide at link time, where the fix is to unify the vendor tree rather than bump a lockfile.</p>
 <h2 id="toolchain">Toolchain</h2>
 <pre><code>odin version
 
@@ -150,6 +150,95 @@ odin check . -vet -vet-style -vet-shadowing -vet-unused -warnings-as-errors
 odinfmt -w src/ &amp;&amp; git diff --exit-code -- src/    # formatting is enforced, not suggested
 odin test . -all-packages -define:ODIN_TEST_THREADS=1
 odin build . -o:speed -out:build/app</code></pre>
+<h2 id="memory-allocators-and-arenas">Memory, allocators and arenas</h2>
+<p>There is no collector and no hidden allocation site. <code>new(T)</code>, <code>make([]T, n)</code>, <code>make(map[K]V)</code>, <code>append</code> and every container growth take an allocator, and passing none means <code>context.allocator</code> — a field of the implicitly passed <code>context</code> value that a caller can swap for the duration of a call. <code>context.temp_allocator</code> is the second ambient default, intended for values that must not outlive the frame.</p>
+<p><code>mem.Allocator</code> is a three-word struct — a procedure pointer, a data pointer and a mode — not an interface. That makes it copyable, cheap to pass, and free of dynamic dispatch:</p>
+<pre><code>Allocator :: struct {
+	procedure: Allocator_Proc,   // proc(data: rawptr, mode: Allocator_Mode, size, align, old: rawptr) -&gt; ([]byte, Allocator_Error)
+	data:      rawptr,
+	mode:      Allocator_Mode,
+}</code></pre>
+<p>Arena allocation is the normal shape of an Odin program: allocate freely inside a frame, then throw the whole frame away. <code>core:mem/virtual</code> gives you the arena and <code>core:mem</code> gives you the scratch allocator.</p>
+<pre><code>package main
+
+import &quot;core:fmt&quot;
+import &quot;core:mem/virtual&quot;
+
+Frame :: struct {
+	arena: virtual.Arena,
+}
+
+frame_init :: proc(f: ^Frame) -&gt; bool {
+	return virtual.arena_init_growing(&amp;f.arena) == nil
+}
+
+frame_reset :: proc(f: ^Frame) {
+	virtual.arena_free_all(&amp;f.arena)   // keeps the pages, invalidates every pointer into them
+}
+
+frame_destroy :: proc(f: ^Frame) {
+	virtual.arena_destroy(&amp;f.arena)
+}
+
+strip_cr :: proc(f: ^Frame, input: []u8) -&gt; []u8 {
+	alloc := virtual.arena_allocator(&amp;f.arena)
+	out := make([dynamic]u8, 0, len(input), alloc)
+	for b in input {
+		if b != &#x27;\r&#x27; {
+			append(&amp;out, b)            // growth comes from the arena, never the heap
+		}
+	}
+	return out[:]                      // valid until frame_reset or frame_destroy
+}
+
+main :: proc() {
+	f: Frame
+	if !frame_init(&amp;f) {
+		fmt.eprintln(&quot;frame_init failed&quot;)
+		return
+	}
+	defer frame_destroy(&amp;f)
+
+	data := []u8{&#x27;a&#x27;, &#x27;\r&#x27;, &#x27;b&#x27;, &#x27;\n&#x27;}
+	for i in 0 ..&lt; 3 {
+		clean := strip_cr(&amp;f, data)
+		fmt.printf(&quot;pass %d: %s\n&quot;, i, string(clean))
+		frame_reset(&amp;f)               // one reset per iteration, not per allocation
+	}
+}</code></pre>
+<p>The rules that keep this honest:</p>
+<ul><li><strong>A dynamic array does not remember its allocator.</strong> <code>delete(arr)</code> frees through <code>context.allocator</code>, so an array grown from an arena and deleted with the default allocator trips <code>Bad free of pointer</code>. Either do not delete arena memory (reset the arena) or delete inside a scope where <code>context.allocator</code> is the same allocator. Maps <em>do</em> store their allocator, which is why the same mistake on a map is silent and on a slice is loud.</li><li><strong><code>delete</code> is not a destructor.</strong> For a container of pointers or strings you own, free the elements first; <code>delete(m)</code> frees the table, not the values behind it.</li><li><strong>Threads do not share an arena safely.</strong> Odin&#x27;s default heap allocator wraps <code>malloc</code> and is thread-safe; <code>virtual.Arena</code> is not, and neither is a <code>mem.Dynamic_Pool</code>. Give each worker its own arena, or serialise allocation behind a mutex.</li><li><strong><code>-default-to-nil-allocator</code></strong> compiles so that an unpassed allocator traps instead of silently using the heap. It is how you find the one procedure that forgot to thread its allocator through — expect a wave of panics on the first build, then fix the signatures.</li><li><strong><code>mem.scratch_allocator</code></strong> is the fixed-size alternative when you want an arena with a compile-time ceiling: init once with a byte count, take <code>mem.scratch_allocator(&amp;s)</code> per frame, and a frame that needs more than the budget fails at allocation rather than at 3 a.m.</li></ul>
+<p>Leak hunting uses the tracking allocator in <code>core:mem</code>, which records every live allocation with its call site and catches frees that never matched:</p>
+<pre><code>package main
+
+import &quot;core:fmt&quot;
+import &quot;core:mem&quot;
+
+run :: proc() {
+	// deliberately leaky: a map that is never deleted
+	m := make(map[string]int)
+	m[&quot;leaked&quot;] = 1
+}
+
+main :: proc() {
+	track: mem.Tracking_Allocator
+	mem.tracking_allocator_init(&amp;track, context.allocator)
+	defer mem.tracking_allocator_destroy(&amp;track)
+	context.allocator = mem.tracking_allocator(&amp;track)
+
+	run()
+
+	if len(track.allocation_map) &gt; 0 {
+		fmt.eprintf(&quot;=== %v allocations not freed ===\n&quot;, len(track.allocation_map))
+		for _, entry in track.allocation_map {
+			fmt.eprintf(&quot;- %v bytes @ %v\n&quot;, entry.size, entry.location)
+		}
+	}
+	for entry in track.bad_free_array {
+		fmt.eprintf(&quot;bad free @ %v\n&quot;, entry.location)
+	}
+}</code></pre>
+<p>That is the first thing to add to a failing long-running program: the report names the file and line that allocated, which is usually the whole diagnosis. Run it on a <code>-debug</code> build and read it top to bottom before reaching for a heap profiler.</p>
 <h2 id="c-interop-and-the-foreign-system">C interop and the foreign system</h2>
 <p>This is Odin&#x27;s real draw, and it is nearly free: no bindgen for simple cases, no marshalling layer, no <code>unsafe</code> block — the language is already as unsafe as C, so interop is a declaration rather than a permission.</p>
 <pre><code>package main
@@ -177,6 +266,53 @@ main :: proc() {
 <p>The traps, in order of how often they bite:</p>
 <ol><li><strong><code>cstring(s)</code> on a non-terminated slice.</strong> A string literal is NUL-terminated by the compiler, but <code>s[3:9]</code> is not, and C reads past the end. Always <code>strings.clone_to_cstring</code> for anything derived.</li><li><strong>Lifetime of a <code>cstring</code> handed to C.</strong> If C stores the pointer and you passed an arena allocation, the frame reset leaves a dangling pointer. Document ownership on every wrapper.</li><li><strong>Struct layout drift.</strong> A header with <code>#pragma pack</code> or bitfields must be mirrored with <code>#packed</code> and explicit padding. Assert <code>size_of</code> and <code>offset_of</code> in a test — the cheapest test in the codebase, and it catches every upstream header change.</li><li><strong>Integer width at the boundary.</strong> C&#x27;s <code>int</code> is <code>i32</code>; <code>long</code> is <code>i64</code> on LP64 and <code>i32</code> on Windows LLP64. Use <code>uintptr</code> for <code>size_t</code>, and never map a Windows <code>BOOL</code> to a one-byte <code>bool</code>.</li></ol>
 <p>The <code>vendor:</code> collection means you usually do not write bindings yourself — pre-translated headers for the big graphics and windowing libraries are built from source with your program, so there is no DLL hunt at runtime. There is no <code>odin</code> bindgen; past a few dozen functions, use an existing binding rather than hand-translating a header.</p>
+<h2 id="concurrency-threads-sync-and-the-context-value">Concurrency: threads, sync, and the context value</h2>
+<p>Concurrency is OS threads and nothing else. <code>core:thread</code> creates and joins them; <code>core:sync</code> supplies the primitives; <code>core:sync/atomic</code> (or the <code>atomic_*</code> procedures in <code>core:sync</code>) gives you lock-free counters. There is no scheduler, no green thread, no channel type and no <code>async</code>.</p>
+<pre><code>package main
+
+import &quot;core:fmt&quot;
+import &quot;core:sync&quot;
+import &quot;core:thread&quot;
+
+Job :: struct {
+	mu:    sync.Mutex,
+	total: i64,
+	done:  i32,
+}
+
+worker :: proc(t: ^thread.Thread) {
+	job := cast(^Job)t.data       // the user pointer handed over at creation
+	partial: i64
+	for i in 0 ..&lt; 100_000 {
+		partial += i64(i)         // local accumulation: no lock in the loop
+	}
+	sync.mutex_lock(&amp;job.mu)
+	job.total += partial
+	sync.mutex_unlock(&amp;job.mu)
+	sync.atomic_add(&amp;job.done, 1)
+}
+
+main :: proc() {
+	job: Job
+	threads: [4]^thread.Thread
+	for i in 0 ..&lt; len(threads) {
+		threads[i] = thread.create(worker)
+		if threads[i] == nil {
+			fmt.eprintln(&quot;thread.create failed&quot;)
+			return
+		}
+		threads[i].data = &amp;job
+		thread.start(threads[i])
+	}
+	for t in threads {
+		thread.join(t)
+		thread.destroy(t)
+	}
+	fmt.printf(&quot;total=%v done=%v\n&quot;, job.total, sync.atomic_load(&amp;job.done))
+}</code></pre>
+<p>What matters in review:</p>
+<ul><li><strong><code>context</code> is copied into the thread at creation, not shared.</strong> A worker sees the parent&#x27;s <code>context.allocator</code>, <code>context.logger</code> and <code>context.user_ptr</code> <em>by value</em> at spawn time. Changing <code>context.allocator</code> in <code>main</code> afterwards does not reach a running worker, and a worker that sets its own allocator does not affect the parent. Set the context you want inside the thread entry, not after <code>thread.create</code>.</li><li><strong><code>context.user_ptr</code> is the idiomatic way to pass per-thread state.</strong> It is a <code>rawptr</code> slot in the context meant exactly for this; a global with a mutex is the alternative and is worse.</li><li><strong><code>sync.Mutex</code> is not reentrant.</strong> Locking twice in one call chain deadlocks with no diagnostic. Keep the locked region small, and never call out to user code while holding one.</li><li><strong>Atomics are for counters and flags, not for publishing structs.</strong> <code>sync.atomic_add</code>, <code>atomic_load</code>, <code>atomic_store</code> and <code>atomic_compare_exchange_strong</code> on an aligned integer are fine; anything more needs a mutex, because Odin makes no promises about reordering that you can lean on casually.</li><li><strong><code>thread.Pool</code> exists in <code>core:thread</code></strong> for the &quot;many small tasks&quot; case, and its API has changed across snapshots — read the package source in your pinned snapshot rather than copying a blog post.</li><li><strong>No race detector in the default build.</strong> <code>-sanitize:thread</code> builds with ThreadSanitizer on targets where the runtime supports it (check the release notes for your snapshot and OS); without it, a data race is a heisenbug you reproduce by adding prints.</li><li><strong><code>-thread-count:N</code></strong> sizes the runtime&#x27;s default thread pool; it does not limit your own <code>thread.create</code> calls, so a program that spawns 200 workers still spawns 200 OS threads.</li></ul>
+<p>The pattern that scales badly and is easy to write: one mutex around the whole job, taken per item. Two changes fix it — accumulate into a local and take the lock once per batch (as above), or shard the state (<code>[N]struct{ mu: sync.Mutex; ... }</code> indexed by <code>hash % N</code>) so contention drops with the shard count. A worker pool with a bounded queue beats &quot;spawn a thread per request&quot; every time, because thread creation in Odin costs a real OS thread, a stack and a <code>context</code> copy.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
 <ul><li>An allocator is a parameter, not a global. Pass it explicitly through every procedure that allocates and document who frees the result; <code>context.allocator</code> is a convenient default, not a design.</li><li><code>defer</code> is scoped to the enclosing <em>block</em>, so inside a loop body it runs at the end of each iteration — the opposite of Go&#x27;s function-scoped <code>defer</code>. For one cleanup at the end of a loop, put the body in its own procedure.</li><li>Every type has a zero value, so an &quot;empty&quot; struct is indistinguishable from a real one. When absence matters, return <code>(value, ok)</code> or use <code>Maybe(T)</code> rather than a sentinel.</li><li>Errors are the last return value: <code>x := f() or_return</code> propagates, <code>x := m[k] or_else 0</code> supplies a default, <code>#optional_ok</code> lets callers ignore a trailing <code>bool</code>. Use these instead of nested <code>if err != nil</code>.</li><li><code>when</code> is compile time and requires a constant condition; <code>#config(NAME, default)</code> reads <code>-define:NAME=...</code>. For whole files, prefer the filename suffix.</li><li>Slices are the default sequence type: <code>[]T</code> for a view, <code>[dynamic]T</code> only when you append, <code>[N]T</code> when the size is known. <code>append</code> may reallocate and invalidate every slice you took earlier.</li><li>Odin never converts numbers implicitly. Say what you mean with <code>f64(i)</code> or <code>i32(x)</code>, and use <code>distinct</code> for units and IDs so the compiler stops you mixing milliseconds with bytes.</li><li><code>for x in slice</code> copies each element; use <code>for &amp;x in slice</code> to mutate, and pass large structs as <code>^T</code>.</li><li>There is no string concatenation operator. Build strings with <code>fmt.tprintf</code> (allocating from <code>context.temp_allocator</code>) or <code>strings.join</code>, then free the arena at the end of the frame.</li><li><code>#partial switch</code> lets a <code>switch</code> over an enum omit cases — not the same as a <code>case:</code> catch-all: with <code>#partial</code>, an enum that gained a member upstream falls through to nothing instead of erroring.</li></ul>
 <h2 id="common-tasks-with-code">Common tasks, with code</h2>
@@ -249,7 +385,69 @@ config_destroy :: proc(cfg: ^Config, allocator := context.allocator) {
 	cfg.values = nil
 }</code></pre>
 <p>What that example does on purpose: <code>delete</code> on a map frees the table but not the strings in it, so every cloned key and value needs its own <code>delete</code>. A <code>map[string]string</code> filled from borrowed slices is the most common dangling-pointer bug in an Odin program, because it looks exactly like the code above minus the <code>strings.clone</code> calls.</p>
-<p>Sorting without operator overloading passes the comparison in: <code>slice.sort_by(people, proc(a, b: Person) -&gt; bool { return a.name &lt; b.name })</code>. Since sorting became stable in <code>dev-2026-12</code>, that predicate must be a strict weak order; a <code>&lt;=</code> comparator now yields an inconsistent result rather than a benign one. [cite:6336696e]</p>
+<p>Sorting without operator overloading passes the comparison in: <code>slice.sort_by(people, proc(a, b: Person) -&gt; bool { return a.name &lt; b.name })</code>. Since sorting became stable in <code>dev-2026-12</code>, that predicate must be a strict weak order; a <code>&lt;=</code> comparator now yields an inconsistent result rather than a benign one.</p>
+<h2 id="compile-time-programming-and-directives">Compile-time programming and directives</h2>
+<p><code>when</code> is compile-time <code>if</code>; its condition must be constant. <code>#config(NAME, default)</code> reads a <code>-define:NAME=VALUE</code> from the command line and, in <code>dev-2026-12</code>, parses the value according to the type of the default — so <code>#config(THREADS, 4)</code> yields an <code>int</code> and <code>-define:THREADS=lots</code> is a compile error rather than a silent string.</p>
+<pre><code>package main
+
+import &quot;core:fmt&quot;
+
+DEBUG      :: #config(DEBUG, false)
+THREADS    :: #config(THREADS, 4)
+LOG_LEVEL  :: #config(LOG_LEVEL, &quot;warn&quot;)
+
+#assert(THREADS &gt; 0, &quot;THREADS must be positive&quot;)
+#assert(size_of(int) == 8, &quot;this program assumes a 64-bit target&quot;)
+
+log :: proc(args: ..any) {
+	when DEBUG {
+		fmt.println(..args)          // the whole body vanishes in a release build
+	}
+}
+
+main :: proc() {
+	when ODIN_OS == .Windows {
+		fmt.println(&quot;target: windows&quot;)
+	} else when ODIN_OS == .Linux {
+		fmt.println(&quot;target: linux&quot;)
+	}
+
+	when ODIN_ARCH == .amd64 {
+		fmt.println(&quot;arch: amd64&quot;)
+	}
+
+	loc := #caller_location
+	fmt.println(loc.file_path, loc.line, loc.column)
+
+	if #exists(&quot;assets/config.toml&quot;) {     // resolved at compile time, not at run time
+		fmt.println(&quot;config present in the source tree&quot;)
+	}
+
+	fmt.println(&quot;threads:&quot;, THREADS, &quot;level:&quot;, LOG_LEVEL)
+	log(&quot;debug only:&quot;, 42)
+}</code></pre>
+<p>The directives worth knowing, because they replace whole categories of runtime code:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Directive</th><th>What it does</th></tr></thead><tbody><tr><td><code>#config(NAME, default)</code></td><td>Reads <code>-define:NAME=VALUE</code>; typed by the default&#x27;s type</td></tr><tr><td><code>#assert(cond, msg)</code></td><td>Compile-time assertion; fails the build, costs nothing at run time</td></tr><tr><td><code>#exists(path)</code></td><td>True if a file exists relative to the source file, at compile time</td></tr><tr><td><code>#load(path)</code></td><td>Embeds a file&#x27;s bytes as a <code>[]u8</code> constant; <code>#load_hash</code> gives a hash</td></tr><tr><td><code>#caller_location</code></td><td><code>runtime.Source_Code_Location</code> with <code>file_path</code>, <code>line</code>, <code>column</code>, <code>procedure</code></td></tr><tr><td><code>#procedure</code></td><td>The current procedure&#x27;s value, for self-reference without naming it</td></tr><tr><td><code>#defined(name)</code></td><td>True if a define exists, without a default</td></tr><tr><td><code>#force_inline</code> / <code>#force_no_inline</code></td><td>Per-procedure inlining control, overriding the optimiser</td></tr><tr><td><code>#no_bounds_check</code> / <code>#bounds_check</code></td><td>Scoped bounds-check control on a block or loop</td></tr><tr><td><code>#partial</code></td><td>Lets a <code>switch</code> over an enum omit cases, or a struct literal omit fields</td></tr><tr><td><code>#soa[]T</code> / <code>#simd[N]T</code></td><td>Struct-of-arrays layout and explicit vector types</td></tr></tbody></table></div>
+<p>Generics are the other compile-time axis, and they are deliberately plain: <code>$T</code> in a parameter position declares a type parameter, <code>$N: int</code> a constant parameter, <code>$T: typeid</code> an explicit one, and a <code>where</code> clause is the only constraint language there is.</p>
+<pre><code>sum :: proc(xs: []$T) -&gt; T where T == int || T == i64 || T == f32 || T == f64 {
+	total: T
+	for x in xs { total += x }
+	return total
+}
+
+fixed_array :: proc($N: int, value: u8) -&gt; [N]u8 {
+	out: [N]u8
+	for i in 0 ..&lt; N { out[i] = value }
+	return out
+}
+
+main :: proc() {
+	fmt.println(sum([]int{1, 2, 3}))          // 6
+	fmt.println(sum([]f32{1.5, 2.5}))        // 4
+	fmt.println(len(fixed_array(8, &#x27;x&#x27;)))    // 8, size known at compile time
+}</code></pre>
+<p>Two consequences follow from having no traits and no operator overloading. A generic body can only use operations the builtin types already have, so &quot;write a generic that works with any addable type&quot; is not expressible — write it for the numeric builtins, or take a procedure parameter (<code>op: proc(a, b: T) -&gt; T</code>) and let the caller supply the operation. And instantiating a generic per type means per-type code size: a generic over twelve struct types is twelve copies of the body, which matters in a program that ships as a 2 MB binary.</p>
+<p><code>-show-timings</code> plus <code>#assert</code> misuse is where compile time goes. An <code>#assert</code> whose condition calls a procedure is a compile error, not a slow build, but a generic instantiated in a hot header-like package with hundreds of types is a measurable cost — flatten it with a procedure parameter when the profile of the build matters.</p>
 <h2 id="testing-and-ci">Testing and CI</h2>
 <p>Tests are ordinary procedures marked <code>@(test)</code> at file scope, taking exactly one <code>^testing.T</code>, conventionally in <code>*_test.odin</code> within the package.</p>
 <pre><code>package math
@@ -293,18 +491,32 @@ odin build . -build-mode:llvm-ir -out:build/app.ll     # read the generated IR</
 <p>Wins, in order:</p>
 <ol><li>One arena per frame instead of per-item allocation: a <code>virtual.Arena</code>, or <code>context.temp_allocator</code> reset with <code>free_all</code> once per iteration.</li><li>Remove <code>fmt</code> from the hot path: format into a reused buffer, or log at a coarser granularity.</li><li>Pass <code>^T</code> instead of copying large structs, and use <code>for &amp;x in slice</code> when iterating to mutate.</li><li>Build with <code>-o:speed</code> for release (the default is <code>-o:minimal</code>), and <code>-microarch:native</code> only where you control the machine.</li><li>Reserve capacity up front (<code>make([dynamic]T, 0, n)</code>, <code>reserve</code>) so <code>append</code> stops reallocating and invalidating slices.</li><li><code>#no_bounds_check</code> on the one loop where you have proven <code>0 &lt;= i &lt; len</code>, keeping the check everywhere else.</li></ol>
 <p>The optimisation reliably wasted: disabling bounds checks and asserts program-wide (<code>-no-bounds-check -disable-assert</code>) when the profile says the time is in allocator calls and <code>fmt.tprintf</code>. Those flags buy a few percent and cost the diagnostics that would have found the real cost.</p>
+<h2 id="ecosystem-and-libraries">Ecosystem and libraries</h2>
+<p>The standard library is <code>core:</code>, and it is broad enough that a normal program imports four or five packages and vendors nothing. What is actually in there, because guessing wastes an afternoon:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Package</th><th>What it gives you</th></tr></thead><tbody><tr><td><code>core:fmt</code></td><td><code>println</code>, <code>printf</code>, <code>tprintf</code>, <code>aprintf</code>, <code>sbprintf</code> — the allocating variants are the ones that bite in loops</td></tr><tr><td><code>core:strings</code></td><td><code>builder</code>, <code>split</code>, <code>join</code>, <code>has_prefix</code>, <code>clone</code>, <code>clone_to_cstring</code>, <code>split_lines_iterator</code></td></tr><tr><td><code>core:slice</code></td><td><code>sort_by_cmp</code>, <code>reverse</code>, <code>contains</code>, <code>clone</code>, <code>linear_search</code></td></tr><tr><td><code>core:sort</code></td><td><code>sort</code>, <code>stable_sort</code>, <code>insertion_sort</code> — comparators must be strict weak orders in <code>dev-2026-12</code></td></tr><tr><td><code>core:mem</code> and <code>core:mem/virtual</code></td><td>Tracking and scratch allocators, arenas, dynamic pools</td></tr><tr><td><code>core:os</code></td><td><code>read_entire_file</code>, <code>write_entire_file</code>, <code>args</code>, <code>exit</code>, <code>stat</code>, <code>get_env</code>, directory walking</td></tr><tr><td><code>core:encoding/json</code></td><td><code>unmarshal</code> into a struct with <code>json:&quot;name&quot;</code> tags, <code>marshal</code>, <code>Value</code> for dynamic shapes</td></tr><tr><td><code>core:net</code></td><td>TCP and UDP sockets (<code>net.dial_tcp</code>, <code>net.listen_tcp</code>), address parsing; no HTTP server</td></tr><tr><td><code>core:crypto</code></td><td>Hashing and primitives (<code>sha2</code>, <code>blake2b</code>, <code>chacha20</code>, <code>ed25519</code>); read the package before rolling your own</td></tr><tr><td><code>core:time</code></td><td><code>tick_now</code>, <code>tick_since</code>, <code>time.Time</code>, <code>Duration</code>, monotonic versus wall clock</td></tr><tr><td><code>core:sync</code>, <code>core:thread</code></td><td>Mutexes, condition variables, atomics; thread creation and join</td></tr><tr><td><code>core:testing</code></td><td>The <code>@(test)</code> harness and its <code>expect*</code> helpers</td></tr><tr><td><code>core:container</code></td><td><code>queue</code>, <code>priority_queue</code>, <code>small_array</code>, intrusive lists — the containers the language does not put in the prelude</td></tr><tr><td><code>core:reflect</code></td><td><code>type_info_of</code> and field tag access; the basis of custom serialisers</td></tr><tr><td><code>core:log</code></td><td>Levelled, structured logging with a <code>Logger</code> value carried in <code>context.logger</code></td></tr></tbody></table></div>
+<p><code>vendor:</code> is the other half, and it is the reason graphics work in Odin needs no binding generator: C and C++ source for raylib, SDL2 and SDL3, GLFW, Vulkan, OpenGL, DirectX, stb, box2d, cgltf, miniaudio and Tracy is vendored in the compiler repository and compiled with your program. There is no DLL to find at run time, no ABI to mismatch, and no separate install step — the cost is that the first build of a program importing <code>vendor:vulkan</code> compiles a lot of C.</p>
+<p>Beyond the tree, the ecosystem is small and source-first: <code>ols</code> (the language server, which also ships <code>odinfmt</code>), editor plugins built on it, and a long tail of single-author libraries that you read before you use. There is no registry, so &quot;is this library maintained&quot; is answered by looking at the last commit, not at a download count. Two habits follow: pin dependencies as submodules or vendored copies with a recorded commit hash, and prefer the standard library over a third-party package for anything you would otherwise import blind.</p>
+<p>Profiling and inspection tooling is thinner than in older ecosystems, and the parts that exist are worth knowing: <code>core:prof/spall</code> writes a trace that Perfetto opens (check the package in your snapshot for the current entry point), <code>vendor:tracy</code> gives frame-level timelines when you already use Tracy, and <code>odin doc .</code> prints the API of a package as Markdown — which is the fastest way to read a vendored library you have never seen.</p>
 <h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
 <p>&quot;Scale&quot; means something different here than in a language with a decade of tooling. What actually bites on a large Odin codebase:</p>
-<ul><li><strong>No dependency versioning and no build cache.</strong> Two vendor trees, two versions of the same C library, one link error, and the fix is a manual merge rather than a resolver. Every build is a full rebuild, so the edit-compile loop is linear in project size and projects stay under roughly 150k lines; above that, split into separate programs or <code>-build-mode:shared</code> libraries.</li><li><strong><code>@(private)</code> is opt-out.</strong> Every package&#x27;s surface grows unless someone prunes it, and nothing warns about a name no importer uses. API rot is invisible until it breaks a build.</li><li><strong>Error plumbing has no choke point.</strong> <code>or_return</code> makes failure cheap to write but not free to read: a thirty-line function with nine <code>or_return</code>s has nine failure paths and nowhere to log them. Wrap at the package boundary.</li><li><strong>Pre-1.0 churn.</strong> A <code>BREAKING Changes</code> entry per month is normal. A codebase that neither pins a snapshot nor tests against the next one discovers a rename at the worst possible moment. [cite:6336696e]</li></ul>
+<ul><li><strong>No dependency versioning and no build cache.</strong> Two vendor trees, two versions of the same C library, one link error, and the fix is a manual merge rather than a resolver. Every build is a full rebuild, so the edit-compile loop is linear in project size and projects stay under roughly 150k lines; above that, split into separate programs or <code>-build-mode:shared</code> libraries.</li><li><strong><code>@(private)</code> is opt-out.</strong> Every package&#x27;s surface grows unless someone prunes it, and nothing warns about a name no importer uses. API rot is invisible until it breaks a build.</li><li><strong>Error plumbing has no choke point.</strong> <code>or_return</code> makes failure cheap to write but not free to read: a thirty-line function with nine <code>or_return</code>s has nine failure paths and nowhere to log them. Wrap at the package boundary.</li><li><strong>Pre-1.0 churn.</strong> A <code>BREAKING Changes</code> entry per month is normal. A codebase that neither pins a snapshot nor tests against the next one discovers a rename at the worst possible moment.</li></ul>
 <p>None of these argue against the language, but they are why a large Odin codebase needs more <code>CODEOWNERS</code> and CI discipline than its size suggests.</p>
 <h2 id="security">Security</h2>
 <ul><li><code>-no-bounds-check</code> or a stray <code>#no_bounds_check</code> on parsing code. An attacker-supplied length becomes an out-of-bounds read of adjacent heap, the classic Odin-origin memory bug. Keep the check on any index derived from input, and scope the attribute to loops with a proven range — one inside a loop over a wire-supplied length survives review because the reviewer assumes someone proved it.</li><li>Unchecked integer arithmetic in size calculations. Odin does not check overflow, so <code>width * height * 4</code> can wrap small, pass an allocation, then copy far more. Validate each factor against <code>max(int) / other</code> before multiplying.</li><li><code>transmute</code> and pointer casts between unrelated types. <code>transmute</code> reinterprets bits with no check at all, so a wrong cast turns a length into a pointer. Use <code>cast</code> for numeric conversion and reserve <code>transmute</code> for guaranteed layouts, commented.</li><li><code>assert</code> used as input validation: <code>-disable-assert</code> compiles every <code>assert</code> out, so a check guarding a buffer is absent in release. Validate with an <code>if</code> returning an error.</li><li>Unbounded reads and allocations from untrusted sizes (<code>os.read_entire_file</code>, <code>make([]u8, n)</code> with <code>n</code> from a header). Cap the size, stream rather than slurp, return an error rather than panicking.</li><li>A <code>string</code> pointing into <code>context.temp_allocator</code> that leaves its frame and reaches a socket sends whatever the arena holds — zeros, or another request&#x27;s data if it was reused. Treat any <code>string</code> crossing a boundary as needing an explicit allocator.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p>Odin&#x27;s style is enforced by tooling more than by argument, so the useful conventions are the ones a build can check.</p>
+<ul><li><strong>Tabs for indentation, spaces for alignment.</strong> <code>odinfmt</code> writes tabs; <code>-vet-tabs</code> fails a build that contains a space-indented block. Mixed indentation in a diff is the most common review comment on a first contribution.</li><li><strong>Braces on the same line</strong>, one true brace style, no semicolons. <code>-vet-style</code> rejects the C habits: <code>if (x) {</code> with redundant parentheses, a space before the call&#x27;s parenthesis, <code>x ++</code> written with a space.</li><li><strong>Naming.</strong> Procedures, variables and package names are <code>snake_case</code> (<code>read_entire_file</code>, <code>frame_reset</code>); types, constants and enum members are <code>Ada_Case</code> (<code>Vector3</code>, <code>MAX_CONNECTIONS</code>, <code>.Permission_Denied</code>). Enum <em>type</em> names are <code>Ada_Case</code> too, and the convention of a trailing <code>_Error</code> on error enums (<code>Config_Error</code>) is what makes <code>(value, Error)</code> signatures readable at the call site.</li><li><strong>File layout, top to bottom:</strong> <code>package</code>, imports, constants, types, procedures, <code>main</code> last. A reader who knows the convention finds <code>main</code> without searching, and a diff that adds a type at the bottom is visibly wrong.</li><li><strong>Imports are explicit and unaliased</strong> unless two packages collide; then alias at the import (<code>import str &quot;core:strings&quot;</code>), never shadow a package name with a variable.</li><li><strong><code>@(private)</code> by default in a new package.</strong> Everything at file scope is public unless marked, so a package that does not prune its surface grows one accidentally. <code>@(private=&quot;file&quot;)</code> for helpers that must not even be visible inside the package.</li><li><strong>Doc comments are <code>//</code> immediately above the declaration</strong>, starting with the identifier&#x27;s name; <code>odin doc</code> renders them, which makes a missing comment visible in generated documentation.</li><li><strong>No <code>using</code> statements</strong> (<code>-vet-using-stmt</code> exists for a reason): <code>using</code> splats fields into the enclosing scope and makes it impossible to tell where a name came from.</li><li><strong><code>or_return</code> over nested <code>if</code>.</strong> A function with five failure paths reads as five lines, not fifteen; the caller sees <code>(value, Error)</code> and handles it once.</li><li><strong><code>defer</code> on the line after acquisition</strong>, always, and never inside a loop body unless you mean &quot;at the end of each iteration&quot; — that is what block scoping means here.</li></ul>
+<p>A file that passes <code>odin check . -vet -vet-style -vet-shadowing -vet-unused -warnings-as-errors</code> and <code>odinfmt</code> unchanged is, in practice, stylistically done. That is the whole policy, and it is worth wiring into CI on the first commit rather than retrofitting after ten thousand lines:</p>
+<pre><code>odin check . -vet -vet-style -vet-shadowing -vet-unused -warnings-as-errors
+odinfmt -w src/ &amp;&amp; git diff --exit-code -- src/</code></pre>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every allocation has a matching free with the same allocator, and the owner is obvious from the signature.</li><li>No <code>context.temp_allocator</code> value escapes the frame that created it; arenas reset where the loop iterates.</li><li>No slice is held across an <code>append</code> to the same container.</li><li>Every map with string keys either clones its keys or provably outlives the buffer they point into.</li><li><code>defer</code> sits immediately after acquisition and its scope is the block you meant.</li><li>Large structs are passed as <code>^T</code>; loops that mutate use <code>for &amp;x in ...</code>.</li><li>Sizes and indices derived from input are checked, and multiplications are guarded against overflow.</li><li>Every <code>(value, ok)</code> / <code>(value, Error)</code> result is consumed — <code>or_return</code>, <code>or_else</code>, or an explicit branch.</li><li><code>odin check . -vet -vet-style -vet-shadowing -warnings-as-errors</code> is clean in CI.</li><li>Tests are <code>@(test)</code> procedures at file scope taking <code>^testing.T</code>, and pass with <code>-all-packages</code> where needed.</li><li>No new <code>-no-bounds-check</code>, <code>#no_bounds_check</code> or <code>-disable-assert</code> without a comment proving the range or the invariant.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://odin-lang.org/docs/">Odin documentation</a></li><li><a href="https://odin-lang.org/docs/overview/">Odin language overview</a></li><li><a href="https://odin-lang.org/docs/faq/">Odin FAQ</a></li><li><a href="https://github.com/odin-lang/Odin/releases">Odin release notes and monthly snapshots</a></li></ul>
-<p>Checked December 2026 against the <code>dev-2026-12</code> snapshot notes; the monthly cadence and pre-1.0 status both still hold at that date. If you are reading this several snapshots later, re-read <code>BREAKING Changes</code> before trusting any core-library signature above — that list is the only reliable changelog the project publishes.</p></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#the-package-system-and-collections">The package system and collections</a><a href="#toolchain">Toolchain</a><a href="#c-interop-and-the-foreign-system">C interop and the foreign system</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+<p>Checked December 2026 against the <code>dev-2026-12</code> snapshot notes; the monthly cadence and pre-1.0 status both still hold at that date.</p>
+<p><code>odin version</code> prints the snapshot name and, for a build from source, the commit it was cut from — quote that string in any bug report, because a bug that reproduces on one snapshot and not the next is the normal state of a pre-1.0 language. Record the snapshot you build against (<code>odin version</code> prints it) in the repository and in the CI log, and re-read <code>BREAKING Changes</code> for every snapshot you skip — the release page is the only changelog the project publishes, and it is written for people who read it before upgrading rather than after.</p>
+<p>If you are reading this several snapshots later, re-read <code>BREAKING Changes</code> before trusting any core-library signature above — that list is the only reliable changelog the project publishes.</p></div>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#the-package-system-and-collections">The package system and collections</a><a href="#toolchain">Toolchain</a><a href="#memory-allocators-and-arenas">Memory, allocators and arenas</a><a href="#c-interop-and-the-foreign-system">C interop and the foreign system</a><a href="#concurrency-threads-sync-and-the-context-value">Concurrency: threads, sync, and the context value</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#compile-time-programming-and-directives">Compile-time programming and directives</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#style-and-conventions">Style and conventions</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="ocaml.html">← OCaml</a><a class="next" href="pascal-delphi.html">Pascal / Delphi →</a></nav></section>
 </main>

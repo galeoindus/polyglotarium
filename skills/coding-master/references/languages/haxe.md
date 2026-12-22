@@ -120,9 +120,55 @@ Choosing a target is a build-and-runtime decision, not a syntax decision, and th
 
 `--dce` and `-D analyzer-optimize` change what exists: `--dce full` removes everything unreachable from the entry point, which is why reflection-driven code needs `@:keep`.
 
+## Null safety, in depth
+
+`Null<T>` is the only nullable type in Haxe, and it means different things on different targets — which is why null bugs sit at the top of this file's defect table.
+
+On a static target (`cpp`, `hl`, `jvm`, `neko`), `Int` is a machine integer and cannot be `null`; `Null<Int>` is a *different type*, represented as a boxed value. Three consequences follow:
+
+- Assigning `null` to a plain `Int` is a compile error rather than a runtime surprise. That is the check you want, and it is the reason to annotate.
+- `Null<Int>` costs an allocation and an indirection. In a hot loop, a `Null<Int>` field is a boxed object per value; a sentinel (`-1`) or a sibling `hasValue:Bool` is cheaper.
+- `x == null` on a `Null<Int>` is a real comparison. On JS it is `x === null`, and `undefined` is a different thing again.
+
+On a dynamic target (`js`, `php`, `python`, `lua`) every type is nullable at runtime and `Null<T>` is documentation. `null` and `undefined` are distinct on JS; Haxe's `==` maps to loose `==` in the output, so `x == null` is true for `undefined` too — but a value that came out of `JSON.parse` may be `undefined` where your Haxe code expects `null`, and a `switch` over it will not match any case.
+
+The compiler can check this for you, per module:
+
+```haxe
+@:nullSafety(Strict)
+class Cart {
+    var items:Array<Item> = [];
+    var coupon:Null<Coupon> = null;
+
+    public function discount():Float {
+        // compile error: Null safety: Cannot access field of a nullable value
+        // return coupon.percent;
+
+        var c = coupon;                 // a local, so the check narrows once
+        if (c == null) return 0.0;
+        return c.percent;
+    }
+}
+```
+
+`@:nullSafety(Strict)` also flags a `Null<T>` passed where `T` is expected, a nullable array indexed without a guard, and a field read after a `catch` that could have left it null. `@:nullSafety(Loose)` checks assignments and calls only. The global switch is `-D nullSafety`; the per-module metadata is the version that survives review, because it documents which modules are actually checked.
+
+What null safety does not cover: externs, `Dynamic`, `untyped`, reflection (`Reflect.field` returns `Dynamic`), and anything crossing an FFI boundary. That is not a gap in the checker, it is the boundary — validate there and hand a typed value inward.
+
+The four patterns that keep null out of the core of a program:
+
+| Situation | Wrong | Right |
+|---|---|---|
+| Optional field in a typedef | `var port:Int;` | `var ?port:Int;` — absent, not null |
+| Lookup that may miss | `map.get(k)` used directly | `if (map.exists(k)) use(map.get(k))` |
+| Parse that may fail | `try Json.parse(s) catch (e:Dynamic) null` | a two-case enum, or a validated typedef |
+| Array element that may not exist | `arr[i]` with an unchecked index | a length check, then a non-null local |
+
+`haxe.ds.Option<T>` exists in the standard library (`Some(v)` / `None`) and is rarely used; most codebases either guard `Null<T>` at the boundary or define their own two-case enum. Both are fine. What is not fine is a `Null<T>` that reaches a hundred call sites with no single place deciding what absence means.
+
 ## Project structure
 
-```
+```text
 project/
 ├── build-js.hxml             # one hxml per target: -cp, -main, target output, -D defines
 ├── build-hl.hxml             # a second target is a second file, never one file with both
@@ -195,7 +241,7 @@ haxelib run checkstyle -s src
 
 An `.hxml` is one argument per line with `#` comments, which is why it survives code review better than a shell script:
 
-```
+```hxml
 # build-hl.hxml
 -cp src
 -main Main
@@ -375,6 +421,71 @@ haxe -cp src -cp test -lib utest -main TestMain -hl bin/test.hl && hl bin/test.h
 
 CI should run at least one static target and one dynamic target, because that pair is what catches the null, integer-width and string-encoding differences the type checker cannot see. Pin the compiler version in CI explicitly (`haxe 4.3.7`, not "latest"), pin every `haxelib install` with a version, and cache `~/.haxelib` keyed on the pinned list — an unpinned haxelib set is the most common cause of a build that passes locally and fails on a fresh machine.
 
+## Shipping: builds, assets and release artefacts
+
+A release build is a different compilation from a development one, and not only in flags: `--dce full` and `-D analyzer-optimize` change which code exists at all, so a bug that appears only in release is almost always a bug about reachability.
+
+```hxml
+# release-js.hxml
+-cp src
+-main Main
+-js bin/release/main.js
+-D analyzer-optimize
+--dce full
+-D js-es=6
+-D no-traces
+--macro keep('app.model')          # the save system loads these by name
+```
+
+The flags, and what each one costs:
+
+| Flag | Effect | Risk |
+|---|---|---|
+| `-D analyzer-optimize` | constant folding, inlining, dead-branch removal across modules | none worth worrying about |
+| `--dce full` | drops everything unreachable from `-main` | reflection, serialisation, string-named classes |
+| `-D no-traces` | compiles `trace` calls to nothing | losing your only log in a field build |
+| `-D source-map` | emits `.map` beside the JS | ships your sources; staging only |
+| `-debug` | keeps positions and null checks | slower, larger |
+| `-D js-es=6` | ES2015 output (classes, `let`) | old browsers; check your target matrix |
+| `--no-output` | type-check without emitting | — |
+
+Per target, packaging is a different problem:
+
+- **HashLink.** The `.hl` file needs the `hl` runtime on the machine, or shipped beside it. Native libraries bound with `@:hlNative` need their `.hdll` in the same directory as the bytecode, and a missing one fails at startup with a load error, not a compile error. `hl bin/main.hl` is the smoke test.
+- **C++.** `bin/cpp` is a directory, not a binary: the executable plus `lib/` shared objects, plus any asset directory your code reads relative to the cwd. `haxe ... -cpp bin/cpp --no-compilation` generates C++ without invoking hxcpp, which is how you separate "did the Haxe compile" from "did the native toolchain break".
+- **JavaScript.** Haxe emits one file with no module system of its own. Bundle and minify afterwards (`esbuild bin/release/main.js --bundle --minify --outfile=dist/app.js`), and if the file is loaded by a page rather than a bundler, mark the entry with `@:expose('App')` so the globals are predictable.
+- **JVM.** `-jvm bin/jvm` emits a directory of `.class` files; `jar cf app.jar -C bin/jvm .` plus a `Main-Class` manifest is the whole packaging story. Watch the class-file version: building against a newer JDK than the server runs shows up as `UnsupportedClassVersionError` at startup, before any of your code executes.
+- **OpenFL / Lime.** `lime build project.xml -release` drives the per-platform packaging (Android APK, iOS app, Windows exe, HTML5 bundle) and `lime setup <platform>` installs the SDKs. The Haxe-level flags above still apply through `project.xml`'s `<haxeflags>`.
+
+Assets are a build decision too. `--resource assets/config.json@config` embeds a file so `haxe.Resource.getString("config")` returns it; `@:bitmap("assets/icon.png")` and `@:file` inline data at compile time, which means changing an asset requires a recompile and large assets belong on disk with a runtime loader. Embedding a 4 MB font into a JS bundle to save one request is a trade you should make deliberately.
+
+Version stamping belongs in one macro, not in five files:
+
+```haxe
+// src/macros/Build.hx
+package macros;
+
+import haxe.macro.Context;
+import haxe.macro.Expr;
+
+class Build {
+    public static macro function stamp():Expr {
+        var v = Context.definedValue("build_version");
+        if (v == null) Context.error("-D build_version is required for release builds", Context.currentPos());
+        return macro $v{v};
+    }
+}
+```
+
+A release checklist that catches the failures people actually ship:
+
+1. `haxe release-<target>.hxml` from a clean `bin/`, not from a tree with stale output.
+2. The artefact runs with no `-D source-map` and with `--dce full` — the exact combination you ship.
+3. Every class reached by name has `@:keep`, verified by grepping the release output for one of them.
+4. `-D build_version` (and a git sha, if you stamp one) is present in the artefact and visible in a startup log line.
+5. Secrets are absent: `rg -i 'api[_-]?key|secret|token' bin/release/` returning nothing is the check, not a policy document.
+6. The build is reproducible: same hxml, same compiler version, same haxelib versions, same bytes out.
+
 ## Ecosystem and libraries
 
 - **`utest`** — the standard test framework; `Assert.floatEquals`, `Assert.raises`, `Assert.same`, and a browser-friendly report UI.
@@ -439,6 +550,48 @@ Three tells:
 2. **A feature is missing at run time but the code is present in the repo** — a `-D` define is absent from that hxml, so the `#if` branch was never compiled.
 3. **`Class not found` or a null from a reflection call, only in release builds** — `--dce full` removed a class that is only reachable by name; add `@:keep`.
 
+A worked session on the hardest target, because the workflow is the one people get wrong. Symptom: the HashLink build works, the C++ build crashes with `Null Object Reference` after roughly a minute of play.
+
+```text
+$ haxe -cp src -main Main -cpp bin/cpp -debug
+$ gdb ./bin/cpp/Main
+(gdb) run
+Program received signal SIGSEGV, Segmentation fault.
+0x00000000004a1f3c in hx::NullReference(char const*, int) ()
+```
+
+A C++ trace without `-debug` is mangled hxcpp symbols and nothing else, so the first step is the `-debug` rebuild above. With it, hxcpp prints the Haxe position *above* the native frames:
+
+```text
+Main.hx:118: characters 8-34 : Null Object Reference
+```
+
+That line is the whole value of `-debug`, and it is worth building the debug variant in CI once per branch so a crash report from QA contains it. Now the Haxe-level cause: line 118 dereferences a field of an object that came out of a cache lookup.
+
+```haxe
+var cfg = cache.get(key);        // Null<Config> on cpp, silently Config on js
+if (cfg.retries > 0) { ... }     // line 118: cfg was never in the cache
+```
+
+The JS build never crashed because `undefined.retries` is `undefined` and `undefined > 0` is `false` — the branch simply never ran, so a missing cache entry looked like "no retries configured". The fix is the null-safety annotation plus the guard:
+
+```haxe
+@:nullSafety(Strict)
+function retries(key:String):Int {
+    var cfg = cache.get(key);
+    if (cfg == null) return defaultRetries;
+    return cfg.retries;
+}
+```
+
+with `cache` typed as returning `Null<Config>`, which is what makes the compiler demand the guard in the first place.
+
+Three more techniques that pay for themselves:
+
+- **Bisect with `--interp`.** If the crash reproduces on the evaluator, it is a logic bug and no native debugger is needed; if it does not, it is target-specific and you can go straight to the `#if` branches.
+- **Dump the generated code** with `-D dump=pretty` and read `dump/cpp/src/Main.cpp` around the failing function when the Haxe source looks correct. hxcpp's output makes the boxing explicit, and a `Null<Int>` that should have been an `Int` is visible there as a `Dynamic`.
+- **Check the DCE list first for anything that fails only in release.** `Class not found`, a `null` from `Type.createInstance`, or a serialiser that silently drops a field all point at `--dce full` removing a class reached by name; `--macro keep('pkg')` is the fix and the hxml is where it belongs.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -455,6 +608,24 @@ Three tells:
 | `Uncaught exception - ...` on `--interp` | An exception escaped `main`; eval prints the thrown value, not a typed error | Catch at the boundary and print `haxe.CallStack.exceptionStack()` |
 | `Stack overflow` on `--interp` | Genuine deep recursion; eval has a bounded call stack | Convert to a loop or an accumulator; raising the depth only hides it |
 | `error: use of undeclared identifier` from g++/clang | hxcpp generated code that does not match the native headers (usually an extern) | Fix the extern signature; clear `bin/` and rebuild through `haxelib run hxcpp` |
+
+## Where it hurts at scale
+
+**The compiler is single-process and mostly single-threaded**, so build time scales with the number of types the front end has to type, not with cores. A 600-file project is a 20–40 second clean build, and the two things that dominate it are macros that walk the whole type tree and a large extern surface. The compilation server (`haxe --wait 6000`) is the only real lever for the edit loop; for CI the lever is splitting the build so the JS and HashLink targets compile in parallel jobs rather than in sequence.
+
+**Macros are the build's hidden cost centre.** A `@:build` macro on a base class runs for every subclass, and one that calls `Context.getType` across a package can add seconds per compilation. `--times` names the module; `-D dump=pretty` shows what it produced. The rule that keeps a macro-heavy codebase fast: macros that inspect one type stay local, and anything project-wide becomes a `--macro` invoked once.
+
+**Target divergence is the scaling problem nobody budgets for.** Every additional target multiplies the test matrix and the extern maintenance. A project shipping JS, C++ and HashLink needs three CI jobs, three sets of null and integer-width behaviours, and three debuggers in the on-call runbook. Choose targets deliberately: two well-tested targets beat five that "compile".
+
+**Externs rot silently.** An extern is a promise about a runtime shape that nothing checks. When the JavaScript library bumps a major version or the C++ header changes a signature, the Haxe build stays green and the failure arrives at runtime, usually in a `Dynamic` call. Pin the underlying library version in the same file as the extern, and write one smoke test per extern surface that runs in CI.
+
+**DCE interacts badly with frameworks.** `--dce full` plus reflection-driven code (serialisers, DI containers, route tables, ORMs) is the classic release-only outage: everything works in `--interp`, then a class disappears. The durable fix is `--macro keep('package')` per reflectively-loaded package, checked into the hxml, rather than `@:keep` sprinkled across forty classes — one list you can audit.
+
+**haxelib resolution is the weak link in reproducibility.** There is no lockfile in the compiler, and `haxelib install utest` picks whatever is current. Two machines with the same source can build different binaries. Pin every install (`haxelib install utest 1.13.2`), commit the pinned list, cache `~/.haxelib` keyed on it, and consider `lix` if you want a real lockfile.
+
+**Code sharing across client and server has a ceiling.** Sharing a `typedef` for the request shape is a large win; sharing business logic across JS and a C++ service is a smaller one, because the parts that differ (IO, time, threading, error surfaces) are exactly the parts a shared module cannot abstract without an interface per target. Budget for that split rather than discovering it at the third `#if`.
+
+**Team scaling.** Haxe's type system is expressive enough to encode a whole architecture in types, and a codebase that does will be unreadable to anyone who has not internalised the trick. Structural typing in particular degrades: a function taking `{ name:String }` accepts every object with a `name`, which is convenient for a week and unmaintainable for a year. Name the types.
 
 ## Performance
 
@@ -505,6 +676,43 @@ Two habits keep the boundary honest. Wrap every foreign call in a small typed Ha
 10. No secret, token or endpoint that should be server-side is compiled into a client artefact.
 11. String handling at I/O boundaries goes through `Bytes` with an explicit encoding.
 12. Tests run in CI on at least one static target and one dynamic target.
+
+## Style and conventions
+
+The Haxe style guide is short and most of it is enforced by `haxe-formatter`. The conventions a reviewer should enforce are the ones a formatter cannot see:
+
+- **Types are `UpperCamelCase`, fields and locals `lowerCamelCase`, packages lowercase and singular** (`app.model`, not `app.Models`). File name equals the type name, always.
+- **One public type per file**, file path mirroring the package. `package app.model;` lives at `src/app/model/`. Anything else produces `Type not found` at an unrelated import.
+- **`final` on fields that are assigned once**, `private` unless something outside the class genuinely needs it. Haxe's default visibility is `private` for fields, which is right; the mistake is making everything `public` to silence an error.
+- **Order inside a class**: static fields, instance fields, constructor, public methods, private methods. A reader looking for the constructor should not have to scroll past forty helpers.
+- **No `Dynamic` in a signature.** If a value really is polymorphic, use a type parameter (`<T>`); if it really is heterogeneous, a two-case enum says so and the compiler can check the match.
+- **`#if` at the call site, one guard per call**, and every `#if` has an `#else` or an `#error`. An `#if` with no else branch is a silent behaviour difference between targets.
+- **`using` for extension methods on your own types**, never on `String` or `Array` from a shared module — a `using` in a widely imported file changes what every call site resolves to.
+- **Macros live under `src/macros/`** in their own package, so the compiler resolves them before typing the code that calls them and `#if macro` blocks have an obvious home.
+
+`hxformat.json` is worth committing with a handful of choices made explicitly, because the defaults are fine but not the same as any other project's:
+
+```json
+{
+    "lineEnds": { "leftCurly": "both", "rightCurly": "both" },
+    "indentation": { "character": "    " },
+    "emptyLines": { "finalNewline": true, "maxConsecutive": 1 },
+    "sameLine": { "else": "next" },
+    "wrapping": { "maxLineLength": 120 }
+}
+```
+
+```bash
+haxelib run formatter -s src --check      # CI
+haxelib run formatter -s src              # apply
+haxelib run checkstyle -s src             # the closest thing to a linter
+```
+
+Documentation comments are `/** */` and Haxe's own doc generator reads them; a `@param` line per argument on public API and one sentence saying what the function guarantees. An inline `//` explaining a `cast` or an `untyped` block is not optional — that comment is the only thing distinguishing a deliberate escape hatch from an accident.
+
+Naming that carries meaning rather than type: `count`, `total`, `raw`, `parsed`, `deadline` (a `Float` of epoch millis, and say so in the comment). Haxe has no `newtype`, so a `typedef UserId = String` is a comment and an `abstract UserId(String)` is a check — use the abstract where mixing ids would be a real bug.
+
+One convention worth importing from the C++ world: prefix nothing, suffix nothing, and never encode the target in a name (`JsClock`, `CppClock`). Put the split in `#if` inside one type, or behind one interface, so the shared code names the capability rather than the platform.
 
 ## History and versions
 

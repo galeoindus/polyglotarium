@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Zig</span></nav>
   <h1>Zig</h1>
-  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/zig.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/zig.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">23 sections · <code>references/languages/zig.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/zig.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative systems language; explicit integer widths, optionals (<code>?T</code>), error unions (<code>!T</code>), tagged unions; comptime instead of templates or macros</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None. No GC, no exceptions, no hidden allocation; a panic handler and nothing else</p></strong></div><div class="poster-cell"><span>Current stable (Dec 2026)</span><strong><p>0.17.1, released 2 November 2026; 0.17.0 on 2 October 2026, 0.16.0 on 14 April 2026. Pre-1.0, no 1.0 date announced</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>zig build</code>, driven by <code>build.zig</code> and <code>build.zig.zon</code>; dependencies are content-addressed tarballs fetched by hash, with no central registry</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>zig test file.zig</code> and <code>zig build test</code>, running <code>test</code> blocks declared in any source file</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>The compiler itself; <code>zig ast-check</code> for parse-only validation; <code>zig fmt --check</code> for style</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>zig fmt</code>, built in and deliberately not configurable</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>gdb</code> or <code>lldb</code> on a <code>-Doptimize=Debug</code> build; <code>@breakpoint()</code> to trap at a line</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>No bundled profiler: <code>perf record</code>, Instruments, Tracy or <code>-femit-asm</code> plus counters</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Roughly two to three releases a year, each with breaking changes to the standard library and build API; pin a version per project</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>C libraries and language toolchains (Bun&#x27;s HTTP stack, TigerBeetle&#x27;s database, the Zig compiler itself), embedded and firmware work, WASM, and <code>zig cc</code> as a cross-compiling C compiler</p></strong></div><div class="poster-cell"><span>Source files</span><strong><p><code>.zig</code>; <code>build.zig</code>, <code>build.zig.zon</code>; every file is a struct, there are no namespaces</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Imperative systems language; explicit integer widths, optionals (<code>?T</code>), error unions (<code>!T</code>), tagged unions; comptime instead of templates or macros</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>None. No GC, no exceptions, no hidden allocation; a panic handler and nothing else</strong></div><div class="poster-cell"><span>Current stable (Dec 2026)</span><strong>0.17.1, released 2 November 2026; 0.17.0 on 2 October 2026, 0.16.0 on 14 April 2026. Pre-1.0, no 1.0 date announced</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>zig build</code>, driven by <code>build.zig</code> and <code>build.zig.zon</code>; dependencies are content-addressed tarballs fetched by hash, with no central registry</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>zig test file.zig</code> and <code>zig build test</code>, running <code>test</code> blocks declared in any source file</strong></div><div class="poster-cell"><span>Linter</span><strong>The compiler itself; <code>zig ast-check</code> for parse-only validation; <code>zig fmt --check</code> for style</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>zig fmt</code>, built in and deliberately not configurable</strong></div><div class="poster-cell"><span>Debugger</span><strong><code>gdb</code> or <code>lldb</code> on a <code>-Doptimize=Debug</code> build; <code>@breakpoint()</code> to trap at a line</strong></div><div class="poster-cell"><span>Profiler</span><strong>No bundled profiler: <code>perf record</code>, Instruments, Tracy or <code>-femit-asm</code> plus counters</strong></div><div class="poster-cell"><span>Release cadence</span><strong>Roughly two to three releases a year, each with breaking changes to the standard library and build API; pin a version per project</strong></div><div class="poster-cell"><span>Where it is used</span><strong>C libraries and language toolchains (Bun&#x27;s HTTP stack, TigerBeetle&#x27;s database, the Zig compiler itself), embedded and firmware work, WASM, and <code>zig cc</code> as a cross-compiling C compiler</strong></div><div class="poster-cell"><span>Source files</span><strong><code>.zig</code>; <code>build.zig</code>, <code>build.zig.zon</code>; every file is a struct, there are no namespaces</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Zig is a compiled systems language with manual memory management. Nothing allocates unless you pass it a <code>std.mem.Allocator</code>, and nothing frees unless you call <code>deinit</code> or leave a <code>defer</code> behind. The type system is explicit about cost: integers have exact bit widths, overflow is a panic in safe modes and undefined behaviour in fast modes, nullable values are <code>?T</code>, and failure is an error union <code>!T</code> rather than an exception.</p>
@@ -327,11 +327,172 @@ try writeIt(text);</code></pre>
 <p>Zig&#x27;s C interop is why many teams adopt it: no bindings generator, no runtime, no wrapper layer. <code>@cImport</code> runs <code>translate-c</code> at build time, <code>export fn</code> publishes a C symbol, and <code>extern struct</code> with <code>callconv(.c)</code> makes the ABI explicit. The result is a static library that a C or C++ build can link without Zig being installed.</p>
 <p>Rules that keep the boundary honest: never pass a plain <code>struct</code> or a Zig <code>union</code> across the boundary; convert slices to pointers and lengths explicitly rather than casting; keep <code>[*:0]const u8</code> for C strings and <code>[]const u8</code> internally; and <code>zig build-lib -dynamic</code> when you need a <code>.so</code> rather than a <code>.a</code>. On the other side, <code>zig cc</code> is a drop-in <code>clang</code> with Zig&#x27;s cross-compilation and caching.</p>
 <p>For anything bigger than a header, generate bindings once with <code>zig translate-c</code> and check them in.</p>
+<p>Linking a C library from <code>build.zig</code> is two lines on the module, and the cross-compilation flags come along for free:</p>
+<pre><code>    // inside pub fn build
+    const exe = b.addExecutable(.{
+        .name = &quot;totals&quot;,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path(&quot;src/main.zig&quot;),
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,            // libc, and the right one for the target
+        }),
+    });
+    exe.root_module.linkSystemLibrary(&quot;z&quot;, .{});   // zlib, from the target&#x27;s sysroot
+    exe.root_module.addIncludePath(b.path(&quot;vendor/zlib&quot;));   // headers, if vendored</code></pre>
+<p><code>link_libc = true</code> is what makes <code>zig build -Dtarget=aarch64-linux-musl</code> produce a static musl binary with no glibc version ceiling; it is also the flag whose absence produces the <code>undefined reference to &#x27;memcpy&#x27;</code> that sends people looking for a missing library. For a header you hand to a C consumer, <code>zig build-lib -dynamic src/lib.zig -femit-h</code> writes a <code>.h</code> from the <code>export fn</code> declarations, which is the only way to keep the C side in step with the Zig side without a hand-maintained duplicate.</p>
+<p>Two boundary habits that pay for themselves. Keep a thin <code>c.zig</code> that is nothing but <code>@cImport</code> and re-exported types, so the translated names appear in exactly one file and a header upgrade touches one diff. And wrap every C call that returns an error code in a Zig function that returns a named error set — <code>extern &quot;c&quot; fn open(...) c_int</code> is not something to sprinkle through business logic, because a <code>-1</code> that nobody checked is the same bug in Zig as it was in C.</p>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every allocation has a matching <code>defer deinit</code> with the same allocator, and every test uses <code>std.testing.allocator</code>.</li><li>Every error union is handled with <code>try</code>, <code>catch</code>, or an explicit return; no <code>catch {}</code> without a log line.</li><li>Tests live in the file they test, and <code>zig build test -Doptimize=ReleaseSafe</code> passes as well as Debug.</li><li>No <code>unreachable</code>, <code>.?.</code> or <code>@ptrCast</code> without a comment proving why it cannot fail.</li><li>Integer arithmetic from external input uses the checked <code>std.math</code> helpers; wrapping operators only where wrapping is intended.</li><li>Slices crossing a boundary are length-validated; C strings converted with <code>std.mem.span</code>/<code>sliceTo</code>, never cast.</li><li><code>io</code> and <code>allocator</code> are parameters, not globals; nothing in the library layer writes to stdout directly.</li><li><code>zig fmt --check .</code> is clean and <code>build.zig</code> still has a working <code>test</code> step.</li><li>Structs shared with C are <code>extern</code> with a matching <code>@sizeOf</code>; packed structs have an asserted layout.</li><li>Shared mutable state has a mutex or atomics, and the ownership rule is written in a comment.</li><li>Error sets are narrow and named, not <code>anyerror</code>, so callers can switch exhaustively.</li><li>Release builds of the binary are exercised in CI, not only Debug builds, and the pinned Zig version is the one CI uses.</li></ol>
+<h2 id="concurrency-and-threading">Concurrency and threading</h2>
+<p>Zig gives you OS threads and atomics, not a runtime scheduler. <code>std.Thread.spawn</code> starts a thread, <code>std.Thread.Mutex</code> and <code>std.Thread.Condition</code> are the primitives, and <code>std.atomic.Value(T)</code> is the ordering-aware cell. There is no thread sanitizer in the stable toolchain — check the current release if you need one — so the design has to be obviously correct rather than proven so by a detector.</p>
+<pre><code>const std = @import(&quot;std&quot;);
+
+const Queue = struct {
+    items: []u8,
+    head: usize = 0,
+    tail: usize = 0,
+    len: usize = 0,
+    mutex: std.Thread.Mutex = .{},
+    not_empty: std.Thread.Condition = .{},
+    not_full: std.Thread.Condition = .{},
+
+    fn push(self: *Queue, value: u8) void {
+        self.mutex.lock();
+        defer self.mutex.unlock();
+        while (self.len == self.items.len) self.not_full.wait(&amp;self.mutex);
+        self.items[self.tail] = value;
+        self.tail = (self.tail + 1) % self.items.len;
+        self.len += 1;
+        self.not_empty.signal();
+    }
+
+    fn pop(self: *Queue) u8 {
+        self.mutex.lock();
+        defer self.mutex.unlock();
+        while (self.len == 0) self.not_empty.wait(&amp;self.mutex);
+        const value = self.items[self.head];
+        self.head = (self.head + 1) % self.items.len;
+        self.len -= 1;
+        self.not_full.signal();
+        return value;
+    }
+};
+
+fn producer(q: *Queue, base: u8) void {
+    var i: u8 = 0;
+    while (i &lt; 8) : (i += 1) q.push(base +% i);
+}
+
+fn consumer(q: *Queue, sink: []u8) void {
+    for (sink) |*slot| slot.* = q.pop();
+}
+
+pub fn main() !void {
+    const gpa = std.heap.smp_allocator;
+    const items = try gpa.alloc(u8, 4);
+    defer gpa.free(items);
+
+    var q: Queue = .{ .items = items };
+    var got: [16]u8 = undefined;
+
+    const p = try std.Thread.spawn(.{}, producer, .{ &amp;q, @as(u8, 100) });
+    defer p.join();
+    const c = try std.Thread.spawn(.{}, consumer, .{ &amp;q, &amp;got });
+    defer c.join();
+}</code></pre>
+<p>What matters, in the order the mistakes appear:</p>
+<ul><li><strong><code>while</code> around a condition wait, never <code>if</code>.</strong> <code>Condition.wait</code> can return spuriously and for a signal that was meant for another waiter. <code>if (self.len == 0) wait()</code> is the classic lost-wakeup bug.</li><li><strong><code>defer self.mutex.unlock()</code> on the line after <code>lock()</code>.</strong> A mutex held across an early <code>return</code> deadlocks the process with no panic and no message.</li><li><strong><code>std.Thread.spawn</code> returns <code>!Thread</code></strong> — thread creation can fail with <code>error.SystemResources</code> or <code>error.ThreadQuotaExceeded</code>, and <code>try</code> is the correct handling. <code>join()</code> blocks; a detached thread has no way to report a failure, so prefer join.</li><li><strong>Atomics carry an explicit ordering.</strong> <code>std.atomic.Value(u32)</code> with <code>.load(.acquire)</code>, <code>.store(.release)</code>, <code>.fetchAdd(1, .monotonic)</code>, <code>.cmpxchgStrong(...)</code>. Use <code>.seq_cst</code> until you can explain why a weaker ordering is enough; the cost difference on x86 is zero for most loads and the reasoning difference is a week of debugging.</li><li><strong>A spinlock needs <code>std.atomic.spinLoopHint()</code></strong> in the loop body or the core burns a pipeline on nothing.</li><li><strong><code>std.Thread.Pool</code></strong> (<code>init(.{ .allocator = gpa, .n_jobs = 4 })</code>, <code>spawn</code>, <code>waitAndWork</code>, <code>deinit</code>) for task fan-out; <code>std.Thread.WaitGroup</code> to join a set of spawned jobs. Both are CPU work pools — since 0.16, anything that can block belongs to <code>std.Io</code>, not to a thread pool you built.</li><li><strong><code>Io.Evented</code> changes the model.</strong> If you are writing new blocking code for 0.16+, take <code>io: std.Io</code> and call its methods instead of spawning a thread per connection. <code>Io.Threaded</code> is the default backend, so the code is portable and the concurrency model is a build-time choice, not an API change. <code>Io.Evented</code> is still experimental — check the current release before depending on it.</li><li><strong>Shared mutable state is a design smell in Zig</strong>, more than in a GC language, because there is no barrier to accidentally copying a struct that owns a pointer. Give each thread its own arena or its own slice of a pre-partitioned buffer, and join at the end; the queue above exists for the cases where that is genuinely not possible.</li></ul>
+<h2 id="testing-in-depth">Testing in depth</h2>
+<p><code>test</code> blocks live in the file they test, are only compiled by <code>zig test</code> or a build step that references them, and can appear in any file — including the ones a consumer imports. There is no separate test tree by default and no test framework to install.</p>
+<pre><code>const std = @import(&quot;std&quot;);
+
+pub const CentsError = error{ Empty, InvalidDigit, Overflow, ScaleTooLarge };
+
+pub fn parseCents(text: []const u8, scale: u8) CentsError!i64 {
+    if (text.len == 0) return error.Empty;
+    if (scale &gt; 6) return error.ScaleTooLarge;
+    const value = std.fmt.parseInt(i64, text, 10) catch |err| switch (err) {
+        error.Overflow =&gt; return error.Overflow,
+        else =&gt; return error.InvalidDigit,
+    };
+    var i: u8 = 0;
+    var out = value;
+    while (i &lt; scale) : (i += 1) {
+        out = std.math.mul(i64, out, 10) catch return error.Overflow;
+    }
+    return out;
+}
+
+test &quot;parseCents handles the table&quot; {
+    const cases = [_]struct { in: []const u8, scale: u8, want: i64 }{
+        .{ .in = &quot;0&quot;, .scale = 0, .want = 0 },
+        .{ .in = &quot;125&quot;, .scale = 2, .want = 12500 },
+        .{ .in = &quot;-50&quot;, .scale = 2, .want = -5000 },
+        .{ .in = &quot;9223372036854775807&quot;, .scale = 0, .want = std.math.maxInt(i64) },
+    };
+    for (cases) |c| {
+        try std.testing.expectEqual(c.want, try parseCents(c.in, c.scale));
+    }
+}
+
+test &quot;parseCents rejects bad input by name&quot; {
+    try std.testing.expectError(error.Empty, parseCents(&quot;&quot;, 2));
+    try std.testing.expectError(error.InvalidDigit, parseCents(&quot;12x&quot;, 2));
+    try std.testing.expectError(error.Overflow, parseCents(&quot;99999999999999999999&quot;, 0));
+    try std.testing.expectError(error.ScaleTooLarge, parseCents(&quot;1&quot;, 9));
+}</code></pre>
+<p>The tools that make tests worth having:</p>
+<ul><li><strong><code>std.testing.expectEqual</code>, <code>expectEqualStrings</code>, <code>expectEqualSlices</code>, <code>expectEqualDeep</code>, <code>expectError</code>, <code>expectFmt</code>, <code>expectApproxEqAbs</code>.</strong> Each prints both values on failure. A hand-rolled <code>if (a != b) return error.TestUnexpectedResult</code> prints nothing and costs you the round trip.</li><li><strong><code>std.testing.allocator</code> fails the test on a leak, a double free or a use-after-free</strong>, with the allocation&#x27;s stack trace. Any test that allocates should use it; a test that passes under a page allocator proves nothing about ownership.</li><li><strong><code>std.testing.checkAllAllocationFailures</code></strong> re-runs the test with a failing allocator at each allocation index in turn, so <code>errdefer</code> and cleanup paths get exercised:</li></ul>
+<pre><code>fn buildList(allocator: std.mem.Allocator, n: usize) ![]u8 {
+    const buf = try allocator.alloc(u8, n);
+    errdefer allocator.free(buf);
+    for (buf, 0..) |*b, i| b.* = @intCast(i % 256);
+    return buf;
+}
+
+test &quot;buildList cleans up on every failure point&quot; {
+    try std.testing.checkAllAllocationFailures(std.testing.allocator, struct {
+        fn run(allocator: std.mem.Allocator, args: struct { n: usize }) !void {
+            const buf = try buildList(allocator, args.n);
+            defer allocator.free(buf);
+            try std.testing.expectEqual(@as(usize, 64), buf.len);
+        }
+    }.run, .{ .n = 64 });
+}</code></pre>
+<ul><li><strong><code>std.testing.FailingAllocator</code></strong> when you need to fail one specific allocation rather than iterate: <code>var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{ .fail_index = 2 });</code>.</li><li><strong><code>zig test src/parse.zig --test-filter &quot;overflow&quot;</code></strong> runs a subset by name; <code>zig build test --summary all</code> shows every step&#x27;s timing and result. <code>--test-no-exec</code> compiles the test binary without running it, which is the fast type-check in CI.</li><li><strong><code>std.testing.refAllDecls(@This())</code></strong> (or <code>refAllDeclsRecursive</code> on newer releases — check the current release) in the root file forces analysis of declarations that no test references, so a compile error in dead-looking code still fails the build.</li><li><strong><code>std.testing.io</code></strong> since 0.16 gives code that takes an <code>std.Io</code> a test implementation, so a function that writes to stdout is testable without a subprocess.</li><li><strong>Integration tests get their own build step</strong>, not their own directory convention: <code>b.addTest(.{ .root_module = b.createModule(.{ .root_source_file = b.path(&quot;tests/integration.zig&quot;), ... }) })</code> wired to a <code>test-integration</code> step.</li></ul>
+<p>Coverage is the weak spot: stable Zig has no built-in coverage flag, and <code>kcov</code> on a Debug binary with DWARF is the usual answer — check the current release before relying on either.</p>
+<pre><code>name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig fmt --check .
+      - run: zig build test -Doptimize=Debug
+      - run: zig build test -Doptimize=ReleaseSafe
+      - run: zig build -Doptimize=ReleaseFast</code></pre>
+<p>Run the suite in <code>ReleaseSafe</code> as well as <code>Debug</code>: <code>ReleaseSafe</code> keeps the overflow and bounds panics but optimises, so a bug that depends on inlining or on a value that Debug happened to zero still reproduces. A suite that only ever runs in <code>Debug</code> is testing a different program from the one you ship.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<p>Zig is pleasant on a 5,000-line program and has specific, documented pains on a 500,000-line one. Knowing them in advance is the difference between adopting it deliberately and discovering them in month six.</p>
+<p><strong>Compile time is single-threaded per compilation unit and dominated by comptime.</strong> A build that instantiates a generic container for thirty types compiles thirty copies. Mitigations that work: <code>zig build --summary all</code> to see which step is slow before guessing; keep comptime work out of hot headers; split a monolith into modules that are compiled as separate objects (<code>b.addObject</code>) so the work parallelises; use <code>-fno-emit-bin</code> for a check-only pass in CI; and <code>-Doptimize=Debug</code> for the inner loop, because Debug codegen is much cheaper than ReleaseFast.</p>
+<p><strong>Incremental compilation is not something to depend on.</strong> Treat every <code>zig build</code> as a full rebuild of what changed plus its dependents, keep the cache warm in CI (<code>.zig-cache</code> keyed on the compiler version and <code>build.zig.zon</code>), and measure a clean build on the machine your CI actually uses. Check the current release for the state of incremental builds.</p>
+<p><strong>The standard library moves every release.</strong> 0.15 replaced the writer/reader interfaces, 0.16 replaced I/O with <code>std.Io</code> and moved arguments and environment out of globals. A large codebase pays this as a scheduled migration: pin the compiler in CI and in <code>minimum_zig_version</code>, do upgrades on a branch, and budget the diff. <code>-freference-trace</code> is the tool that makes the resulting type errors readable.</p>
+<p><strong>There is no stable ABI for Zig types.</strong> A <code>.zig</code> library is consumed as source and compiled into the consumer, which is fine and fast, but it means two crates compiled by different compiler versions cannot be linked. Cross the boundary through the C ABI (<code>export fn</code>, <code>extern struct</code>, <code>callconv(.c)</code>) if a binary artifact must be version-stable.</p>
+<p><strong>Tooling lags the compiler.</strong> <code>zls</code> tracks releases and needs to match your pinned version exactly; a mismatched <code>zls</code> gives wrong completions and phantom errors, and people blame the language. Pin both, and treat editor breakage after an upgrade as a version mismatch until proven otherwise.</p>
+<p><strong>Error messages are the compiler&#x27;s weak point.</strong> A type error inside a generic shows the instantiation site, not the cause. <code>-freference-trace=10</code> prints the chain; <code>--multiline-errors</code> makes the nested notes readable. Budget time for reading them — this is the single largest productivity tax in the language.</p>
+<p><strong>Memory discipline has no safety net.</strong> No GC means a long-running service&#x27;s memory profile is whatever its arenas do. An arena per request, a cap on every allocation derived from input, and a <code>DebugAllocator</code> soak test in CI are not optional at scale. A leak in a batch tool is a shrug; the same leak in a daemon is an incident at 3 a.m.</p>
+<p><strong>Dependencies are content-addressed, with no registry.</strong> <code>build.zig.zon</code> pins a URL and a hash, which is reproducible and excellent, and also means no <code>cargo add</code>-style discovery, no semver ranges that resolve, and vendoring is the normal answer for air-gapped builds. Record the URL and hash in the commit that adds a dependency; a hash edited by hand fails with <code>error: hash mismatch</code>.</p>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p><code>zig fmt</code> is not configurable, which ends most of the argument before it starts. What is left is naming and structure, and the conventions come from the standard library.</p>
+<ul><li><strong><code>snake_case</code> for functions, variables, fields, parameters and file names.</strong> <code>camelCase</code> appears nowhere. <code>TitleCase</code> for types: <code>ArrayList</code>, <code>Allocator</code>, <code>Io</code>, <code>ParseError</code>. There is no <code>SCREAMING_SNAKE</code> constants convention — the standard library writes <code>pub const page_size_max</code> in lower case, and a project that invents <code>MAX_RETRIES</code> has one file that looks different from everything it imports.</li><li><strong>Error sets are <code>TitleCase</code> with an <code>Error</code> suffix</strong>: <code>const ParseError = error{ Empty, InvalidDigit, Overflow };</code>. Error names are <code>TitleCase</code> too (<code>error.OutOfMemory</code>), which is the one place a value reads like a type.</li><li><strong>Four spaces, 100-column limit, no tabs.</strong> <code>zig fmt</code> normalises the first two and leaves long lines alone; the 100-column rule is in the style guide and is checked in review, not by the formatter.</li><li><strong>Every <code>.zig</code> file is an implicit struct.</strong> Put <code>pub</code> only on what a consumer needs, and put the file&#x27;s public entry point at the top after the imports. A file whose every declaration is <code>pub</code> has no interface, only an interior.</li><li><strong><code>const std = @import(&quot;std&quot;);</code> first, a blank line, then project imports alphabetically.</strong> <code>@import</code> is not a namespace import — it is a struct value — so a cycle between two files is a compile error rather than a warning, and <code>@import(&quot;root&quot;)</code> is how a library reads configuration the root sets.</li><li><strong>File-level doc comment first</strong>: <code>//! </code> at the top explaining what the module is for, then <code>///</code> on each public declaration. These are what <code>zig build-lib</code>&#x27;s generated docs show and what a reader sees on hover.</li><li><strong>Allocator parameters are named <code>allocator</code>, <code>gpa</code> or <code>arena</code></strong> and go first or last, consistently within a project. <code>io: std.Io</code> goes next to it. A function&#x27;s parameter list is its cost disclosure: <code>fn render(allocator: std.mem.Allocator, io: std.Io, rows: []const Row) ![]u8</code> tells a reviewer that this allocates and may block, before they read a line.</li><li><strong><code>defer</code> on the line after acquisition, and nothing between them.</strong> <code>const f = try std.fs.cwd().openFile(path, .{}); defer f.close();</code> — a statement inserted between those two lines is how a file handle leaks on an error path.</li><li><strong>No <code>catch unreachable</code> and no <code>.?</code> without a comment on the same line explaining why it cannot fail.</strong> Both are assertions with no message, and the review question is always &quot;what makes this impossible&quot;.</li><li><strong>Tests live in the file they test, named as a sentence</strong>: <code>test &quot;parseCents rejects a scale above six&quot;</code>. A test named <code>test1</code> is a test nobody will maintain.</li><li><strong>Prefer <code>std.log.scoped(.module)</code> over <code>std.debug.print</code> in library code</strong>, and <code>std.debug.print</code> only in a binary&#x27;s own diagnostics. A library that writes to stderr cannot be embedded in a program with its own logging.</li><li><strong><code>inline</code> and <code>comptime</code> are not decorations.</strong> Add <code>inline</code> when a profile says the call is not being inlined, and <code>comptime</code> when a value must be known at compile time for correctness. Sprinkling either is the most common way a Zig codebase gets slow to compile and no faster to run.</li></ul>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://ziglang.org/documentation/master/">Zig language reference</a></li><li><a href="https://ziglang.org/download/">Zig download and release notes</a></li><li><a href="https://ziglang.org/learn/build-system/">Zig build system documentation</a></li><li><a href="https://ziglang.org/download/0.16.0/release-notes.html">Zig 0.16.0 release notes</a></li><li><a href="https://ziglang.org/documentation/master/std/">Zig standard library documentation</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#comptime">Comptime</a><a href="#allocators-and-ownership">Allocators and ownership</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#the-build-system">The build system</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#error-decoder">Error decoder</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#comptime">Comptime</a><a href="#allocators-and-ownership">Allocators and ownership</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#the-build-system">The build system</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#top-defects">Top defects</a><a href="#error-decoder">Error decoder</a><a href="#debugging">Debugging</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#review-checklist">Review checklist</a><a href="#concurrency-and-threading">Concurrency and threading</a><a href="#testing-in-depth">Testing in depth</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#style-and-conventions">Style and conventions</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="verilog-vhdl.html">← Verilog / VHDL</a><span></span></nav></section>
 </main>

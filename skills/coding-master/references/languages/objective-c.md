@@ -231,6 +231,74 @@ For expected failure the signature is `- (nullable PNUser *)userWithID:(NSString
 
 Delegation is a protocol plus a `weak, nullable` property: `@property (nonatomic, weak, nullable) id<PNClientDelegate> delegate;`. A `strong` delegate is the second most common leak in Objective-C after the block cycle, and it is invisible in review because the declaration looks ordinary.
 
+## Collections, strings and value objects
+
+Foundation's containers are objects with real costs and real contracts. The contracts bite more often than the costs.
+
+`NSString` is UTF-16 internally. `length` counts UTF-16 code units, not characters, not bytes, and not grapheme clusters, so `characterAtIndex:` can hand you half a surrogate pair and `substringToIndex:` can split an emoji in half. Truncation that respects what a reader sees needs `rangeOfComposedCharacterSequencesForRange:`:
+
+```objc
+NSString *PNTruncate(NSString *s, NSUInteger maxUnits) {
+  if (s.length <= maxUnits) { return s; }
+  NSRange r = [s rangeOfComposedCharacterSequencesForRange:NSMakeRange(0, maxUnits)];
+  return [s substringWithRange:r];
+}
+```
+
+Comparisons carry their own options: `[a isEqualToString:b]` is the fast path, `[a compare:b options:NSCaseInsensitiveSearch | NSNumericSearch]` is the ordering you want for "file2 before file10", and `[a localizedStandardCompare:b]` is the Finder ordering users expect in a list. `stringByAppendingString:` inside a loop reallocates every iteration; use `NSMutableString` with `appendFormat:` and copy once at the end, or `[parts componentsJoinedByString:@" "]`.
+
+Money never goes in a `double`. `NSDecimalNumber` is base-10 with an explicit rounding policy:
+
+```objc
+NSDecimalNumberHandler *bankers = [NSDecimalNumberHandler
+    decimalNumberHandlerWithRoundingMode:NSRoundBankers
+                                   scale:2
+                        raiseOnExactness:NO
+                         raiseOnOverflow:YES
+                        raiseOnUnderflow:NO
+                     raiseOnDivideByZero:YES];
+
+NSDecimalNumber *price = [NSDecimalNumber decimalNumberWithString:@"19.99"];
+NSDecimalNumber *total = [price decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"3"]
+                                              withBehavior:bankers];
+
+if ([total compare:[NSDecimalNumber decimalNumberWithString:@"50"]] == NSOrderedDescending) {
+  // over the limit
+}
+```
+
+`compare:` returns `NSOrderedAscending`, `NSOrderedSame` or `NSOrderedDescending`; `==` on two `NSDecimalNumber`s compares pointers and is always wrong. `NSDecimalNumber` is roughly an order of magnitude slower than `double`, which is fine for prices and wrong for a per-pixel inner loop.
+
+`NSNumber` is a boxed scalar and the same rule applies: `==` compares pointers, `isEqualToNumber:` compares values, and `@(1)` and `@(YES)` are different objects that compare equal numerically. `objCType` tells you what is actually inside when you are decoding.
+
+Sorting has two shapes, and the descriptor one is what survives a spec change:
+
+```objc
+NSArray<PNUser *> *byName = [users sortedArrayUsingDescriptors:@[
+  [NSSortDescriptor sortDescriptorWithKey:@"role" ascending:YES],
+  [NSSortDescriptor sortDescriptorWithKey:@"name" ascending:YES
+                               selector:@selector(localizedStandardCompare:)],
+]];
+
+NSArray<PNUser *> *byScore = [users sortedArrayUsingComparator:^NSComparisonResult(PNUser *a, PNUser *b) {
+  return [b.score compare:a.score];      // descending
+}];
+```
+
+Dictionaries copy their keys, which means a mutable string key is copied on insert (so mutating your copy does not corrupt the table) and that a custom key class must implement both `NSCopying` and a `hash` consistent with `isEqual:`. Get `hash` wrong and lookups fail silently for keys that are equal but hash differently — the classic broken-model bug.
+
+| Type | Membership / lookup | Notes |
+|---|---|---|
+| `NSArray` | `indexOfObject:` is O(n) and uses `isEqual:` | `containsObject:` is the same scan; use a set for repeated membership tests |
+| `NSSet` | O(1) average, needs a good `hash` | `NSMutableOrderedSet` when insertion order matters too |
+| `NSDictionary` | O(1) average, keys copied | `objectForKeyedSubscript:` is `dict[key]`; `nil` result for a missing key, never an exception |
+| `NSCache` | O(1), evicts under memory pressure, thread-safe | the right container for decoded images and parsed responses |
+| `NSMutableDictionary` | O(1), not thread-safe | a cache built on this leaks and races; `NSCache` exists for this |
+
+Two more that show up in review: mutating a collection inside `enumerateObjectsUsingBlock:` raises `Collection was mutated while being enumerated`, so collect indexes with `indexesOfObjectsPassingTest:` and apply the removal after; and `@[]`/`@{}` produce immutable instances, so a property declared `strong` rather than `copy` lets a caller pass an `NSMutableArray` and mutate your "immutable" value later. `copy` in the property declaration is the fix, and it costs one copy at assignment.
+
+Generics (`NSArray<NSString *> *`) are erased: they are a compiler check and a Swift import hint, not a runtime guarantee. Anything decoded from JSON arrives as `id` and must be validated by hand.
+
 ## Idioms that matter
 
 - A message to `nil` is a no-op returning `nil` or `0`. That is a feature at the edges (delegate not set yet) and a bug in the middle: a silently missing result looks like an empty array. Check explicitly when "nothing" and "failed" differ.
@@ -293,6 +361,37 @@ The three tells: `EXC_BAD_ACCESS` on an object you can name is a lifetime bug (A
 
 For anything reproducible only under load, sanitizers beat stepping: ASan reports the over-release as a use-after-free with an allocation stack, TSan reports the queue race, and Debug Memory Graph shows the cycle with the retaining edges labelled.
 
+A session on a crash that only happens when a screen is dismissed while a request is in flight:
+
+```text
+(lldb) run
+... app launches, screen opens, request starts ...
+Process 4711 stopped
+* thread #1, queue = 'com.apple.main-thread'
+    frame #0: 0x0000000104a2c118 libobjc.A.dylib`objc_msgSend + 24
+(lldb) bt
+* frame #0: libobjc.A.dylib`objc_msgSend + 24
+  frame #1: App`-[PNUserCell configureWithUser:] + 88 at PNUserCell.m:41
+  frame #2: App`-[PNUserListController tableView:cellForRowAtIndexPath:] + 220
+(lldb) image lookup -a 0x0000000104a2c118
+      Address: 0x0000000104a2c118 (libobjc.A.dylib.__TEXT.__text + 1234)
+      Summary: libobjc.A.dylib`objc_msgSend + 24
+(lldb) register read x0
+      x0 = 0x0000600001a2b3c0
+(lldb) memory read --format x --size 8 --count 1 0x0000600001a2b3c0
+0x600001a2b3c0: 0x0000000000000000
+```
+
+`x0` is the receiver and its first word is zero: the object at that address is gone, and the `isa` was overwritten. That is a use-after-free, not a logic bug. Rerun with Zombie Objects enabled and the log names it:
+
+```text
+*** -[PNUser deallocated]: message sent to deallocated instance 0x600001a2b3c0
+```
+
+Now the question is who released it. `PNUserCell` holds a `strong` user, so the cell was configured with an object that had already been freed — meaning the array the table view reads from outlived its elements. Two candidate causes: the array is mutated from a background thread while the table view enumerates it, or the user objects were autoreleased inside a loop that drained its pool. Confirming which is a breakpoint on the array's setter and `thread backtrace all` at the crash, which shows whether the mutation came from a network callback queue.
+
+For an `NSException` the sequence is shorter: `breakpoint set -E objc` stops at the `@throw` before unwinding, `po $arg1` prints the exception object, and `po [$arg1 callStackSymbols]` prints the throw site even when you continue past it.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -320,6 +419,86 @@ Measure with Instruments Time Profiler on a Release build (`-Os`), with Invert C
 5. Build with `NSMutableString` or `NSMutableArray`, then copy once. `stringByAppendingString:` in a loop is quadratic.
 
 `@autoreleasepool` in batch loops caps peak memory between iterations. Draw less: `drawRect:` with Core Graphics for complex content, `shouldRasterize` sparingly, and no `cornerRadius` plus `masksToBounds` on scrolling views without a rasterised path. Reducing `objc_msgSend` traffic is worth it only in measured hot loops. The waste of time is micro-optimising dispatch or replacing small Foundation calls with C before Instruments has shown a hot function. Dispatch costs a few nanoseconds; a single main-thread image decode costs milliseconds, and that is where the frame budget went. Equally wasted: adding `-Ofast` to a build whose profile is dominated by UIKit layout.
+
+## Runtime and message dispatch
+
+The object model is four words of C. Every object's first field is an `isa` pointer to its class; the class object holds a method cache, a method list and a pointer to the superclass. A message send is not a function call: `[obj doThing:x]` compiles to `objc_msgSend(obj, @selector(doThing:), x)`, and the runtime decides what runs.
+
+On Apple silicon the cached path is a handful of instructions: load `isa`, load the class's cache, index by the selector, compare, jump to the IMP. A miss falls through to `_objc_msgSend_uncached`, which calls `lookUpImpOrForward`: search the class's method lists, then the superclass chain, install the result in the cache, and only if nothing is found start the resolution machinery below. That is why the first send to a selector is measurably slower than the next million, and why dispatch cost (a couple of nanoseconds cached) is irrelevant next to anything that touches a lock or an image decode.
+
+When a selector is not found, the runtime asks the class, in order:
+
+1. `+resolveInstanceMethod:` (or `+resolveClassMethod:`) — add the method with `class_addMethod` and return `YES`. This is dynamic loading of code paths, and it happens once.
+2. `-forwardingTargetForSelector:` — return another object to receive the message. Cheap: no `NSInvocation`, no argument marshalling.
+3. `-methodSignatureForSelector:` then `-forwardInvocation:` — full forwarding with an `NSInvocation` you can inspect and mutate. This is how proxies, mocks and `NSProxy`-based remote objects work.
+4. Otherwise: `doesNotRecognizeSelector:` and the familiar `-[Foo bar]: unrecognized selector sent to instance 0x...`.
+
+```objc
+// step 1: supply a method at runtime, once
++ (BOOL)resolveInstanceMethod:(SEL)sel {
+  if (sel == @selector(pn_legacyCount)) {
+    class_addMethod(self, sel, (IMP)pn_legacyCountIMP, "q@:");
+    return YES;
+  }
+  return [super resolveInstanceMethod:sel];
+}
+
+static NSInteger pn_legacyCountIMP(id self, SEL _cmd) { return 0; }
+```
+
+The `"q@:"` string is the type encoding: a 64-bit integer return, then `id self` and `SEL _cmd`. Get it wrong and the arguments are read at the wrong offsets — a crash that looks like memory corruption.
+
+Swizzling is the same machinery used to replace an existing implementation. Do it in `+load`, not `+initialize`: `+load` runs once per image before `main`, while `+initialize` runs lazily on the first message to the class, which may be the very message you intended to intercept.
+
+```objc
+#import <objc/runtime.h>
+
+@implementation UIViewController (PNTracking)
+
++ (void)load {
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    Method original = class_getInstanceMethod(self, @selector(viewDidAppear:));
+    Method replacement = class_getInstanceMethod(self, @selector(pn_viewDidAppear:));
+    method_exchangeImplementations(original, replacement);
+  });
+}
+
+- (void)pn_viewDidAppear:(BOOL)animated {
+  [self pn_viewDidAppear:animated];   // calls the original implementation
+  [PNTracker trackScreen:NSStringFromClass([self class])];
+}
+
+@end
+```
+
+Three rules. Prefix the swizzled selector so two categories cannot collide. Keep the exchange inside `dispatch_once`, because `+load` can run twice when the same code is linked into both the app and an extension. And remember that swizzling is global and permanent for the process: a test that swizzles and does not swizzle back poisons every later test.
+
+Associated objects attach state to a class you do not own, without a subclass:
+
+```objc
+static char PNRequestIDKeyStorage;                        // the address is the key
+static const void *const PNRequestIDKey = &PNRequestIDKeyStorage;
+
+- (void)pn_setRequestID:(NSString *)requestID {
+  objc_setAssociatedObject(self, PNRequestIDKey, requestID, OBJC_ASSOCIATION_COPY_NONATOMIC);
+}
+
+- (NSString *)pn_requestID {
+  return objc_getAssociatedObject(self, PNRequestIDKey);
+}
+```
+
+| Policy | Ownership | Use for |
+|---|---|---|
+| `OBJC_ASSOCIATION_ASSIGN` | none | never for objects; a dangling pointer |
+| `OBJC_ASSOCIATION_RETAIN_NONATOMIC` | strong, no lock | state set once and read from one thread |
+| `OBJC_ASSOCIATION_COPY_NONATOMIC` | copied | strings, arrays, blocks |
+| `OBJC_ASSOCIATION_RETAIN` | strong, atomic | the safe default when unsure |
+
+The key must be a stable unique address, which is why the idiom is a `static` variable whose own address is the key, rather than a string literal: the linker gives it one identity for the process, and nothing can collide with it. Associated objects are released with the object, so they are a legitimate place for a `weak`-free back pointer, and an illegitimate place for a cache that should have a lifetime.
+
+One more detail worth knowing before you read the first word of an object: not every `id` is a pointer to a struct. Small integers, short strings and some dates are tagged pointers, with the value in the pointer itself and no `isa` to dereference. That is why `object_getClass` and `-class` exist instead of `*(Class *)obj`, and why a `NSNumber` you thought you allocated may never have been allocated at all.
 
 ## ARC in practice
 
@@ -420,6 +599,42 @@ Objective-C++ (`.mm`) is where a C++ engine meets Apple's UI, and it is a real l
 
 That split, an Objective-C header with an Objective-C++ implementation and C++ types only in ivars, is the only pattern that keeps a mixed codebase compilable in both languages.
 
+## Build settings that decide behaviour
+
+Most "the code is the same but the app behaves differently" bugs are a build setting. The ones that change semantics rather than speed:
+
+| Setting | Default | What it actually does |
+|---|---|---|
+| `CLANG_ENABLE_OBJC_ARC` | `YES` for new targets | per-file ARC; a `-fno-objc-arc` in `OTHER_CFLAGS` silently wins for the files it applies to |
+| `GCC_PREPROCESSOR_DEFINITIONS` | `DEBUG=1` in Debug | the only place `#if DEBUG` comes from; `NS_BLOCK_ASSERTIONS` here disables `NSAssert` |
+| `OTHER_LDFLAGS` | empty | `-ObjC` is required for categories in static libraries; `-all_load` and `-force_load path` are the blunt alternatives |
+| `CLANG_ENABLE_MODULES` | `YES` | enables `@import Foundation;` and module maps; turning it off breaks `@import` in dependencies |
+| `ENABLE_TESTABILITY` | `YES` in Debug | enables `@testable import` in Swift against this target; off in Release means internal symbols are hidden from the test bundle |
+| `IPHONEOS_DEPLOYMENT_TARGET` | the SDK's minimum | decides which `@available` branches compile and which weak-link; a mismatch with the SDK gives link errors that look like missing symbols |
+| `DEAD_CODE_STRIPPING` | `YES` in Release | removes unreferenced classes; the reason a class "does not exist" only in Release |
+| `SWIFT_OBJC_INTERFACE_HEADER_NAME` | `App-Swift.h` | the generated header name Objective-C imports; renaming it breaks every `#import` |
+| `GCC_WARN_UNDECLARED_SELECTOR` | `YES` | catches `@selector(foo)` typos at compile time; keep it on |
+| `CLANG_WARN_DOCUMENTATION_COMMENTS` | off | validates `///` and `/** */` against the parameters; worth turning on in a documented SDK |
+
+Precedence, because this is where time gets lost: command line (`xcodebuild FOO=bar`) beats target settings, which beat the target's `.xcconfig`, which beats project settings, which beat the project's `.xcconfig`, which beats the SDK defaults. A value that "will not change" is usually being overridden one level up.
+
+An `.xcconfig` is the reviewable form of the same thing:
+
+```text
+// Config/Shared.xcconfig
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+CLANG_WARN_UNDECLARED_SELECTOR = YES
+GCC_WARN_64_TO_32_BIT_CONVERSION = YES
+OTHER_LDFLAGS = $(inherited) -ObjC
+GCC_PREPROCESSOR_DEFINITIONS = $(inherited) PN_BUILD_CHANNEL=beta
+```
+
+`$(inherited)` is not optional: without it the setting replaces the value from the level above instead of extending it, and `-ObjC` disappearing from the link line is how a category stops working in one configuration only.
+
+Diagnostics that are build settings: Address Sanitizer (`-enableAddressSanitizer YES`), Thread Sanitizer, Undefined Behaviour Sanitizer, Malloc Scribble and Zombie Objects (scheme-only). They change layout and timing, so run the suite with each at least once and never ship with one enabled — an ASan build is several times slower and allocates differently, which hides the very races TSan is meant to find.
+
+One modern trap: in Xcode 26 and later, Swift 6 concurrency checking reaches into Objective-C through annotations. `NS_SWIFT_UI_ACTOR` on a class marks it main-actor isolated for Swift callers, and an unannotated class is treated as non-isolated, so a Swift caller gets a concurrency error that points at your header. Annotate the headers you ship, and treat a new concurrency warning as a change to the API contract rather than noise.
+
 ## Where it hurts at scale
 
 - Every message send is dynamic: no whole-program devirtualisation, no inlining across a selector unless the compiler sees the receiver's class.
@@ -435,6 +650,68 @@ That split, an Objective-C header with an Objective-C++ implementation and C++ t
 - Format-string and log injection through `NSLog(userString)`: a user string in the format position reads the stack, and logs leak PII into crash reports. Use `NSLog(@"%@", userString)` and keep tokens out of release logs.
 - Weak crypto (`CommonCrypto` MD5/SHA-1, ECB mode): use AES-GCM with a fresh random nonce per message and keys in the Keychain, never a hand-rolled construction. `__unsafe_unretained` in the wrong place is a dangling pointer with no zeroing; use `weak` for anything that can outlive its owner.
 - URL and scheme handling without validation: opening an arbitrary `NSURL` from a deep link can invoke another app with attacker-chosen parameters or read a `file://` path. Allow-list schemes and hosts and validate every parameter.
+
+## Style and conventions
+
+Objective-C style is not a matter of taste, because the language's idioms are the runtime's idioms. Apple's conventions, plus the parts teams add:
+
+- Prefix every class, protocol, category method and C function with a two- or three-letter prefix (`PN`). The runtime has one flat namespace and no modules, so the prefix is the only defence against a collision with a framework or a dependency.
+- Methods read as a sentence: `-initWithFrame:`, `-insertObject:atIndex:`, `-stringByReplacingOccurrencesOfString:withString:`. The first argument is part of the selector name; subsequent arguments are labelled. A method whose name needs a comment to explain its arguments has the wrong name.
+- Booleans are `is`/`has`/`can` prefixed (`isHidden`, `hasChanges`), never `flag` or `enabled` alone.
+- Declare the designated initialiser (`NS_DESIGNATED_INITIALIZER`), mark the inherited ones `NS_UNAVAILABLE`, and let the compiler find the paths that skip your invariants.
+- Public headers: `NS_ASSUME_NONNULL_BEGIN`/`END`, `nullable` on the exceptions, lightweight generics on every collection, `NS_ENUM`/`NS_OPTIONS` for enumerations so Swift sees a real enum, `NS_SWIFT_NAME` where the Objective-C name would read badly in Swift.
+- Forward-declare with `@class Foo;` in headers and `#import` in the implementation. Every import in a header is a rebuild of everything that includes it.
+- `#pragma mark -` to group a file's methods in the same order as the header declares them, so a reviewer can diff the two.
+- Property order in a class: `readonly` public, then `readwrite` in the class extension, then `weak` delegates last.
+
+A header that follows all of it:
+
+```objc
+#import <Foundation/Foundation.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+typedef NS_ENUM(NSInteger, PNClientState) {
+  PNClientStateIdle = 0,
+  PNClientStateLoading,
+  PNClientStateFailed,
+};
+
+@class PNUser;
+
+NS_SWIFT_NAME(APIClient)
+@interface PNClient : NSObject
+
+@property (nonatomic, copy, readonly) NSArray<PNUser *> *users;
+@property (nonatomic, weak, nullable) id<PNClientDelegate> delegate;
+@property (nonatomic, assign, readonly) PNClientState state;
+
+- (instancetype)initWithBaseURL:(NSURL *)baseURL NS_DESIGNATED_INITIALIZER;
+- (instancetype)init NS_UNAVAILABLE;
+
+- (void)reloadWithCompletion:(void (^)(NSArray<PNUser *> *rows, NSError *_Nullable error))completion;
+
+@end
+
+NS_ASSUME_NONNULL_END
+```
+
+Formatting is `clang-format` with the config committed, and the config is the argument you only have once:
+
+```yaml
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 100
+ObjCBlockIndentWidth: 2
+ObjCSpaceAfterProperty: true
+ObjCSpaceBeforeProtocolList: true
+AllowShortBlocksOnASingleLine: Never
+PointerAlignment: Right
+```
+
+Warning flags worth turning into errors on new code: `-Wall -Wextra -Werror`, `-Wundeclared-selector`, `-Wobjc-missing-super-calls`, `-Wunguarded-availability-new` (an API used without an `@available` guard on an older deployment target), `-Wnullable-to-nonnull-conversion` and `-Wcompletion-handler` (a completion handler that is not called on every path). `-Wno-deprecated-declarations` is the one people reach for first and should reach for last: the deprecation is the migration note.
+
+Comments carry the intent, not the mechanics: a `//` explaining why a `weak` reference exists is worth ten restating what the line does. And `TODO(name, date)` beats a bare `TODO`, because an unattributed one is permanent.
 
 ## Review checklist
 

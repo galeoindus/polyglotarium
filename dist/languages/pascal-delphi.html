@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Pascal / Delphi</span></nav>
   <h1>Pascal / Delphi</h1>
-  <p class="muted" style="font-size:14px">18 sections · <code>references/languages/pascal-delphi.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/pascal-delphi.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">23 sections · <code>references/languages/pascal-delphi.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/pascal-delphi.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Imperative, structured, OOP (Object Pascal); static, nominal, strong; generics in <code>objfpc</code> or <code>delphi</code> mode; sets, records with methods, class helpers</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Native code, no VM. RTL linked in; <code>string</code>, dynamic arrays and interface references are reference-counted, <code>class</code> instances are not</p></strong></div><div class="poster-cell"><span>Dialects that matter</span><strong><p>Free Pascal (<code>fpc</code>, open source, cross-platform) and Delphi (<code>dcc32</code>/<code>dcc64</code>, Windows-first, commercial). Turbo Pascal and ISO Pascal modes exist for porting</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>fpc</code> for units and programs; <code>lazbuild</code> for <code>.lpi</code>; <code>msbuild</code>/<code>dcc32</code> for <code>.dproj</code>. Packages are <code>.lpk</code> (Lazarus) or <code>.dpk</code> (Delphi)</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>FPCUnit with <code>consoletestrunner</code> on FPC; DUnitX on Delphi</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>The compiler itself: <code>fpc -vw -vn -vh</code> plus <code>-Cr -Co</code>; no official Delphi linter (FixInsight, SonarDelphi are third party)</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p>JEDI Code Format (<code>jcf</code>), shipped with Lazarus as <code>jcf2</code>; the Delphi IDE has a built-in formatter</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>gdb on an <code>-gl</code> build; the Lazarus and Delphi IDE debuggers</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>-pg</code> plus <code>gprof</code>; <code>-gh</code> (heaptrc) for allocations and leaks; Delphi Sampling Profiler</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>FPC ships occasional point releases (the documentation set served is 3.2.2, May 2021); Delphi ships a named release roughly annually. Check the current release</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Windows line-of-business software (POS, ERP, billing, healthcare, industrial HMI), Lazarus cross-platform desktop tools, Inno Setup&#x27;s script language</p></strong></div><div class="poster-cell"><span>String model</span><strong><p>FPC: <code>string</code> is <code>AnsiString</code> with <code>{$H+}</code>, <code>ShortString</code> without. Delphi 2009+ and <code>{$modeswitch unicodestrings}</code>: UTF-16 <code>UnicodeString</code></p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Imperative, structured, OOP (Object Pascal); static, nominal, strong; generics in <code>objfpc</code> or <code>delphi</code> mode; sets, records with methods, class helpers</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>Native code, no VM. RTL linked in; <code>string</code>, dynamic arrays and interface references are reference-counted, <code>class</code> instances are not</strong></div><div class="poster-cell"><span>Dialects that matter</span><strong>Free Pascal (<code>fpc</code>, open source, cross-platform) and Delphi (<code>dcc32</code>/<code>dcc64</code>, Windows-first, commercial). Turbo Pascal and ISO Pascal modes exist for porting</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>fpc</code> for units and programs; <code>lazbuild</code> for <code>.lpi</code>; <code>msbuild</code>/<code>dcc32</code> for <code>.dproj</code>. Packages are <code>.lpk</code> (Lazarus) or <code>.dpk</code> (Delphi)</strong></div><div class="poster-cell"><span>Test runner</span><strong>FPCUnit with <code>consoletestrunner</code> on FPC; DUnitX on Delphi</strong></div><div class="poster-cell"><span>Linter</span><strong>The compiler itself: <code>fpc -vw -vn -vh</code> plus <code>-Cr -Co</code>; no official Delphi linter (FixInsight, SonarDelphi are third party)</strong></div><div class="poster-cell"><span>Formatter</span><strong>JEDI Code Format (<code>jcf</code>), shipped with Lazarus as <code>jcf2</code>; the Delphi IDE has a built-in formatter</strong></div><div class="poster-cell"><span>Debugger</span><strong>gdb on an <code>-gl</code> build; the Lazarus and Delphi IDE debuggers</strong></div><div class="poster-cell"><span>Profiler</span><strong><code>-pg</code> plus <code>gprof</code>; <code>-gh</code> (heaptrc) for allocations and leaks; Delphi Sampling Profiler</strong></div><div class="poster-cell"><span>Release cadence</span><strong>FPC ships occasional point releases (the documentation set served is 3.2.2, May 2021); Delphi ships a named release roughly annually. Check the current release</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Windows line-of-business software (POS, ERP, billing, healthcare, industrial HMI), Lazarus cross-platform desktop tools, Inno Setup&#x27;s script language</strong></div><div class="poster-cell"><span>String model</span><strong>FPC: <code>string</code> is <code>AnsiString</code> with <code>{$H+}</code>, <code>ShortString</code> without. Delphi 2009+ and <code>{$modeswitch unicodestrings}</code>: UTF-16 <code>UnicodeString</code></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Static, nominally typed, compiled to native code. One unit per <code>.pas</code> file, with an <code>interface</code> half every client compiles against and an <code>implementation</code> half that stays private — the unit is both the module and the compilation boundary, which is why compile times stay flat as a project grows and why a change to an <code>interface</code> rebuilds everything downstream.</p>
@@ -48,7 +48,7 @@
 <p>It is built into a single executable and run directly. It survives in Windows line-of-business software — POS, ERP and billing, healthcare, industrial control — in Lazarus/FPC cross-platform desktop tools, and as the embedded script language of products such as Inno Setup. Delphi dominates fiscal software in Brazil and parts of Europe, which is where much of the ecosystem&#x27;s energy now sits.</p>
 <h2 id="free-pascal-and-delphi-two-compilers-one-language">Free Pascal and Delphi: two compilers, one language</h2>
 <p>These are two implementations of the same language family with different owners, different licences and diverging edges. Knowing which one a project targets determines half the answers below.</p>
-<p><strong>Free Pascal</strong> is open source (GPL for the compiler, LGPL with a static-linking exception for the RTL and packages), self-hosting, and cross-compiles from one host to a long list of targets: <code>-Tlinux -Px86_64</code>, <code>-Twin64</code>, <code>-Tdarwin -Parm64</code>, <code>-Twince</code>, <code>-Tembedded</code>, <code>-Tgo32v2</code>, <code>-Twasm32</code>. Its documentation is a set of books — Language Reference, Programmer&#x27;s Guide, User&#x27;s Guide, RTL and FCL references — and the set currently served is version 3.2.2, dated May 2021. [cite:a8cc9ce2] Point releases are years apart, so check the current release before assuming a feature exists, and remember the development snapshots carry features the documentation does not.</p>
+<p><strong>Free Pascal</strong> is open source (GPL for the compiler, LGPL with a static-linking exception for the RTL and packages), self-hosting, and cross-compiles from one host to a long list of targets: <code>-Tlinux -Px86_64</code>, <code>-Twin64</code>, <code>-Tdarwin -Parm64</code>, <code>-Twince</code>, <code>-Tembedded</code>, <code>-Tgo32v2</code>, <code>-Twasm32</code>. Its documentation is a set of books — Language Reference, Programmer&#x27;s Guide, User&#x27;s Guide, RTL and FCL references — and the set currently served is version 3.2.2, dated May 2021. Point releases are years apart, so check the current release before assuming a feature exists, and remember the development snapshots carry features the documentation does not.</p>
 <p><strong>Delphi</strong> is Embarcadero&#x27;s commercial compiler, Windows-first (Win32/Win64, and Linux64 in recent versions), with the VCL and FMX frameworks, a large component market and the strongest database tooling in the Pascal world. Its language is a superset in places — inline variables and type inference, custom managed records, <code>[Weak]</code> attributes — and behind FPC in others: no cross-compilation to ARM from a Windows host, no embedded targets.</p>
 <p><strong>Modes</strong> are how FPC bridges them. <code>-Mfpc</code> is the default and most restrictive; <code>-Mobjfpc</code> adds <code>Result</code>, exceptions, <code>const</code> parameters, properties and generics; <code>-Mdelphi</code> adds Delphi&#x27;s syntax quirks (<code>@</code> behaviour, <code>out</code> params, class helpers) and is what you compile a Delphi unit with; <code>-Mtp</code> is Turbo Pascal 7 compatibility, <code>-Miso</code> the standard dialect. Put the mode in the source, not only on the command line, or the unit means different things to different callers:</p>
 <pre><code>program hello;
@@ -186,6 +186,86 @@ end.</code></pre>
 <p>Everything the <code>interface</code> names is public API and creates a compile dependency in every client. Everything in <code>implementation</code> is invisible, including its <code>uses</code> list — so a helper unit referenced only by the implementation belongs there, and moving a <code>uses</code> from <code>interface</code> to <code>implementation</code> is the standard fix for a circular unit reference.</p>
 <p>Circular references are this model&#x27;s one structural problem: <code>A</code> using <code>B</code> in its interface while <code>B</code> uses <code>A</code> in its interface does not compile. Fixes, in order of preference: move the <code>uses</code> to <code>implementation</code>; extract the shared types into a third unit; or forward-declare (<code>TShape = class;</code>) in <code>interface</code> and declare the body in <code>implementation</code>, which works when only pointers are exchanged.</p>
 <p><code>initialization</code>/<code>finalization</code> replace the C++ static-constructor problem, but they run in an order determined by the unit graph, and a unit that depends on another&#x27;s initialized state without a <code>uses</code> edge will fail intermittently. Prefer an explicit <code>Init</code> call from the program file for anything that touches files, sockets or the registry.</p>
+<h2 id="generics-records-with-methods-and-managed-types">Generics, records with methods, and managed types</h2>
+<p>Generics in Pascal are compile-time text substitution with a type check, not a runtime feature. FPC spells the declaration <code>generic TFoo&lt;T&gt; = class</code> and every use <code>specialize TFoo&lt;Integer&gt;</code>; Delphi spells both <code>TFoo&lt;T&gt; = class</code> and <code>TFoo&lt;Integer&gt;</code>, and the <code>specialize</code> keyword is a syntax error there. That single difference is the most common reason a unit will not port in either direction.</p>
+<pre><code>unit Stack;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  SysUtils;
+
+type
+  { a fixed-capacity generic stack; objfpc mode requires `specialize` at the use site }
+  generic TStack&lt;T&gt; = class
+  private
+    FItems: array of T;
+    FCount: Integer;
+    procedure Grow;
+  public
+    procedure Push(const AItem: T);
+    function Pop: T;
+    property Count: Integer read FCount;
+  end;
+
+  TIntStack = specialize TStack&lt;Integer&gt;;
+
+implementation
+
+procedure TStack.Grow;
+begin
+  if FCount = Length(FItems) then
+    SetLength(FItems, Length(FItems) * 2 + 8);
+end;
+
+procedure TStack.Push(const AItem: T);
+begin
+  Grow;
+  FItems[FCount] := AItem;
+  Inc(FCount);
+end;
+
+function TStack.Pop: T;
+begin
+  if FCount = 0 then
+    raise Exception.Create(&#x27;pop from empty stack&#x27;);
+  Dec(FCount);
+  Result := FItems[FCount];
+end;
+
+end.</code></pre>
+<p>What the constraints allow, and what they do not: a type parameter can be constrained to <code>class</code>, <code>constructor</code>, <code>record</code> or an interface (<code>T: IComparable</code>), and that is the entire vocabulary — there is no structural constraint, no <code>where T: operator(+)</code>, no way to say &quot;T must support <code>=</code>&quot;. A generic that needs comparison either takes a <code>TComparison&lt;T&gt;</code> function, or constrains <code>T</code> to a class implementing an interface. That is why the RTL&#x27;s generic containers (<code>Generics.Collections</code>) take comparers as parameters rather than assuming them.</p>
+<pre><code>var
+  S: TIntStack;
+begin
+  S := TIntStack.Create;
+  try
+    S.Push(3);
+    S.Push(7);
+    WriteLn(S.Pop, &#x27; count=&#x27;, S.Count);
+  finally
+    S.Free;
+  end;
+end;</code></pre>
+<p>When a generic needs to compare, you supply the comparer: <code>uses Generics.Defaults;</code> then <code>Cmp: TComparison&lt;Integer&gt; := @CompareInts;</code>, where <code>CompareInts</code> is a plain <code>function(const A, B: Integer): Integer;</code> returning the sign of <code>A - B</code>. Assigning a <em>method</em> pointer there compiles in Delphi and fails at the call, because <code>TComparison</code> is a plain function reference, not a <code>reference to function of object</code>.</p>
+<p>Records with methods are the cheap alternative to a class, and worth preferring when the value is small and copied:</p>
+<pre><code>type
+  TMoney = record
+  private
+    FCents: Int64;
+  public
+    class function FromCents(ACents: Int64): TMoney; static;
+    function Plus(const AOther: TMoney): TMoney;
+    function AsString: string;
+    class operator +(const A, B: TMoney): TMoney;      // operator overloading on records
+    class operator =(const A, B: TMoney): Boolean;
+  end;</code></pre>
+<p>Two properties make this worth the ceremony. A record is a value: assignment copies, no <code>Free</code>, no nil check, and it can live in an array without a heap allocation per element. And with <code>{$modeswitch advancedrecords}</code> (objfpc) or in Delphi mode, a record can carry an operator, which turns <code>A + B</code> on money into checked integer arithmetic instead of a float.</p>
+<p>Managed types are the other half of the model, and the one that produces the worst bugs. <code>string</code>, dynamic arrays, interfaces, variants and (in Delphi) anonymous methods are reference-counted by compiler-inserted code. Delphi 10.3 and later let you write your own <code>Initialize</code>, <code>Finalize</code> and <code>Copy</code> operators on a record (<code>{$modeswitch advancedrecords}</code> on FPC has no equivalent), which is how a smart-pointer record owns a class instance and releases it on scope exit. That is the only garbage-collection-like facility either compiler has, and it only applies to records.</p>
+<p>The rule that keeps managed types safe: <strong>never <code>FillChar</code> or <code>Move</code> over a record containing one</strong>. <code>FillChar(R, SizeOf(R), 0)</code> on a record with a <code>string</code> field zeroes the reference count without releasing the string, so the buffer leaks and the next assignment can free memory that is still referenced. <code>Default(T)</code> is the supported reset; <code>Finalize(R)</code> releases without zeroing.</p>
+<p>Finally, <code>constref</code> versus <code>const</code>: <code>const</code> on a string or record avoids a copy on FPC and Delphi alike; <code>constref</code> guarantees no copy <em>and</em> passes by reference, which is what you want for a large record passed to a method. The one trap is <code>const</code> on an interface parameter — it does not stop the refcount traffic, because the compiler still has to add and release a reference on entry and exit.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myapp.lpr / myapp.dpr        program file: the only unit with a main begin..end block
 myapp.lpi                    Lazarus project (XML): units, search paths, build modes
@@ -265,6 +345,59 @@ valgrind --leak-check=full --error-exitcode=1 ./tests/testrunner --all</code></p
 <p>What it is not: a web-backend or data-science language. There are frameworks (<code>fcl-web</code>, <code>mORMot</code>, Delphi&#x27;s RAD Server, <code>Brook</code>, <code>Horse</code>), and they work, but the hiring pool and the library ecosystem are elsewhere. New development in this language is nearly always an extension of an existing Delphi or Lazarus product.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
 <ul><li>Treat <code>interface</code> as public API: it is the compile-time dependency edge, so keep helpers in <code>implementation</code> or a private unit.</li><li>Every <code>Create</code> goes inside <code>try ... finally obj.Free end</code>; class instances on the desktop compilers have no other owner.</li><li>Prefer <code>FreeAndNil(x)</code> to <code>x.Free</code> when the reference outlives the block — it nils it too, so a second free is harmless and a later <code>Assigned</code> check is meaningful.</li><li>Turn on <code>-Cr -Co</code> (or <code>{$R+}{$Q+}</code>) for every debug build; range and overflow checks are off by default and silent corruption is the alternative.</li><li>Never index an array by a literal bound: use <code>Low(a)..High(a)</code> and <code>Length(a)</code>, because static arrays follow their declared bounds and dynamic arrays are 0-based.</li><li><code>const</code> for read-only parameters — without it a <code>string</code> or record argument is copied; <code>var</code> for out-parameters, <code>out</code> when the callee must assign.</li><li>Use <code>and then</code> / <code>or else</code> when the second operand must not run (nil checks, bounds checks); plain <code>and</code>/<code>or</code> are not guaranteed to short-circuit.</li><li>Money in <code>Currency</code> or integer minor units, never <code>Single</code>/<code>Double</code>; compare floats with an epsilon, never <code>=</code>.</li><li>Build strings in a loop with <code>TStringBuilder</code>; <code>s := s + x</code> reallocates and copies the whole string every iteration.</li><li><code>string</code> is not one type across compilers or modes: in FPC its meaning follows <code>{$H}</code>/<code>-Sh</code>, and in Delphi 2009+ it is <code>UnicodeString</code> (UTF-16). Convert explicitly (<code>UTF8Encode</code>, <code>UTF8Decode</code>, <code>TEncoding</code>) at every file, socket and database boundary.</li><li>Avoid <code>with</code>: it hides which record is being written, and a new field with the same name silently captures the assignment.</li><li>Override <code>Destroy</code> with <code>override</code> and call <code>inherited Destroy</code> last; forgetting the <code>override</code> keyword creates a new method that never runs and leaks the ancestor&#x27;s fields.</li></ul>
+<h2 id="strings-encodings-and-the-unicode-trap">Strings, encodings and the Unicode trap</h2>
+<p><code>string</code> is not one type. It is whatever the compiler&#x27;s mode says it is, and the answer changes what <code>Length</code> returns, what <code>S[I]</code> gives you, and whether a byte-oriented API accepts it.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Type</th><th>Where it comes from</th><th>Unit of <code>Length</code></th></tr></thead><tbody><tr><td><code>ShortString</code></td><td>FPC without <code>{$H+}</code>, or explicit</td><td>bytes, maximum 255</td></tr><tr><td><code>AnsiString</code></td><td><code>{$H+}</code> / <code>-Sh</code>, the FPC default in objfpc mode</td><td>bytes, with a code page attached</td></tr><tr><td><code>UTF8String</code></td><td>explicit; <code>AnsiString(CP_UTF8)</code></td><td>bytes — a 3-byte character counts as 3</td></tr><tr><td><code>UnicodeString</code></td><td>Delphi 2009+, FPC with <code>{$modeswitch unicodestrings}</code></td><td>UTF-16 code units — a non-BMP character counts as 2</td></tr><tr><td><code>WideString</code></td><td>COM compatibility</td><td>UTF-16 code units, BSTR-allocated</td></tr><tr><td><code>RawByteString</code></td><td>explicit, no code page</td><td>bytes, no conversion on assignment</td></tr></tbody></table></div>
+<p>The consequences, in the order they bite:</p>
+<ul><li><strong><code>Length(S)</code> is not the number of characters</strong> unless <code>S</code> is a <code>UnicodeString</code> and the text is in the BMP. Use <code>UTF8Length(S)</code> on FPC (from <code>LazUTF8</code> or <code>LazUnicode</code>) or <code>S.Length</code> on a Delphi <code>UnicodeString</code>, and never index a UTF-8 string by character position.</li><li><strong><code>S[I]</code> on an <code>AnsiString</code> is a byte.</strong> Slicing a UTF-8 string with <code>Copy(S, 1, 10)</code> can split a character in half, which is how a database column ends up with a replacement character in the middle of a name.</li><li><strong>Assignment between <code>AnsiString</code> and <code>UnicodeString</code> converts implicitly</strong>, using the code pages attached to the values. That works until a <code>RawByteString</code> or a cast erases the code page, after which the conversion is a guess and the guess is wrong.</li><li><strong><code>{$H+}</code> changes what every <code>string</code> in the unit means.</strong> Each unit is compiled with its own directives, so a unit published with <code>string</code> in its <code>interface</code> means different things to different clients — which is why the directive belongs in every unit, not just the program file.</li><li><strong><code>SetCodePage(S, CP_UTF8, True)</code></strong> converts the bytes in place (the third parameter asks for a real conversion); <code>SetCodePage(S, CP_UTF8, False)</code> only relabels them. Relabelling without converting is the single most common mojibake generator in FPC code.</li></ul>
+<p>Doing it properly at every boundary — file, socket, database, console:</p>
+<pre><code>program utf8demo;
+{$mode objfpc}{$H+}
+
+uses
+  SysUtils, Classes;
+
+function ReadAllUTF8(const FileName: string): UnicodeString;
+var
+  Stream: TFileStream;
+  Bytes: TBytes;
+begin
+  Stream := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
+  try
+    SetLength(Bytes, Stream.Size);
+    if Length(Bytes) &gt; 0 then
+      Stream.ReadBuffer(Bytes[0], Length(Bytes));        // raw bytes, no interpretation
+    Result := UTF8Decode(BytesToString(Bytes));          // decode exactly once
+  finally
+    Stream.Free;
+  end;
+end;
+
+procedure WriteAllUTF8(const FileName: string; const S: UnicodeString);
+var
+  Out_: TFileStream;
+  Bytes: TBytes;
+begin
+  Bytes := BytesOf(UTF8Encode(S));                       // encode exactly once
+  Out_ := TFileStream.Create(FileName, fmCreate);
+  try
+    if Length(Bytes) &gt; 0 then
+      Out_.WriteBuffer(Bytes[0], Length(Bytes));
+  finally
+    Out_.Free;
+  end;
+end;
+
+var
+  Text: UnicodeString;
+begin
+  Text := ReadAllUTF8(ParamStr(1));
+  WriteLn(&#x27;characters: &#x27;, Length(Text));                 // UTF-16 code units
+  WriteAllUTF8(ParamStr(1) + &#x27;.out&#x27;, Text);
+end.</code></pre>
+<p>On Delphi the same job is shorter and the encodings are explicit in the API: <code>TFile.ReadAllText(Path, TEncoding.UTF8)</code> and <code>TFile.WriteAllText(Path, Text, TEncoding.UTF8)</code>. <code>TEncoding.ANSI</code> means the system code page, which is a different file on every machine — never write it into a data format.</p>
+<p>Console output is its own boundary: on Windows, <code>WriteLn</code> uses the console code page, so UTF-8 needs <code>SetConsoleOutputCP(CP_UTF8)</code> (unit <code>Windows</code>) or an accented character arrives as <code>?</code>. Writing UTF-8 to a pipe is correct regardless of locale; it is the terminal that misrenders it.</p>
+<p>One comparison rule survives all of this: <code>UpperCase</code>/<code>LowerCase</code> on non-ASCII text is wrong, because the RTL casing is per-byte or per-UTF-16-unit and implements no full case folding, and <code>CompareText</code> is ASCII case-insensitivity and nothing more. Fold to a canonical form yourself for identifiers and keys.</p>
 <h2 id="common-tasks-with-code">Common tasks, with code</h2>
 <p>A complete console program — a word counter with a record result and a <code>try..finally</code> around the one allocation:</p>
 <pre><code>program wc;
@@ -436,6 +569,64 @@ fpc -Mobjfpc -Sh -gl -Cr -Co -Ci -Ct -Sa -vw -vn -vh \
 valgrind --leak-check=full --error-exitcode=1 ./bin/testrunner --all
 fpc -Mobjfpc -Sh -O3 -Xs -Fu./src -FE./bin ./src/hello.pas</code></pre>
 <p>Two notes that save an afternoon each. <code>-gh</code> (heaptrc) plus <code>-gl</code> (line info) together produce a leak report with allocation line numbers; <code>-gh</code> alone gives addresses. And <code>-B</code> on the first CI build, because a stale <code>.ppu</code> in <code>lib/</code> will happily link against a unit that no longer matches its source.</p>
+<h2 id="interop-c-libraries-dlls-and-the-abi">Interop: C libraries, DLLs and the ABI</h2>
+<p>Calling C from Pascal is a declaration plus a calling convention, and the failures are almost always about layout, calling convention or string type — in that order.</p>
+<pre><code>unit sqlite3mini;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  SysUtils, ctypes;
+
+const
+  SQLITE_OK = 0;
+  SQLITE_ROW = 100;
+  SQLITE_DONE = 101;
+
+type
+  Psqlite3 = Pointer;
+  Psqlite3_stmt = Pointer;
+
+  { the C prototypes, translated: cdecl on Linux, stdcall on 32-bit Windows }
+  function sqlite3_open(const filename: PAnsiChar; out db: Psqlite3): Integer;
+    cdecl; external &#x27;sqlite3&#x27; name &#x27;sqlite3_open&#x27;;
+  function sqlite3_close(db: Psqlite3): Integer;
+    cdecl; external &#x27;sqlite3&#x27; name &#x27;sqlite3_close&#x27;;
+  function sqlite3_prepare_v2(db: Psqlite3; const zSql: PAnsiChar; nByte: Integer;
+    out stmt: Psqlite3_stmt; out tail: PAnsiChar): Integer;
+    cdecl; external &#x27;sqlite3&#x27; name &#x27;sqlite3_prepare_v2&#x27;;
+  function sqlite3_step(stmt: Psqlite3_stmt): Integer;
+    cdecl; external &#x27;sqlite3&#x27; name &#x27;sqlite3_step&#x27;;
+
+implementation
+
+end.</code></pre>
+<p>The rules behind that unit:</p>
+<ul><li><strong><code>external &#x27;name&#x27;</code></strong> resolves at load time against <code>libname.so</code>, <code>name.dll</code> or <code>libname.dylib</code>, so the library must be on the loader&#x27;s search path. <code>external</code> with no name links against an object already in the program; <code>external &#x27;libfoo.a&#x27;</code> links a static library. Delphi&#x27;s loader searches the executable&#x27;s directory <em>before</em> the system one — a DLL-hijack path if that directory is user-writable.</li><li><strong>Calling convention is part of the ABI.</strong> <code>cdecl</code> for most portable C libraries; <code>stdcall</code> for Win32 API and COM; <code>register</code> (Delphi&#x27;s default for methods) is not a C convention. Getting it wrong does not fail to compile — it corrupts the stack, usually on the first call that returns a struct or takes more than a couple of arguments.</li><li><strong><code>{$packrecords C}</code></strong> (or <code>-Sa</code>-style packing flags) makes records match C struct layout: no padding inserted, natural alignment. The default <code>{$packrecords}</code> is compiler-specific and has changed between FPC versions, so put the directive in the unit that declares the records. Delphi spells it <code>{$A-}</code> (byte alignment) or <code>{$ALIGN 8}</code>.</li><li><strong>Integer widths.</strong> <code>Integer</code> is 32-bit everywhere; <code>LongInt</code> stays 32-bit where C&#x27;s <code>long</code> is 64-bit; <code>NativeInt</code>/<code>PtrInt</code> map to <code>intptr_t</code>, <code>NativeUInt</code> to <code>size_t</code>, and the <code>ctypes</code> unit names them for exactly this. A Windows <code>BOOL</code> is a 4-byte <code>LongBool</code>, not a 1-byte Pascal <code>Boolean</code>.</li><li><strong>Strings at the boundary.</strong> <code>PAnsiChar</code> is <code>char*</code>; <code>PWideChar</code> is <code>wchar_t*</code>, which is 2 bytes on Windows and 4 on Linux — prefer wrapping a <code>wchar_t*</code> API in a UTF-8 one. <code>PChar</code> is <code>PAnsiChar</code> in FPC without <code>{$modeswitch unicodestrings}</code> and <code>PWideChar</code> in Delphi, so the alias silently changes width across compilers. Pass a NUL-terminated copy (<code>PAnsiChar(AnsiString(S))</code>) and keep the <code>AnsiString</code> alive in a local for the call.</li><li><strong>Callbacks.</strong> A C function pointer is <code>function(...): T; cdecl;</code>. A Pascal <em>method</em> pointer (<code>procedure of object</code>) is two words and is not one — pass a plain <code>cdecl</code> procedure plus your object as a <code>Pointer</code> user-data argument.</li><li><strong>Structs by value.</strong> A C function taking a struct by value needs the same field order and packing. If the C header uses bitfields, translate them to an explicit integer plus accessor functions — Pascal has <code>bitpacked record</code> in FPC and <code>{$BITPACKING ON}</code> in Delphi, but both are easy to get subtly wrong against a specific compiler&#x27;s bit order.</li></ul>
+<p>Dynamic loading, when the library may be absent:</p>
+<pre><code>uses
+  DynLibs;
+
+var
+  Lib: TLibHandle;
+  GetPid: function: LongInt; cdecl;
+begin
+  Lib := LoadLibrary(&#x27;libc.so.6&#x27;);          // Windows: &#x27;kernel32.dll&#x27; / LoadLibrary
+  if Lib = NilHandle then
+    raise Exception.Create(&#x27;cannot load library&#x27;);
+  try
+    Pointer(GetPid) := GetProcAddress(Lib, &#x27;getpid&#x27;);
+    if not Assigned(GetPid) then
+      raise Exception.Create(&#x27;getpid not found&#x27;);
+    WriteLn(&#x27;pid = &#x27;, GetPid());
+  finally
+    UnloadLibrary(Lib);
+  end;
+end;</code></pre>
+<p>COM and OLE on Windows is the one place the language&#x27;s interface support pays off: an interface declared with a GUID (<code>[&#x27;{00000000-0000-0000-C000-000000000046}&#x27;]</code>) and descending from <code>IUnknown</code> can be passed to any COM API, because Delphi and FPC both lay it out as a vtable in the COM order. A wrong GUID is a runtime <code>EOleSysError</code>, not a compile error.</p>
+<p>The other interop direction is <code>Pas2JS</code> and <code>-Twasm32</code>, where <code>external</code> binds to JavaScript globals or WebAssembly imports; the same unit can serve both if the <code>external</code> names sit behind <code>{$IFDEF}</code>.</p>
 <h2 id="top-defects">Top defects</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td>Off-by-one on a declared array bound</td><td><code>ERangeError</code> with checks on, wrong neighbour data with checks off</td><td>size from the domain, index with <code>Low</code>/<code>High</code></td></tr><tr><td>Dynamic array treated as 1-based</td><td>first element never written, last index raises</td><td><code>SetLength(a, n)</code> gives <code>a[0]..a[n-1]</code></td></tr><tr><td>Class instance never freed</td><td>memory grows per operation, heaptrc lists the allocation line</td><td><code>try..finally Free</code> at every <code>Create</code></td></tr><tr><td>Use after free / double free</td><td>access violation or corrupted heap at a later, unrelated point</td><td><code>FreeAndNil</code>, and never keep a borrowed reference past the owner&#x27;s scope</td></tr><tr><td>Method called on a nil reference</td><td>access violation at address 0, no useful frame</td><td><code>Assigned(obj)</code> before the call; initialise fields in the constructor</td></tr><tr><td><code>except</code> with an empty body</td><td>failure vanishes, caller sees a plausible wrong result</td><td>log <code>E.ClassName</code>/<code>E.Message</code> and <code>raise;</code> (bare re-raise)</td></tr><tr><td><code>Create</code> outside <code>try..finally</code></td><td>leak only on the exception path, so tests pass</td><td>allocate first, then enter <code>try</code></td></tr><tr><td><code>FillChar</code>/<code>Move</code> over a managed type</td><td>refcount destroyed; crash or leak at an unrelated <code>Free</code></td><td>only on plain records and buffers; use <code>Finalize</code>/<code>SetLength</code> for managed fields</td></tr><tr><td>UTF-8 and UTF-16 mixed</td><td>mojibake, or text that grows on each round trip</td><td>explicit conversion at every boundary; never cast bytes to <code>string</code></td></tr><tr><td>Integer overflow wraps</td><td>negative totals, absurd offsets</td><td><code>-Co</code>, and <code>Int64</code> for accumulators</td></tr><tr><td><code>/</code> used where integer division was meant</td><td>result is a float, comparisons and indexes break</td><td><code>div</code> and <code>mod</code> for integers</td></tr><tr><td>Interface implemented without refcounting</td><td>object freed while still referenced, or never freed</td><td>descend from <code>TInterfacedObject</code>, or implement <code>_AddRef</code>/<code>_Release</code> deliberately</td></tr><tr><td><code>.dfm</code>/<code>.lfm</code> edited by hand</td><td><code>Error reading ...</code> at form creation</td><td>edit in the IDE, or keep resource and unit in one commit</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
@@ -450,14 +641,25 @@ fpc -Mobjfpc -Sh -O3 -Xs -Fu./src -FE./bin ./src/hello.pas</code></pre>
 <p>Wins, in order:</p>
 <ol><li>A better algorithm or a better query — the fastest loop is the one not run.</li><li><code>TStringBuilder</code> instead of <code>+</code> in a loop; <code>s := s + x</code> reallocates and copies the prefix.</li><li>Stop creating and freeing objects per iteration: reuse one instance, pool them, or make the type a record.</li><li><code>const</code> on record and string parameters, to remove the copy at every call.</li><li>Cache a property read in a local: <code>for I := 0 to List.Count - 1</code> re-reads <code>Count</code> through a getter each pass.</li><li>Preallocate dynamic arrays with one <code>SetLength</code> instead of growing inside the loop.</li><li><code>-O2</code>/<code>-O3</code> and whole-program optimisation at release, after the first six.</li></ol>
 <p>The waste of time: hand-unrolling loops and rewriting <code>if</code> chains as <code>case</code> for speed. The compiler already emits a jump table for an ordinal <code>case</code>, and the profile almost never points at the branch — it points at the allocation or the string copy.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<p>A large Pascal codebase is usually a large <em>old</em> codebase, and the costs are specific:</p>
+<ul><li><strong>Recompilation is interface-shaped.</strong> Every unit that <code>uses</code> a changed unit&#x27;s <code>interface</code> recompiles, transitively. The fix is architectural, not a flag: keep the <code>interface</code> of a widely-used unit small, push detail into <code>implementation</code>, and put shared types in a small leaf unit nothing else depends on. <code>-B</code> (rebuild all) on CI hides the problem in development and makes it visible in the build log — a ten-minute build after a one-line change to a common unit is a dependency-graph smell.</li><li><strong>No namespaces.</strong> Unit names are global, so two libraries both called <code>Utils</code> collide, and the workaround is a prefix convention (<code>AcmeUtils</code>) enforced by review. Lazarus packages scope search paths, but nothing stops two units exporting the same identifier — the compiler picks one and the error surfaces in a third unit.</li><li><strong>The class/record split spreads.</strong> Half the code owns heap objects and half is value types, and the boundary is where the bugs are: a record returned by a function that owned a <code>class</code> field, an object stored in a <code>TList</code> as <code>Pointer</code>, a <code>TObjectList</code> holding something that is not a <code>TObject</code>. <code>TObjectList&lt;T&gt;</code> (Delphi) and <code>Generics.Collections</code> (FPC) remove most of that, at the cost of <code>specialize</code> noise in FPC.</li><li><strong>Forms are source files.</strong> A <code>.dfm</code>/<code>.lfm</code> with a thousand components loads by name at startup, so a rename in the unit and not in the resource is a runtime error in a code path no test touches. Large VCL applications are also slow to start because form creation is eager; <code>Application.CreateForm</code> for every form at startup is the classic 8-second splash screen.</li><li><strong>Deployment.</strong> A Delphi application ships either with runtime packages (<code>.bpl</code>, smaller but version-coupled to the compiler&#x27;s RTL) or statically linked (bigger, self-contained). Mixing the two produces <code>Cannot load package &#x27;rtl280.bpl&#x27;</code> at startup on a machine with a different Delphi runtime installed — a real support ticket generator. Static linking plus one directory is the boring correct answer.</li><li><strong>Threads and the VCL.</strong> Any UI update from a worker thread must go through <code>TThread.Synchronize</code> or <code>Queue</code>; a direct property write from a thread works in testing and corrupts the window handle under load. <code>CheckSynchronize</code> must be called if you use <code>Queue</code> outside the main thread&#x27;s message loop, and a console program that queues and never pumps simply hangs.</li><li><strong>Memory fragmentation, not leaks.</strong> A service that creates and frees many small objects per request fragments the heap; the symptom is a working set that grows for a week and then the process dies, and the fix is pooling the hot types or making them records. FastMM&#x27;s full debug mode (Delphi) or <code>-gh</code> plus a soak test is how you find it.</li><li><strong>Two compilers, two behaviours.</strong> Anything that must build with both FPC and Delphi lives at the intersection: no inline variables, no <code>TFile</code>, no anonymous methods, <code>specialize</code> everywhere, <code>{$IFDEF FPC}</code> around the few places that differ. That intersection is smaller than either dialect, and a codebase that claims portability without a CI job on both is not portable.</li></ul>
+<p>None of this argues for a rewrite. It argues for a yearly dependency-graph review, a soak test under heap checking, and one CI job that builds from clean with <code>-B</code>.</p>
 <h2 id="security">Security</h2>
 <ul><li>SQL built by concatenation into <code>Query.SQL.Text</code> gives injection. Use parameters (<code>ParamByName(&#x27;name&#x27;).AsString</code>) and never interpolate identifiers.</li><li>Length taken from input into <code>StrPCopy</code>, <code>StrLCopy</code>, <code>Move</code> or <code>CopyMemory</code> gives a buffer overflow. Bound every copy by the real destination size and prefer <code>SetLength</code> plus a checked <code>Move</code>.</li><li><code>TReader.ReadComponent</code> or <code>ReadComponentRes</code> on untrusted data instantiates the class names in the stream. Never stream objects from an untrusted source; parse a plain format instead.</li><li>Certificate verification switched off — an empty <code>VerifyMode</code> on the SSL IO handler (<code>TIdSSLIOHandlerSocketOpenSSL</code>), or an <code>OnVerifyPeer</code> handler that always returns true — turns TLS into plaintext. Keep verification on and fix the certificate, not the check.</li><li>File paths built from user input in <code>TFile.ReadAllText</code>, <code>AssignFile</code> or <code>TFileStream</code> give arbitrary read and write. Canonicalise the path and confirm it stays under the intended root.</li><li><code>Random</code>/<code>RandomRange</code> are not cryptographic. Use the OS CSPRNG (<code>BCryptGenRandom</code> on Windows, <code>/dev/urandom</code> elsewhere) for tokens, session ids and password resets.</li><li><code>LoadLibrary(&#x27;foo.dll&#x27;)</code> with a bare name is a DLL-hijack path on Windows. Load by full path from a directory only the installer can write.</li><li>Returning <code>E.Message</code> or a stack trace to the client leaks SQL, paths and table names. Log it, return a generic message and a correlation id.</li><li><code>TRegistry</code> writes inherit the process&#x27;s permissions; a service running as <code>LocalSystem</code> and writing a user-writable path is a privilege-escalation primitive.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p>The conventions here are older and more uniform than in most languages, which is a gift: a Pascal file from 1998 and one from last year are recognisably the same shape.</p>
+<ul><li><strong>Type prefixes carry meaning.</strong> <code>T</code> for a type (<code>TConfig</code>), <code>I</code> for an interface (<code>IFileStore</code>), <code>E</code> for an exception class (<code>EConfigError</code>), <code>F</code> for a field (<code>FValues</code>), <code>A</code> for a parameter (<code>AName</code>). The prefix is not decoration: <code>F</code> on a field is how a reader knows an assignment mutates state, and <code>A</code> on a parameter is how they know it came from outside.</li><li><strong>Keywords lowercase, identifiers as declared.</strong> <code>begin</code>, <code>end</code>, <code>if</code>, <code>then</code>, <code>procedure</code> in lowercase, everything else in whatever case the declaration used. Pascal is case-insensitive, so consistency is a human convention — and mixed case in one file is the first thing a reviewer notices.</li><li><strong><code>begin</code>/<code>end</code> on their own lines</strong>, two-space indent (FPC and Lazarus default), no <code>begin</code> on the same line as <code>if</code>. <code>jcf</code> with a shared <code>jcfsettings.cfg</code> makes this mechanical, which is the point.</li><li><strong>One unit, one purpose, and a name that says it.</strong> <code>AcmeInvoiceTotals</code>, not <code>Utils2</code>. The unit name is a global identifier, so it is also the namespace.</li><li><strong><code>interface</code> minimal, <code>implementation</code> maximal.</strong> A helper used by one procedure belongs in <code>implementation</code>; a helper used by two units belongs in a third unit, not in <code>interface</code> of the first.</li><li><strong><code>Result</code> is assigned, never the function name.</strong> <code>Result := x</code> is unambiguous; <code>Foo := x</code> (the old form) breaks the moment a parameter or local shares the function&#x27;s name, and nothing warns.</li><li><strong><code>Exit</code> with a value</strong> (<code>Exit(False)</code>) instead of a <code>goto</code>-shaped flag variable. Delphi and objfpc mode both support it; it turns a nested <code>if</code> ladder into guard clauses.</li><li><strong>Exceptions for exceptional conditions, error codes for expected ones.</strong> A missing config key is not an exception; a corrupt file is. And an <code>except</code> block with an empty body is a bug report waiting to happen — log <code>E.ClassName</code> and <code>E.Message</code>, then <code>raise;</code>.</li><li><strong><code>try..finally</code> for cleanup, <code>try..except</code> for handling, never one block for both</strong> unless you understand that a <code>raise</code> inside <code>finally</code> discards the original exception.</li><li><strong>Comments: <code>//</code> for one line, <code>{ }</code> for a block, and <code>(** ... *)</code> only if you generate documentation.</strong> A commented-out block of code should be deleted, not commented — version control remembers it.</li><li><strong><code>{$IFDEF}</code> at the top of a unit, in one place.</strong> Scattered conditional compilation ends in four variants nobody can build.</li></ul>
+<p>A unit that follows all of that is reviewable in a couple of minutes. The formatter settles whitespace; the rest is a checklist:</p>
+<pre><code>jcf -config=jcfsettings.cfg -R src -inplace -y            # rewrite every .pas under src/
+fpc -Mobjfpc -Sh -vw -vn -vh -Fu./src -Cn src/hello.pas   # compile-only, warnings on</code></pre>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every <code>Create</code> is inside <code>try..finally Free</code>, including on the early-return paths.</li><li>Every array index is derived from <code>Low</code>/<code>High</code>/<code>Length</code>, and no code assumes 1-based or 0-based without a comment.</li><li>Every <code>except</code> either logs and re-raises, or handles a specific exception class by name.</li><li>Debug builds carry range and overflow checks; the release build is the only one that does not.</li><li>Anything address-sized is <code>NativeInt</code>/<code>PtrInt</code>, not <code>Integer</code>.</li><li>Every string crossing a file, socket, database or API boundary is converted explicitly, not cast.</li><li>Money and quantities are <code>Currency</code> or integer minor units.</li><li><code>Assigned</code> is checked before a method call through a reference that can be nil.</li><li>No <code>with</code> block, no <code>FillChar</code>/<code>Move</code> on a record with managed fields.</li><li>Interface implementations descend from <code>TInterfacedObject</code> or implement refcounting on purpose.</li><li><code>.dfm</code>/<code>.lfm</code> changes are in the same commit as the unit change that matches them.</li><li>String building inside a loop uses <code>TStringBuilder</code>.</li><li><code>uses</code> in <code>interface</code> is minimal; anything only the implementation needs sits in <code>implementation</code>.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://www.freepascal.org/docs.html">Free Pascal online documentation</a></li><li><a href="https://www.freepascal.org/docs-html/ref/ref.html">Free Pascal Language Reference guide</a></li><li><a href="https://www.freepascal.org/docs-html/user/user.html">Free Pascal User&#x27;s Guide (compiler options and messages)</a></li><li><a href="https://wiki.freepascal.org/">Free Pascal and Lazarus wiki</a></li><li><a href="https://docwiki.embarcadero.com/RADStudio/en/Delphi_Language_Guide">Delphi Language Guide (Embarcadero DocWiki)</a></li></ul>
+<p>Record both compilers in CI: <code>fpc -iV</code> prints the version, and the Delphi side needs the release name from the IDE&#x27;s About box, because the DocWiki URL resolves to whatever release is current. A unit that claims to build on both needs a job on both, not a note in a README.</p>
 <p>Checked December 2026. The FPC documentation set served from <code>freepascal.org</code> is version 3.2.2, dated May 2021, so any feature newer than that is documented only in the compiler&#x27;s own <code>docs/</code> tree and its release notes — check the current release before relying on it. The DocWiki URL is version-agnostic and resolves to whichever Delphi release is current, so record the release name you read it against.</p></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#free-pascal-and-delphi-two-compilers-one-language">Free Pascal and Delphi: two compilers, one language</a><a href="#language-tour">Language tour</a><a href="#units-and-the-interface-contract">Units and the interface contract</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#where-the-code-still-runs">Where the code still runs</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#free-pascal-and-delphi-two-compilers-one-language">Free Pascal and Delphi: two compilers, one language</a><a href="#language-tour">Language tour</a><a href="#units-and-the-interface-contract">Units and the interface contract</a><a href="#generics-records-with-methods-and-managed-types">Generics, records with methods, and managed types</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#where-the-code-still-runs">Where the code still runs</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#strings-encodings-and-the-unicode-trap">Strings, encodings and the Unicode trap</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#interop-c-libraries-dlls-and-the-abi">Interop: C libraries, DLLs and the ABI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#style-and-conventions">Style and conventions</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="odin.html">← Odin</a><a class="next" href="perl.html">Perl →</a></nav></section>
 </main>

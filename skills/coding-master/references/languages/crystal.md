@@ -38,6 +38,8 @@ The build is `crystal build`, or `shards build` for the targets declared in `sha
 
 Version boundaries that matter when reading old code: `-Dpreview_mt` versus `Fiber::ExecutionContext` (the flag is deprecated), the pre-1.0 `Log`/`BigDecimal` shards versus the standard-library versions, and pre-0.35 `HTTP::Server` handler signatures. Anything from before 1.0 may need small edits to compile.
 
+The 1.x promise covers the language and the standard library, not the shard ecosystem, and that distinction bites in practice: a shard that stopped tracking the compiler fails to build on a new release long before the standard library does. Record the compiler version in `shard.yml` under `crystal:` with a real lower bound, and treat a compiler upgrade as a change that needs its own CI run rather than a background event.
+
 ## Language tour
 
 ```crystal
@@ -132,7 +134,7 @@ Two language features do most of the work in real code. `record Money, cents : I
 
 ## Project structure
 
-```
+```text
 myapp/
 ├── shard.yml               # name, version, authors, targets, dependencies, crystal version
 ├── shard.lock              # exact resolved versions — commit for apps, ignore for libs
@@ -231,6 +233,41 @@ dependencies:
 ```
 
 Two flags earn their place in a Makefile. `--no-codegen` turns the compiler into a type checker and is the fastest feedback loop available — seconds instead of a full LLVM run. `--error-trace` prints the whole instantiation chain instead of the leaf error, and without it a type error inside a generic macro expansion is unreadable.
+
+### Compiler flags worth knowing
+
+| Flag | Effect | When it matters |
+|---|---|---|
+| `--release` | `-O3 --single-module` | before any benchmark, and for anything shipped |
+| `--no-debug` | strips DWARF from a release build | smaller binary; no useful backtraces |
+| `--debug` | keeps symbols even with `--release` | profiling and gdb both need this |
+| `--static` | fully static link | musl only; glibc static linking is not supported |
+| `--no-codegen` | parse and type-check, emit nothing | the fastest feedback loop in the toolchain |
+| `--error-trace` | prints the whole instantiation chain | any error inside a generic or macro |
+| `--stats` | compile time, memory, and codegen breakdown | finding which file or generic costs the build |
+| `--progress` | prints per-file progress | long builds where silence looks like a hang |
+| `--threads N` | codegen parallelism | CI runners with more than four cores |
+| `--cross-compile` | emits object files and prints the link command | building for another libc or architecture |
+| `-Dkey` / `-Dkey=value` | defines a compile-time flag for `flag?` | feature switches and platform branches |
+| `-Dwithout_openssl` etc. | prelude switches that drop a dependency | static builds without OpenSSL |
+| `--link-flags "-static"` | extra linker arguments | when `--static` alone is not enough |
+
+Two of these are worth wiring into a Makefile on day one: `--no-codegen` as the type-check target, and `--stats` behind an occasional `make stats` so a slow build has a number attached to it.
+
+```bash
+crystal build --stats src/myapp.cr 2>&1 | tail -20
+```
+
+The output breaks down parse, semantic and codegen time and names the largest generated functions. A single generic method instantiated over twenty types usually dominates; narrowing the union or splitting the method is the fix.
+
+### The `CRYSTAL_WORKERS` variable
+
+The runtime reads `CRYSTAL_WORKERS` at startup and sizes the default execution context from it. Setting it to `1` is the fastest way to prove a bug is a concurrency bug: if the failure disappears single-threaded, the defect is shared mutable state, not logic.
+
+```bash
+CRYSTAL_WORKERS=1 ./bin/myapp
+CRYSTAL_WORKERS=8 ./bin/myapp
+```
 
 ## Idioms that matter
 
@@ -459,6 +496,11 @@ jobs:
 | Exception raised inside a `spawn`ed fiber | the failure never reaches the spawning fiber; the work just stops | wrap the body in `begin`/`rescue` and report through a channel |
 | `Float64` for money | cent-level drift accumulating in totals | integer minor units or `BigDecimal` |
 | Macro-heavy DSL | errors point into expanded code and compile time explodes | move logic into methods and generics |
+| `spawn` in a tight loop with no bound | memory climbs, scheduler latency spikes, requests time out | a fixed worker pool reading from a channel |
+| A fiber loop that never blocks | one connection accepted, then the server stops responding | `Fiber.yield` or a real blocking call inside the loop |
+| Shared `Hash` across fibers under `CRYSTAL_WORKERS>1` | wrong results only in the parallel build | `Mutex`, or give the hash one owning fiber |
+| Compile-time `env` used for a secret | the value is in the binary, readable with `strings` | read it at runtime instead |
+| `select` without a `timeout` branch | a caller waits forever when the producer dies | always pair a `receive` with a deadline |
 
 ## Debugging
 
@@ -481,6 +523,59 @@ crystal spec spec/foo_spec.cr:42                # rerun the single failing examp
 
 Three tells that identify the usual culprit: `undefined method 'x' for Nil` always means a union you never narrowed, not a missing method — look for the `[]?`/`find`/`try` that produced it; a spec that passes alone and fails in the suite means leaked class-level or constant state, since the whole suite runs in one process; and a program that finishes its work but never exits means a fiber waiting on a channel that nobody will send to.
 
+### A worked session
+
+The symptom: the service compiled yesterday and does not compile today, after a change that touched only a view helper.
+
+```bash
+$ crystal build --no-codegen src/app.cr
+Showing last frame. Use --error-trace for full trace.
+
+In src/views/user.cr:14:12
+
+ 14 | puts user.name.upcase
+              ^---
+Error: undefined method 'name' for Nil (compile-time type is (User | Nil))
+```
+
+1. **Read the type, not the method name.** The message says the receiver is `User | Nil`. There is no missing `name` method on `User`; there is a `Nil` in the union that the code never narrowed. Crystal is telling you the truth about a union, and the fix is a branch, not a method definition.
+
+2. **Find where the nil came from.** `user` is a local, so the assignment is in this function:
+
+```crystal
+# src/views/user.cr
+def render_user(id : Int32) : String
+  user = UserQuery.find(id)          # => User?
+  puts user.name.upcase              # union not narrowed
+end
+```
+
+`UserQuery.find` returns `User?` by design. The call compiled before because the previous version of this file had a guard that the edit removed.
+
+3. **Ask the compiler what it thinks**, rather than guessing, when the chain is longer:
+
+```bash
+crystal tool context -c src/views/user.cr:14:12 src/views/user.cr
+```
+
+That prints the inferred type of `user` at that position, which is the whole question.
+
+4. **Fix it at the boundary.** Narrow once, at the point the value enters, so every later line is untyped-nil-free:
+
+```crystal
+def render_user(id : Int32) : String
+  user = UserQuery.find(id)
+  return "unknown user" unless user        # narrows User? to User below
+  user.name.upcase
+end
+```
+
+5. **If the narrowing is genuinely impossible**, `user.not_nil!` compiles — and it is the wrong fix here, because it moves a compile error into a runtime `NilAssertionError` on exactly the input that used to be handled.
+
+6. **Gate the class of bug.** `crystal build --no-codegen` in CI catches this in seconds, before the slow full build, and it is the single highest-value line you can add to a pipeline for a Crystal project.
+
+The other compile-time failure worth recognising on sight is a macro expansion error. The trace names a line inside generated code that does not exist in your source; `crystal tool expand -c <file>:<line>:<col> <file>` prints the expansion, and the actual mistake is almost always an argument the macro expected in a different form.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -498,6 +593,12 @@ Three tells that identify the usual culprit: `undefined method 'x' for Nil` alwa
 | `Missing hash key: "k" (KeyError)` | `Hash#[]` on an absent key | `h["k"]?`, `fetch` with a default, or `has_key?` |
 | `Channel::ClosedError` | send or receive after close | check `closed?`; a closed channel is an end-of-stream signal, not an error |
 | `undefined local variable or method 'x'` | a name the compiler cannot resolve in scope | check spelling, or the block parameter shadowing it |
+| `Error: undefined method 'name' for Nil (compile-time type is (User \| Nil))` | a union that was never narrowed | add a branch or `.try`, not a `not_nil!` |
+| `Error: no overload matches 'Foo#bar' with type (String \| Nil)` | an argument carries a union the overload does not accept | narrow before the call, or add an overload that accepts `Nil` |
+| `Error: can't infer the type of instance variable '@x' of Foo` on a macro-generated ivar | the macro assigned it in a branch the inference cannot follow | declare the ivar type explicitly in the class body |
+| `Error: undefined constant Foo` inside a macro expansion | the macro refers to a name that is not required at the expansion site | `require` it in the file that invokes the macro |
+| `Error: wrong number of arguments for 'Foo#bar' (given 2, expected 1)` after a macro change | the generated method signature differs from the call | run `crystal tool expand` and read the generated `def` |
+| `Error: can't find crate for 'std'` / linker errors on a `--static` build | glibc cannot be linked statically with the full prelude | build inside an Alpine (musl) image |
 
 ## Performance
 
@@ -575,12 +676,221 @@ LibC.qsort(values.to_unsafe, values.size, sizeof(Int32), cmp)
 
 Rules that keep FFI safe: a `fun` declared with the wrong signature is undefined behaviour, not a link error; pass `Slice` and convert with `to_unsafe` at the boundary; wrap every pointer in a Crystal class that frees it in `finalize` or an explicit `close`; and never let an exception cross into C. `unsafe { }` is only a marker that you are doing pointer arithmetic deliberately — it disables no checks.
 
+## Macros and compile-time code
+
+A macro receives the AST of its arguments, not their values, and runs in a separate compile-time language with its own syntax: `{{ }}` interpolates a value into the generated code, `{% %}` runs control flow at compile time. Everything the compiler can see about the enclosing type is available as `@type`.
+
+```crystal
+# A getter per name, generated at compile time.
+macro string_getters(*names)
+  {% for name in names %}
+    def {{name.id}} : String
+      @{{name.id}}.to_s
+    end
+  {% end %}
+end
+
+class Config
+  @host = "127.0.0.1"
+  @port = 8080
+
+  string_getters host, port
+end
+
+Config.new.host    # => "127.0.0.1"
+Config.new.port    # => "8080"
+```
+
+`@type` is where the interesting macros live. `@type.instance_vars` gives every instance variable with its name and declared type, which is how serialisers are written without reflection at runtime:
+
+```crystal
+# The macro emits a method; the hash is built where @ivar is legal.
+macro to_named_tuple
+  def to_named_tuple
+    {
+      {% for ivar in @type.instance_vars %}
+        {{ivar.name.stringify}} => @{{ivar.name}},
+      {% end %}
+    }
+  end
+end
+
+struct Point
+  getter x : Float64
+  getter y : Float64
+
+  def initialize(@x, @y)
+  end
+
+  to_named_tuple
+end
+
+Point.new(1.0, 2.0).to_named_tuple   # => {x: 1.0, y: 2.0}
+```
+
+`JSON::Serializable` is the same idea at full size: one `include` expands into `from_json`, `to_json`, per-field converters, default handling and key-name mapping. When its behaviour surprises you, `crystal tool expand -c src/foo.cr:12:3 src/foo.cr` prints the generated code at the call site, which is the only way to debug a macro that produces a compile error three frames deep.
+
+### Hooks
+
+Four macros fire at defined points and are how a library adds behaviour to a type it does not own:
+
+```crystal
+module Instrumented
+  macro included
+    # runs when the module is included; `@type` is the including type
+    {% if flag?(:verbose) %}
+      {% puts "instrumenting #{@type.name}" %}
+    {% end %}
+  end
+
+  macro finished
+    # runs after the type and all its methods are known
+  end
+end
+
+abstract class Job
+  macro inherited
+    # runs for each subclass: register it, or check its signature
+  end
+end
+```
+
+`method_missing` is the fifth, and the one to use sparingly — it intercepts every unresolved call on a type and lets a macro synthesise a method:
+
+```crystal
+macro method_missing(call)
+  {% if call.name.stringify.starts_with?("find_by_") %}
+    def {{call.name}}(*args, **opts)
+      # ...
+    end
+  {% else %}
+    {% raise "undefined method '#{call.name}' for #{@type}" %}
+  {% end %}
+end
+```
+
+The `{% raise %}` branch matters: without it, a typo becomes a confusing "no overload matches" error instead of a message that names the method.
+
+### Compile-time flags and environment
+
+`flag?(:release)`, `flag?(:linux)`, `flag?(:x86_64)` and `flag?(:preview_mt)` are the platform switches, set by the compiler and by `-D`. They are the right tool for excluding a platform-specific file:
+
+```crystal
+{% if flag?(:linux) %}
+  require "./platform/linux"
+{% elsif flag?(:darwin) %}
+  require "./platform/darwin"
+{% else %}
+  {% raise "unsupported platform: #{flag?(:target_os)}" %}
+{% end %}
+```
+
+`env("NAME")` reads an environment variable at compile time, and `run("./script")` executes a command and splices its output into the program. Both are sharp: a value read at compile time is baked into the binary and visible with `strings`. Use `env` for build metadata such as a git SHA, never for a secret.
+
+Macros are the right answer for boilerplate that the type system cannot express — serialisation, getters, registration, DSLs. They are the wrong answer for anything a generic method or a normal method can do, because a macro error points at the expansion rather than at your mistake, and every expansion costs compile time that a whole-program-inference compiler already spends heavily.
+
+## Concurrency in practice
+
+Fibers are cheap green threads. `spawn` creates one, the scheduler runs them on one OS thread by default, and they yield only at blocking operations: channel send/receive, IO, `sleep`, `Fiber.yield`. That means a fiber loop that never blocks starves everything else — the classic symptom is a service that accepts one connection and then stops responding.
+
+```crystal
+require "http/client"
+
+# A deadline around a single call, without a second fiber per request.
+def fetch_with_timeout(url : String, limit : Time::Span = 2.seconds) : String?
+  ch = Channel(String).new(1)
+
+  spawn do
+    ch.send HTTP::Client.get(url).body
+  rescue ex
+    ch.send "error: #{ex.message}"
+  end
+
+  select
+  when body = ch.receive
+    body
+  when timeout(limit)
+    nil
+  end
+end
+```
+
+`select` is the primitive that makes channels useful: it takes the first action that becomes ready and abandons the rest. `timeout(d)` is the built-in action, and the combination is how you put a bound on any call without a thread pool.
+
+Three rules cover most of the correctness surface:
+
+1. **One owner per mutable object.** Move the object through a channel instead of sharing it. A fiber that owns a `Hash` and answers requests over a channel needs no lock at all.
+2. **Bound the number of fibers.** `spawn` per request is unbounded concurrency and unbounded memory. A fixed worker set reading from a channel, as in the fiber-pool example above, is the shape that survives load.
+3. **Every fiber body rescues.** An exception inside `spawn` goes to the event loop's handler and never reaches the spawning fiber. Wrap the body, and report the failure through a channel or a `Log` call.
+
+When you do need parallelism, the scheduler has to be told. In current 1.x releases the default execution context is resizable:
+
+```crystal
+# before: one thread, fibers interleave but never run in parallel
+Fiber::ExecutionContext.default.resize(maximum: 4)
+```
+
+The older route, `-Dpreview_mt`, is deprecated; check the current release notes for the exact API on your compiler, because this area has moved more than once. Once more than one thread runs, every piece of shared mutable state becomes a correctness question the compiler cannot answer for you — `Mutex` around it, `Atomic` for counters and flags, or channels for ownership transfer.
+
+`Atomic` is worth the import for statistics:
+
+```crystal
+@requests = Atomic(UInt64).new(0_u64)
+@requests.add(1)
+@requests.get
+```
+
+A `Mutex` around a counter works but serialises every increment; an atomic does not. Conversely, an atomic around a compound update (read, decide, write) is a race with extra steps — that needs the mutex.
+
+## Deployment and packaging
+
+The output is one native executable, which is the whole selling point: no runtime, no interpreter, no `node_modules` in the image. What decides whether that works is libc.
+
+`--static` links everything, and it only works against musl. On glibc, static linking of the full prelude fails or produces a binary that breaks at runtime on NSS lookups. Build static binaries in an Alpine image, or do not build them static at all and ship a distroless or slim glibc base with the right `libstdc++`/`libgcc` present.
+
+```dockerfile
+# build stage — pin the tag; check Docker Hub for the current crystal alpine tag
+FROM crystallang/crystal:1-alpine AS build
+WORKDIR /app
+
+COPY shard.yml shard.lock ./
+RUN shards install --production
+
+COPY src ./src
+RUN crystal build src/myapp.cr --release --static --no-debug -o /app/myapp
+
+# runtime stage — nothing but the binary and CA certificates
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates
+COPY --from=build /app/myapp /usr/local/bin/myapp
+ENTRYPOINT ["/usr/local/bin/myapp"]
+```
+
+`--no-debug` is what makes the artefact small: without it the binary carries DWARF and grows by several megabytes. Keep a second target built with `--release --debug` for the profiling image, because a stripped binary produces stack traces with no line numbers.
+
+```bash
+# the two artefacts worth building
+crystal build src/myapp.cr --release --static --no-debug -o bin/myapp
+crystal build src/myapp.cr --release --debug           -o bin/myapp-debug
+
+# size and linkage, which is what you check when the image is too big
+ls -lh bin/myapp
+file bin/myapp
+ldd bin/myapp || echo "fully static"
+```
+
+Cross-compilation exists but is manual: `crystal build --cross-compile --target x86_64-unknown-linux-musl src/myapp.cr` emits object files and prints the exact linker command line, which you then run with a cross linker on the build host or on the target. It is workable for a musl target and fiddly for anything else; a container per architecture is usually less trouble.
+
+Two operational notes. The GC is conservative, so RSS grows with allocation and shrinks lazily — a container memory limit should sit well above the steady-state heap, and `GC.stats` is the number to watch. And a binary built on a newer kernel or newer glibc may not start on an older host with `GLIBC_2.xx not found`; that error is the reason the static/musl build exists.
+
 ## Where it hurts at scale
 
 - **Compile time.** Every generic instantiation and macro expansion costs, and a mid-sized service takes tens of seconds cold and several seconds incrementally. Splitting binaries, `--no-codegen` for type checks, and pruning unions are the levers.
 - **Single-threaded by default.** Throughput comes from I/O concurrency, not cores. If a workload is CPU-bound you must move to execution contexts, and then every piece of shared mutable state becomes a correctness question the compiler cannot answer.
 - **No debugger and no LSP maturity.** gdb works but is a step down from a native debugger; editor support via the Crystal language server is usable but slower than what Go or TypeScript developers expect.
 - **Ecosystem depth.** The one-shard-per-problem situation means you will write more yourself, and every dependency is a single-maintainer risk. Budget for vendoring the important ones.
+- **Whole-program inference at scale.** Because types are inferred across the entire call graph, one untyped public method can make a change in a leaf file re-type-check everything that reaches it. Annotating return types at module boundaries is not style advice, it is the lever that keeps both compile time and error locality under control.
+- **The GC is not a scheduler.** A conservative collector stops the world briefly, and a large live heap makes those pauses longer. A service holding a big in-memory cache shows latency spikes a small service never sees, and the fix is to bound the cache, not to hunt for a tuning flag that does not exist.
 
 ## Review checklist
 
@@ -598,6 +908,12 @@ Rules that keep FFI safe: a `fun` declared with the wrong signature is undefined
 12. Any new shard is in `shard.yml` with a version constraint, and `shard.lock` is updated.
 13. Every `lib` binding's `fun` signature matches the C header, and every returned pointer has a documented owner.
 14. Public methods have return-type annotations at the module boundary, so inference errors stay local.
+15. Every `spawn` is inside a bounded pool, and its body has its own `rescue`.
+16. Every `select` that waits on a channel also has a `timeout` branch.
+17. Macros generate only what a generic method could not, and the generated code has been inspected with `crystal tool expand` at least once.
+18. No compile-time `env` call reads a credential.
+19. The release artefact was built with the documented flags, and `file`/`ldd` on it match what the deployment expects.
+20. The change compiles under `--no-codegen` before the full build is attempted.
 
 ## Primary sources and version checks
 
@@ -607,3 +923,6 @@ Rules that keep FFI safe: a `fun` declared with the wrong signature is undefined
 - [Crystal compiler release notes](https://github.com/crystal-lang/crystal/releases)
 - [Shards — the dependency manager](https://github.com/crystal-lang/shards)
 - [Ameba — the linter and its rules](https://github.com/crystal-ameba/ameba)
+- [Crystal macros — the compile-time reference](https://crystal-lang.org/reference/syntax_and_semantics/macros/)
+- [Crystal concurrency — fibers, channels and the scheduler](https://crystal-lang.org/reference/guides/concurrency/)
+- [Crystal compiler CLI reference — build flags and `crystal tool` subcommands](https://crystal-lang.org/reference/man/crystal/)

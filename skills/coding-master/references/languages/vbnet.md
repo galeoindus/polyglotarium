@@ -475,6 +475,228 @@ Rules that prevent the usual crashes: declare the exact width (`Integer` for `in
 11. No `Return`/`Exit Sub` inside a `Finally`; no assignment to a `ByRef` parameter the caller did not expect?
 12. No `My.Settings`/`My.Computer`/`Interaction.*` outside the WinForms project?
 
+## Async, threading and cancellation
+
+`Async`/`Await` compiles to the same state machine C# emits, so the pitfalls are identical. Three surface differences do the damage: `Async Sub` exists and is easy to reach for, `Await` is a compile error inside `Catch`, `Finally` and `SyncLock`, and VB has no async iterators.
+
+```vb
+Option Strict On
+Option Infer On
+Imports System
+Imports System.Collections.Generic
+Imports System.Net.Http
+Imports System.Threading
+Imports System.Threading.Tasks
+
+Module Program
+    Async Function FetchAllAsync(urls As IReadOnlyList(Of String),
+                                 ct As CancellationToken) As Task(Of String())
+        Using handler As New SocketsHttpHandler() With {.PooledConnectionLifetime = TimeSpan.FromMinutes(5)}
+            Using client As New HttpClient(handler)
+                client.Timeout = TimeSpan.FromSeconds(30)
+                Dim running As New List(Of Task(Of String))(urls.Count)
+                For Each url As String In urls
+                    running.Add(FetchOneAsync(client, url, ct))
+                Next
+                Return Await Task.WhenAll(running).ConfigureAwait(False)
+            End Using
+        End Using
+    End Function
+
+    Async Function FetchOneAsync(client As HttpClient, url As String,
+                                 ct As CancellationToken) As Task(Of String)
+        ct.ThrowIfCancellationRequested()
+        Using response As HttpResponseMessage = Await client.GetAsync(url, ct).ConfigureAwait(False)
+            response.EnsureSuccessStatusCode()
+            Return Await response.Content.ReadAsStringAsync(ct).ConfigureAwait(False)
+        End Using
+    End Function
+End Module
+```
+
+Rules, in the order they cost people a day:
+
+- **`Async Function ... As Task(Of T)` is the signature; `Async Sub` exists only for event handlers.** An exception thrown inside an `Async Sub` is rethrown on the `SynchronizationContext` (or the thread pool) and terminates the process. `Private Async Sub Button1_Click(...) Handles Button1.Click` is the one legitimate use.
+- **Call `ConfigureAwait(False)` on every await in library code.** Without it the continuation is posted back to the captured context, and the WinForms/WPF deadlock is one line: `Dim s = FetchAsync().Result` blocks the UI thread while the continuation queues behind it. There is no statement-level form; you call the method on the task.
+- **`Await` inside `Catch`, `Finally` or `SyncLock` does not compile.** `SyncLock` is `Monitor.Enter`/`Exit`, a thread-affine lock the compiler will not let you hold across a thread switch. Restructure: capture what you need, leave the block, await outside it, or replace the lock with `SemaphoreSlim.WaitAsync`.
+- **There is no `Async Iterator Function`.** `Iterator Function` with `Yield` and `Async Function` are separate features that cannot be combined, and VB has no `Await For Each`. To consume an `IAsyncEnumerable(Of T)` you drive `GetAsyncEnumerator` by hand — `While Await e.MoveNextAsync() : Use(e.Current) : End While` — or write that one consumer in C#.
+- **Cancellation is a trailing `CancellationToken` parameter named `ct`**, checked with `ThrowIfCancellationRequested` at each stage boundary and forwarded to every async BCL call that accepts one. A token that is never checked is decoration.
+- **`Task.WhenAll` surfaces the first exception only.** The others sit on the faulted tasks, unobserved. To log them all: `For Each t As Task In running : If t.IsFaulted Then For Each e In t.Exception.InnerExceptions : Log(e) : Next : End If : Next`.
+- **`Task.Run`, `Thread`, `ThreadPool.QueueUserWorkItem` and `Parallel.For` are for CPU-bound work.** `Task.Run(Function() SomeBlockingCall())` moves a blocked thread, it does not make it concurrent.
+- **Shared state has a concurrent type or a lock, never a bare `List(Of T)`.** `ConcurrentDictionary(Of TKey, TValue)`, `ConcurrentQueue(Of T)`, `BlockingCollection(Of T)` for producer/consumer, `Interlocked.Increment` for counters. Two threads adding to a `List(Of T)` produces a lost write or a corrupted internal array, and neither throws.
+- **`ValueTask` is rarely worth it from VB.** You cannot implement `IValueTaskSource` in a language without `ref struct`, and a BCL `ValueTask` may be awaited once and only once.
+
+Threading that is not async: `SyncLock` on a private `ReadOnly` object field (never on `Me`, never on a `String` or a `Type`), `ReaderWriterLockSlim` for read-mostly caches, `ManualResetEventSlim` for start gates, and `ThreadStatic` or `AsyncLocal(Of T)` for per-request state. `Thread.Abort` throws `PlatformNotSupportedException` on modern .NET — cooperative cancellation is the only shutdown mechanism that exists.
+
+## Data access patterns
+
+Almost every VB application in production is a database client, and almost every one of them was written with string concatenation and `CInt(reader("Total"))`. The corrected shape is short enough to copy.
+
+```vb
+Option Strict On
+Option Infer On
+Imports System
+Imports System.Collections.Generic
+Imports System.Data
+Imports System.Threading
+Imports System.Threading.Tasks
+Imports Microsoft.Data.SqlClient
+
+Public NotInheritable Class OrderRepository
+    Private ReadOnly _cs As String
+
+    Public Sub New(connectionString As String)
+        If connectionString Is Nothing Then Throw New ArgumentNullException(NameOf(connectionString))
+        _cs = connectionString
+    End Sub
+
+    Public Async Function LoadPageAsync(customerId As Integer, offset As Integer,
+                                        pageSize As Integer, ct As CancellationToken) _
+                                        As Task(Of List(Of Order))
+        If offset < 0 Then Throw New ArgumentOutOfRangeException(NameOf(offset))
+        If pageSize <= 0 OrElse pageSize > 500 Then Throw New ArgumentOutOfRangeException(NameOf(pageSize))
+
+        Const sql As String =
+            "SELECT OrderId, Total, Currency, PlacedAt FROM dbo.Orders " &
+            "WHERE CustomerId = @cid ORDER BY PlacedAt DESC, OrderId DESC " &
+            "OFFSET @offset ROWS FETCH NEXT @take ROWS ONLY;"
+
+        Dim results As New List(Of Order)(pageSize)
+        Using conn As New SqlConnection(_cs)
+            Await conn.OpenAsync(ct).ConfigureAwait(False)
+            Using cmd As SqlCommand = conn.CreateCommand()
+                cmd.CommandText = sql
+                cmd.CommandTimeout = 15
+                cmd.Parameters.Add("@cid", SqlDbType.Int).Value = customerId
+                cmd.Parameters.Add("@offset", SqlDbType.Int).Value = offset
+                cmd.Parameters.Add("@take", SqlDbType.Int).Value = pageSize
+                Using reader As SqlDataReader = Await cmd.ExecuteReaderAsync(ct).ConfigureAwait(False)
+                    While Await reader.ReadAsync(ct).ConfigureAwait(False)
+                        results.Add(New Order With {
+                            .Id = reader.GetInt64(0),
+                            .Total = reader.GetDecimal(1),
+                            .Currency = reader.GetString(2),
+                            .PlacedAt = reader.GetDateTimeOffset(3)
+                        })
+                    End While
+                End Using
+            End Using
+        End Using
+        Return results
+    End Function
+End Class
+```
+
+Points that separate this from the legacy version it replaces:
+
+- **`Microsoft.Data.SqlClient` for anything new.** `System.Data.SqlClient` is frozen, has no TLS 1.3 story worth relying on, and is not the package that receives fixes. Keep it only where a dependency pins it.
+- **`AddWithValue` is banned.** It infers `SqlDbType` from the CLR type, so `nvarchar(4000)` versus `varchar(20)` produces a different plan per call and fills the plan cache with one-offs. Always `Add("@name", SqlDbType.X)` and set `Size`, `Precision` and `Scale` where they matter.
+- **Typed getters, never indexers.** `reader.GetDecimal(1)` throws a clear `InvalidCastException` at the read; `CDec(reader("Total"))` goes through `Object`, boxes, and converts under `CurrentCulture`.
+- **Order the projection to match the query.** Ordinal access is the fast path; `reader("Total")` does a name lookup per row per column.
+- **`CommandBehavior.SequentialAccess`** when a row carries a `varbinary(max)` or `varchar(max)`; read the blob with `reader.GetStream(3)` and never materialise it in a `String`.
+- **Transactions wrap both statements or neither.** `Using tx As SqlTransaction = conn.BeginTransaction(IsolationLevel.ReadCommitted)`, every `SqlCommand` in scope gets `.Transaction = tx`, `tx.Commit()` at the end, and a `Catch` that calls `tx.Rollback()` and rethrows. A `Using` alone does not roll back — it disposes, which rolls back only if nothing was committed.
+- **Do the guard in the `WHERE` clause, not in code.** `UPDATE ... WHERE Id = @id AND Balance >= @amt` plus a rowcount check is atomic; a `SELECT` followed by an `UPDATE` is a lost update under concurrency.
+- **`SqlBulkCopy` for loads over a few thousand rows**, with `BatchSize`, `BulkCopyTimeout` and a `DataTable` or `IDataReader` source; row-by-row `INSERT` in a loop is minutes instead of seconds.
+- **`DataSet`/`DataAdapter` only where the app already speaks them.** They are a client-side cache with its own concurrency model and a 1990s change-tracking story; new code uses typed objects and a reader.
+- **EF Core and Dapper both work from VB**, with one caveat each: EF Core's tooling (`dotnet ef migrations add`) generates C#, so migrations and `DbContext` scaffolding end up in a small C# project in the same solution — check the current release for the state of VB design-time support. Dapper has no tooling at all and takes VB lambdas and anonymous types without complaint.
+- **`MultipleActiveResultSets=True` in a connection string is a smell**, usually papering over a reader left open while another command runs on the same connection.
+
+## Migration: .NET Framework to modern .NET
+
+The migration that matters is not "VB to C#", it is `.NET Framework 4.8` to `net10.0`, keeping VB. Both are supported paths; the second is cheaper and the work is in the framework-shaped parts.
+
+Inventory first, with grep, because the cost is entirely in what you find:
+
+```bash
+rg -n --stats 'System\.Web|HttpContext\.Current|AppDomain|BinaryFormatter|System\.Runtime\.Remoting' src/
+rg -n 'ConfigurationManager|My\.Settings|My\.Computer|Application\.DoEvents' src/
+rg -n 'System\.Data\.SqlClient|System\.Web\.Services|WCF|ServiceHost' src/
+rg -n 'Microsoft\.VisualBasic\.Compatibility|Interaction\.Shell|CreateObject' src/
+rg -n 'Thread\.Abort|CodeAccessPermission|SecurityPermission' src/
+```
+
+Then the mechanical pass, in this order — each step must build before the next starts:
+
+1. **Convert project files to SDK style.** `dotnet tool install -g try-convert` then `try-convert -w Legacy.sln`, or `dotnet tool install -g upgrade-assistant` and `upgrade-assistant upgrade Legacy.sln`, which handles both the project format and a first slice of the API changes. `Packages.config` becomes `PackageReference`; `packages.lock.json` gets committed.
+2. **Retarget to `net10.0`**, or multi-target `<TargetFrameworks>net48;net10.0</TargetFrameworks>` while both must ship. `net10.0-windows` if WinForms/WPF is in the graph; `net10.0-windows` is still Windows-only but is the modern runtime.
+3. **Turn on the switches** — `OptionStrict`, `OptionExplicit`, `OptionInfer`, `OptionCompare`, `TreatWarningsAsErrors` — because the compiler is now your inventory tool and every late-bound call site becomes a line in a diff.
+4. **Replace the framework-shaped APIs**, one class at a time, with tests around each.
+
+| .NET Framework | Modern .NET | Note |
+|---|---|---|
+| `System.Web`, Web Forms | ASP.NET Core minimal APIs or MVC | No drop-in path; Web Forms has no successor, the pages get rewritten |
+| `HttpContext.Current` | `IHttpContextAccessor` injected | Global ambient state is gone by design |
+| `ConfigurationManager.AppSettings` | `IConfiguration`, `appsettings.json`, options pattern | `app.config` transforms become environment variables and JSON |
+| `BinaryFormatter` | `System.Text.Json` or a vetted serializer | Removed in .NET 9; it throws `PlatformNotSupportedException` and no switch brings it back |
+| `AppDomain.CurrentDomain.SetData`, `GetData` | DI container, `AsyncLocal(Of T)` | There is one `AppDomain`; per-domain state has no meaning |
+| `.NET Remoting`, WCF server | gRPC, or CoreWCF for a like-for-like port | Remoting has no replacement; WCF clients exist via `System.ServiceModel.*` packages |
+| Code Access Security | none | Removed. Sandboxing is now a process or container boundary |
+| `Thread.Abort` | `CancellationToken` | Cooperative only |
+| `My.Computer`, `My.Settings` | `IConfiguration`, `Environment`, `ILogger` | `My` is generated for executables only, and is thin on modern .NET |
+| `Microsoft.VisualBasic.Compatibility` | rewrite | VB6 shim, unsupported since .NET Framework |
+| COM server (`<ComVisible>`) | `EnableComHosting` + `comhost.dll` | Windows only; the registration-free manifest changes shape |
+
+Two VB-specific traps during the port. `Application.DoEvents` re-enters the message loop and is not available in a service — replace it with `Await`. And `Microsoft.VisualBasic.FileIO.TextFieldParser` survives on modern .NET, so CSV parsing code does not have to be rewritten; `Strings.*` helpers also survive but route through `Microsoft.VisualBasic` runtime frames, which is where profile time goes if they are in a loop.
+
+A before/after for the configuration pattern, which is the single most common diff in these ports:
+
+```vb
+' before (.NET Framework, app.config)
+Dim cs = ConfigurationManager.ConnectionStrings("Orders").ConnectionString
+Dim timeout = Integer.Parse(ConfigurationManager.AppSettings("TimeoutSeconds"))
+
+' after (modern .NET, appsettings.json + options)
+Public Class OrdersOptions
+    Public Property ConnectionString As String = ""
+    Public Property TimeoutSeconds As Integer = 15
+End Class
+
+' in Program.Main / the host builder
+builder.Services.Configure(Of OrdersOptions)(builder.Configuration.GetSection("Orders"))
+
+' in the consumer
+Public Sub New(options As IOptions(Of OrdersOptions), logger As ILogger(Of OrderRepository))
+    _cs = options.Value.ConnectionString
+    _timeout = options.Value.TimeoutSeconds
+    _logger = logger
+End Sub
+```
+
+The payoff is testability: an `IOptions(Of T)` is a value you can construct in a test, where `ConfigurationManager` reads a file that does not exist in CI.
+
+## Style and conventions
+
+VB's community conventions are old and consistent, and a legacy codebase will already have them. Match the file you are editing rather than importing a style guide.
+
+- **PascalCase** for types, methods, properties, events, constants and enum members. **camelCase** for parameters and locals. **`_camelCase`** for private fields — this is the one place VB differs from the older `m_` prefix habit, and `dotnet format` can enforce it via `dotnet_naming_rule` in `.editorconfig`.
+- **Interfaces get `I`**: `IOrderRepository`. **Async methods get `Async`**: `LoadOrdersAsync`. **Generic parameters get `T`**: `TKey`, `TValue`. **Attributes drop the suffix**: `<Serializable>`, not `<SerializableAttribute>`.
+- **No Hungarian notation and no type characters.** `Dim sName$` and `Dim iCount%` parse and are legacy; delete them on sight. `strName` and `intCount` are the same mistake spelled out.
+- **One `Imports` per namespace, alphabetised, project-level imports in the `.vbproj`** (`<Import Include="System.Threading.Tasks" />` for legacy projects). No aliasing unless two `Timer` types genuinely collide.
+- **Implicit line continuation** is fine — the `_` at the end of a line is only needed before `As`, in a few attribute positions, and inside older XML literals. Do not sprinkle it.
+- **`Region` blocks are not structure.** A 900-line class with `#Region "Helpers"` hides the fact that the helpers should be a separate file. Use partial classes for generated code, and nothing else.
+- **XML doc comments on public API**: `''' <summary>` above the member, with `<param>`, `<returns>` and `<exception>` where they carry information. The compiler emits them into the XML doc file and the IDE shows them; a comment that restates the name is noise.
+- **`Directory.Build.props` holds the settings, `.editorconfig` holds the style.** The first controls the compiler; the second controls the IDE and `dotnet format`. Put `dotnet_diagnostic.BC40000.severity = error` style promotions there so a rule cannot be quietly downgraded per-file.
+- **`Select Case` over `ElseIf` chains**, `Using` over manual `Try`/`Finally`, `String.Format` or interpolation over `&` in a loop, and one blank line between members. The shape of a VB file is its readability argument.
+
+```ini
+# .editorconfig — the parts that change diffs
+[*.vb]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+dotnet_sort_system_directives_first = true
+dotnet_naming_rule.private_fields_underscore.severity = suggestion
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.required_prefix = _
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_diagnostic.IDE0055.severity = warning
+```
+
+Line endings are `CRLF` on the Windows half of the ecosystem and `.gitattributes` should say so explicitly (`*.vb text eol=crlf`); a repo that flips between LF and CRLF shows every file as modified in `git diff` and buries the real change.
+
 ## Primary sources and version checks
 
 - [Visual Basic documentation](https://learn.microsoft.com/en-us/dotnet/visual-basic/)

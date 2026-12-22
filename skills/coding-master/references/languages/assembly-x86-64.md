@@ -119,6 +119,108 @@ sum_i64:
     .section .note.GNU-stack,"",@progbits
 ```
 
+**More than six arguments**, so the stack-passing rule is visible. Assembled with `as --64` and run; the process exits with status 171, the sum.
+
+```asm
+    .intel_syntax noprefix
+    .text
+    .globl _start
+# long f(long a1, ..., long a8);  a7 and a8 arrive on the stack
+f:
+    lea     rax, [rdi + rsi]
+    add     rax, rdx
+    add     rax, rcx
+    add     rax, r8
+    add     rax, r9
+    add     rax, [rsp + 8]           # a7 — [rsp] holds the return address
+    add     rax, [rsp + 16]          # a8
+    ret
+
+_start:
+    sub     rsp, 24                  # 16 bytes of arguments, alignment restored
+    mov     qword ptr [rsp], 70      # a7
+    mov     qword ptr [rsp + 8], 80  # a8
+    mov     edi, 1
+    mov     esi, 2
+    mov     edx, 3
+    mov     ecx, 4
+    mov     r8d, 5
+    mov     r9d, 6
+    call    f                        # rax = 1+2+3+4+5+6+70+80 = 171
+    mov     edi, eax                 # exit status
+    mov     eax, 60
+    syscall
+    .section .note.GNU-stack,"",@progbits
+```
+
+`sub rsp, 24` and not 16: at entry `rsp % 16 == 8`, so 8 + 24 = 32 restores the alignment a `call` requires. Inside `f` the stack arguments sit at `[rsp+8]` and `[rsp+16]` because the call pushed the return address into the first slot; being off by eight reads a saved value instead of an argument, and the number that comes back is plausible enough to survive review.
+
+**A loop and a conversion.** Prints a signed 64-bit integer in decimal with two syscalls and no libc.
+
+```asm
+# itoa.s — no libc; formats a signed 64-bit value and writes it
+    .intel_syntax noprefix
+    .section .bss
+    .p2align 4
+buf:
+    .skip 32
+
+    .section .text
+    .globl _start
+_start:
+    mov     r8, -1234567890          # the value
+    lea     rsi, [rip + buf + 32]    # fill the buffer backwards from its end
+    mov     rcx, 10
+    mov     rax, r8
+    test    rax, rax
+    jns     .Lpos
+    neg     rax                      # abs; INT64_MIN is the one value this breaks
+.Lpos:
+    mov     r9, rsi                  # where the digits end
+.Ldigit:
+    xor     edx, edx                 # dividend is rdx:rax, cleared every pass
+    div     rcx                      # rax = quotient, rdx = remainder
+    add     dl, '0'
+    dec     rsi
+    mov     [rsi], dl
+    test    rax, rax
+    jnz     .Ldigit
+    test    r8, r8
+    jns     .Lwrite
+    dec     rsi
+    mov     byte ptr [rsi], '-'
+.Lwrite:
+    mov     byte ptr [r9], 10        # newline after the last digit
+    lea     rdx, [r9 + 1]
+    sub     rdx, rsi                 # length = end - start
+    mov     eax, 1                   # __NR_write
+    mov     edi, 1                   # stdout
+    syscall
+    mov     eax, 231                 # __NR_exit_group
+    xor     edi, edi
+    syscall
+    .section .note.GNU-stack,"",@progbits
+```
+
+`xor edx, edx` is inside the loop because `div` leaves the remainder in `rdx` and the next division reads the whole 128-bit dividend — omitting it is a `SIGFPE` or a wildly wrong quotient, not a wrong digit. The buffer fills backwards because division yields the least significant digit first. `neg` on `INT64_MIN` returns `INT64_MIN`, so a correct routine branches on the sign and formats the magnitude as unsigned. And `div` costs tens of cycles, which is why compilers replace it with a multiply by a magic reciprocal.
+
+**Before and after: a branch you cannot predict.** Verified encoding of the second form: `48 0f 4f c1`.
+
+```asm
+# before: branch on the sign — mispredicts on random data
+    cmp     rcx, 0
+    jle     .Lskip
+    mov     rax, rcx
+.Lskip:
+
+# after: same result, nothing for the predictor to guess
+    xor     eax, eax                 # the fallback value, not decoration
+    test    rcx, rcx
+    cmovg   rax, rcx                 # rax = rcx when rcx > 0
+```
+
+The `xor eax, eax` is load-bearing: `cmov` always reads its destination, so the destination must already hold the value wanted when the condition is false. A `cmov` into an uninitialised register is a bug wearing an optimisation's clothes.
+
 ## Project structure
 
 ```text
@@ -246,6 +348,44 @@ Two habits. Check the *sign* of `rax` — a raw syscall does not set `errno`, it
 
 Use the raw ABI only when it is the point — a freestanding program, a sandbox, a syscall-tracing exercise. Otherwise call libc: `O_NOFOLLOW`, seccomp filters, `_FORTIFY_SOURCE` checks and `errno` all live above the ABI, and reimplementing them by hand is how security bugs get written.
 
+## ELF, linking and loading
+
+Assembly you cannot link is a text file. Three object kinds matter: `ET_REL` (a `.o` with unresolved relocations), `ET_EXEC` (fixed load addresses, what `ld` produces by default) and `ET_DYN` (position-independent — a PIE executable or a shared object, and the default for everything `gcc` builds on a current distribution). That default is why a bare `mov rsi, msg` fails to link into a PIE: the instruction needs a 32-bit absolute relocation, and the linker will not bake one into an image mapped at a random address.
+
+Sections hold bytes and names; segments are what the kernel maps, and they do not correspond one-to-one. `readelf -SW` shows sections, `readelf -lW` shows the program headers:
+
+| Program header | What it decides |
+|---|---|
+| `PT_LOAD` | the mapped ranges and their permissions |
+| `PT_INTERP` | the dynamic loader path, e.g. `/lib64/ld-linux-x86-64.so.2` |
+| `PT_GNU_STACK` | whether the stack is executable — absent means the kernel assumes it is |
+| `PT_GNU_RELRO` | the region made read-only after relocation |
+| `PT_DYNAMIC` | `NEEDED` libraries, relocation tables, `BIND_NOW` |
+
+Relocations are the linker's to-do list: `R_X86_64_PC32` (a 32-bit rip-relative displacement, what `lea rax, [rip+sym]` needs), `R_X86_64_PLT32` (a call through the PLT), `R_X86_64_64` (absolute, legal only in a non-PIE), `R_X86_64_32S` (the one in the `can not be used when making a PIE object` error) and `R_X86_64_GOTPCRELX`, which the linker may relax into a direct `lea`. Symbols carry a binding — local, global, weak — and a visibility; `.hidden` on a symbol you do not export lets the linker bind internal calls directly instead of through the PLT. A call into another object goes through the PLT and GOT by default: a stub jumping through a GOT slot the loader fills either lazily or at load time (`-z now`). `-fno-plt` emits `call *foo@GOTPCREL(%rip)` instead — one indirect call, no lazy stub to reason about.
+
+```bash
+as --64 kernel.s -o kernel.o
+readelf -h kernel.o | grep Type            # REL (relocatable)
+readelf -rW kernel.o                       # relocations, before the linker sees them
+readelf -sW kernel.o | grep -E 'FUNC|OBJECT'
+objdump -dr -M intel kernel.o              # -r interleaves relocations with the code
+
+ld kernel.o -o kernel                      # freestanding: no libc, no PT_INTERP
+readelf -lW kernel | grep -E 'INTERP|GNU_STACK|GNU_RELRO'
+
+# what gcc does for you when the program calls libc
+ld -o app main.o kernel.o -lc -L/usr/lib/x86_64-linux-gnu \
+   --dynamic-linker /lib64/ld-linux-x86-64.so.2
+readelf -dW app | grep -E 'NEEDED|BIND_NOW|FLAGS'
+```
+
+The consequences that bite, in order:
+
+1. `ld` gives no startup files, no libc, no dynamic loader. A `printf` in an `ld`-linked program is `undefined reference to 'printf'`; link with `gcc` unless you are deliberately freestanding.
+2. Full RELRO (`-Wl,-z,relro,-z,now`) makes the GOT read-only after relocation and removes a class of write-what-where attacks. Verify with `BIND_NOW` in `readelf -dW`, not with a flag in your build file.
+3. TLS is addressed off `fs`; you meet it as `mov rax, qword ptr fs:0x28`, the stack canary. It exists only in functions with a prologue that loads and compares it, so `-fstack-protector-strong` protects the C files and not the `.s` files beside them.
+
 ## Idioms that matter
 
 - Establish the syntax mode before reading a single line: AT&T is `op src, dst` with `%` registers and `$` immediates; Intel is `op dst, src`. Reading one as the other inverts every assignment. `cmp` is the trap inside the trap — it computes destination minus source, so AT&T `cmp %rax, %rbx` subtracts `rax` from `rbx`, the opposite order from `sub`'s operands.
@@ -325,6 +465,156 @@ Most assembly you read this year was not written by a person. It came out of a c
 
 The honesty part: disassembly does not tell you intent. A `cmp` against `0x64` could be a length limit, an error code, or an ASCII `'d'`. Write down what the instruction does, mark what you are inferring, and never present a decompiled guess as fact.
 
+## Instruction encoding, decoded honestly
+
+x86-64 instructions are variable length, one to fifteen bytes, in layers: legacy prefixes, an optional REX prefix, the opcode, a ModRM byte, an optional SIB byte, a displacement, an immediate. Every byte in a disassembly listing is a decision you can check by hand, and sometimes must — a hex dump with no `objdump`, a patched binary, a JIT emitting code, a ROP chain read backwards.
+
+| Field | Width | What it does |
+|---|---|---|
+| legacy prefixes | 0–4 bytes | `66` operand size, `f2`/`f3` REP and SSE, `2e`/`64` segment override, `f0` `lock` |
+| REX | 0–1 byte | `0100WRXB`: `W` = 64-bit operand, `R`/`X`/`B` extend reg, index, base to 16 registers |
+| opcode | 1–3 bytes | `0f` escapes to two-byte opcodes, `0f 38` / `0f 3a` to three-byte |
+| ModRM | 0–1 byte | `mod` (2 bits), `reg` (3), `r/m` (3); `mod = 11` names a register, not memory |
+| SIB | 0–1 byte | `scale` (2), `index` (3), `base` (3); present when `r/m == 100` and `mod != 11` |
+| displacement | 0, 1, 2 or 4 bytes | sign-extended |
+| immediate | 0, 1, 2, 4 or 8 bytes | `movabs` takes eight |
+
+Verified on binutils 2.40 (`as --64`, `objdump -d -M intel`):
+
+| Bytes | Instruction | Why the bytes look like that |
+|---|---|---|
+| `48 89 e5` | `mov rbp, rsp` | `48` = REX.W, `89` = MOV r/m64, r64, `e5` = mod 11, reg 100 (`rsp`), r/m 101 (`rbp`) |
+| `48 8b 44 24 08` | `mov rax, [rsp+8]` | ModRM `44` = mod 01, reg 000, r/m 100 (SIB follows), SIB `24` = no index, base `rsp`, disp8 `08` |
+| `48 8b 04 cf` | `mov rax, [rdi+rcx*8]` | SIB `cf` = scale 3 (×8), index `rcx`, base `rdi` |
+| `48 83 c0 01` | `add rax, 1` | `83` = group 1 with a sign-extended imm8, the short form |
+| `31 c0` | `xor eax, eax` | two bytes, no REX — the reason it beats `mov eax, 0` |
+| `48 0f 4f c1` | `cmovg rax, rcx` | `0f 4f` is the two-byte CMOVG opcode |
+| `e8 f1 ff ff ff` | `call` | rel32 displacement relative to the *next* instruction, hence negative |
+| `f3 0f 1e fa` | `endbr64` | the CET indirect-branch landing pad |
+| `0f 05` | `syscall` | two bytes; there is no shorter kernel entry |
+| `c5 fc 28 c1` | `vmovaps ymm0, ymm1` | two-byte VEX: `L = 1` selects 256-bit, `28` is the move |
+| `c5 f8 77` | `vzeroupper` | VEX, opcode `77` |
+
+The same instruction usually has several valid encodings, so byte-level comparison of two compilations tells you less than you want: `mov rax, 1` has a `c7` form and a longer `b8` form, `add rax, 1` has short and long forms, `rep movsb` is `f3 a4`, and `nop` has a one-byte form plus a family of padding forms (`0f 1f 44 00 00` is the five-byte one compilers use for alignment). The assembler picks by size; the CPU accepts all of them.
+
+Two habits when reading raw bytes. If `mod != 11` and `r/m == 100`, one more byte exists — do not read the next byte as a displacement. And a `call` or `jmp` displacement is relative to the instruction *after* it, so the target is not the address you are standing on plus the immediate.
+
+## SIMD and the vector model
+
+The vector registers are a second register file whose width changed three times: `xmm0`–`xmm15` at 128 bits (SSE), `ymm0`–`ymm15` at 256 (AVX/AVX2), and `zmm0`–`zmm31` at 512 with eight mask registers `k0`–`k7` (AVX-512). The narrow names are views of the wide ones: writing `xmm0` leaves the upper bits of `ymm0` alone, while writing `ymm0` zeroes the upper half of `zmm0`. That asymmetry is where the transition rules come from.
+
+**Alignment is per instruction, not per pointer.** `movaps`/`vmovaps`/`movdqa` fault on a misaligned address; `movups`/`vmovups`/`movdqu` do not, and cost the same on current cores. So the unaligned mnemonic is the safe default and the aligned one is a promise about your own arithmetic; breaking it raises a general-protection fault the kernel reports as `SIGSEGV` on an instruction that looks valid.
+
+**Lane-wise by design.** `vaddps ymm0, ymm1, ymm2` performs eight independent single-precision adds, so one instruction sequence serves any width; only the loop bound changes. Fused multiply-add, `vfmadd231ps ymm0, ymm1, ymm2` (`ymm0 += ymm1 * ymm2`), rounds once, so its result differs in the last bits from a separate multiply and add — a bit-exact comparison against a scalar reference will fail, and a tolerance comparison is the honest test.
+
+**Transitions.** Mixing 256-bit and legacy SSE code leaves the upper halves of `ymm` dirty, and the next SSE instruction pays a penalty. `vzeroupper` (`c5 f8 77`) on every exit path that touched `ymm` is the fix; omitting it slows the *caller*, which is why it survives review.
+
+A verified AVX2 dot product, assembled with `as --64`:
+
+```asm
+    .intel_syntax noprefix
+    .text
+    .globl dot
+    .type dot, @function
+# float dot(const float *a, const float *b, long n);   rdi = a, rsi = b, rdx = n
+dot:
+    vxorps  ymm0, ymm0, ymm0            # accumulator = 0.0
+    xor     eax, eax
+    mov     rcx, rdx
+    and     rcx, -8                     # whole vectors of eight floats
+.Lvec:
+    cmp     rax, rcx
+    jae     .Ltail
+    vmovups ymm1, [rdi + rax*4]
+    vmulps  ymm1, ymm1, [rsi + rax*4]
+    vaddps  ymm0, ymm0, ymm1
+    add     rax, 8
+    jmp     .Lvec
+.Ltail:                                 # fold 8 lanes down to 1
+    vextractf128 xmm1, ymm0, 1
+    vaddps  xmm0, xmm0, xmm1
+    vhaddps xmm0, xmm0, xmm0
+    vhaddps xmm0, xmm0, xmm0
+.Lscalar:                               # remainder, fewer than 8 elements
+    cmp     rax, rdx
+    jae     .Ldone
+    vmovss  xmm1, dword ptr [rdi + rax*4]
+    vmulss  xmm1, xmm1, dword ptr [rsi + rax*4]
+    vaddss  xmm0, xmm0, xmm1
+    inc     rax
+    jmp     .Lscalar
+.Ldone:
+    vzeroupper
+    ret
+    .size dot, . - dot
+    .section .note.GNU-stack,"",@progbits
+```
+
+The vector body and the scalar tail are separate loops because masking is an AVX-512 feature; on AVX2 the remainder is always scalar, and forgetting it silently drops the last `n % 8` elements. The horizontal fold is shuffle-and-add because no vector instruction sums all lanes more cheaply. And the function ends in `vzeroupper` even though it returns a scalar, because the caller's code is entitled to assume the upper halves are clean.
+
+**Intrinsics or assembly.** For anything wider than a handful of instructions, use intrinsics from C: the compiler schedules them, allocates registers, handles the prologue and inlines the result. Hand-written vector assembly wins when you need a specific instruction an intrinsic does not map to, or an exact sequence for constant-time work.
+
+**Gate the feature, always.** An AVX-512 instruction on a machine without it is `SIGILL`, not a fallback: call `__builtin_cpu_supports("avx2")` before the AVX2 path, or use an ifunc resolver that picks the implementation at load time. Wide vectors also cost frequency on some Intel parts, so measure the whole program, not the kernel; which parts throttle changes per generation.
+
+## Interop: assembly and C in the same binary
+
+The normal arrangement is one direction: C declares the function, assembly defines it, and every call site is checked against the prototype — which is what makes the assembly testable and keeps the ABI assumptions in one file.
+
+```c
+/* kernel.h — the only interface the rest of the program sees */
+#ifndef KERNEL_H
+#define KERNEL_H
+#include <stddef.h>
+
+long sum_i64(const long *a, long n);          /* kernel.s */
+void vec_add(float *restrict d, const float *a, const float *b, size_t n);
+#endif
+```
+
+```make
+# Makefile — the .s file goes through the driver, so -g and -march apply to it too
+CFLAGS ?= -O2 -g -Wall -Wextra -fno-omit-frame-pointer
+
+app: main.o kernel.o
+	$(CC) $(CFLAGS) -o $@ $^
+
+kernel.o: kernel.s
+	$(CC) $(CFLAGS) -c -o $@ $<
+```
+
+Three facts sit in that example. On ELF there is no name mangling and no leading underscore, so `sum_i64` is the symbol; Mach-O prepends one, so the same source needs `_sum_i64` on macOS. `-g` has to reach the assembler or `objdump -S` cannot interleave source with the disassembly. Compiling `.s` through `$(CC)` rather than calling `as` keeps `-march` and the CFI flags consistent with the build.
+
+**Inline assembly**, for instructions with no intrinsic. The extended syntax is `asm volatile (template : outputs : inputs : clobbers)` and each part is a promise:
+
+```c
+#include <stdint.h>
+
+static inline uint64_t rdtsc(void) {
+    uint32_t lo, hi;
+    __asm__ volatile ("rdtsc" : "=a"(lo), "=d"(hi));   /* rdx:rax -> hi:lo */
+    return ((uint64_t)hi << 32) | lo;
+}
+
+static inline void cpuid(uint32_t leaf, uint32_t *a, uint32_t *b,
+                         uint32_t *c, uint32_t *d) {
+    __asm__ volatile ("cpuid"
+                      : "=a"(*a), "=b"(*b), "=c"(*c), "=d"(*d)
+                      : "a"(leaf), "c"(0));
+}
+```
+
+The `"=b"` constraint is doing real work: `rbx` is reserved by the compiler in position-independent code, and letting GCC allocate it means GCC saves and restores it around the block. Hand-writing `mov %rbx, ...` is how you get a crash in code that has nothing to do with yours.
+
+The rules that keep inline assembly from becoming a bug generator:
+
+1. Say what you destroy: `"cc"` for flags, `"memory"` if the instruction touches memory the compiler cannot see, and every clobbered register. A missing `"memory"` lets the compiler cache a value across your store.
+2. `volatile` stops the block being deleted or reordered against other volatile operations; it is not a memory barrier. For ordering use `__atomic_thread_fence(__ATOMIC_SEQ_CST)`, not a hand-written `mfence`.
+3. Prefer builtins: `__builtin_popcountll`, `__builtin_cpu_supports` and the `__atomic_*` family emit the right instruction with the right constraints and port to arm64. A whole function written inline belongs in a `.s` file, where it can be tested.
+
+**Calling libc from assembly.** `printf` is variadic, so `al` must hold the number of vector registers used — `xor eax, eax` when there are none — and `rsp` must be 16-byte aligned at the call. A failure of either shows up inside `printf`'s prologue, which reads as a libc bug until you look at the caller.
+
+**Struct arguments**, the rule hand-written code most often gets wrong: a struct of up to sixteen bytes is passed in registers (two eightbytes, in `rdi`/`rsi` or `xmm0`/`xmm1` depending on field types), anything larger by a hidden pointer in the first argument register and returned through another hidden pointer. That pointer shifts every later argument by one register, so a function that works with scalars and returns garbage with a struct argument is almost always off by one in its argument registers.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -357,6 +647,30 @@ A stack trace here is a list of return addresses, so its usefulness is entirely 
 Three tells that identify the usual culprit: the faulting address is tiny — `0x0`, `0x8`, `0x18` — so a field is being loaded through a NULL pointer; look at the base register of the faulting instruction. The fault is on `movaps`/`vmovaps`/`movdqa` with a general-protection error, which is misalignment, not a bad pointer. Or `rip` is not inside any mapped module after a `ret`, which is a smashed return address from a buffer overrun.
 
 For a freestanding binary, `strace -f ./app` is often the fastest debugger: it shows syscall numbers, arguments and return values, so a wrong `mmap` length or a bad `write` pointer is visible without gdb at all.
+
+### A worked session
+
+The shape of the common case: a vector kernel faults, and the fault is the caller's alignment. Addresses are illustrative; the register values and the instruction are what you read.
+
+```text
+$ gdb -q ./vec -ex 'set disassembly-flavor intel' -ex run
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000401184 in dot () at dot.s:14
+14          vmovaps ymm1, [rdi + rax*4]
+(gdb) x/i $pc
+=> 0x401184 <dot+4>:  vmovaps ymm1,YMMWORD PTR [rdi+rax*4]
+(gdb) info registers rdi rax
+rdi            0x404060            4210784
+rax            0x2                2
+(gdb) p/x $rdi + $rax*4
+$1 = 0x404068
+(gdb) p $rdi % 32
+$2 = 0
+```
+
+The faulting instruction is a vector move, so the first hypothesis is alignment rather than a bad pointer. `rdi` is 32-byte aligned; `rdi + 2*4` is not; `vmovaps` requires 32-byte alignment for `ymm` and raises a general-protection fault the kernel reports as `SIGSEGV`. The pointer arithmetic broke a guarantee the caller had honoured. Either use `vmovups`, which has no alignment requirement and costs nothing when the address happens to be aligned, or keep `vmovaps` and make alignment a documented precondition that the test harness asserts.
+
+`x/8xg $rsp` completes the picture: a return address outside every loaded module, or arguments that do not match the call you think you made, is the fastest diagnosis of a smashed stack.
 
 ## Error decoder
 

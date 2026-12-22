@@ -48,6 +48,58 @@ What the split means in practice:
 - **7.x runs on 8.x more often than people expect, but the removals bite.** 8.0 dropped `each()`, `create_function()`, `money_format()`, `__autoload`, `$php_errormsg` and case-insensitive `define()`. `$s{0}` offsets are a parse error, not a warning.
 - **8.0 through 8.5 are forward compatible** for ordinary application code, which is why most projects run "the latest 8.x" rather than pinning a minor. Libraries declare `"php": ">=8.2"` and Composer refuses to install when the platform does not satisfy it.
 
+## Upgrading between majors
+
+A PHP major is not a rewrite, but it is not a `composer update` either. The work is
+mechanical enough to script and predictable enough to plan: run a compatibility
+scanner, turn every deprecation into a visible log line, run the suite on both
+runtimes, then flip.
+
+The order matters, and doing it in this order is what keeps it to a day:
+
+1. **Pin what production actually is.** `config.platform.php` in `composer.json` to the
+   production minor, so the resolver does not hand you a package that needs the version
+   you are upgrading *to* while you are still on the old one.
+2. **Scan statically.** `phpcompatibility/php-compatibility` with
+   `--runtime-set testVersion 8.2-8.5` finds removed functions and changed signatures
+   without running anything:
+   `vendor/bin/phpcs -p src --standard=PHPCompatibility --runtime-set testVersion 8.2-8.5`.
+3. **Make deprecations loud in CI.** `error_reporting=E_ALL` with `log_errors=1` in dev,
+   and PHPUnit's `failOnDeprecation="true"` (10.5+) or `displayDetailsOnTestsThatTriggerDeprecations`
+   so a deprecation is a red build rather than a line nobody reads. This step alone
+   surfaces most of the 8.x breakage, because almost everything in 8.x is a deprecation
+   before it is a removal.
+4. **Matrix both runtimes.** The same suite on 8.2 and 8.5 in CI. Anything that passes on
+   one and fails on the other is the actual work, and it is usually `null` to a scalar
+   parameter, an implicit nullable type, or a dynamic property.
+5. **Apply Rector.** `rector/rector` with the level sets (`LevelSetList::UP_TO_PHP_85`)
+   rewrites the mechanical 80%: `each()` loops, `create_function`, curly-brace offsets,
+   `array_key_exists` on objects, `strpos` comparisons. Run `--dry-run` first and read the
+   diff; a Rector run you did not read is a code review you skipped.
+6. **Bump, re-resolve, review the lock.** Raise `config.platform.php`, `composer update`,
+   and read `git diff composer.lock` for majors you did not intend.
+
+What actually breaks, per major, with the message you will see:
+
+| Move | Message or symptom | What to do |
+|---|---|---|
+| 5.x to 7.x | `Call to undefined function mysql_connect()` | `mysqli` or PDO; `ereg` to `preg_match` |
+| 5.x to 7.x | `preg_replace(): The /e modifier is no longer supported` | `preg_replace_callback` |
+| 5.x to 7.x | `Array and string offset access syntax with curly braces is no longer supported` | `$s[0]`, not `$s{0}` |
+| 7.x to 8.0 | `Call to undefined function each()`, `create_function()`, `money_format()` | `foreach`, closures, `NumberFormatter` |
+| 7.x to 8.0 | A string `assert()` is no longer evaluated | Real code, or `assert(true)` |
+| 7.x to 8.1 | `Deprecated: strlen(): Passing null to parameter #1 ($string) of type string is deprecated` | Fix the caller; `null` is not `''` |
+| 7.x to 8.2 | `Deprecated: Creation of dynamic property Foo::$bar is deprecated` | Declare the property; `#[\AllowDynamicProperties]` only on legacy classes |
+| 7.x to 8.2 | `Deprecated: Using ${var} in strings is deprecated` | `{$var}` |
+| 8.3 to 8.4 | `Deprecated: Implicitly marking parameter $x as nullable is deprecated` | `?Type $x = null` instead of `Type $x = null` |
+
+Two traps in this list are worth naming because they are silent rather than loud.
+`#[\ReturnTypeWillChange]` suppresses the 8.1 interface notice, and teams then keep it
+for years; it is a marker for "not done yet", so grep for it before calling an upgrade
+finished. And an implicit nullable parameter is not just a notice: it is an actual
+signature change, so a subclass overriding `foo(string $x = null)` must match the new
+parent signature or PHP fatals on the class declaration, not on the call.
+
 ## Language tour
 
 **Scalars and coercion.** Seven scalar-adjacent types: `int`, `float`, `string`, `bool`, `null`, plus `array` and `object`. `int` is 64-bit on every platform PHP officially builds for; a 32-bit build still exists and overflows at 2^31, which is why `PHP_INT_SIZE` matters for hashing code. `float` is an IEEE-754 double — never money.
@@ -91,6 +143,60 @@ Backed enums (`: string` or `: int`) are the ones you persist; pure enums are si
 **`readonly` and value objects.** `readonly` on a property means exactly one initialisation from inside the declaring class scope; a `readonly` class (8.2) makes every declared property readonly at once. Readonly is not deep: a readonly property holding an object still lets you mutate that object. Promoted constructor properties plus a validation block in the body is the whole idiom — the constructor is the only place a value object can be invalid, so validate there and throw.
 
 **Generators.** `yield` gives an iterator without building an array, which is the answer to "the report is too big for memory". `fgetcsv($fh, escape: '')` — the empty `escape` matters, because the deprecated backslash escape still applies otherwise and emits a deprecation notice from 8.4.
+
+**Strings, interpolation and offsets.** Double quotes interpolate `$var`, `{$expr}` and
+`${name}`; the last form is deprecated from 8.2, so use `{$obj->prop}` or concatenation.
+A string is a byte array: `$s[0]` is a byte, `substr($s, 0, 3)` can split a UTF-8
+sequence in half, and `mb_substr`/`mb_strlen` exist for exactly that reason. `sprintf`
+with `%s` and an object calls `__toString()`; with an array it throws.
+
+**References.** `foreach ($rows as &$row)` leaves `$row` bound to the last element after
+the loop, so the next `foreach ($rows as $row)` overwrites the last row — the classic
+"last element duplicated" bug. Either `unset($row)` immediately after the loop, or do not
+use a reference. A function taking `array &$out` mutates the caller's array and returns
+nothing useful; a function returning a modified copy is easier to reason about and the
+copy-on-write engine makes it cheap until it is written.
+
+**Traits.** `use A, B { A::run insteadof B; B::run as runB; }` resolves a collision.
+Traits are copy-paste with a type system: they cannot be type-hinted, `parent::` inside
+a trait resolves against the using class, and a trait property colliding with a class
+property of a different default is a fatal error. Prefer an interface plus a small
+collaborator; reach for a trait only for genuinely orthogonal behaviour such as
+`Timestampable`.
+
+**Cloning.** `clone $obj` is shallow. `__clone()` is where you deep-copy the members that
+must not be shared. `clone with` (8.5) gives a copy with named property overrides without
+a `__clone` method: `$cheaper = clone $product with (priceMinor: 999);`.
+`readonly` properties cannot be reassigned after `__clone` unless you were granted the
+8.3 exception, which allows reinitialisation *inside* `__clone` only.
+
+**Exceptions.** `Throwable` is the root; `Error` and `Exception` are siblings, so
+`catch (Exception $e)` does not catch a `TypeError`. Catch the narrowest thing you can
+handle, always have a `catch (\Throwable)` at the top of a request, and put the
+`finally` block to work for locks and transactions. Never swallow silently: a
+`catch` with an empty body is a defect, not a style choice.
+
+**`static`, `self`, `parent`.** `self::` is the class where the code is written,
+`static::` is the class that was called (late static binding), `parent::` is the parent
+of the class where the code is written. In a return type, `static` means "an instance of
+the called class" and is the right annotation for a fluent builder.
+
+**`match` with guards.** An arm can be any expression, so a guard is a `match (true)`:
+
+```php
+$label = match (true) {
+    $n < 0      => 'negative',
+    $n === 0    => 'zero',
+    $n < 1000   => 'small',
+    default     => 'large',
+};
+```
+
+**Generators that take input.** `yield` returns a value into `send()`; `yield from`
+delegates to another iterable and forwards `send()` into it. A generator is single-pass
+and not rewindable — a second `foreach` over the same generator throws
+`Exception: Cannot traverse an already closed generator`. If callers may iterate twice,
+return an `IteratorAggregate` whose `getIterator()` builds a fresh generator.
 
 ## Project structure
 
@@ -328,6 +434,76 @@ CI, in the order things fail: `composer install --prefer-dist --no-progress --no
 
 What to test: the authorisation branch of every endpoint, the failure path of every external call (a fake that throws), the serialisation shape anything downstream depends on, and one test per bug fixed. What not to test: getters, framework wiring, the ORM's own behaviour.
 
+A CI pipeline that mirrors the local sequence, and the reason for each line:
+
+```yaml
+# .github/workflows/ci.yml
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, intl, pdo_mysql
+          coverage: none
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - run: composer validate --strict
+      - run: composer audit
+      - run: vendor/bin/php-cs-fixer fix --dry-run --diff
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - run: vendor/bin/phpunit --no-coverage
+```
+
+`fail-fast: false` matters on a matrix: with the default, the first failing PHP version
+cancels the rest and you learn one incompatibility per push instead of all of them.
+`--no-coverage` on the matrix run and coverage on a single dedicated job, because Xdebug
+coverage roughly triples the suite runtime.
+
+**Testing a queued job, which is the piece most suites miss.** The handler is a plain
+class, so the test is a plain test:
+
+```php
+<?php
+declare(strict_types=1);
+
+namespace App\Tests\Unit;
+
+use App\Job\SendInvoice;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class SendInvoiceTest extends TestCase
+{
+    #[Test]
+    public function it_retries_on_a_transport_failure(): void
+    {
+        $mailer = new class implements Mailer {
+            public int $attempts = 0;
+
+            public function send(Invoice $invoice): void
+            {
+                $this->attempts++;
+                if ($this->attempts < 2) {
+                    throw new TransportException('smtp timeout');
+                }
+            }
+        };
+
+        (new SendInvoice($mailer))->handle(new Invoice(1, 5000));
+
+        self::assertSame(2, $mailer->attempts);
+    }
+}
+```
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -368,6 +544,30 @@ Three tells that identify the usual culprit:
 1. `Call to a member function ... on null` high in a controller: the value came from `find()`, `->first()`, or a request key that was never validated. Fix at the lookup, not with another `?->`.
 2. A 500 with an empty body and an empty application log: `display_errors=0` plus a fatal in bootstrap — a syntax error in a file included later, or an autoload failure. Read the web server and php-fpm logs, not `storage/logs`.
 3. `Allowed memory size ... exhausted` inside a loop: an unbounded `->get()` or `fetchAll()`. The fix is `chunkById`/`lazy`/unbuffered, not a larger `memory_limit`, which only moves the failure.
+
+**A worked session, because the sequence matters more than the tools.** A list endpoint
+takes 4.2 s in staging and 200 ms locally. It has not changed in a month.
+
+1. `curl -w '%{time_total}\n' -o /dev/null -s https://staging.example.test/api/orders`
+   confirms 4.2 s and rules out the browser.
+2. `php-fpm` slowlog, if enabled, names the blocking function with no instrumentation:
+   set `request_slowlog_timeout=5s`, `slowlog=/var/log/php-fpm/slow.log`, reload, repeat.
+   Here it names `PDOStatement::execute`.
+3. `DB::listen()` (Laravel) or a `debug` wrapper on the repository logs every query with
+   its bindings and duration. The log shows 412 statements for a page of 50 rows: an N+1
+   on `customer` and another on `line_items`.
+4. `EXPLAIN` on the slowest one shows a full scan on `orders.customer_id` — no index. Two
+   separate problems, both real, and the slowlog found them in ten minutes.
+5. Fix the N+1 with `with(['customer', 'lineItems'])`, add the index in a migration, and
+   re-measure with the same `curl`. The number to quote in the ticket is the before/after
+   on the same endpoint, not a micro-benchmark.
+
+**Reading a stack trace properly.** A PHP trace is innermost-first: `#0` is where the
+throw happened, the last frame is your entry point, and the file/line in the header is
+where the exception was *constructed*, not where the bad value came from. The cause is
+usually one frame down in `$e->getPrevious()`, and frameworks wrap aggressively: a
+`PDOException` under a `QueryException` under a domain exception is the normal shape, and
+reading only the outermost message is how people conclude the ORM is broken.
 
 ## Error decoder
 
@@ -411,6 +611,166 @@ The waste: turning on the JIT and expecting a web application to get faster, and
 - **Local and remote file inclusion.** `include $page . '.php'`, `require $_GET['lang']`. Fix: never build an include path from input; map a key to a fixed file. Keep `allow_url_include=0`.
 - **Authentication and session mistakes.** MD5/SHA1 password hashes, `==` on a token, session ids not regenerated on login, cookies without `HttpOnly`/`Secure`/`SameSite`. Fix: `password_hash`/`password_verify` with `PASSWORD_DEFAULT` (bcrypt today — the constant is the point), `hash_equals` for every token comparison, `session_regenerate_id(true)`, hardened cookie ini settings.
 - **Dependency and config exposure.** `composer audit` ignored, `vendor/` committed, `.env` inside the docroot, `display_errors=1` in production. Fix: audit in CI, docroot at `public/`, secrets out of version control, errors logged not displayed.
+
+## Style and conventions
+
+The point of a style guide is that nobody argues about it in review. This is the subset
+that changes how code reads, not the brace-placement bikeshed.
+
+| Thing | Convention | Why |
+|---|---|---|
+| Files | One class per file, filename equals class name, `declare(strict_types=1);` as the first statement | PSR-4 lookup, and no exceptions to the strictness rule |
+| Namespace to path | `App\Billing\Invoice` lives at `src/Billing/Invoice.php` | Case-sensitive on Linux, so a mismatch works on macOS and 500s in production |
+| Classes | `StudlyCaps`, `final` unless designed for extension | `final` is the default; removing it later is not a breaking change, adding it is |
+| Methods and variables | `camelCase`, verbs for methods (`calculateTotal`) | Reads as an instruction |
+| Constants and enum cases | `SCREAMING_SNAKE` for `const`, `StudlyCaps` for enum cases | Matches the ecosystem |
+| Database columns | `snake_case`, table names plural | The ORM and every SQL tool assume it |
+| Closing tag | Omitted in files that are pure PHP | One newline after `?>` is the classic headers-already-sent bug |
+| Imports | `use` at the top, alphabetical, no leading backslash in the statement | Diff noise otherwise |
+
+Structural conventions that pay for themselves:
+
+- **Constructor injection, no service locator.** `new` inside a method hides a dependency
+  and makes the class untestable without a container.
+- **Value objects are `final readonly` with validation in the constructor.** No setters,
+  no `withX()` returning a mutated copy of a mutable object.
+- **Enums over class constants** for any closed set that crosses a boundary — they are
+  backed, typed, `instanceof`-able, and `cases()` feeds a form directly.
+
+PSR-12 versus PER Coding Style 2.0: PSR-12 is frozen and PER-CS 2.0 is its successor,
+with real differences — a trailing comma in the parameter list, `fn` written with a space
+before the return type, `match` arms formatted like `switch` cases, and a single blank
+line between class members. `phpcs --standard=PER-CS2.0` is the rule set to adopt for new
+code; check which one your ruleset resolves to before arguing about spacing in a review.
+
+```php
+<?php
+declare(strict_types=1);
+
+namespace App\Billing;
+
+use App\Billing\Exception\InvalidAmount;
+
+final readonly class Money
+{
+    private function __construct(public int $minor, public string $currency)
+    {
+    }
+
+    public static function of(int $minor, string $currency): self
+    {
+        if ($minor < 0) {
+            throw InvalidAmount::negative($minor);
+        }
+
+        return new self($minor, strtoupper($currency));
+    }
+
+    public function plus(self $other): self
+    {
+        if ($other->currency !== $this->currency) {
+            throw InvalidAmount::currencyMismatch($this->currency, $other->currency);
+        }
+
+        return new self($this->minor + $other->minor, $this->currency);
+    }
+
+    public function format(): string
+    {
+        return number_format($this->minor / 100, 2, '.', ',') . ' ' . $this->currency;
+    }
+}
+```
+
+## Interop and FFI
+
+**Extensions are dependencies.** `"ext-mbstring": "*"` and `"ext-pdo_mysql": "*"` in
+`require` make Composer refuse to install where the extension is missing, with
+`requires ext-mbstring * but it is missing from your system` — which is a far better
+error than a `Call to undefined function mb_strlen()` in production. `composer
+check-platform-reqs` verifies a deployed host against the lock without installing, and
+`php -m` is the ground truth for what is actually loaded. `extension_loaded('intl')` is
+the runtime check when you must degrade gracefully.
+
+**FFI for a C library without writing an extension.** Enabled by `ffi.enable=preload` in
+production (or `true`, which is not recommended) and shipped with PHP 7.4+:
+
+```php
+<?php
+declare(strict_types=1);
+
+$libc = FFI::cdef(
+    'long time(long *tloc); int getpid(void);',
+    'libc.so.6'
+);
+
+$t = $libc->new('long[1]');
+$libc->time(FFI::addr($t[0]));
+echo $t[0], PHP_EOL, $libc->getpid(), PHP_EOL;
+```
+
+Structs go by value through `FFI::new('struct foo')`; ownership is `owned` (freed when
+the PHP object dies) or `persistent` (never freed); `FFI::cast` reinterprets a pointer
+with no checking. The reason to think twice: a segfault in a C call takes down the whole
+FPM worker with no PHP-level exception and no trace, so wrap anything remotely risky
+behind a queue worker you can afford to lose, not inside a request.
+
+**Process interop, done safely.** `proc_open` with an array command skips the shell
+entirely (7.4+):
+
+```php
+$proc = proc_open(['/usr/bin/pdftotext', '-layout', $in, '-'], [1 => ['pipe', 'w']], $pipes);
+$text = stream_get_contents($pipes[1]);
+fclose($pipes[1]);
+$exit = proc_close($proc);          // 0 expected
+```
+
+`escapeshellarg` is only for the string form; the array form has no quoting problem to
+solve. `Symfony\Component\Process\Process` adds timeouts, which matters because a hung
+child is a hung worker: `->setTimeout(30)` and `->setIdleTimeout(10)`.
+
+## Where it hurts at scale
+
+The failure modes are arithmetic, and doing the arithmetic before the incident is the
+whole job.
+
+**Workers are the unit of concurrency.** One php-fpm worker serves one request at a time.
+`pm.max_children` × per-request peak memory is the box's RAM bill: 64 children at 90 MB
+is 5.8 GB before the OS, and `pm = dynamic` with a `pm.max_spare_servers` too low means
+every burst pays process-spawn latency. Set `pm.max_children` from measured peak memory,
+not from the default 5, and watch `max_children_reached` in the fpm status page — a
+non-zero value there is the 502s users are reporting.
+
+**`pm.max_children` also has to fit the database.** 200 workers against MySQL's default
+`max_connections = 151` produces `SQLSTATE[HY000] [1040] Too many connections` the moment
+traffic doubles, and persistent PDO connections make it worse by holding them open. The
+number of app workers must be less than the pool size minus the headroom the queue
+workers and migrations need.
+
+**Sessions are a shared-state trap.** Default file sessions work only while there is one
+server. Behind a load balancer they produce random logouts, and worse: PHP holds an
+exclusive lock on the session file for the whole request, so two concurrent requests from
+one user serialise. `session_write_close()` as soon as you have read what you need is a
+one-line fix for a page that mysteriously takes twice as long when a second tab is open.
+
+**The queue is where the memory leak goes.** Long-lived workers accumulate whatever the
+application leaks, so every worker must recycle: `--max-jobs=500 --max-time=3600` for
+Laravel's queue worker, and a restart on deploy (`queue:restart` writes a cache key the
+workers poll). Idempotency is not optional — a job that ran halfway and was killed will
+run again, so `--tries=3` without an idempotency key means three charges.
+
+**Deploys.** Symlink-swap releases with a `php-fpm` reload (`SIGUSR2`) rather than a
+restart, so in-flight requests finish; without the reload, `opcache.validate_timestamps=0`
+keeps serving the old code and the deploy "did nothing". Schema changes must be
+expand-and-contract (add column, dual-write, backfill, switch reads, drop old) because two
+versions of the code run against one database during a rolling deploy.
+
+**Query cost at row counts.** OFFSET pagination degrades linearly — page 5000 of a
+`LIMIT 20 OFFSET 100000` scans 100 020 rows. Keyset pagination
+(`WHERE (created_at, id) < (:ts, :id) ORDER BY created_at DESC, id DESC LIMIT 20`) is
+constant. `SELECT COUNT(*)` over a large InnoDB table is a full index scan; cache it or
+approximate it. And one unindexed `ORDER BY` on a 10M-row table is a page that takes
+40 seconds for exactly one customer, which is why it survives staging.
 
 ## Review checklist
 

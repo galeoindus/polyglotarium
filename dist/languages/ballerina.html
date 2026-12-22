@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Ballerina</span></nav>
   <h1>Ballerina</h1>
-  <p class="muted" style="font-size:14px">16 sections · <code>references/languages/ballerina.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ballerina.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">20 sections · <code>references/languages/ballerina.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/ballerina.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Statically typed; structural for records, nominal for objects; network-first (services, resource methods, workers, strands); <code>error</code> is a value, not an exception</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>JVM — <code>bal build</code> emits an uber-JAR in <code>target/bin/</code>; <code>bal build --graalvm</code> emits a native image</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>bal</code> CLI plus Ballerina Central; identity and versions in <code>Ballerina.toml</code>, resolved graph locked in <code>Dependencies.toml</code></p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>bal test</code> (Testerina); <code>@test:Config {}</code> functions under a module&#x27;s <code>tests/</code> directory</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>bal scan</code> — experimental static analyser installed with <code>bal tool pull scan</code>, configured by <code>Scan.toml</code></p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>bal format</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>bal run --debug 5005</code> (JDWP), attached from the Ballerina VS Code extension or any JDWP client</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>bal profile</code> — experimental; writes a flame graph to <code>target/bin/ProfilerOutput.html</code></p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Swan Lake update releases roughly twice a year (2201.13 announced 11 November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18)</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Integration and iPaaS work: HTTP/REST and GraphQL services, connectors to SaaS and legacy systems, EDI and FHIR healthcare interfaces, event-driven glue, API gateways</p></strong></div><div class="poster-cell"><span>Memory model</span><strong><p>JVM-managed heap, no user-visible pointers; <code>readonly</code> marks a value deeply immutable and the compiler enforces it</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Strands, cooperatively multitasked onto a thread pool; <code>start</code>/<code>wait</code>, named <code>worker</code>s, <code>isolated</code> + <code>lock</code> for shared state</p></strong></div><div class="poster-cell"><span>Error model</span><strong><p>Typed returns: fallible functions return <code>T\|error</code>, <code>check</code> propagates, <code>panic</code> is for bugs only — there is no <code>try</code>/<code>catch</code></p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Statically typed; structural for records, nominal for objects; network-first (services, resource methods, workers, strands); <code>error</code> is a value, not an exception</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>JVM — <code>bal build</code> emits an uber-JAR in <code>target/bin/</code>; <code>bal build --graalvm</code> emits a native image</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>bal</code> CLI plus Ballerina Central; identity and versions in <code>Ballerina.toml</code>, resolved graph locked in <code>Dependencies.toml</code></strong></div><div class="poster-cell"><span>Test runner</span><strong><code>bal test</code> (Testerina); <code>@test:Config {}</code> functions under a module&#x27;s <code>tests/</code> directory</strong></div><div class="poster-cell"><span>Linter</span><strong><code>bal scan</code> — experimental static analyser installed with <code>bal tool pull scan</code>, configured by <code>Scan.toml</code></strong></div><div class="poster-cell"><span>Formatter</span><strong><code>bal format</code></strong></div><div class="poster-cell"><span>Debugger</span><strong><code>bal run --debug 5005</code> (JDWP), attached from the Ballerina VS Code extension or any JDWP client</strong></div><div class="poster-cell"><span>Profiler</span><strong><code>bal profile</code> — experimental; writes a flame graph to <code>target/bin/ProfilerOutput.html</code></strong></div><div class="poster-cell"><span>Release cadence</span><strong>Swan Lake update releases roughly twice a year (2201.13 announced 11 November 2025) plus frequent patches in each line; the language spec is versioned annually (2024R1, 2024-07-18)</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Integration and iPaaS work: HTTP/REST and GraphQL services, connectors to SaaS and legacy systems, EDI and FHIR healthcare interfaces, event-driven glue, API gateways</strong></div><div class="poster-cell"><span>Memory model</span><strong>JVM-managed heap, no user-visible pointers; <code>readonly</code> marks a value deeply immutable and the compiler enforces it</strong></div><div class="poster-cell"><span>Concurrency</span><strong>Strands, cooperatively multitasked onto a thread pool; <code>start</code>/<code>wait</code>, named <code>worker</code>s, <code>isolated</code> + <code>lock</code> for shared state</strong></div><div class="poster-cell"><span>Error model</span><strong>Typed returns: fallible functions return <code>T\|error</code>, <code>check</code> propagates, <code>panic</code> is for bugs only — there is no <code>try</code>/<code>catch</code></strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Ballerina is a statically typed language whose type system is structural for records and nominal for objects, with <code>json</code>, <code>xml</code>, <code>table</code> and <code>map&lt;&gt;</code> as first-class types and a closed/open record distinction that decides whether unknown fields are rejected or tolerated. Memory is JVM-managed: values are ordinary heap objects with no user-visible pointers, and <code>readonly</code> marks a value as deeply immutable with the compiler enforcing it.</p>
@@ -107,6 +107,80 @@ function portOf(json settings) returns int|error {
                 where o.amount &gt; 1000d
                 order by o.amount descending
                 select o;</code></pre>
+<p><strong>Objects and classes.</strong> A <code>type ... object</code> describes behaviour and is nominal: a class satisfies it only by declaring <code>*T</code>. Records describe data and are structural. That split is the reason a record can be built from JSON without a declaration and an object cannot.</p>
+<pre><code>type OrderStore object {
+    isolated function put(Order o) returns error?;
+    isolated function get(string id) returns Order|NotFound;
+};
+
+type NotFound distinct error;
+
+class MemoryStore {
+    *OrderStore;
+    private final map&lt;Order&gt; rows = {};
+
+    isolated function put(Order o) returns error? {
+        lock {
+            self.rows[o.id] = o;
+        }
+    }
+
+    isolated function get(string id) returns Order|NotFound {
+        Order? found;
+        lock {
+            found = self.rows[id];
+        }
+        return found ?: NotFound(&quot;no such order&quot;, id = id);
+    }
+}</code></pre>
+<p>Two things carry weight. <code>private final map&lt;Order&gt;</code> is still mutable state — <code>final</code> stops the field being reassigned, not the map being changed — so every access sits inside <code>lock</code> and the methods are <code>isolated</code>, which is what lets the compiler prove the object safe to share across strands. And <code>NotFound</code> is a <code>distinct error</code>, so a caller can <code>match</code> on it or declare <code>returns Order|NotFound</code> and be told at compile time which failures are possible, rather than receiving a bare <code>error</code> and inspecting a string.</p>
+<p><strong>Services and interceptors.</strong> A resource method&#x27;s signature is the HTTP contract: the path segment types do the routing, the return union is the set of status codes, and an interceptor is where cross-cutting concerns belong.</p>
+<pre><code>import ballerina/http;
+
+service class AuthInterceptor {
+    *http:RequestInterceptor;
+
+    resource function &#x27;default [string... path](http:RequestContext ctx, http:Request req)
+            returns http:NextService|http:Forbidden|error {
+        string? token = req.getHeader(&quot;Authorization&quot;);
+        if token is () {
+            return http:FORBIDDEN;
+        }
+        return ctx.next();
+    }
+}
+
+service /orders on new http:Listener(9090, interceptors = [new AuthInterceptor()]) {
+    resource function get [string id]() returns Order|http:NotFound {
+        Order? found = orders[id];
+        return found ?: http:NOT_FOUND;
+    }
+}</code></pre>
+<p>Interceptor shapes changed between Swan Lake updates; the above is the 2201.x <code>http:RequestInterceptor</code> form, so check the <code>http</code> module API for the distribution you pin before copying it.</p>
+<p><strong>Databases and transactions.</strong> <code>sql:ParameterizedQuery</code> with backtick interpolation is the only safe way to build a statement: the interpolated values become bound parameters, not text.</p>
+<pre><code>import ballerina/sql;
+import ballerinax/mysql;
+
+final mysql:Client db = check new (host = &quot;127.0.0.1&quot;, user = &quot;app&quot;,
+                                   password = dbPassword, database = &quot;shop&quot;);
+
+function totalFor(string customerId) returns decimal|error {
+    sql:ParameterizedQuery q =
+        `SELECT COALESCE(SUM(amount), 0) AS total FROM orders WHERE customer_id = ${customerId}`;
+    record {| decimal total; |} row = check db-&gt;queryRow(q);
+    return row.total;
+}
+
+function transfer(string from, string to, decimal amount) returns error? {
+    transaction {
+        check debit(from, amount);
+        check credit(to, amount);
+        check commit;
+    }
+    return;
+}</code></pre>
+<p><code>check commit</code> is not ceremony: <code>commit</code> is a fallible call like any other, and a transaction that silently fails to commit is the defect this language exists to make visible. <code>transaction</code> rolls back when a <code>check</code> inside the block propagates, which is why the failure path needs no explicit rollback.</p>
+<p><strong>Tables and streams.</strong> <code>table&lt;Order&gt; key(id)</code> is an in-memory relation with a declared key, and a query works over it the same way it works over an array — <code>from Order o in t where o.amount &gt; 1000d select o</code>. <code>stream&lt;T, error?&gt;</code> is the lazy counterpart for values arriving over time; query expressions compose over streams too, but a stream is consumed once, so a query over a stream is a pipeline, not a snapshot.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>myapp/
 ├── Ballerina.toml          # package identity (org, name, version), build options, dependency overrides
@@ -184,6 +258,24 @@ bal test --debug 5005
 bal profile                       # flame graph -&gt; target/bin/ProfilerOutput.html</code></pre>
 <p>Two CLI behaviours cost people an afternoon each. Arguments after <code>--</code> are not passed to your <code>main</code> as <code>argv</code> — they are parsed as Ballerina runtime options, so <code>-Ckey=value</code> overrides a <code>configurable</code> and a bare <code>--foo</code> is an error rather than an argument. And <code>bal build</code> caching in the 2201.13 line means an unchanged project prints <code>UP-TO-DATE</code> and skips compilation; if a build result looks stale, <code>bal clean</code> before concluding that the compiler is wrong.</p>
 <p><code>bal</code> also runs code generators as tools: <code>bal openapi</code>, <code>bal graphql</code>, <code>bal grpc</code> and <code>bal persist</code> are pulled with <code>bal tool pull</code> followed by the tool name and invoked as <code>bal</code> plus that name. From the 2201.13 line those tools update independently of the distribution, so pin the tool version in CI as well as the distribution.</p>
+<h2 id="ecosystem-and-libraries">Ecosystem and libraries</h2>
+<p>Two namespaces, and the difference matters when you are deciding what to depend on. <code>ballerina/*</code> is the standard library that ships with the distribution — <code>http</code>, <code>graphql</code>, <code>grpc</code>, <code>websocket</code>, <code>sql</code>, <code>jdbc</code>, <code>io</code>, <code>log</code>, <code>time</code>, <code>crypto</code>, <code>random</code>, <code>os</code>, <code>file</code>, <code>mime</code>, <code>url</code>, <code>uuid</code>, <code>cache</code>, <code>task</code>, <code>constraint</code>, <code>persist</code>, <code>data.xmldata</code>, and the <code>lang.*</code> modules that back the language&#x27;s own operations. <code>ballerinax/*</code> is the connector catalogue on Ballerina Central: Kafka, RabbitMQ, NATS, MySQL, PostgreSQL, MSSQL, Oracle, MongoDB, Redis, Salesforce, SAP, NetSuite, Stripe, Twilio, GitHub, <code>googleapis.*</code>, <code>aws.*</code>, <code>azure.*</code>, and the healthcare and EDI packages that are the reason many teams are here at all.</p>
+<p>The connectors are not uniform, and treating Central as if it were crates.io or PyPI is the mistake. Before depending on one, check when it last shipped, whether it has tests in its own repository, and whether its README names the distribution it was built against. A connector pinned to an older Swan Lake update will resolve, compile, and then behave subtly differently from the <code>http</code> module it calls. When a connector looks abandoned, a typed <code>http:Client</code> plus <code>cloneWithType</code> is usually a better bet than an unmaintained abstraction: it is forty lines you own.</p>
+<p>The generators are where the ecosystem earns its keep, and they are tools rather than libraries:</p>
+<pre><code>bal tool pull openapi &amp;&amp; bal openapi -i api.yaml -o gen/ --mode client
+bal tool pull graphql &amp;&amp; bal graphql -i schema.graphql -o gen/
+bal tool pull grpc    &amp;&amp; bal grpc -i service.proto --mode service -o gen/
+bal tool pull persist &amp;&amp; bal persist init --datastore mysql
+bal persist generate          # typed client from persist/model definitions
+bal bindgen                   # Ballerina bindings for Java classes</code></pre>
+<p><code>bal persist</code> deserves the attention: you declare entities in a data model, and it generates the client, the SQL schema and the migration path, which is the closest thing the ecosystem has to an ORM that does not fight the type system. <code>bal openapi</code> in service mode is the other direction — an OpenAPI document becomes a service skeleton whose resource signatures already match the contract, so the types and the specification cannot drift.</p>
+<p>Local JARs go in <code>Ballerina.toml</code>, and this is the only place a non-Central dependency is declared:</p>
+<pre><code>[[platform.java17.dependency]]
+path = &quot;./libs/internal-sdk-3.2.1.jar&quot;
+groupId = &quot;com.acme&quot;
+artifactId = &quot;internal-sdk&quot;
+version = &quot;3.2.1&quot;</code></pre>
+<p>Two habits keep dependency work boring. Commit <code>Dependencies.toml</code> — the resolved graph is the build, and a floating resolution is how a broken connector release reaches production without a source change. And pin generator tool versions in CI as well as the distribution: from the 2201.13 line the tools update independently of <code>bal</code>, so a CI run six weeks later can generate different code from the same input.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
 <ul><li><code>check</code> every call that can fail, and make the enclosing function <code>returns error?</code> — Ballerina has no exceptions, so the signature is the only place a caller learns it can fail.</li><li>Close every record that comes off the wire: <code>record {| string id; decimal amount; |}</code> rejects unknown and missing fields instead of silently defaulting them to <code>()</code>.</li><li>Mark functions <code>isolated</code> when they should run concurrently. The compiler then proves they touch no shared mutable state, and a listener will actually parallelise the resource method; unproven methods are serialized with a build warning.</li><li>Share cross-strand data as <code>readonly &amp;</code> types. Immutability is deep and checked, so no <code>lock</code> is needed — whereas a <code>final</code> variable holding a mutable array still counts as shared mutable state and is rejected.</li><li>Keep <code>lock { }</code> around the smallest mutation of <code>isolated</code> state, never across a remote call: the lock is a strand mutex and holding it through I/O serialises the whole service.</li><li>Create one <code>http:Client</code> per endpoint at module level as <code>final</code> and reuse it; each client owns a connection pool and a per-request client leaks sockets.</li><li>Type money as <code>decimal</code>, not <code>float</code>; <code>decimal</code> is exact for currency arithmetic and is the only type that reconciles.</li><li>Prefer <code>resource function get orders/[string id]</code> over hand-parsing the path — the listener does routing and typed binding, and the resource signature becomes the API contract.</li><li>Convert JSON to a typed record once, at the edge, with <code>cloneWithType</code>; carrying <code>json</code> through business logic moves every type error away from its cause.</li><li>Use <code>start f()</code> to get a <code>future</code> and <code>wait</code> to collect it; a <code>start</code> that is never waited leaves an orphaned strand whose error nobody sees.</li><li>Use <code>fail</code> for domain errors inside functions returning <code>error?</code>, and reserve <code>panic</code>/<code>checkpanic</code> for genuine bugs — a panic kills the strand and surfaces to the caller as a 500.</li><li>Make every environment-specific value <code>configurable</code>, with a default or a <code>?</code> to mark it mandatory; there is no legitimate hardcoded host or credential.</li><li>Reach for <code>match</code> and query expressions before a chain of <code>if</code>/<code>is</code> checks. Both are expressions, both narrow types in their clauses, and both read like the shape of the data.</li></ul>
 <h2 id="common-tasks-with-code">Common tasks, with code</h2>
@@ -266,6 +358,54 @@ function uuid() returns handle = @java:Method {
     name: &quot;randomUUID&quot;
 } external;</code></pre>
 <p><code>handle</code> is an opaque reference to a Java object; anything beyond passing it around needs another <code>@java:Method</code> binding. This is the honest boundary of the ecosystem: a connector that is not in Central is usually written in Ballerina against <code>http</code>, not in Java.</p>
+<p><strong>Log a failure with its context, not its string.</strong> An error is a value with a message and a detail record, so log both and the identifiers that let you find the request again.</p>
+<pre><code>import ballerina/log;
+
+function placeOrder(Order order) returns error? {
+    check store(order);
+    log:printInfo(&quot;order placed&quot;, orderId = order.id, amount = order.amount);
+    error? e = notify(order);
+    if e is error {
+        log:printError(&quot;notify failed&quot;, e, orderId = order.id);
+    }
+}</code></pre>
+<p><code>printError</code> takes the error as its second positional argument and prints the message and the detail record; the named arguments become structured fields, which is what a log aggregator can actually query. Logging <code>e.message()</code> alone throws away the detail record, and that record is usually the part that names the field that failed.</p>
+<p><strong>Narrow a union with <code>match</code> instead of a chain of <code>is</code> checks.</strong> The clauses narrow the type, and the compiler checks that the set is exhaustive.</p>
+<pre><code>type NotFound distinct error;
+
+function describe(Order|NotFound result) returns string {
+    match result {
+        Order o =&gt; {
+            return &quot;order &quot; + o.id;
+        }
+        NotFound _ =&gt; {
+            return &quot;missing&quot;;
+        }
+    }
+}</code></pre>
+<p><strong>Build the artefact once, then run it.</strong> <code>bal build</code> produces a self-contained JAR; <code>bal run</code> recompiles, which is right for development and wrong for a deploy.</p>
+<pre><code>bal build                       # -&gt; target/bin/myapp.jar
+java -jar target/bin/myapp.jar  # what the container actually runs
+bal build --cloud=docker        # Dockerfile + image metadata in target/</code></pre>
+<p>Running the JAR directly is the check that catches a class of defect <code>bal run</code> hides: anything resolved from the source tree at run time — a relative path in <code>resources/</code>, a <code>Config.toml</code> that only exists in the working directory — fails here, in the same way it will fail in the container.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Ballerina&#x27;s foreign function interface is the JVM, and it is explicit. There is no C FFI and no automatic binding generator in the source language: a Java method becomes a Ballerina function through an annotation on an <code>external</code> declaration, and the value that crosses the boundary is a <code>handle</code>, which is an opaque reference the compiler will not let you use as anything else.</p>
+<pre><code>import ballerina/java;
+
+function newUuid() returns string {
+    handle h = randomUuid();
+    return java:toString(h) ?: &quot;&quot;;
+}
+
+function randomUuid() returns handle = @java:Method {
+    &#x27;class: &quot;java.util.UUID&quot;,
+    name: &quot;randomUUID&quot;
+} external;</code></pre>
+<p><code>java:toString</code> and <code>java:fromString</code> convert between a <code>handle</code> holding a <code>java.lang.String</code> and a Ballerina <code>string</code>; <code>java:cast</code> and <code>java:getClass</code> exist for the cases where you need to reason about the type yourself. Overloads need <code>paramTypes</code>, and constructors and fields have their own annotations (<code>@java:Constructor</code>, <code>@java:FieldGet</code>, <code>@java:FieldSet</code>), which is the point where hand-written bindings stop being worth it and <code>bal bindgen</code> starts.</p>
+<p>What the boundary costs, stated plainly:</p>
+<ol><li><strong>Nothing is type-checked across it.</strong> <code>handle</code> is <code>handle</code>. A wrong method name is a runtime <code>NoSuchMethodError</code>, not a compile error, so the wrapper is the only place a mistake can be caught early.</li><li><strong>Java exceptions arrive as panics.</strong> A <code>NullPointerException</code> inside the Java call does not become an <code>error</code> value; it kills the strand. Wrap every interop call in <code>trap</code> at the wrapper function and convert the panic into a typed error before it reaches business logic.</li><li><strong>Isolation does not extend across it.</strong> The compiler cannot prove that a Java call touches no shared mutable state, so an interop call inside an <code>isolated</code> function is a promise you are making, not one it can check. Keep interop calls out of hot resource paths and out of <code>lock</code> blocks.</li><li><strong>Native images need the reflection metadata.</strong> <code>bal build --graalvm</code> has to be told about classes reached only through interop; a connector that works on the JVM can fail at native-image build time or, worse, at first request.</li></ol>
+<p>The usual answer to &quot;I need this Java library&quot; is not interop at all. If the library has an HTTP or gRPC surface, call it with a typed client and convert the payload once with <code>cloneWithType</code>. If it must be in-process, write one thin wrapper module — Ballerina types on both sides, no <code>handle</code> in a public signature, <code>trap</code> around every call — and treat that module as the part of the codebase that needs a JVM specialist to review.</p>
+<p>The other direction, calling Ballerina from Java, exists (<code>BCompiledSource</code>-style embedding in the runtime) but is rare enough that it should be a deliberate architecture decision rather than an accident of a build script. For anything that needs to run inside another JVM process, the supported path is a service.</p>
 <h2 id="testing-and-ci">Testing and CI</h2>
 <p><code>bal test</code> runs every module&#x27;s <code>tests/</code> directory and reports per-module. The pieces worth knowing:</p>
 <ul><li><code>@test:Config {}</code> marks a test; <code>beforeSuite</code>/<code>afterSuite</code> and <code>beforeEach</code>/<code>afterEach</code> are separate annotated functions for setup.</li><li><code>@test:Config { dataProvider: &quot;cases&quot; }</code> runs one test over many inputs; the provider returns an array of arrays.</li><li><code>@test:Config { dependsOn: [&quot;testA&quot;] }</code> orders tests; <code>groups: [&quot;unit&quot;]</code> lets <code>bal test --groups unit</code> select a subset.</li><li><code>--parallel</code> runs tests concurrently, which is only safe if the tests are <code>isolated</code>.</li><li>Mocking is a function-pointer swap, not a framework: declare the dependency as a <code>function</code> type parameter or a module-level variable of function type, and reassign it in the test.</li></ul>
@@ -301,13 +441,32 @@ bal test --test-report --code-coverage --tests testName         # isolate one fa
 <ol><li>Reuse one <code>http:Client</code>/JDBC pool per endpoint instead of constructing them per request.</li><li>Convert payloads once at the edge with <code>cloneWithType</code> and keep typed records afterwards.</li><li>Shrink <code>lock</code> regions and move blocking calls off strands.</li><li>Set timeouts and size connection pools to the real concurrency.</li><li>Avoid <code>clone</code>/<code>cloneReadOnly</code> on large payloads by keeping shared data <code>readonly</code> from the start.</li><li>Batch N+1 remote calls into one.</li><li>Only then consider <code>bal build --graalvm</code> to cut startup time and memory footprint.</li></ol>
 <p>A common waste of time is switching to a GraalVM native image to fix slow request handling. Native images improve startup and steady memory, not the steady-state cost of your JSON conversion or your blocking JDBC call — profile first, and expect the native build itself to take minutes.</p>
 <p>The second waste is raising <code>--parallel</code> on tests and thread counts on the listener when the real problem is one resource method that is not <code>isolated</code> and therefore serialized. The build warning is the signal; fix the isolation, and the throughput returns without touching a JVM flag.</p>
+<h2 id="where-it-hurts-at-scale">Where it hurts at scale</h2>
+<p>Ballerina makes concurrency look free, and the bill arrives in four places. Knowing them in advance is the difference between a service that scales linearly and one that falls over at a few hundred requests per second.</p>
+<p><strong>Strands are not threads, and blocking calls pin threads.</strong> Strands are cooperatively scheduled onto a fixed pool. A non-blocking call yields the strand and the thread picks up other work; a blocking call — a JDBC driver doing a synchronous socket read, an SDK doing file I/O — holds its thread for the duration. With a pool of N threads and a resource method that blocks, throughput is capped at N concurrent requests no matter how many strands exist. The symptom is a service whose latency is fine at 20 rps and whose queue explodes at 200, with thread dumps showing every worker inside <code>socketRead</code>. Fixes, in order: use the async client, size the pool to the real concurrency, and only then add threads.</p>
+<p><strong>Connection pools are the real concurrency limit.</strong> Each <code>http:Client</code> owns a pool, each JDBC client owns a pool, and the useful concurrency is the smaller of the two. Sizing the listener to 200 while the database pool is 10 means 190 strands waiting on a connection; the pool&#x27;s wait timeout becomes your p99. Set pool sizes deliberately, set the wait timeout shorter than the request timeout, and remember that a pool per request — the classic defect — multiplies everything by the request rate.</p>
+<p><strong>Payload conversion allocates.</strong> <code>cloneWithType</code> walks the source value and builds a new one; <code>cloneReadOnly</code> walks it again and marks every node immutable. On a 1 KB order that is noise. On a 2 MB document it is two full traversals and two full allocations per request, and the GC sees it as allocation rate, which is what drives pause frequency. Measure with <code>bal profile</code> on a realistic payload before assuming JSON handling is cheap, and convert once at the edge so the traversal count is one rather than one per layer.</p>
+<p><strong>The JVM&#x27;s memory story is the container&#x27;s problem.</strong> Heap sizing has to respect the container limit or the kernel kills the pod instead of the collector reclaiming; the JVM&#x27;s container awareness varies by version, so set the maximum heap explicitly rather than trusting a default. A service that OOM-kills under load with a heap that never looks full is usually one whose off-heap usage — thread stacks, direct buffers, metaspace — was never counted.</p>
+<p>Then the trade that people reach for too early: <code>bal build --graalvm</code>. A native image cuts startup from seconds to tens of milliseconds and reduces steady-state memory, which is exactly right for scale-to-zero functions and CLI tools. It does not make request handling faster, it can be slower on peak throughput, it takes minutes to build, and it needs reflection configuration for interop and for parts of the standard library. Profile the request path first; choose the native image for startup, not for speed.</p>
+<p>The last one is organisational. Multi-module packages with a shared <code>types</code> module keep compile times and ownership sane, and the 2201.13 build cache reports unchanged modules as <code>UP-TO-DATE</code> — but a cache that is trusted blindly hides a stale <code>target/</code>, so <code>bal clean &amp;&amp; bal build</code> is the first move when a build result makes no sense.</p>
 <h2 id="security">Security</h2>
 <ul><li><strong>SQL injection through string concatenation.</strong> Building a query with <code>+</code> and passing it where a <code>sql:ParameterizedQuery</code> is expected is rejected by the compiler, which is the point — but the escape hatch is an explicit <code>sql:ParameterizedQuery</code> cast. Never cast; interpolate with parameters.</li><li><strong>Secrets in a committed <code>Config.toml</code>.</strong> Configuration files travel with the repo. Keep <code>Config.toml</code> out of version control and inject values through <code>BAL_CONFIG_FILES</code>/<code>BAL_CONFIG_DATA</code> from the platform&#x27;s secret store.</li><li><strong>TLS verification switched off.</strong> Copy-pasted client configs that disable certificate validation defeat the whole transport. Leave verification on and configure the trust store instead.</li><li><strong>No authentication on a resource.</strong> A <code>service</code> on an <code>http:Listener</code> is public by default; attach an auth handler and declare the scopes per resource rather than filtering inside the method body.</li><li><strong>Unvalidated payloads.</strong> Closed records stop unknown fields, but not bad values; add <code>ballerina/constraint</code> validation on the record fields so bounds are checked at the boundary.</li><li><strong>PII and tokens in logs.</strong> Logging the whole payload or the <code>Authorization</code> header is the most common leak in integration code. Log identifiers and status codes.</li><li><strong>Unpinned dependencies.</strong> Resolving a connector from Central at build time without a committed <code>Dependencies.toml</code> lets a compromised or broken release into production silently.</li></ul>
+<h2 id="style-and-conventions">Style and conventions</h2>
+<p><code>bal format</code> decides layout, so there is nothing to argue about in whitespace. The conventions that matter are the ones the compiler and the type system reward.</p>
+<p><strong>Naming.</strong> <code>camelCase</code> for functions, methods, variables and record fields; <code>PascalCase</code> for types, records, classes, services and error types; <code>UPPER_SNAKE_CASE</code> for module-level constants; file names lowercase with underscores (<code>order_service.bal</code>). A resource method&#x27;s name is not a choice — <code>get</code>, <code>post</code>, <code>put</code>, <code>delete</code>, <code>patch</code>, <code>head</code>, <code>options</code> are the HTTP verbs, and <code>.</code> means the collection root.</p>
+<p><strong>One service or entry point per file</strong>, named for what it exposes. <code>main.bal</code> at the package root is the default module; <code>modules/orders/orders.bal</code> is the orders module. If a file needs a table of contents, it is two files.</p>
+<p><strong>Records at the boundary, objects inside.</strong> Anything that crosses the wire is a closed record with <code>readonly</code> identity fields; anything with behaviour is a class behind an object type. A record with methods is a class in denial, and an object type used as a DTO cannot be built from JSON.</p>
+<p><strong>Errors carry names, not status codes.</strong> Declare a <code>distinct error</code> per failure mode and map to HTTP once, at the resource or in an interceptor. An error type called <code>BadRequest</code> couples your domain to one transport; <code>InvalidOrder</code> does not.</p>
+<p><strong>Keep <code>check</code> at the top and mapping at the edge.</strong> The pattern that reads well is a resource method that validates, calls <code>check</code> on one or two functions, and returns a typed success value; the failure mapping lives in the resource&#x27;s return union or a single interceptor, never scattered through the call graph.</p>
+<p><strong>Configuration sits at the top of the file that uses it.</strong> <code>configurable string inventoryUrl = ?;</code> near the client that needs it, not in a global config module with forty fields that nothing can be traced back to.</p>
+<p><strong>Comments explain the contract, not the syntax.</strong> <code>#</code> doc comments on public functions, one line saying what fails and why; <code>Package.md</code> for the package description, which Central requires. A comment restating the signature is noise the formatter keeps.</p>
+<p><strong>Tests live beside the module they test</strong> in <code>tests/</code>, one file per unit, named <code>test&lt;Behaviour&gt;</code> — and every remote call gets a failure-path test, because the happy path is the case the compiler already checked.</p>
+<p><strong>Two style rules the compiler enforces, so treat them as style.</strong> Unreachable code is an error, not a warning, and an unused module prefix is an error too. Both are cheap to fix and both catch real leftovers from a refactor; suppressing them is not an option the toolchain offers.</p>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>Every fallible call is <code>check</code>ed or handled with context; no <code>_ =</code> on a call that returns <code>error?</code>.</li><li>Records that model external payloads are closed (<code>record {| ... |}</code>), and conversion happens once at the boundary.</li><li><code>http:Client</code>/connection pools are module-level and reused; timeouts are set.</li><li>Nothing blocking sits inside a resource method or a <code>lock</code> block.</li><li>Shared mutable state is <code>isolated</code> + <code>lock</code>, or absent; resource methods intended to run concurrently are <code>isolated</code> (and the build has no isolation warning).</li><li><code>start</code> is always paired with a <code>wait</code>, and future errors are handled.</li><li>Money is <code>decimal</code>; timestamps are UTC and explicitly typed.</li><li>Every environment-specific value is <code>configurable</code>; no literal hosts, ports or credentials.</li><li>Error responses map to correct HTTP status codes rather than defaulting to 500.</li><li>Tests cover the failure path of each remote call, not just the happy path, and do not call live endpoints.</li><li><code>bal format</code> leaves no diff and <code>Dependencies.toml</code> is committed and unchanged by the build.</li><li><code>bal scan</code> has been run on the package, or the diff is small enough that its findings were considered.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://ballerina.io/spec/lang/2024R1/">Ballerina language specification 2024R1</a></li><li><a href="https://ballerina.io/learn/ballerina-specifications/">Ballerina specifications index</a></li><li><a href="https://ballerina.io/learn/">Ballerina learn (guides and CLI reference)</a></li><li><a href="https://central.ballerina.io/">Ballerina Central (package registry)</a></li><li><a href="https://ballerina.io/downloads/">Ballerina downloads and release notes</a></li><li><a href="https://github.com/ballerina-platform/ballerina-lang/releases">Ballerina language releases (GitHub)</a></li><li><a href="https://github.com/ballerina-platform/ballerina-spec">Ballerina specification repository</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#testing-and-ci">Testing and CI</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#security">Security</a><a href="#style-and-conventions">Style and conventions</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="assembly-x86-64.html">← Assembly (x86-64)</a><a class="next" href="bash-shell.html">Bash / Shell →</a></nav></section>
 </main>

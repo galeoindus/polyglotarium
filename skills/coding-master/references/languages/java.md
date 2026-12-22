@@ -30,6 +30,16 @@ Concurrency includes platform threads (one OS thread each) and `java.util.concur
 
 `javac` compiles to class files whose major version sets the minimum runtime.
 
+The class-file version is the one compatibility number worth memorising, because every "works here, not there" report reduces to it. Each feature release since 5 adds one: Java 8 is 52, 11 is 55, 17 is 61, 21 is 65, 25 is 69, 26 is 70, 27 is 71. A preview-compiled class uses the same major with minor version 65535, which is why the error text for a missing `--enable-preview` looks like `class file version 69.65535`.
+
+```bash
+java -version                      # what is actually running
+javap -verbose -cp target/classes com.acme.App | grep -E 'major|minor'
+javap -verbose target/classes/com/acme/App.class | head -3
+```
+
+`javap` on the artefact beats trusting the build file: a shaded jar built on a laptop with JDK 27 and deployed to a JDK 25 runtime produces `UnsupportedClassVersionError: com/acme/App has been compiled by a more recent version of the Java Runtime (class file version 71.0), this version ... recognizes class file versions up to 69.0` — and that message names both numbers, which is the whole diagnosis. `--release 25` in the compiler configuration is the only setting that prevents it, because it also restricts the API surface; `-source`/`-target` alone compile against the newer JDK's classes and fail at runtime instead of at build time.
+
 ## Release cadence and language features by version
 
 Six-month feature releases, an LTS every two years, a class-file version that rises by one each time. Most "is this available?" questions are answered by the cadence; a library usually targets the oldest LTS in wide use, not the newest JDK.
@@ -51,6 +61,49 @@ Six-month feature releases, an LTS every two years, a class-file version that ri
 | 26, 27 | Mar 2026, Sep 2026 | Current feature releases; structured concurrency is still preview in JDK 27 — check the release notes for each |
 
 Two practical consequences. `var` is local-variable only — no fields, parameters or return types — and a `var` initialised from a diamond or a lambda can infer something you did not expect. Records plus sealed interfaces are the modern way to model a closed set of cases, and `switch` over a sealed hierarchy is exhaustive-checked, so adding a variant breaks the build at every switch that must handle it, which is the point.
+
+Which JDK to pick, given the cadence: the oldest LTS that your dependencies support, and the newest LTS if you control the whole stack. Libraries usually target the oldest LTS still in wide use, so a library published for JDK 17 runs on 17 through 27 but cannot use 21's virtual threads internally without dropping older consumers. Applications should run the newest LTS — 25 since September 2025 — because the collector, JFR and startup work all lands there first, and an application is not a library.
+
+The upgrade that costs nothing is staying current within an LTS's patch stream; the one that costs a quarter is skipping two LTS cycles, because `--add-opens` workarounds accumulate silently. Read the release notes for the versions you skipped in one sitting — `jdeprscan --release 25 target/app.jar` lists every deprecated API the artefact actually uses, which turns an open-ended migration into a finite list. On the JVM side the two removals that broke real codebases were the Security Manager (permanently disabled in JDK 24) and the encapsulation of JDK internals (JDK 16), so a codebase still passing `--illegal-access=permit` has been running on borrowed time since.
+
+## Generics and type erasure in practice
+
+Erasure is not a footnote; it decides which designs are possible. A type variable is replaced by its erasure at compile time — its leftmost bound, `Object` when unbounded — and the compiler inserts casts at use sites and bridge methods where an override narrows a parameter or return type. Everything below follows from that.
+
+**Wildcards are about who may put what in.** The mnemonic is PECS: producer `extends`, consumer `super`.
+
+```java
+void copy(List<? extends Number> src, List<? super Number> dst) {
+    for (Number n : src) dst.add(n);     // reading from src, writing to dst
+}
+List<Integer> ints = List.of(1, 2);
+List<Number> nums = new ArrayList<>();
+copy(ints, nums);
+```
+
+`List<Integer>` is not a `List<Number>`, so `copy(ints, nums)` does not compile without the wildcards — and with them it does, because the method never writes to `src`. A wildcard on a parameter you both read and write is a design smell: you wanted a type parameter.
+
+**What erasure makes impossible**, and the workaround that is actually used:
+
+```java
+// T[] arr = new T[10];              // cannot: the component type is erased
+T[] arr = (T[]) new Object[10];      // compiles with an unchecked warning, heap pollution risk
+List<T> list = new ArrayList<>();    // the normal answer: collections, not arrays
+
+// if (obj instanceof List<String>)   // cannot: no runtime type argument
+if (obj instanceof List<?> l) { }    // can: unchecked but legal, and usually the right shape
+
+// new Generic<String>()             // cannot: the argument is erased
+static <T> Generic<T> make(Class<T> type) { ... }   // pass the Class token instead
+```
+
+The last one is the `TypeToken`/`Class<T>` idiom every JSON library exposes, and the reason `jackson` needs `new TypeReference<List<Order>>() {}` — an anonymous subclass keeps the generic supertype in its signature, which reflection can still read.
+
+**Bridge methods** explain a stack trace you will meet: a class implementing `Comparable<Foo>` gets a synthetic `compareTo(Object)` that casts and delegates, so a `ClassCastException` can appear inside `compareTo` with a frame you never wrote. `javap -c -p` shows it as `ACC_BRIDGE`.
+
+**Raw types** are only for interop with pre-2004 APIs; mixing raw and parameterised types is where unchecked warnings turn into `ClassCastException` at a distance. Compile with `-Xlint:all -Werror` and a `@SuppressWarnings("unchecked")` needs a comment saying which invariant makes it safe — usually "this array is private and only ever assigned `T[]` from the same erasure".
+
+Two modern conveniences worth knowing: the diamond works with anonymous classes since JDK 9 (`new Handler<>() { ... }`), and a `record` can be generic (`record Pair<A, B>(A first, B second) {}`), which is often a better answer than a wildcard-heavy signature.
 
 ## Project structure
 
@@ -122,6 +175,29 @@ jmap -dump:live,format=b,file=heap.hprof <pid>
 jfr print --events jdk.ObjectAllocationSample rec.jfr
 ```
 
+The build as a sequence, because the order is the part that gets copied wrong. Fast checks first, slow ones last, and every step runnable on a laptop with the same command CI uses:
+
+```bash
+./mvnw -B -q -DskipTests compile          # 5-15s: does it compile at all
+./mvnw -B -q -DskipTests verify           # static analysis, javadoc, packaging
+./mvnw -B -q test                         # unit tests (Surefire)
+./mvnw -B -q verify -DskipUnitTests       # integration tests (Failsafe), real containers
+./mvnw -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7
+```
+
+Two build-tool facts that decide arguments. Maven is declarative and reproducible by construction — a plugin version that is not pinned is a build that changes under you, so pin every plugin. Gradle is faster on incremental builds and lets you write logic, which is exactly why a Gradle build grows a 400-line `build.gradle.kts` that nobody can debug; keep the custom logic in a `buildSrc` plugin with a test.
+
+Reproducibility, checked rather than assumed:
+
+```bash
+./mvnw -q clean package
+unzip -p target/app-1.0-SNAPSHOT.jar META-INF/MANIFEST.MF | grep -iE 'created-by|build-jdk'
+jar tf target/app-1.0-SNAPSHOT.jar | grep -c '\.class$'      # is anything unexpected shaded in
+./mvnw -q dependency:tree -Dscope=runtime | sort | uniq -d   # duplicate artefacts at different versions
+```
+
+`project.build.outputTimestamp` (Maven) makes the jar byte-identical across machines, which is what lets you compare a released artefact against a rebuild when an incident report says "the jar we shipped is not the jar in git". For a container image, put `jlink` or a CDS archive in the image build, not at startup, and remember the image needs the same glibc/musl flavour the JDK was built for.
+
 ## JVM flags that matter
 
 Grouped by what you are trying to fix, because a flag without a diagnosis is a guess.
@@ -168,6 +244,55 @@ java --enable-native-access=ALL-UNNAMED app.jar   # required for FFM/JNI on rece
 - Pattern matching for `switch` over a `sealed` hierarchy, so adding a subtype is a compile error rather than a silently missing branch. Add `default` only when the hierarchy is open.
 - Log with a parameterised call (`log.debug("order {} failed", id)`), not concatenation: the message is not built when the level is off, and the logger escapes the value. Use `EnumMap`/`EnumSet` when the key is an enum — array-backed, no hashing, iteration in declaration order.
 - Fail fast in constructors with `Objects.requireNonNull(x, "x")` and explicit range checks; a `null` that enters the object graph surfaces three layers away.
+
+A before/after for the change that touched the most lines in most codebases, the data class:
+
+```java
+// before: 60 lines, and equals/hashCode drift the first time a field is added
+public final class Point {
+    private final int x;
+    private final int y;
+    public Point(int x, int y) { this.x = x; this.y = y; }
+    public int getX() { return x; }
+    public int getY() { return y; }
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Point)) return false;
+        Point p = (Point) o;
+        return x == p.x && y == p.y;
+    }
+    @Override public int hashCode() { return Objects.hash(x, y); }
+    @Override public String toString() { return "Point[x=" + x + ", y=" + y + "]"; }
+}
+```
+
+```java
+// after: the compiler writes all of it, and cannot forget a component
+public record Point(int x, int y) {}
+```
+
+And the same shift in control flow, where a `switch` over a sealed type replaces a visitor plus a default that throws:
+
+```java
+// before
+if (payment instanceof Card c) {
+    fee = "amex".equalsIgnoreCase(c.network()) ? new BigDecimal("2.9") : new BigDecimal("1.8");
+} else if (payment instanceof Upi) {
+    fee = BigDecimal.ZERO;
+} else {
+    throw new IllegalStateException("unhandled: " + payment.getClass());
+}
+
+// after — exhaustive, no default, adding a variant is a compile error
+BigDecimal fee = switch (payment) {
+    case Card c when "amex".equalsIgnoreCase(c.network()) -> new BigDecimal("2.9");
+    case Card c -> new BigDecimal("1.8");
+    case Upi u -> BigDecimal.ZERO;
+    case BankTransfer b -> new BigDecimal("0.5");
+};
+```
+
+The pattern that survives every framework migration is the same in both: put the data in a `record`, the closed set in a `sealed` interface, and the decision in a `switch` that the compiler proves total.
 
 ## Common tasks, with code
 
@@ -251,6 +376,25 @@ void cardFeeByNetwork(String network, String expected) {
 }
 ```
 
+## Choosing a collection
+
+The default answer is `ArrayList`, `HashMap`, `ArrayDeque` and `HashSet`, and the interesting work is knowing the four cases where that is wrong.
+
+| Need | Use | Why not the default |
+|---|---|---|
+| Queue or stack | `ArrayDeque` | `LinkedList` allocates a node per element, has terrible cache locality, and `Stack` is synchronised legacy |
+| Insertion order matters | `LinkedHashMap` | `HashMap` iteration order is unspecified and changes between runs in ways that hide bugs |
+| Sorted keys, range queries | `TreeMap` / `TreeSet` | `HashMap` cannot do `subMap` or `floorEntry`; a sort after every insert is worse |
+| Concurrent reads and writes | `ConcurrentHashMap` | `Collections.synchronizedMap` locks the whole map on every read |
+| Enum keys | `EnumMap` / `EnumSet` | array-backed, no hashing, iteration in declaration order, no boxing |
+| Immutable literal | `List.of` / `Map.of` / `List.copyOf` | `Arrays.asList` is fixed-size but mutable per element |
+
+Capacity arithmetic that is worth doing once: `HashMap` resizes at load factor 0.75 and rounds capacity up to a power of two, so `new HashMap<>(1000)` allocates 1024 buckets and resizes at 768 entries — size it as `(int) (expected / 0.75f) + 1` if the map is built once and never grows. `ArrayList` grows by 50% per resize, so `new ArrayList<>(n)` for a known count avoids log2(n) array copies.
+
+Three traps. `ConcurrentHashMap` rejects null keys and values — `get` returning null is unambiguous, which is the point, and a `computeIfAbsent` whose mapping function returns null silently stores nothing. `List.of(...)` rejects nulls and is immutable, so passing it to code that sorts throws `UnsupportedOperationException` at the call site, not at construction. And a `HashMap` with a mutable key is a map that loses entries: `equals`/`hashCode` must be built from immutable state, which a `record` gives you for free.
+
+Since JDK 21 the `SequencedCollection` interface puts `getFirst()`, `getLast()`, `addFirst()`, `reversed()` on `List`, `Deque` and `LinkedHashSet` uniformly — `list.get(0)` and `list.get(list.size() - 1)` now have a name, and `reversed()` is a view, not a copy.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -284,6 +428,49 @@ For a hang, take two dumps and look for threads parked in the same frame across 
 
 The three tells. A `NullPointerException` whose message names a value returned by exactly one call — the defect is in that producer, not the line that threw. A thread dump where every worker is `WAITING` on the same pool — a leaked resource or an undersized pool, not slow code. A `Caused by` chain ending in a driver frame you did not write — you are probably passing it invalid input or a stale version, so check the arguments and `dependency:tree` before reading its source.
 
+A session, because the order of the steps is what transfers. The report: "checkout hangs for some users, then the pod is killed."
+
+1. Establish which failure it is before touching a flag. A hang and a memory kill look identical to a user and have nothing in common. `jcmd <pid> GC.heap_info` answers the memory question in one line:
+
+```text
+garbage-first heap   total 4194304K, used 4021233K [0x0000000700000000, ...)
+  region size 2048K, 1 young (2048K), 0 survivors (0K)
+Metaspace       used 148213K, committed 151552K, reserved 1245184K
+```
+
+97% used with a full old generation is a memory problem; a healthy heap and a hung request is a lock or a pool problem. Two different investigations.
+
+2. For the hang, two thread dumps five seconds apart, then diff the `java.lang.Thread.State` lines rather than reading 400 frames:
+
+```bash
+jcmd <pid> Thread.print > t1.txt
+sleep 5
+jcmd <pid> Thread.print > t2.txt
+grep -A3 '"http-nio-8080-exec-' t1.txt | grep -E 'http-nio|State|at com.acme' | head -40
+```
+
+The tell is a run of worker threads in `BLOCKED` on the same monitor. The dump names the owner:
+
+```text
+"http-nio-8080-exec-42" #142 [..] BLOCKED
+  waiting to lock monitor 0x00007f2c4c00a3e8 (object 0x00000007c1a2b3c0, a com.acme.RateLimiter),
+  which is held by "scheduler-1"
+"scheduler-1" #98 [..] RUNNABLE
+  at com.acme.RateLimiter.refill(RateLimiter.java:88)
+  - locked <0x00000007c1a2b3c0> (a com.acme.RateLimiter)
+  at com.acme.Metrics.flush(Metrics.java:212)
+```
+
+`scheduler-1` holds the lock while doing I/O in `Metrics.flush` — a foreign call inside a critical section, which is exactly the mistake the idioms section warns about. Every request queues behind one HTTP call. The fix is to compute under the lock and flush outside it, not to raise the pool size.
+
+3. If it had been the memory case, the dump is already there (`-XX:+HeapDumpOnOutOfMemoryError` is set in production, or it is not), and the analysis is dominator tree, not histogram: `jcmd <pid> GC.class_histogram` tells you `byte[]` is 60% of the heap, which is true of every Java process and useless. The retained set under the biggest dominator names the cache or the collection that grew.
+
+4. For "slow, not hung", stop guessing and record: `-XX:StartFlightRecording=settings=profile,duration=120s` under real traffic, then `jfr print --events jdk.ExecutionSample rec.jfr | grep -A2 'stackTrace' | head -60`. The hottest frame in a flame graph beats any amount of reading code.
+
+5. Verify the fix by reproducing the condition, not by watching the dashboard for a day: a test that holds the lock and asserts the other path completes within a timeout, or a JMH benchmark for a throughput claim. A fix nobody can reproduce is a fix that will regress.
+
+The transferable parts: classify the failure before instrumenting, take two samples rather than one, let the JVM name the lock owner, and read the retained set rather than the class counts.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -315,6 +502,33 @@ Wins, in the order they usually pay:
 8. Only then tune the JVM: pick the collector for the workload and confirm with `-Xlog:gc*` that pauses are actually the problem.
 
 The classic waste of time: microbenchmarking with `System.nanoTime` in a loop, and GC flag tuning before a heap or allocation analysis. Both describe the JIT rather than the application. Use JMH — `@BenchmarkMode(Mode.AverageTime)`, `@OutputTimeUnit(NANOSECONDS)`, three warmup and five measurement iterations, and `@Fork(2)` so the second benchmark does not inherit the first one's profile pollution — and only after the profiler has named a suspect.
+
+## Logging, metrics and observability
+
+The three signals, and the one rule that makes them usable: every log line, metric and span in a request carries the same correlation id, and that id is generated once at the edge.
+
+**Logging.** SLF4J is the facade; Logback or Log4j2 is the implementation. Parameterised calls, one line per event, and a machine-readable format in production:
+
+```java
+private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+
+try (var ignored = MDC.putCloseable("orderId", order.id())) {
+    log.info("order accepted lines={} totalPaise={}", lines, totalPaise);   // no concatenation
+    log.debug("pricing detail {}", detail);                                 // cheap when off
+}
+```
+
+JSON output is a one-line config change and the difference between a grep and a query: Logback's `LogstashEncoder`, or Log4j2's `JsonTemplateLayout`. Never log a token, a card number, a full request body or a personal identifier; log the id and join later. `MDC` is thread-local, so it does not follow work onto a virtual thread or an executor task — pass the context explicitly, or use a task decorator, or the trace id vanishes exactly where the bug is.
+
+**Metrics.** Four instrument types cover almost everything: a counter for events, a gauge for a current value, a timer for latency, a distribution summary for sizes. Name them for the question — `http_server_requests_seconds` with a `status` and `route` tag, not `requests2` — and never put a user id, a raw URL or an exception message in a tag, because tag cardinality is what kills a metrics backend. Micrometer is the facade if you are on Spring; otherwise the OpenTelemetry SDK with a Prometheus exporter is the same amount of code.
+
+Percentiles, not averages: an average latency of 40 ms with a p99 of 4 s is a service that is failing one user in a hundred. Histogram buckets must bracket your SLO, or the number is a decoration.
+
+**Traces.** One span per outbound call and per significant unit of work, with the trace id propagated in `traceparent`. The OpenTelemetry Java agent does this for JDBC, HTTP clients and Kafka with `-javaagent:opentelemetry-javaagent.jar` and no code change; hand-rolled spans are for the domain steps you actually want to see on the waterfall.
+
+**Runtime signals nobody enables until an incident.** `-XX:StartFlightRecording=settings=profile` in production with a bounded file, `-Xlog:gc*` to a rotating file, and a `/health` that reports readiness (dependencies reachable) separately from liveness (process alive) — a liveness probe that checks the database restarts a healthy pod during a database blip, which turns a partial outage into a full one.
+
+The failure mode to design against: logs at INFO for every request, a metric per user, and no trace context, so the only debugging tool left is a support ticket.
 
 ## Testing and CI
 

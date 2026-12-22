@@ -12,7 +12,7 @@
 | Formatter | Racket `raco fmt` (package `fmt`); elsewhere structural editing with paredit or parinfer, since indentation is the only formatting that matters |
 | Debugger | DrRacket's stepper and `raco expand`; the SBCL debugger with numbered restarts; `(trace f)`; SLIME/SLY inspector; Guile's `(debug)` REPL |
 | Profiler | Racket `(require profile)` and `raco profile`; SBCL `sb-sprof`; Guile `(statprof)`; Chicken `-profile` |
-| Release cadence | Racket ships roughly twice a year on the 8.x line; SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs as the ongoing extension channel. Check the current release of whichever implementation you target |
+| Release cadence | Racket ships roughly twice a year on the 9.x line (9.0 in October 2025 added parallel threads, 9.3 in July 2026); SBCL and Guile release when they release; the Scheme standard itself is R7RS-small (2013), with SRFIs and the R7RS-large editions as the ongoing extension channel. Check the current release of whichever implementation you target |
 | Where it is used | Symbolic AI, planning and rule engines (Common Lisp), language-oriented programming and DSLs (Racket), teaching (HtDP, SICP), GNU Guix's extension language (Guile), Emacs (Emacs Lisp), audio and live-coding (SBCL, Chicken) |
 | Reading the code samples | Every sample names its dialect in the fence tag: `racket`, `lisp` (SBCL/Common Lisp), or `scheme` (R7RS). Where a construct is dialect-specific the prose says so |
 
@@ -153,6 +153,7 @@ Four rules that keep macros from becoming the problem:
 - **Expand once and read it.** `raco expand file.rkt` prints the fully expanded program; if you cannot read the expansion, the macro is too clever. In Common Lisp, `(macroexpand-1 '(form))` and `(macroexpand '(form))`.
 - **Never expand to a bare `define` in an expression position.** Racket will reject it with `define: bad syntax`, and the fix is a `define-syntax` that produces a definition context (`begin` at module level, or `define-syntaxes`).
 - **Keep the expansion small.** A macro that expands to forty lines per call site multiplies compile time and makes the debugger's frames meaningless.
+- **Reject bad call sites at expansion time.** `syntax-parse` with `#:literals` and a `~!` in the pattern reports the error at the caller's line with the caller's source, which is the difference between a macro that teaches and one that produces an error inside your module. In Common Lisp, check the arguments with `(destructuring-bind ...)` in the macro body and `(error "with-retry: expected a positive integer, got ~a" times)`.
 
 ## Project structure
 
@@ -234,7 +235,7 @@ sbcl --non-interactive \
      --eval '(asdf:load-system :my-system)' \
      --eval '(asdf:test-system :my-system)'
 sbcl --load my-system.asd --eval '(asdf:load-system :my-system)'
-sbcl --eval '(sb-ext:save-lisp-and-die "app" :toplevel #'"'"'main :executable t)'
+sbcl --eval "(sb-ext:save-lisp-and-die \"app\" :toplevel #'main :executable t)"
 ```
 
 ```lisp
@@ -403,6 +404,32 @@ jobs:
 
 Compile before testing in CI (`raco make`). A green test run against interpreted code tells you nothing about whether the compiled artefacts build, and the two failure modes are different.
 
+## Ecosystem and libraries
+
+**Racket.** Packages come from the catalog via `raco pkg`, and the distribution ships a large set of collections that are not in `racket/base`. What a project actually pulls in:
+
+| Need | Collection | Note |
+|---|---|---|
+| Core language | `racket/base` | Much smaller initial environment than `racket`; use it in library modules |
+| Contracts | `racket/contract` | `provide/contract`, `contract-out`; checks at the boundary only |
+| Testing | `rackunit-lib` | `check-equal?`, `check-=`, `check-exn` |
+| Docs | `scribble-lib`, `racket-doc` | `scribble/manual`, `@racket[...]`, `raco setup` builds it |
+| Data | `data-lib` | `data/collection`, `data/queue`, `data/heap` |
+| Maths | `math-lib` | Distributions, statistics, `math/bigfloat` |
+| Web | `web-server-lib`, `racket/place` | `#lang web-server` for stateless servlets |
+| Database | `db-lib` | `db:sqlite3`, `db:postgresql` via `db-lib`'s connection layer |
+| GUI | `gui-lib`, `draw-lib` | DrRacket's own toolkit |
+| Plots | `plot-lib` | Static and interactive; Makie-equivalent for Racket |
+| Typed | `typed-racket-lib` | `#lang typed/racket`, `typed/racket/unsafe` |
+
+Other `#lang`s are packages, not modes: `#lang scribble/manual` for documentation, `#lang rhombus` (a Racket-adjacent syntax on the same runtime), `#lang datalog`, `#lang racket/base` plus `syntax/parse` for DSLs. That is the language-oriented programming story in practice: a DSL is a package with a `#lang` line, and its users never see the macro layer.
+
+**Common Lisp.** Quicklisp is the distribution channel: `(ql:quickload "alexandria")` fetches from the current dist and installs into `~/quicklisp/local-projects` or the dist directory. The libraries a project depends on in practice are stable and old — `alexandria` (utility macros), `cl-ppcre` (regex), `closer-mop` (portable MOP), `bordeaux-threads` (portability over SBCL threads), `lparallel` (work queues), `hunchentoot` or `woo` (HTTP), `dexador` (client), `jonathan`/`jzon` (JSON), `local-time`, `cffi`, and one of `fiveam`/`rove`/`parachute` for tests. `serapeum`, `trivia` (pattern matching) and `str` are the modern conveniences.
+
+The gap versus other ecosystems is version pinning. Quicklisp ships one version per library per dist, so "the version we tested" is "the dist we had". Reproducible builds need `qlot` (a per-project dist and `quicklisp` file) or CLPM; a Docker image pinned to a dist date is the pragmatic answer.
+
+**Scheme.** There is no package ecosystem in the usual sense: the standard extension channel is the SRFI process, and implementations ship their own libraries. Guile has modules under `(srfi srfi-N)` and `(ice-9 ...)`; Chicken has eggs via `chicken-install`; Chez has almost nothing beyond the standard, deliberately. Portability across Schemes is a genuine research project, which is why most production Scheme is single-implementation by design.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -439,6 +466,66 @@ raco test -t .                           ; summary table: pass and fail counts
 
 SBCL's debugger is the reason people stay: a condition signals *before* the stack unwinds, offers numbered `restart`s — `ABORT`, `CONTINUE`, `RETRY`, or your own from `restart-case` — and you pick one by number. That turns "reproduce it again" into "fix it where it broke"; `(invoke-restart 'retry)` does the same from code. A backtrace there lists frames from innermost out, with argument values while the frame is live, which is more than most debuggers give you. Racket has no equivalent restart protocol, so the substitute is `with-handlers` plus a re-raise that preserves the original exception as the cause.
 
+### A debugging session, step by step
+
+**Racket: the CSV that was fine until it was empty.** The report script works on every fixture in `tests/` and dies on the first production file.
+
+```bash
+$ racket meter.rkt readings.csv
+meter.rkt:24:0: rest: contract violation
+  expected: pair?
+  given: '()
+  context...:
+   /home/dev/my-pkg/meter.rkt: [running body]
+```
+
+The error names `rest` and an empty list, so the shape assumption is the bug, not the arithmetic. Read line 24 with the caller in mind: `(rest lines)` drops the header, and a file with only a header — or a zero-byte file — has no pair to drop.
+
+```racket
+;; before
+(define (load-readings path)
+  (define lines (file->lines path))
+  (for/list ([line (in-list (rest lines))] ...) (parse-line line)))
+
+;; after: the empty case is a value, not an exception
+(define (load-readings path)
+  (match (file->lines path)
+    ['() '()]                                     ; empty file
+    [(cons _header rows)                          ; drop exactly the header
+     (for/list ([line (in-list rows)] #:unless (string=? "" (string-trim line)))
+       (parse-line line))]))
+```
+
+Then pin it with a test that fails on the old code, which is the only part of the session that survives:
+
+```racket
+(module+ test
+  (check-equal? (load-readings (make-temporary-file)) '())
+  (check-equal? (length (load-readings "tests/header-only.csv")) 0))
+```
+
+**SBCL: the report that exhausted the control stack.** A recursive tree walk over a 200k-node structure dies with `Control stack exhausted`. At the debugger, the first ten frames all name the same function with a growing argument — the tell for a non-tail recursion:
+
+```lisp
+* (sb-debug:print-backtrace :count 10 :stream *standard-output*)
+0: (WALK-TREE #<NODE 0x1234>)
+1: (WALK-TREE #<NODE 0x1298>)
+...
+```
+
+The fix is an explicit accumulator with the self-call in tail position (or `loop` over a worklist, which is what you want if the tree can be deeper than the stack can ever be):
+
+```lisp
+(defun walk-tree (root fn)
+  (loop with stack = (list root)
+        while stack
+        for node = (pop stack)
+        do (funcall fn node)
+           (setf stack (nconc (node-children node) stack))))
+```
+
+What SBCL gives you that nothing else here does is the restart list at the moment of failure. A malformed record mid-file does not need a rerun: bind a `handler-bind` that offers `skip-line`, and the debugger prints `0: [SKIP-LINE] skip this record` above the backtrace. Choosing `0` resumes inside the loop that signalled, with the surrounding stack intact — the parse continues on the next line, and you see how many bad records there are in one pass instead of one per run.
+
 The three tells: `application: not a procedure` is almost always a stray pair of parentheses, so reindent before reading logic; `unbound identifier` (Racket) or `The variable X is unbound` (SBCL) is a scope or spelling problem, not a value problem, so look at the enclosing `let`/`define`; `contract violation` names the boundary that was crossed, so the caller is passing the wrong type and the callee is innocent.
 
 ## Error decoder
@@ -468,7 +555,96 @@ Cost lives in three places: compilation that never happened (an interpreted `.rk
 5. Type the hot module only: `#lang typed/racket` removes boxing and adds static checks inside it, while the boundary keeps contracts. In SBCL, `(declaim (optimize (speed 3) (safety 1)))` with `(the fixnum ...)` declarations and `(declare (dynamic-extent ...))` for rest lists does the same job.
 6. Stop consing per element. Avoid `&rest`/`apply` in hot CL loops, prefer `aref` on specialised arrays over generic `elt`, and build output into a string port rather than appending strings.
 
+### Before and after: the quadratic walk
+
+The loop that reads like a translation of a `for` loop from another language, and the one that fits the data structure.
+
+```racket
+;; before: list-ref is O(n), so the loop is O(n^2), and cons builds garbage
+(define (scale-all xs k)
+  (for/list ([i (in-range (length xs))])
+    (* k (list-ref xs i))))
+```
+
+```racket
+;; after: one pass, no indexing, no intermediate length
+(define (scale-all xs k)
+  (for/list ([x (in-list xs)]) (* k x)))
+
+;; and when you genuinely need an index, walk the vector, not the list
+(define (scale-vector v k)
+  (for/vector #:length (vector-length v) ([x (in-vector v)]) (* k x)))
+```
+
+```racket
+> (time (length (scale-all (make-list 5000 1.0) 2.0)))
+cpu time: 38 ms, real time: 39 ms          ; before: ~12.5M list-ref steps
+> (time (length (scale-all (make-list 5000 1.0) 2.0)))
+cpu time: 1 ms, real time: 1 ms            ; after: 5000 conses
+```
+
+The gap widens with input size, which is the point: doubling the list length quadruples the first number and doubles the second. The Common Lisp equivalent is the same lesson with a different idiom: `(loop for x in xs collect (* k x))` is linear, while `(loop for i below (length xs) collect (* k (nth i xs)))` is not, and `nth` on a long list is the single most common performance defect in ported CL code. When the access pattern really is indexed, the data structure should be a `simple-vector` with `aref`, not a list — `elt` on a list is still `nth`.
+
+Two more shapes worth recognising. Building a result with `append` inside a loop is quadratic in the same way: use `cons` and `reverse` once, or `for/fold` with a `cons`, or a string port for text. And a `set!`-driven accumulator across a `for` loop is usually a `for/fold` waiting to be written, which also makes the loop's result explicit rather than a side effect of mutation.
+
 The wasted effort is converting an entire Racket program to `#lang typed/racket` to speed up one numeric loop. Every boundary crossing gains a contract check, the untyped/typed split forces wrappers, and the measured gain is often negative; type the hot module and leave the rest alone.
+
+## Interop and FFI
+
+All three dialects call C directly; the mechanism differs, and so does the amount of ceremony.
+
+**Racket: `ffi/unsafe` plus a definer.** Types are described with `_`-prefixed ctypes, and `_fun` builds a callable wrapper with automatic conversion.
+
+```racket
+#lang racket/base
+(require ffi/unsafe ffi/unsafe/define)
+
+(define-ffi-definer define-libm (ffi-lib "libm"))
+(define-libm hypot (_fun _double _double -> _double))
+(hypot 3.0 4.0)                                  ; 5.0
+
+(define-ffi-definer define-libc (ffi-lib #f))    ; #f: symbols of the running process
+(define-libc strlen (_fun _string/utf-8 -> _ulong))   ; a Racket string, copied in
+(define-libc memcpy (_fun _pointer _pointer _ulong -> _pointer))
+
+;; a struct by value: the ctype must match the C layout field for field
+(define-cstruct _timespec ([tv-sec _long] [tv-nsec _long]))
+(define-libc clock_gettime (_fun _int (_ptr o _timespec) -> _int))
+(define-values (rc ts) (clock_gettime 0))         ; rc is the int; ts comes from the out-pointer
+(timespec-tv-sec ts)
+```
+
+The `o` in `(_ptr o _timespec)` is an output argument: the wrapper allocates the struct, passes a pointer, and returns the filled value alongside the function's own result. `_ptr i` for input, `_ptr io` for both. Callbacks use `_cprocedure`, and anything the C side keeps beyond the call must be allocated with `malloc` or kept alive explicitly — Racket's collector moves objects, so a bare pointer into a Racket byte string is valid only for the duration of the call.
+
+**SBCL: `sb-alien`.** Alien types are real types in the compiler, so a `sap-ref` with the wrong type is a crash rather than a conversion.
+
+```lisp
+(load-shared-object "libm.so.6")
+(define-alien-routine ("hypot" c-hypot) double (x double) (y double))
+(c-hypot 3.0 4.0)                                  ; 5.0d0
+
+(define-alien-type timespec
+  (struct timespec (sec long) (nsec long)))
+(with-alien ((ts (struct timespec)))
+  (alien-funcall (extern-alien "clock_gettime" (function int int (* (struct timespec))))
+                 0 (addr ts))
+  (slot ts 'sec))
+```
+
+SBCL's GC moves objects, so a pointer taken with `sb-sys:vector-sap` is valid only until the next allocation. `sb-sys:with-pinned-objects` is the guard, and it is required whenever C retains the pointer across a call.
+
+**CFFI** is the portable Common Lisp answer, at a small conversion cost:
+
+```lisp
+(cffi:define-foreign-library libm (:unix (:or "libm.so.6" "libm.so")))
+(cffi:use-foreign-library libm)
+(cffi:defcfun ("hypot" hypot) :double (x :double) (y :double))
+(cffi:defcfun ("strlen" strlen) :size-t (s :string))
+(cffi:with-foreign-string (s "hello")
+  (format t "~a~%" (strlen s)))
+```
+
+Four rules hold across all of them. Strings cross as UTF-8 bytes and the callee does not own the memory unless you allocated it. Errors come back as codes or `errno`, never as exceptions — check and translate. A callback into Lisp from a C thread must be registered as such (`sb-thread:make-thread` on a trampoline, `(ffi/unsafe) #:atomic? #t` in Racket), or the runtime will be in an inconsistent state when it allocates. And measure: a foreign call is 20-200 ns of overhead, so a per-element `ccall` in a loop is the wrong shape — pass the array and let C do the loop.
 
 ## Where it hurts at scale
 
@@ -478,12 +654,39 @@ The wasted effort is converting an entire Racket program to `#lang typed/racket`
 - **Racket startup.** A `#lang racket` script can take a few hundred milliseconds before your code runs, which matters for CLI tools. `#lang racket/base`, `raco make`, and `raco exe` are the three levers.
 - **Concurrency.** Racket's places are separate processes with message passing; futures help only for numeric code; SBCL threads share everything. None of these is a story for a CPU-bound service with shared state, so design around message passing or independent workers.
 
+## History and versions
+
+| Year | Event |
+|---|---|
+| 1958 | Lisp 1 on the IBM 704: `eval`, `cons`, garbage collection, and code as data in one paper |
+| 1975 | Scheme, from Sussman and Steele's Actor experiments: lexical scope and proper tail calls |
+| 1984 | *Common Lisp the Language* (CLtL1); 1990 CLtL2 adds CLOS and the condition system |
+| 1994 | ANSI X3.226-1994 standardises Common Lisp. It has not been revised since, and does not need to be |
+| 1998 | R5RS: the small, widely implemented Scheme report |
+| 2007 | R6RS: libraries, `syntax-case`, and a standard that split the community |
+| 2013 | R7RS-small: the current small standard, with `define-library` and a renewed focus on portability |
+| 1995-2010 | PLT Scheme becomes Racket (2010); `#lang`, contracts, and a real module system |
+| 2020 | Guile 3.0 ships a JIT compiler; Guix is built on it |
+| 2021 | Racket 8.0 replaces the BC runtime with Racket CS (Chez Scheme underneath) |
+| 2025 | Racket 9.0 (October) adds parallel threads via `#:pool`, plus `black-box` for honest benchmarks |
+| 2026 | Racket 9.3 (July) refines `raco pkg install` and ships the `ffi2` groundwork |
+
+The R7RS-large process is the live standardisation effort: it assembles SRFIs into named editions (Red, Tangerine), so "R7RS-large" is a growing set of libraries rather than one document. Racket ships roughly twice a year on the current major line; SBCL and Guile release when they release, and both are stable enough that distribution packages are fine.
+
+What this history means for a decision today. **Common Lisp is frozen by design** — the standard is 1994 and the ecosystem compensated with libraries and implementation extensions, so your portability budget is "SBCL plus a handful of portability libraries", not "any conforming implementation". **Scheme is a family, not a language**: pick an implementation (Guile for embedding and Guix, Chez for speed and Racket's core, Chicken for C compilation, MIT for teaching) and treat its library set as the platform. **Racket is the one with an engineering budget** behind the whole stack — package manager, docs, IDE, typed sister language — which is why it is the right default for a new project in this family. Check the current release of whichever you target before pinning; the version numbers above are a map, not a promise.
+
 ## Style and conventions
 
 - **Indentation is the syntax.** Two spaces for a body, arguments aligned under the first argument when the form is a call whose first element is a known function. Editors do this with paredit; a diff that reindents a whole file is a review failure, not a style choice.
 - **Names.** `kebab-case` in Scheme and Racket, `lisp-case` with `*earmuffs*` for special variables and `+plus+` for constants in Common Lisp. Predicates end in `?` (Racket) or `-p` (CL); mutators end in `!` (Racket) or are named `set-`/`n`-prefixed (CL).
 - **One module, one purpose.** `provide` only what the module's name promises; `(provide (all-defined-out))` in a library is how internal helpers become accidental API.
 - **Contracts or `:type` at every public boundary**, and nowhere else. A contract inside a loop is a performance decision disguised as documentation.
+- **Comments carry three levels.** `;;;` for a file or section header, `;;` for a block explaining a non-obvious decision, `;` aligned to the right of a line for a single form. A comment that restates the code is noise; a comment naming the RFC, the tolerance, or the reason a loop is destructive earns its line.
+- **One `#lang` line, first line, no exceptions.** A file without it is not a module, and the error (`no #%module-begin binding in the module's language`) appears far from the cause. In Common Lisp the equivalent discipline is `(in-package :my-system)` as the first form after the `defpackage` is loaded, so the reader interns symbols in the right package.
+- **Do not reindent code you are not changing.** A diff that moves 200 lines because an editor disagreed about alignment hides the four lines that matter. Structural editing (paredit, parinfer, `raco fmt`) keeps the diff honest; a formatter run belongs in its own commit.
+- **`set!`/`setf` is a design smell, not a sin.** Loops written with an accumulator and `for/fold` or `loop` state the result explicitly; a `set!` inside a `for` body usually wants to be one. Where mutation is genuinely the point — a cache, an atomically updated counter — say so in the docstring.
+
+Naming and formatting are the easy part and the source of most review comments. The rule that settles arguments: match the surrounding module, and let the project's tool enforce it, so no review comment is ever about whitespace.
 
 ## Security
 
@@ -510,6 +713,8 @@ The wasted effort is converting an entire Racket program to `#lang typed/racket`
 12. Formatting is stable under the project's tool, and parentheses were never the thing under review.
 
 ## Primary sources and version checks
+
+Check versions per implementation, not per language: `racket --version`, `sbcl --version`, `guile --version`, and for Racket the package catalog's declared dependencies. A construct described here may be Racket-only, an SRFI an implementation happens to ship, or a Common Lisp extension SBCL provides and the standard does not. The reference manuals below are the authority, and the Racket release notes are the only place that lists what changed between the versions this file mentions. Everything here was checked against the documentation in late 2026.
 
 - [Racket reference manual](https://docs.racket-lang.org/reference/)
 - [Racket guide](https://docs.racket-lang.org/guide/)

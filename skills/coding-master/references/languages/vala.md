@@ -123,6 +123,40 @@ Two practical uses. When valgrind points at a `g_object_unref` in generated code
 
 Do not edit the generated C. It is build output, the next `meson compile` overwrites it, and a fix there is invisible to the next person who reads the Vala.
 
+Ownership annotations are the part of Vala that behaves like a C API rather than like C#, so read them as a contract on the generated function signature:
+
+| Annotation | Generated C | Meaning |
+|---|---|---|
+| `string s` (default, parameter) | `const gchar *s` | borrowed on the way in; the callee must not free it |
+| `owned string s` (parameter) | `gchar *s` | callee takes ownership and must free or store it |
+| `string f ()` (return) | `gchar *f (void)` | caller owns the result and must `g_free` it |
+| `unowned string f ()` | `const gchar *f (void)` | borrowed; valid only as long as the owner lives |
+| `ref Foo f` (return) | `Foo *f (void)` with a ref | caller gets a new strong reference |
+| `weak Foo f` (field) | `GWeakRef` / weak pointer | cleared when the target finalises |
+
+The rule the compiler applies is consistent: a parameter is borrowed unless marked `owned`, and a return value is owned unless marked `unowned`. That is the opposite of what a C# programmer expects, and it is why an `unowned` return from a temporary is the classic Vala use-after-free:
+
+```vala
+// WRONG: the StringBuilder is unreferenced at return, so the borrowed
+// string points at freed memory the moment the caller reads it.
+public unowned string build () {
+    var sb = new StringBuilder ();
+    sb.append ("x");
+    return sb.str;              // str is owned by sb; sb dies here
+}
+
+// RIGHT: hand back ownership, or return the builder itself.
+public string build () {
+    var sb = new StringBuilder ();
+    sb.append ("x");
+    return sb.str;              // Vala copies to an owned string
+}
+```
+
+`valac -C src/builder.vala` and read `builder.c` for that function: you will see either `return g_strdup (…)` (owned, safe) or `return _tmp` (borrowed, dangling). That single line is the whole diagnostic, and it is why the compile-to-C model is worth understanding rather than tolerating.
+
+Two more annotations that matter at a boundary. `[CCode (array_length = false)]` on a `uint8[]` parameter stops Vala passing a separate length argument, which is what a C function taking `(const char *buf)` with an implicit terminator needs. And `[CCode (cname = "g_strdup")]` on a `using`-style alias lets you call a C function under a Vala-friendly name without writing a wrapper — useful when a binding has to be patched in a local `.vapi` instead of regenerated from a `.gir`.
+
 ## GObject: objects, properties, signals
 
 A Vala class is a `GType`. That gives you the whole GObject machinery — properties addressable by name, signals, `g_object_ref`, `g_object_notify`, `GValue` boxing, and interoperability with any other language that speaks GObject, including Python, JavaScript and Rust bindings generated from the same introspection data.
@@ -154,6 +188,111 @@ store.changed.connect ((total) => {
 ```
 
 A lambda that captures `this` creates a strong reference from the emitter to the receiver, so if the emitter outlives the receiver the handler runs against freed memory. Connecting a bound method (`store.changed.connect (on_changed)`) makes Vala emit `g_signal_connect_object`, which disconnects automatically when the receiver is destroyed. That is the fix for the most common GTK crash, and it costs nothing.
+
+The object lifecycle has four phases and each one is a different hook, which is why "put it in the constructor" is often wrong:
+
+1. **`class_init`** runs once per type: it installs properties, signals and the vtable. In Vala this is generated for you, so the only thing you write that lands here is a `class construct { }` block and `[CCode]`-annotated statics.
+2. **`instance_init`** runs per object before any property is set. Vala's `construct { }` block runs here, which is why it sees the default property values but not the values passed to `Object (prop: value)`.
+3. **`constructed`** runs after all construction properties are set. Override it when initialisation depends on a `construct` property: `public override void constructed () { base.constructed (); title = title_text; }`. This is the phase that also runs on `GObject` deserialisation and on `Gtk.Builder` construction, which is exactly why derived state belongs here rather than in a `construct` block.
+4. **`dispose` then `finalize`.** `dispose` may run more than once (a reference cycle broken late can re-enter it) and must be idempotent; `finalize` runs once and is where memory is released. In Vala you override `dispose` and chain up last.
+
+Properties are `GObject` properties, not fields, and that buys three things: they are settable from a `.ui` file and from `Gtk.Builder`, they emit `notify` when they change (which is how bindings and `Settings.bind` work), and they are visible to other languages through introspection. It costs a `GValue` round-trip on every access, so a property read in a loop is measurably slower than a field read — the fix is a plain method or a private field, not a compiler flag.
+
+```vala
+public class Config : Object {
+    public string endpoint { get; set; default = "https://example.org"; }
+
+    // notify is emitted automatically for a `get; set;` property
+    public void watch () {
+        notify["endpoint"].connect (() => {
+            stdout.printf ("endpoint is now %s\n", endpoint);
+        });
+    }
+}
+
+var c = new Config ();
+c.watch ();
+c.endpoint = "https://staging.example.org";    // prints the new value
+```
+
+`notify["endpoint"]` (the detailed form) is what you want in a hot object; `notify` alone fires for every property and forces a string comparison in the handler. And `Object (endpoint: "x")` in a `new` expression is the property-setting form — it goes through `g_object_new`, so it works for `construct` properties in a way a positional constructor cannot.
+
+Signals versus properties is the choice people get wrong: a property with `notify` is state that can be read at any time; a signal is an event with no readable state. If a listener might need the current value at connection time, it is a property.
+
+## Async, threads and the main loop
+
+There is one thread of control in a normal Vala application, and it is the `MainContext`. Everything else — GTK, `Gio` I/O, timers, idle callbacks, and every `async` method — is a callback on that context, dispatched by a `MainLoop` that runs it. Two consequences follow, and they explain almost every "my app hangs" report: if nothing is running the loop, no callback ever fires; and if anything blocks inside a callback, nothing else runs at all.
+
+An `async` method is a coroutine implemented with a state machine and a `GTask`. `valac` generates a `*_async` entry point and a `*_finish` result function; each `yield` returns from the entry point, stores the resume point, and the continuation runs when the awaited operation's callback fires on the same context.
+
+```vala
+async string fetch (string url, Cancellable? cancellable = null) throws Error {
+    var session = new Soup.Session ();
+    var message = new Soup.Message ("GET", url);
+    var bytes = yield session.send_and_read_async (message, Priority.DEFAULT, cancellable);
+    if (bytes == null) {
+        throw new IOError.FAILED ("empty response from %s", url);
+    }
+    return (string) bytes.get_data ();
+}
+```
+
+Three things that snippet encodes. `Cancellable` is threaded through every hop, so one `cancel ()` on it aborts the whole chain. The `bytes == null` check exists because a cancelled operation returns null rather than throwing in some paths. And the return type is a plain `string` — the async machinery is entirely in the generated signature, so a caller in another language sees `fetch_async`/`fetch_finish`, which is exactly the GIO convention and why introspection works.
+
+Driving it. In an application you already have a loop, so `fetch.begin (…)` is enough; in a script or test you have to make one:
+
+```vala
+int main (string[] args) {
+    var loop = new MainLoop ();
+    fetch.begin ("https://example.org", null, (obj, res) => {
+        try {
+            stdout.printf ("%s\n", fetch.end (res));
+        } catch (Error e) {
+            stderr.printf ("%s\n", e.message);
+        }
+        loop.quit ();
+    });
+    loop.run ();
+    return 0;
+}
+```
+
+The classic mistake is calling `fetch.begin` and then `return 0` — the callback is queued on a context nobody is iterating, so the program exits silently with no output and no error. `async main` (recent `valac`; check your toolchain accepts it) removes the boilerplate by wrapping `main` in a `MainLoop` for you.
+
+For genuinely blocking work, `async` does not help: it yields only at `yield`, and there is no thread under it. Use a thread and hand the result back through the loop:
+
+```vala
+public void load_in_background (string path, owned Callback on_done) {
+    new Thread<void*> ("loader", () => {
+        string contents;
+        try {
+            FileUtils.get_contents (path, out contents);
+        } catch (FileError e) {
+            Idle.add (() => { on_done (null, e.message); return SourceFunc.REMOVE; });
+            return null;
+        }
+        Idle.add (() => { on_done (contents, null); return SourceFunc.REMOVE; });
+        return null;
+    });
+}
+```
+
+`Idle.add` is the only safe way back: touching a widget or a GObject property from the worker thread is a race, even when it "works" in testing. `return SourceFunc.REMOVE` removes the idle source after one run; returning `SourceFunc.CONTINUE` keeps it.
+
+Timers and periodic work follow the same shape:
+
+```vala
+uint id = Timeout.add_seconds (5, () => {
+    refresh ();
+    return SourceFunc.CONTINUE;
+});
+// and later, before the object dies:
+Source.remove (id);
+```
+
+A `Source` id that is never removed is a callback that fires after its receiver is freed — the same use-after-free as an un-disconnected signal, with the same fix: keep the id in a field and `Source.remove` it in `dispose`.
+
+Where this design bites at scale: every `yield` is a suspension point, so state read before a `yield` can change before the next line, exactly like an actor's reentrancy in Swift or a `Task` in C#. If you check a condition, `yield`, then act on it, re-check it after the `yield`. And `MainContext` is not a scheduler with priorities you control — a single slow callback (a 200 ms parse) delays every other callback behind it, so keep callback bodies small and push long work to a thread.
 
 ## Project structure
 
@@ -232,6 +371,10 @@ test('counter', executable('test-counter', 'tests/test-counter.vala', 'src/Count
 
 `--target-glib` in `vala_args` is the compatibility contract: without it, generated code calls APIs from your build machine's GLib and crashes or fails to link on an older runtime. Set it to the oldest version you support, and make the `dependency()` version constraint agree with it, or the two will drift apart.
 
+Four commands cover day-to-day Meson work. `meson setup build --reconfigure` picks up a changed `meson.build` without losing the build directory; `meson setup --wipe build` throws the directory away and starts clean, which is what you want when a `dependency()` resolution has gone stale. `meson configure build` prints every option and its value, including the ones the project defined, and `meson configure build -Dwerror=true` sets one. `ninja -C build` is the fast path once the directory is configured — `meson compile -C build` is the same thing with nicer errors.
+
+For a library that is not packaged, `--vapidir` plus a `dependency()` on the C side is the whole recipe: put `mylib.vapi` in `vapi/`, add `vala_args: ['--vapidir=' + meson.current_source_dir() + '/vapi']` and `dependencies: [declare_dependency(link_args: ['-lmylib'])]`. The `.vapi` describes the API to `valac`; the `dependency()` supplies the header path and the link line. Get one and not the other and you get either `Package 'mylib' not found` or an `undefined symbol` at link.
+
 ## GTK ecosystem and bindings
 
 Vala has no standard library of its own beyond a thin layer over GLib. Everything else arrives as a binding: `.vapi` files describe a C library's API in Vala syntax, and `--pkg name` finds `name.vapi` on the search path and adds the matching pkg-config flags for the C side. Most `.vapi` files are generated from GObject Introspection `.gir` files, which is why `--pkg gtk4` works without anyone hand-writing GTK bindings.
@@ -284,6 +427,189 @@ valac --library=mylib --header=mylib.h --vapi=mylib.vapi \
 That emits `mylib.c`, `mylib.h` and `mylib.vapi`: a normal GObject header usable from C, and a `.vapi` that gives downstream Vala projects type checking. Add `-X -fPIC --shared` (or Meson `shared_library()`) for a `.so`.
 
 For other languages, run `g-ir-scanner` over the header to produce a `.gir`, and Python, JavaScript, Rust and C# get bindings from it. That is the whole reason Vala's async methods are compiled to `*_async`/`*_finish` pairs: it is the GIO idiom, so the introspection layer exposes it correctly everywhere.
+
+## Collections and data handling
+
+Two collection libraries ship with every Vala project and they are not interchangeable: `Gee` (libgee, generic, reference-counted, `--pkg gee-0.8`) and the GLib containers (`GLib.HashTable`, `GLib.List`, `GLib.Array`, `GLib.PtrArray`). Gee is what you want for application code; the GLib ones are what C libraries hand you across a binding, and converting at the boundary is cheaper than fighting them.
+
+```vala
+var counts = new Gee.HashMap<string, int> ();
+foreach (var word in text.split (" ")) {
+    counts.set (word, counts.has (word) ? counts.get (word) + 1 : 1);
+}
+
+foreach (var entry in counts.entries) {
+    stdout.printf ("%-12s %d\n", entry.key, entry.value);
+}
+
+// Sort by value descending, then key: Gee.List.sort takes a comparator.
+var ranked = new Gee.ArrayList<string>.wrap (counts.keys.to_array ());
+ranked.sort ((a, b) => {
+    int d = counts.get (b) - counts.get (a);
+    return d != 0 ? d : a.collate (b);
+});
+```
+
+`Gee.Map` also accepts index syntax (`counts[word]`), which Vala maps onto `get`/`set`. On an absent key, `set` inserts and `get` returns the type's zero value (`0`, `null`, `false`) rather than throwing, which is why the `has` test is there. `Gee.HashMap` needs `hash ()` and `equal_to ()` for a custom key type — without them you get a compile error, not a silent miss, which is one of the few places Vala is kinder than its reputation:
+
+```vala
+public class Key : Object {
+    public string tenant { get; construct; }
+    public string id { get; construct; }
+
+    public override uint hash () { return "%s/%s".printf (tenant, id).hash (); }
+    public override bool equal_to (Object other) {
+        var o = other as Key;
+        return o != null && o.tenant == tenant && o.id == id;
+    }
+}
+```
+
+Boxing is the cost to know about. A `Gee.ArrayList<int>` stores boxed values — each element is a heap allocation plus a `GValue` round-trip in the worst case — so an array of a million ints is roughly an order of magnitude heavier than `GenericArray<int>` or a plain `int[]`. Use `Gee` for objects and `GenericArray` or `int[]` for numeric bulk:
+
+```vala
+var samples = new GenericArray<double> ();
+samples.add (0.5);                     // no boxing: contiguous storage
+double sum = 0;
+for (int i = 0; i < samples.length; i++) sum += samples[i];
+```
+
+`GenericArray` grows geometrically and has `length`, index access and `sort`; it has no `remove` in the middle, which is the trade for contiguity.
+
+JSON arrives through json-glib (`--pkg json-glib-1.0`), and the API is node-based, so every read can fail and every read returns a borrowed node:
+
+```vala
+var parser = new Json.Parser ();
+try {
+    parser.load_from_data (text, -1);
+} catch (Error e) {
+    stderr.printf ("bad json: %s\n", e.message);
+    return;
+}
+
+var root = parser.get_root ().get_object ();
+string id = root.get_string_member ("id");
+var items = root.get_array_member ("items");
+for (int i = 0; i < items.get_length (); i++) {
+    var obj = items.get_object_element (i);
+    if (obj.has_member ("total")) {
+        double total = obj.get_double_member ("total");
+    }
+}
+```
+
+`get_string_member` on a missing or wrong-typed member raises a `Json-CRITICAL` and returns null, which under `G_DEBUG=fatal-criticals` is a crash and in release is a null string three frames later — check `has_member` and `get_node_type` when the input is not yours.
+
+For `GVariant` — D-Bus payloads, GSettings values, `.desktop`-style serialised state — the constructors are explicit and the type string is the contract:
+
+```vala
+var v = new Variant ("(si)", "alpha", 3);
+string name; int n;
+v.get ("(si)", out name, out n);
+
+var dict = new VariantDict (null);
+dict.insert_value ("retries", new Variant.int32 (5));
+Variant packed = dict.end ();
+```
+
+Getting the type string wrong is a `GLib-CRITICAL` at unpack time, not a compile error, so keep the format string next to the code that builds the variant and test the round-trip.
+
+## Settings, resources and translations
+
+The three things that make a Vala application look like a GNOME application rather than a demo, and each one has a build step that is easy to forget.
+
+**GSettings** is the configuration store: a compiled schema in `glib-2.0/schemas`, typed keys, and change notification for free.
+
+```xml
+<!-- data/app.gschema.xml -->
+<schemalist>
+  <schema id="org.example.Counter" path="/org/example/Counter/">
+    <key name="window-width" type="i">
+      <default>800</default>
+      <summary>Initial window width</summary>
+    </key>
+    <key name="last-file" type="s">
+      <default>''</default>
+    </key>
+  </schema>
+</schemalist>
+```
+
+```vala
+var settings = new Settings ("org.example.Counter");
+int width = settings.get_int ("window-width");
+
+// Two-way binding: the property and the key stay in sync, no handler needed.
+settings.bind ("window-width", this, "default-width", SettingsBindFlags.DEFAULT);
+
+// One-way: react to a change without writing back.
+settings.changed["last-file"].connect (() => {
+    open (settings.get_string ("last-file"));
+});
+```
+
+`settings.bind` writes to disk on every property change, which for a window width resized by dragging is a lot of dconf traffic; `SettingsBindFlags.GET` makes it read-only, and `SettingsBindFlags.NO_SENSITIVITY` avoids touching the widget's sensitivity. For anything driven by a slider, bind `GET` and write once on release.
+
+The build side, in `data/meson.build`:
+
+```meson
+gnome = import('gnome')
+gnome.compile_schemas()
+install_data('app.gschema.xml',
+  install_dir: get_option('datadir') / 'glib-2.0' / 'schemas')
+```
+
+Without the `install_data`, the schema is not installed and `new Settings (...)` aborts at startup with `Settings schema 'org.example.Counter' is not installed`. For a build tree you also need `glib-compile-schemas build/data` in the environment, which is what `meson devenv` sets up for you.
+
+**GResource** packs the `.ui` files, icons, CSS and any data file into the binary, so nothing is loaded from a path at run time:
+
+```xml
+<!-- data/app.gresource.xml -->
+<gresources>
+  <gresource prefix="/org/example/Counter">
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file>style.css</file>
+  </gresource>
+</gresources>
+```
+
+```meson
+resources = gnome.compile_resources('counter', 'app.gresource.xml',
+  source_dir: '.',
+  c_name: 'counter')
+executable('counter', sources + resources, dependencies: [...])
+```
+
+The prefix plus the relative path is the resource path, so `ui/window.ui` under prefix `/org/example/Counter` is `/org/example/Counter/ui/window.ui` — exactly the string `[GtkTemplate (ui = "...")]` needs. A mismatch there is a runtime `Gtk-CRITICAL` at first window construction, which is why `G_DEBUG=fatal-criticals` in the test suite turns it into a build failure.
+
+Reading a packed file at run time:
+
+```vala
+var stream = resources_open_stream ("/org/example/Counter/style.css", ResourceLookupFlags.NONE);
+var text = new DataInputStream (stream).read_upto ("", 65536, null);
+```
+
+**Translations** go through gettext, and the `i18n` Meson module does the plumbing:
+
+```meson
+i18n = import('i18n')
+i18n.gettext('counter')          # reads po/POTFILES, builds .mo files
+subdir('po')
+```
+
+```vala
+int main (string[] args) {
+    Intl.setlocale (LocaleCategory.ALL, "");
+    Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.LOCALEDIR);
+    Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
+    Intl.textdomain (Config.GETTEXT_PACKAGE);
+    ...
+}
+```
+
+`Intl.setlocale` before any string is translated, and the empty string means "whatever the environment says" — without it, the locale is `C` and every message comes back in English. In code, `_("Open file")` is the shorthand for `dgettext` against the current textdomain; use `ngettext ("%d file", "%d files", n)` for plurals, because the plural form differs by language and a `? :` on `n == 1` only works in English. `Config.GETTEXT_PACKAGE` is a generated header — `meson.add_project_arguments` with a `-D` or a `config.vapi`, whichever your template already uses.
+
+`po/POTFILES` must list every source file with translatable strings, and it is the file everyone forgets: add a `.vala` and the strings in it silently stay untranslated until the next `ninja counter-pot` regenerates and someone notices the diff.
 
 ## Idioms that matter
 
@@ -350,6 +676,8 @@ int main (string[] args) {
 ```
 
 There is no main loop unless you make one — `fetch.begin` alone does nothing observable, because `yield` needs a `MainContext` to resume on. `async main` (Vala 0.56 and later) removes the boilerplate; check the toolchain first.
+
+Two file operations worth having memorised, because the naive versions lose data. Writing a config atomically: `file.replace_contents (bytes, null, false, REPLACE_DESTINATION, null, null)` writes to a temporary file in the same directory and renames it over the target, so a crash mid-write leaves the old file intact — `FileUtils.set_contents` truncates first and can leave a zero-byte config. And finding the right directory: `GLib.Environment.get_user_config_dir ()` (`~/.config`), `get_user_data_dir ()` (`~/.local/share`), `get_user_cache_dir ()` (`~/.cache`) all honour `XDG_*` and should be used instead of building `$HOME` paths by hand, which is how an application ends up writing into a read-only home on a sandboxed system.
 
 ## Top defects
 
@@ -475,7 +803,7 @@ Wins, in order:
 3. Replace property reads in hot loops with field reads or plain methods, removing the `GValue` round-trip.
 4. Return `unowned` from accessors that do not transfer ownership, and avoid needless strong references in locals.
 5. Build strings with `StringBuilder`; format once, not per element.
-8. Build release properly: `meson setup build --buildtype=release`, and pass optimisation through to the C compiler (`-X -O2`), which is where the real code generation happens.
+6. Build release properly: `meson setup build --buildtype=release`, and pass optimisation through to the C compiler (`-X -O2`), which is where the real code generation happens.
 
 The optimisation that is a waste of time: hand-tuning the generated C, or chasing `--enable-checking` overhead, when the profile shows the time going into `g_object_get`/`g_object_set` round-trips or into re-creating widgets. The generated C is build output — any improvement there is thrown away, and the equivalent Vala change (read the field, recycle the row) is both faster and durable.
 

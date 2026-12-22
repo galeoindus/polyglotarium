@@ -194,9 +194,122 @@ newtype App a = App { runApp :: ReaderT Env IO a }
   deriving newtype (Functor, Applicative, Monad, MonadIO, MonadReader Env)
 ```
 
+## Records and deriving in practice
+
+A record is a product type with named selectors, and those selectors are ordinary functions in the module's namespace. That single fact explains every record annoyance: two records with a `name` field cannot both be imported unqualified, a record update copies the whole value, and `Show` prints whatever the derived instance prints.
+
+The workarounds, in the order they arrived:
+
+| Problem | Tool | Available since |
+|---|---|---|
+| Selector name clashes | `DuplicateRecordFields`, qualify at use sites | GHC 8.0 |
+| `person.name` syntax | `OverloadedRecordDot` | GHC 9.2 |
+| One field, generically | `HasField`, `generic-lens`, `optics` | GHC 8.2+ |
+| Nested update | explicit nested update, or a lens | always |
+| Updating through a dot | `OverloadedRecordUpdate` — experimental; check the current release | not ready for general code |
+
+```haskell
+{-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+data Customer = Customer
+  { customerId   :: !Int
+  , customerName :: !Text
+  } deriving stock (Show, Eq)
+
+data Product = Product
+  { productId   :: !Int
+  , productName :: !Text
+  } deriving stock (Show, Eq)
+
+greet :: Customer -> Text
+greet c = "hello " <> c.customerName      -- no selector in scope, and none needed
+```
+
+`c.customerName` desugars to `getField @"customerName" c`, so it works with `DuplicateRecordFields` and with any `HasField` instance — including one you write for a type that is not a record at all.
+
+The nested update that people reach for `RecordWildCards` to avoid is worth seeing written out, because it is one line and unambiguous:
+
+```haskell
+bumpSeats :: Booking -> Booking
+bumpSeats b = b { seats = (seats b) { count = count (seats b) + 1 } }
+```
+
+`RecordWildCards` would let you write `b { .. }` and pull every field into scope; it also silently keeps a stale local binding when a field is added, which is why `-Wall` warns and why some shops ban it outright.
+
+**JSON is where records meet the world**, and the trap there is a one-word extension. With `DeriveAnyClass` in scope, `deriving (FromJSON)` produces an *empty* instance that falls back to aeson's generic default: field names come from the selectors, and any `Options` you intended are ignored. GHC warns (`-Wderiving-defaults`) only when `DeriveAnyClass` and `DeriveGeneric` are both on. The two forms that do what you mean:
+
+```haskell
+{-# LANGUAGE DeriveGeneric #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+import Data.Aeson
+import GHC.Generics (Generic)
+
+data Entry = Entry
+  { entryName   :: !Text
+  , entryAmount :: !Int
+  } deriving stock (Show, Eq, Generic)
+
+-- explicit, with the wire format spelled out: a field rename becomes a diff
+instance FromJSON Entry where
+  parseJSON = withObject "Entry" $ \o ->
+    Entry <$> o .: "name"
+          <*> o .: "amount"
+
+instance ToJSON Entry where
+  toJSON e = object
+    [ "name"   .= entryName e
+    , "amount" .= entryAmount e
+    ]
+```
+
+Write the instance by hand for anything that crosses a boundary you do not own. Generic derivation is right for internal round-trips and wrong for an API where a field rename is a breaking change you cannot see in the diff.
+
+Two more habits worth adopting early. Make every field strict unless there is a reason not to (`!Text`, `!Int`), so a decoded record cannot hold a thunk that explodes later inside an unrelated request. And derive `Eq` on records you compare in tests — comparing two `Double` fields for exact equality is a test that fails on a different machine, and an `Eq` instance makes that visible instead of hiding it behind a `show`-string comparison.
+
+## Extensions and language editions
+
+GHC's extensions are the language's real specification: the report has been frozen since 2010 and everything since arrives as a `{-# LANGUAGE #-}` pragma. Two things follow. A module's pragma header is part of its interface, and "which extensions does this project use" has a correct answer — a *language edition*.
+
+`GHC2021` (GHC 9.2 onward) bundles roughly sixty extensions that were uncontroversial by then: `BangPatterns`, `DeriveGeneric`, `DeriveFunctor`, `DeriveTraversable`, `DeriveFoldable`, `ExplicitForAll`, `FlexibleContexts`, `FlexibleInstances`, `GADTSyntax`, `GeneralizedNewtypeDeriving`, `ImportQualifiedPost`, `InstanceSigs`, `KindSignatures`, `MultiParamTypeClasses`, `NamedFieldPuns`, `NumericUnderscores`, `RankNTypes`, `ScopedTypeVariables`, `StandaloneDeriving`, `StandaloneKindSignatures`, `TupleSections`, `TypeApplications`, `TypeOperators` and the rest. `GHC2024` extends that set — `DataKinds`, `DerivingStrategies`, `GADTs`, `LambdaCase`, `TypeFamilies` among them; read the editions appendix of the GHC User's Guide for the exact list rather than a blog post, because the difference is exactly what makes a module compile on one machine and not another.
+
+Set the edition once, in the manifest:
+
+```text
+library
+  default-language: GHC2021
+```
+
+and add per-module pragmas only for what the edition does not include:
+
+```haskell
+{-# LANGUAGE DerivingVia #-}
+{-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE TypeApplications #-}
+```
+
+Sort the pragmas (ormolu and fourmolu do it for you) so a header diff is reviewable, and never write a pragma for an extension the edition already gives you — a redundant pragma hides which ones are load-bearing.
+
+Extensions worth adding deliberately, and what each costs:
+
+| Extension | Buys | Costs |
+|---|---|---|
+| `DataKinds`, `TypeFamilies` | types that encode invariants; type-level routing in `servant` | error messages that run to pages |
+| `GADTs` | constructors with refined result types; interpreters that cannot be partial | weaker inference; annotations creep in |
+| `DerivingVia` | one `newtype` reusing another type's instance behaviour | a reader has to know the carrier type |
+| `LinearTypes` | compiler-checked "used exactly once" for resources | infects signatures; thin ecosystem support |
+| `TemplateHaskell` | generated instances, `lens` derivation | recompilation cascades; awkward cross-compilation |
+| `OverloadedStrings` | `Text`/`ByteString` literals that look like literals | ambiguous literals wherever no type pins them |
+
+The extensions that should need a review comment: `UndecidableInstances` (you have told the compiler to stop checking that instance resolution terminates), `IncoherentInstances` (instance choice becomes arbitrary), `OverlappingInstances` (deprecated — use per-instance `OVERLAPPING`/`OVERLAPPABLE` pragmas so the choice stays local), `UnsafeCoerce` (a cast with no check), `-XStrict` project-wide (changes evaluation semantics and hides the laziness bugs you wanted to find), and `ImpredicativeTypes` (inference becomes unpredictable).
+
+Warnings are the same decision viewed from the other side. `-Wall` is the floor; add `-Wcompat`, `-Wincomplete-uni-patterns`, `-Wincomplete-record-updates`, `-Wredundant-constraints`, `-Wmissing-export-lists`, `-Wmissing-deriving-strategies`, `-Wunused-type-patterns`. Turn on `-Werror` in CI only, and give every `-Wno-...` in a header a comment naming the bug it suppresses — an unexplained `-Wno` is the most common way a codebase quietly loses its type safety.
+
 ## Project structure
 
-```
+```text
 myproj/
   myproj.cabal              manifest: library/executable/test-suite stanzas, build-depends, ghc-options
   cabal.project             workspace root: packages:, index-state, constraints, shared flags
@@ -215,7 +328,7 @@ myproj/
 
 A manifest that encodes the warnings once, so nobody has to remember flags:
 
-```
+```text
 cabal-version:      3.0
 name:               tally
 version:            0.1.0.0
@@ -479,6 +592,37 @@ cabal build --ghc-options=-ddump-simpl       # is the loop actually unboxed and 
 
 The three tells. One: `+RTS -s` shows allocation per iteration roughly constant but max residency climbing across a long run — a thunk chain in an accumulator, not a cache. Two: GC time above about 30% of total with low productivity means the allocation area is too small or residency is too high; try `-A16m`/`-A64m` before rewriting code. Three: a crash whose span is a field access or a `let`, with no partial function on that line — a lazily-thrown `error`/`undefined` from earlier in the pipeline.
 
+A session, because the mechanics are worth seeing once. Symptom: `tally data.csv` prints a correct total and then dies with `tally: Prelude.read: no parse`, on a file whose every line parses when tested by hand.
+
+```text
+$ cabal repl tally
+ghci> :set -fbreak-on-exception
+ghci> :main data.csv
+350
+*** Exception: Prelude.read: no parse
+```
+
+The total printed before the exception is the giveaway: the failure is lazy, thrown at a demand site long after the code that built the thunk returned. Now break where the demand happens:
+
+```text
+ghci> :break Tally.total
+ghci> :main data.csv
+Stopped in Tally.total, /home/dev/tally/src/Tally.hs:34:1-26
+_result :: [Entry] = _
+ghci> :step
+Stopped in Tally.total, /home/dev/tally/src/Tally.hs:34:12-26
+_result :: Entry = _
+ghci> :show bindings
+e :: Entry = _
+ghci> :list
+33  total :: [Entry] -> Int
+34  total = foldl' (\acc e -> acc + entryAmount e) 0
+```
+
+`:show bindings` printing `_` for a field is the tell: the value is a thunk, and stepping forces it. `:history` then `:back` walks the reduction chain backwards to the frame that created it, which is the one that called `read` rather than `readMaybe`. In this case the caller was a `map parseLine` variant that returned `Right (Entry name (read raw))` — the `read` sat inside the `Right`, so the parse failure was deferred until `total` forced the amount.
+
+The fix is a one-liner in the parser (`readMaybe` and a `Left` on `Nothing`), and the general lesson is that `:break` on the *consumer* beats `:break` on the producer when an exception is lazy. Two more GHCi habits worth keeping: `:set -fbreak-on-error` stops at the `error` call rather than the `throw`, and `:force` inside a breakpoint forces a thunk so `:show bindings` prints a value instead of `_`.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -492,6 +636,22 @@ The three tells. One: `+RTS -s` shows allocation per iteration roughly constant 
 | `Occurs check: cannot construct the infinite type` | A function is applied to itself somewhere, usually a self-referential definition missing an argument | add the missing parameter or the recursive call's argument |
 | `Prelude.head: empty list` / `Maybe.fromJust: Nothing` | A partial function got the empty case | pattern match or use `maybe`/`either`; move the check to the parse boundary |
 | `The IO action 'main' is not defined in module 'Main'` | The executable stanza names a `main-is` file that has no `main` | add `main :: IO ()` or fix `main-is` in the `.cabal` file |
+
+## Where it hurts at scale
+
+**Compile time is the first wall.** GHC compiles one module at a time with an interface file per module, so a change to a widely imported module recompiles everything downstream. In a 400-module codebase a change to the types module is a four-minute rebuild, and the usual causes are a module that re-exports the world, `TemplateHaskell` (which forces splices to re-run and often re-typechecks dependents), and `-O2` everywhere. The fixes: keep a small types module that rarely changes, isolate TH in a leaf module, and read `-ddump-timings` before blaming the machine. `-fwrite-ide-info` plus `hiedb` answers "who imports this" in seconds.
+
+**Laziness becomes a production problem in a long-running service.** A batch job that leaks 2 GB and exits hides the leak in its exit code; a server handling a million requests holds every thunk any request ever created. The discipline that scales: strict fields on every record that outlives a request, `foldl'` and `modifyTVar'`, `Data.Map.Strict`, `deepseq` where a value is handed to a queue or a cache, and a heap profile (`-hT`, or `ghc-debug` against the live process) taken under real traffic rather than in a benchmark.
+
+**Dependency bounds are a social problem, not a technical one.** The PVP says a library's first two version components are its API, so `>= 1.4 && < 1.5` is an honest bound and `>= 1.4` is a promise nobody can keep. Libraries publish wide bounds and test against several GHC versions; applications pin with `cabal.project.freeze` and an `index-state`. The failure mode is a solver that works today and cannot find a plan after one dependency bumps, which is why `cabal build all --dry-run` in CI earns its ten seconds.
+
+**Orphans compound.** An orphan instance in a utility package is invisible until two packages define one for the same pair of types, and then your program's behaviour depends on which module GHC loaded. `-Worphans` in CI, plus a rule that an instance lives in the module defining the type or the class, keeps this from becoming a mystery at 2 a.m.
+
+**Memory during compilation.** `ghc -j` parallelises across modules and multiplies peak RSS: a 16-core build of a large project wants 16–32 GB, and an 8 GB runner gets OOM-killed rather than a clean failure. Cap with `-j4` and `+RTS -M4g -RTS`, and cache `~/.cabal/store` between runs — a warm store turns a forty-minute cold build into five.
+
+**Test suites.** `hspec` with hundreds of `it` blocks is cheap; the cost is properties. QuickCheck's default of 100 cases per property, times 400 properties, times a slow generator, is minutes. Raise `maxSuccess` only where it is needed, expose it as a knob for CI, and keep generators small — a generator that builds a 10,000-element list turns a shrinking failure into an unreadable one.
+
+**Team scaling.** The type system carries design decisions, so a codebase with heavy type-level programming has a real onboarding cost: a `servant` API type, a `HasField`-driven record layer and a `free`-monad DSL in one repository means three idioms to learn before the first pull request. Pick one style per layer, and write the choice down where the next hire will find it.
 
 ## Performance
 
@@ -532,6 +692,27 @@ The waste of time: turning on `-XStrict` project-wide, or hand-inserting `seq` a
 10. Property tests exist for the new invariant (QuickCheck/Hedgehog), not just example tests.
 11. No new dependency without a version bound in `build-depends`; `cabal gen-bounds` agrees.
 12. Concurrency added here is bounded (no unbounded `forkIO` per request) and the build has `-threaded -rtsopts`.
+
+## Style and conventions
+
+Formatting is solved; everything else is not. `ormolu` (no configuration, no choices) or `fourmolu` (same output, configurable) settles layout, and `stylish-haskell` handles import grouping if you want it. Run the formatter as a CI check, not as a hook that fights a developer's editor.
+
+What a reviewer should actually enforce:
+
+- **Explicit export lists.** `module MyProj.Core (Entry(..), parseLine, total) where` — without one, every helper is public API and the Haddock is unreadable. `-Wmissing-export-lists` makes it mandatory.
+- **One module per concept, named for the concept** rather than the layer: `MyProj.Invoice`, not `MyProj.Utils`, and not `MyProj.Types`. A `Types` module everything imports is a recompilation bomb.
+- **Qualified imports with a short alias and, for large modules, an explicit list**: `import qualified Data.Map.Strict as Map (Map, insert, lookup)`. `ImportQualifiedPost` (`import Data.Text qualified as T`) reads better in a long header; pick one style and stay in it.
+- **Every top-level binding has a signature**, directly above the definition, one blank line between bindings. It is documentation the compiler checks, and it is what makes an error message point at your intent rather than at a lambda.
+- **Haddock on every export** with a `-- |` line, `-- ^` only for record fields, and a module header `{- | ... -}` stating the invariant. One good module header beats ten per-function comments.
+- **`where` for local helpers, `let` for values used in one expression**, and no point-free definitions past two arguments — `f = g . h . i` is fine; `f = foldr ((+) . k) 0 . map j . filter l` is a puzzle.
+- **Constructor names read as values**: `EntryManual`, `EntryAuto`, not `A`/`B`. Pattern matches repeat constructor names more often than any other identifier.
+- **`case` over `if` past two branches**, and no bare `if` inside a `do` block without a comment — layout ambiguity there is a genuine source of misreading.
+- **`Text` in signatures**, `String` only next to `show`, and no `pack`/`unpack` in a body that is not at an IO boundary.
+- **Errors are values**: `data ParseError = MissingField Text | BadAmount Text Text` with a `Display` instance, so a caller can match on the failure instead of grepping a message string.
+
+Module layout, in order: pragmas (sorted), module header with the export list, imports grouped `base` / external / project, types, instances, public functions in export-list order, private helpers. Readers navigate by that order, and reviewers notice when it is broken.
+
+Test files mirror the source tree: `src/MyProj/Core.hs` is tested by `test/MyProj/CoreSpec.hs`, one `describe` per exported function, property tests at the bottom of each `describe` rather than in a separate module. `test/Spec.hs` is one line of `hspec-discover` and nothing else, so adding a spec file is not a build change.
 
 ## History and versions
 

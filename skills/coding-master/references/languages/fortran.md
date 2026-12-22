@@ -7,6 +7,7 @@
 | Paradigm / type system | Imperative, array-oriented, procedural; modules and full OO since F2003. Static, nominal typing with explicit numeric `kind` parameters |
 | Runtime or VM | None — native code from gfortran, ifx/ifort, nvfortran, flang or nagfor. Coarrays need a runtime library; MPI is external |
 | Package and build tool | `fpm` with `fpm.toml` (fortran-lang); CMake, Meson or plain Make for legacy trees |
+| Current release | Fortran 2023 (ISO/IEC 1539-1:2023) is the current standard; compiler support is partial and lagging, so record the exact compiler and `-std=` you built with — check the current release |
 | Test runner | `fpm test` — one program per file in `test/`; `test-drive` for assertions, `vegetables` for a fuller harness |
 | Linter | `gfortran -Wall -Wextra -Wimplicit-interface -Wconversion-extra -Wsurprising`; `fortitude` for style rules |
 | Formatter | `fprettify` or `findent` (both work on fixed and free form) |
@@ -119,6 +120,55 @@ The features that matter in that listing, and why:
 
 The syntax that still surprises people: array sections are `a(:, 2)` and `a(2:n:2)`, the lower bound is 1 unless declared otherwise, `a(i,j)` is `i` contiguous, `%` is the component selector, and a `do` loop's variable is `integer` and must not be assigned inside the loop.
 
+## Fortran 2023 support and how to check it
+
+The standard and the compilers are two different facts, and reviews conflate them constantly. Fortran 2023 was published as ISO/IEC 1539-1:2023; no compiler implements all of it, several implement parts of it behind `-std=f2023`, and the only support matrix that stays true is the one you generate from your own toolchain.
+
+Start by recording what you built with — this is F2008 and works everywhere:
+
+```fortran
+program build_info
+  use, intrinsic :: iso_fortran_env, only: compiler_version, compiler_options
+  implicit none
+  print '(a)', compiler_version()
+  print '(a)', compiler_options()
+end program build_info
+```
+
+```bash
+gfortran -std=f2018 build_info.f90 -o build_info && ./build_info
+ # GNU Fortran (GCC) 13.2.0
+ # -std=f2018
+```
+
+Then probe each feature you intend to use, one tiny program per feature, in CI. A feature probe fails to compile on a compiler that lacks it, which is exactly the signal you want and is worth more than any table:
+
+```fortran
+! probe_reduce.f90 - F2023 do concurrent with a reduction clause
+program probe_reduce
+  implicit none
+  integer :: i, total
+  total = 0
+  do concurrent (i = 1:10) reduce(+:total)
+     total = total + i
+  end do
+  if (total /= 55) error stop "reduce gave the wrong answer"
+  print '(a,i0)', 'ok: ', total
+end program probe_reduce
+```
+
+```bash
+for f in probe_*.f90; do
+  gfortran -std=f2023 -fsyntax-only "$f" && echo "PASS $f" || echo "FAIL $f"
+done
+```
+
+The F2023 features most likely to matter, in the order people reach for them: `do concurrent` locality and reduction specs (`local`, `local_init`, `shared`, `reduce`), `typeof` and `classof` for declaring a variable of another's type, `split` and `tokenize` for string work, `selected_logical_kind`, conditional arguments (passing an `optional` dummy as an actual argument when it is absent), and the revised `system_clock`. Everything in F2018 — `select rank`, assumed-rank `a(..)`, `implicit none (type, external)`, events, teams, `random_init` — is the safer floor today.
+
+Practical advice: write to F2018 with `-std=f2018` and let the compiler reject anything newer. It costs nothing, it is portable across gfortran, ifx, flang and nvfortran, and it stops a feature that only one compiler has from becoming a load-bearing part of your build. Reach for F2023 only where it removes real code — `do concurrent` reductions and `typeof` are the two that do.
+
+For the current state of any given feature, the compiler's own status pages are the source: the gfortran manual lists what is implemented per standard, ifx ships release notes per version, and `flang-new` tracks the standard closely. Check those rather than a blog post, and re-check after every compiler upgrade.
+
 ## Project structure
 
 ```text
@@ -147,46 +197,46 @@ The commonest misplacements:
 ## Toolchain
 
 ```bash
-# create a project
+ # create a project
 fpm new heat-solver --lib        # library crate: src/, test/, fpm.toml
 fpm new heat-run --app           # executable crate: app/main.f90
 
-# dependencies: edit fpm.toml, then
+ # dependencies: edit fpm.toml, then
 fpm build                        # resolves and builds [dependencies]
 fpm search sparse                # query the fpm registry
 
-# build, run, test
+ # build, run, test
 fpm build
 fpm run --profile release -- --nx 128      # args after -- go to the program
 fpm test                                   # builds and runs every program in test/
 fpm install --prefix ~/.local              # install executables on PATH
 
-# same thing by hand, no fpm
+ # same thing by hand, no fpm
 gfortran -std=f2018 -J build/mod -I build/mod -c src/heat_kinds.f90 -o build/kinds.o
 gfortran -std=f2018 -J build/mod -I build/mod -c src/heat_grid.f90  -o build/grid.o
 gfortran -std=f2018 -I build/mod build/kinds.o build/grid.o app/main.f90 -o build/app
 
-# development build: every check on, no optimisation
+ # development build: every check on, no optimisation
 gfortran -std=f2018 -J build/mod -I build/mod -g -O0 \
   -fcheck=all -ffpe-trap=invalid,zero,overflow -fbacktrace -finit-real=snan \
   -Wall -Wextra -Wimplicit-interface -Wconversion-extra -Wsurprising \
   src/*.f90 app/main.f90 -o build/app
 
-# type-check / lint without producing objects
+ # type-check / lint without producing objects
 gfortran -std=f2018 -fsyntax-only -Wall -Wextra -Wimplicit-interface src/*.f90
 
-# format
+ # format
 fprettify -i 3 --strict-indent -r src/ app/ test/
 findent -i3 -w3 < src/heat_grid.f90 > /tmp/heat_grid.f90
 
-# release build with a tuned BLAS
+ # release build with a tuned BLAS
 gfortran -std=f2018 -O3 -march=native -J build/mod -I build/mod \
   src/*.f90 app/main.f90 -o build/app -lopenblas -llapack
 
-# debug
+ # debug
 gdb ./build/app
 
-# profile
+ # profile
 gfortran -O2 -pg src/*.f90 app/main.f90 -o build/app && ./build/app && gprof ./build/app gmon.out
 perf record -g ./build/app && perf report
 ```
@@ -290,6 +340,65 @@ Which routine for which job:
 
 For a modern Fortran-native layer over these, `stdlib` (fortran-lang) has `stdlib_linalg` with `solve`, `eig`, `svd` and `lstsq` that already handle the interfaces and the `info` checks.
 
+## Floating point and numerical accuracy
+
+`real(real64)` is IEEE 754 binary64 with the usual 53-bit significand and 11-bit exponent, and the language exposes the constants you need to reason about it: `epsilon(x)` (the gap to 1.0), `tiny(x)`, `huge(x)`, `spacing(x)` (the ULP at `x`), `digits(x)`, `precision(x)`, `range(x)`, `nearest(x, s)` and `exponent(x)`. Write tolerances in those terms rather than as a hardcoded `1.0e-6`, which is meaningless for a value of 1.0e9.
+
+```fortran
+pure logical function close_enough(a, b, ulps) result(ok)
+  use, intrinsic :: iso_fortran_env, only: real64
+  real(real64), intent(in) :: a, b
+  integer, intent(in), optional :: ulps
+  real(real64) :: tol
+  integer :: k
+  k = 8; if (present(ulps)) k = ulps
+  tol = real(k, real64) * max(spacing(abs(a)), spacing(abs(b)))
+  ok = abs(a - b) <= tol
+end function close_enough
+```
+
+Catastrophic cancellation is the bug this catches: subtracting two nearly equal numbers keeps the absolute error and destroys the relative one. Summing a million small terms in a long double-ish loop is the other classic — the running sum stops growing once it is larger than the next term by more than the significand can represent, and the rest of the input silently vanishes.
+
+`sum(a)` is not compensated, so a large array of mixed magnitudes loses low-order bits. When the answer is a total that has to reconcile, sum with compensation:
+
+```fortran
+pure function neumaier_sum(a) result(s)
+  use, intrinsic :: iso_fortran_env, only: real64
+  real(real64), intent(in) :: a(:)
+  real(real64) :: s, c, t
+  integer :: i
+  s = 0.0_real64; c = 0.0_real64
+  do i = 1, size(a)
+     t = s + a(i)
+     if (abs(s) >= abs(a(i))) then
+        c = c + ((s - t) + a(i))
+     else
+        c = c + ((a(i) - t) + s)
+     end if
+     s = t
+  end do
+  s = s + c
+end function neumaier_sum
+```
+
+Neumaier's variant handles a term larger than the running sum, which plain Kahan does not. It costs about four extra flops per element and it is the difference between a total that reconciles and one that does not.
+
+NaN and infinity are detectable, and the detection is worth having:
+
+```fortran
+use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_is_nan, &
+     ieee_value, ieee_quiet_nan, ieee_get_rounding_mode, ieee_round_type
+```
+
+- `ieee_is_nan(x)` is the portable test; `x /= x` also works and is optimised away under `-ffast-math`, which is precisely the trap.
+- `-finit-real=snan` fills uninitialised reals with a *signalling* NaN, so under `-ffpe-trap=invalid` the first use traps with a line number instead of propagating a quiet NaN through a hundred iterations. `-finit-real=nan` gives a quiet one and does not trap; use `snan` in development.
+- `-ffpe-trap=invalid,zero,overflow` turns the three arithmetic faults into a runtime error with a backtrace. Do not add `underflow` unless you enjoy stopping on denormals.
+- `real128` on x86-64 is real quad precision via libquadmath: correct, roughly 10–50x slower per operation, and not vectorised. Use it to validate a `real64` kernel, not to ship one.
+
+Reproducibility is a separate axis from accuracy. `-O3 -march=native` allows FMA contraction, so `a*b+c` becomes one fused operation with a single rounding instead of two — a *better* answer that differs in the last bits from the scalar build. `-ffp-contract=off` pins it, `-fno-fast-math` keeps association and NaN semantics intact, and either is worth setting when two builds have to agree bit for bit. `-ffast-math` gives up all of that for single-digit percent, and it also silently disables the compiler's own `ieee_*` handling.
+
+The three questions to ask of any numerical kernel in review: what is the condition number of this operation, what happens on the first NaN, and what is the reference the test compares against.
+
 ## Idioms that matter
 
 - **`implicit none (type, external)` in every unit** — without it a mistyped name is not an error: it becomes a new `real` initialised to zero, and the wrong answer is silent.
@@ -369,6 +478,26 @@ end module c_glue
 ```
 
 `value` is what makes the argument pass by value like C; without it the C function receives a pointer and the call is silently wrong.
+
+The before/after of the same loop, which is the highest-return change in the language:
+
+```fortran
+! before: i innermost over the second index - every access a cache line apart
+do i = 1, n
+   do j = 1, m
+      b(j,i) = a(j,i) * 2.0_real64
+   end do
+end do
+
+! after: j innermost over the first index - streaming, and vectorisable
+do j = 1, m
+   do i = 1, n
+      b(j,i) = a(j,i) * 2.0_real64
+   end do
+end do
+```
+
+Identical results, often 5–20x apart in time, and the second version is the one the compiler can turn into a vector move. The whole-array form `b = a * 2.0_real64` expresses the same thing and leaves the loop order to the compiler, which is why it is the form to prefer when the operation is elementwise.
 
 ## Testing and CI
 
@@ -463,6 +592,31 @@ A Fortran stack trace from `-fbacktrace` gives you the call chain, the source li
 - For a wrong number, print the intermediate at the suspect line and compare against a NumPy or MATLAB reference of the same formula — the disagreement is almost always index order, a 1-vs-0 base, or a precision assumption.
 - For a hang, `gdb -p` then `thread apply all bt`: an OpenMP hang shows every thread parked inside the runtime barrier, which means one iteration diverged.
 
+A session on a wrong number, in the order that finds it fastest:
+
+```text
+$ gfortran -std=f2018 -g -O0 -fcheck=all -ffpe-trap=invalid,zero,overflow \
+    -fbacktrace -J build/mod -I build/mod src/*.f90 app/main.f90 -o build/app-debug
+$ ./build/app-debug
+At line 57 of file src/heat_grid.f90
+Fortran runtime error: Index '65' of array 'u' outside of expected range (64)
+```
+
+That is `-fcheck=bounds` doing its job: a line number, the offending index and the declared extent. In `gdb` on the same build:
+
+```text
+(gdb) break heat_grid.f90:57
+(gdb) run
+(gdb) print size(u)
+$1 = 64
+(gdb) print u(1:5,1)
+$2 = (0, 0, 0, 0, 0)
+(gdb) info locals
+(gdb) bt full
+```
+
+gfortran emits the array descriptor, so `size(u)` and a slice both work in the debugger, which they do not in C without extra work. `bt full` then names the frame that *supplied* the bad bound — and it is nearly always the caller, not the line where the check fired.
+
 `-Warray-temporaries` names every hidden copy, and `-finit-real=snan` makes an uninitialised value announce itself as `NaN` instead of hiding as 0.0. Three tells identify the usual culprit: a value that is exactly 0.0 where a computed number should be (implicit typing or integer division); a result that changes with `-O0` vs `-O3` but is stable within one build (uninitialised memory or a race); a run that is correct at `n=100` and wrong at `n=1000` (bounds, a fixed-size scratch array, or a stack limit).
 
 ## Performance
@@ -479,6 +633,61 @@ Wins, in order of return:
 6. **Parallelise with OpenMP over independent iterations**, then check scaling rather than assuming it: memory-bound loops stop scaling at a few cores.
 
 The waste of time: **`-ffast-math` (or `-Ofast`) as a first performance step.** It changes association, assumes no NaNs, and can disable the compiler's own error checks; on a well-structured kernel it buys single-digit percent while destroying reproducibility and making NaN-based debugging impossible. Fix layout and temporaries first, and only enable fast-math for a specific kernel after a numerical comparison against the strict build.
+
+## Parallelism: OpenMP, coarrays and do concurrent
+
+Three mechanisms, three different problems. Pick by whether the parallel unit is a loop, an image, or a process on another machine.
+
+**OpenMP** is the pragmatic one for a shared-memory loop:
+
+```fortran
+subroutine dot_omp(a, b, s)
+  use, intrinsic :: iso_fortran_env, only: real64
+  implicit none (type, external)
+  real(real64), intent(in)  :: a(:), b(:)
+  real(real64), intent(out) :: s
+  integer :: i
+
+  s = 0.0_real64
+  !$omp parallel do default(none) shared(a, b) reduction(+:s)
+  do i = 1, size(a)
+     s = s + a(i) * b(i)
+  end do
+  !$omp end parallel do
+end subroutine dot_omp
+```
+
+Build with `-fopenmp`, control with `OMP_NUM_THREADS`. Three rules that catch nearly every OpenMP bug in Fortran: `default(none)` forces you to classify every variable, so a forgotten `private` becomes a compile error rather than a wrong answer; the loop variable is automatically private, so listing it is noise; and any scratch array or temporary index inside the loop body **must** be in `private(...)` or two threads write the same slot and the answer changes with the thread count.
+
+Reductions are not reproducible: the order of combination depends on the schedule, so `s` differs in the last bits between runs and between core counts. That is fine for physics and fatal for a regression test that compares bit for bit — pin `OMP_NUM_THREADS=1` in the reference test, or compare with a tolerance.
+
+The other performance realities: memory-bound loops stop scaling at a few cores, so measure before adding threads; first-touch decides which NUMA node owns the pages, so initialise an array in parallel if it will be read in parallel; and two threads writing adjacent elements of the same cache line (false sharing) can cost more than the parallelism gains.
+
+**Coarrays** put the parallel unit in the language. `-fcoarray=single` compiles them as one image; `-fcoarray=lib` with OpenCoarrays and MPI gives you real images, run with `cafrun -n 4 ./app`.
+
+```fortran
+program co_sum
+  implicit none
+  integer :: i, me, n
+  integer :: partial[*]
+
+  me = this_image(); n = num_images()
+  partial = me * 10
+  sync all                                    ! everyone has written partial
+  if (me == 1) then
+     do i = 1, n
+        print '(a,i0,a,i0)', 'image ', i, ' contributed ', partial[i]
+     end do
+  end if
+  sync all
+end program co_sum
+```
+
+`sync all` is a barrier, `sync images([...])` is a pairwise one, `critical` is a global lock, and `error stop` on any image terminates the whole job. Coarrays are elegant for halo exchange and awkward for anything with irregular communication — the moment you need a gather, you are writing MPI with worse error messages. Most production HPC code stays on MPI through the `mpi_f08` module, which gives explicit interfaces for every routine.
+
+**`do concurrent`** is a promise, not a directive: you assert that iterations are independent and the compiler may do what it likes. F2023 adds `local`, `local_init`, `shared` and `reduce` so the promise can be made precisely. Support is uneven — several compilers currently treat it as a hint and generate serial code — so measure rather than assume, and never put an impure procedure call inside one.
+
+**GPU offload** is a fourth door: `nvfortran -acc` with `!$acc parallel loop` and `!$acc data copyin(a) copyout(c)`, or OpenMP target directives on the compilers that support them. The data movement is the whole problem; a kernel that is 10x faster on the device loses to the copy if the array crosses the bus on every call.
 
 ## Interop and FFI
 
@@ -503,22 +712,38 @@ The reverse direction — C calling Fortran — needs the Fortran procedure to b
 - **`-ffast-math` in a validation path.** NaN/Inf sentinels and `x /= x` checks stop working, so corrupt input passes the guard. Fix: compile input validation and physics guards without fast-math.
 - **Unvalidated array extents read from a file or header.** `allocate(a(n))` on an attacker-controlled `n` exhausts memory or overflows. Fix: bounds-check `n` against a documented maximum before allocating.
 
+## Style and conventions
+
+- Free form, `.f90` extension, lowercase keywords, `end do` / `end if` / `end subroutine name` rather than bare `end`. Three-space indent is the `fprettify` default and the de facto standard in fortran-lang projects; 100 columns, with `&` at both ends of a continuation.
+- `implicit none (type, external)` in every program unit, no exceptions. It is two lines shorter than debugging a typo that became a zero-valued `real`.
+- Every module is `private` by default with an explicit `public ::` list. A module's public surface is its API, and `use heat` pulling in forty private helpers is a namespace you did not agree to.
+- Names: `snake_case` for modules and procedures, `CamelCase` ending in `_t` for derived types (`grid_t`, `SolverConfig_t` is the outlier — pick one and stop). Files are named after the module they contain, which `fpm` requires and hand-written makefiles should too.
+- Literal kinds are suffixes: `1.0_real64`, `0_int32`, `100_int64`. A bare `1.0` is default `real`, which is 4 bytes on every compiler you will meet and is the language's most expensive silent assumption.
+- `intent(in|out|inout)` on every dummy, and `result(...)` on any function whose name would otherwise shadow a local.
+- Units go in the variable name — `temp_k`, `dt_s`, `mass_kg`, `count` — because the language cannot express them and the reviewer cannot guess them.
+- No `common`, `equivalence`, `entry`, `goto`, arithmetic `if`, `pause`, or `data` in new code. They are legal, they are in every codebase from 1985, and none of them can be checked by the compiler.
+- `error stop` only in a `program`. A library routine returns a status argument; killing the host program from inside a solver is how a batch job loses six hours of work.
+- Prefer `write(*, '(a,f10.4)')` over list-directed `print *` for anything that is logged or parsed. List-directed output changes with the compiler's default width.
+- Document with `!>` doxygen comments above each public procedure; FORD turns them into a site, and a numerical routine with no stated units and no stated tolerance is a routine nobody can validate.
+
 ## Review checklist
 
 1. `implicit none` present in every program unit, every dummy argument has `intent`, and all procedures live in modules (no new `external`, `common`, `equivalence` or `entry`).
-3. Numeric kinds come from `iso_fortran_env` or one shared kinds module — no `real*8`, no bare `real` in a numerical kernel.
-4. Loop nests iterate the first array index innermost.
-5. Every `open`, `read`, `write`, `allocate` and `deallocate` checks `iostat=`/`stat=` and handles the failure.
-6. No local variable initialised in its declaration unless `save` semantics are intended and documented.
-7. Arrays are assumed-shape (`a(:)`), and sizes are derived from the array rather than passed separately.
-8. Development build with `-fcheck=all -ffpe-trap=... -finit-real=snan` passes, and CI runs it.
-9. No array temporary in a hot loop (`-Warray-temporaries` clean), and `allocatable` used in place of `pointer` where possible.
-10. Any OpenMP loop has `private`/`reduction` on every per-iteration variable, and the absence of cross-iteration dependencies is stated, not assumed.
-11. Real comparisons use a tolerance; no `-ffast-math` on a path whose results are validated.
-12. Every BLAS/LAPACK call has an explicit interface and its `info` checked, and a known case is compared against an independent reference (NumPy, analytic solution, previous version) with the delta recorded.
-14. The build states the compiler and the standard it targets (`gfortran 13 -std=f2018`), because "Fortran" alone names no language.
+2. Numeric kinds come from `iso_fortran_env` or one shared kinds module — no `real*8`, no bare `real` in a numerical kernel.
+3. Loop nests iterate the first array index innermost.
+4. Every `open`, `read`, `write`, `allocate` and `deallocate` checks `iostat=`/`stat=` and handles the failure.
+5. No local variable initialised in its declaration unless `save` semantics are intended and documented.
+6. Arrays are assumed-shape (`a(:)`), and sizes are derived from the array rather than passed separately.
+7. Development build with `-fcheck=all -ffpe-trap=... -finit-real=snan` passes, and CI runs it.
+8. No array temporary in a hot loop (`-Warray-temporaries` clean), and `allocatable` used in place of `pointer` where possible.
+9. Any OpenMP loop has `private`/`reduction` on every per-iteration variable, and the absence of cross-iteration dependencies is stated, not assumed.
+10. Real comparisons use a tolerance; no `-ffast-math` on a path whose results are validated.
+11. Every BLAS/LAPACK call has an explicit interface and its `info` checked, and a known case is compared against an independent reference (NumPy, analytic solution, previous version) with the delta recorded.
+12. The build states the compiler and the standard it targets (`gfortran 13 -std=f2018`), because "Fortran" alone names no language.
 
 ## Primary sources and version checks
+
+Record the compiler, not just the standard. `gfortran --version`, `ifx --version` and the `compiler_version()` call above are the only way to know what a given build will accept, and the gfortran manual's per-standard status list is the honest answer to "is this feature available" — more honest than any summary table, including the one in this file. J3 and WG5 publish the standards documents and the interpretation requests that clarify them, which is what you need when a compiler and your reading of the standard disagree. For the numerical libraries, the Netlib reference pages name every argument and every `info` code, and they are more reliable than a wrapper's documentation.
 
 - [Fortran-lang learn pages](https://fortran-lang.org/learn/)
 - [Fortran-lang standard library (stdlib)](https://stdlib.fortran-lang.org/)

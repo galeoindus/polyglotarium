@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>R</span></nav>
   <h1>R</h1>
-  <p class="muted" style="font-size:14px">17 sections · <code>references/languages/r.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/r.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">21 sections · <code>references/languages/r.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/r.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm, functional-first and vectorised; dynamically typed with no scalar types (a &quot;number&quot; is a length-1 double vector); OO through S3, S4, R6 and the newer S7</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>GNU R, a C and Fortran interpreter with a bytecode compiler and a JIT (<code>compiler::enableJIT</code>, level 3 on by default); no separate VM process, no standalone binary output</p></strong></div><div class="poster-cell"><span>Current release</span><strong><p>R 4.6 is the current series (one feature release each April, patch releases roughly quarterly) — check CRAN&#x27;s front page for the exact version and its release notes</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p><code>R CMD build</code> / <code>R CMD INSTALL</code>, driven by <code>devtools</code>; dependencies pinned by <code>renv</code> (or <code>pak</code> for install speed)</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>testthat</code> (3rd edition), run by <code>devtools::test()</code> or <code>testthat::test_local()</code>; <code>R CMD check</code> runs the suite, examples and vignettes</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>lintr</code> (style and correctness lints); <code>R CMD check</code> for the things lintr cannot see</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>styler</code> (<code>style_pkg()</code>, <code>style_file()</code>), with the tidyverse style guide as the default</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p><code>browser()</code>, <code>debug()</code>/<code>debugonce()</code>, <code>traceback()</code>, <code>options(error = recover)</code>; <code>R -d gdb</code> when the crash is in C</p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p><code>profvis</code> over <code>Rprof()</code>, <code>bench::mark()</code> for micro-benchmarks with allocation counts, <code>lobstr::obj_size()</code> for memory</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Feature release each April; patch releases (<code>4.6.1</code>, <code>4.6.2</code>) through the year for bugs; CRAN mirrors carry binaries for Windows and macOS within days</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Statistics and clinical reporting, Bioconductor bioinformatics, econometrics and actuarial work, Quarto and R Markdown reporting, Shiny dashboards, and the analysis layer of data pipelines</p></strong></div><div class="poster-cell"><span>Documentation</span><strong><p>CRAN manuals (<code>R-exts</code>, <code>R-ints</code>, <code>R-lang</code>), <code>?topic</code> and <code>help()</code> locally, <code>vignette()</code>, and pkgdown sites for packages</p></strong></div><div class="poster-cell"><span>Concurrency</span><strong><p>Single-threaded interpreter; process-level parallelism via <code>parallel</code> (<code>mclapply</code> on Unix, PSOCK clusters everywhere) or <code>future</code>/<code>furrr</code>; BLAS and <code>data.table</code> thread internally</p></strong></div><div class="poster-cell"><span>Interop</span><strong><p><code>.C</code>/<code>.Call</code> and <code>Rcpp</code>/<code>cpp11</code> for C and C++, <code>extendr</code> for Rust, <code>DBI</code> for databases, <code>reticulate</code> to call Python</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Multi-paradigm, functional-first and vectorised; dynamically typed with no scalar types (a &quot;number&quot; is a length-1 double vector); OO through S3, S4, R6 and the newer S7</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>GNU R, a C and Fortran interpreter with a bytecode compiler and a JIT (<code>compiler::enableJIT</code>, level 3 on by default); no separate VM process, no standalone binary output</strong></div><div class="poster-cell"><span>Current release</span><strong>R 4.6 is the current series (one feature release each April, patch releases roughly quarterly) — check CRAN&#x27;s front page for the exact version and its release notes</strong></div><div class="poster-cell"><span>Package and build tool</span><strong><code>R CMD build</code> / <code>R CMD INSTALL</code>, driven by <code>devtools</code>; dependencies pinned by <code>renv</code> (or <code>pak</code> for install speed)</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>testthat</code> (3rd edition), run by <code>devtools::test()</code> or <code>testthat::test_local()</code>; <code>R CMD check</code> runs the suite, examples and vignettes</strong></div><div class="poster-cell"><span>Linter</span><strong><code>lintr</code> (style and correctness lints); <code>R CMD check</code> for the things lintr cannot see</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>styler</code> (<code>style_pkg()</code>, <code>style_file()</code>), with the tidyverse style guide as the default</strong></div><div class="poster-cell"><span>Debugger</span><strong><code>browser()</code>, <code>debug()</code>/<code>debugonce()</code>, <code>traceback()</code>, <code>options(error = recover)</code>; <code>R -d gdb</code> when the crash is in C</strong></div><div class="poster-cell"><span>Profiler</span><strong><code>profvis</code> over <code>Rprof()</code>, <code>bench::mark()</code> for micro-benchmarks with allocation counts, <code>lobstr::obj_size()</code> for memory</strong></div><div class="poster-cell"><span>Release cadence</span><strong>Feature release each April; patch releases (<code>4.6.1</code>, <code>4.6.2</code>) through the year for bugs; CRAN mirrors carry binaries for Windows and macOS within days</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Statistics and clinical reporting, Bioconductor bioinformatics, econometrics and actuarial work, Quarto and R Markdown reporting, Shiny dashboards, and the analysis layer of data pipelines</strong></div><div class="poster-cell"><span>Documentation</span><strong>CRAN manuals (<code>R-exts</code>, <code>R-ints</code>, <code>R-lang</code>), <code>?topic</code> and <code>help()</code> locally, <code>vignette()</code>, and pkgdown sites for packages</strong></div><div class="poster-cell"><span>Concurrency</span><strong>Single-threaded interpreter; process-level parallelism via <code>parallel</code> (<code>mclapply</code> on Unix, PSOCK clusters everywhere) or <code>future</code>/<code>furrr</code>; BLAS and <code>data.table</code> thread internally</strong></div><div class="poster-cell"><span>Interop</span><strong><code>.C</code>/<code>.Call</code> and <code>Rcpp</code>/<code>cpp11</code> for C and C++, <code>extendr</code> for Rust, <code>DBI</code> for databases, <code>reticulate</code> to call Python</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Every value is a vector, and every operation is a function call, so <code>1 + 1</code> dispatches a method (<code>+.double</code>) and <code>[</code> is a generic. There are no scalars: <code>x &lt;- 1</code> creates a length-1 double vector, and <code>length(x)</code> is <code>1</code>, not an error.</p>
@@ -320,9 +320,154 @@ R CMD check --as-cran mypkg_0.1.0.tar.gz
 Rscript -e &#x27;devtools::check_win_devel()&#x27;   # Windows, on CRAN&#x27;s builder</code></pre>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>No <code>1:length(x)</code>, no <code>1:nrow(x)</code> — <code>seq_along</code> / <code>seq_len</code> only.</li><li>Every <code>NA</code> is handled explicitly; no <code>==</code> comparison against <code>NA</code>; no <code>if (x)</code> where <code>x</code> could be length 0 or &gt; 1.</li><li><code>vapply</code> or a typed <code>map_*</code> wherever <code>sapply</code> was tempting.</li><li>Factors are converted deliberately, and <code>as.numeric</code> is never applied to a factor without going through <code>as.character</code>.</li><li>No <code>setwd()</code>, no <code>attach()</code>, no <code>&lt;&lt;-</code> outside a closure; paths go through <code>here::here()</code>.</li><li>Every stochastic call is preceded by an explicit <code>set.seed()</code> with <code>RNGkind</code> pinned, and any comparison of doubles uses a tolerance.</li><li>No object growth in a loop: preallocation, or a single <code>rbindlist</code> at the end.</li><li><code>str()</code>-level assumptions hold: functions check <code>length</code>/<code>class</code>/<code>dim</code> of their inputs, or use <code>stopifnot()</code>.</li><li>Tests cover empty input, all-<code>NA</code> input and single-row input.</li><li><code>renv.lock</code> is committed and current (<code>renv::status()</code> clean); no <code>install.packages()</code> in package code.</li><li><code>lintr::lint_package()</code> and <code>styler::style_pkg()</code> are clean, and <code>R CMD check --as-cran</code> has no <code>WARNING</code> or <code>NOTE</code> you have not read.</li><li>No <code>eval(parse())</code>, no <code>paste()</code>-built shell command or SQL, and no secret in a tracked file.</li></ol>
+<h2 id="object-systems-s3-s4-r6-s7">Object systems: S3, S4, R6, S7</h2>
+<p>Four systems coexist and each is the right answer somewhere. Knowing which one a package uses tells you how to extend it and what will break when you do.</p>
+<p><strong>S3</strong> is dispatch on the <code>class</code> attribute, nothing more. <code>print(x)</code> looks for <code>print.foo</code> where <code>foo</code> is <code>class(x)[[1]]</code> (or the second element for a <code>c(&quot;foo&quot;, &quot;bar&quot;)</code> class vector), falls back to <code>print.default</code> if it finds nothing, and <code>NextMethod()</code> continues down the chain. There is no formal definition: the class is a string attribute and an object can claim any class it likes, which is why <code>structure(list(a = 1), class = &quot;myclass&quot;)</code> is a complete S3 object.</p>
+<pre><code>new_paise &lt;- function(x = double()) {
+  stopifnot(is.double(x), !anyNA(x))
+  structure(x, class = c(&quot;paise&quot;, &quot;numeric&quot;))
+}
+
+format.paise &lt;- function(x, ...) paste0(&quot;INR &quot;, format(unclass(x) / 100, nsmall = 2))
+print.paise   &lt;- function(x, ...) { print(format(x), quote = FALSE); invisible(x) }</code></pre>
+<p>Register the methods in <code>NAMESPACE</code> with <code>S3method(print, paise)</code> — roxygen&#x27;s <code>@export</code> on <code>print.paise</code> does that for you. A method defined but not registered works when the package is attached and fails when it is only loaded, which is exactly the failure mode that never reproduces on your machine.</p>
+<p><strong>S4</strong> adds formal classes, typed slots, multiple dispatch and validity checking. It is verbose and it is what Bioconductor is built on, so if you are extending a Bioconductor class you write S4.</p>
+<pre><code>setClass(&quot;Inventory&quot;,
+  slots = c(items = &quot;data.frame&quot;, label = &quot;character&quot;),
+  prototype = list(items = data.frame(), label = &quot;unnamed&quot;),
+  validity = function(object) {
+    if (nrow(object@items) &amp;&amp; !all(c(&quot;sku&quot;, &quot;on_hand&quot;) %in% names(object@items)))
+      return(&quot;items must have sku and on_hand columns&quot;)
+    TRUE
+  })
+
+setGeneric(&quot;shortfall&quot;, function(object) standardGeneric(&quot;shortfall&quot;))
+setMethod(&quot;shortfall&quot;, &quot;Inventory&quot;, function(object) {
+  pmax(0, object@items$reorder_point - object@items$on_hand)
+})</code></pre>
+<p>Access slots with <code>@</code> (or <code>slot()</code>), never <code>attr()</code>. <code>validity</code> runs on <code>new()</code> and on <code>validObject()</code>, not on every slot assignment, so a mutated slot can leave an invalid object — that is the sharp edge of S4 relative to R6.</p>
+<p><strong>R6</strong> is an environment with a class attribute and methods, so it has reference semantics: <code>b &lt;- a</code> shares the same object and <code>b$set(1)</code> is visible through <code>a</code>. That is the right choice for a stateful client, a connection pool, a cache, or anything you would write as a class in Python.</p>
+<pre><code>Counter &lt;- R6::R6Class(&quot;Counter&quot;,
+  public = list(
+    initialize = function(start = 0L) { private$n &lt;- as.integer(start); invisible(self) },
+    bump = function(by = 1L) { private$n &lt;- private$n + by; invisible(self) },
+    value = function() private$n
+  ),
+  private = list(n = 0L)
+)
+
+c1 &lt;- Counter$new(10L); c2 &lt;- c1; c2$bump()
+c1$value()   # 11 — same object, not a copy</code></pre>
+<p><code>clone(deep = FALSE)</code> is the shallow copy and is what you want most of the time; <code>deep = TRUE</code> copies the fields recursively and is a different operation from what <code>copy-on-modify</code> does to a list. R6 objects are not serialisable in a useful way and do not survive <code>saveRDS()</code>/<code>readRDS()</code> with their methods intact unless you re-create them, which matters for anything cached.</p>
+<p><strong>S7</strong> is the newer formal system (the S7 package, 0.2.x since 2025; check the current release for what has stabilised) and it is designed to be S3-compatible with formal properties. <code>new_class()</code> declares properties with types and a validator, <code>new_generic()</code> plus <code>method()</code> declares dispatch, and <code>@</code> reads properties. Its appeal is that an S7 class still has a <code>class</code> attribute S3 code can dispatch on, so adoption is incremental rather than a rewrite. It is not yet the default choice for new packages that must run on older R.</p>
+<p>For vector classes — the case where you want <code>length</code>, <code>[</code>, <code>c()</code> and arithmetic to behave — the tool is <strong>vctrs</strong>, not S3 by hand. <code>new_vctr()</code>, <code>vec_ptype2()</code> and <code>vec_cast()</code> give you size and type stability, and <code>[</code> and <code>c()</code> then work because vctrs implements them for you.</p>
+<pre><code>new_paise &lt;- function(x = double()) vctrs::new_vctr(x, class = &quot;vctrs_paise&quot;)
+vec_ptype2.vctrs_paise.vctrs_paise &lt;- function(x, y, ...) new_paise()
+vec_cast.double.vctrs_paise &lt;- function(x, to, ...) vctrs::vec_data(x)
+format.vctrs_paise &lt;- function(x, ...) paste0(&quot;INR &quot;, format(vctrs::vec_data(x) / 100, nsmall = 2))</code></pre>
+<p>The rule that keeps a codebase readable: one object system per package, stated in the README. Mixing S4 and R6 in the same class hierarchy produces objects where <code>identical()</code> is false for equal values and <code>str()</code> tells you nothing useful.</p>
+<h2 id="modelling-and-statistics-workflow">Modelling and statistics workflow</h2>
+<p>The formula interface is the spine: <code>y ~ x1 + x2</code>, <code>y ~ .</code> for everything else, <code>y ~ x1 * x2</code> for main effects plus interaction, <code>y ~ x1:x2</code> for the interaction alone, <code>y ~ poly(x, 2)</code> for a quadratic, <code>y ~ s(x)</code> in <code>mgcv</code> for a smooth. <code>I()</code> escapes arithmetic inside a formula: <code>y ~ I(x^2)</code> is a squared term, <code>y ~ x^2</code> is not.</p>
+<pre><code>fit &lt;- lm(value_paise ~ shortfall + factor(region), data = items)
+summary(fit)                    # coefficients, standard errors, R-squared
+confint(fit)                    # 95% intervals, the part people forget to report
+broom::tidy(fit)                # one row per coefficient: term, estimate, std.error, p.value
+broom::glance(fit)              # one row per model: r.squared, adj.r.squared, AIC, nobs
+broom::augment(fit)             # the input rows plus .fitted, .resid, .hat, .cooksd</code></pre>
+<p><code>broom::tidy()</code> is what makes model output testable: a data frame you can <code>expect_equal()</code> against, filter, and join. The base alternative is <code>coef(summary(fit))</code>, a matrix whose column names differ between model classes.</p>
+<p>Missing values in a model are handled by <code>na.action</code>, whose default <code>na.omit</code> silently drops whole rows — a model fitted on 800 of 1000 rows because one predictor had 200 <code>NA</code>s is a result nobody can reproduce. Check it explicitly:</p>
+<pre><code>nrow(model.frame(fit))     # rows the model actually used
+sum(!stats::complete.cases(items))   # rows that were dropped</code></pre>
+<p><code>contrasts()</code> decides how factors enter: treatment contrasts by default, so the first level is the intercept and every coefficient is a difference from it. Relevel deliberately with <code>relevel(f, ref = &quot;control&quot;)</code> or <code>forcats::fct_relevel()</code>, and set the option once per session rather than per call: <code>options(contrasts = c(&quot;contr.sum&quot;, &quot;contr.poly&quot;))</code> for sum-to-zero coding, which is what you want for an ANOVA-style interpretation.</p>
+<p>The tidymodels route formalises the same work into three objects, and it is worth it the moment you have more than one model to compare:</p>
+<pre><code>library(tidymodels)
+set.seed(2026)
+split &lt;- initial_split(items, prop = 0.8, strata = region)
+
+rec &lt;- recipe(value_paise ~ shortfall + region, data = training(split)) |&gt;
+  step_log(value_paise, offset = 1) |&gt;
+  step_normalize(all_numeric_predictors()) |&gt;
+  step_zv(all_predictors())            # drop zero-variance columns, which break lm()
+
+mod &lt;- linear_reg() |&gt; set_engine(&quot;lm&quot;)
+
+wf &lt;- workflow() |&gt; add_recipe(rec) |&gt; add_model(mod)
+res &lt;- fit_resamples(wf, bootstraps(training(split), 25), control = control_resamples(save_pred = TRUE))
+collect_metrics(res)                   # rmse, rsq with the resample spread
+final &lt;- last_fit(wf, split)           # fit on train, score once on test</code></pre>
+<p>Two rules that prevent most modelling defects. First, every preprocessing step that learns a parameter (centring, scaling, imputation, PCA) must live in the recipe, not in the data frame before the split — otherwise the test set leaks into the training transform and the reported metric is optimistic. Second, record the seed and the resampling scheme next to the number; a metric without its split cannot be reproduced.</p>
+<p>Diagnostics are not optional and are cheap: <code>plot(fit)</code> gives residuals versus fitted, a normal QQ plot, scale-location and leverage; <code>car::vif(fit)</code> flags collinearity above about 5; <code>performance::check_model(fit)</code> puts the set on one page. For mixed models, <code>lme4::lmer(y ~ x + (1 | group))</code> and <code>performance::icc()</code> answer &quot;how much of the variance is between groups&quot;, which is usually the actual question.</p>
+<h2 id="shiny-quarto-and-pipeline-tooling">Shiny, Quarto and pipeline tooling</h2>
+<p>Three delivery surfaces, three different failure modes.</p>
+<p><strong>Shiny</strong> is a reactive graph: an input changes, every expression that reads it invalidates, and the outputs recompute. The whole discipline is about not recomputing what did not change.</p>
+<pre><code>library(shiny)
+
+modReportUI &lt;- function(id) {
+  ns &lt;- NS(id)
+  tagList(selectInput(ns(&quot;region&quot;), &quot;Region&quot;, choices = NULL), tableOutput(ns(&quot;tbl&quot;)))
+}
+
+modReportServer &lt;- function(id, items) {
+  moduleServer(id, function(input, output, session) {
+    updateSelectInput(session, &quot;region&quot;, choices = sort(unique(items$region)))
+
+    filtered &lt;- reactive({
+      req(input$region)                       # stops the graph when input is NULL
+      items[items$region == input$region, , drop = FALSE]
+    })
+
+    output$tbl &lt;- renderTable(head(filtered(), 20))
+  })
+}</code></pre>
+<p><code>req()</code> is the single most valuable function in Shiny: without it, an expression runs on the first flush with a <code>NULL</code> input and produces an error the user sees before they have clicked anything. <code>isolate()</code> breaks a dependency you do not want; <code>bindCache()</code> memoises an output against its inputs and is the first performance move for a slow plot; <code>debounce()</code> on a text input stops a query per keystroke. Modules (<code>moduleServer</code>) are how an app past a few hundred lines stays debuggable — the <code>id</code> namespacing is not optional, and forgetting <code>ns()</code> is the commonest Shiny bug. <code>shinytest2</code> records and replays a session, which is the only practical regression test for a reactive graph.</p>
+<p><strong>Quarto</strong> is the reporting surface. <code>_quarto.yml</code> names the project type and outputs; <code>quarto render</code> builds; <code>quarto preview</code> watches. Set <code>freeze: auto</code> so a document whose inputs have not changed is not re-executed — on a 40-minute report this is the difference between a usable and an unusable loop. Parameterise rather than copy: <code>params:</code> in the YAML plus <code>quarto render report.qmd -P region:west</code>, read inside as <code>params$region</code>. <code>quarto check</code> validates the installation before you blame the document.</p>
+<p><strong>Pipelines</strong> are <code>{targets}</code>, and it earns the dependency the first time an analysis takes an hour. <code>_targets.R</code> declares targets and their dependencies; <code>tar_make()</code> builds only what is stale, keyed on the code and the upstream objects rather than on timestamps.</p>
+<pre><code>library(targets)
+list(
+  tar_target(raw, readr::read_csv(&quot;data/raw/inventory.csv&quot;, col_types = readr::cols())),
+  tar_target(clean, clean_inventory(raw)),
+  tar_target(report, reorder_report(clean), format = &quot;qs&quot;),
+  tar_target(write, readr::write_csv(report, &quot;output/reorder.csv&quot;), format = &quot;file&quot;)
+)</code></pre>
+<p><code>tar_read(report)</code> pulls a result without rebuilding; <code>tar_invalidate(report)</code> forces the next run to redo it; <code>tar_visnetwork()</code> shows the graph and what is out of date. The <code>format = &quot;file&quot;</code> target is the one that makes a written artefact a first-class dependency, so a downstream step re-runs when the file changes. <code>tar_make()</code> in CI on a cold cache is the reproducibility claim made concrete.</p>
+<p>For an HTTP endpoint over the same functions, <code>plumber</code> is a few annotations on an existing <code>R/</code> file:</p>
+<pre><code>#* Return the shortfall report for a region
+#* @param region:character
+#* @get /report
+function(region = &quot;west&quot;) {
+  reorder_report(read_inventory(here::here(&quot;data/raw/inventory.csv&quot;)))
+}
+# plumber::pr(&quot;plumber.R&quot;) |&gt; plumber::pr_run(port = 8000)</code></pre>
+<p>Plumber runs single-threaded per process by default, so concurrency comes from processes behind a proxy, and every handler must be safe to run in a fresh R session with no state carried over.</p>
+<h2 id="r-in-production-containers-apis-and-ci">R in production: containers, APIs and CI</h2>
+<p>An R deployment is an R version, a package library, and the system libraries those packages link against. Pin all three or the image is not reproducible.</p>
+<pre><code>FROM rocker/r-ver:4.6.0
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+      libcurl4-openssl-dev libssl-dev libxml2-dev libpq-dev \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY renv.lock renv.lock
+COPY renv/activate.R renv/activate.R
+RUN Rscript -e &#x27;renv::restore(repos = c(PPM = &quot;https://packagemanager.posit.co/cran/2026-11-01&quot;), prompt = FALSE)&#x27;
+COPY . .
+CMD [&quot;Rscript&quot;, &quot;scripts/run.R&quot;]</code></pre>
+<p><code>rocker/r-ver</code> is a bare R on Debian; <code>rocker/rstudio</code> adds the IDE, which you do not want in production. The dated Posit Package Manager URL is what makes the build deterministic: it serves the CRAN state as of that date, with Linux binaries, so <code>renv::restore()</code> installs instead of compiling. Building from source on every deploy is the usual reason an R image takes twenty minutes.</p>
+<p>Sizing: R is single-threaded, so one container is one core for R code, plus whatever BLAS threads you allow. Set <code>OMP_NUM_THREADS=1</code> and <code>R_MAX_VSIZE</code> deliberately; a container with a 2 GB limit and a default BLAS thread count will be OOM-killed during a matrix operation and the log will say nothing. <code>parallelly::availableCores()</code> respects cgroup limits on recent versions, but check it rather than trusting it.</p>
+<p>CI, with the actions the R community maintains:</p>
+<pre><code># .github/workflows/check.yml
+- uses: r-lib/actions/setup-r@v2
+  with: { r-version: &#x27;release&#x27;, use-public-rspm: true }
+- uses: r-lib/actions/setup-r-dependencies@v2
+  with: { extra-packages: any::rcmdcheck }
+- uses: r-lib/actions/check-r-package@v2
+  with: { args: &#x27;c(&quot;--no-manual&quot;, &quot;--as-cran&quot;)&#x27;, error-on: &#x27;&quot;warning&quot;&#x27; }</code></pre>
+<p><code>error-on: &#x27;&quot;warning&quot;&#x27;</code> is the line that matters: CRAN will reject a package with a <code>WARNING</code>, so failing the build on one locally is the only way to find out before submission. Run the matrix on <code>release</code>, <code>oldrel-1</code> and <code>devel</code> at minimum; a package that only checks on <code>release</code> will break on the next April release and you will hear about it from a user.</p>
+<p>Logging in a batch job: <code>logger::log_info()</code> and <code>logger::log_layout()</code> write timestamped lines to stderr with a level threshold from an environment variable, which is what a log aggregator expects. <code>message()</code> alone has no level and no timestamp. For anything long-running, write a heartbeat line per iteration and a <code>sessionInfo()</code> at start and end — the post-mortem is always &quot;which version was that, and where did it stop&quot;.</p>
+<p>Health and shutdown: a plumber or Shiny process should expose a <code>/health</code> route that touches nothing but memory, and handle <code>SIGTERM</code> by finishing the current request and exiting — <code>parallel::mcparallel</code> children are killed with the parent, so an in-flight <code>mclapply</code> dies mid-write unless the write is atomic (<code>write_csv</code> to a temp path plus <code>file.rename</code>).</p>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
+<p>The release statements, version-specific behaviour and package-tooling claims above were checked against the official sources below on 2026-12-22. CRAN&#x27;s repository policy, not this file, is the normative document for what a package may do, and <code>R CMD check --as-cran</code> is the executable form of that policy. Before relying on a version-sensitive function, argument default, RNG behaviour or check note, confirm the R version in use (<code>R --version</code>, <code>sessionInfo()</code>) and the package versions in <code>renv.lock</code>, then record both in the artefact the result ships with. When a manual moves, follow the current link from the CRAN manuals index rather than trusting a cached copy of a section number. Two entries are normative: the repository policy governs submission, and <code>Writing R Extensions</code> governs what a package may put where, so cite the section when a check note is disputed.</p>
 <ul><li><a href="https://cran.r-project.org/manuals.html">R manuals (R-lang, R-exts, R-ints, R-data)</a></li><li><a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">Writing R Extensions</a></li><li><a href="https://cran.r-project.org/doc/manuals/r-release/R-ints.html">R Internals</a></li><li><a href="https://cran.r-project.org/web/packages/policies.html">CRAN repository policy</a></li><li><a href="https://cran.r-project.org/bin/windows/base/rw-FAQ.html">R for Windows FAQ</a></li><li><a href="https://www.r-project.org/">The R Project for Statistical Computing</a></li><li><a href="https://blog.r-project.org/">R Project developer blog (release announcements)</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#base-r-the-tidyverse-and-data-table">Base R, the tidyverse and data.table</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#reproducibility">Reproducibility</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#base-r-the-tidyverse-and-data-table">Base R, the tidyverse and data.table</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#performance">Performance</a><a href="#reproducibility">Reproducibility</a><a href="#security">Security</a><a href="#testing-and-ci">Testing and CI</a><a href="#review-checklist">Review checklist</a><a href="#object-systems-s3-s4-r6-s7">Object systems: S3, S4, R6, S7</a><a href="#modelling-and-statistics-workflow">Modelling and statistics workflow</a><a href="#shiny-quarto-and-pipeline-tooling">Shiny, Quarto and pipeline tooling</a><a href="#r-in-production-containers-apis-and-ci">R in production: containers, APIs and CI</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="python.html">← Python</a><a class="next" href="ruby.html">Ruby →</a></nav></section>
 </main>

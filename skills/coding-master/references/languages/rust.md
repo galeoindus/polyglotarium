@@ -442,6 +442,7 @@ The three tells: (1) `does not live long enough` reported at a temporary is almo
 | `E0433: failed to resolve: use of undeclared crate or module` | Missing `use`, or the dependency is not in `Cargo.toml` | `cargo add <crate>`, then `use crate::...` |
 | `E0004: non-exhaustive patterns` | A `match` misses a variant, often one just added | Add the arm; `_ =>` only for genuinely irrelevant cases |
 | `E0599: no method named ... found` | Missing trait import, or the type is not what you think | `use TraitName;`, and pin the type with `let _: () = x;` |
+| `E0716: temporary value dropped while borrowed` | A temporary created in an expression is destroyed at the end of the statement while a reference to it survives | Bind it with `let tmp = ...;` before the borrow, or return the owned value |
 | `failed to select a version for ...` | Two deps want incompatible versions of a third | `cargo tree -d`, then `cargo update -p x --precise`, or a `[patch]` |
 
 ## Performance
@@ -489,6 +490,222 @@ Add in proportion to how much `unsafe` you own: `cargo +nightly miri test`, `car
 - **Path traversal.** `root.join(user_supplied)` with an absolute or `..` component escapes the root, and `canonicalize` alone still follows symlinks out. Fix: reject components that are not `Component::Normal`, then canonicalize and check the result starts with the canonical root.
 - **Config trusted blindly.** A missing secret becomes `unwrap_or_default()` — an empty key that silently disables auth. Fix: fail fast at startup with a typed config error; never default a credential.
 - **Timing-unsafe secret comparison.** `==` on tokens short-circuits at the first differing byte. Fix: `subtle::ConstantTimeEq` for tokens, MACs and hashes.
+
+## Concurrency in practice
+
+`std::thread` gives one OS thread per `spawn`, each with its own stack and a join handle. They are cheap by process standards (tens of microseconds to start, a few MB of virtual address space) and expensive by async standards, so the split is: threads for CPU-bound work and for the handful of blocking jobs a service genuinely has; tasks for I/O fan-out. Mixing the two without knowing which one you are in is where most incidents start.
+
+**A worker pool with `std::thread`, done correctly.** Note the three things that are usually wrong in hand-rolled versions: the sender clones are dropped before collecting, so the receiver loop terminates; `join` is called so a panicking worker is not silently lost; and the work is split by `chunks` so no lock is needed on the job list.
+
+```rust
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let jobs: Vec<u64> = (1..=100).collect();
+    let (tx, rx) = mpsc::channel::<u64>();
+
+    let mut handles = Vec::new();
+    for part in jobs.chunks(25) {
+        let part = part.to_vec();
+        let tx = tx.clone();
+        handles.push(thread::spawn(move || {
+            for j in part {
+                tx.send(j * j).expect("collector gone");
+            }
+        }));
+    }
+    drop(tx);                       // without this, `rx.iter()` never ends
+
+    let total: u64 = rx.iter().sum();   // collect while workers run
+    for h in handles {
+        h.join().expect("worker panicked");   // propagate, do not swallow
+    }
+    assert_eq!(total, (1..=100u64).map(|n| n * n).sum());
+    println!("{total}");
+}
+```
+
+`mpsc::sync_channel(64)` instead of `channel()` gives backpressure: `send` blocks when the buffer is full, which is what you want when the producer can outrun the consumer. An unbounded `channel()` on a producer that is faster than its consumer is a memory leak with extra steps.
+
+**Scoped threads remove most `Arc` from this kind of code.** `std::thread::scope` (1.63) lets a spawned thread borrow the parent's stack, so a `&Vec<T>` can be shared without reference counting, and the scope will not return until every thread inside it has finished.
+
+```rust
+fn main() {
+    let data = vec![3, 1, 4, 1, 5, 9, 2, 6];
+    let (lo, hi) = data.split_at(4);          // disjoint &[i32] slices
+    let (a, b) = std::thread::scope(|s| {
+        let h1 = s.spawn(|| lo.iter().sum::<i32>());
+        let h2 = s.spawn(|| hi.iter().sum::<i32>());
+        (h1.join().unwrap(), h2.join().unwrap())
+    });
+    assert_eq!(a + b, data.iter().sum::<i32>());
+}
+```
+
+**Shared mutable state.** `Mutex<T>` on its own is fine; the mistakes are holding the guard too long and taking two locks in an order that differs between code paths. `parking_lot::Mutex` is faster, does not poison, and has no `Result` to unwrap, which is why it shows up in services. `RwLock` helps only when reads vastly outnumber writes and the read section is long enough to pay for the bookkeeping.
+
+`std::sync::Mutex::lock` returns `Result<MutexGuard, PoisonError>`: a panic while the guard was held poisons the mutex and every later `lock()` returns `Err`. That is a feature — the data may be half-updated — but in practice most services call `.unwrap()` and die at the first poisoned lock, which is worse than recovering. Decide explicitly: either `unwrap_or_else(PoisonError::into_inner)` and accept the data, or treat poisoning as fatal.
+
+For a value initialised once, `OnceLock<T>` (1.70) or `LazyLock<T>` (1.80) replaces the `lazy_static!` crate:
+
+```rust
+use std::sync::LazyLock;
+
+static CONFIG: LazyLock<Config> = LazyLock::new(|| Config::from_env().expect("config"));
+```
+
+**Atomics.** `AtomicUsize::fetch_add(1, Ordering::Relaxed)` is correct for a counter you only read for metrics; use `Acquire`/`Release` when the atomic is the flag that publishes other data, and `SeqCst` when you cannot state why the weaker ordering is enough. A relaxed counter that gates a `shutdown` flag is the classic wrong answer.
+
+**Async tasks.** A `tokio::spawn` task is a `Future` polled by the runtime on a fixed pool of worker threads; it can migrate between threads at every `.await`, which is why the future must be `Send`. Consequences worth memorising:
+
+- A task that blocks (file I/O, `std::sync::Mutex` contention, CPU work over a millisecond) blocks a worker thread, and the runtime does not compensate. `spawn_blocking` or `tokio::fs` is the fix.
+- Dropping a `JoinHandle` detaches the task; the task keeps running and its panic is lost. Abort it explicitly if you want cancellation.
+- Futures are cancel-safe only where the operation can be dropped mid-flight without losing data. `sleep`, `Notify::notified`, `mpsc::Receiver::recv` and `Semaphore::acquire` are cancel-safe. A partial `AsyncReadExt::read` inside `select!` is not — the bytes read before the other branch won are discarded.
+
+```rust
+use std::time::Duration;
+use tokio::time::{sleep, timeout};
+
+/// Returns whichever finishes first; the loser is dropped, i.e. cancelled.
+async fn race(a: Duration, b: Duration) -> &'static str {
+    tokio::select! {
+        _ = sleep(a) => "a",
+        _ = sleep(b) => "b",
+    }
+}
+
+async fn with_deadline(url: &str) -> Result<String, String> {
+    match timeout(Duration::from_secs(3), reqwest::get(url)).await {
+        Ok(Ok(resp)) => resp.text().await.map_err(|e| e.to_string()),
+        Ok(Err(e)) => Err(e.to_string()),
+        Err(_) => Err("deadline exceeded".into()),
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    assert_eq!(race(Duration::from_millis(10), Duration::from_millis(50)).await, "a");
+    println!("{:?}", with_deadline("https://example.com").await);
+}
+```
+
+For a set of tasks you spawn dynamically, `tokio::task::JoinSet` collects results as they finish and aborts the rest when dropped — that is structured concurrency, and it is the correct default over a `Vec<JoinHandle>` you forget to join. Graceful shutdown is `tokio_util::sync::CancellationToken`: clone it into every task, `select!` on `token.cancelled()` in each loop, and cancel the root on SIGTERM.
+
+Two operational notes. `RUST_LOG=tokio=trace` plus `tokio-console` shows per-task poll time, waker counts and busy time, which finds a starving task in minutes where a profiler shows only a hot poll loop. And `#[tokio::main]` defaults to a multi-thread runtime: `#[tokio::main(flavor = "current_thread")]` in tests makes them deterministic and catches accidental blocking by hanging instead of quietly working.
+
+## Interop and FFI
+
+Rust talks to C directly and to everything else through a C-shaped or generated boundary. The rules below are the ones that produce memory corruption when broken.
+
+**Exposing Rust to C.** `#[repr(C)]` on every struct that crosses the boundary, `extern "C"` on every function, and — in the 2024 edition — `#[unsafe(no_mangle)]` instead of `#[no_mangle]`, because attributes that change linkage are now themselves `unsafe`.
+
+```rust
+#[repr(C)]
+#[derive(Debug, Clone, Copy)]
+pub struct Point { pub x: f64, pub y: f64 }
+
+/// # Safety
+/// Both pointers must be valid for reads of one `Point` for the duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn distance(a: *const Point, b: *const Point) -> f64 {
+    let (a, b) = unsafe { (&*a, &*b) };        // the unsafe op needs its own block
+    ((a.x - b.x).powi(2) + (a.y - b.y).powi(2)).sqrt()
+}
+```
+
+Generate the header with `cbindgen --lang c --output include/lib.h` rather than writing it by hand; a hand-written header that drifts from the `#[repr(C)]` struct is a silent ABI break.
+
+**Strings across the boundary.** C wants NUL-terminated `char*`, Rust's `String` is not NUL-terminated and may contain interior NULs. `CString::new(s)?` fails on an interior NUL — that failure is real data, not a formality. On the way in, `CStr::from_ptr(p).to_string_lossy()`; never `from_utf8_unchecked` on foreign bytes.
+
+**Ownership across the boundary.** Two patterns, and only two:
+
+- Rust allocates and frees: return an opaque `Box::into_raw(Box::new(v)) as *mut c_void`, and require the caller to hand it back to a `drop` function that does `unsafe { drop(Box::from_raw(p)) }`. The caller must never free it with `free()`; the allocators differ.
+- C allocates and frees: the function borrows for the call only, and nothing is retained.
+
+**Panics must not unwind into C.** An unwind that crosses an `extern "C"` frame is not something the other language can handle. Current toolchains abort the process instead of unwinding past that boundary, but do not rely on it: wrap the body in `std::panic::catch_unwind` and return an error code, and compile the cdylib with `panic = "abort"` if the host cannot tolerate a process exit.
+
+**Consuming C.** `bindgen` generates the bindings from a header (`bindgen wrapper.h -o src/bindings.rs`); put the output in `OUT_DIR` via a `build.rs` so it is regenerated, and keep a checked-in copy only if the build must work without libclang. Link with `#[link(name = "foo")]` or `build.rs` emitting `cargo:rustc-link-lib=foo` and `cargo:rustc-link-search=native=/opt/foo/lib`.
+
+**Higher-level bridges**, each with its own cost model:
+
+| Target | Crate | Notes |
+|---|---|---|
+| Python extension | `pyo3` + `maturin` | `#[pyfunction]`, `#[pymodule]`; GIL handling is explicit in recent versions, and `Python::allow_threads` is what makes CPU work parallel |
+| Node addon | `napi-rs` | Prebuilt binaries per platform; async functions return `Promise` |
+| WebAssembly | `wasm-bindgen` | `wasm-pack build --target web`; strings copy across the boundary, so batch calls |
+| C++ | `cxx` | Generates both sides of a safe bridge; preferable to hand-written `extern "C"` for anything with `std::string` or `std::unique_ptr` |
+| Bare metal | `no_std` + `embedded-hal` | No allocator unless you bring one; `panic_handler` and `#[alloc_error_handler]` are yours to write |
+
+The cost that surprises people: every crossing copies or pins, and a Python call per element is 100× slower than a Python call per batch. Design the boundary as "one call, one buffer", not "one call, one item".
+
+## Ecosystem and libraries
+
+The crate set that covers most work, with the decision each one encodes. Check crates.io for the current version and last release date before pinning — this ecosystem moves faster than any table.
+
+| Need | Crate | Note |
+|---|---|---|
+| Serialisation | `serde`, `serde_json`, `toml`, `bincode` | Derive `Serialize`/`Deserialize`; `deny_unknown_fields` on anything from outside |
+| Async runtime | `tokio` | `rt-multi-thread` + `macros`; `smol`/`async-std` if you want something smaller |
+| HTTP client | `reqwest` | Set `.timeout()` and `.connect_timeout()` explicitly; the defaults are "forever" |
+| HTTP server | `axum`, `actix-web` | `axum` composes with `tower` middleware; both are production-grade |
+| Postgres/MySQL/SQLite | `sqlx` (async, compile-time checked queries) or `diesel` (sync, DSL) | `sqlx` needs a live database or a cached schema at compile time |
+| CLI parsing | `clap` with the `derive` feature | Gives `--help`, `--version`, validation and shell completions |
+| Logging and tracing | `tracing`, `tracing-subscriber` | Spans carry request context through async tasks; `log` alone cannot |
+| Errors | `thiserror` (libraries), `anyhow` (binaries) | Both, in the same workspace, is the normal split |
+| Data parallelism | `rayon` | Change `iter()` to `par_iter()`; measure before and after |
+| Channels | `crossbeam-channel` | MPMC, `select!`, bounded or not; `std::mpsc` is single-consumer |
+| Regex | `regex` | Linear time by construction; no backreferences or lookaround, deliberately |
+| Dates and times | `chrono`, `time`, `jiff` | All three are in use; `jiff` is the newest and timezone-aware by design |
+| IDs | `uuid` | `v4` needs the `getrandom` feature on no_std targets |
+| Ordered maps | `indexmap` | Insertion order preserved; `HashMap` iteration order is randomised per process |
+| Testing extras | `proptest`, `insta`, `assert_cmd`, `tempfile` | Property tests, snapshot tests, CLI assertions, temp dirs |
+| Benchmarks | `criterion` | Statistical, and it warms up properly |
+
+Selection rules that hold regardless of the table:
+
+- **Check the maintenance signal, not the download count.** A crate with 40 million downloads and no release in three years is a liability. Look at the last release date, the open-issue count, and whether the MSRV is stated.
+- **Read the dependency tree before adding.** `cargo tree -p <crate> --depth 2` on a "small utility" that pulls `tokio` and `openssl` into a WASM target is a common surprise. `cargo tree -d` afterwards shows whether it duplicated a version you already had.
+- **`0.x` versions may break in a patch release.** Semver allows it. Pin with `=` or accept that `cargo update` can break the build.
+- **The MSRV you advertise is a promise.** `rust-version` in `Cargo.toml` is enforced at resolve time since Cargo 1.84 — a dependency that requires a newer compiler is a hard resolution error, not a mysterious failure later.
+- **Typosquats exist.** `cargo add` resolves the exact name from crates.io; check the repository link on the crate page before the first build in a new project.
+
+## Where it hurts at scale
+
+None of this is a reason not to use Rust. It is the set of costs you accept knowingly.
+
+- **Compile times are the tax.** A medium service takes 2–10 minutes cold and 2–20 seconds incremental. The wins, in order: split the workspace so leaf crates change rarely; `cargo check` in the edit loop rather than `cargo build`; `sccache` for CI; a faster linker (`lld` or `mold` via `-C link-arg=-fuse-ld=mold`); and avoid a dependency that monomorphises heavily into your hot crate. `lto = "thin"` and `codegen-units = 1` in the release profile add minutes to every release build for single-digit percentages — turn them on when you have measured, not by default.
+- **Monomorphisation bloats binaries.** A generic function called with 200 types is 200 copies of the machine code. On embedded and WASM targets this shows up as size; the fix is to move the non-generic part into a concrete inner function and keep the generic outer one thin.
+- **The async ecosystem is not standardised.** Every library brings its own runtime assumptions; `async-std` and `tokio` do not mix, and an HTTP client built for one will not run on the other. Choosing Tokio is choosing a de facto platform.
+- **Unsafe is in your dependency tree, not only in your code.** `cargo geiger` counts it; `cargo audit` and `cargo deny` are the minimum controls, and `cargo vet` or a reviewed lockfile is what regulated environments end up at.
+- **Hiring and review cost is real.** Ownership is learnable in weeks and fluent in months; a team of two Rust engineers with no review process will produce `unwrap`-riddled code as fast as any other team produces null-pointer bugs. The review checklist in this file is the compensating control, and it has to be enforced by CI, not by goodwill.
+- **No stable ABI means no plugin ecosystem in the C sense.** Dynamically loading a Rust `dylib` built by a different compiler version is unsupported. Plugins go through C ABI, WASM, or a subprocess.
+## Style and conventions
+
+The compiler enforces correctness; conventions exist so a reader can predict where things are. These are the ones that pay for themselves.
+
+- **Naming is fixed by the language, not the team.** `snake_case` functions and modules, `UpperCamelCase` types and enum variants, `SCREAMING_SNAKE_CASE` consts and statics, `snake_case` crate names. Acronyms are one word: `HttpClient`, not `HTTPClient`.
+- **One type per file, impls beside it.** `src/order.rs` holds `Order` and its inherent `impl`; trait impls live next to the type unless the trait is the organising idea, in which case `src/repo.rs` with all `impl Repo for X` is more readable. Consistency beats either rule.
+- **`rustfmt` defaults, no argument.** Every deviation in `rustfmt.toml` is a discussion in every PR; `imports_granularity` and `group_imports` are the two worth setting, and both are unstable options needing a nightly rustfmt or `unstable_features = true`.
+- **Visibility is the API design.** `pub(crate)` is the right default for anything not meant to leave the crate; a `pub` field on a public struct is a permanent commitment. Prefer a private field plus an accessor over `pub`, and `#[non_exhaustive]` on public structs and enums you expect to grow.
+- **Doc comments are tests.** A `///` example in a fenced `rust` block runs under `cargo test --doc`, so a documentation example that no longer compiles fails the build. Use `# ` to hide setup lines from the rendered docs.
+- **State the invariant, not the mechanics.** `// SAFETY: len <= cap, and ptr was allocated by the global allocator` is useful; `// increment i` is noise. Clippy's `missing_safety_doc` lint enforces the first on public `unsafe fn`.
+- **`#[must_use]` on anything with no side effect** — builders, guards, `Result`-returning pure functions. Ignoring it becomes a warning instead of a silent bug.
+- **Errors are per-module, not per-crate.** One enum per module that can fail, converted upward with `From`, keeps the match arms local. A single 40-variant crate error is a sign the modules should have been crates.
+- **Comment the why, delete the what.** A comment that restates the code rots into a lie; a comment that records the constraint ("must run before the TLS handshake, see #412") is the only thing that survives a refactor.
+- **`#![warn(missing_docs)]` on library crates, plus `#![deny(unsafe_op_in_unsafe_fn)]`.** The second one is warn-by-default in the 2024 edition and forces every `unsafe` operation inside an `unsafe fn` into its own block with its own justification.
+
+### A debugging session, end to end
+
+The failure: a nightly batch job hangs at 03:40 and the supervisor kills it. Reproduce, then look at the process rather than the code.
+
+```bash
+cargo build                     # debug build: symbols and unoptimised locals
+./target/debug/batch --date 2026-12-20 &   # in practice: under the scheduler
+gdb -p $(pgrep -f 'batch --date') -batch -ex 'thread apply all bt'
+```
+
+Three threads are parked in `std::sync::mutex::Mutex::lock` and one is in `parking_lot`-style spin inside `OrderBook::apply`. Two lock orders, one deadlock. Confirm the identity of the locks from the backtrace frames (`book.rs:112` and `ledger.rs:88`), then fix it structurally: the ledger takes the book's lock while holding its own, and `book.rs` does the reverse. One documented global order — "always ledger before book" — plus a test that spawns two threads doing the opposing operations is the fix; `cargo nextest run --test-threads=1` will never reproduce it, so the test has to be concurrent.
 
 ## Review checklist
 

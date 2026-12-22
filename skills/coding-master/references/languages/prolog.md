@@ -107,6 +107,111 @@ true.
 
 **Tabling.** `:- table pred/N` memoises solutions and uses SLG resolution, which turns left recursion and DAG-shaped grammars into terminating evaluation. Reach for it before restructuring a recursive definition by hand.
 
+**The all-solutions predicates are not interchangeable.** `findall/3` copies every
+solution into a list and never fails (the list may be empty). `bagof/3` fails when there
+are no solutions and groups solutions by the free variables in the goal — which is why a
+`bagof` that "returns nothing" is usually a `bagof` whose free variable was bound by an
+outer goal. `setof/3` is `bagof/3` plus `sort/2`, so it deduplicates and sorts by standard
+order of terms. `^` existentially quantifies a variable so it does not become a grouping
+key: `bagof(X, Y^edge(X, Y, _), Ls)`.
+
+```prolog
+?- findall(X, member(X, [b,a,b]), L).      L = [b,a,b].
+?- setof(X, member(X, [b,a,b]), L).        L = [a,b].
+?- bagof(X, member(X, []), L).             false.
+?- findall(X, member(X, []), L).           L = [].
+```
+
+**Strings, atoms and code lists are three different things.** In SWI 7+ `"abc"` is a
+string object; `abc` is an atom; `[0'a,0'b,0'c]` is a code list. Convert explicitly and
+only at boundaries: `atom_string/2`, `string_codes/2`, `atom_codes/2`, `number_string/2`,
+`term_string/2`. `atom_length/2` counts characters, `string_length/2` likewise, but
+`length/2` on a code list counts elements and will happily generate one. An atom is
+global and never garbage collected in older versions, so never build atoms from user input
+in a loop — `atom_string/2` on a fresh string per request is an atom-table leak.
+
+**Exceptions.** `throw/1` with any term, `catch/3` to handle it, and the convention is
+`error(Formal, Context)`: `throw(error(type_error(integer, X), context(foo/2, 'expected a count')))`.
+`must_be/2` from `library(error)` throws exactly that shape for you. Never use `catch/3`
+to implement control flow — it is not backtrackable through, and a `catch` around a
+generator silently truncates the solutions you were about to enumerate.
+
+**`forall/2` is a disguised negation.** `forall(Cond, Action)` is
+`\+ (Cond, \+ Action)` — it succeeds when every solution of `Cond` satisfies `Action`, it
+never binds anything visible, and it is deterministic. That makes it right for assertions
+and wrong for generation.
+
+## Constraint logic programming
+
+`library(clpfd)` is the reason to use Prolog for scheduling, configuration and anything
+with arithmetic in the search. It replaces "generate and test" with propagation: you state
+the constraints, the solver prunes the domains, and `labeling/2` does the search only at
+the end.
+
+```prolog
+:- use_module(library(clpfd)).
+
+send_more_money([S,E,N,D,M,O,R,Y]) :-
+    Vars = [S,E,N,D,M,O,R,Y],
+    Vars ins 0..9,
+    all_different(Vars),
+    S #\= 0, M #\= 0,
+              1000*S + 100*E + 10*N + D
+    +         1000*M + 100*O + 10*R + E
+    #=       10000*M + 1000*O + 100*N + 10*E + Y,
+    labeling([], Vars).
+
+?- send_more_money(Sol).
+Sol = [9,5,6,7,1,0,8,2].
+```
+
+The operators: `#=` `#\=` `#<` `#=<` `#>`, `#>=` for arithmetic constraints; `ins` to
+narrow a domain (`X in 1..9`, `X in 1\/3\/5`); `all_different/1` and `all_distinct/1`
+(the latter propagates harder); `sum/3`, `scalar_product/4`, `element/3` for
+`List[Index] #= Value`; `min/2`/`max/2` as constraints. Reification turns a constraint into
+a 0/1 variable: `B #<==> (X #> 3)`, then `#/\`, `#\/`, `#\`, `#==>`, `#<==` combine them.
+That is how you write "if this shift is on, that person must rest".
+
+**`labeling/2` options decide whether it finishes.** `labeling([], Vars)` is leftmost,
+smallest-first and fine for small problems. `ff` (first-fail, smallest domain first) is the
+general-purpose winner; `ffc` adds a degree tie-break; `min(Expr)`/`max(Expr)` optimise
+(branch and bound, and you read the optimum from the final solution); `bisect` splits a
+domain and is what you want for large ranges; `up`/`down` pick the value order;
+`enum`/`step` control whether it tries every value or jumps.
+
+```prolog
+% n-queens: constrain first, search once
+queens(N, Qs) :-
+    length(Qs, N),
+    Qs ins 1..N,
+    safe_queens(Qs),
+    labeling([ff], Qs).
+
+safe_queens([]).
+safe_queens([Q|Qs]) :- safe_queens(Qs, Q, 1), safe_queens(Qs).
+
+safe_queens([], _, _).
+safe_queens([Q|Qs], Q0, D0) :-
+    Q0 #\= Q,
+    abs(Q0 - Q) #\= D0,
+    D1 #= D0 + 1,
+    safe_queens(Qs, Q0, D1).
+
+?- queens(8, Qs), Qs = [A|_].
+A = 1.
+```
+
+Eight queens is 92 solutions out of 16 million placements because the diagonal constraints
+prune before a single queen is placed; the same program written with `is/2` and
+`permutation/2` explores all of them.
+
+**When not to use it.** Floats are not in `clpfd`; `library(clpr)` does linear real
+arithmetic and is much weaker (no `all_different`, poor propagation on nonlinear terms). If
+the arithmetic is one-way and ground — a cost accumulator, a counter — plain `is/2` is
+faster and simpler. Reach for constraints when a variable appears on both sides of a
+comparison, when you need to enumerate or optimise, or when the natural statement of the
+problem is a set of inequalities.
+
 ## Project structure
 
 ```text
@@ -310,6 +415,125 @@ swipl -q -p library=. -g "run_tests" -t halt test/test_store.pl
 
 What to test: each public predicate's success *and* failure case, the non-deterministic ones through `all(...)` so backtracking is exercised, and every cut with a test that would catch its removal. What not to test: the engine's own `append/3`, and `assert`/`retract` bookkeeping that a `setup`/`cleanup` pair already covers.
 
+## Modules, meta-predicates and higher order
+
+**A module is a namespace plus an export list.** `:- module(billing, [invoice_total/2, apply_discount/3]).`
+exports exactly those predicates; everything else is private to the file. `use_module(library(lists))`
+imports all exports, `use_module(library(lists), [member/2])` imports one, and
+`reexport/1` forwards another module's exports through yours so a caller needs one import.
+Without a module declaration everything lands in `user`, and two files defining `helper/1`
+collide silently — the second load replaces the first.
+
+**Meta-predicates need `meta_predicate/1`.** When a predicate calls a goal it was given, the
+goal must be resolved in the *caller's* module, or it will not see the caller's predicates.
+That is what `meta_predicate/1` declares:
+
+```prolog
+:- module(runner, [run_all/2]).
+:- meta_predicate run_all(?, 1).   % the 1 means "call this argument as a goal"
+
+run_all([], _).
+run_all([G|Gs], M) :-
+    call(G),
+    run_all(Gs, M).
+```
+
+Without the declaration, `run_all([my_pred], M)` from another module fails with
+`Unknown procedure: my_pred/0`, because the goal is looked up in `runner` rather than in the
+caller. The integer in the declaration is the extra-arguments count: `0` for a plain goal,
+`1` for a closure that still needs one argument (what `maplist/2` takes), `2` for two.
+
+**Higher order, from `library(apply)`.** `maplist/2` through `maplist/8`, `include/3`,
+`exclude/3`, `partition/4`, `foldl/4` through `foldl/6`, `scanl/4`. These replace almost
+every hand-written recursive list walk:
+
+```prolog
+?- maplist(atom_length, [a, bb, ccc], Ls).        Ls = [1,2,3].
+?- include([X]>>(X > 2), [1,2,3,4], Big).         Big = [3,4].
+?- foldl([X,A0,A]>>(A is A0+X), [1,2,3], 0, Sum). Sum = 6.
+```
+
+The `[X]>>Goal` syntax is `library(yall)`: a lambda with explicit free variables. It is
+clearer than a named auxiliary predicate for a one-line use and worse for anything reused,
+because the lambda cannot be tested or documented on its own.
+
+**Closures with `call/N`.** `call(G, A)` appends an argument to the goal; `call(G, A, B)`
+appends two. So `maplist(plus(1), [1,2], Ls)` works if `plus/3` exists, and
+`maplist(format('~w~n'), Items)` needs `library(lambda)` or an explicit `yall` lambda,
+because `format/2`'s arguments are in the wrong order for partial application. This is the
+one place where argument order in the standard library hurts.
+
+**Macros.** `term_expansion/2` rewrites clauses at load time and `goal_expansion/2`
+rewrites goals at compile time. `library(dcg/basics)` and `library(clpfd)` both use
+`goal_expansion/2` to compile their syntax into calls. Writing your own is powerful and
+makes stack traces point at code nobody wrote; keep expansions local to one module and
+document them, because a reader who does not know the macro cannot debug the result.
+
+## Interop and embedding
+
+**A Prolog component is usually a service, not a library.** The embedding interfaces exist
+and work, but the operational shape that survives contact with a team is a small HTTP
+server around the rule base, because the failure modes (nontermination, memory) are
+contained by a process boundary and a timeout.
+
+**HTTP, in the box.** `library(http/http_server)` plus `library(http/http_dispatch)`:
+
+```prolog
+:- use_module(library(http/thread_httpd)).
+:- use_module(library(http/http_dispatch)).
+:- use_module(library(http/http_json)).
+
+:- http_handler(root(quote), quote_handler, []).
+
+quote_handler(Request) :-
+    http_read_json_dict(Request, In),
+    (   quote(In.sku, Price)
+    ->  reply_json_dict(_{sku: In.sku, price: Price})
+    ;   reply_json_dict(_{error: "unknown sku"}, [status(404)])
+    ).
+
+server(Port) :-
+    http_server(http_dispatch, [port(Port)]).
+
+:- initialization(server(8080), main).
+```
+
+`http_server/2` starts a pool of worker threads (`http_workers` sets the count);
+`http_handler/3` binds a path to a predicate; `http_read_json_dict/2` and
+`reply_json_dict/1,2` are the whole JSON layer. `library(http/http_open)` is the client
+side. Add `library(http/http_cors)` and an authentication handler before exposing it
+anywhere, and wrap the rule call in `call_with_time_limit/2` — a rule base that loops must
+return a 500, not hang a worker.
+
+**Calling out.** `library(process)` provides `process_create/3` with an argument *vector*,
+so no shell quoting: `process_create(path(git), ['-C', Dir, 'status', '--porcelain'], [stdout(Pipe)])`.
+`library(ffi)` (SWI 9.1+) loads a C library and calls it with declared types; it is the
+same trade as PHP's FFI — fast, and a segfault takes the whole process down.
+
+**Embedding in other languages.** `janus_swi` is the supported bridge from Python:
+
+```python
+import janus_swi as janus
+janus.consult("rules.pl")
+sol = janus.query_once("eligible(X, premium)", {"max_age": 65})
+print(sol["X"], sol["truth"])
+```
+
+`pyswip` is the older alternative with a smaller feature set. From C, link `libswipl` and
+call `PL_initialise(argc, argv)` then `PL_call_predicate`; that is how the saved-state
+runtime works, and it is the path for embedding in a game engine or a native app. From
+JavaScript, `pengines` exposes a Prolog query endpoint over HTTP with a JavaScript client
+(`pengines.js`), which is the practical way to put a rule engine behind a browser form.
+
+**Shipping it.** `qsave_program/2` writes the loaded state plus the runtime into one
+executable: `swipl -O -q -g "qsave_program('myapp', [goal(main), stand_alone(true)])" -t halt app.pl`.
+`stand_alone(true)` embeds the runtime so the target needs no SWI install, at the cost of a
+50–100 MB binary and no ability to load new Prolog files at run time — which is exactly
+what you want for a fixed rule base, and exactly what you do not want for a system whose
+rules are edited in production. Without `stand_alone`, the saved state needs a matching
+`swipl` on the target, and a version mismatch fails at startup with a message about the
+state file, not about your program.
+
 ## Where it is used in practice
 
 Prolog earns its keep where the *rules* are the artefact — they change often, someone who is not a programmer maintains them, and the system has to explain an answer rather than just produce one. Outside that, the ideas travel further than the language does.
@@ -370,6 +594,51 @@ swipl --stack-limit=8g -q -g main -t halt app.pl        # is it really memory, o
 
 Three tells identify the usual culprit. The first answer is correct and `;` hangs: a missing base case or left recursion — confirm with `findnsols/4`. A goal you expect to succeed returns `false` with no error: a singleton-variable typo, or arguments in the wrong order for a predicate whose mode you assumed. An `instantiation_error` points at a mode-sensitive built-in (`is/2`, `>/2`, `atom_length/2`, `=..`) receiving an unbound variable, which almost always means an argument-order mistake upstream rather than a missing binding.
 
+**A trace, read line by line.** This is the output of `?- trace, max(3, 1, M).` with
+`leash` left at its default, and every part of it means something:
+
+```text
+ Call: (10) max(3, 1, _3824) ? creep
+ Call: (11) 3>=1 ? creep
+ Exit: (11) 3>=1 ? creep
+ Exit: (10) max(3, 1, 3) ? creep
+M = 3.
+```
+
+The number in brackets is the invocation's depth, not a line number. `Call:` means the
+engine entered the goal, `Exit:` means it succeeded with the bindings shown, `Redo:` means
+backtracking re-entered it for another solution, `Fail:` means it ran out. The variable
+names (`_3824`) are the internal ones, so read the goal's structure rather than the names.
+Type `creep` (or Enter) to step, `skip` to run to the exit or fail of the current goal,
+`leap` to run until the next breakpoint, `retry` to restart the current goal, `fail` to
+force it to fail (the fastest way to test the next clause), and `h` for the menu.
+
+**Finding the loop.** When a query hangs, the useful output is the repeating pattern, and
+the way to get it is `leash(-all)` — print every port without stopping:
+
+```bash
+swipl -q -g "leash(-all), trace, main" -t halt app.pl 2>&1 | head -60
+```
+
+If the same predicate appears with a growing argument every few lines, that is the
+recursion that does not terminate: the base case is missing, or the decreasing argument is
+not decreasing, or the recursive goal is left of the goal that binds its input. If the
+arguments are identical, it is a cycle and `:- table` (or a visited list) is the fix.
+
+**The two questions the tracer answers that a stack trace cannot.** Why did this succeed
+when I expected failure (follow the `Exit:` line and check the bindings it reported), and
+why did this fail when I expected success (the `Fail:` line names the exact goal, and
+`spy` on the predicate just above it narrows the search in one step).
+
+**Instrumenting instead of tracing.** For a server, tracing is not an option — the output
+goes to a terminal nobody is watching. `debug/3` with a topic is: put
+`debug(quote, "sku=~w price=~w", [Sku, Price])` in the code, then enable it at runtime with
+`?- debug(quote).` (or `swipl -g "debug(quote),main"`). The calls cost almost nothing when
+the topic is off, respect backtracking, and can be switched on in production for one
+request without a redeploy. `library(prolog_trace)` plus `trace/1` on a *running* thread
+(`?- thread_signal(Id, trace)`) is the heavier option when the problem only reproduces
+under load.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -381,6 +650,13 @@ Three tells identify the usual culprit. The first answer is correct and `;` hang
 | `Syntax error: Operator expected` | A missing operand, or an operator used as a functor without quotes | Check the clause around the reported position; quote atoms that look like operators |
 | `Warning: Goal (directive) failed: ...` | An `:- initialization/1` directive failed at load | Fix the directive; a silent load-time failure is how broken modules ship |
 | `ERROR: format/2: Format error` | A `~` sequence does not match the argument list | Count the `~` directives against the arguments; `~w`/`~q`/`~a` differ in quoting |
+| `ERROR: Unhandled exception: error(existence_error(procedure, foo/2), context(...))` | Called a predicate that is not defined or not exported, with `unknown` at `error` | Load the module, check its export list |
+| `ERROR: Type error: 'callable' expected, found 42` | A meta-predicate was given a non-goal, often an argument-order mistake | Check the closure; `call/1` needs a callable |
+| `ERROR: No permission to modify static procedure 'foo/2'` | `assert`/`retract` on a predicate defined in a loaded file | Declare `:- dynamic foo/2.` in the file, or keep mutable state elsewhere |
+| `ERROR: Arguments are not sufficiently instantiated` from `clpfd` | A constraint variable has no domain | Add `X ins 0..9` (or `X in 1..sup`) before the constraint |
+| `ERROR: Out of global stack` | Recursion with growing terms, or a `findall` of an infinite generator | Make it tail-recursive with an accumulator, or `library(solution_sequences)` |
+| `Warning: Singleton variables: [X]` in a `bagof` | The free variable is the grouping key, whether you meant it or not | Bind it with `^` if it should not group |
+| `Warning: Clauses of foo/2 are not together in the source file` | A discontiguous predicate — the second block may be miscompiled or unindexed | Move the clauses together, or declare `:- discontiguous foo/2.` |
 
 ## Performance
 
@@ -399,6 +675,44 @@ Measure first with `profile/1`, which reports time and call counts per predicate
 
 The optimisation that wastes time is rewriting predicates as tail-recursive accumulator versions before checking determinism. A tail-recursive predicate that still leaves choice points is not faster, and most of the win people attribute to "tail recursion" is really the cut or `once/1` they added in the same commit. Measure inferences with `profile/1`, not vibes.
 
+**What to read out of `statistics/2`.** The counters that matter, with the key names you
+pass:
+
+| Key | Gives you | Why it matters |
+|---|---|---|
+| `inferences` | Logical inferences since start | The language-neutral cost unit; compare before and after |
+| `runtime [Since, Thread]` | CPU time in ms | Compare with `walltime` to see I/O wait |
+| `walltime` | Elapsed ms | The number a user experiences |
+| `choicepoints` | Choice points currently open | Determinism check: it should not grow per call |
+| `global_stack` / `local_stack` / `trail` | Bytes in use | Where a leak shows up |
+| `atoms` | Atom table size | A growing count means atoms are being created per request |
+| `table_space` | Tabling memory | The one to watch on a tabled service |
+
+```prolog
+bench(Goal) :-
+    statistics(inferences, I0),
+    statistics(runtime, [T0|_]),
+    call(Goal),
+    statistics(runtime, [T1|_]),
+    statistics(inferences, I1),
+    Inferences is I1 - I0, Ms is T1 - T0,
+    format("~w: ~D inferences, ~D ms~n", [Goal, Inferences, Ms]).
+
+?- bench(findall(Y, reachable(a, Y), _)).
+?- bench(aggregate_all(count, reachable(a, _), _)).
+```
+
+Inferences are the number to quote in a comparison, because wall time on a shared machine
+is noise. A rewrite that halves inferences is a real improvement; one that halves
+milliseconds and not inferences usually moved work to the C built-ins, which is also fine
+but is a different claim.
+
+**Determinism, measured.** `statistics(choicepoints, N0), goal, statistics(choicepoints, N1), N is N1 - N0`
+gives a number that should be zero for a deterministic predicate. If it is not, the
+predicate leaves a choice point that every caller pays for — the classic is a `member/2`
+where `memberchk/2` was meant, or a clause whose head does not discriminate and relies on a
+guard in the body.
+
 ## Security
 
 - **Reading a term and calling it is arbitrary goal execution.** `read_term/2` or `atom_to_term/3` followed by `call/1` lets an attacker send `halt.` or `shell('rm -rf /')`. Fix: never `call/1` a term from input; parse into a restricted data structure and interpret it with an explicit allowlist of operations.
@@ -408,6 +722,47 @@ The optimisation that wastes time is rewriting predicates as tail-recursive accu
 - **`load_files/2` and `consult/1`** on a user-supplied path loads arbitrary code into your process. Fix: allowlist the loadable modules at startup and reject anything else.
 - **Denial of service is the default outcome of accepting a goal.** A non-terminating query hangs the worker. Fix: `call_with_time_limit/2` and `call_with_inference_limit/3` around every externally supplied goal, plus a memory ceiling.
 - **Untrusted terms can be enormous.** `read_term/2` will allocate a term that exhausts memory before any of your code runs. Fix: bound the input size before parsing, and cap `--stack-limit` and the global stack per worker.
+
+## Where it hurts at scale
+
+**Search cost is exponential and the exponent is a property of your clause order.** The
+same declarative specification runs in milliseconds or never, depending on goal order and
+indexing. Before scaling anything, `profile/1` a realistic input and read the call counts:
+a predicate whose call count grows faster than the input is the problem, and no amount of
+hardware fixes it.
+
+**Every thread has its own stacks.** `thread_create/3` with default limits costs tens of
+megabytes of address space, and the practical ceiling is the number of threads the
+`--stack-limit` allows, not the number of cores. `thread_create(Goal, Id, [stack_limit(64_000_000)])`
+bounds a worker. A server with 16 workers each allowed 1 GB is a 16 GB commitment on
+paper; set the limits deliberately, because the default is generous and a runaway
+recursion in one thread will take the process down rather than fail one request.
+
+**Tabling trades time for memory, unboundedly.** `:- table p/2` memoises every answer of
+every call. On a graph with a million reachable pairs that is a million terms held for the
+lifetime of the table, plus the answer subsumption bookkeeping. Use `:- table p/2 as
+subsumptive` or `as incremental` where appropriate, and check `statistics(table_space, N)`
+before and after a load test. An untabled left recursion hangs; a tabled one can exhaust
+memory — both are failures, and the second is slower to notice.
+
+**`assert` is a database with none of a database's guarantees.** Asserted clauses grow the
+global database, are not garbage collected on backtracking, are invisible to tabling, and
+serialise badly across threads (`with_mutex/2` around every write). For state that must
+survive between requests, use `library(persistency)`, a real database, or a
+`thread_local/1` value per worker; for anything else, pass it as an argument.
+
+**Term copying is the hidden cost.** `findall/3` copies every solution; so does sending a
+term to another thread; so does `copy_term/2`. A `findall` over a large structure is
+O(size × solutions), which is where a query that "should be instant" spends its time.
+`aggregate_all/3` avoids the intermediate list, and `library(solution_sequences)` gives
+`limit/2`, `offset/2` and `distinct/1` as constraints over the generator rather than
+materialised lists.
+
+**No type system means no compiler check on a large team.** Mode errors, argument-order
+mistakes and atom typos surface at run time, in production, on one branch. The mitigations
+are cheap and worth enforcing: `set_prolog_flag(unknown, error)`, `must_be/2` at every
+public boundary, mode comments (`% +List, -Item`) on every exported predicate, and a test
+per predicate that exercises the wrong-argument case.
 
 ## Review checklist
 

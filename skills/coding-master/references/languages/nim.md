@@ -262,6 +262,90 @@ static:
 
 `const` blocks run arbitrary code at compile time; `static:` blocks run at compile time and can fail the build. `astToStr` turns the argument expression back into text, so the assertion message names the expression rather than printing a value.
 
+## Compile-time programming and macros
+
+Nim's compile time is the language, evaluated. Five mechanisms, in increasing order of cost:
+
+| Mechanism | Runs when | Use for |
+|---|---|---|
+| `const` | compile time, arbitrary statements allowed | tables, regex-free parsers, embedded files |
+| `static:` | compile time, can fail the build | invariants you want proven before shipping |
+| `when` | compile time, over types, `defined()` and `compiles()` | platform and feature selection with no runtime cost |
+| `template` | compile time, hygienic AST substitution | zero-cost abstraction, inlining, `defer`-shaped helpers |
+| `macro` | compile time, AST in and AST out | generating declarations, DSLs, serialisers |
+
+Embedding a file and parsing it at build time, which is how a binary ends up with no runtime config:
+
+```nim
+import std/strutils
+
+const banner = staticRead("banner.txt").strip()
+
+const routes = block:
+  var acc: seq[(string, string)]
+  for line in staticRead("routes.txt").splitLines():
+    let parts = line.split('=')
+    if parts.len == 2:
+      acc.add (parts[0].strip(), parts[1].strip())
+  acc
+
+static:
+  doAssert routes.len > 0, "routes.txt is empty"
+  for (path, _) in routes:
+    doAssert path.startsWith("/"), "route must be absolute: " & path
+```
+
+`staticRead` embeds the file's bytes in the binary; `staticExec` (from `std/os`) runs a command at build time, which is how people stamp a git hash into `--version` output. Anything that touches the network or the clock at compile time makes the build non-reproducible, so keep it to files in the repository.
+
+`when` over capabilities rather than platforms, because it fails loudly at the right place:
+
+```nim
+when defined(release):
+  const logLevel = 2
+else:
+  const logLevel = 0
+
+when compiles(parseInt("1")):
+  echo "parseInt is available"
+```
+
+`compiles()` is the portable feature test: it type-checks an expression and returns a bool instead of erroring, so a library can use a newer stdlib proc when present and fall back otherwise.
+
+A macro that generates declarations, with hygiene handled by `quote`:
+
+```nim
+import std/[macros, strutils]
+
+macro defineHandlers(names: varargs[string]): untyped =
+  result = newStmtList()
+  for n in names:
+    let procName = ident("handle" & n.strVal.capitalizeAscii)
+    let tag = newLit(n.strVal)
+    result.add quote do:
+      proc `procName`*(payload: string): string =
+        "[" & `tag` & "] " & payload
+
+defineHandlers("ping", "reload")
+
+echo handlePing("x")     # [ping] x
+echo handleReload("y")   # [reload] y
+```
+
+Three things make that work. `quote do:` is hygienic: symbols it introduces are renamed so they cannot collide with the call site, and the backtick-splice inserts your own nodes into the result. `ident` builds a new identifier from a string; `newLit` wraps a value as a literal node. And the loop appends to `result`, a `NimNode` of kind `nnkStmtList`, which is what a statement-position macro must return.
+
+Diagnostics are the difference between a usable macro and a cursed one:
+
+```nim
+macro requireEven(n: static[int]): untyped =
+  if n mod 2 != 0:
+    error("argument must be even, got " & $n, n)   # points at the call site
+  result = newLit(n div 2)
+```
+
+`error(msg, node)` attaches the message to the offending node, so the compiler underlines the argument rather than the macro body. `warning` does the same for warnings. When a macro produces nonsense, `--expandMacro:name` prints the generated AST, and `dumpTree` / `treeRepr` from `std/macros` print what a node looks like from inside the macro.
+
+What to avoid: a macro where a template works (templates are hygienic, cheaper, and produce readable errors); `getImpl`/`getTypeImpl` introspection in a library you must keep compiling across Nim versions, because the node shapes are not a stable interface; and compile-time globals (`{.compileTime.}` vars) in a project that wants `--ic:on`, since incremental compilation runs separate processes.
+
 ## Idioms that matter
 
 - Default to `let`, use `var` only where reassignment is the point, `const` for compile-time values. Inference makes `let` cheap to write and immutability removes a class of aliasing bugs.
@@ -337,6 +421,27 @@ Three tells that identify the usual culprit:
 - A `Defect` traceback whose last Nim frame is your line but whose message is about an index or overflow means the value was already wrong before that line: look for the missing `len` check or the arithmetic from an untrusted field, not at the failing expression.
 - A hang with no CPU use in an `asyncdispatch` program is a blocking call inside the event loop: every log line stops at the same `await`, while `--threads:on` code runs fine.
 
+A worked session on a nil dereference that only appears in a release build:
+
+```text
+$ nim c --debugger:native --stackTrace:on --lineTrace:on -o:bin/app src/app.nim
+$ nim-gdb ./bin/app
+(gdb) break app.nim:57
+Breakpoint 1 at 0x...: file src/app.nim, line 57.
+(gdb) run --config prod.json
+Breakpoint 1, loadUsers (path=...) at src/app.nim:57
+57        for u in parseUsers(raw):
+(gdb) p raw
+$1 = ""
+(gdb) p raw.len
+$2 = 0
+(gdb) bt
+#0  loadUsers (path=...) at src/app.nim:57
+#1  main () at src/app.nim:31
+```
+
+`raw` is empty at the call, so the fault is upstream: `readFile` returned an empty string because the path was wrong, and `parseUsers` then hit `IndexDefect` on the first character. The release build had `--panics:on`, so the defect aborted with `SIGABRT` and no Nim traceback, which is why it looked like a C crash. Rebuilding with `--panics:off` turns the same failure into a catchable exception with a Nim traceback and the line number.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -390,6 +495,95 @@ proc take(buffer: sink string) =
   let owned = ensureMove buffer       # compile error if this would copy
   echo owned.len
 ```
+
+## Concurrency and async, in practice
+
+Two models, and they do not mix by accident. Threads are on by default since 2.0 and the heap is shared, so a `proc` reachable from a thread must be `{.gcsafe.}` or the compiler refuses the call. `asyncdispatch` is a single-threaded event loop over `Future[T]`: it gives concurrency for I/O and no parallelism at all.
+
+A thread, with the type discipline that keeps it honest:
+
+```nim
+import std/[isolation, os]
+
+type Job = object
+  id: int
+  payload: seq[byte]
+
+proc work(n: int) {.thread.} =
+  echo "worker ", n, " on thread ", getThreadId()
+
+var thr: Thread[int]
+createThread(thr, work, 7)     # copies 7 into the thread's argument slot
+joinThread(thr)
+```
+
+`createThread` passes its argument by value, which is why `int` and small value objects are the easy case. A `ref` handed to a thread is the race: nothing stops two threads from mutating it, and the cycle collector may free it under one of them. Two supported ways to move ownership across a thread boundary:
+
+```nim
+import std/isolation
+
+var job = Job(id: 1, payload: @[1'u8, 2, 3])
+var boxed = isolate(job)        # `job` is moved; touching it afterwards is a compile error
+let recovered = extract(boxed)  # ownership comes back, no copy, no lock
+```
+
+`Isolated[T]` is the marker type the compiler understands: `isolate` proves at compile time that no other reference to the value survives, and `extract` is the only way back. For CPU work, `taskpools` (a nimble package, not stdlib) is the primitive to reach for, because it reuses worker threads instead of spawning one per task:
+
+```nim
+import taskpools
+
+proc square(x: int): int = x * x
+
+let tp = Taskpool.new(numThreads = 4)
+var futures: seq[FlowVar[int]]
+for i in 0 ..< 8:
+  futures.add tp.spawn square(i)
+var total = 0
+for f in futures:
+  total += sync f          # blocks until that task finishes
+tp.syncAll()
+echo total                 # 140
+```
+
+`spawn` returns a `FlowVar[T]`; `sync` blocks on it and returns the value; `tp.syncAll()` waits for everything and must run before the pool goes out of scope. `std/threadpool` still ships with `spawn`/`^`, but it is legacy and `^` reads badly in modern code.
+
+The async side is a different shape, and the failure mode is one bug repeated: a blocking call inside the loop.
+
+```nim
+import std/[asyncdispatch, httpclient]
+
+proc head(url: string): Future[string] {.async.} =
+  let client = newAsyncHttpClient()
+  try:
+    let body = await client.getContent(url)
+    result = body[0 ..< min(64, body.len)]
+  finally:
+    client.close()
+
+proc main() {.async.} =
+  let a = head("https://example.com")
+  let b = head("https://example.org")
+  let both = await all(a, b)        # Future[array[2, string]], runs concurrently
+  echo both[0].len, " ", both[1].len
+
+  let slow = head("https://example.com")
+  if not await withTimeout(slow, 500):
+    echo "timed out after 500ms"
+
+waitFor main()
+```
+
+`all` starts nothing by itself: `head(...)` returns a future that is already scheduled, and `all` waits on both. `withTimeout` takes milliseconds and returns `Future[bool]`. A future nobody awaits is cancelled only when it is garbage collected, so fire-and-forget needs `asyncCheck` (which reports the exception at exit) rather than a bare call. Rules that prevent the usual incident:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| every request stalls at once, CPU idle | blocking `readFile`, `sleep`, `execProcess` or a sync DB driver inside an `{.async.}` proc | move it to `taskpools`, or use the async client for that service |
+| `Future` never completes | an `await` on a future created but never scheduled, or an exception swallowed by a missing `try` | `asyncCheck` fire-and-forget work; wrap bodies in `try/except` and complete with `fail` |
+| data race only under load | shared `ref`/`seq` across threads | `isolate`/`extract`, a lock, or `--mm:atomicArc` |
+| `SIGSEGV` in `=destroy` under threads | non-atomic ARC on a shared ref | `--mm:atomicArc` or `--mm:yrc`; check with `--threads:on` tests |
+| deadlock at shutdown | `joinThread` on a thread blocked on a channel that will never fill | bounded channels plus a close/quit message |
+
+`chronos` is the alternative async stack (used by Status and the Nim Beacon chain work); it has its own `asyncdispatch`-shaped API and its own `Future`, and mixing the two in one binary is a bug. Pick one per project and keep the boundary at the process edge.
 
 ## Testing and CI
 
@@ -465,6 +659,40 @@ Objective-C is available through `nim objc`, C++ through `nim cpp` with `{.impor
 
 `{.emit.}` is the escape hatch and the thing most likely to break when codegen changes: keep emitted blocks small, behind a proc, and test them on the compiler version you ship.
 
+## Ecosystem and libraries
+
+The stdlib is broader than people expect, and it is the part with a stability promise. Reach for it first:
+
+| Need | Stdlib | Notes |
+|---|---|---|
+| JSON | `std/json` | `%*` macro for literals, `{}` for nil-safe lookup, `parseFile` raises `JsonParsingError` |
+| HTTP client | `std/httpclient` | blocking; `std/asynchttpserver` for the server side is deliberately minimal |
+| CLI parsing | `std/parseopt` | no help generation; `cligen` and `docopt` add it |
+| Time | `std/times` | `Duration`, `DateTime`, `parse`/`format` with a format string |
+| Crypto primitives | `std/checksums` (`sha1`, `md5`), `std/base64`, `std/sysrand` | hashing and random bytes only; the `std/sha1` and `std/md5` shims are deprecated in favour of `std/checksums` |
+| TLS | `std/net` + `std/openssl` | `SslContext` with `CVerifyPeer`; needs OpenSSL headers at build time |
+| SQL | `db_connector` (nimble) | drivers per engine; the `sql` literal is compile-time checked |
+| Files and paths | `std/os`, `std/paths`, `std/dirs` | `paths` is the newer, typed API |
+
+Third-party, grouped by what you would actually ship in 2026:
+
+| Domain | Package | Position |
+|---|---|---|
+| Web framework | `jester` | routing macro, mature, sync handlers; the default choice for small services |
+| Web framework | `prologue` | middleware, async handlers, more structure; good for larger APIs |
+| Frontend | `karax` | VDOM in Nim, compiles with `nim js`; `nimx` for a native canvas UI |
+| ORM | `norm` | models as objects, migrations; thin over `db_connector` |
+| Postgres | `asyncpg` | async driver, works with `asyncdispatch` |
+| Async runtime | `chronos` | alternative to `asyncdispatch`, used by Status |
+| CPU parallelism | `taskpools` | worker pool, `FlowVar`, maintained by the Nim team |
+| Python interop | `nimpy` | call Python from Nim and export Nim to Python |
+| Numerics | `arraymancer` | tensors and ND arrays on the CPU |
+| CLI | `cligen` | generates the parser, help and `--help` from a proc signature |
+
+The maturity question is the real one, because most packages have one or two maintainers. Before adopting: check the last commit date, whether it builds on the compiler version in your `nimble` file, whether it has tests that run in CI, and whether it depends on something with a C library you will have to ship. `nimble search <term>` lists candidates with their descriptions; `nimble dump` shows what your project actually resolved to, which is the file to paste into a bug report.
+
+Pin versions in the `.nimble` (`requires = @["jester >= 0.6.0", "norm >= 2.0.0"]`) and record the compiler version in the CI image, because the language still moves: 2.x changed the default memory model, made threads on by default, and renamed enough stdlib surface that a two-year-old tutorial will not compile.
+
 ## Where it hurts at scale
 
 Nim scales down beautifully and out with friction. The specific pains, in the order teams hit them:
@@ -482,6 +710,44 @@ Nim scales down beautifully and out with friction. The specific pains, in the or
 - `-d:danger` or `{.push checks:off.}` in production removes bounds and overflow checks on data that may be hostile. Keep checks on at the parse boundary and scope any disabling to proven-internal loops.
 - TLS verification off (`CVerifyNone` in an `SslContext`, or an unverified `HttpClient`) accepts any certificate. Use `CVerifyPeer` and pin a CA bundle instead of disabling verification to make a test pass.
 - A `cstring` from a temporary `string` handed to C that stores the pointer is a use-after-free that reads as a data leak or a crash. Keep the owner alive as long as C holds the pointer, or copy into a buffer you own.
+
+## Style and conventions
+
+The compiler can enforce most of this, which is why it is worth deciding once:
+
+- Types and enums are `PascalCase` (`UserId`, `Role`); procs, fields, locals and modules are `camelCase` (`wordCounts`, `paramStr`); constants are `camelCase` (`defaultPort`), following the naming rules in the style guide even though parts of the stdlib predate them.
+- Nim's identifier rules are case-insensitive after the first character and ignore underscores: `fooBar`, `foobar` and `foo_bar` are one symbol, but `FooBar` is a different one. That is why `--styleCheck:error` exists, and why it belongs in CI rather than in a document.
+- Export deliberately: `*` on the public surface, nothing else. A module with everything exported has no interface.
+- Document with `##` doc comments on exported symbols; `nim doc --project` then produces real HTML, and `runnableExamples:` blocks are compiled and run as tests.
+- One module, one concern, named after the concern. `src/mypkg/parse.nim` is `mypkg/parse`; do not add a `utils.nim`.
+- Imports are explicit and grouped: `std/` first, then third-party, then project modules. `import std/[os, strutils]` is the house style; `include` is for splitting one module's body and nothing else.
+
+A module that states its error policy at the top, which is the cheapest review aid in the language. The module's own `##` header sits above the imports and is what `nim doc` renders as the front page; the per-proc `##` below is what a caller sees on hover:
+
+```nim
+import std/[strutils, tables]
+
+{.push raises: [ValueError].}
+
+proc parseConfig*(path: string): Table[string, string] =
+  ## Read `path` and return its `key = value` pairs.
+  ##
+  ## Raises `ValueError` naming the offending line, never a `Defect`.
+  result = initTable[string, string]()
+  for line in readFile(path).splitLines():
+    let s = line.strip()
+    if s.len == 0 or s[0] == '#': continue
+    let kv = s.split('=', maxsplit = 1)
+    if kv.len != 2:
+      raise newException(ValueError, "malformed line: " & s)
+    result[kv[0].strip()] = kv[1].strip()
+
+{.pop.}
+```
+
+`{.push raises: [ValueError].}` applies to everything until `{.pop.}`, so the effect is checked once at the module boundary instead of argued about per proc. Error-handling policy worth writing down: exceptions for I/O and programmer errors, `Option[T]` for absence, and `Result[T, E]` (the `results` package) only where callers compose many fallible steps and the exceptions would be noise. Pick one for the whole codebase.
+
+The formatting side is `nimpretty --maxLineLen:100` in place, plus a `config.nims` that carries the same flags CI uses, so a local build and a CI build cannot disagree. `nimpretty` does not reflow expressions the way `gofmt` does; it normalises spacing and indentation and leaves your line breaks alone, which is why teams settle the layout question by hand once.
 
 ## Review checklist
 

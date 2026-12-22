@@ -515,7 +515,213 @@ Two habits that pay: a `spec/support` helper that fails the suite on an unexpect
 11. `# frozen_string_literal: true` present in new files; no literal is mutated.
 12. Custom value objects define `==`/`eql?`/`hash` together, or use `Data.define`.
 
+## Concurrency and processes
+
+The GVL means one thread runs Ruby bytecode at a time. `Thread.new` therefore buys you overlap on I/O — a socket read, a database round trip, a `sleep` — and nothing at all on CPU-bound work. Any plan that starts with "add threads to make it faster" needs to answer which of those two it is.
+
+```ruby
+require "thread"
+
+queue = Queue.new
+results = Queue.new
+
+workers = 4.times.map do
+  Thread.new do
+    while (job = queue.pop)          # pop blocks; nil is the shutdown sentinel
+      break if job == :stop
+      results << [job, expensive_io(job)]
+    end
+  end
+end
+
+jobs.each { |j| queue << j }
+workers.size.times { queue << :stop }
+workers.each(&:join)
+```
+
+`Queue` is the thread-safe handoff and the basis of every worker pool; `SizedQueue.new(n)` gives back-pressure, which is what stops a producer from filling memory faster than the consumers drain it. `Mutex#synchronize` is the only correct way to guard shared mutable state, and `Thread#value` re-raises an exception from the thread in the caller — without it, a dead thread is silent and the result is `nil`.
+
+Fibers are cooperative and, since 3.0, can be non-blocking through a scheduler. The `async` gem installs one, so `Async { ... }` turns ordinary-looking blocking calls into a single-threaded event loop:
+
+```ruby
+require "async"
+require "async/http/internet"
+
+Async do |task|
+  internet = Async::HTTP::Internet.new
+  responses = urls.map do |url|
+    task.async { internet.get(url).read }     # all in flight at once
+  end.map(&:wait)
+end
+```
+
+That is the right shape for a service that waits on many upstream calls: one thread, no GVL contention, no thread-per-request memory. The constraint is absolute — anything that blocks the fiber without going through the scheduler (a CPU loop, `File.read` of a huge file, a C extension that does not yield) stalls every other fiber in that thread.
+
+Ractors give real parallelism and remain experimental in the sense that matters: objects must be shareable (frozen, or a `Ractor`-safe class) to cross a boundary, and most gems, including anything that memoises into a global, are not. A Ractor pipeline is a research project, not a production design; the same throughput is available today from `fork` and multiple processes.
+
+`Process.fork` is the pragmatic parallelism on Linux: it copies the process (copy-on-write, so memory is cheap) and each child gets its own GVL. That is exactly what Puma workers and Sidekiq processes are. On Windows there is no `fork`, which is one reason JRuby deployments use threads instead.
+
+Sizing is arithmetic you should write down before an incident. Postgres `max_connections` must exceed `puma_workers * puma_threads + sidekiq_concurrency + 5` for console and migrations, and the pool in `database.yml` must be at least `puma_threads`. A pool of 5 with 16 threads produces `ActiveRecord::ConnectionTimeoutError` under load, and a total that exceeds the server limit produces `PG::ConnectionBad: FATAL: sorry, too many clients already` — both are configuration bugs that look like application bugs.
+
+```yaml
+# config/puma.rb
+workers Integer(ENV.fetch("WEB_CONCURRENCY", 2))
+threads_count = Integer(ENV.fetch("RAILS_MAX_THREADS", 5))
+threads threads_count, threads_count
+preload_app!
+```
+
+`preload_app!` forks after loading the app, so boot cost is paid once and children share the loaded code — but it also means each child must reconnect its database pool in `on_worker_boot`, or the first request in a child uses a socket inherited from the parent and gets `PG::ConnectionBad: PQconsumeInput() server closed the connection unexpectedly`.
+
+## Metaprogramming, carefully
+
+Ruby's dynamism is a tool with a narrow safe band. The patterns below are the ones that pay; the ones that hurt are the same constructs used to avoid writing a method.
+
+`define_method` builds methods from data, which is the correct use — a family of near-identical methods generated from a list, rather than thirty copy-pasted `def`s:
+
+```ruby
+class Report
+  METRICS = { revenue: "SUM(value_paise)", units: "COUNT(*)" }.freeze
+
+  METRICS.each_key do |name|
+    define_method(name) { connection.select_value(sql_for(name)) }
+  end
+
+  private
+
+  def sql_for(name) = "SELECT #{METRICS.fetch(name)} FROM orders"
+end
+```
+
+`method_missing` is for proxies and DSLs, and it is only safe with `respond_to_missing?` implemented alongside it. Without that pair, `respond_to?(:foo)` lies, and every library that introspects your object — including `pp`, test doubles and Rails' own `try` — takes the wrong branch.
+
+```ruby
+class Config
+  def initialize(hash) = @hash = hash
+
+  def method_missing(name, *args)
+    return super unless @hash.key?(name.to_s)
+    @hash.fetch(name.to_s)
+  end
+
+  def respond_to_missing?(name, include_private = false)
+    @hash.key?(name.to_s) || super
+  end
+end
+```
+
+Note `super` in both: a `method_missing` that does not fall through converts every typo into `nil` and every `NoMethodError` into a silent wrong answer, which is the single most expensive metaprogramming mistake in the language.
+
+`Module#prepend` is how you wrap a method without breaking `super` chains. `include` puts the module behind the class, so a method in the class wins; `prepend` puts it in front, so the module's version runs first and `super` reaches the original. Rails' concern machinery and most instrumentation gems use prepend for exactly this reason.
+
+```ruby
+module Timed
+  def call(*args, **kwargs)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    super
+  ensure
+    warn "#{self.class}##{__method__} #{(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(3)}s"
+  end
+end
+
+MyService.prepend(Timed)
+```
+
+`alias_method` chains work but break under inheritance and reloading; `prepend` does not. `Module#refine` scopes a monkey patch to one file, which is the only acceptable way to add a method to `String` or `Integer` in application code — a global monkey patch of a core class is a bug that surfaces in a gem you have never read.
+
+`send` bypasses privacy and calls anything; `public_send` does not. In application code use `public_send` unless you specifically need to reach a private method, and never with a name that came from a request parameter.
+
+`Class.new` and `const_get` are the reflection tools: `Object.const_get("Admin::#{name}")` is how a policy or job class is looked up from a string, and it is also how a user-controlled string becomes arbitrary code execution if the string is not validated against a list. Allow-list, always.
+
+`TracePoint` is for diagnosis, not production: `TracePoint.new(:call) { |tp| puts tp.method_id }.enable { slow_method }` shows what is actually being called when a profiler's aggregation is too coarse. It costs a large constant factor per call, so use it on one method, not on a running server.
+
+## Gems, versioning and packaging
+
+A gem is a `.gemspec`, a `lib/` tree and a version constant. The gemspec is code, evaluated at build time, so it can read `Mygem::VERSION` from `lib/mygem/version.rb` — which is why that file exists separately.
+
+```ruby
+# mygem.gemspec
+require_relative "lib/mygem/version"
+
+Gem::Specification.new do |spec|
+  spec.name          = "mygem"
+  spec.version       = Mygem::VERSION
+  spec.authors       = ["Maintainer"]
+  spec.summary       = "Inventory shortfall reporting"
+  spec.license       = "MIT"
+  spec.required_ruby_version = ">= 3.1"
+
+  spec.files         = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "LICENSE.txt"]
+  spec.require_paths = ["lib"]
+
+  spec.add_dependency "json", ">= 2.7"
+  spec.add_development_dependency "rspec", "~> 3.13"
+end
+```
+
+Two details that bite. `spec.files` built from `git ls-files` is the historical idiom and it silently produces an empty gem when the build runs from a tarball with no `.git`; an explicit `Dir[...]` glob is boring and correct. And `required_ruby_version` is what makes Bundler refuse an install on an old interpreter instead of failing at runtime on a syntax error — set it, and keep CI testing the floor.
+
+Semantic versioning is the contract: patch for fixes, minor for additive changes, major for anything a caller must change. In Ruby that means a major bump when you remove a method, when you change an argument from positional to keyword, or when you raise an exception where you used to return `nil`. Adding an optional keyword argument is minor; adding a required one is major, because every caller breaks.
+
+```bash
+bundle gem mygem --test=rspec --linter=rubocop   # skeleton: gemspec, lib, spec, Rakefile
+bundle exec rake spec                            # the default task
+gem build mygem.gemspec                          # -> mygem-0.1.0.gem
+gem push mygem-0.1.0.gem                         # needs an OTP-enabled rubygems.org account
+gem install ./mygem-0.1.0.gem --local            # install your own build, before pushing
+bundle exec rake release                         # tag, build, push, in the skeleton's setup
+```
+
+Native extensions need `ext/mygem/extconf.rb` and `spec.extensions = ["ext/mygem/extconf.rb"]`; the gem then compiles at install time on the user's machine, which is where `ERROR: Failed to build gem native extension` comes from — usually a missing `ruby-dev` header package or a C compiler. `rake-compiler` plus precompiled platform gems (`mygem-0.1.0-x86_64-linux.gem`) is how the popular gems avoid that; it is real infrastructure work, not a flag.
+
+A library ships only the gemspec's constraints and does not commit `Gemfile.lock`; an application commits it. When CI resolves fresh for a library and fails with `Bundler could not find compatible versions for gem "x"`, the conflict is a real constraint problem your users will hit — read both sides of the message it prints before relaxing anything.
+
+`Gem::LoadError: can't activate foo (~> 2.0), already activated foo-1.9.3` means two gems require incompatible versions of a third and Bundler's resolution was bypassed — usually because something ran outside `bundle exec`. That is the whole argument for `bundle exec` on every command in a project.
+
+For a private source, `source "https://gems.internal.example"` in the Gemfile with credentials in `~/.gem/credentials` or `BUNDLE_GEMS__INTERNAL__EXAMPLE`, never in the Gemfile. `bundle config` writes to `.bundle/config`; keep that file out of git unless it contains no secrets.
+
+## Data, persistence and transactions
+
+Most Ruby that matters touches a database, and most database bugs in Ruby are transaction boundaries and query counts.
+
+A transaction is a scope, and the mistake is assuming nesting creates independent scopes. By default a nested `transaction` is a no-op that joins the outer one, so an inner `rescue` cannot undo the inner work — the outer commit still writes it. `requires_new: true` opens a savepoint, which can be rolled back independently.
+
+```ruby
+Order.transaction do
+  order.lock!                                  # SELECT ... FOR UPDATE, row-level
+  InventoryEntry.transaction(requires_new: true) do
+    entry.decrement!(:on_hand, order.quantity)
+  end
+  order.update!(status: "reserved")
+end
+```
+
+`lock!` reloads with `FOR UPDATE` and is the correct way to serialise a read-modify-write; `with_lock` does the same and wraps a block in a transaction. Two processes that both read `on_hand = 5` and both write `4` is a lost update, and no amount of application-level validation prevents it — only the row lock or an atomic `UPDATE ... SET on_hand = on_hand - ?` does. Prefer the atomic update when you can: `InventoryEntry.where(id: id).update_all(["on_hand = on_hand - ?", qty])` needs no lock and no read.
+
+`find_or_create_by` is not atomic. Two concurrent requests both find nothing and both insert; the second either raises `ActiveRecord::RecordNotUnique` or, with no unique index, creates a duplicate. The unique index is the fix, and the code then rescues the violation and retries the find.
+
+Callbacks are the other trap. `after_save` that sends mail, calls a webhook and busts a cache makes `user.update!(name: "x")` in a console a multi-system event, and runs inside the transaction where a later failure rolls back the row but not the email. `after_commit` runs after the transaction and is the right hook for side effects — with the caveat that it does not run if the transaction rolls back, and it runs before the response is sent, so a slow webhook is still in the request path. The durable answer is `after_commit { OrderMailer.confirmation(id).deliver_later }`: enqueue to a job, let the job own the retry.
+
+Bulk work has its own vocabulary. `find_each` batches by primary key and is the only correct way to iterate a large table — `Model.all.each` loads everything into memory and then serialises it. `in_batches` gives you the relation for bulk updates. `insert_all`/`upsert_all` skip validations and callbacks deliberately, which is why they are fast and why they are a footgun on a table with `before_save` logic: pass `record_timestamps: true` and set defaults yourself, or the rows are wrong.
+
+Migrations in production are a deployment problem, not a schema problem. The rules that keep a deploy reversible: never drop a column the running code still reads (remove it in a second deploy, after the code that uses it is gone); add columns as nullable or with a default that does not rewrite the table on Postgres 11+; build indexes with `algorithm: :concurrently` and `disable_ddl_transaction!`; and never run data migrations inside a schema migration on a large table. `strong_migrations` enforces these at the migration level and is worth adding on day one — it fails the migration with the reason rather than taking the site down.
+
+```ruby
+class AddRegionToOrders < ActiveRecord::Migration[7.2]
+  disable_ddl_transaction!
+
+  def change
+    add_column :orders, :region, :string          # nullable: old code keeps working
+    add_index :orders, :region, algorithm: :concurrently
+  end
+end
+```
+
+Connection handling closes the loop with the previous section: every thread that touches ActiveRecord needs its own connection, `ActiveRecord::Base.connection_pool.with_connection { }` around work in a bare `Thread.new`, and `ActiveRecord::Base.clear_active_connections!` after a `fork` — the child inherits the parent's socket and both processes then write into it. That last one is the classic Puma `preload_app!` bug and it produces `PG::ConnectionBad` on the first request after a deploy, never in development.
+
 ## Primary sources and version checks
+
+The runtime behaviour, toolchain commands and release-version claims above were checked against the official sources below on 2026-12-22. The news feed on ruby-lang.org is the authoritative record of what shipped and when; the generated API docs are versioned, so read the page for the interpreter you actually deploy rather than the default one. Before relying on a version-sensitive feature (`Data.define`, the implicit `it` block parameter, YJIT defaults, the Prism parser), confirm with `ruby -v` and the release's own NEWS file. When a guide moves, follow the current link from the documentation index instead of a mirrored copy. For a behaviour question, the NEWS file for the exact release settles it faster than any tutorial, and the issue tracker usually records why a default changed.
 
 - [Ruby documentation (official API docs)](https://docs.ruby-lang.org/en/)
 - [Ruby release announcements and NEWS](https://www.ruby-lang.org/en/news/)

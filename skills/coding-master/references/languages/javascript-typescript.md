@@ -40,6 +40,57 @@ Practical consequences. Code that imports `node:fs` will not run in a browser, a
 
 Deno and Bun both ship a formatter, linter and test runner, so a small project needs no dev-dependency tree at all — the real argument for them, more than raw speed. Pick the runtime and module system before the framework: the same file behaves differently under Node ESM, a Vite bundle and a Cloudflare Worker.
 
+## The event loop, scheduling and workers
+
+One thread per agent, and everything about Node performance follows from it. Knowing the order is worth more than knowing the names.
+
+Node's loop has phases — timers, pending callbacks, poll, check, close — and between each phase it drains two queues in order: `process.nextTick` callbacks first, then promise jobs. Browsers have no `nextTick`; they drain microtasks (promise jobs, `queueMicrotask`, `MutationObserver`) after each task and before rendering.
+
+```js
+console.log("1 sync");
+setTimeout(() => console.log("2 timeout"), 0);
+setImmediate(() => console.log("3 immediate"));
+Promise.resolve().then(() => console.log("4 promise"));
+process.nextTick(() => console.log("5 nextTick"));
+queueMicrotask(() => console.log("6 queueMicrotask"));
+console.log("7 sync");
+
+// 1 7 5 4 6 2 3   — 2 and 3 swap run to run: the 1 ms timer may or may not
+//                   have expired by the time the loop reaches the check phase
+```
+
+The practical consequences, in the order they bite:
+
+- **A synchronous block stops everything.** `while (Date.now() - start < 5000) {}` freezes timers, sockets, and every queued request for five seconds. There is no preemption and no yield point. `node --prof` or `--cpu-prof` shows it as one frame at 100%.
+- **`await` inside a loop is sequential by construction.** `for (const id of ids) await fetchOne(id)` is one round trip after another; `await Promise.all(ids.map(fetchOne))` is concurrent but unbounded, and 10 000 parallel requests will exhaust sockets or the upstream's rate limit. The correct shape is a bounded map — `p-limit`, or a small semaphore — and it is the single most common performance fix in a Node service.
+- **`setImmediate` yields; `setTimeout(fn, 0)` is clamped to 1 ms.** Chunking a large computation with `setImmediate` keeps the loop responsive; chunking it with `setTimeout` adds a millisecond per chunk and is measurably slower.
+- **`await` on a non-promise still yields** (it schedules a microtask), so a "fast path" that awaits a cached value still costs a tick. In a hot loop that is a real cost.
+
+Off-thread work, in the two flavours. Node:
+
+```js
+import { Worker } from "node:worker_threads";
+
+const worker = new Worker(new URL("./hash-worker.js", import.meta.url), {
+  workerData: { rounds: 100_000 },
+});
+worker.on("message", (digest) => console.log(digest));
+worker.on("error", (err) => console.error("worker failed", err));
+```
+
+```js
+// hash-worker.js — one job per worker, no shared state
+import { parentPort, workerData } from "node:worker_threads";
+import { createHash } from "node:crypto";
+let h = createHash("sha256");
+for (let i = 0; i < workerData.rounds; i++) h = createHash("sha256").update(h.digest());
+parentPort.postMessage(h.digest("hex"));
+```
+
+Browsers use the same idea with `new Worker(url, { type: "module" })` and `postMessage`. A `Transferable` (`ArrayBuffer`, `MessagePort`, `OffscreenCanvas`) moves ownership instead of copying — pass `[buffer]` as the second `postMessage` argument and the sending side's buffer becomes detached, which is the difference between a 200 MB copy and a pointer. `SharedArrayBuffer` shares memory for real, needs `crossOriginIsolated` (the `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` headers) in browsers, and is the only way to use `Atomics.wait` — which is illegal on the main thread precisely because blocking it would deadlock the page.
+
+What workers do not fix: state. A worker cannot touch the DOM, and a `node:worker_threads` worker gets its own module registry and heap, so an in-process cache is per-worker and a `Map` of sessions has to move to a shared store. Start a pool of them at boot (`os.availableParallelism()` of them), keep the messages coarse — one job per message, not one message per item — and the cost of serialisation disappears.
+
 ## Project structure
 
 ```text
@@ -128,6 +179,43 @@ npx clinic doctor -- node dist/index.js
 
 `npm install` runs lifecycle scripts from every dependency, so a lockfile plus `npm ci --ignore-scripts` is the default posture for a CI that only builds. `npx` downloads and runs whatever the name resolves to: keep tool versions in `devDependencies` so the command in CI is the command on the laptop.
 
+A build that is one command, in the order that fails fastest, for a TypeScript service with no bundler:
+
+```bash
+npm ci --ignore-scripts                  # 5-20s: lockfile in sync, no lifecycle scripts
+npx tsc --noEmit                         # 2-60s: the type check, no output
+npx eslint . --max-warnings 0            # 3-20s: lint, type-aware rules included
+npx vitest run --coverage                # tests
+npx tsc -p tsconfig.build.json           # emit to dist/ — only after everything above is green
+node --enable-source-maps dist/index.js  # the artefact, not tsx, is what ships
+```
+
+`tsc` twice is deliberate: `--noEmit` in CI proves the source type-checks; the build config emits with `declaration: true` and `sourceMap: true` for a library, or leaves emitting to a bundler for a browser app. Never let the build be the only type check — a bundler that transpiles per file (`esbuild`, `swc`, Vite's dev server) does not type-check at all, which is why `isolatedModules` exists.
+
+For a monorepo, project references turn minutes into seconds:
+
+```json
+{ "compilerOptions": { "composite": true, "declaration": true, "incremental": true },
+  "references": [{ "path": "../domain" }, { "path": "../adapters" }] }
+```
+
+```bash
+npx tsc -b --verbose            # builds only what changed, in dependency order
+npx tsc -b --clean              # drop the .tsbuildinfo files when they lie
+```
+
+`tsc -b` writes `.tsbuildinfo` next to each project; commit them or cache them in CI, and delete them when a rename produces "file not found" errors that survive a clean. `--generateTrace trace` writes a Chrome-tracing file showing which type is costing check time — the honest way to argue about a slow build.
+
+Publishing is a separate sequence with its own ways to be wrong:
+
+```bash
+npm pack --dry-run                  # the exact file list; look for src/ or tests/ leaking in
+npm publish --access public --dry-run
+npm version minor && git push --follow-tags
+```
+
+`files` in `package.json` is an allowlist, so a missing entry means a package that installs and then fails to resolve. Publishing from CI with `--provenance` is the only supply-chain claim a consumer can verify; a tag pushed from a laptop is not.
+
 ## Modules: ESM, CJS, and type-checking without a bundler
 
 Two module systems coexist, and most "x is not a function" reports are an interop problem rather than a logic bug.
@@ -181,6 +269,76 @@ Type-checking without a bundler is a supported, common setup:
 
 Then `npx tsc --noEmit` is the whole build for a Node service, `node --experimental-strip-types src/index.ts` runs it, and `tsc --watch --noEmit` gives a type-checker loop with no bundler in the path. A bundler is for the browser (bare specifiers, one file), not for types. `verbatimModuleSyntax` makes the type-only import discipline enforceable: without it, `import { User } from "./types"` may emit a real runtime import of a module with no runtime content.
 
+## The type system in practice
+
+TypeScript's checker is structural and unsound in specific, documented places. Knowing both halves is what separates "it compiles" from "it works".
+
+**Structural, with one exception.** Assignability compares shapes, not names, so a `Dog` is an `Animal` if it has the fields. Excess property checking applies only to *fresh* object literals, which is why a typo'd field is caught at the literal but not when the same object arrives through a variable:
+
+```ts
+interface Point { x: number; y: number }
+
+const viaVariable = { x: 1, y: 2, z: 3 };
+const a: Point = viaVariable;              // ok — no excess check on a non-fresh value
+const b: Point = { x: 1, y: 2, z: 3 };     // error TS2353: 'z' does not exist in type 'Point'
+```
+
+**Narrowing is control-flow analysis, not a cast.** `typeof`, `instanceof`, `in`, a discriminant field, a truthiness test and a user-defined guard all narrow; a cast does not. Prefer the guard, because it survives refactors and validates at runtime:
+
+```ts
+type Shape =
+  | { kind: "circle"; r: number }
+  | { kind: "rect"; w: number; h: number };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "circle": return Math.PI * s.r ** 2;
+    case "rect": return s.w * s.h;
+    default: return assertNever(s);        // a new variant is a compile error here
+  }
+}
+
+function assertNever(x: never): never {
+  throw new Error(`unhandled variant: ${JSON.stringify(x)}`);
+}
+
+function isShape(v: unknown): v is Shape {
+  return typeof v === "object" && v !== null && "kind" in v;
+}
+```
+
+The `never` parameter is the whole trick: add a third variant and the `default` branch stops compiling, which is a build failure instead of a silently missing case. `asserts v is T` is the sibling form for validators that throw rather than return a boolean.
+
+**`satisfies` checks without widening.** An annotation throws away the literal types the checker inferred; `satisfies` keeps them:
+
+```ts
+const routes = {
+  home: "/",
+  order: "/orders/:id",
+} satisfies Record<string, `/${string}`>;
+
+routes.home;            // type "/", not string — usable in a template literal type
+```
+
+**Variance is where the type system leaks.** Arrays are covariant and mutable, so this compiles and corrupts the array:
+
+```ts
+class Animal {}
+class Dog extends Animal { bark() {} }
+class Cat extends Animal { meow() {} }
+
+const dogs: Dog[] = [];
+const animals: Animal[] = dogs;
+animals.push(new Cat());        // compiles; dogs now holds a Cat
+dogs[0].bark();                 // TypeError at runtime
+```
+
+Method parameters are bivariant even under `strictFunctionTypes` (only function *properties* are checked contravariantly), and `readonly T[]` in the declaration is the practical mitigation. Nothing here is a bug in TypeScript; it is the price of modelling JavaScript.
+
+**Strictness flags that change your code, not just your error count.** `noUncheckedIndexedAccess` makes `arr[0]` and `record[key]` include `undefined`, which is true at runtime and forces the check you were skipping. `exactOptionalPropertyTypes` distinguishes `{ a?: string }` from `{ a?: string | undefined }`, which catches `{ a: undefined }` being passed where absence was meant. `noImplicitOverride` and `noPropertyAccessFromIndexSignature` are cheap. Turn them on one at a time in a codebase that already builds; turning on all of them at once produces a thousand errors nobody reads.
+
+**Type-level cost is real.** `tsc --extendedDiagnostics` prints check time and instantiation counts; a conditional-type-heavy helper instantiated per call site can add minutes to a large build. Deeply nested `Omit<Pick<...>>` chains and recursive template-literal types are the usual culprits. Measure before blaming the compiler, and prefer an interface over a mapped type when the mapped type is not buying anything.
+
 ## Idioms that matter
 
 - `const` by default, `let` only when reassigned, never `var`. `var` is function-scoped and hoisted, so a `for (var i ...)` loop with closures captures one variable — a defect that vanished with `let`.
@@ -197,6 +355,42 @@ Then `npx tsc --noEmit` is the whole build for a Node service, `node --experimen
 - Name errors and add context: `throw new Error("order 42: gateway timeout", { cause: err })`. A stack trace without a message that identifies the record is a support ticket waiting to happen.
 - `AbortController` for every cancellable operation — fetch, streams, timers — and pass the same signal down. A timeout that only rejects the outer promise leaves the socket open.
 - `Object.hasOwn(obj, key)` instead of `key in obj`, so prototype-polluted properties do not count; `Map`/`Set` for object keys and insertion order.
+
+The before/after that changed the most lines in most codebases — trust at the boundary:
+
+```ts
+// before: a cast, and a promise the compiler believes
+type User = { id: string; name: string; email: string };
+
+async function getUser(id: string): Promise<User> {
+  const res = await fetch(`/api/users/${id}`);
+  return (await res.json()) as User;      // lies: res may be a 404 HTML page
+}
+
+// after: parsed, so the type means something
+const UserSchema = z.object({ id: z.string(), name: z.string(), email: z.string().email() });
+type User = z.infer<typeof UserSchema>;
+
+async function getUser(id: string): Promise<User> {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(`GET /api/users/${id} -> ${res.status}`);
+  return UserSchema.parse(await res.json());   // throws with a path to the bad field
+}
+```
+
+And the async shape, where the defect is invisible in review:
+
+```ts
+// before: the function resolves before any work does
+items.forEach(async (item) => { await save(item); });
+return "done";                            // nothing has been saved yet
+
+// after: one of these two, and never a bare forEach
+await Promise.all(items.map((item) => save(item)));          // concurrent, unbounded
+for (const item of items) await save(item);                  // sequential, ordered
+```
+
+`Promise.all` fails fast on the first rejection and leaves the rest running — fine for independent writes, wrong for a transaction. When partial success is acceptable, `Promise.allSettled` then inspect `status`, because a `Promise.all` that rejects tells you nothing about the eleven that succeeded.
 
 ## Common tasks, with code
 
@@ -313,6 +507,38 @@ The three tells. `x is not a function` on an import almost always means a module
 
 For a leak in a server: reproduce under load, take two heap snapshots ten minutes apart, compare by "objects allocated between snapshot 1 and 2", and look for a growing `Array`, `Map` or closure holding request objects. A leak is nearly always an unbounded cache, a listener added per request, or a global array used as a log.
 
+A session. The report: "the API's memory grows all day and it OOMs around 3 a.m."
+
+1. Confirm it is a leak and not a cache doing its job. A sawtooth that returns to the same floor after a major GC is healthy; a floor that rises every hour is a leak. Sampling `process.memoryUsage().heapUsed` on a timer answers it in ten minutes.
+2. Reproduce under load rather than waiting for 3 a.m.: `npx autocannon -c 50 -d 120 http://localhost:3000/orders`, with a heap snapshot at the start and at the end.
+3. Take the snapshots without a restart, so production is an option:
+
+```bash
+node --heapsnapshot-signal=SIGUSR2 dist/index.js &
+kill -USR2 <pid>          # writes Heap.<timestamp>.heapsnapshot into cwd
+```
+
+4. Compare, do not read. In DevTools, Memory panel, load both snapshots into the Comparison view and sort by Delta. The useful question is never "what is big" — `(string)` and `Array` are always big — it is "what grew, and what retains it".
+5. Follow the retainer chain. A `Map` of 400 000 entries is a symptom; DevTools' "Retainers" for the selected object names the module that owns it. The three causes, in order of frequency: an unbounded cache (`new Map()` as a memo with no eviction), a listener added per request (`emitter.on` in a handler, never removed), and a module-level array used as a log buffer.
+6. Fix the retention, not the symptom: an LRU cache with `max` and `ttl`. `setMaxListeners` is not a fix, and `WeakMap` only helps when the key is the object whose lifetime you already trust.
+7. Prove it. A test that runs the handler 50 000 times and asserts heap growth after a forced GC is within a few MB is ugly and catches the regression:
+
+```ts
+test("handler does not retain requests", async () => {
+  const before = await settledHeapUsed();
+  for (let i = 0; i < 50_000; i++) await handle({ id: String(i) });
+  const after = await settledHeapUsed();
+  assert.ok(after - before < 8 * 1024 * 1024, `grew ${(after - before) / 1e6} MB`);
+});
+
+async function settledHeapUsed(): Promise<number> {
+  for (let i = 0; i < 3; i++) { global.gc?.(); await new Promise((r) => setTimeout(r, 50)); }
+  return process.memoryUsage().heapUsed;
+}
+```
+
+The transferable parts: compare two snapshots instead of reading one, follow the retainer rather than the size, and treat "it only happens at 3 a.m." as a reproduction problem. The other half of the job is the loop: when latency rises without CPU rising, sample `perf_hooks.monitorEventLoopDelay` — a p99 lag over 100 ms means a synchronous block, and `--cpu-prof` names it in one recording.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -379,6 +605,64 @@ The waste of time: micro-optimising `for` loops versus `forEach`, caching `array
 - **SSRF from user-supplied URLs.** `fetch(req.body.webhookUrl)` reaches internal metadata endpoints and admin panels, and redirects make a string-prefix allowlist insufficient. Fix: parse the URL, allow only `https:` and an explicit host allowlist, resolve DNS and reject private and link-local ranges, set `redirect: "manual"`.
 - **Catastrophic backtracking (ReDoS).** A user-controlled string against `/(a+)+$/` pins a core for minutes, and because the loop is single-threaded it blocks every request. Fix: RE2-style linear engines (`re2`, `re2-wasm`) for untrusted input, simple regexes, and a length cap before matching.
 - **Dependency supply chain.** `npm install` runs `postinstall` scripts with full user privileges, and a typosquatted or compromised transitive package is the standard attack. Fix: `npm ci` from a committed lockfile, `--ignore-scripts` where the project allows it, `npm audit --omit=dev --audit-level=high` in CI, pinned versions, and a review step for any new package with an install script.
+
+## Observability and production operations
+
+Production Node is mostly about what happens after an unhandled failure, and the default behaviour of the runtime is worse than it looks.
+
+**Logs.** Structured, one JSON object per line, with a request id on every line. `pino` is the default choice because it is fast enough to leave on:
+
+```js
+import pino from "pino";
+
+export const log = pino({
+  level: process.env.LOG_LEVEL ?? "info",
+  redact: { paths: ["req.headers.authorization", "*.password", "*.token"], censor: "[redacted]" },
+  base: { service: "orders", version: process.env.GIT_SHA },
+});
+
+log.info({ orderId, totalPaise, ms: Date.now() - t0 }, "order accepted");
+```
+
+The object goes first and the message second, so the fields are queryable rather than embedded in a string. Never interpolate a user-supplied value into the message: a newline in it forges a log line. `redact` is a safety net, not a licence to log request bodies.
+
+**Errors, and the two categories.** An *operational* error (timeout, 503, validation) is handled and logged at `warn`. A *programmer* error (a `TypeError` from a null that should not be null) is a bug, and the process should not keep serving requests with corrupted state:
+
+```js
+process.on("unhandledRejection", (reason) => {
+  log.fatal({ err: reason }, "unhandled rejection");
+  process.exit(1);            // let the supervisor restart a clean process
+});
+process.on("uncaughtException", (err) => {
+  log.fatal({ err }, "uncaught exception");
+  process.exit(1);
+});
+```
+
+Exiting looks drastic until you compare it with the alternative: a process with a half-applied state, an orphaned transaction and no idea which requests were affected. Kubernetes, systemd and PM2 all restart; nothing restarts a wedged process.
+
+**Graceful shutdown** is six lines and prevents a class of 502s on every deploy:
+
+```js
+const server = app.listen(3000);
+
+for (const signal of ["SIGTERM", "SIGINT"]) {
+  process.once(signal, async () => {
+    log.info({ signal }, "draining");
+    server.close();                                   // stop accepting, finish in-flight
+    const force = setTimeout(() => process.exit(1), 15_000).unref();
+    await pool.end();                                 // close the database pool
+    clearTimeout(force);
+    process.exit(0);
+  });
+}
+```
+
+The timeout is the important part: a connection that never finishes must not hold the pod past the orchestrator's grace period, and `unref()` keeps the timer from holding the loop open itself.
+
+**Traces and metrics.** `@opentelemetry/auto-instrumentations-node` via `node --require ./otel.js` instruments HTTP, `fetch`, gRPC and common database drivers with no code change, and propagates `traceparent` so a front-end span joins the server span. For metrics, use an OpenTelemetry `Histogram` on request duration with buckets that bracket the SLO, and export to Prometheus. Watch p99, not the mean; watch event-loop lag (`perf_hooks.monitorEventLoopDelay`) because it rises before latency does; and watch heap growth between GCs, which is the only early signal of the leak in the debugging section.
+
+Two things not to do: a `/health` endpoint that queries the database on every liveness probe (a database blip then restarts every pod, turning a partial outage into a total one — separate liveness from readiness), and a `console.log` left in a hot path, which costs more than the logging library you avoided.
 
 ## Where it hurts at scale
 

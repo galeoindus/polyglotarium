@@ -34,7 +34,7 @@ It survives because it is installed everywhere and because text processing is st
 
 ## The 5.x line and version policy
 
-Perl 5 has been one language with one versioning scheme since 1994. The minor number matters: an **even** minor (5.36, 5.38, 5.40) is a stable release, an **odd** minor (5.37, 5.39, 5.41) is a development release that should never be deployed. Stable releases get roughly two years of maintenance, and a new stable release appears about once a year, in northern spring. `perlhist` is the authoritative record of every release and its date. [cite:03130b5e]
+Perl 5 has been one language with one versioning scheme since 1994. The minor number matters: an **even** minor (5.36, 5.38, 5.40) is a stable release, an **odd** minor (5.37, 5.39, 5.41) is a development release that should never be deployed. Stable releases get roughly two years of maintenance, and a new stable release appears about once a year, in northern spring. `perlhist` is the authoritative record of every release and its date.
 
 `use v5.36` is the modern minimum and does five things at once: it enables `strict`, enables `warnings`, turns on `say`, `state` and subroutine signatures, and refuses to run on an older interpreter. Because it is a version check *and* a feature bundle, it is the one line that makes a file self-describing.
 
@@ -298,7 +298,9 @@ A regex rewritten for review. Before:
 
 ```perl
 if ($log =~ /(\d+\.\d+\.\d+\.\d+) - (\S+) \[([^\]]+)\]/) {
-    my ($ip, $user, $ts) = ($1, $2, $3);
+    my ($ip, $user, $ts) = ($1, $2, $3);   # $1..$3 die on the next successful match
+    print "$ip $user $ts\n";
+}
 ```
 
 After — precompiled, named, and readable:
@@ -315,6 +317,106 @@ if ($log =~ $log_re) {
     printf "%s %s %s\n", @m{qw(ip user ts)};
 }
 ```
+
+## Objects: bless, Moo, Moose and native class
+
+A Perl object is a reference that has been told what package it belongs to. That is the whole mechanism, and everything else — accessors, constructors, inheritance, roles — is convention on top of it.
+
+```perl
+package Point;
+use v5.36;
+
+sub new ($class, %args) {
+    my $self = { x => $args{x} // 0, y => $args{y} // 0 };
+    return bless $self, $class;      # the object is now a Point
+}
+
+sub x ($self) { $self->{x} }
+sub norm2 ($self) { $self->{x} ** 2 + $self->{y} ** 2 }
+
+1;
+```
+
+Three things follow from that. Method dispatch is `$obj->method(@args)` and the invocant arrives as `$_[0]` (or the first signature parameter), so `Point::x($p)` and `$p->x` are the same call. `ref($obj)` returns the class name, `$obj->isa('Point')` tests inheritance, `$obj->can('x')` tests for a method — and `can` is how you check an interface without an interface. And `DESTROY` is called when the last reference goes, which with reference counting means promptly and in an order you can mostly predict, unlike a tracing collector.
+
+Writing that by hand for a real class gets old fast, so use `Moo`:
+
+```perl
+package Config::File;
+use Moo;
+use Types::Standard qw(Str HashRef);
+
+has path => (is => 'ro', isa => Str, required => 1);
+has values => (is => 'ro', isa => HashRef, default => sub { {} });
+has encoding => (is => 'rw', isa => Str, default => 'UTF-8');
+
+sub load ($self) {
+    open(my $fh, '<:encoding(' . $self->encoding . ')', $self->path)
+        or die "open @{[ $self->path ]}: $!\n";
+    while (my $line = <$fh>) {
+        chomp $line;
+        next if $line =~ /\A\s*(?:#|\z)/;
+        my ($k, $v) = split /\s*=\s*/, $line, 2;
+        $self->values->{$k} = $v // '';
+    }
+    close($fh) or die "close: $!\n";
+    return $self;
+}
+
+sub get ($self, $key, $default = undef) {
+    return exists $self->values->{$key} ? $self->values->{$key} : $default;
+}
+
+1;
+```
+
+`has` generates the constructor, the accessors and the type check; `is => 'ro'` makes it read-only, `required => 1` makes a missing argument a constructor error naming the attribute, and `isa` from `Types::Standard` rejects a wrong type at the boundary rather than three calls later. `Moo` has no non-core dependencies, starts in about 5 ms, and is what to reach for by default. `Moose` adds roles, method modifiers, coercion and a metaclass you can introspect; it costs roughly 100 ms of startup and a lot of memory per object, which matters for a CGI-style process and does not matter for a daemon.
+
+Roles are the reason to pay for `Moose`, and `Moo` supports them too:
+
+```perl
+package Role::Retryable;
+use Moo::Role;
+use Time::HiRes qw(sleep);
+
+requires 'attempt';
+
+sub with_retries ($self, $tries = 3) {
+    my $last;
+    for my $n (1 .. $tries) {
+        my $ok = eval { $self->attempt; 1 };
+        return 1 if $ok;
+        $last = $@;
+        sleep(0.1 * 2 ** $n);
+    }
+    die $last;
+}
+
+1;
+```
+
+Then `with 'Role::Retryable';` in a class composes the method in and the `requires` becomes a compile-time check that `attempt` exists. That is the closest Perl gets to an interface, and it is checked when the class loads rather than when the method is first called.
+
+Native classes arrived experimentally in 5.38 (`use feature 'class'`) and are still experimental as of 5.40 — check the current release before adopting them:
+
+```perl
+use v5.38;
+use feature 'class';
+
+class Point {
+    field $x :param = 0;
+    field $y :param = 0;
+
+    method norm2 () { return $x ** 2 + $y ** 2 }
+}
+
+my $p = Point->new(x => 3, y => 4);
+say $p->norm2;      # 25
+```
+
+The value is real: `field` variables are true lexicals, so no hash and no typo-into-a-new-attribute bug, `:param` replaces the hand-written constructor, and `method` handles the invocant. The cost is that the syntax is still experimental and unavailable on any interpreter older than 5.38, which in 2026 rules out most distribution-packaged `perl`. For new code on a controlled interpreter it is the right choice; for anything that must run on RHEL's perl it is not yet.
+
+Whichever route you take, two rules hold. `bless` a hashref, not an arrayref, unless you have measured that the memory matters — a hashref survives a new attribute, an arrayref does not. And never let a caller reach into `$obj->{field}` from outside the class: with `Moo` that is what `is => 'ro'` prevents, and with hand-written objects it is a discipline you enforce in review, because nothing else will.
 
 ## Testing and CI
 
@@ -366,6 +468,48 @@ cover -test -report text && cover -report html
 
 Two practical notes. `perl -c` on each shipped module catches syntax errors that `prove` only finds when the module is loaded — a module nothing tests can be broken for months. And `perltidy --assert-tidy` is how formatting gets enforced: it exits non-zero if the file is not already tidy.
 
+## Regexes: the parts that actually cause incidents
+
+Perl's regex engine is the reason a lot of the world's text processing is written in Perl, and the reason a lot of production incidents involve a `=~`. The dangerous parts are specific.
+
+**Catastrophic backtracking.** A pattern with nested quantifiers over an ambiguous alternation is exponential in the input length: `/(\w+\s?)+$/` on a 30-character line of non-matching text takes minutes. The tells in review are `(a+)+`, `(a|a)*` and `.*.*`. Fixes, in order: rewrite so the alternation is anchored (`\A(?:word|phrase)\z`), use a possessive quantifier or an atomic group (`(?>...)`) where the engine supports it, or cap the input length before matching. A regex applied to an attacker-supplied field without a length cap is a denial-of-service primitive, and this is the single most common Perl security finding.
+
+**`/g` in scalar versus list context.** In list context `my @all = $s =~ /(\d+)/g` returns every capture; in scalar context the same expression returns only the *count* of matches — the "goatse" idiom `my $n = () = $s =~ /x/g` exists because people get that wrong. And `while ($s =~ /(\w+)/g)` keeps position in `pos($s)`; a second regex on the same string resets it unless you use `/c`.
+
+**`$1` is global and volatile.** It survives until the next successful match *anywhere*, including one inside a called function. Copy captures out immediately — `my ($id, $ts) = ($1, $2);` on the next line — or use named captures into `%+`, which is safer because a nested match clobbers `%+` too but at least the names document intent.
+
+```perl
+my $line_re = qr{
+    \A
+    (?<ip>    \d{1,3}(?:\.\d{1,3}){3} ) \s+
+    (?<ident> \S+ )                     \s+
+    (?<user>  \S+ )                     \s+
+    \[ (?<ts> [^\]]+ ) \]               \s+
+    " (?<req> [^"]* ) "
+}x;
+
+if ($line =~ $line_re) {
+    my %f = %+;                      # snapshot, immediately
+    printf "%s %s %s\n", @f{qw(ip ts req)};
+}
+```
+
+**Anchors and newlines.** `^` and `$` match at internal newlines unless you use `\A` and `\z`; `/m` makes `^`/`$` per-line deliberately. `\Z` allows a trailing newline, `\z` does not. Use `\A`/`\z` for validation and you stop writing patterns that accept a valid first line followed by garbage.
+
+**`\Q...\E` for literals.** A user-supplied string interpolated into a pattern is an injection: `.` and `+` become metacharacters and a crafted value changes what the pattern means. `qr/\Q$user_input\E/` escapes it; raw interpolation does not.
+
+**`/x` and `/xx` for readability.** Whitespace and comments inside the pattern; `s///xx` also ignores whitespace inside character classes. Every pattern longer than about 40 characters should be `/x` and split across lines, because the alternative is a single line nobody reviews.
+
+**Lookbehind must be fixed-width** (variable-length lookbehind is not supported in core Perl). `(?<=\d+)` is a compile error; `(?<=\d)` and `(?<=abc|def)` are fine. Reach for `\K` instead — `s/\bfoo\K\w+//` resets the match start and does what a variable lookbehind was meant to do.
+
+**`(?{ ... })` and `(??{ ... })` execute Perl during matching** and require `use re 'eval'` unless the pattern is a literal. Never enable that on a pattern built from input: it is remote code execution. `use re 'strict'` (5.22+) warns about constructs with surprising semantics and is worth turning on in new modules.
+
+**Substitution flavours.** `s///r` returns the new string and leaves the original alone — use it in functional code. `s///e` evaluates the replacement as code, a footgun over untrusted data. `tr///` is character translation, not regex, and `tr/a-z/A-Z/r` is the fast ASCII case fold. `fc($s)` is the correct fold for comparison (5.16+), because `lc` is not a fold and mishandles the German sharp s.
+
+**Unicode in patterns.** `\w`, `\d` and `\s` follow Unicode rules on a decoded string and ASCII rules on a byte string; `/a` forces ASCII, `/u` forces Unicode, `/l` uses the locale (avoid). `\p{Script=Greek}` and `\p{Lu}` match properties, which is what you want instead of hand-written ranges. Sorting and case folding of decoded text needs `Unicode::Collate` and `fc`; `sort { $a cmp $b }` on decoded strings compares code points, not collation order.
+
+One habit covers most of this: precompile every non-trivial pattern into a `qr//` at file scope, name the captures, and write a test with a line that should *not* match. The tests for a regex are the only specification it has.
+
 ## Honest notes on modern usage
 
 Perl 5 is not a growth language. New projects mostly go elsewhere, the conference circuit is small, and "Perl is dead" is a claim you will hear from people who have never had to parse a 40 GB log with a one-liner. The accurate version:
@@ -379,6 +523,47 @@ Perl 5 is not a growth language. New projects mostly go elsewhere, the conferenc
 - **When you need C, you have two routes.** XS (via `Inline::C` while prototyping, or a hand-written `.xs` file with `ExtUtils::MakeMaker`) compiles against the interpreter's API and is the fast, fragile option; `FFI::Platypus` calls a shared library at runtime with no compiler and is the one to reach for first.
 
 The practical stance: treat Perl as a maintenance language with an excellent text-processing core, write new modules when the problem is text or glue, and do not start a greenfield web product unless the team already knows it.
+
+## Unicode, encodings and the I/O layer
+
+Perl's model is two-layered and the layers are explicit: a string is either a sequence of **bytes** or a sequence of **characters**, the internal `UTF8` flag says which, and every encoding bug is a place where the program assumed the wrong one.
+
+The rules:
+
+- **Decode on input, encode on output.** `:encoding(UTF-8)` in the `open` mode does both at once for a file handle; `Encode::decode('UTF-8', $bytes)` and `Encode::encode('UTF-8', $chars)` do it explicitly for a string. Nothing else converts. `use utf8;` only tells the *parser* that the source file is UTF-8; it does not affect I/O at all, and believing it does is the most common mistake in the language.
+- **Set the standard streams once, at the top of the program.** `use open qw(:std :encoding(UTF-8));` makes `STDIN`, `STDOUT` and `STDERR` character streams. Without it, `print` of a decoded string emits a `Wide character in print` warning and writes UTF-8 bytes to a filehandle that was never told the encoding — which works by accident on Linux and breaks when the bytes are re-read as Latin-1.
+- **Bytes out of a socket are bytes.** `HTTP::Tiny` gives you bytes; JSON is defined as UTF-8 bytes, so `decode_json` expects bytes and `encode_json` returns bytes. Passing it a decoded string double-encodes; passing it bytes that were already decoded somewhere else gives you `Malformed UTF-8 character`.
+- **A decoded string's `length` is characters, `length(encode('UTF-8', $s))` is bytes.** `substr` on a decoded string is character-safe. `substr` on a byte string can split a multi-byte character in half, producing invalid UTF-8 that fails the next decode.
+
+```perl
+#!/usr/bin/env perl
+use v5.36;
+use open qw(:std :encoding(UTF-8));
+use Encode qw(decode encode);
+use Unicode::Collate;
+
+my $path = shift // die "usage: $0 FILE\n";
+
+open(my $fh, '<:encoding(UTF-8)', $path) or die "open $path: $!\n";
+my %freq;
+while (my $line = <$fh>) {
+    chomp $line;
+    $freq{$_}++ for grep { length } split /\s+/, $line;
+}
+close($fh) or die "close $path: $!\n";
+
+my $coll = Unicode::Collate->new;
+for my $w (sort { $freq{$b} <=> $freq{$a} or $coll->cmp($a, $b) } keys %freq) {
+    printf "%6d  %s (%d chars, %d bytes)\n",
+        $freq{$w}, $w, length($w), length(encode('UTF-8', $w));
+}
+```
+
+Mojibake has a signature, and reading it backwards identifies the bug. `Ã©` where `é` belongs means UTF-8 bytes were decoded as Latin-1 — decode was applied to already-decoded data, or a `:encoding(ISO-8859-1)` layer was applied to a UTF-8 file. `?` where a character belongs means an encode into a charset that cannot represent it, with the default `Encode` check of 0 (silent replacement); pass `Encode::FB_CROAK` to turn that into an exception instead. And a `Wide character in print` warning means a decoded string reached a byte handle — add the layer, do not `binmode` the string away.
+
+Two more places the model leaks. `lc`/`uc` on decoded strings handle Unicode, but `fc` is the one to use for comparison, because case folding is not lowercasing (`"STRASSE" fc` and `"straße" fc` agree; `lc` does not). And regular expressions on a decoded string are Unicode-aware, so `\w` matches `é` — if you meant ASCII identifiers, say `/a` or `[A-Za-z0-9_]`, or a validation pattern written against bytes will start accepting input it used to reject.
+
+On the command line the encoding of `@ARGV` is bytes, always, whatever `use open` says — `use open` affects the standard streams and files you open, not arguments. Decode them yourself (`decode('UTF-8', $ARGV[0])`) or accept that filenames are bytes and pass them to `open` untouched, which is usually the correct answer on Linux.
 
 ## Top defects
 
@@ -466,6 +651,21 @@ Measure with `Devel::NYTProf` and nothing else first: `perl -d:NYTProf script.pl
 
 The waste: `study()` and rewriting regexes to avoid `$&` or `$'`. `study` has been a no-op for years, and the old penalty that made every match slow if the program used `$&` was removed in 5.18. Both are folklore repeated from 1990s books, and neither moves a modern profile.
 
+## Where it hurts at scale
+
+Perl scales by process, and every cost below is a consequence of that.
+
+- **No types means no compiler as a reviewer.** `perl -c` checks syntax and nothing else; a typo in a hash key is a runtime `undef`, and a wrong argument order is silently accepted. The substitutes are `use strict`/`warnings` everywhere, signatures with defaults, boundary coverage in `Test::More`, and `perlcritic` at severity 3. None is a type checker, and a 200k-line codebase without a strong suite is one nobody refactors.
+- **Memory per process is the unit of scale.** A mod_perl or PSGI worker holds one interpreter with every loaded module; a large app is 100–200 MB per worker before it serves a request, and the fix is fewer, longer-lived workers or splitting the app. Reference cycles leak until the process exits, so a long-running worker with a self-referential cache grows monotonically — `Scalar::Util::weaken` on the back-reference, or a bounded cache with `Cache::LRU`/`CHI`.
+- **`ithreads` copy the interpreter.** `threads->create` duplicates every loaded module's data; a 150 MB process with four threads is 600 MB, and shared data needs `threads::shared` with its own locking. Real parallelism is `fork` (cheap, copy-on-write) plus a queue — `Parallel::ForkManager`, `Gearman`, `Minion`, or a job table.
+- **Globals and `local` are how state leaks.** `$/`, `$,`, `$\`, `$|`, `$@`, `$!`, `$_` are per-process; a library that sets `local $/` inside a `while` loop, or leaves `$_` aliased to a caller's variable, is a bug that appears only under nesting. Never modify `$_` in a helper; take an argument.
+- **Monkeypatching is load-order-dependent.** `sub Foo::bar { ... }` in two modules, or a `Moose`/`Moo` `around` applied from outside the class, behaves differently depending on which module loaded first. It is a legitimate technique for testing and a liability for production, and the difference is whether the patch lives behind `t/lib/`.
+- **`@INC` is global.** `use lib` pushes onto it for the whole process, so a plugin that adds a path changes what every later `require` resolves. `local @INC` inside a `require` block, or `FindBin` plus an absolute path, is the containment.
+- **Refactoring tools are weak.** There is no reliable rename across a Perl codebase; `perlcritic`, `PPI` and `App::PRT` cover parts of it, but the honest technique is small modules with tests, changed one at a time. A file over about 2,000 lines is unreviewable, and the fix is extraction, not discipline.
+- **Profiling is not optional at this size.** `Devel::NYTProf` gives line-level timing and is the only tool that reliably finds the 5% of lines taking 80% of the time; `Devel::Size` answers "why is this hash 400 MB"; `Devel::Cycle` finds the reference loops that keep it alive.
+
+What scales well: text munging, log and mail processing, anything fork-per-job, and anything whose bottleneck is a database or a network call. That is not a coincidence — those are the workloads the language was built for, and a Perl service doing something else is fighting its own shape.
+
 ## Security
 
 - **Two-argument `open`, and shell metacharacters in filenames.** `open(FH, $file)` treats a leading or trailing `|` as a pipe to a command; a filename from a request becomes command execution. Fix: `open(my $fh, '<', $file)` and check the return; never let input supply the mode.
@@ -475,6 +675,57 @@ The waste: `study()` and rewriting regexes to avoid `$&` or `$'`. `study` has be
 - **Deserialisation.** `Storable::thaw`, `YAML::Load` and `Data::Dumper`-style round-trips on untrusted data can instantiate arbitrary blessed references and trigger their destructors. Fix: `JSON` or a validated parser, `Storable::thaw` only on data you wrote, `YAML::PP` in safe mode.
 - **SQL injection with DBI.** Interpolated SQL, and the subtler case of `LIKE` with unescaped `%`/`_` wildcards from input. Fix: placeholders (`$dbh->prepare('... WHERE name = ?')` then `execute($name)`), and escape wildcards when building a `LIKE` pattern.
 - **Path traversal and temp-file races.** `open` on `"$dir/$name"` with `..` in the name, or a predictable temp filename opened without `O_EXCL`. Fix: `File::Spec->rel2abs` plus a prefix check against the intended root, and `File::Temp` for anything temporary.
+
+## Style and conventions
+
+Perl has a culture of style guides (`perlstyle`, `Perl::Critic`, Damian Conway's *Perl Best Practices*) and the practical subset is short.
+
+- **`use v5.36;` first line after the shebang**, in every file. It buys `strict`, `warnings`, `say`, `state`, signatures and a version floor in one statement, and it is the only line that tells a reader what dialect the file is.
+- **`my` at the smallest scope that works**, never at the top of the file. A `my` that outlives its use is a variable someone will reuse for something else.
+- **Sub names `snake_case`, verbs first**: `load_config`, `parse_line`, `is_valid`. Predicates return a boolean and start with `is_`/`has_`/`can_`; procedures that mutate say so. Classes are `Title::Case` and their file path matches the package name exactly.
+- **Constants via `use constant`** (or `Readonly` when you need interpolation and object semantics), never a `our $CONSTANT` that anyone can reassign:
+
+```perl
+use constant MAX_RETRIES => 3;
+use constant { OK => 0, WARN => 1, ERR => 2 };
+```
+
+- **Return early, fail loudly.** `open(...) or die "open $path: $!"` at the point of failure beats a nested `if` that returns a status nobody checks. Every `die` message carries the operation, the path and `$!`.
+- **Postfix modifiers for one action, braces for more.** `next if $line =~ /^#/;` is idiomatic; a postfix `if` wrapping three statements is not.
+- **`List::Util` and `List::MoreUtils` before a hand-written loop.** `sum`, `max`, `min`, `any`, `all`, `none`, `first`, `uniq`, `pairwise` are core, XS-fast, and clearer than the equivalent `for`.
+- **Avoid `$_` in anything longer than a one-liner.** In a `for` loop over 30 lines, `$_` is a variable nobody can search for. Name it.
+- **`sprintf`/`printf` for output formatting**, `join` for building strings, and never `$,`/`$\` to set output separators globally — they leak into every print in the process.
+- **POD for the module's public interface** (`=head1 NAME`, `=head1 SYNOPSIS`, `=head1 METHODS`), placed after `__END__` or at the end of the file. `perldoc` and MetaCPAN both read it, and a module without a SYNOPSIS is a module nobody adopts.
+- **`perltidy` with a committed `.perltidyrc`,** so the diff is about the change and not the whitespace. `perltidy --assert-tidy` in CI makes it enforced rather than suggested.
+
+A module that passes review without discussion, and the one-line bug it avoids:
+
+```perl
+package Log::Line;
+use v5.36;
+
+use constant FIELDS => qw(ip ident user ts request status bytes);
+
+# wrong: no limit, so a request line containing spaces shifts every later field
+sub parse_naive ($class, $line) {
+    my %self;
+    @self{ FIELDS() } = split /\s+/, $line;
+    return bless \%self, $class;
+}
+
+# right: cap the split, check the count, then build the object in one statement
+sub parse ($class, $line) {
+    my @parts = split /\s+/, $line, 7;      # 7th field keeps its internal spaces
+    return undef if @parts < 7;              # a short line is not a log line
+    my %self;
+    @self{ FIELDS() } = @parts;
+    return bless \%self, $class;
+}
+
+1;
+```
+
+`split` without a limit is the classic silent corruption in log and CSV parsers: the field with spaces inside it becomes two fields and everything after it moves one slot left, so `status` holds part of the request and nothing raises an error. That is the reason the style rules exist — the failures in this language are quiet, and the conventions that survive are the ones that make a wrong line look wrong.
 
 ## Review checklist
 
@@ -498,4 +749,4 @@ The waste: `study()` and rewriting regexes to avoid `$&` or `$'`. `study` has be
 - [perldelta — what changed in the current release](https://perldoc.perl.org/perldelta)
 - [MetaCPAN — module search and release history](https://metacpan.org/)
 
-Checked December 2026. The release cadence and the even/odd minor-number convention are long-standing and stable; the specific feature-to-version mapping above is the part that ages, so confirm it against `perldelta` for the release you target rather than against any summary, including this one. The `perlhist` record is the only authoritative list of release dates.
+Record the interpreter in the project's own metadata (`perl -V` prints the build, `perl -v` the version) and in CI, because a distribution's `perl` can be years behind the release notes you are reading; `perl -MExperimental` and `feature::compat::*` tell you which features are still gated. Checked December 2026. The release cadence and the even/odd minor-number convention are long-standing and stable; the specific feature-to-version mapping above is the part that ages, so confirm it against `perldelta` for the release you target rather than against any summary, including this one. The `perlhist` record is the only authoritative list of release dates.

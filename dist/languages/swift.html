@@ -35,10 +35,10 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Swift</span></nav>
   <h1>Swift</h1>
-  <p class="muted" style="font-size:14px">19 sections · <code>references/languages/swift.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/swift.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">22 sections · <code>references/languages/swift.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/swift.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Multi-paradigm: OOP, protocol-oriented, functional. Static, nominal, strong; optionals are in the type system; <code>struct</code>/<code>enum</code> are value types, <code>class</code> is a reference type</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>None — AOT-compiled to native code through LLVM; ARC for memory; the Swift runtime plus Objective-C interop on Apple platforms</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>SwiftPM (<code>Package.swift</code>, <code>swift build</code>) for packages, CLIs, servers; Xcode + <code>xcodebuild</code> for app bundles and anything needing signing</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p>Swift Testing (<code>@Test</code>, <code>#expect</code>) and XCTest, both discovered by <code>swift test</code>; XCUITest for UI journeys</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p>SwiftLint (<code>swiftlint --strict</code>); <code>swift format lint</code> for layout rules</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>swift format</code> — swift-format ships inside the toolchain from Swift 6.0; <code>swiftlint --fix</code> covers a small subset</p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>LLDB, through Xcode or <code>lldb .build/debug/App</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>Instruments via <code>xcrun xctrace</code>: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency, Hangs</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.1 in spring, 6.2 in autumn), patch releases between — check the swift.org blog for the current one</p></strong></div><div class="poster-cell"><span>Concurrency model</span><strong><p>Structured concurrency: <code>async</code>/<code>await</code>, <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> isolation, <code>Sendable</code>; data races are compile errors in Swift 6 language mode</p></strong></div><div class="poster-cell"><span>Memory management</span><strong><p>ARC — the compiler inserts retain/release; reference cycles are yours to break, no collector will do it</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>iOS, macOS, watchOS, tvOS, visionOS apps and frameworks; servers (Vapor, Hummingbird); command-line tools; Swift Embedded on microcontrollers</p></strong></div><div class="poster-cell"><span>Stability</span><strong><p>ABI-stable on Apple platforms since Swift 5.0 (2019), module stability via <code>.swiftinterface</code>; Linux links the Swift runtime into the binary</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Multi-paradigm: OOP, protocol-oriented, functional. Static, nominal, strong; optionals are in the type system; <code>struct</code>/<code>enum</code> are value types, <code>class</code> is a reference type</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>None — AOT-compiled to native code through LLVM; ARC for memory; the Swift runtime plus Objective-C interop on Apple platforms</strong></div><div class="poster-cell"><span>Package and build tool</span><strong>SwiftPM (<code>Package.swift</code>, <code>swift build</code>) for packages, CLIs, servers; Xcode + <code>xcodebuild</code> for app bundles and anything needing signing</strong></div><div class="poster-cell"><span>Test runner</span><strong>Swift Testing (<code>@Test</code>, <code>#expect</code>) and XCTest, both discovered by <code>swift test</code>; XCUITest for UI journeys</strong></div><div class="poster-cell"><span>Linter</span><strong>SwiftLint (<code>swiftlint --strict</code>); <code>swift format lint</code> for layout rules</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>swift format</code> — swift-format ships inside the toolchain from Swift 6.0; <code>swiftlint --fix</code> covers a small subset</strong></div><div class="poster-cell"><span>Debugger</span><strong>LLDB, through Xcode or <code>lldb .build/debug/App</code></strong></div><div class="poster-cell"><span>Profiler</span><strong>Instruments via <code>xcrun xctrace</code>: Time Profiler, Allocations, Leaks, SwiftUI, Concurrency, Hangs</strong></div><div class="poster-cell"><span>Release cadence</span><strong>Major releases roughly twice a year alongside Xcode betas (6.0 in September 2024, 6.1 in spring, 6.2 in autumn), patch releases between — check the swift.org blog for the current one</strong></div><div class="poster-cell"><span>Concurrency model</span><strong>Structured concurrency: <code>async</code>/<code>await</code>, <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> isolation, <code>Sendable</code>; data races are compile errors in Swift 6 language mode</strong></div><div class="poster-cell"><span>Memory management</span><strong>ARC — the compiler inserts retain/release; reference cycles are yours to break, no collector will do it</strong></div><div class="poster-cell"><span>Where it is used</span><strong>iOS, macOS, watchOS, tvOS, visionOS apps and frameworks; servers (Vapor, Hummingbird); command-line tools; Swift Embedded on microcontrollers</strong></div><div class="poster-cell"><span>Stability</span><strong>ABI-stable on Apple platforms since Swift 5.0 (2019), module stability via <code>.swiftinterface</code>; Linux links the Swift runtime into the binary</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Swift is statically and nominally typed: protocol conformance is declared, not inferred from shape, so <code>any P</code> boxes a value behind a witness table while <code>some P</code> keeps it concrete and inlinable. Memory is ARC, not tracing GC — the compiler inserts retain/release pairs, so a strong reference held by a closure, or a two-way delegate link, is a leak no collector will ever reclaim. Concurrency is checked at compile time in Swift 6 language mode: <code>async</code>/<code>await</code> over structured <code>Task</code>/<code>TaskGroup</code>, <code>actor</code> for isolation, <code>Sendable</code> for values crossing isolation domains, and a data race is an error rather than a warning. You build with <code>swift build</code>/<code>swift test</code> for packages or <code>xcodebuild</code> for apps, and ship native binaries — no VM, no bytecode, no JIT in the shipping path.</p>
@@ -103,6 +103,102 @@ let summary = outcomes.map { outcome -&gt; String in
 <p>Protocols with associated types are the workhorse abstraction, and <code>some</code> versus <code>any</code> decides whether you pay for a witness table: <code>func makeDecoder() -&gt; some Decoder</code> returns one concrete type with static dispatch, <code>[any Decoder]</code> boxes values behind a witness table. An associated type plus a <code>typealias</code> in the conforming type is all it takes.</p>
 <p>Generics are constrained by <code>where</code> clauses and protocol composition rather than inheritance — <code>extension Sequence where Element: Comparable { func isSorted() -&gt; Bool { zip(self, dropFirst()).allSatisfy { $0 &lt;= $1 } } }</code> is the whole idea.</p>
 <p>Property wrappers and result builders are how SwiftUI and <code>@Observable</code> work, so you meet them whether or not you write them: a wrapper is a struct with a <code>wrappedValue</code>, and <code>@Clamped(0...100) var level: Int</code> is sugar for storage plus an <code>init(wrappedValue:)</code>.</p>
+<h2 id="memory-ownership-and-arc">Memory, ownership and ARC</h2>
+<p>There is no collector and no mark-and-sweep pause: the compiler emits <code>swift_retain</code>/<code>swift_release</code> around every strong assignment, and an object dies the instant its count reaches zero. That gives deterministic <code>deinit</code> — which people rely on for closing files, cancelling tasks and releasing caches — and it gives you cycles that nothing will ever collect.</p>
+<p>Four reference kinds, and the compiler enforces the difference:</p>
+<ul><li><strong>Strong (default).</strong> <code>var x = Foo()</code> retains; the local releases at scope exit. Storing a strong reference in a property of an object that the reference itself owns is the cycle.</li><li><strong><code>weak</code>.</strong> Zeroing. <code>weak var delegate: (any Delegate)?</code> becomes <code>nil</code> automatically when the target dies, so reading it is always safe and always optional. Requires a class type or an <code>AnyObject</code>-bound protocol — a <code>weak</code> to a <code>struct</code> does not compile.</li><li><strong><code>unowned</code>.</strong> Non-zeroing and non-optional. No refcount traffic, no <code>nil</code> check, and a dangling read is undefined behaviour that usually shows up as <code>EXC_BAD_ACCESS</code> at an address near zero. Only for a lifetime you can prove: a child pointing at a parent that owns it.</li><li><strong><code>unowned(unsafe)</code>.</strong> Same, minus the runtime assertions. It exists for Objective-C interop; do not reach for it in Swift.</li></ul>
+<p>Copy-on-write is the other half of the model, and it is why value semantics are cheap:</p>
+<pre><code>var a = Array(0..&lt;1_000_000)   // one buffer, one owner
+var b = a                      // still one buffer; refcount on the storage is 2
+b[0] = 99                      // isUniquelyReferenced fails, so the buffer is copied
+print(a[0], b[0])              // 0 99</code></pre>
+<p><code>Array</code>, <code>Dictionary</code>, <code>Set</code> and <code>String</code> all work this way, so passing a large array into a function is a retain, not a memcpy. The cost appears when a function takes <code>inout</code> of a value that is also referenced elsewhere — the copy happens at the mutation, which is why a hot loop that appends to an <code>inout</code> array parameter can be slower than one that owns its buffer.</p>
+<p>A cycle, and the one-line fix:</p>
+<pre><code>final class Feed {
+    var onRefresh: (() -&gt; Void)?
+    deinit { print(&quot;Feed deinit&quot;) }        // never prints while the cycle exists
+}
+
+final class Controller {
+    let feed = Feed()
+    func wire() {
+        // Before: feed -&gt; closure -&gt; controller -&gt; feed. Neither is ever freed.
+        // feed.onRefresh = { self.reload() }
+        feed.onRefresh = { [weak self] in self?.reload() }
+    }
+    func reload() {}
+}</code></pre>
+<p><code>deinit</code> is your cycle detector. If a view controller&#x27;s <code>deinit</code> does not fire after dismissal, something holds it: a closure capturing <code>self</code> strongly, a <code>Timer</code> with a target, a <code>NotificationCenter</code> observer with a selector, a strong delegate, or a <code>DispatchSourceTimer</code> whose handler captures <code>self</code>.</p>
+<p>Swift 5.9 added noncopyable types for the cases where even one retain is too much:</p>
+<pre><code>struct FileDescriptor: ~Copyable {
+    private let fd: Int32
+
+    init(path: String) throws {
+        let handle = open(path, O_RDONLY)
+        guard handle &gt;= 0 else { throw POSIXError(.ENOENT) }
+        self.fd = handle
+    }
+
+    deinit { close(fd) }                   // legal on a noncopyable struct
+
+    borrowing func size() -&gt; Int64 {
+        var st = stat()
+        fstat(fd, &amp;st)
+        return Int64(st.st_size)
+    }
+}
+
+// `let f = try FileDescriptor(path: ...)` cannot be duplicated, copied into an
+// array, or captured by an escaping closure. Passing it to a non-`borrowing`
+// parameter consumes it, and the deinit runs at that point.</code></pre>
+<p><code>InlineArray&lt;4, Int&gt;</code> (Swift 6.2, SE-0453) and <code>Span</code> (Swift 6.2, SE-0447) finish the story for numeric work: a fixed-size array stored inline with no heap allocation, and a non-escaping view over contiguous memory that the compiler can prove does not outlive its owner. Both are new enough that you should check the current release before depending on them in shared code.</p>
+<h2 id="macros-and-metaprogramming">Macros and metaprogramming</h2>
+<p>Swift has no preprocessor and no runtime reflection over your types, so macros are the compile-time extension point: a separate compiler-plugin target parses the call site with SwiftSyntax and returns source text that is type-checked in place. They are syntax-directed and hygienic-ish (the expansion is real code in your module), which is why <code>@Observable</code>, <code>@Model</code>, <code>#Predicate</code> and <code>#Preview</code> all ship as macros rather than compiler magic.</p>
+<p>Two roles, declared on the macro&#x27;s own signature:</p>
+<ul><li><strong>Freestanding</strong> — used where an expression or declaration would go: <code>@freestanding(expression)</code> for <code>#stringify(x)</code>, <code>@freestanding(declaration)</code> for something like <code>#warning</code>-style generated declarations.</li><li><strong>Attached</strong> — decorates an existing declaration: <code>@attached(member)</code> adds members, <code>@attached(peer)</code> adds siblings, <code>@attached(accessor)</code> writes getters/setters, <code>@attached(extension)</code> adds conformances, <code>@attached(memberAttribute)</code> decorates members.</li></ul>
+<p>A working freestanding expression macro, in full:</p>
+<pre><code>// Sources/StringifyMacros/StringifyMacros.swift — the compiler plugin
+import SwiftCompilerPlugin
+import SwiftSyntax
+import SwiftSyntaxBuilder
+import SwiftSyntaxMacros
+
+@main
+struct StringifyPlugin: CompilerPlugin {
+    let providingMacros: [Macro.Type] = [StringifyMacro.self]
+}
+
+public struct StringifyMacro: ExpressionMacro {
+    public static func expansion(
+        of node: some FreestandingMacroExpansionSyntax,
+        in context: some MacroExpansionContext
+    ) -&gt; ExprSyntax {
+        guard let argument = node.arguments.first?.expression else {
+            return &quot;0&quot;
+        }
+        // \(literal:) quotes the description as a Swift string literal.
+        return &quot;(\(argument), \(literal: argument.description))&quot;
+    }
+}</code></pre>
+<p>The library that declares it, and the manifest that wires the two targets together:</p>
+<pre><code>// Sources/Stringify/Stringify.swift
+@freestanding(expression)
+public macro stringify&lt;T&gt;(_ value: T) -&gt; (T, String) =
+    #externalMacro(module: &quot;StringifyMacros&quot;, type: &quot;StringifyMacro&quot;)
+
+let (value, source) = #stringify(1 + 2)   // (3, &quot;1 + 2&quot;)</code></pre>
+<pre><code>// Package.swift
+.macro(
+    name: &quot;StringifyMacros&quot;,
+    dependencies: [
+        .product(name: &quot;SwiftSyntaxMacros&quot;, package: &quot;swift-syntax&quot;),
+        .product(name: &quot;SwiftCompilerPlugin&quot;, package: &quot;swift-syntax&quot;),
+    ]
+),
+.target(name: &quot;Stringify&quot;, dependencies: [&quot;StringifyMacros&quot;]),</code></pre>
+<p>Three practical rules. Pin <code>swift-syntax</code> to the tag matching your toolchain (<code>swift-syntax</code> 601.0.x for Swift 6.1, 602.0.x for 6.2) — a mismatch fails at load time with a plugin error, not a compile error in your code. Macro targets do not ship in the product, so a macro-using library is source-only for consumers on a different toolchain; if that matters, ship the generated code instead. And every macro expansion is compiled, so <code>@Observable</code> on a large class and <code>#Predicate</code> chains are real build time — worth knowing when a 40-line file takes eight seconds to type-check.</p>
+<p><code>swiftc -dump-macro-expansions</code> prints what each macro produced, which is the only sane way to debug one:</p>
+<pre><code>swift build -Xswiftc -dump-macro-expansions 2&gt;&amp;1 | less</code></pre>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>MyApp/                          Xcode app project root
   MyApp.xcodeproj               project file; merge conflicts here are pure pain
@@ -166,6 +262,21 @@ xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=iPhone 1
 xcodebuild -scheme MyApp -configuration Release -archivePath build/MyApp.xcarchive archive
 xcodebuild -exportArchive -archivePath build/MyApp.xcarchive -exportPath build/ipa -exportOptionsPlist Export.plist</code></pre>
 <p>The build path (<code>.build/debug</code>, <code>.build/release</code>) is an implementation detail — read it from <code>--show-bin-path</code> instead of hard-coding it in scripts. <code>swift build -Xswiftc -warnings-as-errors</code> makes CI fail on warnings with no extra config file, and <code>-Xswiftc</code> forwards anything else to the frontend.</p>
+<p>Beyond build and test, four commands earn their place in a Makefile. <code>swift package show-dependencies --format json</code> gives you the resolved graph (useful when two dependencies disagree on a third). <code>swift package resolve</code> fails loudly on an unsatisfiable range before the build starts. <code>swift package diagnose-api-breaking-changes main</code> diffs your public API against a git ref using the checked-in <code>.swiftinterface</code> baseline, which is the only automated answer to &quot;did I break consumers&quot;. And <code>swift package plugin --list</code> shows which build tools the graph provides — <code>swift-format</code> and DocC both ship as plugins now, so <code>swift package plugin --allow-writing-to-package-directory generate-documentation</code> builds docs without a separate tool install.</p>
+<p>Formatting configuration is a file, not a flag, and it is read from the package root upward:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;lineLength&quot;: 110,
+  &quot;indentation&quot;: { &quot;spaces&quot;: 4 },
+  &quot;respectsExistingLineBreaks&quot;: true,
+  &quot;rules&quot;: {
+    &quot;AllPublicDeclarationsHaveDocumentation&quot;: false,
+    &quot;NeverForceUnwrap&quot;: true,
+    &quot;OrderedImports&quot;: true
+  }
+}</code></pre>
+<p><code>swift format</code> writes <code>.swift-format</code> with <code>--configuration</code> pointing anywhere; without a file it uses defaults, which are Apple&#x27;s style and will reformat a house style into theirs. Decide once, commit the file, and make CI run <code>lint</code> so nobody has to argue about it in review. The same JSON is accepted by Xcode 16&#x27;s Format File command, so the editor and CI agree.</p>
+<p>Cross-compiling is a flag on the toolchain, not a separate SDK install: <code>swift build --triple x86_64-unknown-linux-gnu</code> on a macOS host needs a matching SDK, and <code>swift build --static-swift-stdlib</code> produces a binary that does not depend on the Swift runtime being installed. Both are worth knowing before you discover that a Linux container image built from <code>swift:6.1</code> and one built from <code>ubuntu:24.04</code> behave differently.</p>
 <h2 id="swiftpm-xcode-and-the-command-line">SwiftPM, Xcode, and the command line</h2>
 <p>The one thing to internalise: SwiftPM builds executables and libraries, Xcode builds app bundles. SwiftPM will not produce a signed <code>.app</code> or <code>.ipa</code>, will not process <code>Info.plist</code> with build-setting substitution, will not compile <code>.xcassets</code> into <code>Assets.car</code> for an iOS app, and will not run code signing. So:</p>
 <ul><li>Library, CLI, server, plugin, anything cross-platform: SwiftPM only, no <code>.xcodeproj</code>, CI runs <code>swift build &amp;&amp; swift test</code>.</li><li>App: an Xcode project that <em>depends on</em> local SwiftPM packages for the reusable parts. The package holds the testable code; the app target stays thin.</li></ul>
@@ -249,6 +360,45 @@ func makeView() -&gt; some View {
 <p>Two rules people trip over. <code>#available</code> in an <code>if</code> narrows only inside that branch — you cannot hoist it into a <code>let</code> and expect the compiler to track it. And <code>@available</code> on a type does not make its members available: every call site still needs its own guard.</p>
 <p><code>@backDeployed(before:)</code> lets a library inline a copy of a function into the caller so a new stdlib or framework API works below its introduction; it applies to functions only, and only when the library ships the implementation.</p>
 <p>Conditional compilation is the other axis: <code>#if canImport(UIKit)</code> / <code>#elseif canImport(AppKit)</code> picks the platform image type, <code>#if os(Linux)</code> picks a path separator, and <code>#if DEBUG</code> depends on <code>-D DEBUG</code> — which Xcode sets for the Debug configuration and SwiftPM does <em>not</em> set for <code>swift build</code>. That asymmetry has shipped debug logging into release builds more than once: use <code>#if DEBUG</code> in an app, and an explicit <code>swiftSettings: [.define(&quot;DEBUG&quot;)]</code> or a package trait in a package. <code>@_spi(Internal)</code> exposes API to one consumer without documenting it — underscored, unstable, and the right answer only for a framework split you control.</p>
+<h2 id="interop-and-ffi">Interop and FFI</h2>
+<p>Three directions, three different mechanisms, and only one of them is pleasant.</p>
+<p><strong>To Objective-C.</strong> A Swift class inheriting <code>NSObject</code> can be exposed with <code>@objc</code> on individual members or <code>@objcMembers</code> on the type; only members representable in the ObjC runtime survive, so generics, <code>struct</code>s, <code>enum</code>s with associated values and default arguments are not visible. <code>#selector(handleTap(_:))</code> requires the method to be <code>@objc</code>. KVO needs <code>@objc dynamic</code>. The trap is that <code>@objc</code> forces dynamic dispatch through the ObjC message-send table, so annotating a hot method is a measurable slowdown, and <code>@objcMembers</code> on a model class quietly does it to everything.</p>
+<pre><code>@objc final class TapTarget: NSObject {
+    @objc dynamic private(set) var taps = 0
+    @objc func handleTap(_ sender: Any?) { taps += 1 }
+}
+
+let t = TapTarget()
+t.perform(#selector(TapTarget.handleTap(_:)), with: nil)</code></pre>
+<p><strong>From C.</strong> <code>import Darwin</code> on Apple platforms, <code>import Glibc</code> on Linux, or the module of a system library declared in <code>Package.swift</code> with <code>.systemLibrary(name: &quot;czlib&quot;, pkgConfig: &quot;zlib&quot;)</code>. Pointer types map directly (<code>UnsafePointer&lt;CChar&gt;</code> for <code>const char *</code>), and the pattern that keeps you safe is to never store a pointer past the call that produced it:</p>
+<pre><code>func crc32(of data: Data) -&gt; UInt32 {
+    data.withUnsafeBytes { raw in
+        // `raw.baseAddress` is valid only inside this closure.
+        UInt32(zlib_crc32(0, raw.bindMemory(to: Bytef.self).baseAddress, uInt(raw.count)))
+    }
+}</code></pre>
+<p><strong>Out to C.</strong> <code>@_cdecl</code> gives a Swift function a C symbol and C calling convention so a C library can call back into you. It is underscored, it works, and it is the only supported route short of a wrapper:</p>
+<pre><code>@_cdecl(&quot;progress_cb&quot;)
+public func progressCB(done: Int32, total: Int32) -&gt; Int32 {
+    guard total &gt; 0 else { return 1 }        // non-zero asks the C side to abort
+    print(&quot;\(done)/\(total)&quot;)
+    return 0
+}</code></pre>
+<p><strong>Function pointers as parameters.</strong> <code>@convention(c)</code> is how you hand a Swift closure to an API that wants a bare function pointer. The closure must not capture anything, and the context argument is the only way to get state across:</p>
+<pre><code>final class Collector {
+    var seen = 0
+}
+
+let collector = Collector()
+let callback: @convention(c) (UnsafeMutableRawPointer?, Int32) -&gt; Void = { ctx, n in
+    guard let ctx else { return }
+    Unmanaged&lt;Collector&gt;.fromOpaque(ctx).takeUnretainedValue().seen += Int(n)
+}
+// Pass Unmanaged.passUnretained(collector).toOpaque() as the context argument,
+// and make sure the collector outlives the C call.</code></pre>
+<p><strong>To C++.</strong> Swift 5.9 and later can import C++ headers directly with <code>-cxx-interoperability-mode=default</code> (<code>swiftSettings: [.interoperabilityMode(.Cxx)]</code> in a package). Value types, methods and namespaces come across; templates generally do not, and <code>std::string</code>/<code>std::vector</code> map to Swift types with a bridging cost. Treat it as a way to consume a C++ library, not to design a C++-flavoured Swift module.</p>
+<p><strong>To Python, JS, Rust.</strong> There is no supported in-process bridge. Expose a C ABI or an HTTP/Unix-socket boundary; <code>PythonKit</code> and <code>swift-bridge</code> exist and are third-party, so evaluate them as dependencies rather than as features of the language.</p>
+<p>The interop cost that shows up in profiles is bridging, not calling: every <code>String</code> to <code>NSString</code> and <code>Int</code> to <code>NSNumber</code> conversion allocates. In a loop over a large collection coming from an ObjC API, convert once to a Swift <code>Array</code> at the boundary and stay in Swift collections inside.</p>
 <h2 id="idioms-that-matter">Idioms that matter</h2>
 <ul><li><strong><code>let</code> by default, <code>var</code> only where mutation is the point.</strong> Mutation sites become greppable and the compiler blocks accidental writes through a shared reference.</li><li><strong>Reach for <code>struct</code>/<code>enum</code>; use <code>class</code> only for identity, shared mutable state, or Objective-C interop.</strong> Value semantics remove aliasing bugs, and copying is cheap because <code>Array</code>, <code>String</code>, <code>Dictionary</code> and <code>Set</code> are copy-on-write.</li><li><strong><code>guard let</code> at the top of a function, not nested <code>if let</code>.</strong> Preconditions read as a contract, the happy path stays at one indent, and the early return is enforced by the compiler.</li><li><strong>Never <code>!</code> in shipping code.</strong> The crash lands far from the nil, so the stack trace points at the victim rather than the cause; use <code>guard let</code>, <code>??</code>, or change the type so nil is unrepresentable.</li><li><strong>Model state as an <code>enum</code> with associated values, not a bag of booleans.</strong> Illegal states become unrepresentable and exhaustive <code>switch</code> turns a missed case into a compile error.</li><li><strong><code>some P</code> on returns, <code>any P</code> only for heterogeneous storage.</strong> <code>some</code> keeps static dispatch and inlining; <code>any</code> boxes the value and dispatches through a witness table per call.</li><li><strong>Escaping closures that capture <code>self</code> need <code>[weak self]</code>; <code>unowned</code> only when the closure provably cannot outlive the object.</strong> A wrong <code>unowned</code> is a crash under load, not a leak you can measure later.</li><li><strong><code>String</code> is a collection of grapheme clusters, not bytes or UTF-16.</strong> Index with <code>String.Index</code> and <code>index(_:offsetBy:)</code>; convert to <code>[Character]</code> once if you truly need integer offsets, and use <code>unicodeScalars</code>/<code>utf8</code> for protocol work.</li><li><strong>Money in <code>Decimal</code>; dates through an explicit <code>Calendar</code>, <code>TimeZone</code> and <code>Locale</code>.</strong> <code>Double</code> money drifts at the third decimal, and the default locale is whatever the device is set to, so tests pass in one country and fail in another.</li><li><strong><code>try?</code> erases the reason a call failed.</strong> Use <code>try</code> with <code>do</code>/<code>catch</code>, or <code>Result</code> when the caller must branch; <code>fatalError</code>/<code>precondition</code> are for broken invariants, never for input the user controls (<code>assert</code> is compiled out in release).</li></ul>
 <h2 id="common-tasks-with-code">Common tasks, with code</h2>
@@ -309,6 +459,27 @@ xcrun xctrace record --template &#x27;Time Profiler&#x27; --launch -- .build/rel
 <p>The Thread Sanitizer is the fastest way to find a race that only appears under load: it needs a test that exercises the concurrent path, and it slows execution by roughly 5-15x, so run it on a small input. Address Sanitizer catches the use-after-free a wrong <code>unowned</code> produces.</p>
 <p>A Swift stack trace reads bottom-up: frames above the crash are your callers, frames below are the runtime. <code>EXC_BREAKPOINT</code>/<code>__pthread_kill</code> in frame 0 with your code just below is a trap — a force unwrap, a failed <code>precondition</code>, an out-of-range subscript, an <code>unowned</code> that died. <code>EXC_BAD_ACCESS</code> at a low or <code>0xdeadbeef</code>-ish address is a message to a deallocated object, and the frame above it is where the dangling reference was used, not where it was created.</p>
 <p>Four tells that identify the usual culprit: a leak that grows once per screen visit is a closure capturing <code>self</code> or a strong delegate; a crash whose stack passes through a <code>!</code> or <code>as!</code> in a model-mapping file is bad server data meeting optimistic decoding; a UI hang whose trace shows synchronous work inside a <code>@MainActor</code> function is a concurrency annotation on top of blocking I/O; and <code>Swift runtime failure: data race detected</code> under <code>-sanitize=thread</code> is a <code>Sendable</code> claim you have not earned.</p>
+<p>A leak hunt, start to finish. The symptom is a settings screen whose memory never comes back. Instruments&#x27; Leaks template first, because it tells you <em>what</em> leaked; the Allocations template&#x27;s generation analysis tells you whether it grows per visit:</p>
+<pre><code>xcrun xctrace record --template &#x27;Leaks&#x27; --time-limit 60s \
+  --attach $(pgrep -f MyApp) --output leaks.trace
+xcrun xctrace export --input leaks.trace --xpath &#x27;/trace-toc/run[@number=&quot;1&quot;]/data/table[@schema=&quot;leaks&quot;]&#x27;</code></pre>
+<p>Leaks lists the object and its retain path. If the object is <code>SettingsViewController</code> and the path runs through a closure, the answer is a capture list. Confirm in LLDB before you change anything — <code>po</code> the object, then ask the runtime who holds it:</p>
+<pre><code>lldb .build/debug/wordcount
+# (lldb) b SettingsViewController.deinit
+# (lldb) run
+# breakpoint never hit -&gt; the object is still alive at the point you expected it gone
+# (lldb) expr -l swift -- import MyApp
+# (lldb) po $arg1            # self, on a deinit breakpoint</code></pre>
+<p>A cycle through a <code>Timer</code> or a <code>DispatchSourceTimer</code> behaves the same way and is easier to miss: the run loop holds the timer, the timer holds the handler, the handler holds <code>self</code>. Invalidate the timer in <code>deinit</code> — and notice that <code>deinit</code> never runs, so you need <code>viewDidDisappear</code> or a weak timer wrapper instead. That is the shape of most &quot;deinit is never called&quot; reports: the cleanup that would break the cycle lives in the thing that cannot be cleaned up.</p>
+<p>A race hunt. The Thread Sanitizer report is unambiguous once you can read it:</p>
+<pre><code>WARNING: ThreadSanitizer: data race (pid=4812)
+  Write of size 8 at 0x7b0c00001040 by thread T3:
+    #0 TokenStore.cache.setter TokenStore.swift:14 (App:x86_64+0x2f19)
+    #1 closure #1 in TokenStore.load TokenStore.swift:22 (App:x86_64+0x3122)
+  Previous read of size 8 at 0x7b0c00001040 by main thread:
+    #0 TokenStore.cache.getter TokenStore.swift:14 (App:x86_64+0x2e88)
+  Location is heap block of size 32 at 0x7b0c00001040 allocated by main thread</code></pre>
+<p>Read it as: two threads, same field, one write and one read, no synchronisation between them. The fix is never &quot;add a lock around the read&quot; — it is to put the state behind the <code>actor</code> that was supposed to own it, or to make it a <code>let</code> value that gets replaced atomically. TSan does not report <code>Sendable</code> violations; the compiler does that. TSan reports the ones the compiler could not see, usually through a class shared before Swift 6 mode was on.</p>
 <h2 id="error-decoder">Error decoder</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Unexpectedly found nil while unwrapping an Optional value</code></td><td>A <code>!</code> (or IUO) hit nil</td><td>Replace with <code>guard let</code>/<code>??</code>; log the payload that produced nil</td></tr><tr><td><code>Fatal error: Index out of range</code></td><td>Subscript past <code>count</code></td><td>Use <code>indices</code>, <code>first</code>, or check <code>isEmpty</code> first</td></tr><tr><td><code>Type &#x27;X&#x27; does not conform to protocol &#x27;Y&#x27;</code></td><td>A required member is missing or mis-typed</td><td>Apply the compiler fix-it; check the exact requirement signature</td></tr><tr><td><code>Main actor-isolated property &#x27;x&#x27; can not be referenced from a nonisolated context</code></td><td>Reaching UI state off the main actor</td><td><code>await MainActor.run { … }</code>, or mark the caller <code>@MainActor</code></td></tr><tr><td><code>Capture of &#x27;self&#x27; with non-Sendable type … in a @Sendable closure</code></td><td>Shared mutable state crossing an isolation boundary</td><td>Make the type <code>Sendable</code>, isolate it in an actor, or pass a snapshot value</td></tr><tr><td><code>Initializer &#x27;init()&#x27; is inaccessible due to &#x27;internal&#x27; protection level</code></td><td>Cross-module access without <code>public</code></td><td>Mark the type and its <code>init</code> <code>public</code>; <code>@inlinable</code> also needs <code>public</code></td></tr><tr><td><code>EXC_BAD_ACCESS (code=1, address=0x…)</code></td><td>Message to freed memory</td><td>Enable Zombie Objects, then find who over-released or who held <code>unowned</code></td></tr><tr><td><code>libc++abi: terminating with uncaught exception of type NSException</code></td><td>An Objective-C exception Swift cannot catch</td><td>Break on <code>objc_exception_throw</code>; validate the collection/index that raised it</td></tr></tbody></table></div>
 <h2 id="testing-and-ci">Testing and CI</h2>
@@ -355,18 +526,35 @@ jobs:
       - run: swift format lint --strict --recursive Sources Tests
       - run: swiftlint --strict</code></pre>
 <p>For an app, replace the last three steps with <code>xcodebuild -scheme MyApp -destination &#x27;platform=iOS Simulator,name=iPhone 16&#x27; test</code> and publish the <code>.xcresult</code> with <code>xcresulttool</code>. Pin Xcode on the runner (<code>sudo xcode-select -s /Applications/Xcode_16.4.app</code> or the current one) — a floating Xcode is a floating SDK and a floating set of warnings.</p>
+<p>If the project is still on XCTest, the mapping is mechanical and worth doing file by file rather than all at once:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>XCTest</th><th>Swift Testing</th></tr></thead><tbody><tr><td><code>class FooTests: XCTestCase</code></td><td><code>struct FooTests</code> (or <code>@Suite</code>)</td></tr><tr><td><code>func testThing()</code></td><td><code>@Test func thing()</code> — the <code>test</code> prefix is not needed</td></tr><tr><td><code>XCTAssertEqual(a, b)</code></td><td><code>#expect(a == b)</code></td></tr><tr><td><code>XCTAssertEqual(a, b, accuracy: 0.01)</code></td><td><code>#expect(abs(a - b) &lt; 0.01)</code></td></tr><tr><td><code>XCTUnwrap(x)</code></td><td><code>try #require(x)</code></td></tr><tr><td><code>XCTFail(&quot;msg&quot;)</code></td><td><code>Issue.record(&quot;msg&quot;)</code></td></tr><tr><td><code>XCTExpectFailure</code></td><td><code>withKnownIssue { }</code></td></tr><tr><td><code>setUpWithError</code> / <code>tearDown</code></td><td><code>init() throws</code> / <code>deinit</code> on the suite struct</td></tr><tr><td><code>measure { }</code></td><td>No equivalent — keep XCTest for performance tests</td></tr></tbody></table></div>
+<p>Two details that bite during migration. <code>@Test</code> functions run in parallel by default within a suite, so any test touching a shared file path, a <code>UserDefaults</code> key or a global now races — mark the suite <code>@Suite(.serialized)</code> or inject the dependency. And <code>#expect</code> evaluates its expression once and reports the sub-expressions, so <code>#expect(model.items.count == 3)</code> gives you <code>model.items.count</code> in the failure output where <code>XCTAssertEqual</code> gave you nothing.</p>
+<p>Snapshot and UI testing have no first-party story beyond XCUITest. For view snapshots, render with <code>ImageRenderer</code> in a test and compare against a stored PNG with a tolerance, keeping the reference images in the test target&#x27;s resources; for XCUITest, the cost is the simulator boot, so put the journeys in one target and run them on a single destination in CI rather than across the matrix.</p>
+<p>Coverage is <code>swift test --enable-code-coverage</code>, then <code>llvm-cov</code> over the <code>.profdata</code> that <code>swift test --show-codecov-path</code> points at:</p>
+<pre><code>swift test --enable-code-coverage
+xcrun llvm-cov report \
+  .build/debug/WordKitPackageTests.xctest/Contents/MacOS/WordKitPackageTests \
+  -instr-profile .build/debug/codecov/default.profdata \
+  --ignore-filename-regex &#x27;Tests|\.build&#x27;</code></pre>
+<p>Chase coverage on the error paths, not the total: a package at 71% with every <code>catch</code> branch exercised is in better shape than one at 88% where the failure paths are untouched. And treat a flaky test as a bug in the test — a <code>Task.sleep</code> used to wait for an async result is the usual cause; replace it with an expectation on the value, or with <code>confirmation { }</code> for a callback that must fire exactly once.</p>
 <h2 id="performance">Performance</h2>
 <p>The cost is rarely arithmetic. It is work on the main thread, SwiftUI re-evaluating bodies, image decode and downsampling, <code>Codable</code> on large payloads, and Objective-C bridging (<code>NSNumber</code>, <code>NSArray</code>, <code>NSString</code>) inside loops. Measure with Instruments&#x27; Time Profiler on a <strong>release</strong> build first, then the SwiftUI instrument for view-body counts and Allocations for steady-state growth.</p>
 <p>Wins in order:</p>
 <ol><li>Get blocking I/O, decoding and image work off the main actor; this is usually the whole problem.</li><li>Reduce SwiftUI invalidation: narrow <code>@Observable</code> reads, keep view identity stable, split large bodies, never create formatters or dates inside <code>body</code>.</li><li>Downsample images at decode time to the display size, cache in an <code>NSCache</code> with a cost limit, never decode full-resolution photos into a list.</li><li>Decode JSON off the main thread into small DTOs; <code>Codable</code> synthesis is fast, allocating huge intermediates is not.</li><li>Kill ObjC bridging in hot loops: stay in Swift collections, avoid <code>NSNumber</code> boxing and <code>NSString</code> round-trips.</li><li><code>reserveCapacity</code> on collections you know the size of; <code>for x in array</code> rather than index loops; <code>ContiguousArray</code> when the buffer must be contiguous.</li></ol>
 <p>The optimisation that wastes time: <code>@inline(__always)</code>, <code>unowned</code> instead of <code>weak</code>, or replacing <code>map</code> with a manual loop before profiling. ARC traffic and closure syntax almost never show up in a real profile; the main-thread block and the re-render do. Similarly, guessing about generic specialisation instead of checking <code>swiftc -O -emit-assembly</code> is how people end up hand-writing <code>_specialize</code> attributes for no gain.</p>
+<p>Two measurement habits that save days. Record a release build, always — a debug build has <code>-Onone</code>, bounds checks and no inlining, so every profile of it is a profile of code you do not ship. And record a named trace you can re-open, not a live session you have to reproduce:</p>
+<pre><code>swift build -c release
+xcrun xctrace record --template &#x27;Time Profiler&#x27; --time-limit 30s \
+  --launch -- .build/release/wordcount fixtures/big.txt --output tp.trace
+open tp.trace                       # or `xctrace export` for the raw table</code></pre>
+<p>Optimisation flags worth knowing: <code>-O</code> (default for release, whole-module) is the one you want; <code>-Osize</code> trades speed for binary size and matters on watchOS and for app-store size limits; <code>-Ounchecked</code> removes precondition and array bounds checks and is a crash waiting for a bug, so it stays out of shipping builds. <code>-Xllvm -inline-threshold=200</code> is the knob people reach for before they have a profile, and it is almost never the answer.</p>
 <h2 id="security">Security</h2>
 <ul><li><strong>Secrets in the app bundle.</strong> API keys in <code>Info.plist</code>, a <code>.swift</code> constant, or <code>UserDefaults</code> are extractable with <code>strings</code> on the IPA. Ship no long-lived secrets in the client; proxy through your backend, and store tokens in the Keychain.</li><li><strong>Weak Keychain accessibility.</strong> The default item class can stay readable after the first passcode entry. Use the <code>ThisDeviceOnly</code> accessibility class for tokens and <code>SecAccessControl</code> with <code>.biometryCurrentSet</code> when biometrics gate the item.</li><li><strong>Broken TLS trust.</strong> A <code>URLSessionDelegate</code> that calls <code>useCredential</code> with a server trust derived from <code>SecTrustGetCertificateAtIndex</code> without evaluating the chain, or that returns <code>URLCredential(trust:)</code> blindly, accepts any certificate. Evaluate with <code>SecTrustEvaluateWithError</code>; if you pin, pin an SPKI hash with a rotation plan and a kill switch.</li><li><strong>Unvalidated deep links and URL schemes.</strong> Custom schemes can be claimed by any installed app, so treating a <code>myapp://reset?token=</code> payload as trusted enables token injection. Use Universal Links and validate host and path.</li><li><strong>WebView bridges.</strong> <code>WKScriptMessageHandler</code> plus <code>evaluateJavaScript</code> with interpolated strings gives any page script native powers. Whitelist message names, never interpolate untrusted strings into JS, and block navigation to non-allowlisted hosts in <code>decidePolicyFor</code>.</li><li><strong>Sensitive data in logs and snapshots.</strong> <code>print</code>/<code>os_log</code> of tokens lands in the device log and in crash reports; the app-switcher snapshot shows the last screen. Use <code>Logger</code> with <code>privacy: .private</code>, and cover sensitive views on <code>sceneWillResignActive</code>.</li></ul>
 <h2 id="review-checklist">Review checklist</h2>
 <ol><li>No <code>!</code>, <code>try!</code> or <code>as!</code> outside tests and provably-safe initialisers.</li><li>Every escaping closure capturing <code>self</code> uses <code>[weak self]</code>; delegates are <code>weak</code> and their protocols are <code>AnyObject</code>-bound.</li><li>Every <code>await</code> inside an actor is followed by a re-check of the state it depends on.</li><li>UI mutations are <code>@MainActor</code>; long work is <code>@concurrent</code> or on a <code>Task</code> that is stored and cancelled.</li><li><code>struct</code>/<code>enum</code> used unless identity or shared mutation is genuinely required.</li><li>Money is <code>Decimal</code> or integer minor units; dates formatted with an explicit locale and timezone.</li><li>Errors are handled, not discarded: no bare <code>try?</code> on network or decode calls without a log or fallback.</li><li>Types crossing isolation boundaries are <code>Sendable</code> and immutable; no shared mutable class in a <code>Task</code>.</li><li><code>swift format lint --strict</code> and <code>swiftlint --strict</code> pass; new public API is documented and tested.</li><li>No <code>fatalError</code>/<code>precondition</code> on data that comes from a server, a file, or the user.</li><li>Tests cover the failure paths (nil payload, malformed JSON, empty list), and no secrets or verbose logging are left in the diff.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/">The Swift Programming Language</a></li><li><a href="https://www.swift.org/documentation/">Swift documentation portal</a></li><li><a href="https://www.swift.org/documentation/package-manager/">Swift package manager documentation</a></li><li><a href="https://github.com/swiftlang/swift/releases">Swift releases on GitHub</a></li><li><a href="https://github.com/swiftlang/swift-evolution">Swift evolution proposals</a></li><li><a href="https://www.swift.org/blog/">Swift.org blog and release announcements</a></li><li><a href="https://developer.apple.com/documentation/xcode">Apple Developer documentation for Xcode</a></li><li><a href="https://developer.apple.com/documentation/swift">Apple Developer documentation for Swift</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#swiftpm-xcode-and-the-command-line">SwiftPM, Xcode, and the command line</a><a href="#concurrency">Concurrency</a><a href="#platform-availability">Platform availability</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#language-tour">Language tour</a><a href="#memory-ownership-and-arc">Memory, ownership and ARC</a><a href="#macros-and-metaprogramming">Macros and metaprogramming</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#swiftpm-xcode-and-the-command-line">SwiftPM, Xcode, and the command line</a><a href="#concurrency">Concurrency</a><a href="#platform-availability">Platform availability</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="sql.html">← SQL</a><a class="next" href="tcl-awk-sed.html">Tcl / AWK / sed →</a></nav></section>
 </main>

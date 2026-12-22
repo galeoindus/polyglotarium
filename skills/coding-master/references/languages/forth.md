@@ -7,6 +7,7 @@
 | Paradigm / type system | Concatenative, stack-based, extensible; untyped — every value is a cell, and the stack-effect comment is the only signature |
 | Runtime or VM | No managed runtime: an outer interpreter that compiles colon definitions into threaded code, run by an inner interpreter (gforth forms dynamic superinstructions at run time) |
 | Package and build tool | None. Files are loaded in order with `include`/`require`; a turnkey build is `gforthmi` over an image (`*.fi`) |
+| Current release | No release, only implementations: gforth 0.7.9 (2021) is the reference free system, with Mecrisp-Stellaris, amforth, FlashForth and the commercial SwiftForth and VFX Forth on their own schedules — check the current release |
 | Test runner | The Forth-2012 harness `ttester.fs`: `T{ ... -> ... }T`, loaded before the cases, read as a report |
 | Linter | None. `see`, `.s` and `words` are the substitute |
 | Formatter | None. The convention is one definition per block, 3–4 space indent, a stack comment on every `:` |
@@ -57,8 +58,8 @@ Charles Moore's Forth dates from 1968–1970, first for radio-telescope data acq
 - 1979 — the first ANSI effort stalls; Forth-79 and Forth-83 become the de facto dialects, and their incompatibilities (division rounding, `>number`) still show up in old source.
 - 1994 — ANS Forth (X3.215-1994). Word sets become optional; `environment?` queries let a program ask what the system supports.
 - 1994–2000s — IEEE 1275 Open Firmware puts Forth in the boot path of Sun, Apple PowerPC and IBM hardware, which is why a generation of machines could be debugged from a `ok` prompt.
-- 2012 — Forth 2012, the current standard: clarified Core, a proper `Recognizer`-free `Search-Order` word set, `[IF]`/`[ELSE]`/`[THEN]` in Tools, and the `ttester.fs` test suite alongside the document.
-- 2014–now — gforth 0.7.3 (2014) was the long-standing stable release; the project has since shipped 0.7.9 snapshots with a faster engine and better locals. Commercial systems (SwiftForth, VFX Forth) and MCU ports (Mecrisp-Stellaris, amforth, FlashForth) track the standard at their own pace. Check the current release before quoting a version.
+- 2012 — Forth 2012, the current standard: a clarified Core, the `Search-Order` word set promoted out of the optional extras, `Recognizer` for extending the text interpreter, `[IF]`/`[ELSE]`/`[THEN]` in Tools, and the `ttester.fs` test suite published alongside the document.
+- 2014–now — gforth 0.7.3 (2014) was the long-standing stable release; 0.7.9 (2021) followed with a rewritten engine, faster superinstruction formation and better locals, and the project ships from git between tags. Commercial systems (SwiftForth, VFX Forth) and MCU ports (Mecrisp-Stellaris, amforth, FlashForth) track the standard at their own pace. Check the current release before quoting a version.
 
 Version-sensitive things to record in a review: which word sets the target implements (`environment?` answers this), whether the system is 16-, 32- or 64-bit (`1 cells 8 * .`), whether it has a separate floating-point stack, and whether `locals` is available.
 
@@ -121,6 +122,60 @@ defer emit-hook              \ a forward reference, bound later
 
 The search order is a stack of wordlists. `get-order` and `set-order` manipulate it; `also` and `previous` are the usual shorthands. `vocabulary` (a Forth-2012 extension) makes a new wordlist a word. If `words` shows a name you did not expect, the cause is usually a wordlist still on the search order from an earlier `include`.
 
+## Metacompilation and immediate words
+
+The compiler is a set of ordinary words, and you can call them. `:` switches to compile state, `;` switches back and compiles `exit`. In compile state a normal word appends its execution token to the current definition; a word marked `immediate` runs *now*, during compilation. That single distinction is why `if` can build a branch without ever being executed, and it is the whole macro system.
+
+The primitives that matter:
+
+- `state @` — nonzero while compiling. A word whose behaviour depends on it is a word that is half a compiler; use it deliberately.
+- `[` and `]` — leave and re-enter compile state, which is how you compute a value while compiling.
+- `literal` — compile the top of the data stack as a literal into the current definition.
+- `postpone` — compile the *compilation semantics* of a word instead of performing them now. This is what makes immediate words compose, and forgetting it is the classic bug.
+- `compile,` — append an execution token to the current definition; the run-time form of `postpone`, from the `compiler` word set.
+- `recurse` — the only correct way to call the word you are defining. A bare name inside its own definition resolves to the *previous* definition of that name, which is either an error or silent wrong recursion.
+
+A defining word is the highest-leverage idiom in the language: a word that creates words.
+
+```forth
+\ array:  10 array scores  makes a word that maps an index to an address
+: array ( n "name" -- )
+  create cells allot
+  does> ( i -- addr ) swap cells + ;
+
+10 array scores
+: score! ( n i -- ) scores ! ;
+7 3 score!                 \ scores[3] = 7
+```
+
+`create` makes the header and reserves the body; `does>` rewrites the run-time behaviour of the word just created, so `scores` pushes its base address and everything after `does>` runs on every call. `constant`, `variable`, `value` and most of the standard's data words are defined exactly this way in the standard's own source.
+
+An immediate word that installs a run-time check:
+
+```forth
+\ assert-nonzero: compiles a guard; run-time effect ( n -- n )
+: assert-nonzero ( -- )
+  postpone dup postpone 0= postpone abort" divisor is zero" ; immediate
+
+: ratio ( a b -- q )
+  assert-nonzero / ;
+
+5 2 ratio .        \ 2
+5 0 ratio          \ aborts with "divisor is zero" instead of trapping
+```
+
+`postpone` does the work. Without it, `dup` would run while compiling rather than be compiled into `ratio`, and the definition would silently rearrange the compiler's own stack — it "works", in the sense that it compiles.
+
+A compile-time constant:
+
+```forth
+: max-rows ( -- n )  [ 64 4 * ] literal ;
+```
+
+`[ ... ]` runs the bracketed code in interpret state in the middle of a definition; `literal` then compiles the result as a cell. The alternative, `64 4 * constant max-rows`, is usually better — but `literal` is what you need when the value is computed from other words rather than written down.
+
+Two consequences worth carrying into a review. First, a word that misbehaves may contain an immediate word that ran at the wrong time; `see myword` shows what was actually compiled, and a missing `postpone` shows up as a word that executed instead of being compiled. Second, `immediate` is not a permission — it is a claim that the word manipulates the compiler, and a non-immediate word that calls one is almost always wrong.
+
 ## Project structure
 
 ```text
@@ -143,20 +198,20 @@ A fourth, subtler one: no file is a module. Everything you `require` shares one 
 ## Toolchain
 
 ```bash
-# create: no scaffolding. A new project is a directory and a .fs file.
+ # create: no scaffolding. A new project is a directory and a .fs file.
 gforth                                    # start the system, then: include app.fs
 
-# the development loop is the prompt, not a build
-#   require lib/stack.fs
-#   include app.fs
-#   .s
-#   see myword
+ # the development loop is the prompt, not a build
+ #   require lib/stack.fs
+ #   include app.fs
+ #   .s
+ #   see myword
 
-# dependencies: no package manager; `require` searches the Forth path
+ # dependencies: no package manager; `require` searches the Forth path
 gforth --path=./lib:./vendor app.fs       # add directories to the search path
-# in source:  require lib/stack.fs        (loads once, unlike include)
+ # in source:  require lib/stack.fs        (loads once, unlike include)
 
-# build and run
+ # build and run
 gforth app.fs -e bye                      # load, run, exit
 gforth -e '10 10 * . cr bye'              # one-liner
 gforth-fast app.fs -e bye                 # optimised engine, vaguer errors
@@ -165,16 +220,16 @@ gforthmi app.fi app.fs                    # turnkey image: your words plus the s
 gforthmi app.fi -m 1M app.fs              # same, with the dictionary sized for the app
 gforth -i app.fi                          # run that image
 
-# test
+ # test
 gforth -e 'require tests/ttester.fs' -e 'include tests/core-test.fs' -e bye
 gforth tests/core-test.fs                 # if the file itself requires ttester.fs
 
-# inspect
+ # inspect
 gforth -e 'see myword' -e bye             # decompile a definition instead of linting it
 gforth -e 'see-code myword' -e bye        # decompiled, with native code and inlining
 gforth -e 'words' -e bye                  # every word currently defined
 
-# debug
+ # debug
 gforth-itc -e 'include app.fs' -e '2 dbg myword' -e bye   # singlestep debugger
 gdb ./app                                 # only for a native/cross-compiled build
 ```
@@ -191,6 +246,47 @@ bye
 `chmod +x app.fs && ./app.fs` then works. The `bye` matters: without it the file runs and then drops you into the interpreter, which is fine interactively and wrong in a script.
 
 Cross-compiling to a target is the one place a real build exists. The shape is: a host gforth loads a target description, compiles target words into a memory image, and writes a binary. Mecrisp and amforth each ship their own tooling for this; there is no standard.
+
+## Integer and fixed-point arithmetic
+
+The Core standard guarantees integers and nothing else; the Floating word set is optional, and on an MCU without an FPU its absence is the design rather than a gap. The discipline is fixed point: pick a scale, put it in the name, and never let a raw value escape.
+
+```forth
+1000 constant milli            \ three decimal places, in a cell
+
+: m* ( a b -- a*b/milli )   milli */ ;
+: m/ ( a b -- a/b*milli )   {: a b :} a milli b */ ;
+
+1500 2500 m* .                 \ 3.750 -> prints 3750
+```
+
+`*/` is the word that makes this safe: it multiplies the first two operands into a **double-width** intermediate and divides by the third, so `a b scale */` cannot overflow halfway through the way `a b * scale /` can. Reach for `*/` for any product that might exceed one cell, and `*/mod` when you need the remainder too.
+
+The double-cell words are the rest of the kit: `s>d` sign-extends a single to a double, `d>s` truncates back, `m*` gives the signed double product, `um*` and `um/mod` are the unsigned pair, and `fm/mod` / `sm/rem` are the floored and symmetric division-and-remainder. Which one the bare `/` uses is implementation-defined — the standard allows either, and `environment?` reports it — so a program that depends on rounding must name the word it wants.
+
+There is no overflow flag and no trap: a cell wraps silently. Detect it by computing in double and range-checking the result.
+
+```forth
+: fits? ( d -- flag )          \ true if the double fits one signed cell
+  {: lo hi :}
+  lo 0< if hi -1 = else hi 0= then ;
+
+: checked* ( a b -- p )        \ abort instead of wrapping
+  2dup m* fits? 0= abort" product overflows a cell" m* drop ;
+```
+
+Output formatting is pictured numeric: `<# ... #> ` builds a string right to left, and it is the only portable way to get zero-padded or fixed-decimal text.
+
+```forth
+: .rupees ( paise -- )         \ 123456 -> 1234.56
+  dup >r abs 0 <# # # [char] . hold #s r> sign #> type ;
+
+: .hex4 ( n -- )  base @ >r hex 0 <# # # # # #> type r> base ! ;
+```
+
+Two traps that cost real money. `1 2 /` is `0`, because both operands are integers — a scale factor applied after the division is already too late. And `2/` is an arithmetic shift, so `-1 2/` is `-1`, not `0`; that is correct for a floor and wrong for a truncation, and the difference shows up in accounting code.
+
+For currency, never use floats even where the Floating word set exists: keep paise (or cents) as integers, do every intermediate in double with `*/`, and format at the edge. The same rule covers sensor readings, timestamps in milliseconds and any other quantity where a half-unit error is a bug.
 
 ## Idioms that matter
 
@@ -297,6 +393,21 @@ create line-buf 4096 allot
 
 `throw` re-raises the `ior` on the stack, and `while` consumes the flag from `read-line`, which is why the flag is the loop condition; the `2drop` after `repeat` clears the count and the flag left on end-of-file. `pad` is a system scratch buffer of at least 84 characters — never use it for a 4096-byte read, which is why the buffer above is a `create`.
 
+The same word twice, which is what "factor until it is checkable" looks like in practice:
+
+```forth
+\ before: the operand order that */ needs is only visible in the shuffle
+: percent ( part whole -- pct )  swap 100 rot */ ;
+
+\ after: locals make the order explicit and the test writes itself
+: percent ( part whole -- pct )  {: p w :} p 100 w */ ;
+
+T{ 1 4 percent -> 25 }T
+T{ 3 4 percent -> 75 }T
+```
+
+The second version is not faster and barely shorter. It is *checkable*: the effect comment can be read against the body without simulating a stack, and the two cases above are the whole specification. Three shuffles in a row is the point at which a reviewer stops verifying and starts trusting, which is exactly where a stack-effect bug survives review.
+
 ## Testing with ttester
 
 There is no test framework in the language, so the standard ships one: `ttester.fs`, used by the Forth 2012 test suite and vendored into most projects. The form is `T{ ... -> ... }T`: the harness compares the stack after the left-hand words with the stack after the arrow.
@@ -387,6 +498,15 @@ There is no attach step worth having: the system is already running, and the loo
 
 Working at the prompt is the whole loop: load the file, push arguments, call the word, look at `.s`. A definition that crashes the system rather than the word is a definition that wrote outside its `allot`-ed region, so keep a saved image (`gforthmi`) to get back to a known state instead of restarting from source each time.
 
+A session at the prompt, which is the entire loop:
+
+```forth
+include app.fs
+2 3 myword .s
+```
+
+If `.s` shows one item where the effect comment promised two, the word consumed something it did not push; if it shows five, a branch left its flag. Push the arguments, call the word, read `.s`, and bisect by calling the words inside it with the same arguments. There is no watch window and no named stack trace, so the stack *is* the evidence — and a saved image (`gforthmi`) is how you get back to a known state without reloading a file that now crashes on load.
+
 A Forth "stack trace" is only a set of addresses unless the build kept names, so the stack itself is the real evidence. The three tells: a word that is correct alone but wrong when called means its stack effect differs from what the caller assumes; a value that is always the previous result means a missing `drop` or a `dup` left on the stack; a crash or hang on the second iteration means the loop left an item on the stack each pass, or `do` was used where the range can be empty.
 
 ## Performance
@@ -412,6 +532,55 @@ Wins, in order:
 
 The waste of time: rewriting `dup swap over` sequences by hand to save a stack slot. Dispatch dominates by an order of magnitude, and the rewritten version is the one that later gets the stack effect wrong.
 
+## Embedded targets: Mecrisp, amforth, FlashForth
+
+On a host, gforth keeps the dictionary in RAM and the system is a program. On a target the same source meets a different reality: the dictionary lives in flash, RAM is measured in kilobytes, and there is no operating system to return to. The three ports worth knowing:
+
+| Port | Targets | Character |
+|---|---|---|
+| Mecrisp-Stellaris | ARM Cortex-M (STM32, nRF52, MSP432) | fast, big word set, compiles to flash by default |
+| amforth | AVR ATmega | small, `turnkey` saves a new turnkey dictionary, `marker` rolls back |
+| FlashForth | MSP430, PIC24/33, ATmega | similar model, per-chip builds |
+
+The workflow is the same everywhere and it is not a build system: erase, load your source over a serial line at the port's default baud, test at the prompt, then save an image so the next power-on starts in your code rather than in the interpreter.
+
+```forth
+\ Mecrisp-Stellaris on an STM32: constants from the reference manual, no HAL
+$40021018 constant RCC_APB2ENR
+$40010800 constant GPIOA
+GPIOA $0C + constant GPIOA_ODR
+GPIOA $10 + constant GPIOA_BSRR
+
+: gpio-clock! ( -- )  1 2 lshift RCC_APB2ENR bis! ;    \ IOPAEN, bit 2
+: pa5-on  ( -- )  $0020     GPIOA_BSRR ! ;             \ BS5
+: pa5-off ( -- )  $00200000 GPIOA_BSRR ! ;             \ BR5
+: blink   ( n -- )  0 ?do pa5-on 200 ms pa5-off 200 ms loop ;
+```
+
+`bis!` and `bic!` (bit set / bit clear on a memory address) are Mecrisp words, not standard ones; so are `compiletoflash` and `compiletoram`, which decide where the *next* definitions land, and `eraseflash`, which wipes the dictionary and leaves you at a bare prompt. On amforth, `marker` is the undo button: `marker before-experiment` then, when the experiment goes wrong, type `before-experiment` and the dictionary is back. That one word is the closest thing to a REPL you get on a target.
+
+Interrupts are bound by storing an execution token where the vector table expects it — the exact word differs per port, but the shape does not:
+
+```forth
+defer systick-handler
+: ticks ( -- n )  tick-count @ ;
+
+: systick-handler-default ( -- )  1 tick-count +! ;
+' systick-handler-default is systick-handler
+```
+
+`defer` plus `is` means the vector never has to be re-bound: the handler slot is installed once at boot, and swapping the implementation later is a single `is`. Keep the handler short — a few dozen instructions, no allocation, no `emit` — because it runs with the world stopped.
+
+Things that bite on a target and not on a host:
+
+- **`cells` is 2 on an MSP430 and 4 on a Cortex-M.** Every stride through `cells`/`cell+` is portable; every literal `4` is a bug on half the parts.
+- **Stack sizes are fixed at build time**, and overflow corrupts the dictionary instead of raising. Size them from a measured high-water mark, and keep the data stack shallow in a handler.
+- **`abort"` in a release image hangs the product.** Decide what a fault does — reset, blink an error code, park the actuator — and implement it, rather than leaving the abort handler at the prompt.
+- **The watchdog must be kicked on every path**, including the error path, or a recoverable fault becomes a boot loop.
+- **The prompt is a debugger and an attack surface.** Ship the release image with the interpreter and the serial echo off; leaving them on is an unauthenticated shell on a UART.
+
+Cooperative multitasking, where it is used at all, is a table of saved stack pointers and a `pause` that switches to the next task; it is a convention built from `sp@`/`sp!` (gforth) or the port's own words, never something the standard provides.
+
 ## Interop and FFI
 
 Forth's interface to the outside world is either text over a serial line or a C ABI call, and the second is what most embedded systems use.
@@ -434,6 +603,20 @@ The rule that keeps this sane: put every C-facing address in one `hw.fs`/`bindin
 - `allocate`/`free`, where the system provides them, have no protection against double free or use after free. One owner per block, freed once on every path.
 - A serial prompt left enabled on a shipped device is an unauthenticated shell. Disable it in the release image, or gate it behind a physical jumper.
 
+## Style and conventions
+
+- One word per definition, blank line between definitions, three-space indent, stack-effect comment on the `:` line before the body. A word without one is a word nobody can call safely, including you in six months.
+- Names are lowercase, hyphen-separated, and either verb-noun for an action (`gpio-set`, `line-read`) or noun for a data word (`max-items`). Prefix library words — `str-len`, `hw-gpio-set` — because there is one global namespace and the system's words are in it.
+- Definitions before use, in dependency order, in a single pass. A file that works only when loaded twice is a file with a hidden forward reference.
+- A word should be demonstrable at the prompt in one line. If you cannot type its arguments and see its result, it is too big to reason about and exactly where a stack imbalance will hide.
+- No more than three or four live items on the stack. Beyond that use gforth locals (`{: a b :}`) or a named `value`; a fifth `swap` is a bug with extra steps.
+- Every magic number becomes a `constant` with a name and an initialiser; every mutable global becomes a `value`. A literal in a loop bound is unreviewable, and an uninitialised `variable` is garbage that works until it does not.
+- `addr len` pairs are handled with `2dup` and `2drop`, always together, so the pair is never half-consumed.
+- Never redefine a standard word. The redefinition shadows it for later code only, so half the program uses the new meaning and half the old, and `see` on the wrong one wastes an afternoon.
+- `require` rather than `include` for anything that could be loaded twice; one wordlist per library once the project outgrows one screen.
+- Comments: the stack effect on the definition line, a one-line purpose above it, `\` for everything else. There is no doc generator, so the source is the documentation and the stack comments are its index.
+- `main` last and explicit. A file that ends in a side-effecting word is a script — fine for a tool, wrong for a library someone will `require`.
+
 ## Review checklist
 
 1. Every definition has a stack-effect comment, and the body matches it on every exit path.
@@ -452,6 +635,8 @@ The rule that keeps this sane: put every C-facing address in one `hw.fs`/`bindin
 14. The release image has the interpreter and the serial prompt disabled if it ships.
 
 ## Primary sources and version checks
+
+Three commands settle what a system actually is before you rely on any word. `gforth --version` prints the exact build; `environment?` answers which word sets the implementation provides, as in `s" CORE-EXT" environment? .`; and `1 cells 8 * .` prints the cell size you are really targeting. The standard itself moves slowly enough that a document written against Forth 2012 is still current, but implementations differ widely in what they add — locals syntax, `Recognizer`, the file word set, a floating-point stack — so the standard's own word-set pages are the authority on what is portable and the implementation's manual is the authority on what you can type at the prompt.
 
 - [Forth 2012 standard](https://forth-standard.org/standard/)
 - [Forth 2012 Core word set](https://forth-standard.org/standard/core)

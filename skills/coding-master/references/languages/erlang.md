@@ -6,6 +6,7 @@
 |---|---|
 | Paradigm / type system | Concurrent, functional, single-assignment, actor-shaped; dynamically typed with success types checked by Dialyzer as an opt-in static layer |
 | Runtime or VM | BEAM (ERTS): preemptive per-process scheduling, per-process generational copying GC, JIT to native code since OTP 24 on x86-64 and aarch64 |
+| Current release | OTP 28 shipped on the May 2025 train and OTP 29 is the next on the same annual schedule — check the current release at erlang.org/downloads before quoting a version |
 | Package and build tool | rebar3; dependencies from hex.pm; resolved versions pinned in `rebar.lock` |
 | Test runner | EUnit (`rebar3 eunit`) for unit tests, Common Test (`rebar3 ct`) for system tests, PropEr or QuickCheck for properties |
 | Linter | `rebar3 xref` (undefined and unused calls), `rebar3 dialyzer` (types and impossible clauses), `elvis` escript for style |
@@ -103,7 +104,7 @@ myapp/
   _build/                   build output - never commit
 ```
 
-The five mistakes that recur:
+The three mistakes that recur:
 
 1. Business logic in `myapp_app.erl`. That module is the application callback: `start/2` starts the top-level supervisor and returns `{ok, Pid}`, `stop/1` returns `ok`. Nothing else belongs there, because nothing else can be restarted independently.
 2. Hand-editing `_build/default/lib/myapp/ebin/myapp.app`. It is generated from `src/myapp.app.src` on every compile and your edit disappears. If a module is missing from `modules`, the fix is in the `.app.src`.
@@ -112,37 +113,37 @@ The five mistakes that recur:
 ## Toolchain
 
 ```bash
-# create
+ # create
 rebar3 new app myapp          # OTP application with a supervisor
 rebar3 new lib mylib          # library, no application callback
 rebar3 new release myrel      # application plus a release definition
 rebar3 new escript mycli      # escript entry point
 
-# dependencies  (rebar.config: {deps, [{jsx, "3.1.0"}]}.)
+ # dependencies  (rebar.config: {deps, [{jsx, "3.1.0"}]}.)
 rebar3 compile                # fetches deps, then compiles
 rebar3 upgrade jsx            # bump one dep, rewriting rebar.lock
 
-# build and run
+ # build and run
 rebar3 compile
 rebar3 shell --apps myapp     # shell with your app started; reloads modules on compile
 erl -pa _build/default/lib/*/ebin -s myapp
 
-# test
+ # test
 rebar3 eunit
 rebar3 eunit --module=myapp_worker_tests
 rebar3 ct
 rebar3 ct --suite=test/myapp_SUITE
 rebar3 proper                 # PropEr properties, when proper is a dep
 
-# lint and type-check
+ # lint and type-check
 rebar3 xref                   # undefined calls, unused exports, deprecated calls
 rebar3 dialyzer               # builds the PLT on first run (minutes), fast after
 
-# format
+ # format
 erlfmt -w 'src/*.erl' 'test/*.erl'
 rebar3 fmt                    # needs erlfmt or rebar3_format in project_plugins
 
-# package
+ # package
 rebar3 as prod release        # release tree in _build/prod/rel/myapp
 rebar3 as prod tar            # tarball to copy to the server
 rebar3 hex publish            # publish to hex.pm (via the rebar3_hex plugin)
@@ -309,6 +310,111 @@ cover:analyse(kv, coverage, module).
 
 `Ctrl+G` opens the user-switch menu, where you can start, list and kill shell jobs. `h()` prints a module's help, `q().` halts cleanly, and an exception prints a class/reason/stacktrace you can paste into a bug report.
 
+## Distribution and clustering
+
+Two nodes talk when they share a secret and can reach each other's epmd. `erl -name a@10.0.0.1 -setcookie SECRET` uses long names, which need DNS or a literal IP; `-sname` is short names, resolvable only inside one domain. Port 4369 is epmd, and the distribution port is dynamic unless you pin it with `-kernel inet_dist_listen_min 9100 inet_dist_listen_max 9105`. Pin both in a container or the scheduler cannot route to your pod.
+
+```erlang
+node().                       % a@host
+nodes().                      % currently connected peers
+net_adm:ping('b@host').       % pong | pang
+erlang:get_cookie().          % never log or print this
+```
+
+Full mesh is the default and it does not scale. Every connected pair keeps a TCP connection and a monitor, so 100 nodes is 4,950 links and a `nodes()` call that walks the whole set on every use. Past roughly 20–30 nodes, stop connecting everything to everything:
+
+```text
+%% vm.args
+-name myapp@10.0.0.7
+-setcookie ${COOKIE}
+-kernel connect_all false
+```
+
+Then `net_kernel:connect_node/1` only the peers a node actually needs, and use `pg` (OTP 23+) for membership rather than `global`. `global` serialises name registration across the cluster and takes a lock to do it; `pg` is eventually consistent, cheap, and answers the question you actually have — who can do this work.
+
+```erlang
+pg:join(myapp_workers, self()),
+pg:get_members(myapp_workers).
+```
+
+Netsplits are the real design constraint. `net_ticktime` (default 60 s) decides how long a silent node stays "up"; when it expires you get `nodedown` and every process monitoring that peer gets a `'DOWN'`. Both halves of a split cluster then believe the other is dead, so anything requiring a single owner — a singleton `gen_server`, a `global` lock, a `mnesia` master node — needs a quorum check before it acts. The cheap version is to compare `length(nodes()) + 1` against a configured minimum and refuse writes below it.
+
+```erlang
+-module(cluster_mon).
+-behaviour(gen_server).
+-export([start_link/0]).
+-export([init/1, handle_call/3, handle_cast/2, handle_info/2]).
+
+start_link() -> gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
+
+init([]) ->
+    ok = net_kernel:monitor_nodes(true, [nodedown_reason]),
+    {ok, #{up => sets:new([{version, 2}])}}.
+
+handle_call(_Req, _From, S) -> {reply, {error, unknown_call}, S}.
+handle_cast(_Msg, S) -> {noreply, S}.
+
+handle_info({nodeup, Node, _Info}, S = #{up := Up}) ->
+    logger:notice("node up: ~p", [Node]),
+    {noreply, S#{up := sets:add_element(Node, Up)}};
+handle_info({nodedown, Node, Info}, S = #{up := Up}) ->
+    logger:warning("node down: ~p reason ~p", [Node, Info]),
+    {noreply, S#{up := sets:del_element(Node, Up)}}.
+```
+
+The `nodedown_reason` option gives you `noconnection` versus `connection_closed` versus `net_kernel`, which is the difference between "the peer crashed" and "the network hiccuped". Log the reason and branch on it; do not retry identically for both.
+
+Distribution is authenticated only by the cookie and is not encrypted. Anything crossing a network you do not own needs `-proto_dist inet_tls` with certificates, or a tunnel. Treat that as a security decision made at deployment, not a performance knob.
+
+## ETS in practice
+
+ETS is the shared-memory layer: a table owned by one process, readable by any process, with no message passing and no serialisation. Four types, and picking the wrong one is the most common ETS mistake.
+
+| Type | Keys | Lookup | Use for |
+|---|---|---|---|
+| `set` | one value per key | O(1) | the default: caches, registries, counters |
+| `ordered_set` | one value per key | O(log n) | range scans, `ets:next/2`, sorted iteration |
+| `bag` | many objects per key, no duplicates | O(1) per object | a work queue per key |
+| `duplicate_bag` | many objects, duplicates kept | O(1) | rarely; fan-in where repeats matter |
+
+Access is `private` (owner only), `protected` (owner writes, anyone reads — the right default) or `public` (anyone writes, which is almost always a design error). Options worth setting deliberately: `named_table` so the atom works instead of the tid, `read_concurrency` for read-heavy tables, `write_concurrency` (or `auto` from OTP 25) when writes spread across keys, `decentralized_counters` (OTP 22+) so a fixed-size table's size counter stops contending, and `compressed` for big cold values.
+
+```erlang
+Tab = ets:new(sessions, [named_table, protected, set,
+                         {read_concurrency, true},
+                         {write_concurrency, auto},
+                         {decentralized_counters, true}]),
+
+%% atomic increment with a default: no read-modify-write race, no server
+ets:update_counter(sessions, hits, {2, 1}, {hits, 0}),
+
+%% select copies only the columns you asked for, in chunks of 500
+MS = [{{'$1', '$2', '$3'}, [{'>', '$3', Now}], [{{'$1', '$2'}}]}],
+ets:select(sessions, MS, 500).
+```
+
+Three facts decide most ETS bugs.
+
+- **The table dies with its owner.** Create it in the `init/1` of a supervised `gen_server` and it survives restarts of the workers that use it; create it inside a `spawn` and it vanishes at the first crash. `ets:give_away/3` and the `{heir, Pid, Data}` option are the escape hatches.
+- **Every read copies.** `ets:lookup` copies the whole object into the caller's heap, so a 10 MB value read on every request is 10 MB of copying per request. Store keys and keep payloads elsewhere, or accept that big values do not belong in ETS.
+- **`ets:tab2list/1` is a memory bomb.** It copies the entire table into one list. `ets:foldl/3`, `ets:select/3` with a limit, or `ets:first/2` plus `ets:next/2` all stream instead.
+
+`ordered_set` compares keys with `==` semantics in term order, so `1` and `1.0` are the same key — a genuine surprise when an id arrives from JSON as a float. Range scans walk with `ets:next/2`:
+
+```erlang
+%% every {ts, event} with From =< ts < To, without copying the table
+range(Tab, From, To) -> range(Tab, ets:next(Tab, From), To, []).
+
+range(_Tab, '$end_of_table', _To, Acc) -> lists:reverse(Acc);
+range(Tab, K, To, Acc) when K < To ->
+    range(Tab, ets:next(Tab, K), To, [ets:lookup_element(Tab, K, 2) | Acc]);
+range(_Tab, _K, _To, Acc) -> lists:reverse(Acc).
+```
+
+Two smaller ones: `ets:info(Tab, memory)` is in **words**, not bytes — multiply by `erlang:system_info(wordsize)` before you believe it; and a `bag` or `duplicate_bag` lookup returns objects in no defined order, so never build logic on insertion order there.
+
+Writes through one owning process plus reads straight from ETS is the pattern that carries most Erlang services: exactly one writer per key, unlimited concurrent readers, and no `gen_server` in the read path.
+
 ## Idioms that matter
 
 - Let it crash. A supervisor restart into a known-good state is more reliable than defensive code around every call; handle only the failures you can actually recover from, and let the rest escalate.
@@ -345,6 +451,18 @@ The `From` term is the reply channel; keeping it in the spawned fun is what make
 When you fan work out yourself, spawn with `spawn_monitor` rather than `spawn_link`, keep a deadline from `erlang:monotonic_time(millisecond)`, and return an explicit `{error, {timeout, Pending}}` from the `receive ... after Remaining ->` clause. The library `pmap` helpers usually hide both the deadline and what a timeout returns.
 
 Writing a file that must not be half-written: write to `Path ++ ".tmp"` with `[raw, sync]`, then `file:rename/2`. The rename is atomic on one filesystem, which is the only reason the pattern is safe.
+
+The before/after shape of the same fix, which is most of what Erlang performance work looks like:
+
+```erlang
+%% before: 10k calls, 10k copies in each direction, 10k chances to time out
+lists:foreach(fun(Id) -> ok = store:put(Id, fetch(Id)) end, Ids).
+
+%% after: one call, one copy, one timeout to reason about
+ok = store:put_many([{Id, fetch(Id)} || Id <- Ids]).
+```
+
+The same trade appears with ETS: a `gen_server:call` in a loop over rows is a copy and a round trip per row, while one `ets:select/3` is a single copy of the answer.
 
 ## Testing and CI
 
@@ -441,6 +559,24 @@ A stack trace in Erlang is a list of `{Module, Function, Arity, Props}` frames, 
 
 `erl_crash.dump` (written in the CWD on VM death, or wherever `ERL_CRASH_DUMP` points) is the only postmortem you get. Read it in this order: the slogan line at the top, then the crashing process's stack, then `=memory` for which allocator grew, then the longest message queues, then `=proc` for the process count against `=system_info`'s process limit.
 
+A session that finds the usual bug — a node that is slow and not busy:
+
+```erlang
+%% 1. which process is holding the queue: observer's Processes tab, sorted
+observer:start().
+
+%% 2. what is it holding, and how big is it
+sys:get_state(myapp_worker).            % a 200 MB map is the answer
+
+%% 3. who is filling it: trace messages into that one pid
+dbg:tracer(), dbg:p(whereis(myapp_worker), m).
+
+%% 4. and what is it waiting on
+process_info(whereis(myapp_worker), [current_stacktrace, status]).
+```
+
+Step 2 settles most of these before you read a line of source. A process whose `reductions` are flat while `message_queue_len` climbs is not slow — it is starved, and adding workers upstream makes it worse.
+
 The three tells:
 
 - `{badmatch, Value}` or `function_clause` with an argument you did not expect means the caller is wrong, not the crashing function.
@@ -458,7 +594,7 @@ The cost is almost never in Erlang arithmetic. It is in message copying (sending
 5. Stop copying big terms. Pass keys and keep the data in ETS; a refc binary (over 64 bytes) is shared between processes, but a small sub-binary keeps its whole parent alive — `binary:copy/1` the slice you retain.
 6. Use `persistent_term` for read-mostly configuration read on every request: reads are free, writes are a global operation, so write once at boot. Only then touch the VM — `+S` scheduler count, `+sbwt` busy-wait — and only with `msacc` output showing the cost you are removing.
 
-The second wasted effort is `-compile(native)` on OTP 24+, where the JIT has already done the work. The first is GC tuning — `min_heap_size`, `fullsweep_after`, `hibernate` — on processes that never appear in `recon:proc_window/3`. It changes nothing measurable on processes that never appear in `recon:proc_window/3`.
+The second wasted effort is chasing `-compile(native)`: HiPE was removed in OTP 24 and the JIT has already done that work. The first is GC tuning — `min_heap_size`, `fullsweep_after`, `hibernate` — on processes that never appear in `recon:proc_window/3`; neither shows up in a benchmark, because neither is where the time went.
 
 ## Where it hurts at scale
 
@@ -467,6 +603,64 @@ Erlang's scaling story is genuine but it has edges, and a review should name the
 - **No shared memory across nodes, by design.** A cluster needs a data plane — a replicated store, `mnesia`, or an external database — and every one of those is a consistency decision, not a library call.
 - **A single `gen_server` is a single core.** The commonest ceiling in an Erlang system is one process holding all the writes. Shard it by key hash, or move the state into ETS with one writer per shard.
 - **Large binaries live outside the per-process heap** and are reference counted; a process that holds a sub-binary of a 100 MB download keeps the whole 100 MB alive. This is the most common memory leak in an Erlang service and it does not show in `process_info(Pid, memory)`.
+
+## Building and running in production
+
+A release is ERTS plus your beams plus a boot script plus `sys.config` and `vm.args`. `rebar3 release` builds it through relx; the default `dev_mode` symlinks back into `_build`, which is convenient locally and broken in a tarball.
+
+```erlang
+%% rebar.config
+{relx, [
+    {release, {myapp, "1.0.0"}, [myapp, sasl]},
+    {dev_mode, false},
+    {include_erts, true},
+    {extended_start_script, true},
+    {sys_config, "./config/sys.config"},
+    {vm_args, "./config/vm.args"}
+]}.
+```
+
+```bash
+rebar3 as prod release
+_build/prod/rel/myapp/bin/myapp foreground      # what systemd Type=simple wants
+_build/prod/rel/myapp/bin/myapp remote_console  # a shell on the running node
+_build/prod/rel/myapp/bin/myapp stop
+rebar3 as prod tar                              # the artefact you ship
+```
+
+`vm.args` holds node identity and scheduler policy, and the scheduler lines are the ones people copy without reading:
+
+```text
+-name myapp@10.0.0.7
+-setcookie ${COOKIE}
++K true
++A 32
++sbwt none
++sbwtdcpu none
++sbwtdio none
+-kernel inet_dist_listen_min 9100 inet_dist_listen_max 9105
+```
+
+The `+sbwt` triple disables busy-wait, which is right on a container with a CPU quota and wrong on a dedicated machine. A VM that sees 64 cores on a host that gives it 2 starts 64 schedulers and thrashes; set `+S 2:2` explicitly, or pass `ERL_FLAGS="+S $(nproc):$(nproc)"` from the entrypoint. Getting this wrong looks like a memory and latency problem and is neither.
+
+Secrets do not go in `sys.config`. Use `${VAR}` substitution with `REPLACE_OS_VARS=true` in the start script, keep the file readable only by the service user, and remember the release tarball ships whatever is in `config/`.
+
+Logging: `logger` writes to stdout by default, which is what a container runtime wants. For a file handler:
+
+```erlang
+[{kernel, [{logger_level, info},
+           {logger, [{handler, default, logger_std_h,
+                      #{config => #{file => "/var/log/myapp/erlang.log"},
+                        formatter => {logger_formatter,
+                                      #{single_line => true,
+                                        template => [time, " ", level, " ", msg, "\n"]}}}]}]}]}].
+```
+
+Shutdown: `init:stop()` runs `prep_stop/1` on every application, then `stop/1`, then halts. Give each child a `shutdown` timeout at least as long as its `terminate/2` actually takes, and make the container's grace period longer than the sum. A `SIGKILL` at 10 s against a 15 s drain is a data-loss bug wearing an ops costume.
+
+Hot upgrade is real: `release_handler` loads a new version and calls `code_change/3`. It is also almost never worth it. The cost is an `.appup` per application, a `code_change` path for every state change, and a test that actually exercises the upgrade — and the thing that breaks is records in state and in ETS, which is exactly the state you cannot see in a diff. Unless you have a hard uptime requirement, a rolling restart behind a load balancer is cheaper and far easier to reason about.
+
+Health and readiness: answer from a process that lives in the tree, not from a static handler. A node that returns 200 while its supervision tree is crash-looping is worse than no check at all.
 
 ## Interop and FFI
 
@@ -488,6 +682,20 @@ The C side of a NIF needs `ERL_NIF_INIT`, an `ErlNifFunc` table, and an `-on_loa
 - `public` ETS tables. Any process, including a compromised dependency, can write or delete rows. Keep tables `protected` and owned by a supervised process.
 - Secrets in `sys.config`. The release tarball ships them and git keeps them. Use `${VAR}` substitution at boot with `REPLACE_OS_VARS=true`, and keep the values in the environment.
 
+## Style and conventions
+
+- One module per file, the file name equal to the `-module` name, snake_case throughout. A module is the unit of hot upgrade and of `xref` checking, so split by lifecycle — a worker, its supervisor, a codec — rather than by noun.
+- Header order: `-module`, `-behaviour`, `-export`, `-export_type`, `-include`/`-include_lib`, `-define`, `-record`, `-type`/`-opaque`, then functions with their `-spec`. Somebody reading the first forty lines should know what the module is for.
+- Public API first, callbacks second, internals last, each internal marked with a `%% internal` comment. `-export` lists the API only; `-compile(export_all)` never ships.
+- Tagged results: `{ok, Value}` and `{error, Reason}` for anything that can fail, with `Reason` naming the failure — `{error, {http, 503}}`, not a formatted string. A side effect that cannot fail returns `ok`.
+- Predicates are named `is_*` or `has_*` and return `true`/`false`, never `{ok, true}`. Mixing the two shapes is how callers end up matching the wrong thing.
+- Records for internal fixed-shape data, maps for anything crossing a boundary or arriving from JSON. A record in a public API is a tuple with good manners and it breaks on the next field.
+- `-spec` on every exported function, `-type` for every repeated shape, `-opaque` for anything whose representation is yours to change. Dialyzer's value is proportional to how much of this you wrote.
+- No `-ifdef(TEST)` inside production logic. Put test-only helpers in the `_tests` module, or behind a behaviour you swap in the `test` profile.
+- Log with `logger` and structured metadata: `logger:warning("retry failed", #{attempt => N, url => Url})`. Never concatenate values into the message — the metadata is what a log pipeline can filter on.
+- `erlfmt` at 100 columns, no tabs, and let the tool own the layout. Hand-formatting Erlang is a tax with no return, and a formatting argument in review is a review wasted.
+- Atoms are lowercase with underscores, variables are `CamelCase`, macros are `UPPER_CASE`. A capitalised atom in a `-define` is a bug the compiler will not catch.
+
 ## Review checklist
 
 1. Every `gen_server`/`gen_statem` callback has a clause for the message it did not expect, and logs it rather than crashing silently.
@@ -504,6 +712,14 @@ The C side of a NIF needs `ERL_NIF_INIT`, an `ErlNifFunc` table, and an `-on_loa
 12. Tests cover the crash-and-restart path, not just the happy path of each callback.
 
 ## Primary sources and version checks
+
+Two checks before quoting any of this in a review. First, confirm the release the node actually runs:
+
+```bash
+erl -noshell -eval 'io:format("~s~n", [erlang:system_info(otp_release)]), halt().'
+```
+
+Second, read the release notes for *that* version rather than the documentation for the newest one. The manual on erlang.org describes the current OTP, so a function added in OTP 27 reads as if it has always existed and `xref` will happily pass a `-spec` written against the wrong edition. The release notes are the only place that says when a behaviour changed — `ssl` verifying by default in 26, `simple_one_for_one` deprecated in 24 — and those are exactly the facts a version-sensitive review turns on.
 
 - [Erlang/OTP documentation](https://www.erlang.org/doc/)
 - [Erlang/OTP downloads and release history](https://www.erlang.org/downloads)

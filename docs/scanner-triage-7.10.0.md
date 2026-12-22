@@ -1,8 +1,8 @@
 # Scanner finding-by-finding review — 7.10.0
 
-Review date: 2026-12-21
+Review date: 2026-12-22
 
-**Total: 303 findings across 4 source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
+**Total: 318 findings across 4 source roots.** Each record below is a separate scanner occurrence with a stable fingerprint; the JSON companion retains the exact snippet and full contextual rationale.
 
 The dispositions are engineering judgments about the flagged source, not a claim that a heuristic scanner proves the absence of vulnerabilities. A changed or newly appearing finding fails the baseline check until individually reviewed.
 
@@ -145,11 +145,11 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `bd190d77be19be0f` — **low / debug_output_left** — `py/sutra.py:795` — `intentional_cli_output` — `print(json.dumps({"root": str(root), "rules": len(rules),`
 - `16e3db69c04c6e28` — **low / debug_output_left** — `py/sutra.py:798` — `intentional_cli_output` — `print(render_md(findings, rules, root))`
 
-## `tools` — 173 findings
+## `tools` — 188 findings
 
-- `1c82ae149d15eb5e` — **med / open_without_encoding** — `build_site.py:1088` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `619147e6ee73aeab` — **med / open_without_encoding** — `build_site.py:1103` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `97da776eed6f9c38` — **low / debug_output_left** — `build_site.py:1257` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `03675f4e0212ae21` — **med / open_without_encoding** — `build_site.py:1081` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `cdf82670514070ec` — **med / open_without_encoding** — `build_site.py:1096` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
+- `549dd1959428483c` — **low / debug_output_left** — `build_site.py:1224` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
 - `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
 - `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
 - `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`
@@ -219,52 +219,67 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `8d21ae76a6938a45` — **low / var_declaration** — `site.js:90` — `accepted_compatibility_choice` — `var prefix = location.pathname.indexOf('/', 1) === -1 ? '.' : '..';`
 - `7d3c33990c5320b3` — **low / var_declaration** — `site.js:91` — `accepted_compatibility_choice` — `var index = null, active = -1, visible = [], indexError = false, lastFocus = null;`
 - `22f30547d1ee2b8e` — **low / var_declaration** — `site.js:92` — `accepted_compatibility_choice` — `var searchButtons = [].slice.call(document.querySelectorAll('.search-open'));`
-- `6306843d74dd314d` — **low / var_declaration** — `site.js:105` — `accepted_compatibility_choice` — `var TYPES = { lang: 'language', pb: 'playbook', rule: 'rule', tool: 'tool', doc: 'doc', eval: 'eval' };`
-- `219badba8a5ec623` — **low / var_declaration** — `site.js:108` — `accepted_compatibility_choice` — `var m = q.match(/^(lang|pb|playbook|rule|tool|doc|eval):\s*(.*)$/i);`
-- `82a384689a4c369b` — **low / var_declaration** — `site.js:110` — `accepted_compatibility_choice` — `var k = m[1].toLowerCase().replace('playbook', 'pb');`
-- `0c75b62e725dae3f` — **low / var_declaration** — `site.js:117` — `accepted_compatibility_choice` — `var t = (item.t || '').toLowerCase(), d = (item.d || '').toLowerCase();`
-- `3a74000cd4d9911c` — **low / var_declaration** — `site.js:127` — `accepted_compatibility_choice` — `var parsed = parseQuery(q);`
-- `3837d5061abfe7e7` — **low / var_declaration** — `site.js:128` — `accepted_compatibility_choice` — `var items = (index || []).filter(function (it) {`
-- `8760681725c61365` — **low / var_declaration** — `site.js:137` — `accepted_compatibility_choice` — `var empty = el('li', 'palette-empty');`
-- `b1c942f5373a8178` — **low / var_declaration** — `site.js:154` — `accepted_compatibility_choice` — `var li = document.createElement('li');`
-- `40917e4279d54370` — **low / var_declaration** — `site.js:156` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
-- `661ca087becd004b` — **low / var_declaration** — `site.js:167` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
-- `a43c59e2da02083a` — **low / var_declaration** — `site.js:183` — `accepted_compatibility_choice` — `var lis = list.querySelectorAll('li');`
-- `dce4a624e99101a7` — **low / var_declaration** — `site.js:212` — `accepted_compatibility_choice` — `var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);`
-- `d7ebe3f24076a340` — **low / var_declaration** — `site.js:221` — `accepted_compatibility_choice` — `var focusable = [input].concat([].slice.call(panel.querySelectorAll('a[href],button:not([disabled])')));`
-- `ccbb8a4f58702fca` — **low / var_declaration** — `site.js:223` — `accepted_compatibility_choice` — `var first = focusable[0], last = focusable[focusable.length - 1];`
-- `5bb6d1526d5e9e60` — **low / var_declaration** — `site.js:238` — `accepted_compatibility_choice` — `var routerInput = document.getElementById('routerInput');`
-- `fa2ec246b06b2d95` — **low / var_declaration** — `site.js:240` — `accepted_compatibility_choice` — `var out = document.getElementById('routerOut');`
-- `2f10e29d0e594cc2` — **low / var_declaration** — `site.js:241` — `accepted_compatibility_choice` — `var state = { symptom: null, lang: null };`
-- `4ec54fceea709bb3` — **low / var_declaration** — `site.js:243` — `accepted_compatibility_choice` — `var SYMPTOMS = [`
-- `5621ee1fddd21014` — **low / var_declaration** — `site.js:257` — `accepted_compatibility_choice` — `var KEYWORDS = [`
-- `339a47c4627195b2` — **low / var_declaration** — `site.js:278` — `accepted_compatibility_choice` — `var low = text.toLowerCase();`
-- `0bb7444e62dcd9f1` — **low / var_declaration** — `site.js:279` — `accepted_compatibility_choice` — `var hits = index.filter(function (it) { return it.k === 'lang' && it.d.indexOf('·') === -1; });`
-- `645b02c63734a04b` — **low / var_declaration** — `site.js:281` — `accepted_compatibility_choice` — `var name = hits[i].t.split(' — ')[0].toLowerCase();`
-- `4d899bdfd9086638` — **low / var_declaration** — `site.js:288` — `accepted_compatibility_choice` — `var symptomId = state.symptom || (text ? guessSymptom(text) : null);`
-- `c465979a73f2008e` — **low / var_declaration** — `site.js:289` — `accepted_compatibility_choice` — `var symptom = SYMPTOMS.filter(function (s) { return s.id === symptomId; })[0];`
-- `59235061e622c44a` — **low / var_declaration** — `site.js:290` — `accepted_compatibility_choice` — `var lang = state.lang ? null : (text ? guessLang(text) : null);`
-- `db443b42f6e0bdee` — **low / var_declaration** — `site.js:291` — `accepted_compatibility_choice` — `var langHref = state.lang || (lang ? lang.href : null);`
-- `de3ce7cc8d5c1651` — **low / var_declaration** — `site.js:292` — `accepted_compatibility_choice` — `var langName = state.lang ? state.lang.split('/').pop().replace('.html', '') : (lang ? lang.t.split(' — ')[0] : null);`
-- `825ed0f41b9d18f4` — **low / var_declaration** — `site.js:300` — `accepted_compatibility_choice` — `var h3 = el('h3', null, 'Start here: ');`
-- `a5534833a8277c25` — **low / var_declaration** — `site.js:301` — `accepted_compatibility_choice` — `var a1 = el('a', null, symptom.pb);`
-- `d62e09935d30eaca` — **low / var_declaration** — `site.js:306` — `accepted_compatibility_choice` — `var a2 = el('a', null, symptom.also);`
-- `7cac2f107407a283` — **low / var_declaration** — `site.js:314` — `accepted_compatibility_choice` — `var p2 = el('p');`
-- `3f2b616fa459e280` — **low / var_declaration** — `site.js:316` — `accepted_compatibility_choice` — `var a3 = el('a', null, langName + ' reference');`
-- `b38aa53237a732c4` — **low / var_declaration** — `site.js:322` — `accepted_compatibility_choice` — `var p3 = el('p', 'muted', 'Then run the scanner before you change anything: ');`
-- `e0af24ca05d37298` — **low / var_declaration** — `site.js:329` — `accepted_compatibility_choice` — `var go = document.getElementById('routerGo');`
-- `5e639c5a11b01a27` — **low / var_declaration** — `site.js:352` — `accepted_compatibility_choice` — `var exportForm = document.getElementById('exportForm');`
-- `aaceca0e024f8161` — **low / var_declaration** — `site.js:354` — `accepted_compatibility_choice` — `var outEl = document.getElementById('exportOut');`
-- `6a55033d61668261` — **low / var_declaration** — `site.js:355` — `accepted_compatibility_choice` — `var build = function () {`
-- `4f8d355e39be57e6` — **low / var_declaration** — `site.js:356` — `accepted_compatibility_choice` — `var picked = [].slice.call(exportForm.querySelectorAll('input[type=checkbox][data-lang]:checked')).map(function (c) { return c.getAttribute('data-lang'); });`
-- `007e90b046466c59` — **low / var_declaration** — `site.js:357` — `accepted_compatibility_choice` — `var wantTool = exportForm.querySelector('[data-opt="tool"]').checked;`
-- `0efe27c5ae542778` — **low / var_declaration** — `site.js:358` — `accepted_compatibility_choice` — `var wantReview = exportForm.querySelector('[data-opt="review"]').checked;`
-- `a018788efdc9d71b` — **low / var_declaration** — `site.js:359` — `accepted_compatibility_choice` — `var wantSecurity = exportForm.querySelector('[data-opt="security"]').checked;`
-- `7c5b31de295006a5` — **low / var_declaration** — `site.js:360` — `accepted_compatibility_choice` — `var lines = ['# Project coding rules', '', 'Generated from Polyglotarium (https://polyglotarium.pages.dev).', ''];`
-- `1cb5ac07cffbf70f` — **low / var_declaration** — `site.js:394` — `accepted_compatibility_choice` — `var dl = document.getElementById('exportDownload');`
-- `df18057bd8a13f69` — **low / var_declaration** — `site.js:396` — `accepted_compatibility_choice` — `var blob = new Blob([outEl.textContent], { type: 'text/markdown' });`
-- `31f88b558c2fa26a` — **low / var_declaration** — `site.js:397` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
-- `207f5353d174c27b` — **low / var_declaration** — `site.js:403` — `accepted_compatibility_choice` — `var cp = document.getElementById('exportCopy');`
+- `a53b8fa918858114` — **low / var_declaration** — `site.js:106` — `accepted_compatibility_choice` — `var TYPES = { lang: 'language', pb: 'playbook', rule: 'rule', tool: 'tool', doc: 'doc', eval: 'eval' };`
+- `2bb5a0bf39dbe561` — **low / var_declaration** — `site.js:109` — `accepted_compatibility_choice` — `var m = q.match(/^(lang|pb|playbook|rule|tool|doc|eval):\s*(.*)$/i);`
+- `b5e44f2c63ff17b6` — **low / var_declaration** — `site.js:111` — `accepted_compatibility_choice` — `var k = m[1].toLowerCase().replace('playbook', 'pb');`
+- `f804a173784409f5` — **low / var_declaration** — `site.js:122` — `accepted_compatibility_choice` — `var title = (item.t || '').toLowerCase();`
+- `14be24be428796f4` — **low / var_declaration** — `site.js:123` — `accepted_compatibility_choice` — `var desc = (item.d || '').toLowerCase();`
+- `5b0582406d3d1a52` — **low / var_declaration** — `site.js:124` — `accepted_compatibility_choice` — `var heading = (item.h || '').toLowerCase();`
+- `6d227420adfa16e6` — **low / var_declaration** — `site.js:125` — `accepted_compatibility_choice` — `var body = (item.x || '').toLowerCase();`
+- `77ee16b6941a13bb` — **low / var_declaration** — `site.js:126` — `accepted_compatibility_choice` — `var tags = (item.tags || []).join(' ').toLowerCase();`
+- `826f9d84a2f02f13` — **low / var_declaration** — `site.js:127` — `accepted_compatibility_choice` — `var terms = tokens(text);`
+- `ce9c8da934de7c0f` — **low / var_declaration** — `site.js:129` — `accepted_compatibility_choice` — `var total = 0;`
+- `d476128823060d6e` — **low / var_declaration** — `site.js:131` — `accepted_compatibility_choice` — `var term = terms[i], points = 0;`
+- `f77e9fd0d61a42a7` — **low / var_declaration** — `site.js:150` — `accepted_compatibility_choice` — `var body = String(item.x || '').replace(/\s+/g, ' ').trim();`
+- `240056219edb2484` — **low / var_declaration** — `site.js:152` — `accepted_compatibility_choice` — `var terms = tokens(query);`
+- `d519d42a66230014` — **low / var_declaration** — `site.js:153` — `accepted_compatibility_choice` — `var low = body.toLowerCase(), at = -1;`
+- `1513cc9caf25ecfc` — **low / var_declaration** — `site.js:155` — `accepted_compatibility_choice` — `var hit = low.indexOf(terms[i]);`
+- `baf4f4718e1be9ce` — **low / var_declaration** — `site.js:159` — `accepted_compatibility_choice` — `var start = Math.max(0, at - 72), end = Math.min(body.length, at + 150);`
+- `6208ca1c2289d40c` — **low / var_declaration** — `site.js:160` — `accepted_compatibility_choice` — `var excerpt = body.slice(start, end);`
+- `c6eabd3a5aa23581` — **low / var_declaration** — `site.js:165` — `accepted_compatibility_choice` — `var parsed = parseQuery(q), terms = parsed.text;`
+- `dc731326e836d1fd` — **low / var_declaration** — `site.js:166` — `accepted_compatibility_choice` — `var items = (index || []).filter(function (it) {`
+- `7153bf318e846d20` — **low / var_declaration** — `site.js:170` — `accepted_compatibility_choice` — `var delta = score(b, terms) - score(a, terms);`
+- `e88e3a6488620bb1` — **low / var_declaration** — `site.js:178` — `accepted_compatibility_choice` — `var empty = el('li', 'palette-empty');`
+- `d8e0a95e5c730042` — **low / var_declaration** — `site.js:194` — `accepted_compatibility_choice` — `var li = document.createElement('li');`
+- `47bbcec4acc01d49` — **low / var_declaration** — `site.js:198` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `929889f84136d821` — **low / var_declaration** — `site.js:203` — `accepted_compatibility_choice` — `var excerpt = makeExcerpt(it, terms);`
+- `0fc2f74d105e2ee0` — **low / var_declaration** — `site.js:211` — `accepted_compatibility_choice` — `var n = document.createElement(tag);`
+- `a886643a9f16abce` — **low / var_declaration** — `site.js:227` — `accepted_compatibility_choice` — `var lis = list.querySelectorAll('li');`
+- `debcb83c648e69e9` — **low / var_declaration** — `site.js:257` — `accepted_compatibility_choice` — `var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);`
+- `bb83811113065026` — **low / var_declaration** — `site.js:266` — `accepted_compatibility_choice` — `var focusable = [input].concat([].slice.call(panel.querySelectorAll('a[href],button:not([disabled])')));`
+- `ebb94e72cf8a6e21` — **low / var_declaration** — `site.js:268` — `accepted_compatibility_choice` — `var first = focusable[0], last = focusable[focusable.length - 1];`
+- `19eacc929760437a` — **low / var_declaration** — `site.js:283` — `accepted_compatibility_choice` — `var routerInput = document.getElementById('routerInput');`
+- `2192bd5544d3d911` — **low / var_declaration** — `site.js:285` — `accepted_compatibility_choice` — `var out = document.getElementById('routerOut');`
+- `656bee0ee68fdaf9` — **low / var_declaration** — `site.js:286` — `accepted_compatibility_choice` — `var state = { symptom: null, lang: null };`
+- `9a76e288f2f7b54f` — **low / var_declaration** — `site.js:288` — `accepted_compatibility_choice` — `var SYMPTOMS = [`
+- `85127d64a26444de` — **low / var_declaration** — `site.js:302` — `accepted_compatibility_choice` — `var KEYWORDS = [`
+- `ef0b0f770870e31d` — **low / var_declaration** — `site.js:323` — `accepted_compatibility_choice` — `var low = text.toLowerCase();`
+- `1bad07015be471be` — **low / var_declaration** — `site.js:324` — `accepted_compatibility_choice` — `var hits = index.filter(function (it) { return it.k === 'lang' && it.href.indexOf('#') === -1; });`
+- `d785cc68e665c06e` — **low / var_declaration** — `site.js:326` — `accepted_compatibility_choice` — `var name = hits[i].t.split(' — ')[0].toLowerCase();`
+- `5f618bf32399544c` — **low / var_declaration** — `site.js:333` — `accepted_compatibility_choice` — `var symptomId = state.symptom || (text ? guessSymptom(text) : null);`
+- `8c15640789a817f0` — **low / var_declaration** — `site.js:334` — `accepted_compatibility_choice` — `var symptom = SYMPTOMS.filter(function (s) { return s.id === symptomId; })[0];`
+- `f700be4e4a48b962` — **low / var_declaration** — `site.js:335` — `accepted_compatibility_choice` — `var lang = state.lang ? null : (text ? guessLang(text) : null);`
+- `9cb443db92e22108` — **low / var_declaration** — `site.js:336` — `accepted_compatibility_choice` — `var langHref = state.lang || (lang ? lang.href : null);`
+- `d60ccb4efff2e729` — **low / var_declaration** — `site.js:337` — `accepted_compatibility_choice` — `var langName = state.lang ? state.lang.split('/').pop().replace('.html', '') : (lang ? lang.t.split(' — ')[0] : null);`
+- `306757afc0e11b4f` — **low / var_declaration** — `site.js:345` — `accepted_compatibility_choice` — `var h3 = el('h3', null, 'Start here: ');`
+- `24ddaa07c3c3dfeb` — **low / var_declaration** — `site.js:346` — `accepted_compatibility_choice` — `var a1 = el('a', null, symptom.pb);`
+- `07cf2ca0a7c72c16` — **low / var_declaration** — `site.js:351` — `accepted_compatibility_choice` — `var a2 = el('a', null, symptom.also);`
+- `ad1c27b72274a0ba` — **low / var_declaration** — `site.js:359` — `accepted_compatibility_choice` — `var p2 = el('p');`
+- `b4eb8d9332f351f7` — **low / var_declaration** — `site.js:361` — `accepted_compatibility_choice` — `var a3 = el('a', null, langName + ' reference');`
+- `ea22721fa8ec03d8` — **low / var_declaration** — `site.js:367` — `accepted_compatibility_choice` — `var p3 = el('p', 'muted', 'Then run the scanner before you change anything: ');`
+- `3b88e816c636d120` — **low / var_declaration** — `site.js:374` — `accepted_compatibility_choice` — `var go = document.getElementById('routerGo');`
+- `36be0396c4efe46e` — **low / var_declaration** — `site.js:397` — `accepted_compatibility_choice` — `var exportForm = document.getElementById('exportForm');`
+- `e5e5ec1c3d9dbbba` — **low / var_declaration** — `site.js:399` — `accepted_compatibility_choice` — `var outEl = document.getElementById('exportOut');`
+- `947d7aa7cd4c74e1` — **low / var_declaration** — `site.js:400` — `accepted_compatibility_choice` — `var build = function () {`
+- `4613d310ef7a6758` — **low / var_declaration** — `site.js:401` — `accepted_compatibility_choice` — `var picked = [].slice.call(exportForm.querySelectorAll('input[type=checkbox][data-lang]:checked')).map(function (c) { return c.getAttribute('data-lang'); });`
+- `edde286d75eb4223` — **low / var_declaration** — `site.js:402` — `accepted_compatibility_choice` — `var wantTool = exportForm.querySelector('[data-opt="tool"]').checked;`
+- `80310a366c9dd72d` — **low / var_declaration** — `site.js:403` — `accepted_compatibility_choice` — `var wantReview = exportForm.querySelector('[data-opt="review"]').checked;`
+- `18a98b3dc61f1b8f` — **low / var_declaration** — `site.js:404` — `accepted_compatibility_choice` — `var wantSecurity = exportForm.querySelector('[data-opt="security"]').checked;`
+- `13025d129a1e9f9f` — **low / var_declaration** — `site.js:405` — `accepted_compatibility_choice` — `var lines = ['# Project coding rules', '', 'Generated from Polyglotarium (https://polyglotarium.pages.dev).', ''];`
+- `2b88083345276caf` — **low / var_declaration** — `site.js:439` — `accepted_compatibility_choice` — `var dl = document.getElementById('exportDownload');`
+- `f499ef644dee8a17` — **low / var_declaration** — `site.js:441` — `accepted_compatibility_choice` — `var blob = new Blob([outEl.textContent], { type: 'text/markdown' });`
+- `4f3b266a29a5d8fb` — **low / var_declaration** — `site.js:442` — `accepted_compatibility_choice` — `var a = document.createElement('a');`
+- `e5349a93df2eabfb` — **low / var_declaration** — `site.js:448` — `accepted_compatibility_choice` — `var cp = document.getElementById('exportCopy');`
 - `19da61f23651275c` — **med / loose_equality** — `sutra.js:9` — `false_positive_grammar_text` — `*   when count matches /re/ (<|>|<=|>=|==|!=) N`
 - `407b5a10a1b9e766` — **low / var_declaration** — `sutra.js:14` — `accepted_compatibility_choice` — `var api = factory();`
 - `871991ecab50c2a7` — **low / var_declaration** — `sutra.js:20` — `accepted_compatibility_choice` — `var LINE_COMMENTS = {`

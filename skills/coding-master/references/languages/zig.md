@@ -477,6 +477,27 @@ Rules that keep the boundary honest: never pass a plain `struct` or a Zig `union
 
 For anything bigger than a header, generate bindings once with `zig translate-c` and check them in.
 
+Linking a C library from `build.zig` is two lines on the module, and the cross-compilation flags come along for free:
+
+```zig
+    // inside pub fn build
+    const exe = b.addExecutable(.{
+        .name = "totals",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/main.zig"),
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,            // libc, and the right one for the target
+        }),
+    });
+    exe.root_module.linkSystemLibrary("z", .{});   // zlib, from the target's sysroot
+    exe.root_module.addIncludePath(b.path("vendor/zlib"));   // headers, if vendored
+```
+
+`link_libc = true` is what makes `zig build -Dtarget=aarch64-linux-musl` produce a static musl binary with no glibc version ceiling; it is also the flag whose absence produces the `undefined reference to 'memcpy'` that sends people looking for a missing library. For a header you hand to a C consumer, `zig build-lib -dynamic src/lib.zig -femit-h` writes a `.h` from the `export fn` declarations, which is the only way to keep the C side in step with the Zig side without a hand-maintained duplicate.
+
+Two boundary habits that pay for themselves. Keep a thin `c.zig` that is nothing but `@cImport` and re-exported types, so the translated names appear in exactly one file and a header upgrade touches one diff. And wrap every C call that returns an error code in a Zig function that returns a named error set — `extern "c" fn open(...) c_int` is not something to sprinkle through business logic, because a `-1` that nobody checked is the same bug in Zig as it was in C.
+
 ## Review checklist
 
 1. Every allocation has a matching `defer deinit` with the same allocator, and every test uses `std.testing.allocator`.
@@ -491,6 +512,212 @@ For anything bigger than a header, generate bindings once with `zig translate-c`
 10. Shared mutable state has a mutex or atomics, and the ownership rule is written in a comment.
 11. Error sets are narrow and named, not `anyerror`, so callers can switch exhaustively.
 12. Release builds of the binary are exercised in CI, not only Debug builds, and the pinned Zig version is the one CI uses.
+
+## Concurrency and threading
+
+Zig gives you OS threads and atomics, not a runtime scheduler. `std.Thread.spawn` starts a thread, `std.Thread.Mutex` and `std.Thread.Condition` are the primitives, and `std.atomic.Value(T)` is the ordering-aware cell. There is no thread sanitizer in the stable toolchain — check the current release if you need one — so the design has to be obviously correct rather than proven so by a detector.
+
+```zig
+const std = @import("std");
+
+const Queue = struct {
+    items: []u8,
+    head: usize = 0,
+    tail: usize = 0,
+    len: usize = 0,
+    mutex: std.Thread.Mutex = .{},
+    not_empty: std.Thread.Condition = .{},
+    not_full: std.Thread.Condition = .{},
+
+    fn push(self: *Queue, value: u8) void {
+        self.mutex.lock();
+        defer self.mutex.unlock();
+        while (self.len == self.items.len) self.not_full.wait(&self.mutex);
+        self.items[self.tail] = value;
+        self.tail = (self.tail + 1) % self.items.len;
+        self.len += 1;
+        self.not_empty.signal();
+    }
+
+    fn pop(self: *Queue) u8 {
+        self.mutex.lock();
+        defer self.mutex.unlock();
+        while (self.len == 0) self.not_empty.wait(&self.mutex);
+        const value = self.items[self.head];
+        self.head = (self.head + 1) % self.items.len;
+        self.len -= 1;
+        self.not_full.signal();
+        return value;
+    }
+};
+
+fn producer(q: *Queue, base: u8) void {
+    var i: u8 = 0;
+    while (i < 8) : (i += 1) q.push(base +% i);
+}
+
+fn consumer(q: *Queue, sink: []u8) void {
+    for (sink) |*slot| slot.* = q.pop();
+}
+
+pub fn main() !void {
+    const gpa = std.heap.smp_allocator;
+    const items = try gpa.alloc(u8, 4);
+    defer gpa.free(items);
+
+    var q: Queue = .{ .items = items };
+    var got: [16]u8 = undefined;
+
+    const p = try std.Thread.spawn(.{}, producer, .{ &q, @as(u8, 100) });
+    defer p.join();
+    const c = try std.Thread.spawn(.{}, consumer, .{ &q, &got });
+    defer c.join();
+}
+```
+
+What matters, in the order the mistakes appear:
+
+- **`while` around a condition wait, never `if`.** `Condition.wait` can return spuriously and for a signal that was meant for another waiter. `if (self.len == 0) wait()` is the classic lost-wakeup bug.
+- **`defer self.mutex.unlock()` on the line after `lock()`.** A mutex held across an early `return` deadlocks the process with no panic and no message.
+- **`std.Thread.spawn` returns `!Thread`** — thread creation can fail with `error.SystemResources` or `error.ThreadQuotaExceeded`, and `try` is the correct handling. `join()` blocks; a detached thread has no way to report a failure, so prefer join.
+- **Atomics carry an explicit ordering.** `std.atomic.Value(u32)` with `.load(.acquire)`, `.store(.release)`, `.fetchAdd(1, .monotonic)`, `.cmpxchgStrong(...)`. Use `.seq_cst` until you can explain why a weaker ordering is enough; the cost difference on x86 is zero for most loads and the reasoning difference is a week of debugging.
+- **A spinlock needs `std.atomic.spinLoopHint()`** in the loop body or the core burns a pipeline on nothing.
+- **`std.Thread.Pool`** (`init(.{ .allocator = gpa, .n_jobs = 4 })`, `spawn`, `waitAndWork`, `deinit`) for task fan-out; `std.Thread.WaitGroup` to join a set of spawned jobs. Both are CPU work pools — since 0.16, anything that can block belongs to `std.Io`, not to a thread pool you built.
+- **`Io.Evented` changes the model.** If you are writing new blocking code for 0.16+, take `io: std.Io` and call its methods instead of spawning a thread per connection. `Io.Threaded` is the default backend, so the code is portable and the concurrency model is a build-time choice, not an API change. `Io.Evented` is still experimental — check the current release before depending on it.
+- **Shared mutable state is a design smell in Zig**, more than in a GC language, because there is no barrier to accidentally copying a struct that owns a pointer. Give each thread its own arena or its own slice of a pre-partitioned buffer, and join at the end; the queue above exists for the cases where that is genuinely not possible.
+
+## Testing in depth
+
+`test` blocks live in the file they test, are only compiled by `zig test` or a build step that references them, and can appear in any file — including the ones a consumer imports. There is no separate test tree by default and no test framework to install.
+
+```zig
+const std = @import("std");
+
+pub const CentsError = error{ Empty, InvalidDigit, Overflow, ScaleTooLarge };
+
+pub fn parseCents(text: []const u8, scale: u8) CentsError!i64 {
+    if (text.len == 0) return error.Empty;
+    if (scale > 6) return error.ScaleTooLarge;
+    const value = std.fmt.parseInt(i64, text, 10) catch |err| switch (err) {
+        error.Overflow => return error.Overflow,
+        else => return error.InvalidDigit,
+    };
+    var i: u8 = 0;
+    var out = value;
+    while (i < scale) : (i += 1) {
+        out = std.math.mul(i64, out, 10) catch return error.Overflow;
+    }
+    return out;
+}
+
+test "parseCents handles the table" {
+    const cases = [_]struct { in: []const u8, scale: u8, want: i64 }{
+        .{ .in = "0", .scale = 0, .want = 0 },
+        .{ .in = "125", .scale = 2, .want = 12500 },
+        .{ .in = "-50", .scale = 2, .want = -5000 },
+        .{ .in = "9223372036854775807", .scale = 0, .want = std.math.maxInt(i64) },
+    };
+    for (cases) |c| {
+        try std.testing.expectEqual(c.want, try parseCents(c.in, c.scale));
+    }
+}
+
+test "parseCents rejects bad input by name" {
+    try std.testing.expectError(error.Empty, parseCents("", 2));
+    try std.testing.expectError(error.InvalidDigit, parseCents("12x", 2));
+    try std.testing.expectError(error.Overflow, parseCents("99999999999999999999", 0));
+    try std.testing.expectError(error.ScaleTooLarge, parseCents("1", 9));
+}
+```
+
+The tools that make tests worth having:
+
+- **`std.testing.expectEqual`, `expectEqualStrings`, `expectEqualSlices`, `expectEqualDeep`, `expectError`, `expectFmt`, `expectApproxEqAbs`.** Each prints both values on failure. A hand-rolled `if (a != b) return error.TestUnexpectedResult` prints nothing and costs you the round trip.
+- **`std.testing.allocator` fails the test on a leak, a double free or a use-after-free**, with the allocation's stack trace. Any test that allocates should use it; a test that passes under a page allocator proves nothing about ownership.
+- **`std.testing.checkAllAllocationFailures`** re-runs the test with a failing allocator at each allocation index in turn, so `errdefer` and cleanup paths get exercised:
+
+```zig
+fn buildList(allocator: std.mem.Allocator, n: usize) ![]u8 {
+    const buf = try allocator.alloc(u8, n);
+    errdefer allocator.free(buf);
+    for (buf, 0..) |*b, i| b.* = @intCast(i % 256);
+    return buf;
+}
+
+test "buildList cleans up on every failure point" {
+    try std.testing.checkAllAllocationFailures(std.testing.allocator, struct {
+        fn run(allocator: std.mem.Allocator, args: struct { n: usize }) !void {
+            const buf = try buildList(allocator, args.n);
+            defer allocator.free(buf);
+            try std.testing.expectEqual(@as(usize, 64), buf.len);
+        }
+    }.run, .{ .n = 64 });
+}
+```
+
+- **`std.testing.FailingAllocator`** when you need to fail one specific allocation rather than iterate: `var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{ .fail_index = 2 });`.
+- **`zig test src/parse.zig --test-filter "overflow"`** runs a subset by name; `zig build test --summary all` shows every step's timing and result. `--test-no-exec` compiles the test binary without running it, which is the fast type-check in CI.
+- **`std.testing.refAllDecls(@This())`** (or `refAllDeclsRecursive` on newer releases — check the current release) in the root file forces analysis of declarations that no test references, so a compile error in dead-looking code still fails the build.
+- **`std.testing.io`** since 0.16 gives code that takes an `std.Io` a test implementation, so a function that writes to stdout is testable without a subprocess.
+- **Integration tests get their own build step**, not their own directory convention: `b.addTest(.{ .root_module = b.createModule(.{ .root_source_file = b.path("tests/integration.zig"), ... }) })` wired to a `test-integration` step.
+
+Coverage is the weak spot: stable Zig has no built-in coverage flag, and `kcov` on a Debug binary with DWARF is the usual answer — check the current release before relying on either.
+
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig fmt --check .
+      - run: zig build test -Doptimize=Debug
+      - run: zig build test -Doptimize=ReleaseSafe
+      - run: zig build -Doptimize=ReleaseFast
+```
+
+Run the suite in `ReleaseSafe` as well as `Debug`: `ReleaseSafe` keeps the overflow and bounds panics but optimises, so a bug that depends on inlining or on a value that Debug happened to zero still reproduces. A suite that only ever runs in `Debug` is testing a different program from the one you ship.
+
+## Where it hurts at scale
+
+Zig is pleasant on a 5,000-line program and has specific, documented pains on a 500,000-line one. Knowing them in advance is the difference between adopting it deliberately and discovering them in month six.
+
+**Compile time is single-threaded per compilation unit and dominated by comptime.** A build that instantiates a generic container for thirty types compiles thirty copies. Mitigations that work: `zig build --summary all` to see which step is slow before guessing; keep comptime work out of hot headers; split a monolith into modules that are compiled as separate objects (`b.addObject`) so the work parallelises; use `-fno-emit-bin` for a check-only pass in CI; and `-Doptimize=Debug` for the inner loop, because Debug codegen is much cheaper than ReleaseFast.
+
+**Incremental compilation is not something to depend on.** Treat every `zig build` as a full rebuild of what changed plus its dependents, keep the cache warm in CI (`.zig-cache` keyed on the compiler version and `build.zig.zon`), and measure a clean build on the machine your CI actually uses. Check the current release for the state of incremental builds.
+
+**The standard library moves every release.** 0.15 replaced the writer/reader interfaces, 0.16 replaced I/O with `std.Io` and moved arguments and environment out of globals. A large codebase pays this as a scheduled migration: pin the compiler in CI and in `minimum_zig_version`, do upgrades on a branch, and budget the diff. `-freference-trace` is the tool that makes the resulting type errors readable.
+
+**There is no stable ABI for Zig types.** A `.zig` library is consumed as source and compiled into the consumer, which is fine and fast, but it means two crates compiled by different compiler versions cannot be linked. Cross the boundary through the C ABI (`export fn`, `extern struct`, `callconv(.c)`) if a binary artifact must be version-stable.
+
+**Tooling lags the compiler.** `zls` tracks releases and needs to match your pinned version exactly; a mismatched `zls` gives wrong completions and phantom errors, and people blame the language. Pin both, and treat editor breakage after an upgrade as a version mismatch until proven otherwise.
+
+**Error messages are the compiler's weak point.** A type error inside a generic shows the instantiation site, not the cause. `-freference-trace=10` prints the chain; `--multiline-errors` makes the nested notes readable. Budget time for reading them — this is the single largest productivity tax in the language.
+
+**Memory discipline has no safety net.** No GC means a long-running service's memory profile is whatever its arenas do. An arena per request, a cap on every allocation derived from input, and a `DebugAllocator` soak test in CI are not optional at scale. A leak in a batch tool is a shrug; the same leak in a daemon is an incident at 3 a.m.
+
+**Dependencies are content-addressed, with no registry.** `build.zig.zon` pins a URL and a hash, which is reproducible and excellent, and also means no `cargo add`-style discovery, no semver ranges that resolve, and vendoring is the normal answer for air-gapped builds. Record the URL and hash in the commit that adds a dependency; a hash edited by hand fails with `error: hash mismatch`.
+
+## Style and conventions
+
+`zig fmt` is not configurable, which ends most of the argument before it starts. What is left is naming and structure, and the conventions come from the standard library.
+
+- **`snake_case` for functions, variables, fields, parameters and file names.** `camelCase` appears nowhere. `TitleCase` for types: `ArrayList`, `Allocator`, `Io`, `ParseError`. There is no `SCREAMING_SNAKE` constants convention — the standard library writes `pub const page_size_max` in lower case, and a project that invents `MAX_RETRIES` has one file that looks different from everything it imports.
+- **Error sets are `TitleCase` with an `Error` suffix**: `const ParseError = error{ Empty, InvalidDigit, Overflow };`. Error names are `TitleCase` too (`error.OutOfMemory`), which is the one place a value reads like a type.
+- **Four spaces, 100-column limit, no tabs.** `zig fmt` normalises the first two and leaves long lines alone; the 100-column rule is in the style guide and is checked in review, not by the formatter.
+- **Every `.zig` file is an implicit struct.** Put `pub` only on what a consumer needs, and put the file's public entry point at the top after the imports. A file whose every declaration is `pub` has no interface, only an interior.
+- **`const std = @import("std");` first, a blank line, then project imports alphabetically.** `@import` is not a namespace import — it is a struct value — so a cycle between two files is a compile error rather than a warning, and `@import("root")` is how a library reads configuration the root sets.
+- **File-level doc comment first**: `//! ` at the top explaining what the module is for, then `///` on each public declaration. These are what `zig build-lib`'s generated docs show and what a reader sees on hover.
+- **Allocator parameters are named `allocator`, `gpa` or `arena`** and go first or last, consistently within a project. `io: std.Io` goes next to it. A function's parameter list is its cost disclosure: `fn render(allocator: std.mem.Allocator, io: std.Io, rows: []const Row) ![]u8` tells a reviewer that this allocates and may block, before they read a line.
+- **`defer` on the line after acquisition, and nothing between them.** `const f = try std.fs.cwd().openFile(path, .{}); defer f.close();` — a statement inserted between those two lines is how a file handle leaks on an error path.
+- **No `catch unreachable` and no `.?` without a comment on the same line explaining why it cannot fail.** Both are assertions with no message, and the review question is always "what makes this impossible".
+- **Tests live in the file they test, named as a sentence**: `test "parseCents rejects a scale above six"`. A test named `test1` is a test nobody will maintain.
+- **Prefer `std.log.scoped(.module)` over `std.debug.print` in library code**, and `std.debug.print` only in a binary's own diagnostics. A library that writes to stderr cannot be embedded in a program with its own logging.
+- **`inline` and `comptime` are not decorations.** Add `inline` when a profile says the call is not being inlined, and `comptime` when a value must be known at compile time for correctness. Sprinkling either is the most common way a Zig codebase gets slow to compile and no faster to run.
 
 ## Primary sources and version checks
 

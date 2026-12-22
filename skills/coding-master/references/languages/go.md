@@ -283,6 +283,95 @@ case err != nil:
 
 What the model does not give you: no stack traces (a wrapped error carries a message, not a call site — add `runtime/debug.Stack()` at the boundary if you need one), no `%w` more than once per `Errorf` (use `errors.Join` for several), no compiler check that you handled something, and no way to make an error un-ignorable. The compensations are convention and tooling: error strings are lowercase with no trailing punctuation (staticcheck ST1005), `errcheck`/golangci-lint catch `_ = err`, and `%w` at exactly one level per hop keeps the chain readable. `panic` is for programmer error and impossible states only; recovering from a panic to convert it into an error is a web-framework concern, not an application one.
 
+## Concurrency in practice
+
+The scheduler is not the hard part; ownership is. Every goroutine is a resource with a lifetime, and the runtime will not tell you when one has outlived its purpose. Three rules cover most of it: a goroutine never outlives the context that created it, a channel has exactly one owner who closes it, and no unbounded fan-out over a slice whose length came off the wire.
+
+The bounded fan-out below is the shape to copy. `errgroup.WithContext` cancels the siblings on the first error, `SetLimit` caps concurrency without a hand-rolled semaphore, and the error you return is the first one, already wrapped with the id that failed.
+
+```go
+func FetchAll(ctx context.Context, ids []string, fetch func(context.Context, string) (Item, error)) ([]Item, error) {
+    g, ctx := errgroup.WithContext(ctx)
+    g.SetLimit(8) // at most 8 in flight; the rest block inside Go()
+
+    out := make([]Item, len(ids))
+    for i, id := range ids {
+        g.Go(func() error {
+            item, err := fetch(ctx, id) // per-iteration i and id are safe on Go 1.22+
+            if err != nil {
+                return fmt.Errorf("fetch %s: %w", id, err)
+            }
+            out[i] = item // distinct indices, so no lock is needed
+            return nil
+        })
+    }
+    if err := g.Wait(); err != nil {
+        return nil, err
+    }
+    return out, nil
+}
+```
+
+Writing to distinct indices of a preallocated slice from several goroutines is safe; appending to a shared slice is not, and `append` returning a new header per goroutine means you silently lose all but the last write.
+
+A pipeline with cancellation is the other shape worth memorising. Stages are functions from `<-chan T` to `<-chan T`, each owns its output channel, and each closes it on exit. The consumer cancels by cancelling the context, not by closing an input channel — closing a channel that a producer might still write to is the classic send-on-closed-channel panic.
+
+```go
+func gen(ctx context.Context, xs ...int) <-chan int {
+    out := make(chan int)
+    go func() {
+        defer close(out)
+        for _, x := range xs {
+            select {
+            case out <- x:
+            case <-ctx.Done():
+                return
+            }
+        }
+    }()
+    return out
+}
+
+func square(ctx context.Context, in <-chan int) <-chan int {
+    out := make(chan int)
+    go func() {
+        defer close(out)
+        for v := range in {
+            select {
+            case out <- v * v:
+            case <-ctx.Done():
+                return
+            }
+        }
+    }()
+    return out
+}
+```
+
+Every `select` in a pipeline needs the `<-ctx.Done()` case. A send-only `select` with a single case is a blocking send with extra syntax, and it is how pipelines wedge when a downstream stage exits early.
+
+| Need | Use | The trap |
+|---|---|---|
+| Mutual exclusion | `sync.Mutex` with the release deferred | Copying a struct that contains a mutex (an embedded `sync.Mutex` and a value receiver) |
+| A counter | `atomic.Int64` | Plain `int64` increments compile and lose updates; 64-bit atomics need 8-byte alignment on 32-bit ARM |
+| Wait for N tasks | `sync.WaitGroup` | Calling `Add` inside the goroutine instead of before it, so `Wait` can return early |
+| One-time setup | `sync.OnceValue` (1.21+) | `init()` with I/O: it runs on import, including under `go test` |
+| Bounded concurrency | `errgroup.SetLimit`, or a buffered channel of capacity N | An unbuffered "semaphore" that leaks a token on the error path |
+| Collapse duplicate calls | `golang.org/x/sync/singleflight` | Unbounded key growth when the keys are user-supplied |
+| Periodic work | `time.Ticker` with `defer t.Stop()` | A ticker created per request and never stopped — it keeps firing into a dead goroutine |
+| Rate limiting | `golang.org/x/time/rate.Limiter` | `time.Sleep` in the handler, which blocks a goroutine instead of queueing |
+| Deadline | `context.WithTimeout` around the whole fan-out | A fresh `WithTimeout` per sub-call, so the total is N times the budget |
+
+Backpressure is the part people skip. An unbuffered channel is the strongest signal: the producer cannot run ahead of the consumer. A buffered channel of size N is a queue, and a queue with no cap is a memory leak with a schedule. When a handler fans out to a database, the right limit is `db.SetMaxOpenConns`-shaped — a number you chose deliberately and can defend, not `len(items)`.
+
+The three leaks worth memorising, because they account for most production incidents in Go services:
+
+1. **Goroutine blocked on a send nobody will receive.** The receiver exited on an error or a timeout. Fix: every send in a `select` with `<-ctx.Done()`.
+2. **Goroutine blocked on a channel nobody closes.** A `for range ch` waiting on a producer that returned early. Fix: `defer close(out)` as the first statement after `make`.
+3. **Goroutine parked on a ticker or timer that was never stopped.** `time.After` in a loop allocates a timer per iteration that lives until it fires; use a `Ticker` or a reusable `Timer`.
+
+`go tool pprof -http=:8080 http://localhost:6060/debug/pprof/goroutine` renders the goroutine profile as a graph grouped by stack, which turns "we have 40,000 goroutines" into "39,000 of them are in `semacquire` under one call site" in one look.
+
 ## Common tasks, with code
 
 A complete service: an HTTP handler with a body limit and strict JSON, wrapped in a server with timeouts and graceful shutdown. This is the shape most Go services should start from.
@@ -462,6 +551,50 @@ jobs:
 
 Two CI details worth the keystrokes. `go-version-file: go.mod` keeps the toolchain in one place, so the workflow cannot drift from the module's `go` directive. And `-count=1` disables the test cache; without it a "passing" job can be replaying a cached result from before the change under test.
 
+## Style and conventions
+
+`gofmt` settles layout, so the conventions that matter are the ones a formatter cannot enforce. The canonical list is the Go team's Code Review Comments document, and almost every long-lived Go codebase converges on it.
+
+- **Names are short in proportion to their scope.** `i`, `n`, `ok`, `err` inside ten lines; `maxRetries`, `requestTimeout` at package level. Single-letter receivers (`func (a *Account)`) — not `self`, not `this`.
+- **Initialisms keep their case**: `userID`, `HTTPServer`, `parseURL`, `apiClient` not `apiCLIENT`. The exception is `Id` in generated protobuf code, which you cannot change.
+- **No stutter.** `package user` plus `user.Service` reads well; `package user` plus `user.UserService` does not. Same for exported names inside a package: `http.Server` beats `http.HTTPServer`.
+- **Package names are lowercase, single words, no underscores, no `util`, `common`, `helpers` or `base`.** A package named `util` is a statement that you have not decided what the code is.
+- **Getters drop the `Get`.** `acct.Balance()`, not `acct.GetBalance()`. Setters can keep `Set` because there is no alternative.
+- **Error strings are lowercase, unpunctuated, and say what failed, not "error".** `"open config: permission denied"`, never `"Error opening config."`. Wrapped context goes in front, the cause at the end via `%w`.
+- **Comments are full sentences starting with the identifier for exported declarations**, because `go doc` renders them verbatim. A package comment goes in `doc.go` or above `package`.
+- **Interface names are short and behaviour-shaped**: `Reader`, `Store`, `Clock`, `Notifier`. No `IThing`, no `ThingInterface`.
+- **Declare variables as late as possible and with `:=`.** A `var x T` at the top of a long function is a hint that the function is too long.
+- **`init()` only for registering into a global registry you do not control** (driver registration, `flag` wiring in a `main` package). Anything with I/O, ordering or failure belongs in an explicit constructor called from `main`.
+
+A well-shaped exported API with its documentation, which is also the file layout most reviewers expect:
+
+```go
+// Package invoice prices orders and renders tax invoices.
+//
+// A Client is safe for concurrent use. Amounts are integer paise throughout;
+// nothing in this package rounds to a float.
+package invoice
+
+// Client talks to the invoice service. The zero value is not usable; call New.
+type Client struct {
+    http  *http.Client
+    base  *url.URL
+    clock func() time.Time // injectable so tests can freeze expiry
+}
+
+// New returns a Client for baseURL. It does not perform I/O.
+func New(baseURL string, opts ...Option) (*Client, error) { /* ... */ }
+
+// Total returns the invoice total in paise, including tax.
+//
+// It returns ErrEmpty if the invoice has no lines.
+func (c *Client) Total(ctx context.Context, id string) (int64, error) { /* ... */ }
+```
+
+Line length is not a rule in Go — `gofmt` does not wrap — but 100 columns is a common review comment, and long lines in Go are usually a sign that a struct literal or a call has too many arguments. Function length is the other one: anything over about 60 lines in Go is usually doing two things, and the second thing is the one with the missing error check.
+
+Test names read as a sentence about behaviour: `TestTotalRejectsEmptyInvoice`, `TestParse_EmptyInput`, with the underscore separating the unit from the case in table tests. `TestFoo` that asserts four unrelated behaviours should be four tests, because a failure message is the only documentation the next person reads at 2 a.m.
+
 ## Top defects
 
 | Defect | How it shows up | Fix |
@@ -502,6 +635,34 @@ Three tells that identify the usual culprit:
 - `all goroutines are asleep - deadlock!` with every goroutine parked on `chan send` or `chan receive` means the pairing is wrong, not the data: a receiver that exited early on an error, or a producer that sends before anyone subscribes.
 - A traceback that ends in `net/http.(*conn).serve` with thousands of identical `select` frames, plus rising RSS, means handlers are blocked on a downstream call with no timeout — look for a missing `context.WithTimeout` before the fan-out.
 
+A worked session, because the commands only make sense in sequence. Symptom: a service that served fine for two hours, then latency climbed and memory followed it, with no CPU spike and no errors in the log.
+
+```bash
+  # 1. is it goroutines or heap? count first — it is one curl
+curl -s 'http://127.0.0.1:6060/debug/pprof/goroutine?debug=1' | head -5
+# goroutine profile: total 41233
+# 41201 @ 0x43a1c5 0x44a2d1 0x6d1e77 0x6d1f45 0x4a1b21
+#   #	0x6d1e76	sync.runtime_Semacquire+0x26
+#   #	0x6d1f44	sync.(*Mutex).Lock+0x84
+#   #	0x4a1b20	example.com/app/internal/store.(*Cache).Get+0x40
+
+  # 2. that many goroutines on one mutex is a serialisation problem, not a leak
+curl -s 'http://127.0.0.1:6060/debug/pprof/goroutine?debug=2' > /tmp/gor.txt
+grep -c 'Cache).Get' /tmp/gor.txt
+
+  # 3. confirm with a blocking profile: who waits, and for how long
+curl -s -o block.out 'http://127.0.0.1:6060/debug/pprof/block?seconds=30'
+go tool pprof -top -cum block.out
+
+  # 4. the heap agrees: one large object, not many small ones
+curl -s -o heap.out 'http://127.0.0.1:6060/debug/pprof/heap'
+go tool pprof -inuse_space -top heap.out
+```
+
+What the output said: 41,000 goroutines parked in `sync.(*Mutex).Lock` inside `Cache.Get`, and `-inuse_space` attributed 900 MB to a single `map[string][]byte` under that mutex. The cause was a cache with a global mutex and no eviction, doing a 40 ms network call while holding the lock — so every request queued behind the slowest one, and the map grew without bound. The fix was a sharded cache with a per-shard lock and a TTL sweep, plus moving the fetch outside the lock. Neither pprof nor the log named the fix; the sequence did: goroutine count, then block profile, then heap, then read the code at the frame the profile pointed to.
+
+Two habits from that session worth keeping. `/debug/pprof/goroutine?debug=1` is a five-line summary grouped by stack and is nearly always enough to classify an incident as "stuck" versus "allocating". And the block profile only reports contention if you sample it — `?seconds=30` gives it a window, and a single instant tells you nothing.
+
 ## Error decoder
 
 | Message | What it means | What to do |
@@ -529,9 +690,35 @@ The cost is almost always allocation count and blocking, not CPU instructions. M
 3. Fix the N+1 pattern: batch the query, or use `errgroup` with bounded concurrency so latency is one round trip plus fan-out instead of N sequential trips.
 4. Size the pools: `db.SetMaxOpenConns`, `SetMaxIdleConns`, `SetConnMaxLifetime`, and `http.Transport.MaxIdleConnsPerHost`. The defaults under-utilise or thrash depending on the workload.
 5. Reduce pointer chasing: a `[]T` of values iterates faster and costs the GC less than `[]*T`; sort and iterate on the value slice, index into the pointer slice only when needed.
-7. Tune concurrency to the machine: `GOMAXPROCS` is container-aware since 1.25, so remove hardcoded values and bound worker pools instead of spawning per item.
+6. Tune concurrency to the machine: `GOMAXPROCS` is container-aware since 1.25, so remove hardcoded values and bound worker pools instead of spawning per item.
 
 The common waste of time is micro-optimising string building or `fmt` calls that the profile shows at 2%, while 70% of the request is waiting on the database or decoding a payload nobody needs. Read the flat percentages before touching code, and delete work — unused fields, extra round trips, redundant validation — before making work faster.
+
+## Ecosystem and libraries
+
+The standard library is unusually complete for network services, and the strongest Go codebases treat every dependency as a liability with a maintenance cost. Start from the standard library and add a module when it removes a category of bug, not when it saves twenty lines.
+
+| Problem | Standard library | Common third-party choice | When the dependency earns its place |
+|---|---|---|---|
+| HTTP routing | `net/http` `ServeMux` with method patterns (1.22+) | chi, echo, gin | You need middleware groups, route parameters with types, or a large team already fluent in it |
+| RPC | `net/rpc` (avoid) | google.golang.org/grpc, connectrpc.com/connect | Cross-language contracts; Connect also speaks plain HTTP/JSON |
+| SQL | `database/sql` | pgx (Postgres driver), sqlc (typed codegen), ent or sqlboiler | pgx for Postgres specifically: better types, `CopyFrom`, LISTEN/NOTIFY |
+| Migrations | none | golang-migrate, goose, atlas | Anything beyond one schema change |
+| Config | `os.Getenv`, `flag` | koanf, viper, caarlos0/env | Layered config with defaults and validation; `flag` plus env is often enough |
+| Logging | `log/slog` (1.21+) | zerolog, zap | Only when you have measured slog's allocation cost in a hot path |
+| Validation | none | go-playground/validator | Struct-tag validation on request DTOs, at the boundary only |
+| Testing | `testing`, `net/http/httptest`, `testing/fstest` | testify, go-sqlmock, testcontainers-go | testcontainers for anything that talks to a real database |
+| CLI | `flag` | cobra, kong, urfave/cli | Subcommands and shell completion |
+| Telemetry | `expvar`, `net/http/pprof` | otel-go, prometheus/client_golang | Distributed tracing, or an existing Prometheus stack |
+| DI | none (write it in `main`) | google/wire, uber/fx | Never, for most services — explicit wiring in `main` is the Go answer |
+
+Two habits keep a module graph honest. Run `go mod graph | wc -l` after adding anything: a single HTTP framework can pull forty modules into `go.sum`, and every one of them is code that can be compromised or abandoned. And run `go mod why -m <module>` before blaming your own code for a behaviour you cannot find — it prints the import chain that brought the module in.
+
+Judging a dependency: does it have a tagged release in the last twelve months, does it build with the Go version in your `go` directive, does it depend on `unsafe` or cgo (both narrow your build options), and is its API small enough that wrapping it in your own interface costs less than the coupling. If the answer to the last one is no, wrap it anyway — the wrapper is what lets you test your code without the network.
+
+The deliberate omissions are worth knowing, because they are where people reach for a framework out of habit: there is no ORM in the standard library and none is idiomatic (SQL is fine, and `sqlc` generates the boring parts); there is no DI container and none is needed; there is no assertion library in `testing`, and `if got != want { t.Fatalf(...) }` is a complete testing idiom. Frameworks in Go tend to be thin routers plus middleware, and the ones that grow into "batteries included" platforms fight the language's grain.
+
+The cloud-native ecosystem is the counterweight: because Docker, Kubernetes, Terraform, Prometheus and etcd are Go, the client libraries for those systems are first-class and actively maintained, and `client-go` or the AWS/GCP SDKs are dependencies you take without argument.
 
 ## Where it hurts at scale
 
@@ -562,6 +749,119 @@ The common waste of time is micro-optimising string building or `fmt` calls that
 - **Calling Go from C** uses `//export` with `c-shared` build mode; the entry point must be in `package main`, and callbacks need a registry because C cannot hold a Go function value.
 - **WebAssembly.** `GOOS=js GOARCH=wasm` produces a `.wasm` with `syscall/js` for the DOM bridge; `GOOS=wasip1 GOARCH=wasm` targets WASI for server-side sandboxes. Both are real, and both have gaps — goroutines map onto a single-threaded event loop on `js/wasm`.
 - **Assembly.** A `.s` file in a package plus a Go declaration with no body (`func add(x, y uint64) uint64`) gives you ABI0 assembly; the standard library uses it for crypto primitives, and almost nobody else should.
+
+## Build, release and observability
+
+A Go release is a static binary, a version string and a set of flags. Get those three right and deployment stops being interesting.
+
+```bash
+VERSION=$(git describe --tags --always --dirty)
+COMMIT=$(git rev-parse --short HEAD)
+go build \
+  -trimpath \
+  -buildvcs=true \
+  -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT}" \
+  -o bin/app ./cmd/app
+go version -m bin/app        # module path, deps, VCS revision, build settings
+```
+
+`-trimpath` removes absolute build paths, which is what makes two machines produce byte-identical output. `-s -w` strips the symbol table and DWARF, cutting 25-30% off the binary — but it also removes what Delve needs, so keep an unstripped build for debugging. `-X` only works on string variables in `main`, and only when they are not `const`.
+
+Version at run time, without a build-info dependency:
+
+```go
+var (
+    version = "dev"
+    commit  = "none"
+)
+
+func buildInfo() slog.Attr {
+    bi, ok := debug.ReadBuildInfo()
+    if !ok {
+        return slog.String("version", version)
+    }
+    return slog.Group("build",
+        slog.String("version", version),
+        slog.String("commit", commit),
+        slog.String("go", bi.GoVersion),
+        slog.String("vcs_revision", setting(bi, "vcs.revision")),
+        slog.Bool("modified", setting(bi, "vcs.modified") == "true"),
+    )
+}
+```
+
+`setting` is a three-line loop over `bi.Settings`, a slice of key/value pairs the toolchain records: it returns the value whose key matches, or the empty string.
+
+A multi-stage image that ends up small and non-root:
+
+```dockerfile
+FROM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app ./cmd/app
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /out/app /app
+USER nonroot:nonroot
+EXPOSE 8080
+ENTRYPOINT ["/app"]
+```
+
+`CGO_ENABLED=0` matters here twice: it produces a static binary that runs on `scratch` or distroless, and it makes cross-compilation a plain `GOOS`/`GOARCH` pair. A cgo dependency drags a glibc or musl requirement into the image and turns the build into a per-platform job.
+
+```makefile
+.PHONY: build test lint image
+build:
+	go build -trimpath -ldflags="-s -w" -o bin/app ./cmd/app
+test:
+	go test -race -shuffle=on -count=1 ./...
+lint:
+	gofmt -l . && go vet ./... && staticcheck ./...
+image:
+	docker build -t registry.example.com/app:$(shell git rev-parse --short HEAD) .
+```
+
+Observability is four things, and three of them are in the standard library. Structured logs through `slog` with a JSON handler and a request-scoped logger; metrics through `prometheus/client_golang` or OTel; traces through OTel with `otelhttp.NewHandler` wrapping the mux; and the pprof endpoints, which should never be on the public listener.
+
+```go
+func run() error {
+    // operational listener: pprof and expvar, bound to localhost or a sidecar port
+    ops := http.NewServeMux()
+    ops.Handle("/debug/pprof/", http.DefaultServeMux) // pprof is already registered there
+    go func() { _ = http.ListenAndServe("127.0.0.1:6060", ops) }()
+
+    h := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo})
+    slog.SetDefault(slog.New(h).With(buildInfo()))
+    // ... the application listener from the earlier section
+    return nil
+}
+```
+
+Request-scoped logging is a context value, not a global:
+
+```go
+type ctxKey struct{}
+
+func withLogger(next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        l := slog.Default().With("request_id", r.Header.Get("X-Request-Id"), "path", r.URL.Path)
+        next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), ctxKey{}, l)))
+    })
+}
+
+func loggerFrom(ctx context.Context) *slog.Logger {
+    if l, ok := ctx.Value(ctxKey{}).(*slog.Logger); ok {
+        return l
+    }
+    return slog.Default()
+}
+```
+
+The unkeyed `ctxKey struct{}` type is the pattern that keeps context keys collision-free across packages; a `string` key can be shadowed by any other package that picks the same string, and the bug is silent.
+
+Release hygiene: tag with semantic versions, publish the SBOM (`syft bin/app -o spdx-json`), keep `govulncheck ./...` in CI so a stdlib CVE arrives as a red build rather than a quarterly audit, and record the exact toolchain — `go.mod`'s `go` directive plus `toolchain` line is that record, and a build that ignores it is a build you cannot reproduce.
 
 ## Review checklist
 

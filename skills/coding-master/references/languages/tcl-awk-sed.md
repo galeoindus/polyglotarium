@@ -129,6 +129,77 @@ set p [open [list |gzip -c] r]
 
 Tcl 9.0 (2024) changed enough to matter: 64-bit integers are the default integer type (`expr` no longer truncates at 32 bits), channel encoding defaults to UTF-8 rather than the locale, `list` and `string` values no longer shimmer into each other as freely, and `lseq`, `lremove` and a `chan` command family were added. Code written for 8.6 mostly runs, but anything relying on platform encoding will change behaviour.
 
+Error handling grew up in 8.6, and `catch` with `opts` is now the fallback rather than the idiom:
+
+```tcl
+try {
+    set data [read_file $path]
+} on error {msg opts} {
+    puts stderr "read failed: $msg"
+    puts stderr [dict get $opts -errorinfo]
+    return -options $opts $msg          ;# re-raise with the original stack intact
+} on ok {data} {
+    return $data
+} trap {POSIX ENOENT} {msg} {
+    return {}                           ;# a missing file is not an error here
+} finally {
+    catch {close $fh}
+}
+```
+
+`trap` matches on the `-errorcode` list, which is why library code should raise errors with a code rather than a bare message: `return -code error -errorcode {MYAPP PARSE} "bad record at $n"`. `-errorstack` (8.6+) carries the bytecode-level stack when `-errorinfo` is not enough. And `-options $opts` is how you re-raise without losing the original trace — a plain `error $msg` throws away where it came from, which is the single most common way Tcl stack traces get destroyed.
+
+Two more pieces of the core worth using instead of writing yourself. Coroutines turn an event-driven callback chain into a straight-line function:
+
+```tcl
+proc reader {path} {
+    set fh [open $path r]
+    try {
+        while {[gets $fh line] >= 0} {
+            yield $line                 ;# suspends; caller resumes with [reader ...]
+        }
+    } finally { close $fh }
+}
+
+set c [coroutine lines reader data/big.log]
+while {![catch {set line [$c]}]} { puts [string length $line] }
+```
+
+And `dict with` writes changes back to the dictionary, which removes the read-modify-store dance:
+
+```tcl
+set cfg [dict create host localhost port 8080 debug 0]
+dict with cfg {
+    set port 9090
+    incr debug
+}
+puts $cfg                       ;# host localhost port 9090 debug 1
+
+dict update cfg port p {        ;# named variable, easier to read in long bodies
+    if {$p < 1024} { puts stderr "privileged port" }
+}
+```
+
+Small commands that replace a lot of code: `string map {a b c d} $s` for parallel substitution in one pass (not sequential, unlike chained `string replace`), `lassign $argv first second` for positional destructuring, `clock format [clock seconds] -format %Y-%m-%d -timezone :UTC` for dates, `after 100 {set done 1}` for a delay and `after idle` for deferring work, and `apply {{x} {expr {$x*2}}} 21` for a lambda when a named proc would pollute a namespace.
+
+Argument parsing is hand-rolled and that is fine, but do it once:
+
+```tcl
+set opts {-verbose 0 -input "" -limit 0}
+if {[catch {array set args $argv} err]} { ... }   # wrong for flags
+# instead:
+foreach {flag value} $argv {
+    switch -- $flag {
+        -verbose { set verbose 1; continue }
+        -input   { set input $value }
+        -limit   { set limit $value }
+        default  { puts stderr "unknown option $flag"; exit 2 }
+    }
+}
+```
+
+The `foreach {flag value}` form consumes two words at a time, so a flag that takes no value has to `continue` before `value` is used — that asymmetry is why real Tcl tools use `cmdline` from tcllib, which handles `--`, bundling and error messages correctly.
+
 ## AWK: the language
 
 An AWK program is a list of `pattern { action }` pairs plus optional `BEGIN` and `END` blocks. For every input record, each pattern is tested in order and its action runs if the pattern is true; a bare pattern prints `$0`, a bare action runs on every record.
@@ -186,6 +257,48 @@ function pct(part, whole,    p) {       # p is a local, by convention after extr
 
 Portability is the real constraint. POSIX awk has `split`, `substr`, `index`, `match`, `sub`, `gsub`, `sprintf`, `close`, `system`, `getline`, `tolower`, `toupper`, `length`. gawk adds `gensub`, `asort`, `asorti`, `strtonum`, `systime`, `strftime`, `mktime`, `and`/`or`/`xor`/`lshift`/`rshift`, `typeof`, `isarray`, `PROCINFO`, `ENVIRON`, `BEGINFILE`/`ENDFILE`, `RT`, `@include`, `@load`, and — from 5.3 — a `--csv` mode that parses RFC-4180-style quoting with `FS` handled for you. If the script must run anywhere, stay inside the POSIX list and test under `gawk --posix` and `mawk`.
 
+Four awk features that change what you write, and one that changes whether the script is portable.
+
+**`RS` as a paragraph separator.** `RS = ""` makes a blank line the record separator and sets `FS` to whitespace-run semantics, so each `$0` is a whole paragraph and `$1` is its first word. This is the only multi-line mode awk has, and it is the right tool for anything with stanza structure — `/etc/apt/sources.list` entries, PEM blocks split on blank lines, `dpkg` package stanzas:
+
+```awk
+BEGIN { RS = ""; FS = "\n" }
+$1 ~ /^Package:/ { print $1, $2 }
+```
+
+**`nextfile`** skips the rest of the current input file without processing it, which turns "check the header, bail out early" into one statement:
+
+```awk
+FNR == 1 && $0 !~ /^# format=v2/ { nextfile }
+```
+
+gawk's `BEGINFILE`/`ENDFILE` blocks pair with it, and `ERRNO` inside `BEGINFILE` is how you handle an unreadable file instead of dying: `BEGINFILE { if (ERRNO) { print FILENAME ": " ERRNO > "/dev/stderr"; nextfile } }`.
+
+**`OFMT` and `CONVFMT`** decide how numbers become strings, and they are different variables for a reason. `print x` on a non-integer uses `OFMT` (default `%.6g`); string concatenation and array subscripts use `CONVFMT` (also `%.6g`). That is why a counter that reached 1000000 prints as `1e+06` and why an id keyed by a large float collides:
+
+```bash
+$ awk 'BEGIN { x = 1234567; print x }'
+1.23457e+06
+$ awk 'BEGIN { OFMT = "%.0f"; x = 1234567; print x }'
+1234567
+```
+
+Set `OFMT` when printing integers you computed, and use `printf "%d"` for anything that must not be reformatted.
+
+**`--csv`** (gawk 5.3 and later) parses RFC-4180 quoting properly, including embedded commas and doubled quotes, and sets `FS` for you:
+
+```bash
+gawk --csv -f report.awk export.csv
+```
+
+That is the correct answer to the quoted-comma problem without switching tools — but it is gawk-only, so a portable script still cannot do it, and that is the honest reason to reach for `mlr` or Python instead.
+
+**`close()` and `system()`.** A `print > file` in awk keeps the file open for the whole run; `close(file)` flushes and closes it, which matters when you write per-key output files and hit the open-file limit. `system()` returns the exit status shifted left by 8 on most awks, so `system(cmd) / 256` is the conventional decode — check it, because a silent failure here looks like missing output rather than an error.
+
+The portability trap in all of this: `length(array)` is gawk 4.0+, `delete arr` (whole array) is gawk 4.0+ while POSIX only had `delete arr[i]`, `asort`/`asorti` are gawk, and `nextfile` is in POSIX 2018 but missing from older mawk. A script that runs on your laptop and not in the container is almost always one of these five.
+
+Sorting: awk has no `sort` built in. `PROCINFO["sorted_in"]` (gawk 4.0 and later) makes `for (k in a)` deterministic, and everywhere else you pipe through `sort`, which is faster, uses the same collation as the rest of the pipeline, and is why that setting is a convenience rather than a requirement.
+
 ## sed: the language
 
 sed reads a line into the pattern space, runs your script against it, prints the pattern space unless `-n`, and repeats. There is no other state except the hold space, which you can swap with `x`. That is the entire machine.
@@ -225,6 +338,120 @@ sed -i.bak 's/a/b/g' file            # GNU: in place with a backup
 sed -i '' 's/a/b/g' file             # BSD/macOS: the suffix argument is mandatory
 sed -n l file                        # show \r, tabs and $ at end of line
 ```
+
+Two more sed commands carry weight than people give them. `F` (GNU) prints the current input file name, so `sed -n 'F;/\t/p' *.conf` tells you *which* file a tab is in — a one-liner that replaces a shell loop. And `--debug` (GNU sed 4.2.2 and later) prints the compiled program and a per-line trace of which commands matched:
+
+```bash
+sed --debug -n '/ERROR/{s/x/y/;p}' file 2>&1 | head -30
+```
+
+That output is the answer to "why did this address match", which otherwise costs an hour of bisecting the script.
+
+Flags that change semantics rather than output: `-s` treats each file argument as a separate stream, so `$` means the last line of *each* file rather than the last line overall — the difference between editing every file's trailer and only the last one. `-z` (GNU) makes the record separator NUL, which is how you edit a `find -print0` list safely and how you process files with embedded newlines. `-u` unbuffers output, which matters when sed is inside a pipeline you are watching. `-i` with `--follow-symlinks` keeps hard links and symlinks intact instead of replacing them; without it, `-i` writes a new file and renames over the old inode.
+
+In a hot loop, remember that `s///g` rescans the line from the start after each replacement, so a script with three global substitutions makes three passes; combining them into one alternation with capture groups is usually faster and always clearer. And `q` after the last line you care about stops reading the file — `sed -n '1,/^## End/p'` on a 2 GB log reads 2 GB unless you add `q` inside the range's end action.
+
+## Regular expressions across the three
+
+Three different regex dialects behind one syntax, which is why a pattern that works in `grep` silently does nothing in `sed`. The single distinction that explains most of it: sed and grep default to **basic** regular expressions (BRE), where `+`, `?`, `|`, `(` and `)` are literal characters; awk and Tcl default to **extended** ones (ERE/ARE), where they are operators.
+
+| Construct | BRE (sed, plain grep) | ERE (awk, `sed -E`, `grep -E`) | Tcl |
+|---|---|---|---|
+| one or more | `a\+` (GNU extension; literal on BSD) | `a+` | `a+` |
+| alternation | `a\|b` (GNU extension) | `a\|b` | `a\|b` |
+| group | `\(ab\)` | `(ab)` | `(ab)` |
+| optional | `a\?` | `a?` | `a?` |
+| interval | `a\{2,4\}` | `a{2,4}` | `a{2,4}` |
+| non-greedy | not available | not available | `a+?` |
+| word boundary | not portable | gawk `\y`, `\<`, `\>` | `\y`, `\m`, `\M` |
+| backreference in pattern | `\1` | not in POSIX ERE | `\1` |
+
+The escapes in that table are where the bugs are: `s/a\+/b/` under BSD sed matches a literal `a+`, and the same script under GNU sed matches one or more `a`. If a substitution behaves differently on macOS and Linux, this is why, and `-E` is the fix on both.
+
+Character classes are the portable way to say "whitespace" or "digit" — `[[:space:]]`, `[[:alpha:]]`, `[[:digit:]]`, `[[:punct:]]`, `[[:blank:]]` (space and tab only), `[[:cntrl:]]`. They are defined by the locale, which is the reason `LC_ALL=C` changes what `[[:alpha:]]` matches: in the C locale it is ASCII letters; in `en_IN.UTF-8` it includes Devanagari, and in a Turkish locale `I` and `i` stop being case-equivalent.
+
+gawk's extensions are the ones that make awk pleasant and portable scripts fragile:
+
+```awk
+$0 ~ /\<ERROR\>/        # word boundary, gawk and BSD awk
+$0 ~ /ERROR\y/          # same, gawk only
+{ print gensub(/(\w+)@(\w+)/, "\\2 at \\1", "g") }   # gawk only; sub/gsub in POSIX
+{ if (match($0, /[0-9]+/, m)) print m[0] }            # gawk: match with an array, 4.2+
+```
+
+`gensub` is the one people miss: it returns the substituted string instead of mutating `$0`, and its third argument `"g"` or a number controls which occurrences, which `gsub` cannot do. In POSIX awk the equivalent is a copy plus `gsub` on the copy.
+
+Tcl's regexps are AREs, a superset: `\d`, `\w`, `\s`, `(?i)` for case-insensitive, `(?n)` for newline-sensitive, `(?p)` for partial matching, `(?x)` for expanded syntax, and lazy quantifiers `*?`, `+?`, `??`. `regsub` takes a replacement where `&` and `\0` are the whole match and `\1` to `\9` are groups, and `-all` is not the default:
+
+```tcl
+set line "user=alice host=box1"
+regexp {user=(\w+)} $line -> user          ;# -> is "ignore this variable"
+puts $user                                  ;# alice
+
+regsub -all {host=(\w+)} $line {host=[string toupper {\1}]} out
+puts $out                                   ;# user=alice host=BOX1
+
+# -inline returns the matches instead of a boolean
+set pairs [regexp -all -inline {(\w+)=(\w+)} $line]
+puts $pairs                                 ;# user alice host box1
+
+# -indices gives {start end} pairs, -start skips a prefix
+puts [regexp -indices {box(\d)} "box7" whole group]
+```
+
+Three rules that survive contact with real data. Anchor your patterns (`^ERROR` not `ERROR`) because an unanchored substitution on a large file matches in places you did not think about. Never build a regex by interpolating untrusted input without escaping it — Tcl has no `quote-regexp`, so write one; in awk, a field containing `[` turns the next pattern into a syntax error. And bound the input: every one of these engines backtracks, so `(a+)+b` against a long run of `a` is a denial of service whether it is Tcl, gawk or sed.
+
+## Encodings, locales and binary data
+
+The three tools disagree about what a "character" is, and the disagreement is silent until the data has non-ASCII in it.
+
+Tcl is the only one that is Unicode-clean by design: strings are sequences of Unicode characters internally, `encoding` converts at the boundary, and since Tcl 9.0 channels default to UTF-8 rather than the platform encoding. Set it explicitly anyway, because "platform encoding" on a Windows runner is not what you tested:
+
+```tcl
+set fh [open $path r]
+fconfigure $fh -encoding utf-8 -translation auto    ;# Tcl 9: chan configure
+while {[gets $fh line] >= 0} { puts [string length $line] }
+close $fh
+
+puts [encoding names]                    ;# what this build supports
+puts [string length "naïve"]             ;# 5, not 6: characters, not bytes
+puts [string bytelength "naïve"]         ;# 6 in UTF-8
+```
+
+`-translation` decides what happens to CRLF: `auto` translates CRLF to LF on read and back on write, `lf` leaves bytes alone, `binary` disables translation and encoding entirely. Reading a binary file without `-translation binary` is how a PNG gets corrupted by a stray `\r` fixup.
+
+Binary data uses the `binary` command rather than string indexing:
+
+```tcl
+set raw [read $fh]                              ;# with -translation binary
+binary scan $raw cu4 magic                      ;# four unsigned bytes
+binary scan $raw a4 tag i4 version
+puts "$tag $version"
+set out [binary format a4i4 "HDR1" 7]
+```
+
+AWK is byte-oriented or character-oriented depending on the implementation and the locale. gawk in a UTF-8 locale treats `length`, `substr`, `index` and `.` as character operations; mawk and busybox awk count bytes. `gawk -b` (`--characters-as-bytes`) forces the byte behaviour so a script behaves the same in both places — the right choice when you are slicing fixed-width binary records, the wrong one when you are counting characters in a name.
+
+```bash
+LC_ALL=C.UTF-8 gawk '{ print length($0) }' names.txt   # characters
+LC_ALL=C       gawk '{ print length($0) }' names.txt   # bytes
+gawk -b        '{ print length($0) }' names.txt        # bytes, regardless of locale
+```
+
+Invalid UTF-8 in the input makes gawk print `warning: Invalid multibyte data detected` and fall back to bytes for that record — so a single mojibake byte changes the behaviour of the whole record, not just that byte.
+
+sed is a byte machine. `.` matches one byte, `[[:alpha:]]` is ASCII in the C locale, and `s/é/e/` on a UTF-8 file operates on the two bytes of `é` as a pattern, which happens to work for substitution but breaks any length arithmetic you do afterwards. GNU sed handles multibyte in a UTF-8 locale for character classes; BSD sed is less consistent. Use `sed -z` for NUL-separated records and never for anything where you need character counts.
+
+The conversion you will actually need, done once at the boundary rather than inside the script:
+
+```bash
+iconv -f UTF-16LE -t UTF-8 export.csv > export.utf8.csv
+sed -i '1s/^\xEF\xBB\xBF//' export.utf8.csv      # strip a UTF-8 BOM on line 1
+sed -i 's/\r$//' export.utf8.csv                  # CRLF to LF
+file -bi export.csv                               # what is it, really
+```
+
+Three habits: put `LC_ALL=C` in the Makefile for machine-generated data so collation and character classes are deterministic, put `LC_ALL=C.UTF-8` where you need character semantics, and check the first bytes of any file a human produced with `head -c 16 | od -c` before writing a script against it. A BOM at the start of a CSV makes the first header field `\xEF\xBB\xBFid`, which is why `awk -F, '$1 == "id"'` finds nothing on a file that visibly starts with `id`.
 
 ## Project structure
 
@@ -292,6 +519,14 @@ tail -c1 /tmp/edge.csv | od -c                  # is there a trailing newline?
 ```
 
 `set -o pipefail` belongs in the caller: without it, a failed awk in the middle of a pipeline leaves the build green and the output truncated. `LC_ALL=C` belongs in the Makefile: it makes byte comparison the default, which changes collation order, character classes and the decimal separator, and it is measurably faster on regex-heavy work.
+
+Pinning behaviour is a runtime check, not a build-time one, because there is nothing to build. If a script needs gawk, say so and exit:
+
+```bash
+awk --version 2>/dev/null | grep -q 'GNU Awk' || { echo "needs gawk" >&2; exit 1; }
+```
+
+That guard is worth more than a comment in the header, because the failure mode it prevents is a silently different answer rather than an error. The same idea for Tcl: `package require Tcl 8.6` at the top of the script makes an old `tclsh` fail immediately instead of at the first `dict` call. And remember that `#!/usr/bin/env awk` resolves through `PATH`, which on a developer laptop may be a different implementation than the one in the container — `command -v awk` in the failure message saves the next person ten minutes.
 
 ## Idioms that matter
 
@@ -364,6 +599,129 @@ puts "records: $total"
 ```
 
 The one thing not to do: `while read line; do echo "$line" | awk ...; done < big.log`. That is one process per line, and it is the single largest cause of "awk is slow" reports.
+
+Exit status in a pipeline is the last command's, which is why `set -o pipefail` appears in every example here: without it, `sed | awk | sort` returns `sort`'s status and a failed `awk` is invisible. In bash, `PIPESTATUS` keeps every stage's status after the fact — `echo "${PIPESTATUS[@]}"` — which is the right tool when you need to know *which* stage failed rather than that something did.
+
+Buffering is the other pipeline trap. `awk` writing to a pipe block-buffers when stdout is not a terminal, so output appears in 4 KB chunks and a long-running pipeline looks stalled. `gawk` has `fflush()` and `fflush("")` to flush every open stream, and `stdbuf -oL` fixes the C programs around it. When a stage in the middle of a pipeline dies, the stages upstream get `SIGPIPE` on their next write and usually exit silently — which is why a truncated report with no error message is nearly always an early exit upstream, not a bug in the final `sort`.
+
+## Real scripts, end to end
+
+The job: given a directory of nginx access logs, produce the twenty slowest endpoints with their error rate, and fail the build if any endpoint's p95 exceeds a threshold. Three files, each doing one thing, each testable on its own.
+
+The sed stage normalises the record so the later stages can assume a fixed shape — strip CR, drop the health check, collapse runs of spaces:
+
+```sed
+# bin/normalise.sed
+s/\r$//
+/^[[:space:]]*$/d
+\|/healthz|d
+s/  */ /g
+```
+
+Note the alternate delimiter `\|...|` for the address: with a path containing `/`, the default delimiter would need escaping and is unreadable.
+
+The awk stage does the aggregation and the arithmetic, because that is what awk is for — one pass, running totals in arrays, no loop written by hand:
+
+```awk
+# bin/top-paths.awk — fields: $1 ip, $7 path, $9 status, $10 bytes, $NF seconds
+BEGIN { FS = " "; OFS = "\t" }
+NF < 10 { bad++; next }
+{
+    n[$7]++
+    sum[$7] += $NF
+    if ($9 >= 500) err[$7]++
+    if ($NF > max[$7]) max[$7] = $NF
+}
+END {
+    for (p in n) {
+        printf "%s\t%d\t%.3f\t%.2f\t%d\n", p, n[p], sum[p]/n[p], max[p], err[p]
+    }
+    if (bad) printf "malformed records: %d\n", bad > "/dev/stderr"
+}
+```
+
+Three details carry the correctness. `NF < 10 { bad++; next }` guards before any `$NF` arithmetic, so a truncated line cannot poison a division. `sum[p]/n[p]` divides by the per-key count, never by `NR`. And the diagnostic goes to `/dev/stderr` explicitly — `print "..." > "/dev/stderr"` is the portable form; `print ... | "cat 1>&2"` forks a process per record.
+
+The Tcl stage is the driver: argument parsing, the loop over files, the threshold decision, and real error handling per file so one unreadable log does not abort the report:
+
+```tcl
+#!/usr/bin/env tclsh
+namespace eval ::report { variable threshold 2.0 }
+
+proc ::report::main {argv} {
+    variable threshold
+    set dir .
+    foreach {flag value} $argv {
+        switch -- $flag {
+            -dir       { set dir $value }
+            -threshold { set threshold $value }
+            default    { puts stderr "usage: report.tcl ?-dir D? ?-threshold S?"; exit 2 }
+        }
+    }
+
+    set files [glob -nocomplain -directory $dir *.log]
+    if {![llength $files]} {
+        puts stderr "no logs under $dir"; exit 1
+    }
+
+    set rows {}
+    foreach f $files {
+        if {[catch {
+            set raw  [exec sed -f bin/normalise.sed $f]
+            set out  [exec awk -f bin/top-paths.awk << $raw]
+            foreach line [split [string trim $out] "\n"] {
+                if {[llength [split $line "\t"]] == 5} { lappend rows $line }
+            }
+        } msg opts]} then {
+            puts stderr "$f: [dict get $opts -errorinfo]"
+            continue
+        }
+    }
+
+    set worst 0.0
+    foreach row [lsort -command ::report::byMean $rows] {
+        lassign [split $row "\t"] path count mean max errors
+        puts [format "%-40s %6d %7.3fs %6.2f%%" $path $count $mean \
+                  [expr {100.0 * $errors / $count}]]
+        if {$mean > $worst} { set worst $mean }
+    }
+    if {$worst > $threshold} {
+        puts stderr [format "slowest mean %.3fs exceeds %.3fs" $worst $threshold]
+        exit 1
+    }
+    return 0
+}
+
+proc ::report::byMean {a b} {
+    set ma [lindex [split $a "\t"] 2]
+    set mb [lindex [split $b "\t"] 2]
+    if {$ma > $mb} { return -1 }
+    if {$ma < $mb} { return 1 }
+    return 0
+}
+
+exit [::report::main $argv]
+```
+
+`exec ... << $raw` feeds the string on stdin without a temp file, and it is the one place a `<<` heredoc is worth using instead of a pipe. `lassign` destructures the tab-split row in one line. The `catch` around the per-file body is what makes the tool usable on a directory where one log is truncated — it reports and continues rather than dying at file 3 of 400.
+
+Wiring it up so it runs the same way locally and in CI:
+
+```make
+SHELL := /bin/bash
+export LC_ALL := C
+
+.PHONY: check
+check:
+	set -o pipefail; sed -f bin/normalise.sed tests/fixtures/access.log \
+	  | awk -f bin/top-paths.awk | diff -u tests/fixtures/top-paths.expected -
+	set -o pipefail; tclsh bin/report.tcl -dir tests/fixtures -threshold 2.0
+	tclsh tests/all.tcl
+```
+
+The golden file makes the awk stage's behaviour visible in review — a changed number is a diff you can read, not a number you have to notice. And `set -o pipefail` is what makes a failing sed in the middle of the pipe an actual failure rather than an empty diff against a non-empty expected file.
+
+Where it stops working: as soon as a path contains a tab, a status field is missing, or a log line is JSON. At that point the awk stage is parsing a format it cannot represent, and the correct move is to replace that stage — not to add another `if` to the awk program.
 
 ## Top defects
 

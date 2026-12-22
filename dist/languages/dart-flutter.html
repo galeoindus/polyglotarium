@@ -35,16 +35,21 @@
 <section class="wrap page-head">
   <nav class="crumbs"><a href="../languages/">Languages</a> / <span>Dart / Flutter</span></nav>
   <h1>Dart / Flutter</h1>
-  <p class="muted" style="font-size:14px">20 sections · <code>references/languages/dart-flutter.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/dart-flutter.md">edit on GitHub</a></p>
+  <p class="muted" style="font-size:14px">24 sections · <code>references/languages/dart-flutter.md</code> · <a href="https://github.com/galeoindus/polyglotarium/blob/main/skills/coding-master/references/languages/dart-flutter.md">edit on GitHub</a></p>
   <p class="muted" style="font-size:14px;max-width:62ch">Version numbers and tool behaviour change. The sources this page was checked against are listed at the end; re-check anything version-specific against your own toolchain before you rely on it.</p>
 </section>
-<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong><p>Class-based OOP with mixins, implicit interfaces and extensions, plus a declarative immutable-widget UI. Static, sound null safety, nominal types. Dart 3 added records, patterns, sealed classes and exhaustive switch</p></strong></div><div class="poster-cell"><span>Runtime or VM</span><strong><p>Dart VM: JIT with hot reload in debug, AOT native in release. Web compiles to JavaScript or WebAssembly. Flutter paints through Impeller on iOS and current Android, Skia on web and older Android</p></strong></div><div class="poster-cell"><span>Package and build tool</span><strong><p>pub, driven by <code>pubspec.yaml</code> and <code>pubspec.lock</code>. <code>flutter build</code> shells out to Gradle for Android and Xcode for iOS. <code>dart compile</code> produces standalone binaries</p></strong></div><div class="poster-cell"><span>Test runner</span><strong><p><code>flutter test</code> (package:test plus flutter_test) for unit, widget and golden tests; <code>integration_test</code> on device; <code>dart test</code> for pure Dart packages</p></strong></div><div class="poster-cell"><span>Linter</span><strong><p><code>dart analyze</code> with <code>analysis_options.yaml</code>, normally <code>package:flutter_lints</code>; <code>dart fix</code> applies the machine-applicable subset</p></strong></div><div class="poster-cell"><span>Formatter</span><strong><p><code>dart format</code>, no configuration. Since Dart 3.7 the tall-style output is tied to the language version in <code>pubspec.yaml</code></p></strong></div><div class="poster-cell"><span>Debugger</span><strong><p>IDE debugger over the VM service; DevTools for widget inspector, timeline, memory and network; <code>flutter run --start-paused</code> attaches before <code>main()</code></p></strong></div><div class="poster-cell"><span>Profiler</span><strong><p>DevTools Performance and Memory on a <code>--profile</code> build; <code>--trace-startup</code> for launch; <code>--analyze-size</code> for binary contents</p></strong></div><div class="poster-cell"><span>Release cadence</span><strong><p>Flutter ships stable roughly quarterly and bundles a matching Dart SDK, so a Flutter version pins its Dart version; Dart also publishes its own stables in between</p></strong></div><div class="poster-cell"><span>Where it is used</span><strong><p>Android and iOS from one codebase, web, Windows/macOS/Linux desktop, embedded and automotive. Common in Indian fintech, e-commerce and enterprise apps</p></strong></div><div class="poster-cell"><span>First appeared</span><strong><p>Dart 1.0 November 2013; Flutter 1.0 December 2018; sound null safety Dart 2.12 March 2021; records and patterns Dart 3.0 May 2023</p></strong></div></div></section>
+<section class="wrap poster-wrap" id="poster"><div class="poster"><div class="poster-cell"><span>Paradigm / type system</span><strong>Class-based OOP with mixins, implicit interfaces and extensions, plus a declarative immutable-widget UI. Static, sound null safety, nominal types. Dart 3 added records, patterns, sealed classes and exhaustive switch</strong></div><div class="poster-cell"><span>Runtime or VM</span><strong>Dart VM: JIT with hot reload in debug, AOT native in release. Web compiles to JavaScript or WebAssembly. Flutter paints through Impeller on iOS and current Android, Skia on web and older Android</strong></div><div class="poster-cell"><span>Package and build tool</span><strong>pub, driven by <code>pubspec.yaml</code> and <code>pubspec.lock</code>. <code>flutter build</code> shells out to Gradle for Android and Xcode for iOS. <code>dart compile</code> produces standalone binaries</strong></div><div class="poster-cell"><span>Test runner</span><strong><code>flutter test</code> (package:test plus flutter_test) for unit, widget and golden tests; <code>integration_test</code> on device; <code>dart test</code> for pure Dart packages</strong></div><div class="poster-cell"><span>Linter</span><strong><code>dart analyze</code> with <code>analysis_options.yaml</code>, normally <code>package:flutter_lints</code>; <code>dart fix</code> applies the machine-applicable subset</strong></div><div class="poster-cell"><span>Formatter</span><strong><code>dart format</code>, no configuration. Since Dart 3.7 the tall-style output is tied to the language version in <code>pubspec.yaml</code></strong></div><div class="poster-cell"><span>Debugger</span><strong>IDE debugger over the VM service; DevTools for widget inspector, timeline, memory and network; <code>flutter run --start-paused</code> attaches before <code>main()</code></strong></div><div class="poster-cell"><span>Profiler</span><strong>DevTools Performance and Memory on a <code>--profile</code> build; <code>--trace-startup</code> for launch; <code>--analyze-size</code> for binary contents</strong></div><div class="poster-cell"><span>Release cadence</span><strong>Flutter ships stable roughly quarterly and bundles a matching Dart SDK, so a Flutter version pins its Dart version; Dart also publishes its own stables in between</strong></div><div class="poster-cell"><span>Where it is used</span><strong>Android and iOS from one codebase, web, Windows/macOS/Linux desktop, embedded and automotive. Common in Indian fintech, e-commerce and enterprise apps</strong></div><div class="poster-cell"><span>First appeared</span><strong>Dart 1.0 November 2013; Flutter 1.0 December 2018; sound null safety Dart 2.12 March 2021; records and patterns Dart 3.0 May 2023</strong></div></div></section>
 <section class="wrap block two-col">
   <div class="doc-body"><h2 id="snapshot">Snapshot</h2>
 <p>Dart is statically typed with sound null safety: <code>String</code> and <code>String?</code> are different types and the analyzer proves every dereference before the program runs. Memory is a tracing collector, so a &quot;leak&quot; is almost never a cycle — it is a listener, controller, subscription or timer nobody cancelled. Concurrency is single-threaded by design: one event loop per isolate, <code>async</code>/<code>await</code> over futures, parallelism only by spawning another isolate, which shares no memory and passes messages by copy.</p>
 <p>Flutter is a separate thing: a framework of immutable widgets rebuilt from state, diffed by the framework into a mutable element and render tree, painted by its own engine rather than platform views. Most &quot;Flutter bugs&quot; are rebuild, identity or disposal bugs, not language bugs. A null crash is a Dart problem with a static fix; a list that keeps the wrong scroll offset after a reorder is a Flutter identity problem.</p>
 <p>You build AOT for release and JIT for hot reload, which is why a debug build is several times slower and why performance claims must be measured on a <code>--profile</code> build. Two boundaries matter: the Dart SDK and the Flutter framework version independently but ship together in each stable, and <code>pub.dev</code> packages are third-party code with native implementations behind many of them.</p>
 <p>Version facts that change what you write: null safety is sound since 2.12 and the <code>--no-sound-null-safety</code> escape hatch is gone; records, patterns and sealed classes arrived in 3.0; <code>Isolate.run</code> in 2.19; the formatter changed to tall style in 3.7; <code>dart:html</code> is deprecated in favour of <code>package:web</code> and <code>dart:js_interop</code>; the <code>macro</code> experiment was paused, so <code>build_runner</code> codegen is still the answer.</p>
+<h2 id="history-and-versions">History and versions</h2>
+<p>Half the Dart material on the internet predates null safety and will not compile against a current SDK, so the version a snippet was written for is part of the snippet. Dates below are release dates; confirm minor details against the changelog before quoting them.</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Version</th><th>Date</th><th>What it changed that still matters</th></tr></thead><tbody><tr><td>Dart 1.0</td><td>November 2013</td><td>Optional typing, unsound; almost everything was assignable to almost everything</td></tr><tr><td>Dart 2.0</td><td>August 2018</td><td>Strong mode became the only mode, <code>new</code> became optional, the type system got teeth</td></tr><tr><td>Dart 2.12 / Flutter 2.0</td><td>March 2021</td><td>Sound null safety. <code>String?</code> became a distinct type and the unsound escape hatch was removed</td></tr><tr><td>Dart 2.15</td><td>December 2021</td><td>Isolate groups, which made <code>Isolate.spawn</code> cheap enough to use per task rather than per app</td></tr><tr><td>Dart 2.17</td><td>May 2022</td><td>Enhanced enums with members, super parameters, named arguments in any position</td></tr><tr><td>Dart 3.0 / Flutter 3.10</td><td>May 2023</td><td>Records, patterns, switch expressions, <code>sealed</code>/<code>final</code>/<code>base</code>/<code>interface</code> class modifiers, <code>dart:js_interop</code></td></tr><tr><td>Dart 3.3</td><td>2024</td><td>Extension types: zero-cost wrappers with a distinct static type</td></tr><tr><td>Dart 3.4</td><td>May 2024</td><td>The <code>macro</code> experiment; later paused, so <code>build_runner</code> remains the codegen answer</td></tr><tr><td>Dart 3.7</td><td>February 2025</td><td>The tall-style formatter, selected by the language version in <code>pubspec.yaml</code></td></tr><tr><td>Dart 3.8</td><td>2025</td><td>Null-aware elements in collection literals; a trailing comma no longer forces a split</td></tr></tbody></table></div>
+<p>Two consequences worth planning for. A <code>pubspec.yaml</code> pinned at <code>sdk: &#x27;&gt;=2.17.0 &lt;3.0.0&#x27;</code> cannot use records, and one stale package pins the whole application to that language version — bump the constraint and run <code>dart fix --apply</code> rather than hand-rewriting call sites. And because the 3.7 formatter rewrites essentially every file, do that upgrade as its own commit with no logic changes, and add the commit to <code>.git-blame-ignore-revs</code> so <code>git blame</code> still points at the author rather than at the reformat.</p>
+<p>The Flutter side moves faster and drags the framework along with the SDK. Flutter 3.0 (May 2022) made Material 3 the default theme and previewed Impeller; Impeller became the default renderer on iOS in 3.10 (May 2023) and on Android in 3.27 (December 2024), which retired a whole class of shader-compilation jank and a matching set of workarounds. <code>WillPopScope</code> was deprecated in favour of <code>PopScope</code> in 3.12 (August 2023); <code>textScaleFactor</code> was replaced by <code>TextScaler</code> in 3.16 (November 2023). When a tutorial tells you to add <code>MaterialApp(useMaterial3: true)</code>, it is pre-3.16 material and the flag is now the default.</p>
 <h2 id="the-dart-language">The Dart language</h2>
 <p>Everything here applies to server code, CLIs and the pure logic that should be testable without a widget tree.</p>
 <p><strong>Types and inference.</strong> <code>var</code> is mutable with an inferred type, <code>final</code> is single-assignment, <code>const</code> is a compile-time constant that gets canonicalised. <code>dynamic</code> disables checking at the point of use; <code>Object?</code> is the honest top type.</p>
@@ -81,6 +86,110 @@ final class Failed&lt;T&gt; extends LoadState&lt;T&gt; {
 <p><strong>State has three tiers.</strong> Ephemeral widget state lives in a <code>StatefulWidget</code> and changes through <code>setState</code>. State shared between distant widgets sits above both, read through a narrow selector. Persistent state belongs in storage or the server; caching it in a widget is how two screens disagree.</p>
 <p><strong>Navigation</strong> means a router (<code>go_router</code>, or the imperative <code>Navigator</code>) with declared routes, deep links and typed arguments. The old <code>Navigator.push(MaterialPageRoute(...))</code> still works but does not survive a web refresh without extra plumbing.</p>
 <p><strong>Platform integration</strong> is a plugin over a method channel, a <code>dart:ffi</code> binding, or a platform view. Platform views are the expensive option: each composites a native surface, so a list of them scrolls badly.</p>
+<h2 id="state-management-in-practice">State management, in practice</h2>
+<p>The framework ships <code>setState</code> and <code>InheritedWidget</code>; everything above that is a library opinion. Three properties matter regardless of which one you pick: state has exactly one owner, reads are narrow enough that a keystroke does not rebuild the page, and the state type makes illegal combinations unrepresentable.</p>
+<p>The shape below is Riverpod because it is compile-checked and testable without a widget tree. The same structure works in Bloc with events in place of methods — the discipline, not the package, is the point.</p>
+<p><strong>The state is a sealed type, not a bag of flags.</strong></p>
+<pre><code>sealed class CartState {
+  const CartState();
+}
+
+final class CartLoading extends CartState {
+  const CartLoading();
+}
+
+final class CartReady extends CartState {
+  const CartReady(this.lines);
+  final List&lt;CartLine&gt; lines;
+  int get totalPaise =&gt; lines.fold(0, (sum, line) =&gt; sum + line.unitPaise * line.qty);
+}
+
+final class CartFailed extends CartState {
+  const CartFailed(this.message);
+  final String message;
+}</code></pre>
+<p><strong>The controller owns the transitions and nothing else</strong> — no <code>BuildContext</code>, no navigation, no formatting.</p>
+<pre><code>final cartRepositoryProvider = Provider&lt;CartRepository&gt;(
+  (ref) =&gt; throw UnimplementedError(&#x27;override in main()&#x27;),
+);
+
+final cartControllerProvider =
+    AsyncNotifierProvider&lt;CartController, CartState&gt;(CartController.new);
+
+class CartController extends AsyncNotifier&lt;CartState&gt; {
+  @override
+  Future&lt;CartState&gt; build() async {
+    try {
+      return CartReady(await ref.read(cartRepositoryProvider).lines());
+    } on Object catch (error) {
+      return CartFailed(&#x27;$error&#x27;);
+    }
+  }
+
+  Future&lt;void&gt; remove(String sku) async {
+    final previous = state.valueOrNull;
+    if (previous is! CartReady) return;
+    state = AsyncData(CartReady([
+      for (final line in previous.lines)
+        if (line.sku != sku) line,
+    ]));
+    try {
+      await ref.read(cartRepositoryProvider).remove(sku);
+    } on Object {
+      state = AsyncData(previous);   // put back exactly what was on screen
+      rethrow;
+    }
+  }
+}</code></pre>
+<p><strong>The widget watches one derived number, so it rebuilds for that number only.</strong></p>
+<pre><code>class CartBadge extends ConsumerWidget {
+  const CartBadge({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final totalPaise = ref.watch(
+      cartControllerProvider.select(
+        (async) =&gt; switch (async.valueOrNull) {
+          CartReady(:final totalPaise) =&gt; totalPaise,
+          _ =&gt; null,
+        },
+      ),
+    );
+    if (totalPaise == null) return const SizedBox.shrink();
+    return Text(formatPaise(totalPaise));
+  }
+}</code></pre>
+<p><strong>The test drives the controller with no widget pumped at all.</strong></p>
+<pre><code>class _FailingRepo implements CartRepository {
+  @override
+  Future&lt;List&lt;CartLine&gt;&gt; lines() async =&gt;
+      [const CartLine(sku: &#x27;A1&#x27;, qty: 1, unitPaise: 49900)];
+
+  @override
+  Future&lt;void&gt; remove(String sku) async =&gt; throw StateError(&#x27;offline&#x27;);
+}
+
+test(&#x27;a failed remove rolls the optimistic update back&#x27;, () async {
+  final container = ProviderContainer(
+    overrides: [cartRepositoryProvider.overrideWithValue(_FailingRepo())],
+  );
+  addTearDown(container.dispose);
+
+  await container.read(cartControllerProvider.future);
+  final before = container.read(cartControllerProvider).valueOrNull! as CartReady;
+  expect(before.totalPaise, 49900);
+
+  await expectLater(
+    container.read(cartControllerProvider.notifier).remove(&#x27;A1&#x27;),
+    throwsA(isA&lt;StateError&gt;()),
+  );
+
+  final after = container.read(cartControllerProvider).valueOrNull! as CartReady;
+  expect(after.totalPaise, 49900, reason: &#x27;optimistic removal was rolled back&#x27;);
+});</code></pre>
+<p>Choosing between the four that teams actually use:</p>
+<div class="table-wrap"><table class="grid"><thead><tr><th>Option</th><th>State shape</th><th>Read granularity</th><th>Test story</th><th>Where it stops fitting</th></tr></thead><tbody><tr><td><code>setState</code></td><td>fields on a <code>State</code></td><td>whole widget subtree</td><td>needs <code>pumpWidget</code></td><td>two screens need the same value</td></tr><tr><td><code>provider</code> + <code>ChangeNotifier</code></td><td>mutable class, <code>notifyListeners</code></td><td><code>context.watch</code> rebuilds the reader</td><td>instantiate the notifier</td><td>notifiers grow into a god object</td></tr><tr><td><code>flutter_bloc</code></td><td>events in, immutable states out</td><td><code>BlocBuilder</code> with <code>buildWhen</code></td><td><code>blocTest</code> without a tree</td><td>boilerplate per trivial action</td></tr><tr><td><code>flutter_riverpod</code></td><td>providers, sealed state</td><td><code>select</code> and <code>ref.watch</code> at the leaf</td><td><code>ProviderContainer</code> overrides</td><td>team does not learn the provider graph</td></tr></tbody></table></div>
+<p>Four rules that hold in all four: side effects belong in <code>ref.listen</code>/<code>BlocListener</code>, not in <code>build</code>; a notifier never touches <code>Navigator</code> or <code>ScaffoldMessenger</code> directly, it exposes a state the widget reacts to; override the repository provider in <code>main()</code> so tests and flavors differ by injection rather than by <code>if</code>; and dispose anything a notifier creates — a <code>StreamSubscription</code> in a <code>StateNotifier</code> outlives the screen unless <code>ref.onDispose</code> cancels it.</p>
 <h2 id="project-structure">Project structure</h2>
 <pre><code>my_app/
   pubspec.yaml                deps, SDK constraint, assets, fonts, build hooks
@@ -291,7 +400,67 @@ final name = switch (user.profile) {
 <ul><li><strong><code>const</code> on every widget that can be const.</strong> Constant widgets are canonicalised and their subtrees skipped during rebuild, so a missing <code>const</code> is a per-frame cost, not a style nit.</li><li><strong><code>build()</code> must be pure and cheap.</strong> No I/O, no <code>DateTime.now()</code>, no controller or subscription creation inside it.</li><li><strong>Keep state above the widgets that read it; <code>setState</code> only for ephemeral, widget-local state.</strong> <code>setState</code> at the root rebuilds everything below.</li><li><strong>Give list children stable keys when the list can reorder, insert or filter.</strong> <code>ValueKey(item.id)</code> preserves element state across moves. <code>GlobalKey</code> is expensive, breaks <code>const</code> and can leak.</li><li><strong>Dispose everything you create: controllers, subscriptions, <code>FocusNode</code>s, <code>Timer</code>s, <code>AnimationController</code>s.</strong> The GC reclaims Dart objects, not the native resources behind them.</li><li><strong><code>!</code> is a claim the analyzer cannot check.</strong> Prefer <code>?.</code>, <code>??</code> or patterns (<code>if (x case final v?)</code>).</li><li><strong>CPU work belongs in an isolate (<code>Isolate.run</code>, <code>compute</code>), not in a microtask.</strong> <code>await</code> yields to the event loop; only another isolate frees the UI thread.</li><li><strong>Every <code>Future</code> is awaited or explicitly handled.</strong> An unawaited future swallows its error and races the code after it.</li><li><strong>A <code>BuildContext</code> is only valid while mounted.</strong> After an <code>await</code>, check <code>context.mounted</code> or capture the <code>Navigator</code> first.</li><li><strong>Narrow <code>MediaQuery</code> reads.</strong> <code>sizeOf</code> rebuilds on size changes; <code>of</code> rebuilds on every inset change, including the keyboard.</li><li><strong>Money is integer minor units; clocks are injected.</strong> <code>double</code> drifts and <code>DateTime.now()</code> makes tests timezone-dependent.</li></ul>
 <h2 id="style-and-conventions">Style and conventions</h2>
 <p><code>dart format</code> settles layout, so the conventions worth arguing about are the ones it does not touch.</p>
-<ul><li><strong>Naming:</strong> <code>UpperCamelCase</code> for types and extensions, <code>lowerCamelCase</code> for members, <code>lowercase_with_underscores</code> for files, <code>SCREAMING_CAPS</code> only for constants that behave like configuration.</li><li><strong>Booleans read as assertions:</strong> <code>isVisible</code>, <code>hasItems</code>, <code>canSubmit</code>, not <code>visible</code> or <code>flag</code>.</li><li><strong>A <code>_</code> prefix is library-private, not class-private</strong> — for a normal file that means one file.</li><li><strong><code>part</code>/<code>part of</code> for generated code only.</strong> Hand-written parts hide dependencies.</li><li><strong>Named parameters with <code>required</code></strong> once there are more than two arguments.</li><li><strong>Document the why in <code>///</code>; let the name carry the what.</strong> &quot;Retries twice because the gateway returns 503 during settlement&quot; beats restating the signature.</li><li><strong>Every <code>ignore:</code> carries a reason and a ticket</strong>, or the lint baseline rots.</li><li><strong>Keep <code>analysis_options.yaml</code> stricter than the default</strong> with <code>strict-casts</code>, <code>strict-inference</code>, <code>strict-raw-types</code>.</li></ul>
+<ul><li><strong>Naming:</strong> <code>UpperCamelCase</code> for types and extensions, <code>lowerCamelCase</code> for members, <code>lowercase_with_underscores</code> for files, <code>SCREAMING_CAPS</code> only for constants that behave like configuration.</li><li><strong>Booleans read as assertions:</strong> <code>isVisible</code>, <code>hasItems</code>, <code>canSubmit</code>, not <code>visible</code> or <code>flag</code>.</li><li><strong>A <code>_</code> prefix is library-private, not class-private</strong> — for a normal file that means one file.</li><li><strong><code>part</code>/<code>part of</code> for generated code only.</strong> Hand-written parts hide dependencies.</li><li><strong>Named parameters with <code>required</code></strong> once there are more than two arguments.</li><li><strong>Document the why in <code>///</code>; let the name carry the what.</strong> &quot;Retries twice because the gateway returns 503 during settlement&quot; beats restating the signature.</li><li><strong>Every <code>ignore:</code> carries a reason and a ticket</strong>, or the lint baseline rots.</li><li><strong>Keep <code>analysis_options.yaml</code> stricter than the default</strong> with <code>strict-casts</code>, <code>strict-inference</code>, <code>strict-raw-types</code>.</li><li><strong>Prefer a sealed state plus a <code>switch</code> over a set of <code>bool</code> flags.</strong> <code>isLoading</code>, <code>hasError</code> and <code>isEmpty</code> admit combinations that cannot happen and force defensive branches into every widget that reads them.</li><li><strong>Name a test for the behaviour, not the widget.</strong> <code>&#x27;applies the 10% discount above 500 rupees&#x27;</code> survives a refactor; <code>&#x27;test CartPage&#x27;</code> is a placeholder.</li><li><strong>Public API means <code>///</code> and a documented parameter.</strong> <code>dart doc</code> output is what another team reads before deciding to depend on your package, and an undocumented <code>bool</code> parameter is a support ticket.</li></ul>
+<h2 id="accessibility-and-internationalisation">Accessibility and internationalisation</h2>
+<p>Both are cheap if designed in and expensive to retrofit, because both change layout, not just strings.</p>
+<p><strong>Semantics is the accessibility tree the platform reads.</strong> Flutter builds one automatically from text and standard widgets, which is why a plain <code>TextButton(child: Text(&#x27;Pay&#x27;))</code> needs nothing. It goes wrong when the control is an <code>IconButton</code> with no label, an image carrying meaning, or a tappable <code>Container</code>.</p>
+<pre><code>IconButton(
+  onPressed: _addToCart,
+  icon: const Icon(Icons.add_shopping_cart),
+  tooltip: &#x27;Add to cart&#x27;,            // tooltip also feeds the semantics label
+)
+
+// A composite row that should be announced as one item, not four fragments:
+MergeSemantics(
+  child: ListTile(
+    title: Text(line.sku),
+    subtitle: Text(formatPaise(line.totalPaise)),
+    trailing: IconButton(
+      onPressed: () =&gt; _remove(line.sku),
+      icon: const Icon(Icons.delete_outline),
+      tooltip: &#x27;Remove ${line.sku}&#x27;,
+    ),
+  ),
+)</code></pre>
+<p>Assert it in a test rather than trusting a screenshot:</p>
+<pre><code>testWidgets(&#x27;the add button is reachable by name&#x27;, (tester) async {
+  final handle = tester.ensureSemantics();
+  await tester.pumpWidget(const CartApp());
+
+  expect(find.bySemanticsLabel(&#x27;Add to cart&#x27;), findsOneWidget);
+
+  await tester.tap(find.bySemanticsLabel(&#x27;Add to cart&#x27;));
+  await tester.pump();
+  expect(find.text(&#x27;1 item&#x27;), findsOneWidget);
+  handle.dispose();
+});</code></pre>
+<p>The non-negotiables: a tap target of at least 48 by 48 logical pixels (44 points on iOS) via <code>MaterialTapTargetSize</code> or padding; text contrast of 4.5:1 for body copy and 3:1 for large text; meaning never carried by colour alone, so an overdue invoice says &quot;overdue&quot; and does not just turn red; and layout that survives <code>MediaQuery.textScalerOf(context).scale(1.0)</code> at 2.0. Since Flutter 3.16 that is <code>TextScaler</code>, and <code>MediaQuery.textScaleFactorOf</code> is deprecated — a hardcoded <code>height:</code> on a <code>TextStyle</code> combined with 2.0 scaling clips descenders in Devanagari and Tamil, so prefer <code>height: null</code> plus <code>StrutStyle</code> where alignment matters.</p>
+<p><strong>Localisation runs through <code>gen-l10n</code>.</strong> One <code>l10n.yaml</code> at the project root, one <code>.arb</code> file per locale under <code>lib/l10n/</code>, and generated <code>AppLocalizations</code> in the build:</p>
+<pre><code>arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false</code></pre>
+<pre><code>{
+  &quot;@@locale&quot;: &quot;en&quot;,
+  &quot;cartItemCount&quot;: &quot;{count, plural, =0{No items} =1{1 item} other{{count} items}}&quot;,
+  &quot;@cartItemCount&quot;: {
+    &quot;description&quot;: &quot;Badge on the cart tab&quot;,
+    &quot;placeholders&quot;: { &quot;count&quot;: { &quot;type&quot;: &quot;int&quot; } }
+  }
+}</code></pre>
+<pre><code>MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,   // en, hi, ta, ...
+  home: const CartPage(),
+);
+
+// in a widget
+Text(AppLocalizations.of(context).cartItemCount(lines.length))</code></pre>
+<p>Plurals go in the message, never in Dart, because Hindi has one/other, Tamil has one/other, and English is not the general case. Dates, numbers and money go through <code>intl</code> with an explicit locale rather than the device default, so a screenshot from a QA phone in <code>en_US</code> does not render <code>₹1,23,456.00</code> as <code>INR 123,456.00</code>:</p>
+<pre><code>final inr = NumberFormat.currency(locale: &#x27;en_IN&#x27;, symbol: &#x27;₹&#x27;, decimalDigits: 2);
+final day = DateFormat.yMMMd(&#x27;en_IN&#x27;).format(instant.toLocal());</code></pre>
+<p>For right-to-left locales, use the directional widgets and never hardcode a side: <code>EdgeInsetsDirectional.only(start: 16)</code>, <code>AlignmentDirectional.centerStart</code>, <code>TextAlign.start</code>, and <code>Icons.arrow_back</code> mirrored automatically by <code>Directionality</code>. A codebase that used <code>left</code>/<code>right</code> everywhere needs a grep, not a bug report. Fonts are the other half: a Devanagari or Tamil fallback must be declared, because the platform font may not cover it and the fallback glyph is a box.</p>
 <h2 id="top-defects">Top defects</h2>
 <div class="table-wrap"><table class="grid"><thead><tr><th>Defect</th><th>How it shows up</th><th>Fix</th></tr></thead><tbody><tr><td><code>!</code> on a nullable</td><td><code>Null check operator used on a null value</code> at runtime</td><td><code>?.</code>, <code>??</code>, explicit null branch, or a non-nullable model</td></tr><tr><td><code>setState</code>/context use after an <code>await</code></td><td><code>setState() called after dispose</code>, or navigation on a dead context</td><td><code>if (!mounted) return;</code> after every await; capture <code>Navigator</code> first</td></tr><tr><td>Missing keys in dynamic lists</td><td>Wrong row keeps state after reorder; text fields swap values</td><td><code>ValueKey(item.id)</code> on each child</td></tr><tr><td>Undisposed controllers/subscriptions</td><td>Memory and CPU grow per navigation; duplicate stream events</td><td><code>dispose()</code> overrides; cancel in <code>deactivate</code>/<code>dispose</code></td></tr><tr><td>Rebuild storms</td><td>Jank, high CPU while idle</td><td><code>const</code> children, narrow watch scope, <code>ValueListenableBuilder</code>/<code>Selector</code>, split widgets</td></tr><tr><td>Heavy work in <code>build</code></td><td>Frame drops that scale with list length</td><td>Move to <code>initState</code>, a notifier or a repository; cache results</td></tr><tr><td>CPU work on the UI isolate</td><td>Frozen UI during parse, encrypt or image processing</td><td><code>Isolate.run</code>/<code>compute</code> with sendable data</td></tr><tr><td>Unawaited future</td><td>Silent failure, race, &quot;works on my machine&quot;</td><td><code>await</code>, or <code>unawaited()</code> with a <code>.catchError</code></td></tr><tr><td><code>late</code> field never initialised</td><td><code>LateInitializationError</code> on first read</td><td>Initialise in <code>initState</code>, or make it nullable</td></tr><tr><td><code>Column</code>/<code>ListView</code> inside a scrollable</td><td><code>RenderFlex overflowed</code>, or unbounded-height exception</td><td><code>Expanded</code>/<code>Flexible</code>, <code>shrinkWrap</code>, or slivers with bounded constraints</td></tr><tr><td><code>double</code> money</td><td>Rounding errors in totals</td><td>Integer paise/cents, or the <code>decimal</code> package</td></tr><tr><td><code>DateTime.now()</code> in logic</td><td>Flaky tests, wrong day in other timezones</td><td>Inject a clock; store UTC, format in local time</td></tr><tr><td>Inherited widget read in <code>initState</code></td><td><code>dependOnInheritedWidgetOfExactType</code> error</td><td>Read in <code>didChangeDependencies</code>, or a post-frame callback</td></tr><tr><td>Layout from <code>MediaQuery.size</code></td><td>Wrong layout in split screen, foldables, web</td><td><code>LayoutBuilder</code> constraints instead of screen size</td></tr></tbody></table></div>
 <h2 id="debugging">Debugging</h2>
@@ -328,6 +497,39 @@ void main() {
 }</code></pre>
 <ul><li><strong>Fake at the repository boundary</strong>, not with a global mock: <code>mocktail</code> for the interface, an in-memory implementation for the fake.</li><li><strong>Golden tests need a fixed surface.</strong> Set <code>tester.view.physicalSize</code> and <code>devicePixelRatio</code>, and generate goldens on the same OS as CI.</li><li><strong><code>pumpAndSettle</code> hangs on an infinite animation.</strong> A timeout there means a looping animation or an unresolved future; use explicit <code>pump(Duration(...))</code>.</li></ul>
 <p>CI ordering: format check, analyze, tests, then a release build — formatting first means a style failure reports in seconds. Cache <code>.dart_tool</code> and <code>~/.pub-cache</code>, and pin the Flutter version: <code>channel: stable</code> alone means a green build can go red because a release shipped overnight.</p>
+<h2 id="release-engineering">Release engineering</h2>
+<p>A debug build and a release build differ in more than speed: AOT versus JIT, tree-shaken icons, obfuscated symbols, R8 on Android, and a signing identity. Everything below is the release path, and every one of it needs to be reproducible on a clean machine.</p>
+<p><strong>Version numbers.</strong> <code>version: 2.4.1+241</code> in <code>pubspec.yaml</code> is name plus build number. The build number must increase monotonically for every upload — Play rejects a duplicate <code>versionCode</code>, App Store Connect rejects a duplicate build. Prefer deriving it from CI: <code>flutter build appbundle --build-name=2.4.1 --build-number=&quot;$GITHUB_RUN_NUMBER&quot;</code>.</p>
+<p><strong>Signing, kept out of the repository.</strong></p>
+<pre><code>keytool -genkey -v -keystore ~/keys/upload.jks -keyalg RSA \
+  -keysize 2048 -validity 10000 -alias upload</code></pre>
+<pre><code># android/key.properties — gitignored, present only in CI secrets
+storeFile=/home/runner/keys/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...</code></pre>
+<p><code>android/app/build.gradle</code> reads that file into a <code>signingConfigs.release</code> block and falls back to debug signing only when the file is absent, so a local build still works and a CI build without secrets fails loudly instead of shipping debug-signed.</p>
+<p><strong>Build sequence for an Android release</strong>, in the order that surfaces problems earliest:</p>
+<pre><code>flutter clean
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+dart format --set-exit-if-changed lib test
+dart analyze --fatal-infos --fatal-warnings
+flutter test --coverage
+flutter build appbundle --release \
+  --flavor prod -t lib/main_prod.dart \
+  --dart-define-from-file=config/prod.json \
+  --obfuscate --split-debug-info=build/symbols
+flutter build appbundle --analyze-size --target-platform android-arm64</code></pre>
+<p><code>--dart-define-from-file</code> reads a JSON map at build time, which is the supported way to vary an API base URL per flavor without editing Dart. It is compiled into the binary, so it carries configuration and never a secret.</p>
+<p><code>--obfuscate</code> renames symbols, so stack traces from production are unreadable until the <code>build/symbols</code> directory is uploaded to the crash reporter — Sentry, Crashlytics, whatever you use. Keep the symbols for every shipped build number; a release without its symbols turns a five-minute fix into a guessing game. On iOS the equivalent build is <code>flutter build ipa --release --obfuscate --split-debug-info=build/symbols --export-method app-store</code>, which needs an <code>ExportOptions.plist</code> describing the distribution method and team.</p>
+<p><strong>Flavors</strong> are the mechanism for staging versus production. Each flavor needs an entry in the Android product flavors and an Xcode scheme of the same name, plus one entry point per flavor, such as <code>lib/main_staging.dart</code>:</p>
+<pre><code>flutter run --flavor staging -t lib/main_staging.dart
+flutter build apk --flavor staging -t lib/main_staging.dart</code></pre>
+<p>Two flavors with one entry point is a mistake that shows up as a staging build pointing at production, because the URL was chosen by <code>if</code> inside <code>main</code> and the <code>--dart-define</code> was forgotten.</p>
+<p><strong>Rollout.</strong> Play requires an AAB for new apps, and the target API level requirement moves roughly once a year — check the current requirement rather than assuming last year&#x27;s number still passes. Ship to an internal track first, then a staged rollout at 5 percent, then 20, then 100, watching the crash-free rate and ANR rate between steps. A staged rollout is the only rollback mechanism Play gives you for a bad build, since the version code cannot be reused.</p>
+<p><strong>Web and desktop.</strong> <code>flutter build web --release --wasm</code> produces the WebAssembly build where the packages support it; without <code>--wasm</code> you get the JavaScript build, which is the safe default. Serve with <code>Cache-Control: max-age=31536000, immutable</code> on the hashed assets and no caching on <code>index.html</code>, or users will run a stale app against a new API. For desktop, macOS needs the app notarised and hardened-runtime signed before it will launch on a machine that downloaded it.</p>
+<p><strong>What to keep reproducible:</strong> pin the Flutter version in CI by tag rather than <code>channel: stable</code>, commit <code>pubspec.lock</code>, cache <code>~/.pub-cache</code> and <code>.dart_tool</code>, and record <code>flutter doctor -v</code> output in the build log. A green build that goes red overnight without a commit is a toolchain that moved.</p>
 <h2 id="performance">Performance</h2>
 <p>Cost sits in widget rebuilds, layout of unbounded lists, image decode, platform-view composition, and JSON or crypto on the main isolate. Never measure in debug mode: debug builds are JIT and unoptimised, so a &quot;performance problem&quot; seen there usually is not one.</p>
 <p>Wins in order:</p>
@@ -369,7 +571,7 @@ Future&lt;int?&gt; batteryLevel() async {
 <ol><li>No <code>!</code> in production paths; every nullable has a handled branch.</li><li><code>mounted</code>/<code>context.mounted</code> checked after every <code>await</code> that touches state, context or navigation.</li><li>Every controller, subscription, timer and focus node has a matching <code>dispose</code>.</li><li>List children that can reorder have stable <code>ValueKey</code>s.</li><li><code>build()</code> contains no I/O, no construction that belongs in <code>initState</code>, and no <code>DateTime.now()</code>.</li><li>CPU-heavy work goes through <code>Isolate.run</code>/<code>compute</code>, not the UI isolate.</li><li>State is hoisted to the smallest shared owner; no root <code>setState</code> for leaf changes.</li><li>Models are immutable with <code>copyWith</code>; money is integer minor units.</li><li>No secrets, tokens or debug endpoints in the diff; no <code>print</code> of sensitive data.</li><li><code>flutter analyze</code> and <code>dart format --set-exit-if-changed</code> pass with no new ignores.</li><li>New behaviour has a widget or unit test, and state transitions are tested, not just rendering.</li><li>Release build verified when platform config, plugins or assets changed.</li><li>Every network call has a timeout, a retry policy and a user-visible failure state.</li></ol>
 <h2 id="primary-sources-and-version-checks">Primary sources and version checks</h2>
 <ul><li><a href="https://dart.dev/language">Dart language documentation</a></li><li><a href="https://dart.dev/effective-dart">Effective Dart</a></li><li><a href="https://dart.dev/null-safety">Dart null safety</a></li><li><a href="https://dart.dev/language/concurrency">Dart concurrency and isolates</a></li><li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md">Dart SDK changelog</a></li><li><a href="https://docs.flutter.dev/">Flutter documentation</a></li><li><a href="https://docs.flutter.dev/release/release-notes">Flutter release notes</a></li><li><a href="https://docs.flutter.dev/release/breaking-changes">Flutter breaking changes</a></li><li><a href="https://docs.flutter.dev/perf/best-practices">Flutter performance best practices</a></li><li><a href="https://docs.flutter.dev/tools/devtools">Dart DevTools</a></li></ul></div>
-  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#the-dart-language">The Dart language</a><a href="#the-flutter-framework">The Flutter framework</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#style-and-conventions">Style and conventions</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#snapshot">Snapshot</a><a href="#history-and-versions">History and versions</a><a href="#the-dart-language">The Dart language</a><a href="#the-flutter-framework">The Flutter framework</a><a href="#state-management-in-practice">State management, in practice</a><a href="#project-structure">Project structure</a><a href="#toolchain">Toolchain</a><a href="#common-tasks-with-code">Common tasks, with code</a><a href="#idioms-that-matter">Idioms that matter</a><a href="#style-and-conventions">Style and conventions</a><a href="#accessibility-and-internationalisation">Accessibility and internationalisation</a><a href="#top-defects">Top defects</a><a href="#debugging">Debugging</a><a href="#error-decoder">Error decoder</a><a href="#testing-and-ci">Testing and CI</a><a href="#release-engineering">Release engineering</a><a href="#performance">Performance</a><a href="#where-it-hurts-at-scale">Where it hurts at scale</a><a href="#ecosystem-and-libraries">Ecosystem and libraries</a><a href="#interop-and-ffi">Interop and FFI</a><a href="#security">Security</a><a href="#review-checklist">Review checklist</a><a href="#primary-sources-and-version-checks">Primary sources and version checks</a></aside>
 </section>
 <section class="wrap"><nav class="pager" aria-label="Previous and next language"><a class="prev" href="d-lang.html">← D</a><a class="next" href="elixir.html">Elixir →</a></nav></section>
 </main>

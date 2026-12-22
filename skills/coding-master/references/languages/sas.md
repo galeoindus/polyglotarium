@@ -396,6 +396,25 @@ The log is the debugger. In batch, `-log` writes it to a file; read every `NOTE:
 
 After each step, assert the shape: `PROC CONTENTS` for columns and types, `PROC PRINT(obs=10)` for values, `PROC MEANS n nmiss` for counts. A step whose row count is not what you predicted is the bug, every time. `PROC COMPARE` against the last known-good dataset localises a regression to one step, and `out=` with `outnoequal` gives the differing rows. `ods trace on;` names output objects so `ODS SELECT`/`ODS OUTPUT` is not guesswork, and `PROC PRINTTO log=...` redirects the log mid-program. `SYSMSG()` and `SYSERR()` expose the last message and error flag, letting a step fail loudly instead of writing a broken dataset.
 
+For a run you have to hand to someone else, wrap the diagnostic part so the evidence is separate from the output:
+
+```sas
+proc printto log='/out/diag_&sysdate9..log' new; run;
+options mprint symbolgen fullstimer;
+%include "/opt/study/02_transform.sas";
+proc printto; run;                  /* restore the default log */
+
+/* fail the job rather than leaving a partial output behind */
+%if %sysfunc(getoption(errorabend)) ne ERRORABEND %then
+  %put WARNING: errorabend is off; a failed step will not stop this run;
+%if &syscc ne 0 %then %do;
+  %put ERROR: conditional code &syscc set - see the log above;
+  %abort cancel;
+%end;
+```
+
+`&SYSCC` is the cumulative condition code for the session: 0 means nothing failed, 4 means warnings only, and anything at or above 8 means an error was issued. Checking it at the end of a driver is the closest Base SAS has to a test exit status, and it is what a scheduler needs in order to mark a run as failed.
+
 The three tells: a conversion NOTE somewhere above the wrong number; a row count that does not match the input (`WHERE` versus `IF`, or a `MERGE` without a matching `BY`); and a `WARNING: Multiple lengths` or `Apparent symbolic reference` line, which means the value was truncated or the code was never what you thought.
 
 ## Error decoder
@@ -414,6 +433,10 @@ The three tells: a conversion NOTE somewhere above the wrong number; a row count
 | `NOTE: The query requires remerging summary statistics ...` | A summary function and a detail column in one `SELECT` | Compute the summary in a subquery and join it explicitly |
 | `ERROR 22-322: Syntax error, expecting one of the following: ;, ...` | A missing semicolon or quote, usually one line above where it reports | Check the previous statement's terminator |
 | `WARNING: Apparent symbolic reference X not resolved.` | The macro variable does not exist in this scope, or sits inside single quotes | `%put _user_`; use double quotes; `%let` it first |
+| `ERROR: The text prefix "xxx" is not defined.` | A format name is misspelled, or its catalog is not on `FMTSEARCH` | `proc catalog catalog=lib.formats; contents; quit;` and fix `fmtsearch` |
+| `ERROR: Data set WORK.X is not sorted in ascending sequence.` | `MERGE`/`BY` after a step that changed the order, or a `WHERE` that broke it | Sort immediately before the step that needs it, not earlier |
+| `WARNING: Limit set by ERRORS= option reached.` | The default `errors=20` stopped the step; the real error is the first one | Fix the first error; raise `errors=` only when you have read the log |
+| `NOTE: Mathematical operations could not be performed ... result set to missing.` | A log, square root or divide on a non-positive value | Guard the operation; count the affected rows and report them |
 
 ## Performance
 
@@ -467,6 +490,238 @@ if grep -E '^(ERROR|WARNING)' log/*.log; then echo "log findings"; exit 1; fi
 - **Script injection in ODS HTML/RTF** when unescaped user text reaches the report. Fix: escape values, and never route raw input into `ODS TEXT`.
 - **Sensitive columns in a shared library** are readable by anyone with the libref; a report-level filter is not a control. Fix: minimise at extract time and use library-level permissions.
 - **Writable `SASAUTOS` directories.** An autocall macro is code that runs whenever its name is invoked, so a writable shared macro directory is a supply-chain hole. Fix: read-only, reviewed, version-controlled macro libraries.
+
+## Formats, informats and dates
+
+Formats and informats are the type system SAS does not otherwise have. An **informat** is how text becomes a value (`input(raw, yymmdd10.)`); a **format** is how a value becomes text (`put(d, date9.)`). Both are attached to columns in a dataset and travel with it, which is why a `PROC PRINT` can show `17MAR2025` while the stored value is `20133`.
+
+The date rules that explain most date bugs:
+
+- A **date** is a count of days since 01JAN1960. A **datetime** is seconds since 01JAN1960 00:00:00. A **time** is seconds since midnight. There is no timezone in any of them — SAS datetime values are naive, so a "local" timestamp from two regions is two different clocks in one column.
+- `intnx('month', d, 0, 'b')` gives the month start, `'e'` the month end, `'s'` the same day of the month. The fourth argument is not optional in spirit: `intnx('month', d, 1)` without an alignment returns the same day next month, which is not what "next month" means to a reporting spec.
+- `intck('month', a, b)` counts boundaries crossed, not whole months elapsed — `intck('month', '31JAN2025'd, '01FEB2025'd)` is 1. Use `intck('month', a, b, 'c')` for continuous counting when a spec means elapsed time.
+- `yrdif(a, b, 'ACT/ACT')` is the day-count basis you must name explicitly; the default basis changed across SAS versions and silently differs from a treasury or clinical spec.
+- A bare `'2025-03-17'd` date literal is not valid; that is a character string followed by a `d`. Use `'17MAR2025'd` or `mdy(3,17,2025)`.
+
+```sas
+/* build the formats once, in a catalog, and put the catalog on the search path */
+libname proj '/opt/study';
+options fmtsearch=(proj.formats work);
+
+proc format library=proj.formats;
+  value $region
+    'N' = 'North'
+    'S' = 'South'
+    other = 'Unknown';
+  value band
+    low -< 0    = 'Negative'
+    0           = 'Zero'
+    0 <- 1000   = 'Low'
+    1000 - high = 'High'
+    .           = 'Missing';
+  value dtmiss
+    . = 'Not reported';
+  /* a picture format: template for the rendered digits, no value change */
+  picture money low-high = '000,000,009.99' (prefix='Rs ');
+run;
+
+/* read with an informat, write with a format, keep the raw text for audit */
+data work.claims;
+  length region_cd $1 amount_raw $20;
+  infile '/data/raw/claims.csv' dsd firstobs=2 truncover;
+  input member_id $ region_cd $ svc_date :yymmdd10. amount_raw $;
+  amount = input(amount_raw, ?? best32.);   /* ?? suppresses the invalid-data note */
+  format svc_date yymmdd10. amount money.;
+run;
+```
+
+Two details in that step matter more than they look. The `:` modifier before an informat makes it **list-style**: it reads only as many characters as the field needs, instead of running into the next column. And `??` suppresses the "Invalid numeric data" note — legitimate only when you have already counted the bad rows with `cmiss()`/`not missing()` elsewhere; using it to silence a log is how bad numbers reach a submission.
+
+`PROC FORMAT CNTLIN=` builds a format from a dataset, which is the only maintainable way to keep a 400-row code list:
+
+```sas
+data work.fmtin;
+  set raw.code_list(keep=code label);
+  retain fmtname '$codelist' type 'C';
+  rename code = start label = label;
+run;
+proc format library=proj.formats cntlin=work.fmtin; run;
+```
+
+And `PROC FORMAT ... CNTLOUT=` goes the other way, which is how you diff a format catalog between releases — the only reliable way to answer "did the mapping change since the validated build".
+
+One trap worth its own line: **`other=` does not catch missing values.** A character format with `other = 'Unknown'` still prints a blank for a blank input unless you add an explicit `' ' = 'Unknown'` (or `'' = ...`) entry, and a numeric format needs `. = 'Missing'`. Missing is a value, so it needs a range.
+
+## Macro programming in depth
+
+The macro facility is a text preprocessor with its own scoping, arithmetic and quoting rules. Treat it as a second language and it is manageable; treat it as string concatenation and it will produce programs that do not compile in ways the log does not explain.
+
+**Scope.** A `%let` inside a macro is local to that macro invocation. `%global x;` before the `%let` makes it visible to the caller; `%local i;` declares a variable that must not leak. `%put _user_` lists user macro variables with their scope, `%put _automatic_` the read-only ones (`&SYSDATE9`, `&SYSTIME`, `&SYSERR`, `&SYSINFO`, `&SYSPARM`).
+
+**The quoting functions are not decoration.** They control when the scanner resolves `&` and `%`:
+
+| Function | Effect |
+|---|---|
+| `%str(...)` | Masks `& % ; ' "` at compile time so they are not triggers |
+| `%nrstr(...)` | Same, but also blocks resolution of `&` and `%` — use it when the text must survive to a later pass |
+| `%bquote(...)` | Masks unbalanced parentheses and quotes, leaves `&`/`%` live |
+| `%superq(var)` | Returns the *value* of `var` with no further resolution — the safe way to pass arbitrary text |
+| `%quote(...)` | Runtime equivalent of `%str` |
+
+The rule that prevents most macro bugs: **any value that came from data, a filename or a user must go through `%superq` or `%bquote` before it is used in generated code.** A member name containing a space, a quote or a `%` will otherwise break the program at a point unrelated to the value.
+
+**Arithmetic.** `%eval` is integer-only and truncates: `%eval(7/2)` is 3, and `%eval(&a / &b)` on character operands gives "A character operand was found in the %EVAL function". `%sysevalf` does floating point and has an optional conversion (`%sysevalf(&x > 100, boolean)` returns 1 or 0).
+
+**Generating code is the point.** A macro that writes steps is the correct use; a macro that hides three joins behind one call is how a codebase becomes unreviewable.
+
+```sas
+/* run one report per region, and fail loudly if any region has no rows */
+%macro report_regions(regions=N S E W, minrows=1);
+  %local i r n;
+  %let i = 1;
+  %do %while (%superq(r) ne %str() or &i = 1);
+    %let r = %scan(&regions, &i, %str( ));
+    %if %superq(r) = %str() %then %goto done;
+
+    proc sql noprint;
+      select count(*) into :n trimmed from work.clean where region = "&r";
+    quit;
+
+    %if &n < &minrows %then %do;
+      %put ERROR: region &r has &n rows, expected at least &minrows;
+      %abort cancel;
+    %end;
+
+    ods pdf file="/out/region_&r..pdf" style=Journal;
+    proc means data=work.clean n sum maxdec=2;
+      where region = "&r";
+      class product;
+      var amount;
+    run;
+    ods pdf close;
+
+    %let i = %eval(&i + 1);
+  %end;
+  %done:
+%mend report_regions;
+
+%report_regions(regions=N S E W, minrows=100);
+```
+
+Note `region_&r..pdf` — the doubled dot ends the macro reference and leaves the literal `.pdf`. Forgetting it produces `region_Npdf` and a file nobody finds. Note also that the `%if` compares with `%superq(r)`, and that `%goto` is used as a loop terminator because `%do %while` cannot test after the `%scan` returns empty without a second condition.
+
+**Where the macro layer should stop.** Anything that manipulates data belongs in a DATA step or `PROC SQL`, not in a macro. The macro layer decides *which* programs run and with what parameters; it should not compute a sum, and it cannot compute a non-integer without `%sysevalf`. A macro longer than a screen is a program, and it should be reviewed as one, with `options mprint mlogic symbolgen macrogen;` on while it is being written.
+
+Debugging a macro: `options mprint;` prints the generated code after resolution, `mlogic` traces `%if`/`%do` decisions with the resolved condition, `symbolgen` prints every `&var` substitution, `macrogen` prints the statements a `%macro` definition produces. Turn all four on, run, and read the generated code — the bug is almost always in what you generated, not in the macro.
+
+## Interop with Python, R and databases
+
+SAS is rarely alone. The doors, and what each one costs:
+
+| Need | Mechanism | Cost to watch |
+|---|---|---|
+| Run Python in a SAS session | `PROC PYTHON` (9.4M6+, Viya) | Data crosses as a SAS dataset; the transfer is a full copy each way |
+| Drive SAS from Python | `saspy` package, `SAS_session` | Same copy cost, plus a session per process |
+| Run R | `PROC IML` with R, or `PROC R` on Viya | Version skew between the R install and the SAS release |
+| Read `.sas7bdat` outside SAS | `pandas.read_sas`, `pyreadstat`, R's `haven` | Value labels and formats are lost; you get codes, not labels |
+| Write delimited files for others | `PROC EXPORT ... dbms=csv` | Formula injection; strip leading `= + - @` |
+| Read JSON | `libname j json '/path/x.json'` or `PROC JSON` | Nested arrays need `PROC JSON` with `map=`; the engine flattens |
+| Query a database | `libname db odbc dsn=...` or `PROC SQL pass-through` | Push-down: an explicit `connect to odbc` sends the query to the database, a libname join may pull whole tables local |
+| In-memory distributed tables | CAS libnames, `PROC CAS`, `PROC FEDSQL` | Loading is the expensive step, not querying |
+
+The pass-through detail is the one that decides whether a job runs in minutes or hours:
+
+```sas
+proc sql;
+  connect to odbc as remote (dsn=warehouse user=&u password=&p);
+  create table work.claims as
+  select * from connection to remote (
+    select member_id, svc_date, amount
+    from claims
+    where svc_date >= '2025-01-01'
+  );
+  disconnect from remote;
+quit;
+```
+
+The `select * from connection to remote (...)` form hands the inner query to the database verbatim. A libname-based join between a local dataset and a remote table cannot be pushed down, so SAS pulls the remote table into `WORK` first — which is how a 20-minute job becomes a six-hour one, and how a nightly run dies on a `WORK` disk quota.
+
+The Python direction, in practice: `PROC PYTHON` is convenient inside an existing SAS program, but a pipeline that needs real Python library support (pandas versions, wheels, virtualenvs) is better run as Python with `saspy` on the other side, so the Python environment is the one the team already builds and tests. Either way, put the boundary at a file or a table, not at a row: a per-row callback across the boundary is two orders of magnitude slower than a batch.
+
+## Validation and regulated delivery
+
+If the SAS code produces a clinical submission table or a regulatory return, the code is the easy part. What gets audited is the trail from raw data to output, and it has to be reproducible by someone else.
+
+- **Double programming.** A second, independent implementation (usually in R or a separate SAS program) is compared against the first with `PROC COMPARE`. Independence means a different author and a different method, not a copy with renamed variables.
+- **The log is evidence.** One `.log` per program per run, archived with the run date and the input extract's checksum. A validation package without logs cannot show what executed.
+- **Program headers.** Every program starts with a block recording purpose, author, SAS release and maintenance level, input datasets, output datasets and the change history. This is the cheapest audit control that exists and the one most often missing.
+- **Traceability.** Each derived variable points at the spec line it implements — a comment with the SDTM or ADaM variable name and the rule number. A derivation with no reference is unreviewable six months later.
+- **Version control of code and metadata.** Programs, format `CNTLOUT=` exports, macro libraries and the driver list are all versioned. A format catalog rebuilt by hand on the server is an uncontrolled change to the output.
+- **Part 11-style controls.** Access control on the libraries, an attributable change history, and no shared login on the account that runs the submission jobs. In practice this means the batch runs under a service account, and the person who approved the change is recorded in the commit.
+
+A shape assertion that belongs in every validated pipeline, because `PROC COMPARE` cannot catch it when both sides are wrong:
+
+```sas
+%macro assert_shape(ds=, rows=, key=);
+  %local n;
+  proc sql noprint;
+    select count(*) into :n trimmed from &ds;
+  quit;
+  %if &n ne &rows %then %do;
+    %put ERROR: &ds has &n rows, expected &rows;
+    %abort cancel;
+  %end;
+  proc sql noprint;
+    select count(*) into :n trimmed from (select distinct &key from &ds);
+  quit;
+  %if &n ne &rows %then %do;
+    %put ERROR: &ds is not unique on &key (&n distinct of &rows rows);
+    %abort cancel;
+  %end;
+  %put NOTE: &ds shape ok: &rows rows, unique on &key;
+%mend assert_shape;
+
+%assert_shape(ds=out.adae, rows=4211, key=USUBJID AEDECOD AESTDTC);
+```
+
+## Style and conventions
+
+House style is not aesthetics here; it is what makes a 400-program study reviewable by someone who did not write it.
+
+- **Names are lowercase with underscores**, no mixed case, because SAS is case-insensitive for names but not for values, and a `Member_ID` that becomes `member_id` in one step is a merge bug. Librefs are short and fixed (`raw`, `out`, `gold`), dataset names are prefixed by area (`adae_`, `dm_`), and every name is at most 32 characters — 8 for anything that must survive a transport to a V5 engine.
+- **One program, one job, numbered.** `01_extract.sas`, `02_transform.sas`. The number is the run order, because SAS has no dependency graph.
+- **Two-space indent, one statement per line, `run;` on its own line at column 1.** Column 1 is what makes a step boundary visible when you scan a log.
+- **Comment blocks with `/* */` only**, never `* ... ;` statement comments — a `*` comment inside a macro can be scanned as an operator and fails in ways that point at the wrong line.
+- **`length` statements grouped at the top of every DATA step**, in one block, before `set`. This is the single most valuable convention in the language.
+- **Explicit `put`/`input` for every conversion.** No implicit conversion should survive review, and a `NOTE: Character values have been converted` line in the log is a defect, not a warning.
+- **`where=` dataset options rather than `if` for subsetting.** It documents intent, can use an index, and does not load the rejected rows into the PDV.
+- **`PROC SQL` in upper case for keywords**, `quit;` to terminate, and every join with an explicit `on` clause — a comma join is a cartesian product waiting for a data change.
+- **No `X` command, no `SYSTASK`, no `%sysexec`** in anything that runs under the scheduler. It is a portability and security hole and the return code is almost never checked.
+- **No `%goto` beyond loop termination.** `%if/%then/%do` covers the rest, and a `%goto` graph is untestable.
+- **Every dataset written to a permanent library has a contract** in a comment or a data dictionary: grain, key, row count, and the columns downstream consumers depend on.
+
+The layout of a DATA step that follows all of this:
+
+```sas
+data out.member_month;
+  /* contract: one row per member per month; key member_id month; ~48k rows */
+  length member_id $12 plan $8 region $2;
+  retain running_total 0;
+  set raw.claims(keep=member_id plan region svc_date amount
+                 where=(svc_date between '01JAN2025'd and '31DEC2025'd));
+  by member_id svc_date;
+
+  if first.member_id then running_total = 0;
+  running_total + amount;
+  month = intnx('month', svc_date, 0, 'b');
+
+  if last.member_id;
+  format month yymmn6.;
+  drop svc_date;
+run;
+```
+
+The cost of ignoring the conventions is measurable: a program where `length` follows `set`, `if` replaces `where`, and conversions are implicit will produce correct numbers on the test extract and wrong numbers on the full one, with a log that contains the evidence nobody read.
 
 ## Review checklist
 
