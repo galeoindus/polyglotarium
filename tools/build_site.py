@@ -620,7 +620,7 @@ def page_agent(langs, playbooks, sutra) -> str:
       <h3>Playbooks</h3>
       {rail_plays}
     </div>
-    <p class="rail-foot">All {len(langs)} languages and {len(playbooks)} playbooks are indexed. The full list is in <a href="../languages/">the library</a>. Before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
+    <p class="rail-foot">Polyglotarium v{VERSION}. All {len(langs)} languages and {len(playbooks)} playbooks are indexed. The full list is in <a href="../languages/">the library</a>. Before enabling command execution, read the <a href="../docs/trust-model.html">trust model</a>.</p>
   </aside>
 
   <section class="thread" id="thread" aria-label="Conversation">
