@@ -23,12 +23,34 @@
   var clearBtn = document.getElementById('doomClear');
   var filter = document.getElementById('railFilter');
 
+  // Small, transparent Hindi-to-English query bridge. The corpus is authored in
+  // English; these aliases let Hindi-speaking readers reach the same local pages.
+  // This is query normalization, not translation or an external service.
+  var HINDI_TERMS = {
+    'भाषा':'language', 'भाषाएं':'languages', 'भाषाओं':'languages',
+    'प्रोग्रामिंग':'programming', 'कोड':'code', 'कोडिंग':'coding',
+    'त्रुटि':'error', 'एरर':'error', 'समस्या':'problem issue', 'दिक्कत':'issue problem',
+    'कंपाइलर':'compiler', 'कम्पाइलर':'compiler', 'इंस्टॉल':'install', 'स्थापित':'install',
+    'चलाना':'run execute', 'रन':'run', 'फंक्शन':'function', 'फ़ंक्शन':'function',
+    'क्लास':'class', 'मेमोरी':'memory', 'सुरक्षा':'security', 'टेस्ट':'test testing',
+    'परीक्षण':'test testing', 'उदाहरण':'example', 'लाइब्रेरी':'library',
+    'फ्रेमवर्क':'framework', 'पैकेज':'package', 'संस्करण':'version',
+    'जावा':'java', 'पायथन':'python', 'रस्ट':'rust', 'गो':'go',
+    'जावास्क्रिप्ट':'javascript', 'टाइपस्क्रिप्ट':'typescript', 'सीप्लसप्लस':'cpp',
+    'सीशार्प':'csharp', 'डेटाबेस':'database', 'सर्वर':'server', 'वेबसाइट':'website',
+    'कैसे':'how', 'क्या':'what', 'क्यों':'why', 'कब':'when', 'कहाँ':'where'
+  };
+
   function tokens(text) {
-    return String(text || '')
-      .toLowerCase()
+    var raw = String(text || '').toLowerCase();
+    var aliases = [];
+    Object.keys(HINDI_TERMS).forEach(function (term) {
+      if (raw.indexOf(term) !== -1) aliases.push(HINDI_TERMS[term]);
+    });
+    return (raw + ' ' + aliases.join(' '))
       .replace(/[^a-z0-9_+#.\-\s]/g, ' ')
       .split(/\s+/)
-      .filter(function (w) { return w.length > 1 && STOP.indexOf(w) === -1; });
+      .filter(function (w, i, all) { return w.length > 1 && STOP.indexOf(w) === -1 && all.indexOf(w) === i; });
   }
 
   function load() {
@@ -184,8 +206,12 @@
         renderSources([], q);
         return;
       }
-      var html = '<p class="doom-lead">Found <b>' + results.length + '</b> passage' + (results.length === 1 ? '' : 's') +
-        ' that bear on <b>' + escapeHtml(q) + '</b>.</p>';
+      var extracted = extractAnswer(results, q);
+      var html = '<section class="doom-extract"><h2>What the library says</h2>' +
+        (extracted.length ? '<p class="doom-extract-note">A short extractive answer assembled only from matching passages. Each sentence links to its source.</p><ol>' +
+          extracted.map(function (entry) { return '<li>' + highlight(escapeHtml(entry.text), q) + ' <a class="cite" href="..' + results[entry.source].item.href + '" aria-label="Open source ' + (entry.source + 1) + '">' + (entry.source + 1) + '</a></li>'; }).join('') + '</ol>' :
+          '<p>Relevant sections were found, but they do not contain a complete sentence that directly answers this wording. Review the source passages below.</p>') + '</section>' +
+        '<p class="doom-lead">' + results.length + ' relevant passage' + (results.length === 1 ? '' : 's') + ' found for <b>' + escapeHtml(q) + '</b>.</p>';
       results.forEach(function (r, i) {
         html += '<div class="doom-hit">' +
           '<h3><a href="..' + r.item.href + '">' + escapeHtml(r.item.t) + '</a>' +
@@ -208,6 +234,34 @@
         if (sourcePane) sourcePane.scrollTop = 0;
       });
     });
+  }
+
+  // Extract the strongest complete sentences from retrieved local passages.
+  // Every displayed sentence points to its source; Doom never invents a bridge.
+  function extractAnswer(results, query) {
+    var qs = tokens(query);
+    var candidates = [];
+    results.forEach(function (result, resultIndex) {
+      var item = result.item;
+      String(item.x || '').replace(/\r/g, '').split(/(?<=[.!?])\s+|\n{2,}/).forEach(function (sentence) {
+        var clean = sentence.replace(/\s+/g, ' ').trim();
+        if (clean.length < 45 || clean.length > 420) return;
+        var lower = clean.toLowerCase();
+        var hits = 0;
+        qs.forEach(function (word) { if (lower.indexOf(word) !== -1) hits += 1; });
+        if (!hits) return;
+        candidates.push({ text: clean, source: resultIndex, score: hits * 3 + hits / Math.max(1, qs.length) * 5 + (result.score || 0) * 0.03 });
+      });
+    });
+    candidates.sort(function (a, b) { return b.score - a.score; });
+    var selected = [];
+    candidates.forEach(function (candidate) {
+      if (selected.length >= 4) return;
+      var normalized = candidate.text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (selected.some(function (entry) { return entry.normalized === normalized || entry.text.toLowerCase().indexOf(normalized) !== -1 || normalized.indexOf(entry.normalized) !== -1; })) return;
+      selected.push({ text: candidate.text, source: candidate.source, normalized: normalized });
+    });
+    return selected;
   }
 
   function escapeHtml(s) {

@@ -708,6 +708,22 @@ Two numbers worth carrying: a mispredicted branch costs on the order of 15–20 
 - **Data-dependent branches and memory indices leak** through the branch predictor and the cache. For secrets, use `cmov` and arithmetic selection, no secret-indexed tables, and verify with a timing harness rather than by inspection.
 - **Constant-time code cannot be written in C and trusted.** A compiler may turn a mask into a branch or vectorise a comparison. If the property matters, write the sequence in assembly, confirm with `objdump` that no conditional branch survived, and add a timing test to CI.
 
+## Testing and CI
+
+Assembly has no single language-wide unit-test runner. Treat each exported routine as an ABI contract and call it from a small C or C++ harness. Test the normal result, zero-length and boundary inputs, signed and unsigned edge cases, register preservation, stack alignment, flags only when the interface promises them, and error/return conventions. Keep test vectors independent of the implementation so the harness does not merely repeat the same mistake.
+
+For a NASM ELF64 object, a minimal build path is:
+
+```bash
+nasm -f elf64 -g -F dwarf -o build/routine.o src/routine.asm
+cc -g tests/harness.c build/routine.o -o build/test-routine
+./build/test-routine
+```
+
+The exact object format, linker flags and calling convention depend on the target OS and ABI; do not copy ELF64 commands into a Windows COFF or macOS Mach-O project. Inspect the object and disassembly (`readelf`, `objdump -drwC`) when a test fails. Cross-architecture CI can run a Linux user-mode binary through the matching QEMU user emulator when the target runtime libraries are available; emulator success is not a substitute for testing on the actual CPU. Keep a native runner in CI for every supported target architecture where possible.
+
+Sources: [NASM command-line documentation](https://www.nasm.us/doc/nasm02.html), [QEMU user-mode emulation](https://www.qemu.org/docs/master/user/index.html).
+
 ## Review checklist
 
 1. `rsp` is 16-byte aligned at every `call`; every `sub rsp, N` accounts for the return address already pushed.

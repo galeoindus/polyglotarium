@@ -785,6 +785,20 @@ Naming that carries the unit (`timeoutMs`, not `timeout`) and naming that carrie
 - **Validation that disappears in release.** Assertions and contracts are stripped by `-release`, so any input check written as an `assert` is absent in production. Validate explicitly and return an error.
 - **Non-cryptographic randomness for tokens.** `std.random`'s generators are statistically good and cryptographically useless. Use the OS entropy source (`/dev/urandom` via `std.stdio.File`, or `getrandom` through `core.sys.posix`) for anything security-relevant.
 
+## Testing and CI
+
+D has built-in `unittest` blocks. Place tests near the declarations they protect, but keep integration tests at package boundaries so they can exercise file, network and process behavior without making every module test depend on external state. Test both debug and release-relevant behavior: assertions and bounds checks can differ by build configuration, so do not use a debug-only pass as the only release gate.
+
+For a DUB package, the standard project-level test command is:
+
+```bash
+dub test
+```
+
+For a standalone DMD module, the compiler's unit-test switch can be used when compiling the test program; check the selected compiler's manual before translating that command to LDC or GDC. Keep compiler and DUB versions pinned in CI, run the package tests on every supported operating system, and add a separate coverage job only where the compiler/toolchain supports the required instrumentation. A passing unit suite does not test ABI compatibility with C libraries, linker configuration or target-specific runtime behavior; keep those as integration jobs.
+
+Sources: [D language unit-test specification](https://dlang.org/spec/unittest.html), [DUB documentation](https://dub.pm/).
+
 ## Review checklist
 
 1. `@trusted` appears only on small functions, each with a stated invariant; nothing is blanket-`@trusted`.

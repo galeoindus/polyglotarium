@@ -697,6 +697,20 @@ Test in the real clients, not in a browser: Outlook Windows, Gmail app on Androi
 
 The one structural rule: keep the email template separate from the web template. Sharing a component library across the two means every web change breaks the email, and every email constraint (`table`, inline styles) infects the site.
 
+## Testing and CI
+
+Test rendered behavior in a browser; static validation alone cannot prove that layout, form behavior, focus order or responsive states work. Use fixtures that exercise long translated labels, narrow viewports, keyboard-only navigation, reduced motion, missing images, form errors and zoom/reflow. Assert observable outcomes such as visible labels, accessible names, navigation destinations and whether content overflows the viewport.
+
+A practical project pipeline can combine:
+
+```bash
+npx playwright test
+```
+
+with HTML validation through the [W3C Markup Validator](https://validator.w3.org/) and accessibility scans using Playwright's [accessibility testing guidance](https://playwright.dev/docs/accessibility-testing). Configure Playwright projects for the browsers and viewport sizes that the product supports; do not assume Chromium behavior proves WebKit or Firefox behavior. Automated accessibility tools catch only a subset of issues: keep manual keyboard, screen-reader, zoom and high-contrast checks in the release checklist. Validate CSS with the project's chosen CSS parser/linter, but do not treat a clean linter as proof of visual correctness.
+
+Sources: [W3C Markup Validation Service](https://validator.w3.org/about.html), [Playwright browser testing](https://playwright.dev/docs/browsers), [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing).
+
 ## Review checklist
 
 1. Viewport meta present, and the layout survives 360 px wide with no horizontal scroll.

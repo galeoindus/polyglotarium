@@ -3061,6 +3061,22 @@ Two numbers worth carrying: a mispredicted branch costs on the order of 15–20 
 - **Data-dependent branches and memory indices leak** through the branch predictor and the cache. For secrets, use `cmov` and arithmetic selection, no secret-indexed tables, and verify with a timing harness rather than by inspection.
 - **Constant-time code cannot be written in C and trusted.** A compiler may turn a mask into a branch or vectorise a comparison. If the property matters, write the sequence in assembly, confirm with `objdump` that no conditional branch survived, and add a timing test to CI.
 
+### Testing and CI
+
+Assembly has no single language-wide unit-test runner. Treat each exported routine as an ABI contract and call it from a small C or C++ harness. Test the normal result, zero-length and boundary inputs, signed and unsigned edge cases, register preservation, stack alignment, flags only when the interface promises them, and error/return conventions. Keep test vectors independent of the implementation so the harness does not merely repeat the same mistake.
+
+For a NASM ELF64 object, a minimal build path is:
+
+```bash
+nasm -f elf64 -g -F dwarf -o build/routine.o src/routine.asm
+cc -g tests/harness.c build/routine.o -o build/test-routine
+./build/test-routine
+```
+
+The exact object format, linker flags and calling convention depend on the target OS and ABI; do not copy ELF64 commands into a Windows COFF or macOS Mach-O project. Inspect the object and disassembly (`readelf`, `objdump -drwC`) when a test fails. Cross-architecture CI can run a Linux user-mode binary through the matching QEMU user emulator when the target runtime libraries are available; emulator success is not a substitute for testing on the actual CPU. Keep a native runner in CI for every supported target architecture where possible.
+
+Sources: [NASM command-line documentation](https://www.nasm.us/doc/nasm02.html), [QEMU user-mode emulation](https://www.qemu.org/docs/master/user/index.html).
+
 ### Review checklist
 
 1. `rsp` is 16-byte aligned at every `call`; every `sub rsp, N` accounts for the return address already pushed.
@@ -4568,6 +4584,23 @@ set -o vi                    # or -o emacs
 **Idempotence is a requirement.** Running a deploy twice must leave the same state and report the same success: `mkdir -p`, `rm -f`, "create if absent", and a `--dry-run` that shares the code path with the real run.
 
 **Exit statuses are an API.** `0` success, non-zero failure, a distinct code per failure class a caller will branch on. A script that returns `1` for everything forces its caller to parse stderr.
+
+### Testing and CI
+
+Test shell scripts as processes, not by sourcing them into the test runner unless the script is explicitly a library. Give each test a temporary directory, controlled environment variables, fixed locale and known `PATH`; assert exit status, stdout, stderr, created files and cleanup after failure. Include paths with spaces, empty input, missing commands, unreadable files, interrupted pipelines and filenames beginning with `-`.
+
+Bats is a TAP-compliant test framework for Bash. A typical project command is:
+
+```bash
+bats test/
+shellcheck -x scripts/*.sh
+shfmt -d -i 2 scripts/
+for file in scripts/*.sh; do bash -n "$file"; done
+```
+
+Pin the shell dialect: `bash -n` does not prove POSIX `sh` portability, and a Bash test does not prove that a script works under `dash`. Run separate jobs for every shell the shebang or support policy promises. Keep ShellCheck suppressions local and explained; use formatter check mode in CI rather than rewriting files during a test job.
+
+Sources: [Bats documentation](https://bats-core.readthedocs.io/en/stable/), [ShellCheck](https://github.com/koalaman/shellcheck), [shfmt](https://github.com/mvdan/sh).
 
 ### Review checklist
 
@@ -10986,6 +11019,23 @@ Two hardware facts worth knowing before blaming your code: TF32 is the default f
 - **Reduction and atomic races in security code.** A racy accumulation in a MAC or checksum produces a value that verifies sometimes. Fix: deterministic fixed-order reductions and a race-free test in CI (`racecheck`), because a passing run proves nothing about a race.
 - **Weak device isolation.** Containers that expose `/dev/nvidia*` without a device plugin, or a shared GPU with no MIG partitioning, let one workload read another's memory. Fix: proper device cgroups, MIG instances, and never share a device across trust boundaries.
 
+### Testing and CI
+
+Separate host-side tests from device-kernel tests. Host tests validate input validation, allocation sizes, launch dimensions and error propagation. Kernel tests should cover the smallest legal input, non-multiples of the block size, maximum supported dimensions, empty workloads where supported, aliasing assumptions and numerical tolerances. Use deterministic fixtures and compare against a simple CPU reference implementation; exact floating-point equality is usually the wrong assertion for parallel reductions.
+
+For CUDA, run the functional test executable under the toolkit's Compute Sanitizer as distinct CI steps:
+
+```bash
+compute-sanitizer --tool memcheck ./build/kernel-tests
+compute-sanitizer --tool racecheck ./build/kernel-tests
+compute-sanitizer --tool initcheck ./build/kernel-tests
+compute-sanitizer --tool synccheck ./build/kernel-tests
+```
+
+These tools cover different classes of device errors; a clean memcheck run does not imply race freedom or valid synchronization. If the project uses CMake/CTest, register the host and GPU test executables separately and run `ctest --test-dir build --output-on-failure` on a GPU-enabled runner. For OpenCL, test each supported vendor/runtime combination because compiler and device behavior can differ. Record GPU model, driver, toolkit/runtime version and target architecture with every CI result; skip GPU tests explicitly when the runner has no compatible device rather than silently reporting them as passed.
+
+Sources: [NVIDIA Compute Sanitizer](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/), [NVIDIA Compute Sanitizer overview](https://developer.nvidia.com/compute-sanitizer).
+
 ### Review checklist
 
 1. Every load and store in every kernel is guarded by a bounds check against the real `n`, and the guard is tested with an `n` that is not a multiple of the block size.
@@ -11808,6 +11858,20 @@ Naming that carries the unit (`timeoutMs`, not `timeout`) and naming that carrie
 - **`= void` initialisation.** Marking a buffer `= void` leaves whatever was on the stack or heap in it; if it is written out before being fully filled, that is an information leak. Initialise, or prove the fill covers the whole buffer.
 - **Validation that disappears in release.** Assertions and contracts are stripped by `-release`, so any input check written as an `assert` is absent in production. Validate explicitly and return an error.
 - **Non-cryptographic randomness for tokens.** `std.random`'s generators are statistically good and cryptographically useless. Use the OS entropy source (`/dev/urandom` via `std.stdio.File`, or `getrandom` through `core.sys.posix`) for anything security-relevant.
+
+### Testing and CI
+
+D has built-in `unittest` blocks. Place tests near the declarations they protect, but keep integration tests at package boundaries so they can exercise file, network and process behavior without making every module test depend on external state. Test both debug and release-relevant behavior: assertions and bounds checks can differ by build configuration, so do not use a debug-only pass as the only release gate.
+
+For a DUB package, the standard project-level test command is:
+
+```bash
+dub test
+```
+
+For a standalone DMD module, the compiler's unit-test switch can be used when compiling the test program; check the selected compiler's manual before translating that command to LDC or GDC. Keep compiler and DUB versions pinned in CI, run the package tests on every supported operating system, and add a separate coverage job only where the compiler/toolchain supports the required instrumentation. A passing unit suite does not test ABI compatibility with C libraries, linker configuration or target-specific runtime behavior; keep those as integration jobs.
+
+Sources: [D language unit-test specification](https://dlang.org/spec/unittest.html), [DUB documentation](https://dub.pm/).
 
 ### Review checklist
 
@@ -15751,6 +15815,14 @@ The rule that keeps this sane: put every C-facing address in one `hw.fs`/`bindin
 - `require` rather than `include` for anything that could be loaded twice; one wordlist per library once the project outgrows one screen.
 - Comments: the stack effect on the definition line, a one-line purpose above it, `\` for everything else. There is no doc generator, so the source is the documentation and the stack comments are its index.
 - `main` last and explicit. A file that ends in a side-effecting word is a script — fine for a tool, wrong for a library someone will `require`.
+
+### Testing and CI
+
+The existing `ttester` section demonstrates stack-effect assertions. Extend that style into a deterministic test file that starts from a known dictionary and stack state, runs each word, and checks both the resulting data stack and any documented side effects. Include underflow, overflow, zero divisors, numeric boundary values, input parsing, and words that touch files or hardware. Test floating-point words with tolerances rather than exact equality.
+
+For Gforth projects, keep the test suite in ordinary source files and run it in a fresh interpreter process in CI, for example `gforth tests/all.fs -e bye`. This command is implementation-specific: embedded systems and other Forth systems may use a different startup file, test harness or exit convention. Preserve the test output and process exit code, and test the exact target interpreter/compiler version used for release. Cross-compile checks do not execute target-specific words; run hardware-facing tests on a board or a simulator appropriate to the target.
+
+Sources: [ttester usage and implementation](https://theforth.net/package/ttester/current-view/ttester.4th), [Gforth test-suite source and history](https://www.complang.tuwien.ac.at/cvsweb/cgi-bin/cvsweb/gforth/test/ttester.fs).
 
 ### Review checklist
 
@@ -21990,6 +22062,20 @@ Conditional comments are the only way to target Outlook, and they are ordinary H
 Test in the real clients, not in a browser: Outlook Windows, Gmail app on Android and iOS, Apple Mail, and one corporate filter. Litmus or Email on Acid batch it; free test accounts do it slowly. "It renders in Chrome" is not a claim about any email client.
 
 The one structural rule: keep the email template separate from the web template. Sharing a component library across the two means every web change breaks the email, and every email constraint (`table`, inline styles) infects the site.
+
+### Testing and CI
+
+Test rendered behavior in a browser; static validation alone cannot prove that layout, form behavior, focus order or responsive states work. Use fixtures that exercise long translated labels, narrow viewports, keyboard-only navigation, reduced motion, missing images, form errors and zoom/reflow. Assert observable outcomes such as visible labels, accessible names, navigation destinations and whether content overflows the viewport.
+
+A practical project pipeline can combine:
+
+```bash
+npx playwright test
+```
+
+with HTML validation through the [W3C Markup Validator](https://validator.w3.org/) and accessibility scans using Playwright's [accessibility testing guidance](https://playwright.dev/docs/accessibility-testing). Configure Playwright projects for the browsers and viewport sizes that the product supports; do not assume Chromium behavior proves WebKit or Firefox behavior. Automated accessibility tools catch only a subset of issues: keep manual keyboard, screen-reader, zoom and high-contrast checks in the release checklist. Validate CSS with the project's chosen CSS parser/linter, but do not treat a clean linter as proof of visual correctness.
+
+Sources: [W3C Markup Validation Service](https://validator.w3.org/about.html), [Playwright browser testing](https://playwright.dev/docs/browsers), [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing).
 
 ### Review checklist
 
@@ -43212,6 +43298,14 @@ The waste of time is rewriting a working awk program in C, or hand-optimising a 
 - **Unbounded regex on untrusted input** is a denial of service: nested quantifiers in awk or Tcl `regexp` backtrack catastrophically. Bound the input size and simplify the pattern.
 - **`sed -i` in a privileged script** writes a temporary file beside the target, which inherits that directory's permissions and any attacker's symlink. Run it unprivileged and write to a directory you control.
 
+### Testing and CI
+
+Keep test fixtures as small input/output pairs. Tcl has the `tcltest` package for named tests with setup, body, cleanup and expected-result checks. For AWK, run the same fixture through the exact implementation you support (for example GNU awk and the system `awk`) and compare output; GNU extensions can make a script fail under a POSIX awk. For sed, test both the intended GNU/BSD variants when portability is claimed: extended regular expressions, in-place editing and escape handling are common incompatibility points.
+
+A Tcl suite can use `package require tcltest`, define cases with `test`, and finish with `::tcltest::runAllTests`; invoke the suite entry file with `tclsh tests/all.tcl`. For shell-driven fixtures, preserve the exit code and compare stdout and stderr separately. CI should run syntax checks, deterministic fixtures, locale-sensitive cases, CRLF input, empty files, final lines without newline, and filenames with spaces. Never test a destructive `sed -i` command against the repository checkout; copy fixtures into a temporary directory first.
+
+Sources: [Tcl `tcltest` manual](https://www.tcl-lang.org/man/tcl/TclCmd/tcltest.html), [GNU awk manual: test suite](https://www.gnu.org/software/gawk/manual/gawk.html).
+
 ### Review checklist
 
 1. Every substitution used as an argument is quoted or deliberately `{*}`-expanded.
@@ -45322,6 +45416,16 @@ sby -f prop.sby                                              # bounded proof of 
 
 Layers worth having, cheapest first: lint on every push; every self-checking testbench on every push with a timeout; coverage collection (`verilator --coverage`, `--coverage-line`, `--coverage-toggle`) so you know what the tests do not touch; formal proofs for FIFO depth, handshake liveness and state-machine reachability; and a synthesis run on every push so a non-synthesizable construct fails in CI rather than in the lab. `cocotb` testbenches plug into the same `make test` through `SIM=verilator` or `SIM=ghdl`, which keeps one entry point for everything.
 
+### Security
+
+Treat RTL as part of the device's security boundary, not merely as functional logic. Start with a threat model for the design's assets, trust boundaries, boot/configuration path, bus masters, DMA-capable blocks, debug/test ports and lifecycle states. Verify that secret-bearing signals cannot flow into non-secure interfaces, that privilege and access-control checks are enforced in the hardware path, and that reset or error recovery cannot expose a partially initialized secure state.
+
+Production debug access must be deliberate: document JTAG, boundary-scan, trace and test-mode behavior; ensure lifecycle controls or authenticated authorization protect interfaces that expose internal state; and test that debug restrictions remain effective after reset, update and fault conditions. Review the bitstream/IP supply chain, synthesis constraints and generated netlists as well as the RTL source. A simulation pass cannot prove resistance to probing, fault injection, power/EM side channels or malicious modifications introduced after synthesis; those require physical-design, implementation and hardware-security testing.
+
+For security-sensitive blocks, combine assertions and formal properties with simulation, coverage review and implementation-level checks. Track confidentiality (where secrets can propagate), integrity (who can change protected state), and availability (whether malformed traffic can deadlock or starve the design). Record assumptions explicitly; an assertion that depends on an unconstrained environment is not a security proof.
+
+Sources: [NIST IR 8532 — device and component supply-chain security](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8532.pdf), [NIST SP 800-193 — platform firmware resiliency](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf), [OWASP IoT Security Verification Standard — hardware platform requirements](https://github.com/OWASP/IoT-Security-Verification-Standard-ISVS/blob/master/en/V5-Hardware_Platform_Requirements.md).
+
 ### Review checklist
 
 1. Every combinational block assigns every output on every path — no latch, confirmed by `verilator --lint-only -Wall` (`LATCH`, `CASEINCOMPLETE` clean).
@@ -46117,6 +46221,20 @@ Linking a C library from `build.zig` is two lines on the module, and the cross-c
 `link_libc = true` is what makes `zig build -Dtarget=aarch64-linux-musl` produce a static musl binary with no glibc version ceiling; it is also the flag whose absence produces the `undefined reference to 'memcpy'` that sends people looking for a missing library. For a header you hand to a C consumer, `zig build-lib -dynamic src/lib.zig -femit-h` writes a `.h` from the `export fn` declarations, which is the only way to keep the C side in step with the Zig side without a hand-maintained duplicate.
 
 Two boundary habits that pay for themselves. Keep a thin `c.zig` that is nothing but `@cImport` and re-exported types, so the translated names appear in exactly one file and a header upgrade touches one diff. And wrap every C call that returns an error code in a Zig function that returns a named error set — `extern "c" fn open(...) c_int` is not something to sprinkle through business logic, because a `-1` that nobody checked is the same bug in Zig as it was in C.
+
+### Testing and CI
+
+Use `test` declarations for behavior close to the implementation and `std.testing` assertions for values, errors, allocators and boundary conditions. A single source file can be tested directly with `zig test path/to/file.zig`; a project with dependencies and multiple modules should expose a build step that compiles and runs all test artifacts.
+
+For projects generated with the current build-system workflow, the usual project command is:
+
+```bash
+zig build test
+```
+
+Check the build graph: creating a test artifact is not enough; the run step must depend on it (for example through `addRunArtifact`) or CI may compile tests without executing them. Pin the Zig compiler version because the build API and standard library evolve. For cross-target tests, compile for the target and either run on matching hardware/emulation or explicitly skip execution when the host cannot run the binary; never count a skipped foreign-target test as an executed pass. Keep fuzzing separate from deterministic CI and record its seed and time budget when using it.
+
+Sources: [Zig build-system testing](https://ziglang.org/documentation/master/build.html), [Zig getting started](https://ziglang.org/intro/getting-started/).
 
 ### Review checklist
 

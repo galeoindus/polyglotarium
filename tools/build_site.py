@@ -175,15 +175,38 @@ NAV = [
     ("/docs/", "Docs"),
 ]
 
+ICON_PATHS = {
+    "home": '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    "languages": '<path d="m8 6-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/>',
+    "frameworks": '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    "playbooks": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5v16M8 7h8M8 11h8"/>',
+    "sutra": '<path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6z"/><path d="m8.5 12 2.3 2.3 4.8-5"/>',
+    "tools": '<path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3 18l3 3 4.7-4.7a5 5 0 0 0 6.8-6.8L14 13l-3-3z"/><path d="m15 5 4-2 2 2-2 4"/>',
+    "doom": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 3z"/><path d="M8 9h8M8 13h5"/>',
+    "docs": '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+    "search": '<circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+    "arrow-up-right": '<path d="M7 17 17 7M7 7h10v10"/>',
+    "spark": '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    "database": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>',
+    "send": '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+}
+
+def icon_svg(name: str, css_class: str = "") -> str:
+    path = ICON_PATHS.get(name, ICON_PATHS["spark"])
+    klass = f' class="{esc(css_class)}"' if css_class else ""
+    return f'<svg{klass} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{path}</svg>'
+
 
 def layout(title: str, body: str, root: str = ".", description: str = "", section: str = "") -> str:
     nav = "".join(
-        f'<a href="{root}{href}"{" class=\"on\" aria-current=\"page\"" if href == section else ""}>{esc(label)}</a>'
+        f'<a href="{root}{href}"{" class=\"on\" aria-current=\"page\"" if href == section else ""}>{icon_svg(label.lower())}<span>{esc(label)}</span></a>'
         for href, label in NAV
     )
     desc = esc(description or f"{SITE} — {TAGLINE}. Language references, playbooks, defect rules and tooling for people who write and fix software.")
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -197,7 +220,7 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <link rel="icon" href="{root}/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}/assets/icon-192.png">
 <link rel="manifest" href="{root}/manifest.webmanifest">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#070b14">
 </head>
 <body class="site-shell">
 <a class="skip" href="#main">Skip to content</a>
@@ -209,8 +232,8 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
     </a>
     <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">{icon_svg("search")}<span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">{icon_svg("sun")}<span class="sr-only">Toggle theme</span></button>
     </div>
   </div>
 </header>
@@ -218,14 +241,14 @@ def layout(title: str, body: str, root: str = ".", description: str = "", sectio
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <div><a class="foot-brand" href="{root}/">Polyglotarium <span>v{VERSION}</span></a><p>{esc(TAGLINE)}. Built for careful, verifiable engineering work.</p></div>
-    <p class="foot-links"><a href="{root}/languages/">Languages</a><a href="{root}/playbooks/">Playbooks</a><a href="{root}/sutra/">Sutra</a><a href="{root}/agent/">Agent</a><a href="{root}/docs/">Docs</a><a href="{REPO}">Source</a></p>
+    <p class="foot-links"><a href="{root}/languages/">Languages</a><a href="{root}/playbooks/">Playbooks</a><a href="{root}/sutra/">Sutra</a><a href="{root}/doom/">Doom</a><a href="{root}/docs/">Docs</a><a href="{REPO}">Source</a></p>
   </div>
 </footer>
 <div class="palette" id="searchPanel" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
     <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
     <label class="sr-only" for="searchInput">Search all references and tools</label>
-    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
     <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
     <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
@@ -421,29 +444,48 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 <section class="hero hero-home">
   <div class="wrap hero-layout">
     <div class="hero-main">
-      <p class="eyebrow">The engineering reference library</p>
-      <h1>Find the cause.<br><span class="gradient-text">Make the fix.</span></h1>
-      <p class="lede">Sixty language references, fourteen playbooks and ninety-one defect rules, written for the moment you are staring at an error you did not cause. Every claim carries the source it was checked against.</p>
+      <p class="eyebrow">The independent engineering knowledge system</p>
+      <h1>Engineering knowledge.<br><span class="gradient-text">Ready when you need it.</span></h1>
+      <p class="lede">A structured reference for people who build, debug and secure software. Explore 60 language guides, 14 practical playbooks and 91 defect rules — with source trails that keep the work verifiable.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="languages/">Open the references</a>
-        <a class="btn" href="agent/">Ask the agent</a>
+        <a class="btn primary" href="languages/">{icon_svg("code")}Explore the library</a>
+        <a class="btn secondary" href="doom/">{icon_svg("spark")}Ask Doom</a>
       </div>
       <button class="hero-search search-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">
-        <span class="search-symbol" aria-hidden="true">⌕</span>
-        <span class="hero-search-copy"><strong>Search the library</strong><small>Languages, playbooks, rules, tools and docs</small></span>
-        <kbd>Ctrl K</kbd>
+        <span class="search-symbol">{icon_svg("search")}</span>
+        <span class="hero-search-copy"><strong>Search the entire library</strong><small>Find languages, patterns, defects, tools and documentation</small></span>
+        <kbd>⌘ K</kbd>
       </button>
-      <div class="hero-assurance"><span class="assurance-check">✓</span> Static by design <i></i> No account <i></i> Nothing leaves your browser</div>
+      <div class="hero-assurance"><span class="assurance-check">✓</span> Local-first reference <i></i> No account required <i></i> Source-linked knowledge</div>
+    </div>
+    <div class="hero-visual" aria-label="Preview of the Polyglotarium knowledge search interface">
+      <div class="visual-top">
+        <div class="visual-brand"><span class="visual-brand-mark">{icon_svg("spark")}</span> Knowledge workspace</div>
+        <span class="visual-status">Library indexed</span>
+      </div>
+      <div class="visual-query">{icon_svg("search")}<span>How do I diagnose a memory leak in a service?</span></div>
+      <div class="visual-result">
+        <span class="visual-result-icon">{icon_svg("languages")}</span>
+        <div><strong>Language reference · Rust</strong><p>Ownership, lifetimes, allocation patterns and profiling guidance in one structured guide.</p><div class="visual-result-meta"><span>Reference guide</span><span>Source-linked</span></div></div>
+      </div>
+      <div class="visual-result">
+        <span class="visual-result-icon">{icon_svg("playbooks")}</span>
+        <div><strong>Engineering playbook · Debugging</strong><p>A repeatable investigation path: reproduce, isolate, measure, verify and document.</p><div class="visual-result-meta"><span>Playbook</span><span>Practical steps</span></div></div>
+      </div>
+      <div class="visual-result">
+        <span class="visual-result-icon">{icon_svg("sutra")}</span>
+        <div><strong>Defect rule · Resource lifecycle</strong><p>Signals and checks for resources that remain alive beyond their useful scope.</p><div class="visual-result-meta"><span>Quality rule</span><span>Severity mapped</span></div></div>
+      </div>
+      <div class="visual-bottom"><span>One question. Multiple relevant paths.</span><strong>Explore evidence →</strong></div>
     </div>
   </div>
 </section>
 
 <div class="wrap"><div class="stats-band" aria-label="Library statistics">
   {stat(len(langs), "language references")}
-  {stat(len(playbooks), "playbooks")}
-  {stat(sutra["total"], "defect rules")}
-  {stat(len(tools["py"]) + len(tools["rust"]), "tools")}
-  {stat(len(evals), "worked cases")}
+  {stat(len(playbooks), "engineering playbooks")}
+  {stat(sutra["total"], "defect and quality rules")}
+  {stat("Local", "Doom knowledge search")}
 </div></div>
 
 <section class="wrap block">
@@ -451,32 +493,32 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
   <p class="block-lede">Four ways in, depending on what you already know about the problem.</p>
   <div class="feature-grid">
     <a class="feature-card" href="languages/">
-      <span class="feature-icon" aria-hidden="true">Aa</span>
+      <span class="feature-icon">{icon_svg("languages")}</span>
       <span class="feature-count">{len(langs)} references</span>
       <h3>Language guides</h3>
       <p>Toolchain, idioms, the defects that language keeps producing, a debugging session and a review checklist.</p>
       <span class="feature-link">Browse languages</span>
     </a>
     <a class="feature-card" href="playbooks/">
-      <span class="feature-icon" aria-hidden="true">◆</span>
+      <span class="feature-icon">{icon_svg("frameworks")}</span>
       <span class="feature-count">{len(playbooks)} playbooks</span>
       <h3>Engineering playbooks</h3>
       <p>The failures that are not about one language: debugging method, testing, profiling, concurrency, secrets, review.</p>
       <span class="feature-link">Open playbooks</span>
     </a>
     <a class="feature-card" href="sutra/">
-      <span class="feature-icon" aria-hidden="true">⌁</span>
+      <span class="feature-icon">{icon_svg("sutra")}</span>
       <span class="feature-count">{sutra["total"]} rules</span>
       <h3>Defect rules</h3>
       <p>A declarative rule language: the shape of the defect, how bad it is, and the change that removes it.</p>
       <span class="feature-link">Read the rules</span>
     </a>
     <a class="feature-card" href="agent/">
-      <span class="feature-icon" aria-hidden="true">◈</span>
-      <span class="feature-count">New workspace</span>
-      <h3>The agent</h3>
-      <p>Ask a question against these documents and get an answer with the passages it came from, side by side.</p>
-      <span class="feature-link">Open the agent</span>
+      <span class="feature-icon">{icon_svg("doom")}</span>
+      <span class="feature-count">Local knowledge search</span>
+      <h3>Doom assistant</h3>
+      <p>Search the complete library, extract relevant passages and follow every answer back to its source.</p>
+      <span class="feature-link">Open Doom</span>
     </a>
   </div>
 </section>
@@ -519,11 +561,11 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 <section class="wrap">
   <div class="closing-panel">
     <div>
-      <p class="section-kicker">The agent</p>
-      <h2>Ask a question, see the evidence.</h2>
-      <p>A document workspace: your question on the left, the answer with numbered citations in the middle, the passages it used on the right.</p>
+      <p class="section-kicker">DOOM · LOCAL KNOWLEDGE</p>
+      <h2>Ask Doom. See the evidence.</h2>
+      <p>Doom searches Polyglotarium’s own local reference library and shows the passages behind each result. No external AI API is required.</p>
     </div>
-    <a class="btn primary" href="agent/">Open the workspace</a>
+    <a class="btn primary" href="doom/">Open Doom</a>
   </div>
 </section>
 """
@@ -534,12 +576,12 @@ def page_home(langs, playbooks, sutra, tools, evals) -> str:
 def app_layout(title: str, body: str, description: str = "") -> str:
     """A minimal shell for the agent workspace: header only, no site footer."""
     nav = "".join(
-        f'<a href="../{href.lstrip("/")}"{" class=\"on\" aria-current=\"page\"" if href == "/agent/" else ""}>{esc(label)}</a>'
+        f'<a href="../{href.lstrip("/")}"{" class=\"on\" aria-current=\"page\"" if href == "/doom/" else ""}>{icon_svg(label.lower())}<span>{esc(label)}</span></a>'
         for href, label in NAV
     )
     desc = esc(description or "Ask the Polyglotarium library a question and see the passages the answer came from.")
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -548,7 +590,7 @@ def app_layout(title: str, body: str, description: str = "") -> str:
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/style.css?v={VERSION}">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#070b14">
 </head>
 <body>
 <a class="skip" href="#thread">Skip to the conversation</a>
@@ -560,8 +602,8 @@ def app_layout(title: str, body: str, description: str = "") -> str:
     </a>
     <nav class="site-nav" aria-label="Primary navigation">{nav}</nav>
     <div class="head-tools">
-      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel">{icon_svg("search")}<span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">{icon_svg("sun")}<span class="sr-only">Toggle theme</span></button>
     </div>
   </div>
 </header>
@@ -570,7 +612,7 @@ def app_layout(title: str, body: str, description: str = "") -> str:
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
     <div class="palette-top"><div><p class="section-kicker">Search</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
     <label class="sr-only" for="searchInput">Search all references and tools</label>
-    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <div class="palette-input-wrap">{icon_svg("search")}<input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
     <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
     <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
   </div>
@@ -748,6 +790,40 @@ v.push(4);               // Now the mutable borrow is legal</code></pre>
                       description="Ask the Polyglotarium library a question and see the passages the answer came from.")
 
 
+def page_language_inventory(langs) -> str:
+    """A compact, source-derived inventory of every language pack."""
+    rows = []
+    total_chars = 0
+    total_sections = 0
+    total_links = 0
+    for lang in langs:
+        text = lang.get("text", "")
+        sections = h2s(text)
+        chars = len(text)
+        links = len(re.findall(r"https?://", text))
+        total_chars += chars
+        total_sections += len(sections)
+        total_links += links
+        rows.append(
+            f'<tr><td><a href="../languages/{esc(lang["key"])}.html">{esc(lang["title"])}</a></td>'
+            f'<td class="num">{len(sections)}</td><td class="num">{chars:,}</td>'
+            f'<td class="num">{links}</td><td>{esc(", ".join(sections[1:]))}</td></tr>'
+        )
+    body = f"""
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Language pack inventory</span></nav>
+  <h1>Language pack inventory</h1>
+  <p class="lede">A source-derived navigation and size report for all {len(langs)} language references. It records the actual section headings and document size; it is not a claim-level factual verification.</p>
+  <p class="lede">{total_sections:,} sections · {total_chars:,} source characters · {total_links:,} URL occurrences</p>
+</section>
+<section class="wrap block doc-body">
+  <div class="table-wrap"><table><thead><tr><th>Language</th><th>Sections</th><th>Characters</th><th>URL occurrences</th><th>Section map</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+  <p>URL occurrences are counted from source text, not independently checked for reachability or authority. The structural audit checks required sections, manifest coverage and primary-source link presence. Version-sensitive claims and code examples still need individual review against official documentation and supported toolchains.</p>
+</section>
+"""
+    return layout("Language pack inventory", body, root="..", section="/docs/")
+
+
 def page_languages(langs) -> str:
     cards = "".join(
         f'<a class="lang-card" href="{esc(l["key"])}.html">'
@@ -760,6 +836,7 @@ def page_languages(langs) -> str:
   <nav class="crumbs"><a href="../">Home</a> / <span>Languages</span></nav>
   <h1>Language references</h1>
   <p class="lede">{len(langs)} languages, each with the same parts in the same order: the toolchain commands, the idioms that matter, the defects that language keeps producing, and its own debugging and review sections. Read the one for your stack before you touch the code — it costs less than a wrong fix.</p>
+  <p class="lede"><a href="../docs/language-pack-inventory.html">Open the complete section-by-section language pack inventory →</a></p>
   <label class="sr-only" for="langFilter">Filter language references</label>
   <input class="filter" id="langFilter" type="search" aria-label="Filter language references" placeholder="Filter by language or section…" autocomplete="off">
 </section>
@@ -1097,7 +1174,10 @@ def page_docs_index(skill_md, readme_md, manifest) -> str:
     cards = f"""
 <a class="doc-card" href="skill.html"><strong>SKILL.md</strong><span>The entry point</span><p>Routing, the fix loop and the sweep — what the skill tells an agent to do, in order.</p></a>
 <a class="doc-card" href="readme.html"><strong>The skill README</strong><span>How the pack is laid out</span><p>Inventory, the 60 languages, the 14 playbooks and the tooling.</p></a>
-<a class="doc-card" href="manifest.html"><strong>Inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
+<a class="doc-card" href="manifest.html"><strong>Repository inventory</strong><span>manifest.json</span><p>Every file in the pack, with counts per folder.</p></a>
+<a class="doc-card" href="language-pack-inventory.html"><strong>Language pack inventory</strong><span>60 references · section map</span><p>Section headings, source-text size and URL counts for every language pack, with direct links.</p></a>
+<a class="doc-card" href="design-system-8.6.0.html"><strong>Visual design system</strong><span>8.6.0 · UI reconstruction</span><p>Grid measurements, spacing tokens, color roles, typography, icon rules and responsive breakpoints.</p></a>
+<a class="doc-card" href="release-report-8.5.0.html"><strong>8.5.0 implementation report</strong><span>Changes · test results · boundaries</span><p>What changed in Doom, the language index and responsive interface, with explicit verification limits.</p></a>
 <a class="doc-card" href="install.html"><strong>Install and use</strong><span>How to load it</span><p>Copy the folder, point an agent at SKILL.md, or run the scripts directly.</p></a>
 <a class="doc-card" href="repository.html"><strong>The repository</strong><span>README.md</span><p>What is in this repository, how it builds, how it deploys and what its licence covers.</p></a>
 <a class="doc-card" href="../agent-rules.html"><strong>Export agent rules</strong><span>Generator</span><p>Pick a stack, download an AGENTS.md tailored to it.</p></a>
@@ -1302,16 +1382,16 @@ def page_doom(langs, playbooks, sutra) -> str:
 
   <div class="app-head">
     <div class="app-title">
-      <span class="doom-mark" aria-hidden="true">D</span>
+      <span class="doom-mark">{icon_svg("spark")}</span>
       <div>
         <h1>Doom</h1>
-        <p>The library's own assistant. Ask about any language, error or rule — it searches these files and answers with the passages it used.</p>
+        <p>The library's own local search assistant. Ask about a language, error or rule; it extracts relevant sentences and links every answer to the passages it used.</p>
       </div>
     </div>
     <div class="app-head-actions">
       <span class="status-dot" title="Ready"><i></i> Indexed: {len(langs)} languages</span>
-      <button type="button" id="doomClear">New question</button>
-      <button type="button" id="doomSources" aria-pressed="true">Sources</button>
+      <button type="button" id="doomClear">{icon_svg("spark")} New question</button>
+      <button type="button" id="doomSources" aria-pressed="true">{icon_svg("docs")} Sources</button>
     </div>
   </div>
 
@@ -1335,7 +1415,7 @@ def page_doom(langs, playbooks, sutra) -> str:
     <div class="thread-inner" id="doomThread">
       <div class="doom-intro">
         <h2>Ask about anything in the library</h2>
-        <p>Doom matches your words against every section of all {len(langs)} language references, {len(playbooks)} playbooks, {sutra["total"]} defect rules and the docs — then shows the passages it found, with a link to each page.</p>
+        <p>Doom searches every section of all {len(langs)} language references, {len(playbooks)} playbooks, {sutra["total"]} defect rules and the docs. It can extract useful sentences from matching passages, but it is not a generative AI model.</p>
         <div class="ask-chips">{chips}</div>
       </div>
     </div>
@@ -1353,9 +1433,9 @@ def page_doom(langs, playbooks, sutra) -> str:
       <form class="composer-box" id="doomForm">
         <label class="sr-only" for="doomInput">Ask Doom about the library</label>
         <textarea id="doomInput" rows="1" placeholder="Ask about a language, an error message, a rule…"></textarea>
-        <button class="composer-send" type="submit" aria-label="Send question">↵</button>
+        <button class="composer-send" type="submit" aria-label="Send question">{icon_svg("send")}</button>
       </form>
-      <p class="composer-note">Doom answers by retrieving text from this site's files. It does not call a model, and it says so when nothing matches.</p>
+      <p class="composer-note">Doom uses this site's own files only. It does not call an AI model or external API; answers are extractive and source-linked.</p>
     </div>
   </div>
 
@@ -1363,7 +1443,7 @@ def page_doom(langs, playbooks, sutra) -> str:
 <script src="../assets/doom.js?v={VERSION}" defer></script>
 """
     return app_layout("Doom — ask the library", body,
-                      description="Doom searches every language reference, playbook, rule and doc page on Polyglotarium and answers with the passages it used.")
+                      description="Doom searches the local Polyglotarium corpus and returns source-linked extracts without an external AI API.")
 
 
 def page_frameworks(langs, playbooks) -> str:
@@ -1542,12 +1622,7 @@ self.addEventListener('fetch', function (event) {
 });
 """
 
-MARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
-  <rect width="64" height="64" rx="16" fill="#17243b"/>
-  <path d="M17 17v30M17 17h17a11 11 0 0 1 0 22H17" fill="none" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M42 19l7 13-7 13" fill="none" stroke="#65d8c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="49" cy="13" r="3" fill="#91aaff"/>
-</svg>"""
+MARK = read_text(os.path.join(ROOT, "assets", "mark.svg"))
 
 
 def main() -> None:
@@ -1587,6 +1662,12 @@ def main() -> None:
             shutil.copyfile(src, os.path.join(OUT, "assets", asset))
     write("tools/index.html", page_tools(tools, sutra))
     write("evals/index.html", page_evals(evals, eval_notes))
+    write("docs/language-pack-inventory.html", page_language_inventory(langs))
+    write("docs/design-system-8.6.0.html", page_doc("Visual design system 8.6.0", read_text(os.path.join(ROOT, "docs", "design-system-8.6.0.md"))))
+    write("docs/release-report-8.5.0.html", page_doc("8.5.0 implementation report", read_text(os.path.join(ROOT, "RELEASE-REPORT-8.5.0.md"))))
+    release_pdf = os.path.join(ROOT, "release-report-8.5.0.pdf")
+    if os.path.isfile(release_pdf):
+        shutil.copyfile(release_pdf, os.path.join(OUT, "docs", "release-report-8.5.0.pdf"))
     write("docs/index.html", page_docs_index(read_text(os.path.join(SKILL, "SKILL.md")),
                                              read_text(os.path.join(SKILL, "README.md")), manifest))
     write("docs/skill.html", page_doc("SKILL.md", read_text(os.path.join(SKILL, "SKILL.md"))))
@@ -1634,8 +1715,8 @@ def main() -> None:
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#f4f6fb",
-        "theme_color": "#4c49b7",
+        "background_color": "#070b14",
+        "theme_color": "#070b14",
         "icons": [
             {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -1654,7 +1735,7 @@ def main() -> None:
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
-             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html", "/docs/redesign-roadmap-8.5.0.html",
+             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html", "/docs/redesign-roadmap-8.5.0.html", "/docs/language-pack-inventory.html", "/docs/release-report-8.5.0.html",
              "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html",
              "/docs/review-7.10.0.html", "/docs/ui-reconstruction-8.1.0.html",
              "/docs/scanner-triage-7.10.0.html", "/docs/seven-language-claim-audit-7.10.0.html",

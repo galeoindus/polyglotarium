@@ -8,6 +8,8 @@ Polyglotarium is a self-contained engineering knowledge library. The website mus
 
 - Establish one canonical release version (`VERSION` and `package.json`).
 - Correct the language index so it describes the real shared editorial approach without claiming every file has identical sections.
+- Add a generated inventory for all 60 language packs, including their actual section maps, source-text sizes and URL occurrence counts.
+- Close gaps in explicit testing/CI and hardware-security coverage, and enforce language-appropriate equivalents in the structural audit.
 - Add responsive layout overrides for Doom and agent workspaces, including narrow mobile widths.
 - Remove floated citation badges and use a normal vertical source-card layout.
 - Add visible keyboard focus and reduced-motion behavior to the refinement layer.

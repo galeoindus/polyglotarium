@@ -95,7 +95,7 @@
     "languages": 60,
     "core_playbooks": 14,
     "sutra_rules": 91,
-    "words": 1010203
+    "words": 1013461
   },
   "tools": {
     "python": [
@@ -280,8 +280,8 @@
     },
     {
       "path": "references/languages/ALL-LANGUAGES.md",
-      "bytes": 3181998,
-      "sha256": "26a3296db345254d"
+      "bytes": 3194631,
+      "sha256": "1ef76eecbb46288a"
     },
     {
       "path": "references/languages/abap.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "references/languages/assembly-x86-64.md",
-      "bytes": 54801,
-      "sha256": "6390d96a3254c603"
+      "bytes": 56189,
+      "sha256": "613246f4735d60f6"
     },
     {
       "path": "references/languages/ballerina.md",
@@ -310,8 +310,8 @@
     },
     {
       "path": "references/languages/bash-shell.md",
-      "bytes": 54720,
-      "sha256": "d82cfb4567ffa636"
+      "bytes": 55884,
+      "sha256": "d298644166df35aa"
     },
     {
       "path": "references/languages/c.md",
@@ -350,13 +350,13 @@
     },
     {
       "path": "references/languages/cuda-opencl.md",
-      "bytes": 54640,
-      "sha256": "225e26fc127d8da8"
+      "bytes": 56314,
+      "sha256": "479d2055153edda0"
     },
     {
       "path": "references/languages/d-lang.md",
-      "bytes": 54608,
-      "sha256": "d70f8035fe115283"
+      "bytes": 55814,
+      "sha256": "40f79cbffd3a0451"
     },
     {
       "path": "references/languages/dart-flutter.md",
@@ -380,8 +380,8 @@
     },
     {
       "path": "references/languages/forth.md",
-      "bytes": 48480,
-      "sha256": "008808b580d044b8"
+      "bytes": 49750,
+      "sha256": "0e49a92bba9f25c0"
     },
     {
       "path": "references/languages/fortran.md",
@@ -420,8 +420,8 @@
     },
     {
       "path": "references/languages/html-css.md",
-      "bytes": 54623,
-      "sha256": "2d88764238a5762b"
+      "bytes": 56036,
+      "sha256": "5e7ec044e5717277"
     },
     {
       "path": "references/languages/java.md",
@@ -560,8 +560,8 @@
     },
     {
       "path": "references/languages/tcl-awk-sed.md",
-      "bytes": 54883,
-      "sha256": "9db0f72e4cd1eb38"
+      "bytes": 56141,
+      "sha256": "13ee118145e9d3a8"
     },
     {
       "path": "references/languages/vala.md",
@@ -575,13 +575,13 @@
     },
     {
       "path": "references/languages/verilog-vhdl.md",
-      "bytes": 50946,
-      "sha256": "9cb3e6e0647e06f8"
+      "bytes": 52971,
+      "sha256": "9aa21d998ef5a545"
     },
     {
       "path": "references/languages/zig.md",
-      "bytes": 52793,
-      "sha256": "0595c61fcb8d3b40"
+      "bytes": 54019,
+      "sha256": "036a6b6daef27009"
     },
     {
       "path": "scripts/py/cm.py",

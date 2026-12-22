@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Polyglotarium">
-  <rect width="64" height="64" rx="16" fill="#17243b"/>
-  <path d="M17 17v30M17 17h17a11 11 0 0 1 0 22H17" fill="none" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M42 19l7 13-7 13" fill="none" stroke="#65d8c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="49" cy="13" r="3" fill="#91aaff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173B4A"/><stop offset="1" stop-color="#172344"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="12" y1="14" x2="50" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#76E8D4"/><stop offset="1" stop-color="#C5F16D"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#bg)" stroke="#42677A" stroke-width="1.5"/>
+  <path d="M26 17H18C15.8 17 14 18.8 14 21V43C14 45.2 15.8 47 18 47H26" stroke="url(#mark)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M38 17H46C48.2 17 50 18.8 50 21V43C50 45.2 48.2 47 46 47H38" stroke="url(#mark)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M27 24L37 40" stroke="#ECF7FF" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.2" fill="#C5F16D"/>
 </svg>

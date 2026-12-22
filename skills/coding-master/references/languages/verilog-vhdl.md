@@ -518,6 +518,16 @@ sby -f prop.sby                                              # bounded proof of 
 
 Layers worth having, cheapest first: lint on every push; every self-checking testbench on every push with a timeout; coverage collection (`verilator --coverage`, `--coverage-line`, `--coverage-toggle`) so you know what the tests do not touch; formal proofs for FIFO depth, handshake liveness and state-machine reachability; and a synthesis run on every push so a non-synthesizable construct fails in CI rather than in the lab. `cocotb` testbenches plug into the same `make test` through `SIM=verilator` or `SIM=ghdl`, which keeps one entry point for everything.
 
+## Security
+
+Treat RTL as part of the device's security boundary, not merely as functional logic. Start with a threat model for the design's assets, trust boundaries, boot/configuration path, bus masters, DMA-capable blocks, debug/test ports and lifecycle states. Verify that secret-bearing signals cannot flow into non-secure interfaces, that privilege and access-control checks are enforced in the hardware path, and that reset or error recovery cannot expose a partially initialized secure state.
+
+Production debug access must be deliberate: document JTAG, boundary-scan, trace and test-mode behavior; ensure lifecycle controls or authenticated authorization protect interfaces that expose internal state; and test that debug restrictions remain effective after reset, update and fault conditions. Review the bitstream/IP supply chain, synthesis constraints and generated netlists as well as the RTL source. A simulation pass cannot prove resistance to probing, fault injection, power/EM side channels or malicious modifications introduced after synthesis; those require physical-design, implementation and hardware-security testing.
+
+For security-sensitive blocks, combine assertions and formal properties with simulation, coverage review and implementation-level checks. Track confidentiality (where secrets can propagate), integrity (who can change protected state), and availability (whether malformed traffic can deadlock or starve the design). Record assumptions explicitly; an assertion that depends on an unconstrained environment is not a security proof.
+
+Sources: [NIST IR 8532 — device and component supply-chain security](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8532.pdf), [NIST SP 800-193 — platform firmware resiliency](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf), [OWASP IoT Security Verification Standard — hardware platform requirements](https://github.com/OWASP/IoT-Security-Verification-Standard-ISVS/blob/master/en/V5-Hardware_Platform_Requirements.md).
+
 ## Review checklist
 
 1. Every combinational block assigns every output on every path — no latch, confirmed by `verilator --lint-only -Wall` (`LATCH`, `CASEINCOMPLETE` clean).

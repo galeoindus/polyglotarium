@@ -1,5 +1,42 @@
 # Changelog
 
+## 8.6.0 — Visual system reconstruction
+
+- Rebuilt the site-wide visual system with a modern dark-first palette, optional light theme, measured spacing tokens, responsive layout grids and consistent surface hierarchy.
+- Reconstructed the home page with a two-column knowledge-workspace hero, evidence preview, clear metric band and uniform entry-point cards.
+- Replaced typographic placeholder marks with a coherent inline SVG icon family across navigation, feature cards and Doom controls.
+- Rebuilt Doom and documentation layouts with clearer reading widths, source panels, control hierarchy and mobile breakpoints.
+- Replaced the legacy brand mark with a custom Polyglotarium monogram and synchronized the generated site assets.
+- Added a documented design specification covering colors, spacing, typography, measurements, responsive behavior and icon rules.
+
+
+## 8.5.0 — 2026-12-22
+
+A responsive refinement and clearer local-answer contract.
+
+### Doom
+
+- Added a small, explicit Hindi technical-term query bridge so common Hindi
+  questions can retrieve English-authored language and engineering passages.
+- Added extractive answer assembly: Doom selects complete sentences from the
+  highest-ranked local passages and attaches a source link to every sentence.
+- Clarified throughout the interface that Doom is local retrieval, not a
+  generative model; it does not call an external AI API.
+
+### Interface and accessibility
+
+- Added mobile workspace refinements, visible keyboard focus, and reduced-motion
+  behavior without floating number decorations.
+- Added a generated 60-language inventory with section maps, source-text sizes and direct links.
+- Standardized the release version and corrected the README site-version label.
+
+### Verification boundary
+
+- Structural language audits verify section coverage and source-link presence;
+  they do not prove every version-sensitive fact or code example is current.
+- Browser-based visual sign-off and the full 60-language factual audit remain
+  separate verification tasks.
+
 ## 8.4.0 — 2026-12-22
 
 Doom, a framework map, and a richer surface.

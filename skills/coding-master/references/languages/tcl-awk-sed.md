@@ -808,6 +808,14 @@ The waste of time is rewriting a working awk program in C, or hand-optimising a 
 - **Unbounded regex on untrusted input** is a denial of service: nested quantifiers in awk or Tcl `regexp` backtrack catastrophically. Bound the input size and simplify the pattern.
 - **`sed -i` in a privileged script** writes a temporary file beside the target, which inherits that directory's permissions and any attacker's symlink. Run it unprivileged and write to a directory you control.
 
+## Testing and CI
+
+Keep test fixtures as small input/output pairs. Tcl has the `tcltest` package for named tests with setup, body, cleanup and expected-result checks. For AWK, run the same fixture through the exact implementation you support (for example GNU awk and the system `awk`) and compare output; GNU extensions can make a script fail under a POSIX awk. For sed, test both the intended GNU/BSD variants when portability is claimed: extended regular expressions, in-place editing and escape handling are common incompatibility points.
+
+A Tcl suite can use `package require tcltest`, define cases with `test`, and finish with `::tcltest::runAllTests`; invoke the suite entry file with `tclsh tests/all.tcl`. For shell-driven fixtures, preserve the exit code and compare stdout and stderr separately. CI should run syntax checks, deterministic fixtures, locale-sensitive cases, CRLF input, empty files, final lines without newline, and filenames with spaces. Never test a destructive `sed -i` command against the repository checkout; copy fixtures into a temporary directory first.
+
+Sources: [Tcl `tcltest` manual](https://www.tcl-lang.org/man/tcl/TclCmd/tcltest.html), [GNU awk manual: test suite](https://www.gnu.org/software/gawk/manual/gawk.html).
+
 ## Review checklist
 
 1. Every substitution used as an argument is quoted or deliberately `{*}`-expanded.

@@ -630,6 +630,23 @@ Two hardware facts worth knowing before blaming your code: TF32 is the default f
 - **Reduction and atomic races in security code.** A racy accumulation in a MAC or checksum produces a value that verifies sometimes. Fix: deterministic fixed-order reductions and a race-free test in CI (`racecheck`), because a passing run proves nothing about a race.
 - **Weak device isolation.** Containers that expose `/dev/nvidia*` without a device plugin, or a shared GPU with no MIG partitioning, let one workload read another's memory. Fix: proper device cgroups, MIG instances, and never share a device across trust boundaries.
 
+## Testing and CI
+
+Separate host-side tests from device-kernel tests. Host tests validate input validation, allocation sizes, launch dimensions and error propagation. Kernel tests should cover the smallest legal input, non-multiples of the block size, maximum supported dimensions, empty workloads where supported, aliasing assumptions and numerical tolerances. Use deterministic fixtures and compare against a simple CPU reference implementation; exact floating-point equality is usually the wrong assertion for parallel reductions.
+
+For CUDA, run the functional test executable under the toolkit's Compute Sanitizer as distinct CI steps:
+
+```bash
+compute-sanitizer --tool memcheck ./build/kernel-tests
+compute-sanitizer --tool racecheck ./build/kernel-tests
+compute-sanitizer --tool initcheck ./build/kernel-tests
+compute-sanitizer --tool synccheck ./build/kernel-tests
+```
+
+These tools cover different classes of device errors; a clean memcheck run does not imply race freedom or valid synchronization. If the project uses CMake/CTest, register the host and GPU test executables separately and run `ctest --test-dir build --output-on-failure` on a GPU-enabled runner. For OpenCL, test each supported vendor/runtime combination because compiler and device behavior can differ. Record GPU model, driver, toolkit/runtime version and target architecture with every CI result; skip GPU tests explicitly when the runner has no compatible device rather than silently reporting them as passed.
+
+Sources: [NVIDIA Compute Sanitizer](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/), [NVIDIA Compute Sanitizer overview](https://developer.nvidia.com/compute-sanitizer).
+
 ## Review checklist
 
 1. Every load and store in every kernel is guarded by a bounds check against the real `n`, and the guard is tested with an `n` that is not a multiple of the block size.

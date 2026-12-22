@@ -498,6 +498,20 @@ Linking a C library from `build.zig` is two lines on the module, and the cross-c
 
 Two boundary habits that pay for themselves. Keep a thin `c.zig` that is nothing but `@cImport` and re-exported types, so the translated names appear in exactly one file and a header upgrade touches one diff. And wrap every C call that returns an error code in a Zig function that returns a named error set — `extern "c" fn open(...) c_int` is not something to sprinkle through business logic, because a `-1` that nobody checked is the same bug in Zig as it was in C.
 
+## Testing and CI
+
+Use `test` declarations for behavior close to the implementation and `std.testing` assertions for values, errors, allocators and boundary conditions. A single source file can be tested directly with `zig test path/to/file.zig`; a project with dependencies and multiple modules should expose a build step that compiles and runs all test artifacts.
+
+For projects generated with the current build-system workflow, the usual project command is:
+
+```bash
+zig build test
+```
+
+Check the build graph: creating a test artifact is not enough; the run step must depend on it (for example through `addRunArtifact`) or CI may compile tests without executing them. Pin the Zig compiler version because the build API and standard library evolve. For cross-target tests, compile for the target and either run on matching hardware/emulation or explicitly skip execution when the host cannot run the binary; never count a skipped foreign-target test as an executed pass. Keep fuzzing separate from deterministic CI and record its seed and time budget when using it.
+
+Sources: [Zig build-system testing](https://ziglang.org/documentation/master/build.html), [Zig getting started](https://ziglang.org/intro/getting-started/).
+
 ## Review checklist
 
 1. Every allocation has a matching `defer deinit` with the same allocator, and every test uses `std.testing.allocator`.

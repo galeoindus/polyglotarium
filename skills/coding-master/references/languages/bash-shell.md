@@ -755,6 +755,23 @@ set -o vi                    # or -o emacs
 
 **Exit statuses are an API.** `0` success, non-zero failure, a distinct code per failure class a caller will branch on. A script that returns `1` for everything forces its caller to parse stderr.
 
+## Testing and CI
+
+Test shell scripts as processes, not by sourcing them into the test runner unless the script is explicitly a library. Give each test a temporary directory, controlled environment variables, fixed locale and known `PATH`; assert exit status, stdout, stderr, created files and cleanup after failure. Include paths with spaces, empty input, missing commands, unreadable files, interrupted pipelines and filenames beginning with `-`.
+
+Bats is a TAP-compliant test framework for Bash. A typical project command is:
+
+```bash
+bats test/
+shellcheck -x scripts/*.sh
+shfmt -d -i 2 scripts/
+for file in scripts/*.sh; do bash -n "$file"; done
+```
+
+Pin the shell dialect: `bash -n` does not prove POSIX `sh` portability, and a Bash test does not prove that a script works under `dash`. Run separate jobs for every shell the shebang or support policy promises. Keep ShellCheck suppressions local and explained; use formatter check mode in CI rather than rewriting files during a test job.
+
+Sources: [Bats documentation](https://bats-core.readthedocs.io/en/stable/), [ShellCheck](https://github.com/koalaman/shellcheck), [shfmt](https://github.com/mvdan/sh).
+
 ## Review checklist
 
 1. Does the file start with `#!/usr/bin/env bash` and `set -Eeuo pipefail`, and does it actually run under bash (no `dash`-only assumptions)?

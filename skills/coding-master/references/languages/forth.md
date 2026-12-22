@@ -617,6 +617,14 @@ The rule that keeps this sane: put every C-facing address in one `hw.fs`/`bindin
 - Comments: the stack effect on the definition line, a one-line purpose above it, `\` for everything else. There is no doc generator, so the source is the documentation and the stack comments are its index.
 - `main` last and explicit. A file that ends in a side-effecting word is a script — fine for a tool, wrong for a library someone will `require`.
 
+## Testing and CI
+
+The existing `ttester` section demonstrates stack-effect assertions. Extend that style into a deterministic test file that starts from a known dictionary and stack state, runs each word, and checks both the resulting data stack and any documented side effects. Include underflow, overflow, zero divisors, numeric boundary values, input parsing, and words that touch files or hardware. Test floating-point words with tolerances rather than exact equality.
+
+For Gforth projects, keep the test suite in ordinary source files and run it in a fresh interpreter process in CI, for example `gforth tests/all.fs -e bye`. This command is implementation-specific: embedded systems and other Forth systems may use a different startup file, test harness or exit convention. Preserve the test output and process exit code, and test the exact target interpreter/compiler version used for release. Cross-compile checks do not execute target-specific words; run hardware-facing tests on a board or a simulator appropriate to the target.
+
+Sources: [ttester usage and implementation](https://theforth.net/package/ttester/current-view/ttester.4th), [Gforth test-suite source and history](https://www.complang.tuwien.ac.at/cvsweb/cgi-bin/cvsweb/gforth/test/ttester.fs).
+
 ## Review checklist
 
 1. Every definition has a stack-effect comment, and the body matches it on every exit path.

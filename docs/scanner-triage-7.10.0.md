@@ -150,7 +150,7 @@ The dispositions are engineering judgments about the flagged source, not a claim
 - `3da2e37da0579d33` — **low / file_grown_too_large** — `build_site.py:1` — `accepted_maintainability_debt` — `#!/usr/bin/env python3`
 - `f706de653e668c16` — **med / open_without_encoding** — `build_site.py:1521` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
 - `1e496ab28a38f427` — **med / open_without_encoding** — `build_site.py:1536` — `false_positive_browser_cache_api` — `caches.open(CACHE).then(function (c) { c.put(req, copy); });`
-- `e6856d3052778a42` — **low / debug_output_left** — `build_site.py:1667` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
+- `83169c06b6f00ed3` — **low / debug_output_left** — `build_site.py:1666` — `intentional_build_output` — `print(f"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · "`
 - `e93324395efdffcf` — **low / debug_output_left** — `check.py:34` — `intentional_build_output` — `print(f"\n== {name} ==")`
 - `59171338a2c416b8` — **low / debug_output_left** — `check.py:37` — `intentional_build_output` — `print(out.rstrip()[:4000])`
 - `abcb46569cf741f6` — **low / debug_output_left** — `check.py:38` — `intentional_build_output` — `print(f"-- {name}: {'ok' if res.returncode == 0 else 'FAILED'}")`
