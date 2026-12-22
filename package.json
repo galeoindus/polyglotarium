@@ -1,8 +1,8 @@
 {
   "name": "coding-master",
   "private": true,
-  "version": "8.1.0",
-  "description": "Polyglotarium 8.1.0: redesigned responsive interface, searchable language references, 14 engineering playbooks, 91 Sutra rules and Coding Master 2.3.0.",
+  "version": "8.5.0",
+  "description": "Polyglotarium 8.5.0: responsive knowledge library, local Doom retrieval assistant, 60 language references, 14 engineering playbooks and 91 Sutra rules.",
   "scripts": {
     "build": "python3 tools/build_site.py",
     "test": "python3 -m unittest discover -s tests",

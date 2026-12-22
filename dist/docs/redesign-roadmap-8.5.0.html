@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesign and quality roadmap 8.5.0 · Polyglotarium</title>
+<meta name="description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:title" content="Redesign and quality roadmap 8.5.0 · Polyglotarium">
+<meta property="og:description" content="Polyglotarium — The coding knowledge library. Language references, playbooks, defect rules and tooling for people who write and fix software.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css?v=8.5.0">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#f7f7f5">
+</head>
+<body class="site-shell">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../" aria-label="Polyglotarium home">
+      <img src="../assets/mark.svg" alt="" width="26" height="26">
+      <span class="brand-name"><b>Polyglotarium</b><em>Engineering reference</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../languages/">Languages</a><a href="../frameworks/">Frameworks</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../tools/">Tools</a><a href="../doom/">Doom</a><a href="../docs/" class="on" aria-current="page">Docs</a></nav>
+    <div class="head-tools">
+      <button class="search-open search-head" type="button" aria-label="Search Polyglotarium" aria-haspopup="dialog" aria-expanded="false" aria-controls="searchPanel"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr-only">Toggle theme</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <nav class="crumbs"><a href="index.html">Docs</a> / <span>Redesign and quality roadmap 8.5.0</span></nav>
+  <h1>Redesign and quality roadmap 8.5.0</h1>
+</section>
+<section class="wrap block doc-body"><h1>Polyglotarium 8.5.0 — redesign and quality roadmap</h1>
+<h2 id="product-direction">Product direction</h2>
+<p>Polyglotarium is a self-contained engineering knowledge library. The website must make its own reference corpus easier to discover, understand and verify. The visual system should be editorial, restrained and recognizable: deep botanical green as the accent, warm neutral surfaces, strong typographic hierarchy, stable cards and purposeful micro-interactions. No floating numeric decorations, perpetual motion, external AI branding or remote AI dependency.</p>
+<h2 id="work-included-in-8-5-0">Work included in 8.5.0</h2>
+<ul><li>Establish one canonical release version (<code>VERSION</code> and <code>package.json</code>).</li><li>Correct the language index so it describes the real shared editorial approach without claiming every file has identical sections.</li><li>Add responsive layout overrides for Doom and agent workspaces, including narrow mobile widths.</li><li>Remove floated citation badges and use a normal vertical source-card layout.</li><li>Add visible keyboard focus and reduced-motion behavior to the refinement layer.</li><li>Keep Doom explicitly described as a local retrieval assistant, not a generative model.</li></ul>
+<h2 id="required-next-phases">Required next phases</h2>
+<h3 id="language-pack-evidence-audit">Language-pack evidence audit</h3>
+<p>Audit all 60 language files individually. For each pack, record its current stable release, official documentation URLs, installation and compiler/runtime commands, version-sensitive syntax, package-manager commands, security guidance, testing guidance and known limitations. Mark claims as verified, stale, uncertain or not applicable. Do not invent commands or silently replace a project-specific recommendation with generic advice. The current structural audit is not proof of factual correctness.</p>
+<h3 id="doom-retrieval-quality">Doom retrieval quality</h3>
+<p>Improve query understanding using local-only normalization, phrase and identifier handling, language/error detection, field-weighted ranking, result diversity and answer templates grounded in retrieved passages. Every factual statement must be traceable to one or more local passages. If evidence is absent or contradictory, say so. Never label retrieval templates as model-generated reasoning.</p>
+<h3 id="full-ux-and-accessibility-validation">Full UX and accessibility validation</h3>
+<p>Test at 320, 360, 390, 768, 1024 and 1440 CSS-pixel widths. Check keyboard-only navigation, focus visibility, contrast, zoom/reflow, screen-reader labels, reduced motion, source-panel behavior and empty/error states. Capture screenshots on real browsers before visual sign-off.</p>
+<h3 id="performance-and-deployment">Performance and deployment</h3>
+<p>Measure Core Web Vitals on the deployed site, validate all generated links and assets, check cache headers and static index size, and compare built output with source. A local build does not deploy itself; publish only through the project’s authorized deployment workflow.</p>
+<h2 id="architecture-boundaries">Architecture boundaries</h2>
+<ul><li>No external AI API, hosted model endpoint or Indigo integration.</li><li>The browser-side Doom experience may use the site’s own static corpus and local JavaScript search.</li><li>A genuinely generative offline assistant would require bundled model weights and a compatible inference runtime; that is a separate product and hosting decision, not something lexical search can simulate honestly.</li><li>External official documentation may be used by maintainers to verify authored content, but end-user search and answering remain grounded in the local library.</li></ul></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div><a class="foot-brand" href="../">Polyglotarium <span>v8.5.0</span></a><p>The coding knowledge library. Built for careful, verifiable engineering work.</p></div>
+    <p class="foot-links"><a href="../languages/">Languages</a><a href="../playbooks/">Playbooks</a><a href="../sutra/">Sutra</a><a href="../agent/">Agent</a><a href="../docs/">Docs</a><a href="https://github.com/galeoindus/polyglotarium">Source</a></p>
+  </div>
+</footer>
+<div class="palette" id="searchPanel" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="paletteTitle" aria-describedby="paletteDescription">
+    <div class="palette-top"><div><p class="section-kicker">LOCAL REFERENCE SEARCH</p><h2 id="paletteTitle">Find something specific.</h2></div><button class="palette-close search-close" type="button" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="searchInput">Search all references and tools</label>
+    <div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" aria-label="Search references, playbooks and tools" aria-controls="searchResults" aria-autocomplete="list" placeholder="Try ownership, credential leakage, EADDRINUSE…" autocomplete="off" spellcheck="false"></div>
+    <p class="palette-description" id="paletteDescription">Searches document text in your browser. Use lang:, pb:, rule:, tool: or doc: to narrow results.</p>
+    <ul id="searchResults" class="palette-results" role="listbox" aria-live="polite"></ul>
+    <div class="palette-hint"><span>↑↓ Navigate</span><span>↵ Open result</span><span>Esc Close</span></div>
+  </div>
+</div>
+<script src="../assets/app.js?v=8.5.0" defer></script>
+</body>
+</html>

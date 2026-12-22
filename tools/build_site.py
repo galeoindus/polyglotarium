@@ -1596,6 +1596,7 @@ def main() -> None:
     write("docs/repository.html", page_doc("The repository", read_text(os.path.join(ROOT, "README.md"))))
     write("docs/contributing.html", page_doc("Contributing", read_text(os.path.join(ROOT, "CONTRIBUTING.md"))))
     write("docs/roadmap.html", page_doc("Roadmap", read_text(os.path.join(ROOT, "docs", "roadmap.md"))))
+    write("docs/redesign-roadmap-8.5.0.html", page_doc("Redesign and quality roadmap 8.5.0", read_text(os.path.join(ROOT, "docs", "redesign-roadmap-8.5.0.md"))))
     write("docs/trust-model.html", page_doc("Runtime trust model", read_text(os.path.join(ROOT, "docs", "trust-model.md"))))
     write("docs/security-audit.html", page_doc("Security review record", read_text(os.path.join(ROOT, "docs", "security-audit.md"))))
     write("docs/independent-design-notes.html", page_doc("Independent design notes", read_text(os.path.join(ROOT, "docs", "independent-design-notes.md"))))
@@ -1653,7 +1654,7 @@ def main() -> None:
     urls += [f"/languages/{l['key']}.html" for l in langs]
     urls += [f"/playbooks/{p['key']}.html" for p in playbooks]
     urls += ["/sutra/diffs.html", "/playground/", "/agent/", "/docs/skill.html", "/docs/readme.html", "/docs/manifest.html", "/docs/install.html",
-             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html",
+             "/docs/repository.html", "/docs/contributing.html", "/docs/roadmap.html", "/docs/redesign-roadmap-8.5.0.html",
              "/docs/trust-model.html", "/docs/security-audit.html", "/docs/independent-design-notes.html",
              "/docs/review-7.10.0.html", "/docs/ui-reconstruction-8.1.0.html",
              "/docs/scanner-triage-7.10.0.html", "/docs/seven-language-claim-audit-7.10.0.html",

@@ -7,7 +7,7 @@
   ".github",
   "skills/coding-master/scripts"
  ],
- "review_method": "Regenerated after the 8.1.0 interface, service-worker cache-version and document-index reconstruction. Every current scanner context received an explicit disposition through the repository triage rules. Line-sensitive fingerprints were refreshed for changed build and browser sources. Intentional browser JavaScript declarations, Cache Storage API matches and build CLI output retain documented contextual dispositions; no finding is left for manual triage under the current rule set.",
+ "review_method": "Refreshed line-sensitive fingerprints after the 8.5.0 build pipeline and responsive site updates. Each finding receives the repository-defined contextual disposition; no new untriaged context is accepted.",
  "summary": {
   "total": 354,
   "severity": {
@@ -1500,12 +1500,12 @@
    "rationale": "The reported lines are Cache Storage API calls embedded in a generated service-worker JavaScript string. They do not open a Python text file and have no text encoding parameter."
   },
   {
-   "id": "83169c06b6f00ed3",
+   "id": "e6856d3052778a42",
    "root": "tools",
    "rule": "debug_output_left",
    "severity": "low",
    "file": "build_site.py",
-   "line": 1666,
+   "line": 1667,
    "snippet": "print(f\"built {pages} files · {len(langs)} languages · {len(playbooks)} playbooks · {sutra['total']} sutra rules · \"",
    "disposition": "intentional_build_output",
    "rationale": "Build/check command progress and result output used by maintainers and CI. It is deliberately emitted by the command-line interface; no application request path writes this output."

@@ -867,3 +867,95 @@ body{
   .fw-grid{grid-template-columns:1fr}
   .doom-intro{margin-top:var(--s4)}
 }
+
+
+/* Polyglotarium 8.5.0 — responsive refinement layer
+   Stable layouts, content-first breakpoints, quiet motion, no floating ornaments. */
+:root{
+  --accent:#315c50;
+  --accent-ink:#24483e;
+  --accent-soft:#eaf1ed;
+  --shell:1280px;
+}
+:root[data-theme="dark"]{
+  --accent:#8db8a7;
+  --accent-ink:#a9cdbd;
+  --accent-soft:#1c3029;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --accent:#8db8a7;--accent-ink:#a9cdbd;--accent-soft:#1c3029;
+  }
+}
+html{scroll-behavior:smooth}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 72%,white);
+  outline-offset:3px;
+}
+button,a,.lang-card,.feature-card,.doc-card,.source-row,.ask-chip{
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.lang-card:hover,.feature-card:hover,.doc-card:hover{transform:translateY(-2px)}
+.app,.app.doom{
+  width:100%;max-width:100%;min-width:0;
+  grid-template-columns:minmax(210px,250px) minmax(0,1fr) minmax(260px,320px);
+}
+.app-rail,.app-head,.thread,.sources,.composer,.thread-inner,.app-title{min-width:0}
+.thread{overscroll-behavior:contain}
+.thread-inner{width:100%}
+.source-row .cite{float:none;position:static;margin:0 0 var(--s2)}
+.source-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.source-row .cite{order:-1}
+.doom-mark{background:var(--ink);color:var(--bg)}
+.doom-intro h2{letter-spacing:-.025em}
+.doom-hit{overflow-wrap:anywhere}
+.doom-hit pre,.answer pre{max-width:100%;white-space:pre;tab-size:2}
+.composer-box textarea{min-width:0;width:100%}
+.app-head-actions{flex-wrap:wrap;align-items:center}
+@media (max-width:1100px){
+  .app,.app.doom{
+    grid-template-columns:220px minmax(0,1fr);
+    grid-template-areas:"rail head" "rail thread" "rail composer";
+  }
+  .app .sources{display:none}
+}
+@media (max-width:850px){
+  .app,.app.doom{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(45vh,1fr) auto;
+    grid-template-areas:"head" "thread" "composer";
+    min-height:calc(100svh - 56px);
+  }
+  .app .app-rail{display:none}
+  .app .sources{display:none}
+  .app-head{padding:var(--s3) var(--s4)}
+  .thread{padding:var(--s4) var(--s3) var(--s5);min-width:0}
+  .composer{padding:var(--s3)}
+  .app-head-actions{width:100%;justify-content:flex-start}
+  .app-title{align-items:flex-start}
+  .app-title p{max-width:62ch}
+}
+@media (max-width:560px){
+  .app,.app.doom{min-height:calc(100svh - 52px)}
+  .app-head h1{font-size:1.2rem}
+  .app-head p{font-size:12px;line-height:1.45}
+  .app-head-actions button{min-height:38px}
+  .doom-intro{margin:var(--s4) auto}
+  .doom-intro h2{font-size:1.35rem}
+  .ask-chips{justify-content:flex-start}
+  .ask-chip{max-width:100%;text-align:left;white-space:normal}
+  .turn-user p{max-width:94%;overflow-wrap:anywhere}
+  .doom-hit{padding:var(--s3)}
+  .composer-note{text-align:left;line-height:1.45}
+}
+@media (max-width:360px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .app-head{padding-left:12px;padding-right:12px}
+  .app-head-actions{gap:6px}
+  .app-head-actions button{padding:6px 8px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
