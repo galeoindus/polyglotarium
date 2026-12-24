@@ -1,3 +1,0 @@
-* text=auto eol=lf
-*.md text linguist-detectable=true
-*.md diff=markdown
