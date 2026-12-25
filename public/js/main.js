@@ -6,6 +6,7 @@ import { initHeader, showView } from './components/Header.js';
 import { renderLanguageCards, openPackDialog } from './components/LanguageCard.js';
 import { renderRuleCards } from './components/RuleInspector.js';
 import { analyzeSnippet } from './engine.js';
+import { renderMarkdown } from './markdown.js';
 import { initTheme, getTheme, toggleTheme } from './theme.js';
 
 initHeader();
@@ -492,9 +493,14 @@ function addMessage(role, text, sources = []) {
   bubble.className = 'message-bubble';
   const title = document.createElement('b');
   title.textContent = role === 'assistant' ? 'MasterCode Owl' : 'You';
-  const para = document.createElement('p');
-  para.textContent = text;
-  bubble.append(title, para);
+  const body = document.createElement('div');
+  body.className = 'message-text';
+  if (role === 'assistant') {
+    body.innerHTML = renderMarkdown(text);
+  } else {
+    body.textContent = text;
+  }
+  bubble.append(title, body);
   const list = Array.isArray(sources) ? sources.map((x) => (typeof x === 'string' ? { id: x, title: x } : x)) : [];
   if (list.length) {
     const src = document.createElement('div');

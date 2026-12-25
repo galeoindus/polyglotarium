@@ -54,7 +54,7 @@
       <section class="view active" id="view-dashboard">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> MULTILINGUAL CODE INTELLIGENCE</div>
+            <div class="eyebrow">MULTILINGUAL CODE INTELLIGENCE</div>
             <h1>Build better.<br><span>Ship with confidence.</span></h1>
             <p>One workspace for code review, defect discovery, language knowledge, architecture guidance and practical learning - powered by explainable analysis and document-grounded AI.</p>
             <div class="hero-actions"><button class="primary-btn" data-go="code-lab">Open Code Lab <span>↗</span></button><button class="secondary-btn" data-go="owl-chat">Ask Owl AI <span>✧</span></button></div>
@@ -101,21 +101,21 @@
 
       <section class="view" id="view-language-packs">
         <div class="page-intro"><div><div class="eyebrow">ECOSYSTEM KNOWLEDGE</div><h1>Language packs</h1><p>A versioned registry of language profiles, static analyzers, defect families and learning references.</p></div><div class="mini-badge">60 STARTER PROFILES <span>EXTENSIBLE JSON</span></div></div>
-        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="language-search" aria-label="Search language profiles" placeholder="Search languages, tooling or defects..."></div><select id="family-filter" aria-label="Filter by ecosystem"><option value="all">All ecosystems</option></select><span class="result-count" id="language-count">Loading profiles...</span></div>
+        <div class="catalog-toolbar"><div class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="language-search" aria-label="Search language profiles" placeholder="Search languages, tooling or defects..."></div><select id="family-filter" aria-label="Filter by ecosystem"><option value="all">All ecosystems</option></select><span class="result-count" id="language-count">Loading profiles...</span></div>
         <div class="language-grid" id="language-grid"><div class="loading-state">Loading language packs...</div></div>
         <div class="notice-row"><span class="notice-icon">↗</span><p>Each pack is a starting profile. Add official specifications, framework-specific rules, version compatibility and tested fixtures before describing any pack as comprehensive.</p></div>
       </section>
 
       <section class="view" id="view-defect-library">
         <div class="page-intro"><div><div class="eyebrow">DEFECT TAXONOMY / SUTRA</div><h1>Defect library</h1><p>Browse documented defect patterns, their risk, remediation and the tool best suited to detect them. Only rules marked as active are executed by the current snippet engine.</p></div><div class="mini-badge">94 RULE ENTRIES <span>18 ACTIVE</span></div></div>
-        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="defect-search" aria-label="Search defect rules" placeholder="Search rule, defect, language or remediation..."></div><select id="defect-language" aria-label="Filter by language"><option value="all">All languages</option></select><select id="defect-severity" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span class="result-count" id="defect-count">Loading rules...</span></div>
+        <div class="catalog-toolbar"><div class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="defect-search" aria-label="Search defect rules" placeholder="Search rule, defect, language or remediation..."></div><select id="defect-language" aria-label="Filter by language"><option value="all">All languages</option></select><select id="defect-severity" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span class="result-count" id="defect-count">Loading rules...</span></div>
         <div class="defect-grid" id="defect-grid"><div class="loading-state">Loading defect rules...</div></div>
         <div class="notice-row"><span class="notice-icon">i</span><p>Reference-only entries are educational rules, not executable findings. A future language adapter must add parser/tool integration, positive and negative fixtures, version support and false-positive evaluation before a rule is marked active.</p></div>
       </section>
 
       <section class="view" id="view-knowledge">
         <div class="page-intro"><div><div class="eyebrow">DOCUMENTATION CORPUS</div><h1>Knowledge library</h1><p>Platform-owned technical notes. Owl AI retrieves relevant passages and cites their document IDs.</p></div><div class="mini-badge">LOCAL KNOWLEDGE <span>RAG READY</span></div></div>
-        <div class="knowledge-search"><div class="search-box"><span>⌕</span><input id="knowledge-search" aria-label="Search knowledge documents" placeholder="Search secure coding, Rust, architecture, testing..."></div></div>
+        <div class="knowledge-search"><div class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="knowledge-search" aria-label="Search knowledge documents" placeholder="Search secure coding, Rust, architecture, testing..."></div></div>
         <p class="muted" id="knowledge-count" aria-live="polite"></p>
         <div class="knowledge-grid" id="knowledge-grid"></div>
       </section>
