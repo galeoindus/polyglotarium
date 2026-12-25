@@ -523,7 +523,6 @@ async def run_analyzers(root: Path, rules_path: Path) -> tuple[list[dict[str, An
     gitleaks_report = root.parent / "gitleaks-report.json"
     await run_json_tool("Gitleaks secrets", "gitleaks", ["dir", "--report-format", "json", "--report-path", "{report}", "--redact", str(root)], parse_gitleaks, True, report_path=gitleaks_report)
 
-    osv_report = root.parent / "osv-report.json"
     await run_json_tool("OSV dependency scan", "osv-scanner", ["scan", "source", "-r", "--format", "json", str(root)], parse_osv, has_manifests, timeout=SCAN_TIMEOUT, report_path=None)
 
     await run_json_tool("Checkov IaC", "checkov", ["-d", str(root), "-o", "json"], parse_checkov, has_iac)
@@ -746,7 +745,10 @@ async def scan_repository(job_id: str, body: ScanRequest) -> dict[str, Any]:
             elif agg["successes"]:
                 agg["status"] = "completed"
             agg["detail"] = f"{agg['detail']} Runs: {agg['runs']}; successful: {agg['successes']}; failed/timed out: {agg['failures']}."[:600]
-            agg.pop("runs", None); agg.pop("failures", None); agg.pop("successes", None); agg.pop("timed_out", None)
+            agg.pop("runs", None)
+            agg.pop("failures", None)
+            agg.pop("successes", None)
+            agg.pop("timed_out", None)
             tools.append(agg)
         # The temporary clone is intentionally removed after the report is persisted.
         update_job(job_id, "running", "finalizing-report", 94)
@@ -832,7 +834,7 @@ def health():
 @app.post("/scan", status_code=202)
 async def scan(body: ScanRequest, authorization: Optional[str] = Header(default=None)):
     auth(authorization)
-    clone_url = validate_repo_url(body.repo_url)
+    validate_repo_url(body.repo_url)
     job_id = str(uuid.uuid4())
     now = utc_now()
     with db_connect() as con:

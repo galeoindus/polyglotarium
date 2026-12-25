@@ -114,7 +114,7 @@ fn add_rule(out: &mut Vec<Finding>, code: &str, pattern: &str, rule: &str, sever
 fn analyze_code(code: &str, language: &str) -> Vec<Finding> {
     let lang = normalize_language(language);
     let mut out = Vec::new();
-    add_rule(&mut out,code,r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][^'\"]{8,}['\"]","MC.SECRET.001","critical","Possible hard-coded secret","A credential-like value may be embedded in source code.","Move it to a secret manager, rotate exposed credentials, and inspect repository history.");
+    add_rule(&mut out,code,r#"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['"][^'"]{8,}['"]"#,"MC.SECRET.001","critical","Possible hard-coded secret","A credential-like value may be embedded in source code.","Move it to a secret manager, rotate exposed credentials, and inspect repository history.");
     add_rule(&mut out,code,r"\bTODO\b|\bFIXME\b|\bXXX\b","MC.MAINT.001","low","Unresolved maintenance marker","A TODO/FIXME marker is present.","Track it as work or remove it after completion.");
     match lang.as_str() {
         "javascript" | "typescript" => {
@@ -138,7 +138,7 @@ fn analyze_code(code: &str, language: &str) -> Vec<Finding> {
             add_rule(&mut out,code,r"(?i)(SELECT|UPDATE|DELETE|INSERT)[^;]*\+\s*\w+","SQL.SEC.001","high","Possible SQL string concatenation","String concatenation may permit SQL injection.","Use prepared statements and bound parameters.");
             add_rule(&mut out,code,r"(?i)SELECT\s+\*","SQL.PERF.001","low","SELECT * query","Selecting all columns can increase coupling and transfer.","Select only the columns required.");
         }
-        "html" => add_rule(&mut out,code,r"(?i)on(error|load|click)\s*=\s*['\"]","HTML.SEC.001","medium","Inline event handler","Inline handlers complicate CSP and can add injection surfaces.","Use addEventListener and a strict Content-Security-Policy."),
+        "html" => add_rule(&mut out,code,r#"(?i)on(error|load|click)\s*=\s*['"]"#,"HTML.SEC.001","medium","Inline event handler","Inline handlers complicate CSP and can add injection surfaces.","Use addEventListener and a strict Content-Security-Policy."),
         "css" => add_rule(&mut out,code,r"!important","CSS.MAINT.001","low","CSS !important override","Frequent !important declarations make the cascade hard to reason about.","Prefer component-scoped selectors and design tokens."),
         "go" => add_rule(&mut out,code,r"if\s+err\s*!=\s*nil\s*\{\s*\}","GO.REL.001","medium","Error ignored","An empty error branch silently discards failure.","Return, wrap, or intentionally record the error."),
         _ => {}

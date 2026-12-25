@@ -22,7 +22,7 @@ RUN set -eux; \
              action_sha="8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8" ;; \
       arm64) gl_arch="linux_arm64"; trivy_arch="Linux-ARM64"; osv_arch="arm64"; action_arch="arm64"; \
              gl_sha="e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080"; \
-             trivy_sha="fd74c0251b136a68532f1cdbE38c3a52c2da1b4f11b0b81f643babfbc36ca595"; \
+             trivy_sha="fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595"; \
              action_sha="325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6" ;; \
       *) echo "Unsupported TARGETARCH: $arch" >&2; exit 1 ;; \
     esac; \

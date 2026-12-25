@@ -6,8 +6,16 @@ import subprocess
 import tempfile
 
 import pytest
-from fastapi.testclient import TestClient
-import main
+
+# The runner stores job state under /data in its container; tests use a
+# throwaway directory so the suite also runs on machines without /data.
+os.environ.setdefault(
+    "STATE_DB",
+    str(pathlib.Path(tempfile.mkdtemp(prefix="owl-runner-test-")) / "state.sqlite3"),
+)
+
+from fastapi.testclient import TestClient  # noqa: E402
+import main  # noqa: E402
 
 
 def test_health_reports_scanner_capabilities():

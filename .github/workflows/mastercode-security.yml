@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check 'semgrep==1.129.0'
+      - run: python -m pip install --disable-pip-version-check 'semgrep==1.190.0'
       - name: Run SAST rules
         run: semgrep scan --config auto --sarif --output semgrep.sarif --metrics=off .
         continue-on-error: true
@@ -67,7 +67,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -166,7 +166,7 @@ jobs:
           load: true
           tags: mastercode-owl-runner:ci
       - name: Scan built image with Trivy
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: mastercode-owl-runner:ci

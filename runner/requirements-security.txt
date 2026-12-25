@@ -1,5 +1,5 @@
 # Python native analyzers used by the isolated runner.
-semgrep==1.129.0
+semgrep==1.190.0
 bandit==1.8.3
 ruff==0.11.8
 zizmor==1.33.1
