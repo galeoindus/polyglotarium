@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 ARG TARGETARCH
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
-    PATH="/opt/checkov-venv/bin:/usr/local/bin:/usr/bin:/bin" \
+    PATH="/opt/checkov-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
     STATE_DB=/data/mastercode_owl.sqlite3 \
     MAX_SOURCE_BYTES=21474836480 MAX_SHARD_BYTES=536870912 MAX_SHARD_FILES=10000 \
     MAX_TREE_ENTRIES=500000 MAX_TREE_OUTPUT_BYTES=134217728 MAX_FILE_BYTES=52428800 MAX_REPORT_BYTES=134217728 \

@@ -63,7 +63,7 @@ async fn main(mut req: Request, env: Env, _ctx: Context) -> Result<Response> {
     if method == Method::Options {
         return cors(Response::empty()?.with_status(204));
     }
-    let response = match (method, path.as_str()) {
+    let response = match (method.clone(), path.as_str()) {
         (Method::Get, "/api/health") => Response::from_json(&json!({
             "ok": true, "service": "mastercode-owl-worker", "version": env!("CARGO_PKG_VERSION"),
             "features": ["snippet-analysis", "document-chat", "language-catalog", "repository-runner-proxy"]
@@ -503,7 +503,7 @@ fn default_scan_profile() -> String {
 }
 
 fn runner_headers(env: &Env) -> Result<Headers> {
-    let mut headers = Headers::new();
+    let headers = Headers::new();
     headers.set("Content-Type", "application/json")?;
     if let Ok(secret) = env.secret("ANALYSIS_RUNNER_TOKEN") {
         headers.set("Authorization", &format!("Bearer {}", secret.to_string()))?;
