@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "product": "MasterCode Owl",
+  "version": "0.4.0",
+  "finding_policy": {
+    "initial_status": "needs-review",
+    "fingerprint": "sha256(rule_id|path|line|normalized_title)",
+    "allowed_triage": [
+      "needs-review",
+      "false-positive",
+      "accepted-risk",
+      "confirmed"
+    ],
+    "triage_requires_rationale_chars": 20,
+    "triage_never_deletes_findings": true,
+    "secret_values_in_reports": false
+  },
+  "large_repository": {
+    "clone": "git partial clone with --filter=blob:none --depth=1 --no-checkout",
+    "shard_bytes_default": 536870912,
+    "profiles": {
+      "quick": 262144000,
+      "standard": 2147483648,
+      "deep": 21474836480
+    },
+    "max_single_file_bytes_default": 52428800,
+    "history_scan": false,
+    "target_repository_code_execution": false
+  },
+  "analyzers": [
+    {
+      "id": "codeql",
+      "layer": "semantic-sast",
+      "execution": "github-actions",
+      "coverage": "supported-language-groups",
+      "required": false
+    },
+    {
+      "id": "semgrep",
+      "layer": "pattern-sast",
+      "execution": "runner-image-and-github-actions",
+      "required": true
+    },
+    {
+      "id": "gitleaks",
+      "layer": "secrets",
+      "execution": "runner-image-and-github-actions",
+      "required": true,
+      "report_secrets_redacted": true
+    },
+    {
+      "id": "trivy",
+      "layer": "vulnerability-misconfiguration-secrets-licenses",
+      "execution": "runner-image-and-github-actions",
+      "required": true
+    },
+    {
+      "id": "osv-scanner",
+      "layer": "dependency-vulnerabilities",
+      "execution": "runner-image-and-github-actions",
+      "required": true
+    },
+    {
+      "id": "checkov",
+      "layer": "infrastructure-as-code",
+      "execution": "runner-image",
+      "required": true
+    },
+    {
+      "id": "bandit",
+      "layer": "python-sast",
+      "execution": "runner-image",
+      "required": true
+    },
+    {
+      "id": "ruff",
+      "layer": "python-lint",
+      "execution": "runner-image",
+      "required": true
+    },
+    {
+      "id": "shellcheck",
+      "layer": "shell-lint",
+      "execution": "runner-image",
+      "required": true
+    },
+    {
+      "id": "zizmor",
+      "layer": "github-actions-security",
+      "execution": "runner-image-and-github-actions",
+      "required": true
+    },
+    {
+      "id": "actionlint",
+      "layer": "github-actions-lint",
+      "execution": "runner-image-and-github-actions",
+      "required": true
+    },
+    {
+      "id": "rust-toolchain",
+      "layer": "format-lint-test-wasm-build",
+      "execution": "github-actions",
+      "required": true
+    },
+    {
+      "id": "trivy-runner-image",
+      "layer": "container-image-vulnerability-misconfiguration-secret-license",
+      "execution": "github-actions",
+      "required": true
+    },
+    {
+      "id": "cargo-audit",
+      "layer": "rust-dependency-advisories",
+      "execution": "github-actions",
+      "required": true
+    },
+    {
+      "id": "dependency-review",
+      "layer": "pull-request-dependency-diff",
+      "execution": "github-actions",
+      "required": false
+    }
+  ],
+  "status_vocabulary": [
+    "completed",
+    "partial",
+    "skipped",
+    "not-installed",
+    "not-configured",
+    "error",
+    "timed-out"
+  ]
+}

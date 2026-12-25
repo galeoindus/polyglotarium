@@ -1,0 +1,31 @@
+rules:
+  - id: mastercode.javascript-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Avoid eval() on dynamic data. Use explicit parsing or a constrained dispatcher.
+    pattern: eval(...)
+  - id: mastercode.javascript-innerhtml
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: innerHTML assignment can create DOM XSS when the value is untrusted. Prefer textContent or an audited sanitizer.
+    pattern: $EL.innerHTML = $VALUE
+  - id: mastercode.python-pickle
+    languages: [python]
+    severity: ERROR
+    message: pickle deserialization must not receive untrusted data.
+    pattern: pickle.loads(...)
+  - id: mastercode.python-shell-true
+    languages: [python]
+    severity: ERROR
+    message: shell=True can create command-injection risk. Prefer an argument array and shell=False.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: mastercode.rust-unwrap
+    languages: [rust]
+    severity: WARNING
+    message: Review unwrap() on a fallible path. Propagate or handle the error where appropriate.
+    pattern: $VALUE.unwrap()
+  - id: mastercode.generic-hardcoded-secret
+    languages: [generic]
+    severity: ERROR
+    message: Possible hard-coded credential. Use a secret manager and rotate if committed.
+    pattern-regex: (?i)(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{8,}["']

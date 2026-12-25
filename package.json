@@ -1,0 +1,17 @@
+{
+  "name": "mastercode-owl",
+  "private": true,
+  "version": "0.4.0",
+  "description": "AI-assisted multilingual code intelligence and learning platform",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:worker": "worker-build --release",
+    "check:frontend": "node --check public/app.js",
+    "check:runner": "cd runner && pytest -q",
+    "check:all": "npm run check:frontend && npm run check:runner"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

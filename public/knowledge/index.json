@@ -1,0 +1,185 @@
+{
+  "version": "0.4.0",
+  "description": "MasterCode Owl starter knowledge corpus: 14 reviewed educational modules.",
+  "documents": [
+    {
+      "id": "secure-code-basics",
+      "title": "Secure Code Review: Baseline Checklist",
+      "category": "Security",
+      "tags": [
+        "security",
+        "review",
+        "injection",
+        "auth",
+        "secrets"
+      ],
+      "text": "Review input validation at trust boundaries, authorization at every object and function boundary, output encoding for the target context, and parameterized database access. Keep secrets outside source control in a secret manager; rotate a credential if it was committed because deleting the latest line does not remove it from Git history. Apply least privilege to service identities and database roles. Validate file uploads by content, size, extension and storage policy. Configure secure cookies, CSRF protection where applicable, strict transport security and a restrictive Content Security Policy. Log security-relevant events with request identifiers, but redact tokens, passwords, personal data and session identifiers. Scan dependencies and container images, pin critical build inputs, and review transitive dependency changes. A static scanner finding is a lead to verify, not proof of exploitability; a clean scan is not proof of safety. Record evidence, affected data flow, severity rationale, and a concrete remediation test for each issue."
+    },
+    {
+      "id": "rust-safety",
+      "title": "Rust Engineering: Ownership, Errors and Unsafe Boundaries",
+      "category": "Rust",
+      "tags": [
+        "rust",
+        "ownership",
+        "borrowing",
+        "unsafe",
+        "error handling"
+      ],
+      "text": "Rust ownership gives each value a clear owner and uses borrowing to permit temporary access without arbitrary shared mutation. Prefer references over cloning when ownership can remain local, but do not optimize prematurely: clone can be the clearest correct choice for small data. Use Result for recoverable failures and propagate with the question-mark operator. Use Option for values that can legitimately be absent. Avoid unwrap on input, I/O, network, parsing and other fallible paths; expect is acceptable when it documents a true invariant and gives context. Unsafe code must be small, documented with a safety invariant, and reviewed at every call site. Prefer safe abstractions that encapsulate raw pointers. Use clippy and rustfmt, keep dependencies updated, and test boundary conditions. For async code, consider cancellation, task ownership and non-Send values. A compiler success does not prove business logic or security correctness."
+    },
+    {
+      "id": "javascript-web-security",
+      "title": "JavaScript and TypeScript: Browser Security Patterns",
+      "category": "Web",
+      "tags": [
+        "javascript",
+        "typescript",
+        "xss",
+        "dom",
+        "browser"
+      ],
+      "text": "Treat browser input, URL parameters, postMessage payloads, API responses and third-party content as untrusted. Prefer textContent for plain text. Assigning untrusted strings to innerHTML can create cross-site scripting; if HTML is required, use a maintained sanitizer with a strict allow-list and a clear policy. Avoid eval, Function constructors and string-based timers. Validate message origins and schemas for postMessage. Use Content Security Policy as defense in depth, not as a substitute for safe DOM operations. Use secure, HttpOnly and SameSite cookies for appropriate session designs, and avoid storing long-lived credentials in localStorage. In TypeScript, avoid broad any and unsafe casts at trust boundaries; validate runtime data because types disappear at runtime. Handle rejected promises, abort stale requests where appropriate, and clean up event listeners."
+    },
+    {
+      "id": "python-reliability",
+      "title": "Python Reliability: Exceptions, Types and Dependencies",
+      "category": "Python",
+      "tags": [
+        "python",
+        "ruff",
+        "mypy",
+        "exceptions",
+        "dependencies"
+      ],
+      "text": "Catch the narrowest expected exception and preserve context. Bare except can hide KeyboardInterrupt, SystemExit and unrelated programming errors. Do not use pickle to deserialize data from untrusted sources because pickle can execute code. For subprocess calls, prefer an argument list and shell=False; validate command arguments and constrain executable paths. Type annotations improve maintainability but do not validate untrusted data at runtime. Validate API and file input at boundaries. Use a linter such as Ruff, a type checker such as mypy or pyright, pytest for behavior, and dependency auditing for supply-chain risks. Keep virtual environments reproducible with a lock file or pinned requirements and review dependency updates. Avoid logging secrets and personally identifiable data."
+    },
+    {
+      "id": "sql-data-safety",
+      "title": "SQL: Injection, Transactions and Query Performance",
+      "category": "Data",
+      "tags": [
+        "sql",
+        "database",
+        "injection",
+        "transactions",
+        "index"
+      ],
+      "text": "Never build SQL commands by concatenating untrusted input. Use prepared statements or parameterized query APIs so data remains data rather than executable SQL syntax. Validate sort fields and identifiers against allow-lists because many database APIs do not support bind parameters for identifiers. Apply least privilege to database accounts and avoid using owner or administrator roles for application traffic. Use transactions to keep related updates atomic, choose isolation levels deliberately, and understand locking and retry behavior. Index columns used by selective filters, joins and ordering, but account for write overhead and storage. Inspect query plans with EXPLAIN or the database equivalent. Avoid SELECT star in stable application interfaces when only a few columns are needed. Migrations need rollback strategy, backward compatibility during rolling deploys, and backups for destructive changes."
+    },
+    {
+      "id": "testing-pyramid",
+      "title": "Testing Strategy: Unit, Integration, Contract and End-to-End",
+      "category": "Testing",
+      "tags": [
+        "testing",
+        "unit",
+        "integration",
+        "contract",
+        "e2e"
+      ],
+      "text": "Use unit tests for small deterministic behavior, integration tests for boundaries between real components, contract tests for API compatibility, and a limited number of end-to-end tests for critical user journeys. Test expected behavior and failure behavior: malformed input, timeouts, retries, permission denials, duplicate submissions and partial failure. Use fixtures that resemble realistic data without embedding production secrets. Avoid tests that only assert implementation details. Keep tests deterministic by controlling clocks, randomness, network dependencies and concurrency where feasible. Add regression tests for confirmed defects. Measure coverage as a signal, not as a quality score: high line coverage can still miss important states. Run formatters, linters, type checks, tests and security scans in CI."
+    },
+    {
+      "id": "architecture-clean-boundaries",
+      "title": "Software Architecture: Boundaries, Ports and Adapters",
+      "category": "Architecture",
+      "tags": [
+        "architecture",
+        "modularity",
+        "api",
+        "domain",
+        "testing"
+      ],
+      "text": "Organize a system around stable business capabilities and explicit boundaries rather than only technical file types. Keep domain rules independent from HTTP, databases, queues and vendor SDKs. Use ports or interfaces for external dependencies and adapters for concrete providers. Define request and response contracts, validate them at the boundary, and keep internal domain types distinct from transport schemas. Make error categories explicit: validation, authorization, not found, conflict, dependency failure and internal failure. Add timeouts, bounded retries with jitter, idempotency for retried writes and correlation identifiers. Avoid a distributed system until a modular monolith no longer fits operational needs. Architecture decisions should record constraints, options, trade-offs and consequences rather than treating a pattern as universally correct."
+    },
+    {
+      "id": "cloudflare-rust-deploy",
+      "title": "Deploying Rust Services on Cloudflare Workers",
+      "category": "Cloud",
+      "tags": [
+        "cloudflare",
+        "rust",
+        "wasm",
+        "workers",
+        "wrangler"
+      ],
+      "text": "Cloudflare Workers supports Rust through the workers-rs crate by compiling the Worker to WebAssembly for the Workers runtime. Install a recent Rust toolchain, add the wasm32-unknown-unknown target, install the worker-build tool and use Wrangler for local development and deployment. Bind platform resources such as Workers AI, R2, KV, Queues and D1 through Worker bindings rather than embedding credentials in source. Workers AI can be used through the AI binding. Full repository analysis that requires a filesystem, native compilers, multi-process execution or large memory should be placed in an isolated container or dedicated runner, then called by the Worker. Do not execute untrusted repository build scripts or tests in the API Worker. Set request-size and execution limits, authenticate the runner, rate-limit scanning, and avoid logging source contents or tokens. Cloudflare Containers are an option for resource-intensive tools on the Workers Paid plan; confirm plan availability and limits before production deployment."
+    },
+    {
+      "id": "repository-review-protocol",
+      "title": "Repository Review Protocol: Never Dismiss a Project Too Early",
+      "category": "Workflow",
+      "tags": [
+        "repository",
+        "github",
+        "review",
+        "inventory",
+        "analysis"
+      ],
+      "text": "A repository should not be dismissed because it is small, unfamiliar, has no README, or lacks an obvious build command. First confirm the URL, visibility, default branch, repository size and archive availability. Inventory files while excluding generated output, vendored dependencies and binary blobs. Detect languages from manifests and file extensions, then inspect project entrypoints, package manifests, configuration, tests, workflows and documentation. Identify the framework and build tools before selecting analyzers. If a build cannot run, state the exact missing prerequisite and continue with static inspection. Produce separate sections for confirmed findings, hypotheses, unsupported areas and recommended next steps. Cite file paths and line numbers. Never state that the project is useless based on a failed download or one unrecognized language. Never execute untrusted scripts by default."
+    },
+    {
+      "id": "web-performance",
+      "title": "Web Performance: Browser, Network and Backend Budgets",
+      "category": "Performance",
+      "tags": [
+        "performance",
+        "latency",
+        "web-vitals",
+        "caching"
+      ],
+      "text": "Measure performance before optimizing. Establish route-level budgets for initial response, JavaScript transfer, rendering, API latency and database time. Use browser performance traces, real-user metrics and synthetic tests together. Reduce unnecessary JavaScript, split bundles by route, defer noncritical work and avoid shipping duplicate dependencies. Optimize images with responsive sizes and modern formats. Use caching with explicit freshness, stale behavior and invalidation rules. On the server, profile slow endpoints, cap expensive queries, add indexes based on query plans, use pagination and protect hot paths with bounded concurrency. Avoid unbounded retries and N+1 calls. Track p50, p95 and p99 latency, error rate and resource saturation; averages hide tail latency. Re-run the same workload after each change and keep the measurement artifact with the commit."
+    },
+    {
+      "id": "api-design-contracts",
+      "title": "API Design: Contracts, Validation and Versioning",
+      "category": "API",
+      "tags": [
+        "api",
+        "rest",
+        "graphql",
+        "validation",
+        "versioning"
+      ],
+      "text": "Treat every API boundary as a contract. Define request and response schemas, required/optional fields, value limits, error shape, pagination, idempotency and compatibility rules. Validate inputs at the boundary and normalize before domain logic. Authenticate the caller and authorize every resource operation; knowing an object identifier is not permission. Use stable error categories such as validation, unauthenticated, forbidden, not found, conflict, rate limited and dependency failure. Set timeouts and bounded retries for outbound calls. Use idempotency keys for retried writes. Version breaking changes deliberately and publish deprecation windows. Add contract tests for clients and providers, and test malformed payloads, duplicate requests, partial failure and old client versions."
+    },
+    {
+      "id": "accessibility-engineering",
+      "title": "Accessibility Engineering: Semantic HTML and Inclusive UI",
+      "category": "Accessibility",
+      "tags": [
+        "accessibility",
+        "wcag",
+        "keyboard",
+        "screen reader"
+      ],
+      "text": "Build accessibility into components rather than adding it as a final audit. Use semantic HTML elements and a logical heading hierarchy. Every control must have an accessible name and visible focus state. Ensure keyboard users can reach and operate all controls without a pointer. Associate labels and instructions with form fields; expose errors in text, not color alone. Use landmarks, meaningful link labels and descriptive image alternatives. Maintain sufficient text and non-text contrast and support zoom/reflow. Announce asynchronous status messages where appropriate. Avoid keyboard traps and unexpected focus changes. Test automated checks, keyboard-only navigation, zoom, reduced motion and at least one screen reader. Accessibility conformance requires human evaluation; an automated scanner cannot certify a site by itself."
+    },
+    {
+      "id": "ci-cd-supply-chain",
+      "title": "CI/CD and Software Supply Chain: Reproducible Releases",
+      "category": "DevOps",
+      "tags": [
+        "ci",
+        "cd",
+        "supply-chain",
+        "sbom",
+        "provenance"
+      ],
+      "text": "Treat the build pipeline as production code. Pin actions and build tools to reviewed versions, prefer immutable digests for container bases, and restrict CI permissions to the minimum required. Separate untrusted pull-request jobs from privileged release jobs. Do not expose release secrets to forked code or execute arbitrary repository scripts with production credentials. Generate software bills of materials, scan dependencies and container images, and review license obligations. Use artifact attestations and provenance for release artifacts where supported. Require tests, lint, type checks, static analysis and policy checks before merge. Protect main branches and tag releases. Keep rollback artifacts and document the response process for a compromised dependency or signing key."
+    },
+    {
+      "id": "dependency-management",
+      "title": "Dependency Management: Vulnerability and Version Hygiene",
+      "category": "Supply chain",
+      "tags": [
+        "dependencies",
+        "vulnerability",
+        "lockfile",
+        "updates"
+      ],
+      "text": "Use lockfiles for applications and reproducible dependency resolution. Review dependency changes, including transitive upgrades, install scripts and package provenance. Prefer maintained packages with clear ownership and release history. Scan direct and transitive dependencies for known vulnerabilities and license changes. Prioritize exposure by reachability, runtime use, exploit conditions and available fixes rather than raw CVSS alone. Remove unused packages and avoid duplicate libraries with overlapping responsibilities. Pin critical production tools and plan a controlled update cadence. When a vulnerability has no patch, document the mitigation and owner. Never automatically apply a major update without running compatibility and regression tests."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+/target
+/build
+/node_modules
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.DS_Store

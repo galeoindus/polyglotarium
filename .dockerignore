@@ -1,0 +1,11 @@
+.git
+node_modules
+build
+target
+.venv
+__pycache__
+.pytest_cache
+*.sqlite3
+*.sarif
+*.zip
+*.pdf

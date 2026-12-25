@@ -1,0 +1,44 @@
+services:
+  mastercode-owl-runner:
+    build:
+      context: .
+      dockerfile: runner/Dockerfile
+    image: mastercode-owl-runner:0.4.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Set a long random RUNNER_TOKEN in .env}
+      STATE_DB: /data/mastercode_owl.sqlite3
+      MAX_SOURCE_BYTES: ${MAX_SOURCE_BYTES:-21474836480}
+      MAX_SHARD_BYTES: ${MAX_SHARD_BYTES:-536870912}
+      MAX_SHARD_FILES: ${MAX_SHARD_FILES:-10000}
+      MAX_TREE_ENTRIES: ${MAX_TREE_ENTRIES:-500000}
+      MAX_TREE_OUTPUT_BYTES: ${MAX_TREE_OUTPUT_BYTES:-134217728}
+      MAX_QUEUED_SCANS: ${MAX_QUEUED_SCANS:-10}
+      SCAN_CONCURRENCY: ${SCAN_CONCURRENCY:-1}
+      MAX_FILE_BYTES: ${MAX_FILE_BYTES:-52428800}
+      MAX_REPORT_BYTES: ${MAX_REPORT_BYTES:-134217728}
+      SCAN_TIMEOUT: ${SCAN_TIMEOUT:-3600}
+      CLONE_TIMEOUT: ${CLONE_TIMEOUT:-1800}
+    volumes:
+      - runner-state:/data
+      - runner-work:/work
+    mem_limit: 12g
+    cpus: 4.0
+    pids_limit: 256
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=6g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  runner-state:
+  runner-work:

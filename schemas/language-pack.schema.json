@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mastercode-owl.example/schemas/language-pack.schema.json",
+  "title": "MasterCode Owl language pack",
+  "type": "object",
+  "required": ["id", "name", "family", "extensions", "recommended_tools", "common_defect_families", "study_topics", "coverage"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type":"string","minLength":1},
+    "family": {"type":"string","minLength":1},
+    "extensions": {"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "recommended_tools": {"type":"array","items":{"type":"string"}},
+    "common_defect_families": {"type":"array","items":{"type":"string"}},
+    "study_topics": {"type":"string"},
+    "coverage": {"enum":["starter-profile","syntax-only","compiler-backed","deep-analysis"]},
+    "references": {"type":"array","items":{"type":"object","required":["title","url"],"properties":{"title":{"type":"string"},"url":{"type":"string","format":"uri"},"version":{"type":"string"}}}}
+  },
+  "additionalProperties": false
+}
