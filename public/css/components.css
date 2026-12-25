@@ -162,7 +162,7 @@ select{padding:8px 10px;font-size:12px}
 .toast{position:fixed;bottom:22px;right:24px;max-width:360px;z-index:20;background:#173049;color:#e9f5fb;border:1px solid rgba(96,220,244,.25);border-radius:8px;padding:12px 15px;font-size:12px;box-shadow:0 12px 35px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1100px){.tool-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr .72fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.language-grid{grid-template-columns:repeat(2,1fr)}.content-wrap{padding-left:28px;padding-right:28px}}
-@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .22s;width:260px}.sidebar.open{transform:translateX(0);box-shadow:15px 0 50px rgba(0,0,0,.35)}.main-area{margin-left:0;width:100%}.topbar{padding:0 18px;height:61px}.mobile-menu{display:block;background:transparent;border:0;color:var(--cyan);font-size:22px;margin-right:12px}.breadcrumb{margin-right:auto}.content-wrap{padding:25px 18px 15px}.hero-grid{grid-template-columns:1fr}.hero-visual{height:240px;grid-row:1}.hero-visual img{height:230px}.hero-copy h1{font-size:42px}.label-top{right:5%}.label-bottom{left:5%}.hero-copy{padding-bottom:18px}.stats-grid{margin-top:12px}.lab-layout{grid-template-columns:1fr}.results-body{min-height:260px;max-height:430px}.repo-panel{grid-template-columns:1fr}.repo-art{min-height:130px}.chat-layout{grid-template-columns:1fr}.chat-side{display:none}.certificate-layout{grid-template-columns:1fr}.certificate-preview{min-height:440px}.page-intro{align-items:start;flex-direction:column}.mini-badge{margin-top:-12px}.footer{flex-wrap:wrap}.secure-pill{display:none}}
+@media(max-width:1024px){.sidebar{transform:translateX(-100%);transition:transform .22s;width:260px}.sidebar.open{transform:translateX(0);box-shadow:15px 0 50px rgba(0,0,0,.35)}.main-area{margin-left:0;width:100%}.topbar{padding:0 18px;height:61px}.mobile-menu{display:block;background:transparent;border:0;color:var(--cyan);font-size:22px;margin-right:12px}.breadcrumb{margin-right:auto}.content-wrap{padding:25px 18px 15px}.hero-grid{grid-template-columns:1fr}.hero-visual{height:240px;grid-row:1}.hero-visual img{height:230px}.hero-copy h1{font-size:42px}.label-top{right:5%}.label-bottom{left:5%}.hero-copy{padding-bottom:18px}.stats-grid{margin-top:12px}.lab-layout{grid-template-columns:1fr}.results-body{min-height:260px;max-height:430px}.repo-panel{grid-template-columns:1fr}.repo-art{min-height:130px}.chat-layout{grid-template-columns:1fr}.chat-side{display:none}.certificate-layout{grid-template-columns:1fr}.certificate-preview{min-height:440px}.page-intro{align-items:start;flex-direction:column}.mini-badge{margin-top:-12px}.footer{flex-wrap:wrap}.secure-pill{display:none}}
 @media(max-width:520px){.tool-grid,.language-grid,.knowledge-grid,.two-info{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{padding:12px;min-height:95px}.stat-card strong{font-size:24px}.section-heading{align-items:start;flex-direction:column;gap:8px}.hero-copy h1{font-size:38px}.hero-visual{height:210px}.hero-visual img{height:200px}.catalog-toolbar{flex-wrap:wrap}.catalog-toolbar .search-box{flex-basis:100%}.catalog-toolbar select{flex:1}.repo-input-row{flex-direction:column}.repo-input-row .primary-btn{width:100%}.editor-controls{gap:3px}.editor-controls select{max-width:120px}.page-intro h1{font-size:34px}.top-actions{gap:8px}.footer{font-size:11px}.chat-messages{padding:12px}.suggested-prompts{padding:0 10px 10px}}
 @media print{@page{margin:0}body{background:#fff}.sidebar,.topbar,.footer,.page-intro,.cert-form,.notice-row,.toast,#pack-dialog{display:none!important}.main-area{margin:0;width:100%}.content-wrap{padding:0}.view{display:none!important}#view-certificate.active{display:block!important}.certificate-layout{display:block}.certificate-preview{padding:0;border-radius:0;min-height:100vh}.cert-placeholder{height:96vh;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cert-name{overflow-wrap:anywhere;max-width:100%}}
 .print-cert-btn{margin:12px 0 0;border:1px solid #b69c6b;background:#21384d;color:#f6edda;border-radius:7px;padding:11px 16px;font-size:12px;font-weight:800}
@@ -179,7 +179,7 @@ select{padding:8px 10px;font-size:12px}
 .defect-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:9px;margin-top:9px;font:11px var(--mono);color:#7d93a7}
 .rule-status{color:#8b9bad}
 .rule-status.active{color:var(--green)}
-@media(max-width:800px){.defect-grid{grid-template-columns:1fr}}
+@media(max-width:1024px){.defect-grid{grid-template-columns:1fr}}
 /* Repository scanner v0.2: fluid cards, progress, findings and review states. */
 .repo-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:13px}
 .repo-options>div{min-width:0}
@@ -317,7 +317,7 @@ select{padding:8px 10px;font-size:12px}
 .breadcrumb i{color:#6f8ba4}
 .empty-glyph{color:#5aa3c2}
 /* ---- Mobile sidebar: keep the closed drawer out of the tab order ---- */
-@media(max-width:800px){.sidebar{visibility:hidden;transition:transform .25s ease,visibility .25s}.sidebar.open{visibility:visible}}
+@media(max-width:1024px){.sidebar{visibility:hidden;transition:transform .25s ease,visibility .25s}.sidebar.open{visibility:visible}}
 
 /* ---- Pack dialog: keep the header fixed while the body scrolls ---- */
 .pack-dialog{display:flex;flex-direction:column;overflow:hidden}
@@ -342,7 +342,7 @@ select{min-height:44px}
 .footer a{display:inline-block;padding:10px 0}
 .knowledge-card a{display:inline-block;padding:10px 0}
 .primary-btn{white-space:nowrap}
-@media(max-width:800px){
+@media(max-width:1024px){
   .topbar{z-index:11}
   .mobile-menu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin-left:-10px;margin-right:4px}
   .sidebar.open{box-shadow:0 0 0 100vmax rgba(3,8,16,.55)}
@@ -366,3 +366,13 @@ select{min-height:44px}
 
 .search-box span[data-icon]{display:inline-flex;align-items:center}
 .search-box span[data-icon] svg{width:18px;height:18px}
+
+/* ---- Small screens: sidebar starts below the topbar and the chat wraps cleanly ---- */
+@media(max-width:1024px){
+  .sidebar{top:61px;height:calc(100dvh - 61px);padding-top:18px}
+  .chat-message{min-width:0}
+  .message-bubble{max-width:100%}
+  .message-text{max-width:100%}
+  .message-text pre{max-width:100%}
+  .chat-messages{overflow-x:hidden}
+}
