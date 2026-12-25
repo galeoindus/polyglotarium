@@ -145,6 +145,7 @@ fn normalize_language(language: &str) -> String {
         other => other.into(),
     }
 }
+#[allow(clippy::too_many_arguments)]
 fn add_rule(
     out: &mut Vec<Finding>,
     code: &str,
@@ -506,7 +507,7 @@ fn runner_headers(env: &Env) -> Result<Headers> {
     let headers = Headers::new();
     headers.set("Content-Type", "application/json")?;
     if let Ok(secret) = env.secret("ANALYSIS_RUNNER_TOKEN") {
-        headers.set("Authorization", &format!("Bearer {}", secret.to_string()))?;
+        headers.set("Authorization", &format!("Bearer {}", secret))?;
     }
     Ok(headers)
 }
