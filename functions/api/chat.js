@@ -125,6 +125,7 @@ async function askOpenRouter(prompt, env) {
     temperature: 0.2,
   });
 
+  let failure = null;
   for (const [slot, key] of slots) {
     try {
       const response = await fetch(OPENROUTER_URL, {
@@ -137,17 +138,25 @@ async function askOpenRouter(prompt, env) {
         },
         body: payload,
       });
-      if (response.status !== 200) continue;
+      if (response.status !== 200) {
+        const detail = (await response.text().catch(() => '')).slice(0, 200);
+        failure = { provider: 'openrouter', slot, status: response.status, detail };
+        continue;
+      }
       const value = await response.json();
       const answer = value?.choices?.[0]?.message?.content;
-      if (typeof answer !== 'string' || !answer) continue;
+      if (typeof answer !== 'string' || !answer) {
+        failure = { provider: 'openrouter', slot, status: response.status, detail: 'empty answer' };
+        continue;
+      }
       const usedModel = typeof value?.model === 'string' && value.model ? value.model : model;
       return { answer, model: usedModel, provider: 'openrouter', key_slot: slot };
-    } catch {
+    } catch (err) {
+      failure = { provider: 'openrouter', slot, status: 0, detail: String(err).slice(0, 200) };
       continue;
     }
   }
-  return null;
+  return { failure };
 }
 
 export async function onRequestPost(context) {
@@ -184,7 +193,7 @@ export async function onRequestPost(context) {
   }
 
   const fromOpenRouter = await askOpenRouter(prompt, env);
-  if (fromOpenRouter) {
+  if (fromOpenRouter && fromOpenRouter.answer) {
     return jsonResponse({
       answer: fromOpenRouter.answer,
       model: fromOpenRouter.model,
@@ -202,5 +211,5 @@ export async function onRequestPost(context) {
           contextChunks.length === 1 ? '' : 's'
         }; review the source cards below in the meantime.`
       : '. No document context was attached either, so add knowledge documents as well.');
-  return jsonResponse({ answer: fallback, sources });
+  return jsonResponse({ answer: fallback, sources, ai_diagnostic: fromOpenRouter?.failure || null });
 }
