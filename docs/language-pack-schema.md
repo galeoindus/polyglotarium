@@ -1,6 +1,6 @@
 # Language pack authoring guide
 
-A language pack is a versioned, reviewed data module that describes a language ecosystem and connects it to real tools. The starter JSON schema is at `schemas/language-pack.schema.json`; current sample packs are in `language-packs/base.json` and `public/knowledge/language-pack-details.json`.
+A language pack is a versioned, reviewed data module that describes a language ecosystem and connects it to real tools. The starter JSON schema is at `schemas/language-pack.schema.json`; current sample packs are in `language-packs/packs/*.json (compiled by language-packs/build_catalog.py)` and `public/knowledge/language-pack-details.json`.
 
 ## Required coverage
 

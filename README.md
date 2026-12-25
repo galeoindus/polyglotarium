@@ -4,7 +4,7 @@
 
 Version: `0.4.0`
 
-This is an independent starter based on the requested product direction. It is not a source-level patch of `polyglotarium.pages.dev`; no source repository for that deployment was provided.
+This repository is the source for the static site served at `polyglotarium.pages.dev` (Cloudflare Pages project `polyglotarium`, build command empty, output directory `public/`). The Rust Worker in `src/lib.rs` is a separate deployment; the Pages project also ships `functions/api/*` Pages Functions for the API routes.
 
 ## What changed in 0.4.0
 
@@ -25,7 +25,7 @@ This is an independent starter based on the requested product direction. It is n
 - 14 knowledge playbooks and 94 documented defect patterns (18 active in the fast snippet engine).
 - Code Lab for pasted source code.
 - Repository scanner for public GitHub/GitLab repositories.
-- Document-grounded Owl AI chat through Workers AI binding.
+- Document-grounded Owl AI chat: Workers AI binding first, falling back to OpenRouter via `OPENROUTER_API_KEY_1` / `OPENROUTER_API_KEY_2`.
 - Print-ready self-assessment certificate preview. It is not accredited and does not independently verify identity or skill.
 
 ## Architecture
@@ -56,6 +56,26 @@ cargo install worker-build
 npm install
 npx wrangler login
 npm run dev
+```
+
+Compile the language-pack artifacts (required after any pack edit; the UI reads these files):
+
+```bash
+python3 -m pip install jsonschema
+python3 language-packs/build_catalog.py
+```
+
+Deploy the static site to the Cloudflare Pages project (the Pages project publishes `public/` and deploys `functions/` automatically):
+
+```bash
+npx wrangler pages deploy public --project-name polyglotarium
+```
+
+Set the API secrets on the Pages project (not the Worker):
+
+```bash
+npx wrangler pages secret put OPENROUTER_API_KEY_1 --project-name polyglotarium
+npx wrangler pages secret put OPENROUTER_API_KEY_2 --project-name polyglotarium
 ```
 
 Deploy the Worker/frontend:
@@ -124,7 +144,7 @@ The `.github/workflows/mastercode-security.yml` workflow runs on push, pull requ
 
 ## Validation performed in this build
 
-- Python runner tests: 21 passed.
+- Python runner tests: 25 passed.
 - Python compile check: passed.
 - Frontend JavaScript syntax check: passed.
 - Rust compilation and actual Cloudflare deployment: not run in this environment because the Rust/Cargo toolchain and a Cloudflare account were not available.

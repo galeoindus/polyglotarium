@@ -54,7 +54,7 @@
     },
     {
       "id": "SQL.SEC.001",
-      "language": "multi-language",
+      "language": "sql",
       "family": "Security",
       "severity": "high",
       "title": "SQL injection",

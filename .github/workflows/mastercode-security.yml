@@ -194,6 +194,8 @@ jobs:
           python-version: '3.12'
       - run: pip install -r runner/requirements-dev.txt -r runner/requirements-security.txt pip-audit
       - run: python -m compileall -q runner
+      - name: Syntax-check every public/js and functions module as ESM
+        run: npm run check:frontend
       - name: Compile language-pack catalog and fail when the output is stale
         run: |
           python language-packs/build_catalog.py

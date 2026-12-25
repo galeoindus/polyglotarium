@@ -7,18 +7,23 @@
   <meta name="description" content="MasterCode Owl - multilingual code intelligence, secure code review, repository analysis, learning paths, and documentation chat.">
   <title>MasterCode Owl | Code Intelligence Studio</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="/assets/owl-logo.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/theme-light.css">
+  <script>try{var t=localStorage.getItem('mco:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="app-shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
     <a class="brand" href="#dashboard" data-view-link="dashboard">
-      <img src="/assets/owl-logo.png" alt="MasterCode Owl logo">
+      <img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async">
       <span><b>MASTERCODE</b><small>OWL INTELLIGENCE</small></span>
     </a>
     <div class="workspace-label">WORKSPACE</div>
@@ -38,11 +43,11 @@
     </div>
   </aside>
 
-  <main class="main-area">
+  <main class="main-area" id="main" tabindex="-1">
     <header class="topbar">
-      <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><span data-icon="menu"></span></button>
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><span data-icon="menu"></span></button>
       <div class="breadcrumb"><span>MASTERCODE</span><i>/</i><b id="page-crumb">OVERVIEW</b></div>
-      <div class="top-actions"><span class="secure-pill"><span></span> CODE INTELLIGENCE STUDIO</span><button class="avatar" title="MasterCode Owl">MO</button></div>
+      <div class="top-actions"><span class="secure-pill"><span></span> CODE INTELLIGENCE STUDIO</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span data-icon="sun"></span></button><span class="avatar" aria-hidden="true" title="MasterCode Owl">MO</span></div>
     </header>
 
     <div class="content-wrap">
@@ -55,7 +60,7 @@
             <div class="hero-actions"><button class="primary-btn" data-go="code-lab">Open Code Lab <span>↗</span></button><button class="secondary-btn" data-go="owl-chat">Ask Owl AI <span>✧</span></button></div>
             <div class="hero-footnote"><span class="green-dot"></span> Static checks work without AI. AI chat requires Workers AI configuration.</div>
           </div>
-          <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><img src="/assets/owl-logo.png" alt="MasterCode Owl mascot"><div class="visual-label label-top">CODE INTELLIGENCE <b>CORE ACTIVE</b></div><div class="visual-label label-bottom">60 LANGUAGE PROFILES <b>EXTENSIBLE</b></div></div>
+          <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><img src="/assets/owl-logo.png" alt="MasterCode Owl mascot" width="280" height="285" fetchpriority="high"><div class="visual-label label-top">CODE INTELLIGENCE <b>CORE ACTIVE</b></div><div class="visual-label label-bottom">60 LANGUAGE PROFILES <b>EXTENSIBLE</b></div></div>
         </div>
         <div class="stats-grid">
           <article class="stat-card"><div class="stat-top"><span>LANGUAGE PROFILES</span><span class="stat-symbol">⌘</span></div><strong id="stat-languages">60</strong><small>Initial extensible catalog</small></article>
@@ -78,10 +83,10 @@
         <div class="lab-layout">
           <div class="panel editor-panel"><div class="panel-head"><div><b>Source editor</b><small>SNIPPET ANALYSIS</small></div><div class="editor-controls"><select id="code-language" aria-label="Programming language"><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="python">Python</option><option value="rust">Rust</option><option value="go">Go</option><option value="sql">SQL</option><option value="html">HTML</option><option value="css">CSS</option><option value="java">Java</option><option value="php">PHP</option><option value="ruby">Ruby</option><option value="c">C</option><option value="cpp">C++</option></select><button class="text-btn" id="load-sample">Load sample</button></div></div>
             <div class="editor-toolbar"><span><i class="file-dot"></i> main.source</span><span>MAX 30 KB <i class="toolbar-sep"></i><span id="char-count">0 chars</span></span></div>
-            <textarea id="code-input" spellcheck="false" aria-label="Paste code" placeholder="// Paste code here...\n// Try the sample to see how MasterCode Owl reports findings."></textarea>
-            <div class="editor-bottom"><span id="editor-hint">Choose a language and run the analysis.</span><button class="primary-btn" id="analyze-btn">Analyze code <span>→</span></button></div>
+            <textarea id="code-input" maxlength="30000" aria-describedby="editor-hint" spellcheck="false" aria-label="Paste code" placeholder="// Paste code here...\n// Try the sample to see how MasterCode Owl reports findings."></textarea>
+            <div class="editor-bottom"><span id="editor-hint">Choose a language and run the analysis.</span><button class="primary-btn" id="analyze-btn" type="button">Analyze code <span>→</span></button></div>
           </div>
-          <div class="panel results-panel"><div class="panel-head"><div><b>Analysis report</b><small>EXPLAINABLE FINDINGS</small></div><span class="report-state" id="report-state">WAITING</span></div><div class="results-body" id="analysis-results"><div class="empty-state"><div class="empty-glyph">⌁</div><b>No analysis yet</b><p>Your findings will appear here, grouped by risk level and source line.</p></div></div></div>
+          <div class="panel results-panel"><div class="panel-head"><div><b>Analysis report</b><small>EXPLAINABLE FINDINGS</small></div><span class="report-state" id="report-state">WAITING</span></div><div class="results-body" id="analysis-results" role="region" aria-live="polite" aria-label="Analysis results"><div class="empty-state"><div class="empty-glyph">⌁</div><b>No analysis yet</b><p>Your findings will appear here, grouped by risk level and source line.</p></div></div></div>
         </div>
         <div class="notice-row"><span class="notice-icon">!</span><p>The current Rust engine uses targeted regex heuristics for common patterns. It does not parse every syntax tree or replace tools such as Clippy, Ruff, ESLint, CodeQL, Semgrep or compiler diagnostics.</p></div>
       </section>
@@ -90,41 +95,42 @@
         <div class="page-intro"><div><div class="eyebrow">MULTI-FILE CODEBASE REVIEW</div><h1>Repository scanner</h1><p>Submit a public GitHub or GitLab URL. The Worker forwards it to the isolated runner; repository files are never executed.</p></div><div class="mini-badge">ISOLATED RUNNER <span>CONFIGURABLE</span></div></div>
         <div class="panel repo-panel"><div class="repo-art"><div class="repo-orbit">⌕</div><span>REPOSITORY INTELLIGENCE</span></div><form id="repo-form"><label for="repo-url">Repository URL</label><div class="repo-input-row"><input id="repo-url" type="url" placeholder="https://github.com/owner/project" required><button class="primary-btn" type="submit" id="repo-submit">Start scan <span>→</span></button></div><div class="repo-options"><div><label for="repo-branch" class="branch-label">Branch / tag <span>Optional</span></label><input id="repo-branch" class="branch-input" type="text" placeholder="main"></div><div><label for="repo-profile" class="branch-label">Scan depth</label><select id="repo-profile" class="branch-input"><option value="quick">Quick · 250 MB source budget</option><option value="standard" selected>Standard · 2 GB source budget</option><option value="deep">Deep · up to 20 GB source budget</option></select></div></div><p class="form-footnote">Public GitHub/GitLab repositories in this starter. Partial clone avoids downloading full history and irrelevant binaries. Large scans run as background jobs; selected source files are bounded by the chosen profile and runner disk quota. Private repository access needs a least-privilege GitHub App.</p></form></div>
         <div class="repo-pipeline-strip"><span>PIPELINE</span><b>CodeQL*</b><b>Semgrep</b><b>Trivy</b><b>Gitleaks</b><b>OSV-Scanner</b><b>Checkov</b><b>Bandit / Ruff</b><b>zizmor / actionlint</b><small>*CodeQL runs in GitHub Actions where supported.</small></div>
-        <div class="panel repo-output" id="repo-output"><div class="empty-state"><div class="empty-glyph">⌘</div><b>Ready for a repository</b><p>Connect the runner to enable background repository scans. Missing tools will be clearly marked instead of counted as passed.</p></div></div>
+        <div class="panel repo-output" id="repo-output" aria-live="polite"><div class="empty-state"><div class="empty-glyph">⌘</div><b>Ready for a repository</b><p>Connect the runner to enable background repository scans. Missing tools will be clearly marked instead of counted as passed.</p></div></div>
         <div class="two-info"><article><b>Evidence-first detection</b><p>Each finding has a stable fingerprint, source location, severity, confidence and analyzer provenance. Findings start as “needs review”; a scanner match is not treated as a confirmed vulnerability.</p></article><article><b>False-positive review</b><p>Mark a finding as a false positive only with a written rationale. The review record is retained, visible and can expire; it never silently deletes the finding or suppresses new evidence.</p></article></div>
       </section>
 
       <section class="view" id="view-language-packs">
         <div class="page-intro"><div><div class="eyebrow">ECOSYSTEM KNOWLEDGE</div><h1>Language packs</h1><p>A versioned registry of language profiles, static analyzers, defect families and learning references.</p></div><div class="mini-badge">60 STARTER PROFILES <span>EXTENSIBLE JSON</span></div></div>
-        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="language-search" placeholder="Search languages, tooling or defects..."></div><select id="family-filter"><option value="all">All ecosystems</option></select><span class="result-count" id="language-count">Loading profiles...</span></div>
+        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="language-search" aria-label="Search language profiles" placeholder="Search languages, tooling or defects..."></div><select id="family-filter" aria-label="Filter by ecosystem"><option value="all">All ecosystems</option></select><span class="result-count" id="language-count">Loading profiles...</span></div>
         <div class="language-grid" id="language-grid"><div class="loading-state">Loading language packs...</div></div>
         <div class="notice-row"><span class="notice-icon">↗</span><p>Each pack is a starting profile. Add official specifications, framework-specific rules, version compatibility and tested fixtures before describing any pack as comprehensive.</p></div>
       </section>
 
       <section class="view" id="view-defect-library">
         <div class="page-intro"><div><div class="eyebrow">DEFECT TAXONOMY / SUTRA</div><h1>Defect library</h1><p>Browse documented defect patterns, their risk, remediation and the tool best suited to detect them. Only rules marked as active are executed by the current snippet engine.</p></div><div class="mini-badge">94 RULE ENTRIES <span>18 ACTIVE</span></div></div>
-        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="defect-search" placeholder="Search rule, defect, language or remediation..."></div><select id="defect-language"><option value="all">All languages</option></select><select id="defect-severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span class="result-count" id="defect-count">Loading rules...</span></div>
+        <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="defect-search" aria-label="Search defect rules" placeholder="Search rule, defect, language or remediation..."></div><select id="defect-language" aria-label="Filter by language"><option value="all">All languages</option></select><select id="defect-severity" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span class="result-count" id="defect-count">Loading rules...</span></div>
         <div class="defect-grid" id="defect-grid"><div class="loading-state">Loading defect rules...</div></div>
         <div class="notice-row"><span class="notice-icon">i</span><p>Reference-only entries are educational rules, not executable findings. A future language adapter must add parser/tool integration, positive and negative fixtures, version support and false-positive evaluation before a rule is marked active.</p></div>
       </section>
 
       <section class="view" id="view-knowledge">
         <div class="page-intro"><div><div class="eyebrow">DOCUMENTATION CORPUS</div><h1>Knowledge library</h1><p>Platform-owned technical notes. Owl AI retrieves relevant passages and cites their document IDs.</p></div><div class="mini-badge">LOCAL KNOWLEDGE <span>RAG READY</span></div></div>
-        <div class="knowledge-search"><div class="search-box"><span>⌕</span><input id="knowledge-search" placeholder="Search secure coding, Rust, architecture, testing..."></div></div>
+        <div class="knowledge-search"><div class="search-box"><span>⌕</span><input id="knowledge-search" aria-label="Search knowledge documents" placeholder="Search secure coding, Rust, architecture, testing..."></div></div>
+        <p class="muted" id="knowledge-count" aria-live="polite"></p>
         <div class="knowledge-grid" id="knowledge-grid"></div>
       </section>
 
       <section class="view" id="view-owl-chat">
         <div class="page-intro"><div><div class="eyebrow">DOCUMENT-GROUNDED ASSISTANT</div><h1>Ask the Owl</h1><p>Chat with the platform's curated coding knowledge. Responses should distinguish documented evidence from general engineering guidance.</p></div><div class="mini-badge">WORKERS AI <span id="chat-ai-status">CHECKING</span></div></div>
-        <div class="chat-layout panel"><aside class="chat-side"><img src="/assets/owl-logo.png" alt="Owl mascot"><b>MasterCode Owl</b><small>YOUR ENGINEERING COPILOT</small><div class="chat-capabilities"><span>✓ Language explainers</span><span>✓ Debugging guidance</span><span>✓ Architecture patterns</span><span>✓ Source-backed answers</span></div><div class="chat-side-note">The assistant does not execute submitted code. Use Code Lab or the repository runner for analysis.</div></aside>
-          <div class="chat-main"><div class="chat-header"><div><b>Knowledge assistant</b><small id="chat-source-status">Retrieval corpus loading...</small></div><button class="text-btn" id="clear-chat">Clear chat</button></div><div class="chat-messages" id="chat-messages"><div class="chat-message assistant"><div class="message-avatar">✧</div><div class="message-bubble"><b>MasterCode Owl</b><p>Ask me about a language, defect pattern, secure coding practice or software architecture. I will search the platform's knowledge notes and include relevant sources.</p></div></div></div><div class="suggested-prompts"><button data-prompt="How should I structure a Rust API for Cloudflare Workers?">Rust on Cloudflare</button><button data-prompt="Explain SQL injection and how prepared statements prevent it.">SQL injection</button><button data-prompt="Give me a practical code review checklist for a web application.">Web review checklist</button></div><form id="chat-form" class="chat-compose"><textarea id="chat-input" rows="1" placeholder="Ask a coding question..." aria-label="Ask Owl AI"></textarea><button class="send-btn" type="submit" aria-label="Send question">↑</button></form></div>
+        <div class="chat-layout panel"><aside class="chat-side" aria-label="Assistant info"><img src="/assets/owl-logo.png" alt="Owl mascot" width="128" height="128" loading="lazy" decoding="async"><b>MasterCode Owl</b><small>YOUR ENGINEERING COPILOT</small><div class="chat-capabilities"><span>✓ Language explainers</span><span>✓ Debugging guidance</span><span>✓ Architecture patterns</span><span>✓ Source-backed answers</span></div><div class="chat-side-note">The assistant does not execute submitted code. Use Code Lab or the repository runner for analysis.</div></aside>
+          <div class="chat-main"><div class="chat-header"><div><b>Knowledge assistant</b><small id="chat-source-status">Retrieval corpus loading...</small></div><button class="text-btn" id="clear-chat">Clear chat</button></div><div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"><div class="chat-message assistant"><div class="message-avatar">✧</div><div class="message-bubble"><b>MasterCode Owl</b><p>Ask me about a language, defect pattern, secure coding practice or software architecture. I will search the platform's knowledge notes and include relevant sources.</p></div></div></div><div class="suggested-prompts"><button data-prompt="How should I structure a Rust API for Cloudflare Workers?">Rust on Cloudflare</button><button data-prompt="Explain SQL injection and how prepared statements prevent it.">SQL injection</button><button data-prompt="Give me a practical code review checklist for a web application.">Web review checklist</button></div><form id="chat-form" class="chat-compose"><textarea id="chat-input" rows="1" placeholder="Ask a coding question..." aria-label="Ask Owl AI"></textarea><button class="send-btn" type="submit" aria-label="Send question">↑</button></form></div>
         </div>
       </section>
 
       <section class="view" id="view-certificate">
         <div class="page-intro"><div><div class="eyebrow">LEARNING ACHIEVEMENT</div><h1>Certificate studio</h1><p>Create a printable learning certificate from a completed self-assessment. This is not an accredited professional qualification.</p></div><div class="mini-badge">PRINT / PDF <span>SELF-ASSESSMENT</span></div></div>
         <div class="certificate-layout"><form id="certificate-form" class="panel cert-form"><div class="panel-head"><div><b>Certificate details</b><small>PERSONALIZE YOUR RECORD</small></div></div><label for="cert-name">Learner name</label><input id="cert-name" required placeholder="Full name"><label for="cert-track">Learning track</label><select id="cert-track"><option>Rust Systems Engineering</option><option>Secure Web Development</option><option>Python Application Development</option><option>Cloud-Native Architecture</option><option>Full-Stack Engineering Foundations</option><option>Code Quality & Security Review</option></select><label for="cert-score">Assessment score (%)</label><input id="cert-score" type="number" min="0" max="100" value="85" required><label for="cert-date">Completion date</label><input id="cert-date" type="date" required><button class="primary-btn full" type="submit">Generate certificate <span>✧</span></button><p class="form-footnote">Use only scores that represent a completed assessment. The platform does not verify identity or provide external accreditation in this starter build.</p></form>
-          <div class="certificate-preview" id="certificate-preview"><div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate preview</h2><p>Complete the form to generate your learning record.</p><img src="/assets/owl-logo.png" alt="MasterCode Owl logo"></div></div>
+          <div class="certificate-preview" id="certificate-preview"><div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate preview</h2><p>Complete the form to generate your learning record.</p><img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async"></div></div>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export function renderRuleCards(rules) {
         <div class="defect-meta">${esc(r.language)} · ${esc(r.family)}</div>
         <p>${esc(r.description)}</p>
         <p class="defect-fix"><b>Remediation:</b> ${esc(r.remediation)}</p>
-        <div class="defect-bottom"><span>TOOL · ${esc(r.recommended_tool)}</span><span class="rule-status ${r.implementation_status === 'Rust Worker' ? 'active' : ''}">${esc(r.implementation_status)}</span></div>
+        <div class="defect-bottom"><span>TOOL · ${esc(r.recommended_tool)}</span><span class="rule-confidence">${esc(r.confidence || '-')}</span><span class="rule-status ${r.implementation_status !== 'Catalog only' ? 'active' : ''}">${esc(r.implementation_status)}</span></div>
       </article>`
     )
     .join('');

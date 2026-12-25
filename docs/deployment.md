@@ -37,6 +37,21 @@ npx wrangler secret put OPENROUTER_API_KEY_2   # fallback key (optional)
 - `/api/health` reports `ai.workers_ai` and `ai.openrouter_keys_configured` (a count, not the keys).
 - Snippet analysis and the static library never need an AI provider.
 
+## Deploy the static site (Cloudflare Pages)
+
+The Pages project `polyglotarium` publishes `public/` (build command empty, output directory `public`) and deploys the Pages Functions in `functions/api/` (`health`, `analyze`, `languages`, `chat`, `repo/*`). After a push to `main` the site redeploys automatically.
+
+Set the secrets on the Pages project (these are not the Worker secrets):
+
+```bash
+npx wrangler pages secret put OPENROUTER_API_KEY_1 --project-name polyglotarium
+npx wrangler pages secret put OPENROUTER_API_KEY_2 --project-name polyglotarium
+npx wrangler pages secret put ANALYSIS_RUNNER_URL --project-name polyglotarium
+npx wrangler pages secret put ANALYSIS_RUNNER_TOKEN --project-name polyglotarium
+```
+
+`OPENROUTER_MODEL` is a plain variable (Dashboard -> Pages project -> Settings -> Variables). Without `ANALYSIS_RUNNER_URL` the repository scanner returns a clear 503 JSON message; without any AI provider the chat answers from the local knowledge library.
+
 ## Enable repository scans
 
 Build and run the container runner from the project root:
@@ -77,5 +92,5 @@ For Cloudflare Containers, the runner can be migrated to a containerized Durable
 - Visit `/api/health` and confirm `ok: true`.
 - Visit `/` and verify all static assets load.
 - In Code Lab, load the JavaScript sample and run the scan. Expected starter rules include eval and innerHTML warnings.
-- In Owl AI chat, ask a question about SQL injection and inspect the source list. AI requires a live binding.
+- In Owl AI chat, ask a question about SQL injection and inspect the source list. With no AI provider configured the chat answers from the local knowledge library.
 - Repository scanner should return a clear 503-style setup message until `ANALYSIS_RUNNER_URL` is set. It should never classify a repository as useless from this configuration failure.

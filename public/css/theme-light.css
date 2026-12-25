@@ -1,0 +1,205 @@
+/* Light theme for MasterCode Owl.
+   Layer order: tokens.css -> layout.css -> components.css -> theme-light.css.
+   Activated by <html data-theme="light"> (see public/js/theme.js).
+   Part 1 re-maps the design tokens; Part 2 re-points the hard-coded dark
+   surfaces and light-on-dark text colours in layout.css / components.css at
+   readable light equivalents. Brand files (assets/owl-logo.png, favicon.png)
+   are untouched; the .brand-owl-frame glow rules in tokens.css are left as-is.
+   Contrast (WCAG 2.1, sRGB) measured against the light surfaces:
+     --text   #0c1a2a on --bg #f5f8fc ......... 16.5:1   (AAA)
+     --muted  #4a5d70 on --bg / --bg2 ......... 6.4 / 5.9:1 (AA)
+     --soft   #586c80 on --bg / --bg2 ......... 5.1 / 4.7:1 (AA)
+     --cyan   #0a6b80 on --bg / --panel ....... 5.8 / 6.1:1 (AA)
+     --blue   #1d5fd1 on --bg ................. 5.5:1 (AA)
+     --gold   #8a5a06 on --panel .............. 5.9:1 (AA)
+     --green  #0c7550 on --panel .............. 5.7:1 (AA)
+     --violet #6a4bd4 on --panel .............. 5.9:1 (AA)
+     --danger #b3261e on --panel .............. 6.5:1 (AA)
+     .send-btn: #ffffff on --cyan ............. 6.1:1 (AA) */
+
+/* ---------- 1. Design tokens ---------- */
+[data-theme="light"]{
+  color-scheme:light;
+  /* base tokens (tokens.css) */
+  --bg:#f5f8fc;
+  --bg2:#e9f0f8;
+  --panel:#ffffff;
+  --panel2:#f7fafd;
+  --line:rgba(15,32,54,.14);
+  --text:#0c1a2a;
+  --muted:#4a5d70;
+  --soft:#586c80;
+  --cyan:#0a6b80;
+  --blue:#1d5fd1;
+  --gold:#8a5a06;
+  --green:#0c7550;
+  --violet:#6a4bd4;
+  --danger:#b3261e;
+  /* v2 tokens (tokens.css) */
+  --bg-canvas:#f5f8fc;
+  --bg-surface:rgba(255,255,255,.86);
+  --bg-surface-hover:rgba(232,240,249,.96);
+  --border-subtle:rgba(15,32,54,.14);
+  --border-accent:rgba(10,107,130,.45);
+  --text-primary:#0c1a2a;
+  --text-secondary:#4a5d70;
+  --accent-primary:#0a6b80;
+  --accent-secondary:#6a4bd4;
+  --shadow-glow:0 0 0 1px rgba(15,32,54,.05),0 10px 30px rgba(16,42,67,.12);
+}
+
+/* ---------- 2. App shell (layout.css) ---------- */
+[data-theme="light"] .sidebar{background:#eef3f9;border-right-color:var(--line)}
+[data-theme="light"] .sidebar.open{box-shadow:15px 0 50px rgba(12,26,42,.18)}
+[data-theme="light"] .workspace-label{color:#5b6f83}
+[data-theme="light"] .nav-item{color:#33475b}
+[data-theme="light"] .nav-item:hover{background:rgba(10,107,130,.08);color:#0a1a29}
+[data-theme="light"] .nav-item.active{background:linear-gradient(100deg,rgba(10,107,130,.14),rgba(29,95,209,.08));color:#06202e}
+[data-theme="light"] .nav-icon{color:#1f6b80}
+[data-theme="light"] .status-card{background:#ffffff;border-color:var(--line)}
+[data-theme="light"] .status-card b{color:#14293c}
+[data-theme="light"] .status-card small{color:var(--muted)}
+[data-theme="light"] .sidebar-version{color:#5b6f83}
+[data-theme="light"] .sidebar-version span{color:#7b8b9c}
+[data-theme="light"] .pulse,[data-theme="light"] .green-dot{box-shadow:0 0 13px rgba(12,117,80,.45)}
+[data-theme="light"] .topbar{background:rgba(247,250,253,.92);border-bottom-color:var(--line)}
+[data-theme="light"] .breadcrumb{color:#55697d}
+[data-theme="light"] .breadcrumb i{color:#93a4b5}
+[data-theme="light"] .breadcrumb b{color:#14293c}
+[data-theme="light"] .secure-pill{color:#33475b;border-color:var(--line)}
+[data-theme="light"] .avatar{background:#dcebf7;border-color:rgba(10,107,130,.45);color:var(--cyan)}
+[data-theme="light"] .muted{color:#55697d}
+[data-theme="light"] .footer{color:#55697d;border-top-color:var(--line)}
+[data-theme="light"] .footer a{color:#14627a}
+[data-theme="light"] .panel{background:linear-gradient(135deg,#ffffff,#f2f7fc)}
+[data-theme="light"] .panel-head small{color:#55697d}
+
+/* ---------- 3. Hero, cards and stats (components.css) ---------- */
+[data-theme="light"] .hero-copy>p,[data-theme="light"] .page-intro p{color:#33475b}
+[data-theme="light"] .hero-footnote{color:#55697d}
+[data-theme="light"] .hero-glow{background:radial-gradient(circle,rgba(45,167,222,.14),transparent 68%)}
+[data-theme="light"] .visual-label{background:rgba(255,255,255,.9);color:#33475b}
+[data-theme="light"] .stat-card{background:linear-gradient(135deg,#ffffff,#f2f7fc)}
+[data-theme="light"] .stat-top{color:#55697d}
+[data-theme="light"] .stat-card small{color:#55697d}
+[data-theme="light"] .tool-card,[data-theme="light"] .language-card,[data-theme="light"] .knowledge-card,[data-theme="light"] .defect-card,[data-theme="light"] .repo-tool-card{background:#ffffff;color:var(--text)}
+[data-theme="light"] .tool-card:hover{background:#f2f8fd;border-color:rgba(10,107,130,.45)}
+[data-theme="light"] .tool-card p{color:#4a5d70}
+[data-theme="light"] .language-card p{color:#4a5d70}
+[data-theme="light"] .language-card .extensions{color:#22374b}
+[data-theme="light"] .language-card .tool-list{color:#55697d}
+[data-theme="light"] .knowledge-card p{color:#4a5d70}
+[data-theme="light"] .knowledge-card a{color:#0a6076}
+[data-theme="light"] .defect-card p{color:#4a5d70}
+[data-theme="light"] .defect-id{color:#0a6076}
+[data-theme="light"] .defect-meta{color:#55697d}
+[data-theme="light"] .defect-fix b{color:#14293c}
+[data-theme="light"] .defect-fix{border-left-color:rgba(10,107,130,.4)}
+[data-theme="light"] .defect-bottom{color:#55697d}
+[data-theme="light"] .rule-status{color:#55697d}
+[data-theme="light"] .lang-mark{background:#e7f1fa;color:var(--cyan)}
+[data-theme="light"] .notice-row{background:rgba(245,200,107,.10);border-color:rgba(138,90,6,.22)}
+[data-theme="light"] .notice-row p{color:#4a5d70}
+[data-theme="light"] .notice-row b{color:#14293c}
+[data-theme="light"] .mini-badge{color:#33475b}
+[data-theme="light"] .pack-badge.deep,[data-theme="light"] .pack-icon{background:rgba(10,107,130,.10)}
+[data-theme="light"] .primary-btn{box-shadow:0 8px 20px rgba(16,42,67,.16)}
+[data-theme="light"] .secondary-btn{background:#e6eef7;border-color:rgba(10,107,130,.3);color:#14293c}
+
+/* ---------- 4. Editor, search and form controls ---------- */
+[data-theme="light"] select,[data-theme="light"] input,[data-theme="light"] textarea{background:#ffffff;border-color:rgba(15,32,54,.18);color:#14293c}
+[data-theme="light"] select:focus,[data-theme="light"] input:focus,[data-theme="light"] textarea:focus{border-color:rgba(10,107,130,.5);box-shadow:0 0 0 2px rgba(10,107,130,.12)}
+[data-theme="light"] .editor-toolbar{background:rgba(233,240,248,.7);color:#55697d}
+[data-theme="light"] .toolbar-sep{border-left-color:#d3dde8}
+[data-theme="light"] #code-input{background:#f4f8fc;color:#14293c}
+[data-theme="light"] .editor-bottom>span{color:#55697d}
+[data-theme="light"] .report-state{color:#55697d}
+[data-theme="light"] .empty-state,[data-theme="light"] .loading-state{color:#4a5d70}
+[data-theme="light"] .empty-glyph{color:#7f95a9}
+[data-theme="light"] .empty-state b{color:#14293c}
+[data-theme="light"] .summary-chip span{color:#55697d}
+[data-theme="light"] .search-box{background:#f4f8fc}
+[data-theme="light"] .search-box span{color:#1f6b80}
+[data-theme="light"] .result-count{color:#55697d}
+[data-theme="light"] #repo-form label,[data-theme="light"] .cert-form label{color:#33475b}
+[data-theme="light"] .branch-label span{color:#55697d}
+[data-theme="light"] .form-footnote{color:#55697d}
+
+/* ---------- 5. Findings and review states ---------- */
+[data-theme="light"] .finding{background:rgba(240,246,252,.7)}
+[data-theme="light"] .finding p{color:#4a5d70}
+[data-theme="light"] .finding .line-ref{color:#55697d}
+[data-theme="light"] .finding .fix{color:#14293c}
+[data-theme="light"] .severity{background:rgba(179,38,30,.10);color:var(--danger)}
+[data-theme="light"] .severity.medium{background:rgba(138,90,6,.10);color:var(--gold)}
+[data-theme="light"] .severity.low{background:rgba(36,85,127,.12);color:#24557f}
+
+/* ---------- 6. Repository scanner ---------- */
+[data-theme="light"] .repo-art{background:radial-gradient(circle at 50% 40%,rgba(29,95,209,.10),transparent 60%),#eef4fb;color:#4a5d70}
+[data-theme="light"] .repo-report{color:#33475b}
+[data-theme="light"] .repo-report pre{background:#f4f8fc;color:#14293c}
+[data-theme="light"] .repo-report-head p{color:#55697d}
+[data-theme="light"] .repo-report-head code{color:#14293c}
+[data-theme="light"] .repo-report-foot{color:#55697d}
+[data-theme="light"] .repo-pipeline-strip{background:rgba(233,240,248,.86)}
+[data-theme="light"] .repo-pipeline-strip>b{background:#ffffff;border-color:rgba(15,32,54,.18);color:#14293c}
+[data-theme="light"] .repo-pipeline-strip>small{color:#55697d}
+[data-theme="light"] .repo-progress p{color:#4a5d70}
+[data-theme="light"] .repo-progress-track{background:#dde8f3}
+[data-theme="light"] .repo-metric-grid>div{background:#f4f8fc}
+[data-theme="light"] .repo-metric-grid b{color:#14293c}
+[data-theme="light"] .repo-metric-grid span{color:#55697d}
+[data-theme="light"] .repo-coverage{background:rgba(240,246,252,.9);border-color:rgba(10,107,130,.22)}
+[data-theme="light"] .repo-coverage>b{color:#14293c}
+[data-theme="light"] .repo-coverage p{color:#4a5d70}
+[data-theme="light"] .repo-coverage .coverage-warning{color:var(--gold)}
+[data-theme="light"] .repo-tool-card b{color:#14293c}
+[data-theme="light"] .repo-tool-card p{color:#4a5d70}
+[data-theme="light"] .repo-tool-card small{color:#55697d}
+[data-theme="light"] .repo-findings-head b{color:#14293c}
+[data-theme="light"] .repo-findings-head small{color:#55697d}
+[data-theme="light"] .repo-finding{background:#ffffff}
+[data-theme="light"] .repo-finding-top h4{color:#14293c}
+[data-theme="light"] .finding-rule{color:#0a6076}
+[data-theme="light"] .repo-finding>p{color:#4a5d70}
+[data-theme="light"] .repo-finding-meta{color:#55697d}
+[data-theme="light"] .tool-status{background:#e7edf4;color:#33475b}
+[data-theme="light"] .tool-status.completed{background:rgba(12,117,80,.12);color:var(--green)}
+[data-theme="light"] .tool-status.not-installed,[data-theme="light"] .tool-status.not-configured,[data-theme="light"] .tool-status.skipped{background:rgba(85,105,125,.12);color:#55697d}
+[data-theme="light"] .tool-status.error,[data-theme="light"] .tool-status.timed-out{background:rgba(179,38,30,.10);color:var(--danger)}
+[data-theme="light"] .triage-state{color:var(--gold)!important}
+[data-theme="light"] .triage-state.false-positive{color:var(--green)!important}
+[data-theme="light"] .triage-state.confirmed{color:var(--danger)!important}
+[data-theme="light"] .triage-btn{background:#e4eef8;border-color:rgba(10,107,130,.25);color:#0a4f60}
+[data-theme="light"] .triage-history{background:rgba(240,246,252,.92);border-color:rgba(12,117,80,.22)}
+[data-theme="light"] .triage-history-row>b{color:var(--green)}
+[data-theme="light"] .triage-history-row>span{color:#55697d}
+[data-theme="light"] .triage-history-row>p,[data-theme="light"] .triage-history>p{color:#4a5d70}
+[data-theme="light"] .history-btn{background:#eaf1f8;border-color:rgba(15,32,54,.18);color:#2c3f52}
+[data-theme="light"] .history-btn:hover{border-color:rgba(10,107,130,.45);color:#0a1a29}
+[data-theme="light"] .two-info article{background:rgba(240,246,252,.8)}
+[data-theme="light"] .two-info p{color:#4a5d70}
+
+/* ---------- 7. Chat ---------- */
+[data-theme="light"] .chat-capabilities span{color:#4a5d70}
+[data-theme="light"] .chat-side-note{color:#55697d}
+[data-theme="light"] .chat-header small{color:#55697d}
+[data-theme="light"] .message-avatar{background:#dbe9f7;color:#0a5f72}
+[data-theme="light"] .user .message-avatar{background:#e2e4fb;color:#5140b8}
+[data-theme="light"] .message-bubble{background:#eef4fb}
+[data-theme="light"] .user .message-bubble{background:#e3eefc}
+[data-theme="light"] .message-bubble>b{color:#14293c}
+[data-theme="light"] .message-bubble p{color:#33475b}
+[data-theme="light"] .suggested-prompts button{background:#eef4fb;color:#1f5a6b}
+[data-theme="light"] .send-btn{color:#ffffff}
+
+/* ---------- 8. Toast, dialog, pack detail ---------- */
+[data-theme="light"] .toast{background:#ffffff;border-color:rgba(10,107,130,.25);color:#14293c;box-shadow:0 12px 30px rgba(12,26,42,.18)}
+[data-theme="light"] .pack-dialog{background:#ffffff;color:var(--text)}
+[data-theme="light"] .pack-dialog::backdrop{background:rgba(12,26,42,.42)}
+[data-theme="light"] .code-diff figure{background:#f7fafd}
+[data-theme="light"] .code-diff pre{color:#14293c}
+/* .pack-module / .pack-overview already use var(--bg-surface), re-mapped above. */
+/* .certificate-preview and .cert-placeholder are light by design (cream
+   certificate sheet) and are intentionally left untouched, as is the dark
+   .print-cert-btn that sits on that sheet. */

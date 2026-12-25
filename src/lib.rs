@@ -386,7 +386,7 @@ fn analyze_code(code: &str, language: &str) -> Vec<Finding> {
 fn language_catalog() -> Value {
     json!({
       "count": 60,
-      "source": "/language-packs/base.json",
+      "source": "/knowledge/language-packs-index.json",
       "notice": "Starter coverage profiles only. Add and validate packs as the catalog grows.",
       "languages": [
         {"id":"rust","name":"Rust","family":"Systems","extensions":["rs"],"tools":["rustc","cargo","clippy","rustfmt"]},

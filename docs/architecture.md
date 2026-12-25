@@ -34,6 +34,17 @@ Cloudflare Workers + Rust/wasm (workers-rs)
 
 Static assets use Cloudflare Workers Static Assets. The API is implemented in Rust through the `workers-rs` crate, compiled to WebAssembly. Workers AI is attached as a Cloudflare binding; no provider key is put in the browser. Repository scanning is forwarded to a container service because full static-analysis toolchains need a filesystem and process execution model that is not appropriate for a short-lived API handler.
 
+## 2.1 Browser frontend
+
+`public/index.html` loads `/js/main.js` as an ES module and `/css/tokens.css`, `/css/layout.css`, `/css/components.css`, `/css/theme-light.css`.
+
+- `js/store.js` - shared state, `$`, `esc`, `toast`, `getJson`, `postJson`
+- `js/theme.js` - dark/light theme (`data-theme` on `<html>`, persisted in `localStorage` key `mco:theme`, defaults to the OS preference)
+- `js/engine.js` - in-browser heuristic analyzer used when `/api/analyze` is unavailable
+- `js/icons.js` - inline SVG icon registry (the owl logo and favicon are brand-locked files, see `brand/brand-lock.json`)
+- `js/components/` - `Header.js` (navigation), `LanguageCard.js` (language pack cards + detail dialog), `CodeDiffViewer.js`, `RuleInspector.js`
+- Views: dashboard, code-lab, repo-scanner, language-packs, defect-library, knowledge, owl-chat, certificate
+
 ## 3. Key request contracts
 
 ### `POST /api/analyze`

@@ -4,20 +4,22 @@ import { renderPackIcon } from '../icons.js';
 import { renderCodeDiff } from './CodeDiffViewer.js';
 
 function packCard(pack) {
+  const mods = pack.modules || [];
+  const pits = pack.securityPitfalls || [];
   const badges = [
-    `<span class="pack-badge${pack.detailLevel === 'deep' ? ' deep' : ''}">${esc(pack.detailLevel.toUpperCase())}</span>`,
-    pack.modules.length ? `<span class="pack-badge">${pack.modules.length} MODULES</span>` : '',
-    pack.securityPitfalls.length ? `<span class="pack-badge">${pack.securityPitfalls.length} RULES</span>` : '',
+    `<span class="pack-badge${pack.detailLevel === 'deep' ? ' deep' : ''}">${esc((pack.detailLevel || 'catalog').toUpperCase())}</span>`,
+    mods.length ? `<span class="pack-badge">${mods.length} MODULES</span>` : '',
+    pits.length ? `<span class="pack-badge">${pits.length} RULES</span>` : '',
   ].join('');
-  return `<article class="language-card pack-card" tabindex="0" role="button" data-pack-id="${esc(pack.id)}" aria-label="Open ${esc(pack.name)} pack details">
+  return `<article class="language-card pack-card" tabindex="0" role="button" data-pack-id="${esc(pack.id)}" aria-haspopup="dialog" aria-label="Open ${esc(pack.name)} pack details">
     <div class="language-card-top">
-      <span class="family">${esc(pack.family.toUpperCase())}</span>
+      <span class="family">${esc((pack.family || '-').toUpperCase())}</span>
       <span class="pack-icon">${renderPackIcon(pack.iconSvgId)}</span>
     </div>
-    <h3>${esc(pack.name)} <small>${esc(pack.version)}</small></h3>
-    <div class="extensions">.${esc(pack.extensions.join(' · .'))}</div>
-    <p>${esc(pack.overview.summary)}</p>
-    <div class="tool-list"><b>TOOLS</b> · ${esc(pack.recommendedTools.join(' · '))}</div>
+    <h3>${esc(pack.name)} <small>${esc(pack.version === 'starter' ? 'starter' : pack.version)}</small></h3>
+    <div class="extensions">.${esc((pack.extensions || []).join(' · .'))}</div>
+    <p>${esc(pack.overview?.summary || '')}</p>
+    <div class="tool-list"><b>TOOLS</b> · ${esc((pack.recommendedTools || []).join(' · '))}</div>
     <div class="pack-badges">${badges}</div>
   </article>`;
 }
@@ -27,7 +29,7 @@ function packDetailHtml(pack) {
   const cards = [
     ['EXECUTION MODEL', overview.executionModel],
     ['MEMORY MANAGEMENT', overview.memoryManagement],
-    ['PARADIGMS', pack.paradigms.length ? pack.paradigms.join(' · ') : 'Catalog entry'],
+    ['PARADIGMS', (pack.paradigms || []).length ? pack.paradigms.join(' · ') : 'Catalog entry'],
     ['USE CASES', (overview.primaryUseCases || []).join(' · ')],
   ]
     .filter(([, v]) => v)
@@ -49,7 +51,7 @@ function packDetailHtml(pack) {
       (m) => `<section class="pack-module">
         <h4>${esc(m.title)}<span class="difficulty ${esc(m.difficulty)}">${esc(m.difficulty)}</span></h4>
         <p>${esc(m.explanation)}</p>
-        <ul>${m.bestPractices.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+        <ul>${(m.bestPractices || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
         ${renderCodeDiff(m.codeExample)}
       </section>`
     )
@@ -58,7 +60,7 @@ function packDetailHtml(pack) {
   const pitfalls = (pack.securityPitfalls || [])
     .map(
       (p) => `<article class="pack-pitfall">
-        <div class="pitfall-head"><span class="defect-id">${esc(p.ruleId)}</span><span class="severity ${esc(p.severity.toLowerCase())}">${esc(p.severity)}</span><span class="pack-badge">${esc(p.cwe)}</span></div>
+        <div class="pitfall-head"><span class="defect-id">${esc(p.ruleId)}</span><span class="severity ${esc(String(p.severity || '').toLowerCase())}">${esc(p.severity)}</span><span class="pack-badge">${esc(p.cwe)}</span></div>
         <h4>${esc(p.title)}</h4>
         <p><b>Vulnerable:</b> <code>${esc(p.vulnerablePattern)}</code></p>
         <p><b>Secure fix:</b> <code>${esc(p.secureFix)}</code></p>
@@ -71,7 +73,7 @@ function packDetailHtml(pack) {
     : '';
 
   return `<div class="pack-dialog-head">
-      <div><span class="eyebrow">LANGUAGE PACK · ${esc(pack.detailLevel.toUpperCase())} · v${esc(pack.version)}</span><h2>${esc(pack.name)}</h2>
+      <div><span class="eyebrow">LANGUAGE PACK · ${esc((pack.detailLevel || 'catalog').toUpperCase())} · ${esc(pack.version === 'starter' ? 'starter profile' : 'v' + pack.version)}</span><h2 id="pack-dialog-title">${esc(pack.name)}</h2>
       <p class="line-ref">${esc(pack.studyTopics || overview.summary)}</p></div>
       <button type="button" class="pack-dialog-close" data-pack-close aria-label="Close pack details">Close ✕</button>
     </div>
@@ -87,9 +89,20 @@ function packDetailHtml(pack) {
 export function openPackDialog(pack) {
   const dialog = $('pack-dialog');
   if (!dialog || !pack) return;
-  $('pack-dialog-content').innerHTML = packDetailHtml(pack);
+  try {
+    $('pack-dialog-content').innerHTML = packDetailHtml(pack);
+  } catch (err) {
+    console.error('pack detail failed', err);
+    return;
+  }
+  dialog.setAttribute('aria-labelledby', 'pack-dialog-title');
   dialog.showModal();
-  dialog.querySelector('[data-pack-close]').addEventListener('click', () => dialog.close());
+  const title = dialog.querySelector('#pack-dialog-title');
+  if (title) {
+    title.setAttribute('tabindex', '-1');
+    title.focus();
+  }
+  dialog.querySelector('[data-pack-close]')?.addEventListener('click', () => dialog.close());
 }
 
 export function renderLanguageCards(packs, onOpen) {
@@ -105,5 +118,16 @@ export function renderLanguageCards(packs, onOpen) {
         open();
       }
     });
+  });
+}
+
+const packDialog = $('pack-dialog');
+if (packDialog) {
+  packDialog.addEventListener('click', (e) => {
+    if (e.target === packDialog) packDialog.close();
+  });
+  packDialog.addEventListener('close', () => {
+    const content = $('pack-dialog-content');
+    if (content) content.innerHTML = '';
   });
 }

@@ -164,7 +164,7 @@ select{padding:8px 10px;font-size:10px}
 @media(max-width:1100px){.tool-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr .72fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.language-grid{grid-template-columns:repeat(2,1fr)}.content-wrap{padding-left:28px;padding-right:28px}}
 @media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .22s;width:260px}.sidebar.open{transform:translateX(0);box-shadow:15px 0 50px rgba(0,0,0,.35)}.main-area{margin-left:0;width:100%}.topbar{padding:0 18px;height:61px}.mobile-menu{display:block;background:transparent;border:0;color:var(--cyan);font-size:20px;margin-right:12px}.breadcrumb{margin-right:auto}.content-wrap{padding:25px 18px 15px}.hero-grid{grid-template-columns:1fr}.hero-visual{height:240px;grid-row:1}.hero-visual img{height:230px}.hero-copy h1{font-size:39px}.label-top{right:5%}.label-bottom{left:5%}.hero-copy{padding-bottom:18px}.stats-grid{margin-top:12px}.lab-layout{grid-template-columns:1fr}.results-body{min-height:260px;max-height:430px}.repo-panel{grid-template-columns:1fr}.repo-art{min-height:130px}.chat-layout{grid-template-columns:1fr}.chat-side{display:none}.certificate-layout{grid-template-columns:1fr}.certificate-preview{min-height:440px}.page-intro{align-items:start;flex-direction:column}.mini-badge{margin-top:-12px}.footer{flex-wrap:wrap}.secure-pill{display:none}}
 @media(max-width:520px){.tool-grid,.language-grid,.knowledge-grid,.two-info{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{padding:12px;min-height:95px}.stat-card strong{font-size:22px}.section-heading{align-items:start;flex-direction:column;gap:8px}.hero-copy h1{font-size:34px}.hero-visual{height:210px}.hero-visual img{height:200px}.catalog-toolbar{flex-wrap:wrap}.catalog-toolbar .search-box{flex-basis:100%}.catalog-toolbar select{flex:1}.repo-input-row{flex-direction:column}.repo-input-row .primary-btn{width:100%}.editor-controls{gap:3px}.editor-controls select{max-width:120px}.page-intro h1{font-size:32px}.top-actions{gap:8px}.footer{font-size:8px}.chat-messages{padding:12px}.suggested-prompts{padding:0 10px 10px}}
-@media print{body{background:#fff}.sidebar,.topbar,.footer,.page-intro,.cert-form,.notice-row{display:none!important}.main-area{margin:0;width:100%}.content-wrap{padding:0}.view{display:none!important}#view-certificate{display:block!important}.certificate-layout{display:block}.certificate-preview{padding:0;border-radius:0;min-height:100vh}.cert-placeholder{height:96vh;break-inside:avoid}}
+@media print{@page{margin:0}body{background:#fff}.sidebar,.topbar,.footer,.page-intro,.cert-form,.notice-row,.toast,#pack-dialog{display:none!important}.main-area{margin:0;width:100%}.content-wrap{padding:0}.view{display:none!important}#view-certificate.active{display:block!important}.certificate-layout{display:block}.certificate-preview{padding:0;border-radius:0;min-height:100vh}.cert-placeholder{height:96vh;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cert-name{overflow-wrap:anywhere;max-width:100%}}
 .print-cert-btn{margin:12px 0 0;border:1px solid #b69c6b;background:#21384d;color:#f6edda;border-radius:7px;padding:11px 16px;font-size:10px;font-weight:800}
 .print-cert-btn:hover{filter:brightness(1.12)}
 @media print{.print-cert-btn{display:none!important}}
@@ -287,3 +287,66 @@ select{padding:8px 10px;font-size:10px}
 .pack-pitfall p{margin:6px 0}
 .pack-pitfall code{font-family:var(--mono);font-size:12px;color:var(--gold)}
 @media(max-width:760px){.code-diff{grid-template-columns:1fr}.pack-dialog-head{flex-direction:column}}
+
+/* ---- Theme toggle (topbar) ---- */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);transition:.18s}
+.theme-toggle:hover{color:var(--text);border-color:var(--border-accent)}
+.theme-toggle svg{width:17px;height:17px}
+
+/* ---- Severity chips: critical and high must differ ---- */
+.severity.critical{background:rgba(245,121,121,.24);color:#ff7b7b}
+.severity.high{background:rgba(245,121,121,.1);color:#ff9999}
+.severity.info{background:rgba(148,163,184,.12);color:#9fb2c4}
+.rule-confidence{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
+
+/* ---- Accessibility: skip link, focus ring, reduced motion ---- */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--panel);color:var(--text);padding:10px 16px;border-radius:0 0 10px 0;border:1px solid var(--border-accent)}
+.skip-link:focus{left:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+#code-input:focus-visible{box-shadow:inset 0 0 0 2px var(--cyan)}
+.search-box input:focus-visible{box-shadow:inset 0 0 0 2px var(--cyan)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .tool-card:hover,.primary-btn:hover,.secondary-btn:hover{transform:none}
+}
+/* ---- Contrast fixes for small meta text ---- */
+.sidebar-version span{color:#7b93a9}
+.workspace-label{color:#8aa1b6}
+.footer{color:#8aa1b6}
+.breadcrumb i{color:#6f8ba4}
+.empty-glyph{color:#5aa3c2}
+/* ---- Mobile sidebar: keep the closed drawer out of the tab order ---- */
+@media(max-width:800px){.sidebar{visibility:hidden;transition:transform .25s ease,visibility .25s}.sidebar.open{visibility:visible}}
+
+/* ---- Pack dialog: keep the header fixed while the body scrolls ---- */
+.pack-dialog{display:flex;flex-direction:column;overflow:hidden}
+.pack-dialog-head{flex:none}
+.pack-dialog-body{flex:1;min-height:0;max-height:none}
+.pack-dialog-body h3{font-size:13px;margin:22px 0 8px}
+
+/* ---- Mobile (360px) fixes from the responsive audit ---- */
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.avatar{width:40px;height:40px}
+.nav-item{min-height:44px}
+.text-btn{white-space:nowrap;min-height:44px}
+.suggested-prompts button{min-height:44px;padding:10px 12px}
+.pack-dialog-close{min-height:44px;padding:11px 14px}
+.secondary-btn{min-height:44px}
+select{min-height:44px}
+.search-box{min-height:44px}
+.search-box input{padding:12px 0}
+.send-btn{min-width:44px;min-height:44px}
+.chat-compose textarea{min-height:44px}
+.message-bubble p{overflow-wrap:anywhere;word-break:break-word}
+.footer a{display:inline-block;padding:10px 0}
+.knowledge-card a{display:inline-block;padding:10px 0}
+.primary-btn{white-space:nowrap}
+@media(max-width:800px){
+  .topbar{z-index:11}
+  .mobile-menu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin-left:-10px;margin-right:4px}
+  .sidebar.open{box-shadow:0 0 0 100vmax rgba(3,8,16,.55)}
+  body:has(.sidebar.open){overflow:hidden}
+  .chat-layout{min-height:auto}
+  .chat-messages{min-height:280px;max-height:min(470px,55dvh)}
+}

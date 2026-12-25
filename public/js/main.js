@@ -5,6 +5,8 @@ import { hydrateIcons } from './icons.js';
 import { initHeader, showView } from './components/Header.js';
 import { renderLanguageCards, openPackDialog } from './components/LanguageCard.js';
 import { renderRuleCards } from './components/RuleInspector.js';
+import { analyzeSnippet } from './engine.js';
+import { initTheme, getTheme, toggleTheme } from './theme.js';
 
 initHeader();
 
@@ -12,49 +14,98 @@ const sampleCode = {
   javascript: `// Demonstration only: intentionally includes review findings.\nconst api_key = "DEMO_KEY_1234567890";\nfunction render(userInput) {\n  document.querySelector("#output").innerHTML = userInput;\n  console.log("rendered", userInput);\n  return eval(userInput);\n}\ntry { render(location.hash); } catch (error) { }`,
   python: `import pickle\nimport subprocess\n\nAPI_TOKEN = "DEMO_TOKEN_1234567890"\n\ndef load_user(blob):\n    try:\n        return pickle.loads(blob)\n    except:\n        print("failed")\n\ndef run(command):\n    subprocess.run(command, shell=True)`,
   rust: `fn lookup(input: &str) -> String {\n    let result = parse(input);\n    let value = result.unwrap();\n    unsafe {\n        // Review every unsafe operation and document invariants.\n    }\n    value\n}`,
-  sql: `SELECT * FROM users WHERE name = '" + user_input + "';`,
+  sql: `SELECT * FROM users WHERE name = '" + userInput + "';\n-- injected when userInput is not parameterised`,
 };
 
 /* ---------------- Code Lab ---------------- */
 function updateCount() {
   $('char-count').textContent = `${$('code-input').value.length.toLocaleString()} chars`;
 }
+
+const COMMENT_PREFIX = {
+  python: '#', ruby: '#', bash: '#', yaml: '#', toml: '#', perl: '#', r: '#', elixir: '#',
+  powershell: '#', dockerfile: '#', terraform: '#', makefile: '#', nim: '#', crystal: '#',
+  sql: '--', lua: '--', haskell: '--', ada: '--', vhdl: '--', plsql: '--', elm: '--',
+  html: '<!--', xml: '<!--', css: '/*', c: '//', cpp: '//', csharp: '//', java: '//',
+  javascript: '//', typescript: '//', go: '//', rust: '//', swift: '//', kotlin: '//',
+  scala: '//', dart: '//', php: '//', solidity: '//', zig: '//', odin: '//',
+};
+
+function sampleFor(language) {
+  if (sampleCode[language]) return { code: sampleCode[language], builtIn: true };
+  const prefix = COMMENT_PREFIX[language] || '//';
+  const close = prefix === '/*' ? ' */' : prefix === '<!--' ? ' -->' : '';
+  const label = state.packs.find((p) => p.id === language)?.name || language;
+  return { code: `${prefix} ${label}: paste your own ${label} code here to analyse it.${close}`, builtIn: false };
+}
+
 $('load-sample').addEventListener('click', () => {
-  const lang = $('code-language').value;
-  $('code-input').value = sampleCode[lang] || `// No built-in sample for ${lang}. Paste your own code here.`;
+  const language = $('code-language').value;
+  const { code, builtIn } = sampleFor(language);
+  $('code-input').value = code;
   updateCount();
-  toast('Sample code loaded. It intentionally contains review findings.');
+  toast(builtIn
+    ? 'Sample code loaded. It intentionally contains review findings.'
+    : 'No built-in sample for this language - loaded a placeholder comment. Paste your own code.');
 });
 $('code-input').addEventListener('input', updateCount);
-$('analyze-btn').addEventListener('click', async () => {
+
+async function runAnalysis() {
   const code = $('code-input').value;
   const language = $('code-language').value;
   if (!code.trim()) return toast('Paste code or load the sample first.');
+  if (code.length > 30000) return toast('Snippet is too large. Limit: 30,000 characters.');
   $('analyze-btn').disabled = true;
+  $('load-sample').disabled = true;
   $('analyze-btn').textContent = 'Analyzing...';
   $('report-state').textContent = 'RUNNING';
+  $('report-state').classList.remove('done');
+  $('analysis-results').setAttribute('aria-busy', 'true');
+  $('code-input').readOnly = true;
   $('analysis-results').innerHTML =
-    '<div class="empty-state"><div class="empty-glyph">⌁</div><b>Analyzing source</b><p>Running the heuristic rules engine.</p></div>';
+    '<div class="empty-state" role="status"><div class="empty-glyph">⌁</div><b>Analyzing source</b><p>Running the heuristic rules engine.</p></div>';
   try {
-    const result = await postJson('/api/analyze', { code, language });
+    let result;
+    try {
+      result = await postJson('/api/analyze', { code, language });
+    } catch (err) {
+      if (err.code !== 'NO_API') throw err;
+      result = analyzeSnippet(code, language);
+      result.engine = 'heuristic-v1 (in-browser)';
+    }
     renderAnalysis(result);
     $('report-state').textContent = 'COMPLETE';
     $('report-state').classList.add('done');
+    $('editor-hint').textContent = `${result.findings.length} finding(s) in ${result.language || language}.`;
   } catch (err) {
     $('analysis-results').innerHTML = `<div class="empty-state"><b>Analysis unavailable</b><p>${esc(err.message)}</p></div>`;
     $('report-state').textContent = 'ERROR';
+    $('report-state').classList.remove('done');
     toast(err.message);
   } finally {
     $('analyze-btn').disabled = false;
+    $('load-sample').disabled = false;
     $('analyze-btn').innerHTML = 'Analyze code <span>→</span>';
+    $('analysis-results').removeAttribute('aria-busy');
+    $('code-input').readOnly = false;
+  }
+}
+$('analyze-btn').addEventListener('click', runAnalysis);
+$('code-input').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runAnalysis();
   }
 });
 
 function renderAnalysis(data) {
-  const s = data.summary || {};
-  const findings = data.findings || [];
+  if (!data || typeof data !== 'object' || !data.summary || !Array.isArray(data.findings)) {
+    throw new Error('Unexpected analysis response.');
+  }
+  const s = data.summary;
+  const findings = data.findings;
   let html = `<div class="result-summary"><div class="summary-chip"><b>${s.total || 0}</b><span>TOTAL</span></div><div class="summary-chip"><b>${s.critical || 0}</b><span>CRITICAL</span></div><div class="summary-chip"><b>${s.high || 0}</b><span>HIGH</span></div><div class="summary-chip"><b>${(s.medium || 0) + (s.low || 0)}</b><span>MED / LOW</span></div></div>`;
-  html += `<p class="line-ref">Engine: ${esc(data.engine)} · ${esc(data.notice)}<br>Active rules: ${esc(data.implemented_rule_count || 18)} / ${esc(data.catalog_rule_count || 94)} catalog entries<br>Configured rule coverage: ${esc((data.rule_coverage || []).join(', '))}</p>`;
+  html += `<p class="line-ref">Engine: ${esc(data.engine ?? 'unknown')} · ${esc(data.notice ?? '')}<br>Active rules: ${esc(data.implemented_rule_count ?? '-')} / ${esc(data.catalog_rule_count ?? '-')} catalog entries<br>Configured rule coverage: ${esc((data.rule_coverage || []).join(', ') || 'none reported')}</p>`;
   if (!findings.length) {
     html += '<div class="empty-state"><b>No configured heuristic matched this snippet</b><p>This is not proof that the code is defect-free. Run native tools, tests and review.</p></div>';
   }
@@ -65,18 +116,30 @@ function renderAnalysis(data) {
 }
 
 /* ---------------- Repository scanner ---------------- */
-function renderRepoProgress(job) {
+function stageLabel(stage) {
   const labels = {
     queued: 'Waiting in the scan queue',
     'partial-clone': 'Reading repository metadata',
     'materializing-selected-blobs': 'Fetching selected source files',
+    'materializing-first-shard': 'Fetching the first source shard',
     'running-analyzers': 'Running security and quality analyzers',
+    'waiting-for-scan-capacity': 'Waiting for scan capacity',
+    'recovered-after-restart': 'Resuming after a runner restart',
+    'finalizing-report': 'Finalizing the report',
     complete: 'Scan complete',
     failed: 'Scan failed',
-    'runner-restarted': 'Runner restarted',
+    'recovery-failed': 'Recovery failed',
   };
+  if (!stage) return 'Processing scan';
+  if (labels[stage]) return labels[stage];
+  const shard = /^analyzing-shard-(\d+)-of-(\d+)$/.exec(stage);
+  if (shard) return `Running analyzers (shard ${shard[1]} of ${shard[2]})`;
+  return stage;
+}
+
+function renderRepoProgress(job) {
   const pct = Math.max(0, Math.min(100, Number(job.progress) || 0));
-  $('repo-output').innerHTML = `<div class="repo-progress"><div class="repo-progress-top"><div><span class="eyebrow">SCAN JOB ${esc(job.job_id || '')}</span><h3>${esc(labels[job.stage] || job.stage || 'Processing scan')}</h3><p>${esc(job.status || 'running')} · ${pct}%</p></div><div class="repo-spinner" aria-label="Scan in progress"></div></div><div class="repo-progress-track"><span style="width:${pct}%"></span></div><p class="form-footnote">This is a background scan. Keep this page open to receive live status. A saved scan is re-queued from the beginning after a runner restart; it is never marked clean automatically.</p></div>`;
+  $('repo-output').innerHTML = `<div class="repo-progress"><div class="repo-progress-top"><div><span class="eyebrow">SCAN JOB ${esc(job.job_id || '')}</span><h3>${esc(stageLabel(job.stage))}</h3><p>${esc(job.status || 'running')} · ${pct}%</p></div><div class="repo-spinner" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Scan in progress"></div></div><div class="repo-progress-track"><span style="width:${pct}%"></span></div><p class="form-footnote">This is a background scan. Keep this page open to receive live status. A saved scan is re-queued from the beginning after a runner restart; it is never marked clean automatically.</p></div>`;
 }
 
 function renderRepoReport(data) {
@@ -87,16 +150,18 @@ function renderRepoReport(data) {
   const findings = data.findings || [];
   const bytes = (n) => {
     const v = Number(n) || 0;
-    if (v >= 1024 ** 3) return `${(v / 1024 ** 3).toFixed(2)} GB`;
-    if (v >= 1024 ** 2) return `${(v / 1024 ** 2).toFixed(1)} MB`;
-    if (v >= 1024) return `${(v / 1024).toFixed(1)} KB`;
+    if (v >= 1024 ** 3) return `${(v / 1024 ** 3).toFixed(2)} GiB`;
+    if (v >= 1024 ** 2) return `${(v / 1024 ** 2).toFixed(1)} MiB`;
+    if (v >= 1024) return `${(v / 1024).toFixed(1)} KiB`;
     return `${v} B`;
   };
   let html = `<div class="repo-report-head"><div><span class="eyebrow">REPOSITORY ANALYSIS REPORT</span><h2>${esc(data.repository || 'Repository')}</h2><p>Branch: ${esc(data.branch || 'default')} · Commit: <code>${esc(String(data.commit_sha || '').slice(0, 12))}</code> · ${esc(data.profile || 'standard')} profile</p></div><button class="secondary-btn" id="download-repo-report" type="button">Export JSON ↓</button></div>`;
   html += `<div class="repo-metric-grid"><div><b>${Number(s.total) || 0}</b><span>FINDINGS</span></div><div><b>${Number(s.critical) || 0}</b><span>CRITICAL</span></div><div><b>${Number(s.high) || 0}</b><span>HIGH</span></div><div><b>${Number(inv.files_materialized) || 0}</b><span>FILES SCANNED</span></div><div><b>${bytes(inv.source_bytes_materialized)}</b><span>SOURCE MATERIALIZED</span></div></div>`;
   const skip = inv.files_skipped || {};
   const skipped = Object.values(skip).reduce((a, b) => a + Number(b || 0), 0);
-  html += `<div class="repo-coverage"><b>Coverage & limitations</b><p>Repository tree: ${bytes(inv.repository_tree_bytes)} · Source budget: ${bytes(inv.source_budget_bytes)} · Skipped files: ${skipped} · Partial clone: ${inv.partial_clone ? 'yes' : 'no'}</p><p>${esc(data.quality_notice || 'Findings require review; no findings do not prove safety.')}</p>`;
+  const partial = inv.partial_clone_effective ?? inv.partial_clone ?? false;
+  html += `<div class="repo-coverage"><b>Coverage & limitations</b><p>Repository tree: ${bytes(inv.repository_tree_bytes)} · Source budget: ${bytes(inv.source_budget_bytes)} · Skipped files: ${skipped} · Partial clone: ${partial ? 'yes' : 'no'}</p><p>${esc(data.quality_notice || 'Findings require review; no findings do not prove safety.')}</p>`;
+  if (inv.partial_clone_warning) html += `<p class="coverage-warning">${esc(inv.partial_clone_warning)}</p>`;
   if (data.coverage?.source_budget_reached) html += `<p class="coverage-warning">Source budget reached. Some eligible files were not materialized; this is a partial scan.</p>`;
   if (data.coverage?.scanner_failures) html += `<p class="coverage-warning">${data.coverage.scanner_failures} analyzer(s) failed or timed out. Review each tool status; failed checks are not passes.</p>`;
   html += `</div><div class="repo-tools"><div class="panel-head"><div><b>Analyzer pipeline</b><small>STATUS IS REPORTED PER TOOL</small></div></div><div class="repo-tool-grid">`;
@@ -112,8 +177,7 @@ function renderRepoReport(data) {
     if (f.triage_rationale) html += `<p class="triage-rationale"><b>Review note:</b> ${esc(f.triage_rationale)} ${f.triage_expires_at ? `· expires ${esc(f.triage_expires_at)}` : ''}</p>`;
     if (status === 'needs-review') html += `<button class="triage-btn" type="button" data-triage-index="${i}" data-triage-verdict="false-positive">Mark false positive</button>`;
     else html += `<button class="triage-btn" type="button" data-triage-index="${i}" data-triage-verdict="needs-review">Reopen for review</button>`;
-    html += `<button class="history-btn" type="button" data-history-index="${i}">Review history</button><div class="triage-history" data-history-content="${i}" hidden></div>`;
-    html += `<input type="hidden" data-fingerprint-index="${i}" value="${esc(f.fingerprint || '')}"></article>`;
+    html += `<button class="history-btn" type="button" data-history-index="${i}">Review history</button><div class="triage-history" data-history-content="${i}" hidden></div></article>`;
   });
   html += `<div class="repo-report-foot">${esc(data.execution_policy || '')}<br>${(data.limitations || []).map(esc).join(' · ')}</div>`;
   $('repo-output').innerHTML = html;
@@ -123,8 +187,10 @@ function renderRepoReport(data) {
     const a = document.createElement('a');
     a.href = url;
     a.download = `mastercode-owl-${(data.scan_id || 'report').slice(0, 12)}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   document.querySelectorAll('[data-triage-index]').forEach((btn) =>
     btn.addEventListener('click', async () => {
@@ -159,6 +225,11 @@ function renderRepoReport(data) {
       const finding = findings[i];
       const host = document.querySelector(`[data-history-content="${i}"]`);
       if (!host) return;
+      if (!host.hidden) {
+        host.hidden = true;
+        btn.textContent = 'Review history';
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Loading history...';
       try {
@@ -168,10 +239,10 @@ function renderRepoReport(data) {
           (result.events || [])
             .map(
               (event) =>
-                `<div class="triage-history-row"><b>${esc(event.verdict.replaceAll('-', ' '))}</b><span>${esc(new Date(event.created_at).toLocaleString())}</span><p>${esc(event.rationale)}</p></div>`
+                `<div class="triage-history-row"><b>${esc(String(event.verdict || 'unknown').replaceAll('-', ' '))}</b><span>${esc(new Date(event.created_at).toLocaleString())}</span><p>${esc(event.rationale)}</p></div>`
             )
             .join('') || '<p>No review events yet.</p>';
-        btn.textContent = 'Refresh review history';
+        btn.textContent = 'Hide review history';
       } catch (err) {
         btn.textContent = 'Review history';
         toast(`Could not load review history: ${err.message}`);
@@ -182,11 +253,32 @@ function renderRepoReport(data) {
   );
 }
 
-async function pollRepoJob(jobId) {
+function describeRepoError(err) {
+  if (err.code === 'NO_API' || err.status === 404 || err.status === 405) {
+    return {
+      title: 'Repository scanning is not available on this deployment',
+      body: 'The /api/repo endpoints are not served here. Deploy the Worker or the Pages Functions and set ANALYSIS_RUNNER_URL and ANALYSIS_RUNNER_TOKEN.',
+    };
+  }
+  if (err.status === 503) {
+    return { title: 'The runner is not configured', body: err.message };
+  }
+  if (err.status === 429) {
+    return { title: 'The scan queue is full', body: `${err.message} Retry in a few minutes.` };
+  }
+  if (err.status === 400 || err.status === 422) {
+    return { title: 'The repository could not be queued', body: err.message };
+  }
+  return { title: 'Runner request failed', body: err.message };
+}
+
+async function pollRepoJob(jobId, token) {
   state.repoJobId = jobId;
   sessionStorage.setItem('mco:lastRepoJobId', jobId);
+  const started = state.repoPollStartedAt || Date.now();
   try {
     const job = await getJson(`/api/repo/jobs/${encodeURIComponent(jobId)}`);
+    if (token !== state.repoPollToken) return;
     if (job.report) {
       renderRepoReport(job.report);
       sessionStorage.removeItem('mco:lastRepoJobId');
@@ -194,13 +286,21 @@ async function pollRepoJob(jobId) {
     }
     if (['queued', 'running'].includes(job.status)) {
       renderRepoProgress(job);
-      state.repoPollTimer = setTimeout(() => pollRepoJob(jobId), 2500);
+      const elapsed = Date.now() - started;
+      if (elapsed > 30 * 60 * 1000) {
+        $('repo-output').insertAdjacentHTML('beforeend', '<p class="form-footnote">The scan is still running after 30 minutes. Reload this page to keep following it.</p>');
+        return;
+      }
+      state.repoPollTimer = setTimeout(() => pollRepoJob(jobId, token), 2500);
       return;
     }
     $('repo-output').innerHTML = `<div class="repo-report"><b>Scan ${esc(job.status)}</b><p>${esc(job.error || job.stage || 'No report was produced.')}</p><p>This is a runner/job failure, not evidence that the repository is invalid or useless.</p></div>`;
     sessionStorage.removeItem('mco:lastRepoJobId');
   } catch (err) {
-    $('repo-output').innerHTML = `<div class="repo-report"><b>Could not retrieve scan progress</b><p>${esc(err.message)}</p><p>The job may still be stored by the runner. Reload after checking runner connectivity.</p></div>`;
+    if (token !== state.repoPollToken) return;
+    if (err.status === 404) sessionStorage.removeItem('mco:lastRepoJobId');
+    const d = describeRepoError(err);
+    $('repo-output').innerHTML = `<div class="repo-report"><b>${esc(d.title)}</b><p>${esc(d.body)}</p></div>`;
   }
 }
 
@@ -210,7 +310,14 @@ $('repo-form').addEventListener('submit', async (e) => {
   const branch = $('repo-branch').value.trim() || undefined;
   const profile = $('repo-profile').value;
   if (!repo_url) return;
+  if (!/^https:\/\/(github\.com|gitlab\.com)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(\.git)?$/.test(repo_url)) {
+    return toast('Enter a public GitHub or GitLab repository URL like https://github.com/owner/name');
+  }
   if (state.repoPollTimer) clearTimeout(state.repoPollTimer);
+  state.repoPollToken = (state.repoPollToken || 0) + 1;
+  const token = state.repoPollToken;
+  state.repoPollStartedAt = Date.now();
+  sessionStorage.removeItem('mco:lastRepoJobId');
   $('repo-submit').disabled = true;
   $('repo-submit').textContent = 'Queueing scan...';
   $('repo-output').innerHTML =
@@ -219,9 +326,10 @@ $('repo-form').addEventListener('submit', async (e) => {
     const job = await postJson('/api/repo/scan', { repo_url, branch, profile });
     if (!job.job_id) throw new Error(job.error || 'Runner did not return a job ID.');
     renderRepoProgress(job);
-    await pollRepoJob(job.job_id);
+    await pollRepoJob(job.job_id, token);
   } catch (err) {
-    $('repo-output').innerHTML = `<div class="repo-report"><b>Runner not ready or request failed</b><p>${esc(err.message)}</p><p>This error does not mean the repository is useless. Deploy the runner and configure matching authentication secrets.</p></div>`;
+    const d = describeRepoError(err);
+    $('repo-output').innerHTML = `<div class="repo-report"><b>${esc(d.title)}</b><p>${esc(d.body)}</p></div>`;
   } finally {
     $('repo-submit').disabled = false;
     $('repo-submit').innerHTML = 'Start scan <span>→</span>';
@@ -236,16 +344,18 @@ function populateFamilies() {
     '<option value="all">All ecosystems</option>' + families.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
 }
 function renderLanguages() {
-  const q = ($('language-search')?.value || '').toLowerCase().trim();
+  const q = ($('language-search')?.value || '').toLowerCase().replace(/(^|\s)\./g, '$1').trim();
   const family = $('family-filter')?.value || 'all';
-  const rows = state.packs.filter(
-    (p) =>
-      (family === 'all' || p.family === family) &&
-      [p.name, p.family, p.version, p.studyTopics, ...p.extensions, ...p.recommendedTools, ...p.commonDefectFamilies]
-        .join(' ')
-        .toLowerCase()
-        .includes(q)
-  );
+  const rows = state.packs.filter((p) => {
+    if (family !== 'all' && p.family !== family) return false;
+    const hay = [
+      p.name, p.family, p.version, p.studyTopics, p.overview?.summary,
+      ...(p.paradigms || []), ...(p.extensions || []), ...(p.extensions || []).map((e) => '.' + e),
+      ...(p.recommendedTools || []), ...(p.commonDefectFamilies || []),
+      ...Object.values(p.tooling || {}).flat(),
+    ].join(' ').toLowerCase();
+    return q.split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
+  });
   $('language-count').textContent = `${rows.length} / ${state.packs.length} PROFILES`;
   renderLanguageCards(rows, openPackDialog);
 }
@@ -268,7 +378,7 @@ function renderDefects() {
     (r) =>
       (lang === 'all' || r.language === lang) &&
       (sev === 'all' || r.severity === sev) &&
-      [r.id, r.language, r.family, r.title, r.description, r.remediation, r.recommended_tool].join(' ').toLowerCase().includes(q)
+      [r.id, r.language, r.family, r.severity, r.title, r.description, r.remediation, r.recommended_tool, r.implementation_status, r.confidence].join(' ').toLowerCase().includes(q)
   );
   $('defect-count').textContent = `${rows.length} / ${state.rules.length} RULES`;
   $('defect-grid').innerHTML = renderRuleCards(rows);
@@ -280,39 +390,63 @@ $('defect-severity').addEventListener('change', renderDefects);
 /* ---------------- Knowledge library ---------------- */
 function renderKnowledge() {
   const q = ($('knowledge-search')?.value || '').toLowerCase().trim();
-  const rows = state.documents.filter((d) => [d.title, d.category, d.tags.join(' '), d.text].join(' ').toLowerCase().includes(q));
+  const words = q.split(/\s+/).filter(Boolean);
+  const docs = Array.isArray(state.documents) ? state.documents : [];
+  const rows = docs.filter((d) => {
+    const hay = [d.id, d.id.replace(/-/g, ' '), d.title, d.category, (d.tags || []).join(' '), d.text].join(' ').toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+  const count = $('knowledge-count');
+  if (count) count.textContent = `Showing ${rows.length} of ${docs.length} documents`;
   $('knowledge-grid').innerHTML =
     rows
       .map(
-        (d) => `<article class="knowledge-card"><span class="doc-tag">${esc(d.category.toUpperCase())} · ${esc(d.id)}</span><h3>${esc(d.title)}</h3><p>${esc(d.text.slice(0, 370))}...</p><a href="#owl-chat" data-chat-doc="${esc(d.id)}">ASK OWL ABOUT THIS ↗</a></article>`
+        (d) => `<article class="knowledge-card"><span class="doc-tag">${esc((d.category || '').toUpperCase())} · ${esc(d.id)}</span><h3>${esc(d.title)}</h3><p>${esc(d.text.slice(0, 370))}...</p><a href="#owl-chat" data-chat-doc="${esc(d.id)}">ASK OWL ABOUT THIS ↗</a></article>`
       )
-      .join('') || '<div class="loading-state">No knowledge documents match.</div>';
+      .join('') || `<div class="empty-state" style="grid-column:1/-1"><b>No documents match</b><p>Try a single keyword such as rust, testing or injection.</p></div>`;
   document.querySelectorAll('[data-chat-doc]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const doc = state.documents.find((d) => d.id === a.dataset.chatDoc);
+      if (!doc) return toast('That document is no longer in the library.');
       showView('owl-chat');
-      $('chat-input').value = `Explain the key engineering practices in ${doc.title} and give me a practical checklist.`;
-      $('chat-input').focus();
+      const box = $('chat-input');
+      box.value = `Using document ${doc.id} - ${doc.title} - explain the key engineering practices and give me a practical checklist.`;
+      box.focus();
     })
   );
 }
 $('knowledge-search').addEventListener('input', renderKnowledge);
 
 /* ---------------- Owl AI chat ---------------- */
+const STOPWORDS = new Set(['how', 'what', 'the', 'for', 'and', 'should', 'give', 'me', 'an', 'is', 'are', 'do', 'in', 'of', 'to', 'with', 'on', 'can', 'you', 'explain', 'it', 'this', 'that', 'a', 'i', 'my', 'about', 'from', 'or', 'be', 'use', 'using', 'best', 'practical', 'please']);
+
+function packText(p) {
+  const parts = [
+    p.name, p.family, p.version, p.studyTopics, p.overview?.summary, p.overview?.executionModel, p.overview?.memoryManagement,
+    ...(p.overview?.primaryUseCases || []), ...(p.paradigms || []), ...(p.extensions || []),
+    ...(p.recommendedTools || []), ...(p.commonDefectFamilies || []),
+    ...Object.values(p.tooling || {}).flat(),
+    ...(p.modules || []).map((m) => `${m.title} ${m.explanation} ${(m.bestPractices || []).join(' ')}`),
+    ...(p.securityPitfalls || []).map((x) => `${x.title} ${x.cwe} ${x.vulnerablePattern} ${x.secureFix}`),
+  ];
+  return parts.filter(Boolean).join(' ');
+}
+
 function retrieve(question) {
-  const words = [...new Set(question.toLowerCase().split(/[^a-z0-9+#.-]+/).filter((w) => w.length > 2))];
+  const words = [...new Set(question.toLowerCase().split(/[^a-z0-9+#]+/).filter((w) => w.length > 1 && !STOPWORDS.has(w)))];
+  if (!words.length) return [];
   const score = (hay) => words.reduce((n, w) => n + (hay.includes(w) ? 1 : 0), 0);
   const docs = state.documents.map((d) => ({
-    score: score(`${d.title} ${d.category} ${d.tags.join(' ')} ${d.text}`.toLowerCase()),
+    score: score(`${d.title} ${d.category} ${(d.tags || []).join(' ')} ${d.text}`.toLowerCase()),
     chunk: { id: d.id, title: d.title, text: d.text, url: null },
   }));
   const packs = state.packs.map((p) => ({
-    score: score(`${p.name} ${p.family} ${p.studyTopics} ${p.commonDefectFamilies.join(' ')} ${p.recommendedTools.join(' ')}`.toLowerCase()),
+    score: score(packText(p).toLowerCase()),
     chunk: {
       id: `language-${p.id}`,
       title: `${p.name} language profile`,
-      text: `${p.name} (${p.family}). File extensions: ${p.extensions.join(', ')}. Recommended tools: ${p.recommendedTools.join(', ')}. Common defect families: ${p.commonDefectFamilies.join(', ')}. Study topics: ${p.studyTopics}`,
+      text: `${p.name} (${p.family}). ${p.overview?.summary || p.studyTopics || ''} Tools: ${(p.recommendedTools || []).join(', ')}. Defect families: ${(p.commonDefectFamilies || []).join(', ')}.`,
       url: null,
     },
   }));
@@ -332,6 +466,22 @@ function retrieve(question) {
     .map((x) => x.chunk);
 }
 
+function localAnswer(context, reason) {
+  if (!context.length) {
+    return `I could not reach the AI service (${reason}) and found no matching entry in the local knowledge library. Try a language name (Rust, Go, SQL), a defect family (SQL injection, secrets) or a document title from the Knowledge library.`;
+  }
+  const top = context.slice(0, 3);
+  return `The AI service is unavailable (${reason}), so here is what the local knowledge library says.\n\n` +
+    top.map((c, i) => `${i + 1}. ${c.title}\n${c.text.slice(0, 600)}`).join('\n\n') +
+    '\n\nThis is retrieved documentation, not a generated answer.';
+}
+
+function sourceTarget(id) {
+  if (id.startsWith('language-')) return { view: 'language-packs', input: 'language-search', value: id.slice('language-'.length) };
+  if (/^[A-Z0-9]+(\.[A-Z0-9]+)+$/.test(id)) return { view: 'defect-library', input: 'defect-search', value: id };
+  return { view: 'knowledge', input: 'knowledge-search', value: id };
+}
+
 function addMessage(role, text, sources = []) {
   const wrap = document.createElement('div');
   wrap.className = `chat-message ${role}`;
@@ -345,10 +495,11 @@ function addMessage(role, text, sources = []) {
   const para = document.createElement('p');
   para.textContent = text;
   bubble.append(title, para);
-  if (sources.length) {
+  const list = Array.isArray(sources) ? sources.map((x) => (typeof x === 'string' ? { id: x, title: x } : x)) : [];
+  if (list.length) {
     const src = document.createElement('div');
     src.className = 'message-sources';
-    sources.forEach((s) => {
+    list.forEach((s) => {
       const a = document.createElement('a');
       a.textContent = s.title || s.id;
       if (s.url) {
@@ -356,10 +507,16 @@ function addMessage(role, text, sources = []) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       } else {
-        a.href = '#knowledge';
+        a.href = '#';
         a.addEventListener('click', (e) => {
           e.preventDefault();
-          showView('knowledge');
+          const t = sourceTarget(s.id || '');
+          showView(t.view);
+          const input = $(t.input);
+          if (input) {
+            input.value = t.value;
+            input.dispatchEvent(new Event('input'));
+          }
         });
       }
       src.appendChild(a);
@@ -369,31 +526,38 @@ function addMessage(role, text, sources = []) {
   wrap.append(avatar, bubble);
   $('chat-messages').appendChild(wrap);
   $('chat-messages').scrollTop = $('chat-messages').scrollHeight;
+  return wrap;
 }
 
 async function sendChat(question) {
-  if (state.chatBusy || !question.trim()) return;
+  if (state.chatBusy) return toast('Still answering the previous question...');
+  if (!question.trim()) return;
   state.chatBusy = true;
-  addMessage('user', question);
-  const context = retrieve(question);
-  addMessage('assistant', 'Searching the platform knowledge and preparing a grounded response...');
-  const placeholder = $('chat-messages').lastElementChild;
   try {
-    const data = await postJson('/api/chat', { question, context });
-    placeholder.remove();
-    addMessage('assistant', data.answer || 'No answer returned.', data.sources || context.map((c) => ({ id: c.id, title: c.title })));
-  } catch (err) {
-    placeholder.remove();
-    addMessage(
-      'assistant',
-      `I could not reach the AI service: ${err.message}. The local knowledge library is still available under Knowledge library.`
-    );
+    addMessage('user', question);
+    const context = retrieve(question);
+    if (!context.length) {
+      addMessage('assistant', localAnswer([], 'no matching entry'));
+      return;
+    }
+    addMessage('assistant', 'Searching the platform knowledge and preparing a grounded response...');
+    const placeholder = $('chat-messages').lastElementChild;
+    try {
+      const data = await postJson('/api/chat', { question, context });
+      placeholder.remove();
+      addMessage('assistant', data.answer || localAnswer(context, 'empty answer'), data.sources || context.map((c) => ({ id: c.id, title: c.title })));
+    } catch (err) {
+      placeholder.remove();
+      const reason = err.code === 'NO_API' ? 'the chat API is not deployed' : err.message;
+      addMessage('assistant', localAnswer(context, reason), context.map((c) => ({ id: c.id, title: c.title })));
+    }
   } finally {
     state.chatBusy = false;
   }
 }
 $('chat-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (state.chatBusy) return toast('Still answering the previous question...');
   const q = $('chat-input').value.trim();
   $('chat-input').value = '';
   sendChat(q);
@@ -406,6 +570,7 @@ $('chat-input').addEventListener('keydown', (e) => {
 });
 document.querySelectorAll('[data-prompt]').forEach((b) =>
   b.addEventListener('click', () => {
+    if (state.chatBusy) return;
     $('chat-input').value = b.dataset.prompt;
     $('chat-form').requestSubmit();
   })
@@ -416,26 +581,54 @@ $('clear-chat').addEventListener('click', () => {
 });
 
 /* ---------------- Certificate studio ---------------- */
-$('cert-date').value = new Date().toISOString().slice(0, 10);
+(function setDefaultCertDate() {
+  const t = new Date();
+  const iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  $('cert-date').value = iso;
+  $('cert-date').max = iso;
+})();
 $('certificate-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = $('cert-name').value.trim();
   const track = $('cert-track').value;
-  const score = Number($('cert-score').value);
+  const rawScore = $('cert-score').value.trim();
+  const score = Number(rawScore);
   const date = $('cert-date').value;
-  if (!name || score < 0 || score > 100 || !date) return toast('Enter a valid name, score and date.');
-  const id = `MCO-${new Date(date).getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const d = new Date(`${date}T00:00:00`);
+  if (!name || rawScore === '' || !Number.isFinite(score) || score < 0 || score > 100 || !date || Number.isNaN(d.getTime())) {
+    return toast('Enter a valid name, score (0-100) and date.');
+  }
+  const id = `MCO-${d.getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const nice = d.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
-  $('certificate-preview').innerHTML = `<div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate of Learning</h2><p>This certifies that</p><div class="cert-name">${esc(name)}</div><p>has completed the self-assessed learning track</p><b>${esc(track)}</b><p class="cert-meta">ASSESSMENT SCORE: ${score}% &nbsp; · &nbsp; COMPLETED ${esc(nice.toUpperCase())}</p><img src="/assets/owl-logo.png" alt="MasterCode Owl logo"><div class="cert-id">CERTIFICATE ID: ${id}<br>SELF-ASSESSMENT RECORD · NOT ACCREDITED</div><div class="cert-stamp">MASTER<br>CODE<br>OWL</div></div><button type="button" class="print-cert-btn" id="print-cert-btn">Print / Save as PDF ↗</button>`;
+  $('certificate-preview').innerHTML = `<div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate of Learning</h2><p>This certifies that</p><div class="cert-name">${esc(name)}</div><p>has completed the self-assessed learning track</p><b>${esc(track)}</b><p class="cert-meta">ASSESSMENT SCORE: ${esc(score)}% &nbsp; · &nbsp; COMPLETED ${esc(nice.toUpperCase())}</p><img src="/assets/owl-logo.png" alt="MasterCode Owl logo"><div class="cert-id">CERTIFICATE ID: ${esc(id)}<br>SELF-ASSESSMENT RECORD · NOT ACCREDITED</div><div class="cert-stamp">MASTER<br>CODE<br>OWL</div></div><button type="button" class="print-cert-btn" id="print-cert-btn">Print / Save as PDF ↗</button>`;
   toast('Certificate generated. Use the print control to save it as PDF.');
 });
 $('certificate-preview').addEventListener('click', (e) => {
-  if (e.target && e.target.id === 'print-cert-btn') window.print();
+  if (e.target.closest && e.target.closest('#print-cert-btn')) window.print();
 });
 
+/* ---------------- Theme toggle ---------------- */
+function paintThemeToggle() {
+  const btn = $('theme-toggle');
+  if (!btn) return;
+  const light = getTheme() === 'light';
+  btn.innerHTML = `<span data-icon="${light ? 'moon' : 'sun'}"></span>`;
+  hydrateIcons(btn);
+  btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  btn.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+  btn.setAttribute('aria-pressed', String(light));
+}
+initTheme();
+paintThemeToggle();
+$('theme-toggle')?.addEventListener('click', () => {
+  toggleTheme();
+  paintThemeToggle();
+});
+document.addEventListener('theme:changed', paintThemeToggle);
+
 /* ---------------- Boot ---------------- */
-document.addEventListener('view:shown', (name) => {
+document.addEventListener('view:shown', (e) => {
+  const name = e.detail;
   if (name === 'language-packs') renderLanguages();
   if (name === 'knowledge') renderKnowledge();
   if (name === 'owl-chat') $('chat-input').focus();
