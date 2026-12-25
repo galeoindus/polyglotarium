@@ -264,7 +264,7 @@ test('language aliases normalise the way lib.rs does', () => {
 
 test('all 18 rules fire on their own language', () => {
   const samples = [
-    ['MC.SECRET.001', 'const api_key = "abcdefgh12345";', 'javascript'],
+    ['MC.SECRET.001', 'const api_key = "abcdefgh12345";', 'javascript'], // gitleaks:allow - test fixture, not a credential
     ['MC.MAINT.001', '// TODO: fix this', 'javascript'],
     ['JS.SEC.001', 'eval(input);', 'javascript'],
     ['JS.SEC.002', 'node.innerHTML = html;', 'javascript'],
