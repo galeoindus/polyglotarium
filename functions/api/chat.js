@@ -118,47 +118,53 @@ async function askOpenRouter(prompt, env) {
   if (!slots.length) return null;
 
   const model = envVar(env, 'OPENROUTER_MODEL') || OPENROUTER_DEFAULT_MODEL;
-  const payload = JSON.stringify({
-    model,
-    messages: [{ role: 'user', content: prompt }],
-    max_tokens: 900,
-    temperature: 0.2,
-  });
-
+  // Reasoning models can spend the whole budget on hidden reasoning tokens and return an
+  // empty answer with finish_reason "length" - retry once with a larger budget.
+  const budgets = [2048, 4096];
   let failure = null;
+
   for (const [slot, key] of slots) {
-    try {
-      const response = await fetch(OPENROUTER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${key}`,
-          'HTTP-Referer': OPENROUTER_REFERER,
-          'X-Title': OPENROUTER_TITLE,
-        },
-        body: payload,
-      });
-      if (response.status !== 200) {
-        const detail = (await response.text().catch(() => '')).slice(0, 200);
-        failure = { provider: 'openrouter', slot, status: response.status, detail };
-        continue;
-      }
-      const value = await response.json();
-      const answer = value?.choices?.[0]?.message?.content;
-      if (typeof answer !== 'string' || !answer) {
+    for (const maxTokens of budgets) {
+      try {
+        const response = await fetch(OPENROUTER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${key}`,
+            'HTTP-Referer': OPENROUTER_REFERER,
+            'X-Title': OPENROUTER_TITLE,
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: prompt }],
+            max_tokens: maxTokens,
+            temperature: 0.2,
+            reasoning: { exclude: true },
+          }),
+        });
+        if (response.status !== 200) {
+          const detail = (await response.text().catch(() => '')).slice(0, 200);
+          failure = { provider: 'openrouter', slot, status: response.status, detail };
+          break; // the same key will not do better with a larger budget
+        }
+        const value = await response.json();
+        const choice = value?.choices?.[0];
+        const answer = choice?.message?.content;
+        if (typeof answer === 'string' && answer.trim()) {
+          const usedModel = typeof value?.model === 'string' && value.model ? value.model : model;
+          return { answer, model: usedModel, provider: 'openrouter', key_slot: slot };
+        }
         failure = {
           provider: 'openrouter',
           slot,
           status: response.status,
-          detail: 'empty answer: ' + JSON.stringify(value).slice(0, 300),
+          detail: `empty answer (finish_reason: ${choice?.finish_reason || 'unknown'}, max_tokens: ${maxTokens})`,
         };
-        continue;
+        if (choice?.finish_reason !== 'length') break;
+      } catch (err) {
+        failure = { provider: 'openrouter', slot, status: 0, detail: String(err).slice(0, 200) };
+        break;
       }
-      const usedModel = typeof value?.model === 'string' && value.model ? value.model : model;
-      return { answer, model: usedModel, provider: 'openrouter', key_slot: slot };
-    } catch (err) {
-      failure = { provider: 'openrouter', slot, status: 0, detail: String(err).slice(0, 200) };
-      continue;
     }
   }
   return { failure };

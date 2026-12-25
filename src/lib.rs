@@ -546,8 +546,9 @@ async fn openrouter_chat(prompt: &str, env: &Env) -> Result<Option<(String, Stri
         let payload = json!({
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 900,
-            "temperature": 0.2
+            "max_tokens": 2048,
+            "temperature": 0.2,
+            "reasoning": {"exclude": true}
         });
         let mut init = RequestInit::new();
         init.with_method(Method::Post)
