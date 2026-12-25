@@ -529,7 +529,7 @@ async fn openrouter_chat(prompt: &str, env: &Env) -> Result<Option<(String, Stri
         .map(|v| v.to_string())
         .unwrap_or_else(|_| "openrouter/auto".into());
     for (slot, key) in keys {
-        let mut headers = Headers::new();
+        let headers = Headers::new();
         headers.set("Content-Type", "application/json")?;
         headers.set("Authorization", &format!("Bearer {}", key))?;
         headers.set("HTTP-Referer", "https://polyglotarium.pages.dev")?;
