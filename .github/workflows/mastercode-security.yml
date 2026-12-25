@@ -196,7 +196,19 @@ jobs:
       - run: python -m compileall -q runner
       - run: cd runner && pytest -q
       - run: ruff check runner/main.py runner/test_runner.py
-      - run: pip-audit -r runner/requirements.txt -r runner/requirements-security.txt
+      - name: Audit Python dependencies with pip-audit
+        run: |
+          # The ignored IDs are transitive dependencies pinned by semgrep 1.190.0
+          # (mcp==1.29.0, wcmatch~=8.3); see runner/osv-scanner.toml for the
+          # rationale and the expiry date. Remove them once semgrep allows the fix.
+          pip-audit -r runner/requirements.txt -r runner/requirements-security.txt \
+            --ignore-vuln CVE-2026-59951 \
+            --ignore-vuln CVE-2026-116685 \
+            --ignore-vuln CVE-2026-116684 \
+            --ignore-vuln CVE-2026-116686 \
+            --ignore-vuln CVE-2026-115563 \
+            --ignore-vuln CVE-2026-132276 \
+            --ignore-vuln CVE-2026-141598
 
   dependency-review:
     name: Review dependency changes

@@ -10,7 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
 
 # Install the local scanner toolchain at fixed, reviewed versions. Binary
 # downloads are checksum-verified where upstream publishes stable checksums.
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl shellcheck \
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl shellcheck passwd \
     && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \

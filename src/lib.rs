@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};

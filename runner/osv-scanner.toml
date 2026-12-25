@@ -1,0 +1,42 @@
+# Time-boxed vulnerability exceptions for the Python runner dependency files.
+#
+# Every entry below is a transitive dependency that semgrep 1.190.0 pins to a
+# vulnerable version (semgrep requires mcp==1.29.0 and wcmatch~=8.3). The fixed
+# releases exist but cannot be installed until semgrep widens those pins, so the
+# finding is suppressed with an expiry date instead of being ignored forever.
+# Remove the entry as soon as a semgrep release accepts the fixed versions.
+
+[[IgnoredVulns]]
+id = "GHSA-5h93-6whr-6q8j"
+effectiveUntil = 2027-01-31
+reason = "mcp 1.29.0 is pinned by semgrep 1.190.0; fixed in mcp 1.30.0. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-84m7-p3x7-pcfv"
+effectiveUntil = 2027-01-31
+reason = "mcp 1.29.0 is pinned by semgrep 1.190.0; fixed in mcp 1.30.0. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-qx49-fqc8-xw99"
+effectiveUntil = 2027-01-31
+reason = "mcp 1.29.0 is pinned by semgrep 1.190.0; fixed in mcp 1.30.0. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-rwrf-2pqf-9j8j"
+effectiveUntil = 2027-01-31
+reason = "mcp 1.29.0 is pinned by semgrep 1.190.0; fixed in mcp 1.30.0. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-w4fh-qvv9-3v23"
+effectiveUntil = 2027-01-31
+reason = "mcp 1.29.0 is pinned by semgrep 1.190.0; fixed in mcp 1.30.0. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-53pm-wgxf-c6qf"
+effectiveUntil = 2027-01-31
+reason = "wcmatch 8.5.2 is pinned by semgrep 1.190.0 (wcmatch~=8.3); fixed in wcmatch 11.2. CI-only SAST tooling, not a runtime dependency."
+
+[[IgnoredVulns]]
+id = "GHSA-5fhc-4v76-7q52"
+effectiveUntil = 2027-01-31
+reason = "wcmatch 8.5.2 is pinned by semgrep 1.190.0 (wcmatch~=8.3); fixed in wcmatch 13.0.0. CI-only SAST tooling, not a runtime dependency."
