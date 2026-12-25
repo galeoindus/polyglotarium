@@ -203,3 +203,14 @@
 /* .certificate-preview and .cert-placeholder are light by design (cream
    certificate sheet) and are intentionally left untouched, as is the dark
    .print-cert-btn that sits on that sheet. */
+
+/* Chat markdown content in light mode (message-text was dark-theme only). */
+[data-theme="light"] .message-text{color:#33475b}
+[data-theme="light"] .message-text h3,
+[data-theme="light"] .message-text h4,
+[data-theme="light"] .message-text h5,
+[data-theme="light"] .message-text h6{color:#14293c}
+[data-theme="light"] .message-text strong{color:#14293c}
+[data-theme="light"] .message-text code{background:#e3ecf6;border-color:rgba(15,32,54,.14);color:#14293c}
+[data-theme="light"] .message-text pre{background:#f2f7fc;border-color:rgba(15,32,54,.14)}
+[data-theme="light"] .message-text a{color:#0a6b80}

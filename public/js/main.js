@@ -716,9 +716,15 @@ async function init() {
   getJson('/api/health')
     .then((health) => {
       $('engine-status').textContent = `API ${health.version} online`;
+      const ai = health.ai || {};
+      const ready = Boolean(ai.workers_ai) || Number(ai.openrouter_keys_configured) > 0;
+      const status = $('chat-ai-status');
+      if (status) status.textContent = ready ? 'AI READY' : 'AI NOT CONFIGURED';
     })
     .catch(() => {
       $('engine-status').textContent = 'Static UI loaded · API unavailable';
+      const status = $('chat-ai-status');
+      if (status) status.textContent = 'AI UNAVAILABLE';
     });
   try {
     const [kb, packIndex] = await Promise.all([
