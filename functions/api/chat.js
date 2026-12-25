@@ -146,7 +146,12 @@ async function askOpenRouter(prompt, env) {
       const value = await response.json();
       const answer = value?.choices?.[0]?.message?.content;
       if (typeof answer !== 'string' || !answer) {
-        failure = { provider: 'openrouter', slot, status: response.status, detail: 'empty answer' };
+        failure = {
+          provider: 'openrouter',
+          slot,
+          status: response.status,
+          detail: 'empty answer: ' + JSON.stringify(value).slice(0, 300),
+        };
         continue;
       }
       const usedModel = typeof value?.model === 'string' && value.model ? value.model : model;
