@@ -1,0 +1,42 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "version": "starter",
+  "family": "Scientific",
+  "extensions": [
+    "jl"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Multiple dispatch, parametric types, inference, broadcasting and package environments.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Multiple dispatch, parametric types, inference, broadcasting and package environments.",
+  "commonDefectFamilies": [
+    "type instability",
+    "allocation regression",
+    "world age confusion"
+  ],
+  "recommendedTools": [
+    "JET.jl",
+    "Aqua.jl",
+    "JuliaFormatter"
+  ],
+  "tooling": {
+    "linters": [
+      "JET.jl",
+      "Aqua.jl",
+      "JuliaFormatter"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

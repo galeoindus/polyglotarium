@@ -1,635 +1,712 @@
 {
-  "version": "0.1.0",
-  "schema": "/schemas/language-pack.schema.json",
+  "version": "2.0",
   "count": 60,
-  "language_packs": [
+  "packs": [
     {
-      "id": "rust",
-      "name": "Rust",
+      "id": "abap",
+      "name": "ABAP",
+      "version": "starter",
+      "family": "Enterprise",
+      "extensions": [
+        "abap"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "ABAP syntax, Open SQL, CDS views, RAP, authorization objects and transport lifecycle.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "ABAP syntax, Open SQL, CDS views, RAP, authorization objects and transport lifecycle.",
+      "commonDefectFamilies": [
+        "SQL performance",
+        "authorization check missing",
+        "update task inconsistency",
+        "obsolete API"
+      ],
+      "recommendedTools": [
+        "ABAP Development Tools",
+        "ATC",
+        "ABAP Test Cockpit"
+      ],
+      "tooling": {
+        "linters": [
+          "ABAP Development Tools",
+          "ATC",
+          "ABAP Test Cockpit"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "version": "starter",
+      "family": "Safety-critical",
+      "extensions": [
+        "adb",
+        "ads"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Strong typing, contracts, tasking, generics, representation clauses and SPARK verification.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Strong typing, contracts, tasking, generics, representation clauses and SPARK verification.",
+      "commonDefectFamilies": [
+        "range constraint failure",
+        "aliasing surprises",
+        "tasking deadlock",
+        "unchecked conversion"
+      ],
+      "recommendedTools": [
+        "GNAT",
+        "GNATprove",
+        "Alire"
+      ],
+      "tooling": {
+        "linters": [
+          "GNAT",
+          "GNATprove",
+          "Alire"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "apex",
+      "name": "Apex",
+      "version": "starter",
+      "family": "Enterprise cloud",
+      "extensions": [
+        "cls",
+        "trigger"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Triggers, governor limits, SOQL/SOSL, sharing modes, async Apex and test data factories.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Triggers, governor limits, SOQL/SOSL, sharing modes, async Apex and test data factories.",
+      "commonDefectFamilies": [
+        "SOQL injection",
+        "sharing bypass",
+        "governor limit overflow",
+        "bulkification failure"
+      ],
+      "recommendedTools": [
+        "Salesforce Code Analyzer",
+        "PMD Apex",
+        "Apex tests"
+      ],
+      "tooling": {
+        "linters": [
+          "Salesforce Code Analyzer",
+          "PMD Apex",
+          "Apex tests"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly",
+      "version": "starter",
       "family": "Systems",
       "extensions": [
-        "rs"
+        "asm",
+        "s",
+        "S"
       ],
-      "recommended_tools": [
-        "rustc",
-        "cargo",
-        "clippy",
-        "rustfmt"
-      ],
-      "common_defect_families": [
-        "borrow/lifetime misuse",
-        "panic paths and unwrap",
-        "unsafe blocks",
-        "error propagation",
-        "dependency advisories"
-      ],
-      "study_topics": "Ownership and borrowing; Result/Option; traits and generics; async runtime; unsafe boundaries.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Instruction sets, ABI, registers, stack discipline, memory model and platform-specific calling conventions.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Instruction sets, ABI, registers, stack discipline, memory model and platform-specific calling conventions.",
+      "commonDefectFamilies": [
+        "register clobber",
+        "stack misalignment",
+        "buffer overwrite",
+        "calling convention mismatch"
+      ],
+      "recommendedTools": [
+        "NASM",
+        "GNU assembler",
+        "LLVM MC"
+      ],
+      "tooling": {
+        "linters": [
+          "NASM",
+          "GNU assembler",
+          "LLVM MC"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "python",
-      "name": "Python",
-      "family": "General purpose",
+      "id": "bash",
+      "name": "Bash",
+      "version": "5.2",
+      "family": "Shell",
       "extensions": [
-        "py",
-        "pyi"
+        "sh",
+        "bash"
       ],
-      "recommended_tools": [
-        "ruff",
-        "mypy",
-        "pyright",
-        "pytest",
-        "bandit"
+      "iconSvgId": "icon-bash",
+      "paradigms": [
+        "Imperative",
+        "Pipeline-oriented"
       ],
-      "common_defect_families": [
-        "bare except",
-        "unsafe pickle",
-        "shell=True",
-        "mutable defaults",
-        "untyped boundaries"
-      ],
-      "study_topics": "Exceptions, typing, packaging, async IO, data model, dependency isolation.",
+      "detailLevel": "deep",
       "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "javascript",
-      "name": "JavaScript",
-      "family": "Web",
-      "extensions": [
-        "js",
-        "mjs",
-        "cjs",
-        "jsx"
+      "overview": {
+        "summary": "The POSIX/GNU shell used for automation, CI steps and glue scripts; every command is a process and every expansion is a potential injection.",
+        "executionModel": "Interpreted line by line; each command runs as a child process and pipelines connect file descriptors.",
+        "memoryManagement": "The kernel manages process memory; the shell's own state is environment variables and positional parameters.",
+        "primaryUseCases": [
+          "CI pipelines",
+          "Release scripts",
+          "Local automation",
+          "Container entrypoints"
+        ]
+      },
+      "studyTopics": "Quoting and word splitting, strict mode, traps and temp files, argument parsing.",
+      "commonDefectFamilies": [
+        "unquoted variables",
+        "curl | bash",
+        "eval of input",
+        "missing set -e",
+        "world-writable files"
       ],
-      "recommended_tools": [
-        "eslint",
-        "npm audit",
-        "semgrep",
-        "vitest"
+      "recommendedTools": [
+        "shellcheck",
+        "shfmt",
+        "bats"
       ],
-      "common_defect_families": [
-        "eval",
-        "DOM XSS",
-        "empty catch",
-        "unhandled promise",
-        "prototype pollution"
+      "tooling": {
+        "linters": [
+          "ShellCheck",
+          "shfmt"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "Trivy"
+        ],
+        "packageManagers": [
+          "apt",
+          "brew",
+          "nix"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "bash-quoting",
+          "title": "Quoting and word splitting",
+          "difficulty": "Beginner",
+          "explanation": "An unquoted $var is split on whitespace and glob-expanded; a filename with a space or a ; changes the command.",
+          "bestPractices": [
+            "Quote every expansion: \"$var\", \"${arr[@]}\".",
+            "Use -- before user-supplied arguments.",
+            "Prefer arrays over string-joined argument lists."
+          ],
+          "codeExample": {
+            "badCode": "rm -rf $dir/$name",
+            "goodCode": "rm -rf -- \"$dir/$name\"",
+            "rationale": "Quoting keeps the path as one argument and -- stops it being parsed as an option."
+          }
+        },
+        {
+          "topicId": "bash-strict-mode",
+          "title": "set -euo pipefail and traps",
+          "difficulty": "Intermediate",
+          "explanation": "Without -e a failing command is ignored; without -u an unset variable expands to empty; without pipefail only the last pipeline command decides the status.",
+          "bestPractices": [
+            "Start scripts with set -euo pipefail.",
+            "Use an EXIT trap to clean temporary files.",
+            "Use mktemp for temp files, never a fixed /tmp path."
+          ],
+          "codeExample": {
+            "badCode": "cp data.csv /tmp/data.csv\nprocess /tmp/data.csv",
+            "goodCode": "set -euo pipefail\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\ncp data.csv \"$tmp/data.csv\"\nprocess \"$tmp/data.csv\"",
+            "rationale": "A unique directory per run and an EXIT trap clean up on every path."
+          }
+        },
+        {
+          "topicId": "bash-input",
+          "title": "Never eval untrusted input",
+          "difficulty": "Security-Critical",
+          "explanation": "eval re-parses its arguments as shell code, so any input it touches can run commands. curl | bash has the same trust problem with remote content.",
+          "bestPractices": [
+            "Use case/if to dispatch, not eval.",
+            "Download a script, verify its checksum, then run it.",
+            "Pass data through arguments or stdin, not through generated code."
+          ],
+          "codeExample": {
+            "badCode": "eval \"cmd=$user_input\"",
+            "goodCode": "case \"$user_input\" in\n  build) run_build ;;\n  test)  run_test ;;\n  *) echo 'unknown command' >&2; exit 2 ;;\nesac",
+            "rationale": "The allow-list of cases means the input never becomes shell syntax."
+          }
+        },
+        {
+          "topicId": "bash-args",
+          "title": "Argument parsing and exit codes",
+          "difficulty": "Intermediate",
+          "explanation": "Scripts that read $1 directly break on flags; getopts or a while/case loop gives a real CLI contract and a usage message.",
+          "bestPractices": [
+            "Use getopts or a while [[ $# -gt 0 ]] loop.",
+            "Exit non-zero on invalid input and print usage to stderr.",
+            "Return 0 only on success; let set -e propagate failures."
+          ],
+          "codeExample": {
+            "badCode": "file=$1\nif [[ $2 == --force ]]; then force=1; fi",
+            "goodCode": "force=0\nwhile [[ $# -gt 0 ]]; do\n  case \"$1\" in\n    --force) force=1; shift ;;\n    -h|--help) usage; exit 0 ;;\n    *) file=$1; shift ;;\n  esac\ndone",
+            "rationale": "Options work in any order and unknown arguments do not silently pass through."
+          }
+        }
       ],
-      "study_topics": "Event loop, closures, modules, promises, DOM, browser security.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "typescript",
-      "name": "TypeScript",
-      "family": "Web",
-      "extensions": [
-        "ts",
-        "tsx"
+      "securityPitfalls": [
+        {
+          "ruleId": "SH-SEC-001",
+          "cwe": "CWE-78",
+          "severity": "HIGH",
+          "title": "Unquoted variable in a command",
+          "vulnerablePattern": "rm -rf $dir/$name",
+          "secureFix": "rm -rf -- \"$dir/$name\""
+        },
+        {
+          "ruleId": "SH-SEC-002",
+          "cwe": "CWE-494",
+          "severity": "HIGH",
+          "title": "Remote script piped straight into a shell",
+          "vulnerablePattern": "curl -sSL https://example.com/install.sh | bash",
+          "secureFix": "curl -fsSLO https://example.com/install.sh\nsha256sum -c install.sh.sha256\nbash install.sh"
+        },
+        {
+          "ruleId": "SH-SEC-003",
+          "cwe": "CWE-732",
+          "severity": "MEDIUM",
+          "title": "World-writable permission on a generated file",
+          "vulnerablePattern": "chmod 777 /tmp/app.log",
+          "secureFix": "chmod 600 /tmp/app.log"
+        }
       ],
-      "recommended_tools": [
-        "tsc",
-        "eslint",
-        "vitest",
-        "typescript-eslint"
-      ],
-      "common_defect_families": [
-        "unsafe any",
-        "type assertion",
-        "nullability gap",
-        "DOM XSS",
-        "promise rejection"
-      ],
-      "study_topics": "Structural type system, generics, narrowing, declaration files, runtime validation.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "go",
-      "name": "Go",
-      "family": "Systems",
-      "extensions": [
-        "go"
-      ],
-      "recommended_tools": [
-        "go vet",
-        "staticcheck",
-        "gosec",
-        "golangci-lint"
-      ],
-      "common_defect_families": [
-        "ignored errors",
-        "goroutine leak",
-        "race condition",
-        "nil interface",
-        "unsafe SQL"
-      ],
-      "study_topics": "Interfaces, errors, context cancellation, concurrency, modules and testing.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "java",
-      "name": "Java",
-      "family": "JVM",
-      "extensions": [
-        "java"
-      ],
-      "recommended_tools": [
-        "javac",
-        "SpotBugs",
-        "Checkstyle",
-        "PMD"
-      ],
-      "common_defect_families": [
-        "null dereference",
-        "resource leak",
-        "unsafe deserialization",
-        "race condition",
-        "injection"
-      ],
-      "study_topics": "JVM, generics, collections, exceptions, concurrency, modules and dependency management.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "kotlin",
-      "name": "Kotlin",
-      "family": "JVM",
-      "extensions": [
-        "kt",
-        "kts"
-      ],
-      "recommended_tools": [
-        "kotlinc",
-        "detekt",
-        "ktlint"
-      ],
-      "common_defect_families": [
-        "nullability escape",
-        "coroutine cancellation",
-        "scope leak",
-        "platform type risk"
-      ],
-      "study_topics": "Null safety, coroutines, extension functions, data classes, Java interoperability.",
-      "coverage": "starter-profile",
       "references": []
     },
     {
       "id": "c",
       "name": "C",
+      "version": "starter",
       "family": "Systems",
       "extensions": [
         "c",
         "h"
       ],
-      "recommended_tools": [
-        "clang-tidy",
-        "cppcheck",
-        "CodeQL",
-        "ASan",
-        "UBSan"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Pointers, manual memory, integer promotions, preprocessor, ABI and sanitizers.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Pointers, manual memory, integer promotions, preprocessor, ABI and sanitizers.",
+      "commonDefectFamilies": [
         "buffer overflow",
         "use after free",
         "integer overflow",
         "format string",
         "undefined behavior"
       ],
-      "study_topics": "Pointers, manual memory, integer promotions, preprocessor, ABI and sanitizers.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "cpp",
-      "name": "C++",
-      "family": "Systems",
-      "extensions": [
-        "cc",
-        "cpp",
-        "cxx",
-        "hpp",
-        "hh"
-      ],
-      "recommended_tools": [
+      "recommendedTools": [
         "clang-tidy",
         "cppcheck",
         "CodeQL",
         "ASan",
         "UBSan"
       ],
-      "common_defect_families": [
-        "lifetime defect",
-        "iterator invalidation",
-        "data race",
-        "undefined behavior",
-        "exception safety"
-      ],
-      "study_topics": "RAII, move semantics, templates, smart pointers, concurrency and standard library.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "csharp",
-      "name": "C#",
-      "family": ".NET",
-      "extensions": [
-        "cs"
-      ],
-      "recommended_tools": [
-        "Roslyn analyzers",
-        "dotnet format",
-        "Security Code Scan"
-      ],
-      "common_defect_families": [
-        "null reference",
-        "async deadlock",
-        "disposal omission",
-        "injection"
-      ],
-      "study_topics": "CLR, LINQ, async/await, nullable types, dependency injection and disposal.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "fsharp",
-      "name": "F#",
-      "family": ".NET",
-      "extensions": [
-        "fs",
-        "fsx"
-      ],
-      "recommended_tools": [
-        "dotnet build",
-        "Fantomas",
-        "FsCheck"
-      ],
-      "common_defect_families": [
-        "partial pattern match",
-        "mutable state leak",
-        "interop null"
-      ],
-      "study_topics": "Algebraic data types, pattern matching, computation expressions and functional domain design.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "php",
-      "name": "PHP",
-      "family": "Web",
-      "extensions": [
-        "php",
-        "phtml"
-      ],
-      "recommended_tools": [
-        "PHPStan",
-        "Psalm",
-        "PHPUnit",
-        "Composer audit"
-      ],
-      "common_defect_families": [
-        "SQL injection",
-        "XSS",
-        "unsafe unserialize",
-        "mass assignment"
-      ],
-      "study_topics": "Request lifecycle, Composer, type declarations, sessions, output escaping and framework security.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "ruby",
-      "name": "Ruby",
-      "family": "General purpose",
-      "extensions": [
-        "rb",
-        "rake"
-      ],
-      "recommended_tools": [
-        "RuboCop",
-        "Brakeman",
-        "RSpec"
-      ],
-      "common_defect_families": [
-        "unsafe YAML",
-        "mass assignment",
-        "SQL injection",
-        "block capture bug"
-      ],
-      "study_topics": "Blocks, mixins, metaprogramming, gems, Rails security and test design.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "swift",
-      "name": "Swift",
-      "family": "Apple",
-      "extensions": [
-        "swift"
-      ],
-      "recommended_tools": [
-        "swiftc",
-        "SwiftLint",
-        "SwiftFormat"
-      ],
-      "common_defect_families": [
-        "retain cycle",
-        "force unwrap",
-        "actor isolation error",
-        "unsafe pointer"
-      ],
-      "study_topics": "Value/reference semantics, optionals, protocols, ARC, concurrency and Swift packages.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "objective-c",
-      "name": "Objective-C",
-      "family": "Apple",
-      "extensions": [
-        "m",
-        "mm",
-        "h"
-      ],
-      "recommended_tools": [
-        "clang",
-        "OCLint",
-        "Infer"
-      ],
-      "common_defect_families": [
-        "retain cycle",
-        "manual memory defect",
-        "nil contract confusion"
-      ],
-      "study_topics": "Message dispatch, ARC, ownership conventions, bridging and runtime introspection.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "scala",
-      "name": "Scala",
-      "family": "JVM",
-      "extensions": [
-        "scala",
-        "sc"
-      ],
-      "recommended_tools": [
-        "scalac",
-        "Scalafmt",
-        "Scalafix"
-      ],
-      "common_defect_families": [
-        "null interop",
-        "effect leakage",
-        "non-exhaustive match"
-      ],
-      "study_topics": "JVM, functional collections, implicits/givens, type inference and effect systems.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "clang-tidy",
+          "cppcheck",
+          "CodeQL",
+          "ASan",
+          "UBSan"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "clojure",
       "name": "Clojure",
+      "version": "starter",
       "family": "JVM",
       "extensions": [
         "clj",
         "cljs",
         "cljc"
       ],
-      "recommended_tools": [
-        "clj-kondo",
-        "Eastwood"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Persistent data structures, sequence abstraction, macros, specs and JVM interop.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Persistent data structures, sequence abstraction, macros, specs and JVM interop.",
+      "commonDefectFamilies": [
         "mutable state leak",
         "lazy sequence cost",
         "interop failure"
       ],
-      "study_topics": "Persistent data structures, sequence abstraction, macros, specs and JVM interop.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "clj-kondo",
+        "Eastwood"
+      ],
+      "tooling": {
+        "linters": [
+          "clj-kondo",
+          "Eastwood"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "elixir",
-      "name": "Elixir",
-      "family": "BEAM",
+      "id": "cobol",
+      "name": "COBOL",
+      "version": "starter",
+      "family": "Enterprise",
       "extensions": [
-        "ex",
-        "exs"
+        "cbl",
+        "cob",
+        "cpy"
       ],
-      "recommended_tools": [
-        "Credo",
-        "Dialyzer",
-        "mix test"
-      ],
-      "common_defect_families": [
-        "supervision gap",
-        "message protocol mismatch",
-        "unbounded process creation"
-      ],
-      "study_topics": "OTP supervision, processes, message passing, pattern matching and Ecto query safety.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Fixed/free format, copybooks, record layouts, decimal arithmetic and transaction systems.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Fixed/free format, copybooks, record layouts, decimal arithmetic and transaction systems.",
+      "commonDefectFamilies": [
+        "numeric truncation",
+        "file status ignored",
+        "uninitialized working storage",
+        "unsafe data movement"
+      ],
+      "recommendedTools": [
+        "GnuCOBOL",
+        "IBM Enterprise COBOL",
+        "SonarQube"
+      ],
+      "tooling": {
+        "linters": [
+          "GnuCOBOL",
+          "IBM Enterprise COBOL",
+          "SonarQube"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "erlang",
-      "name": "Erlang",
-      "family": "BEAM",
+      "id": "cpp",
+      "name": "C++",
+      "version": "C++23",
+      "family": "Systems",
       "extensions": [
-        "erl",
-        "hrl"
+        "cpp",
+        "cc",
+        "cxx",
+        "hpp",
+        "h"
       ],
-      "recommended_tools": [
-        "Dialyzer",
-        "rebar3",
-        "EUnit"
+      "iconSvgId": "icon-cpp",
+      "paradigms": [
+        "Object-Oriented",
+        "Generic",
+        "Procedural"
       ],
-      "common_defect_families": [
-        "supervision gap",
-        "atom table growth",
-        "message protocol mismatch"
-      ],
-      "study_topics": "OTP, supervisors, gen_server, immutable messages, hot code upgrades and distribution.",
+      "detailLevel": "deep",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Systems language with direct memory control, templates and zero-cost abstractions; used for engines, tooling and performance-critical code.",
+        "executionModel": "Compiled ahead of time to native machine code; undefined behaviour is not diagnosed by the compiler.",
+        "memoryManagement": "Manual and RAII: constructors/destructors and smart pointers (unique_ptr, shared_ptr) own memory; raw new/delete still exists.",
+        "primaryUseCases": [
+          "Game engines",
+          "Systems software",
+          "Embedded",
+          "Performance-critical libraries"
+        ]
+      },
+      "studyTopics": "RAII and smart pointers, bounds and buffer overflows, undefined behaviour, move semantics, sanitizers.",
+      "commonDefectFamilies": [
+        "buffer overflow",
+        "use after free",
+        "memory leak",
+        "format string",
+        "uninitialised memory"
+      ],
+      "recommendedTools": [
+        "clang-tidy",
+        "cppcheck",
+        "ASan/UBSan",
+        "valgrind"
+      ],
+      "tooling": {
+        "linters": [
+          "clang-tidy",
+          "cppcheck"
+        ],
+        "securityScanners": [
+          "CodeQL",
+          "Semgrep",
+          "clang static analyzer"
+        ],
+        "packageManagers": [
+          "vcpkg",
+          "Conan"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "cpp-raii",
+          "title": "RAII and smart pointers",
+          "difficulty": "Beginner",
+          "explanation": "Ownership should live in an object whose destructor releases the resource; new/delete in application code is a leak waiting to happen.",
+          "bestPractices": [
+            "Prefer std::unique_ptr and stack objects over raw new/delete.",
+            "Use std::shared_ptr only for genuinely shared ownership.",
+            "Never return a raw owning pointer."
+          ],
+          "codeExample": {
+            "badCode": "Widget* w = new Widget();\nif (!init(w)) return false;   // leak on the error path",
+            "goodCode": "auto w = std::make_unique<Widget>();\nif (!init(*w)) return false;",
+            "rationale": "The unique_ptr destroys the widget on every early return."
+          }
+        },
+        {
+          "topicId": "cpp-bounds",
+          "title": "Bounds checks and buffer overflows",
+          "difficulty": "Intermediate",
+          "explanation": "strcpy, sprintf and unchecked operator[] write past the end of a buffer when the input is longer than expected.",
+          "bestPractices": [
+            "Use std::string, std::vector and std::span instead of raw arrays.",
+            "Prefer .at() or an explicit bounds check on external indexes.",
+            "Build with -D_GLIBCXX_ASSERTIONS and ASan in CI."
+          ],
+          "codeExample": {
+            "badCode": "char buf[32];\nstrcpy(buf, user_input);",
+            "goodCode": "std::string buf{user_input};   // or snprintf(buf, sizeof buf, \"%s\", user_input)",
+            "rationale": "std::string grows as needed, so a long input cannot overflow the buffer."
+          }
+        },
+        {
+          "topicId": "cpp-ub-sanitizers",
+          "title": "Undefined behaviour and sanitizers",
+          "difficulty": "Advanced",
+          "explanation": "Signed overflow, out-of-bounds access, use-after-free and uninitialised reads are undefined behaviour: the optimiser may do anything. ASan and UBSan find them in tests.",
+          "bestPractices": [
+            "Compile tests with -fsanitize=address,undefined.",
+            "Treat compiler warnings as errors (-Wall -Wextra -Werror).",
+            "Run the test suite under fuzzing for parsers."
+          ],
+          "codeExample": {
+            "badCode": "int arr[10];\nfor (int i = 0; i <= 10; ++i) arr[i] = i;",
+            "goodCode": "std::array<int, 10> arr{};\nfor (std::size_t i = 0; i < arr.size(); ++i) arr[i] = static_cast<int>(i);",
+            "rationale": "The loop bound is the container size, so the last write stays inside the array."
+          }
+        },
+        {
+          "topicId": "cpp-move",
+          "title": "Move semantics and rule of five",
+          "difficulty": "Advanced",
+          "explanation": "A class that owns a resource must define (or delete) all five special members; otherwise the compiler-generated copy double-frees.",
+          "bestPractices": [
+            "Prefer the rule of zero: own through members, not raw pointers.",
+            "Delete copy operations when a type owns a resource.",
+            "Mark move constructors noexcept so containers move rather than copy."
+          ],
+          "codeExample": {
+            "badCode": "class Buffer {\n  int* p;\n public:\n  explicit Buffer(int n) : p(new int[n]) {}\n  ~Buffer() { delete[] p; }\n};",
+            "goodCode": "class Buffer {\n  std::vector<int> p;\n public:\n  explicit Buffer(int n) : p(n) {}\n};",
+            "rationale": "std::vector implements the rule of five; the hand-written copy would double-free."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "CPP-SEC-001",
+          "cwe": "CWE-120",
+          "severity": "CRITICAL",
+          "title": "Unbounded copy into a fixed buffer",
+          "vulnerablePattern": "char buf[64];\nstrcpy(buf, input);",
+          "secureFix": "std::string buf{input};"
+        },
+        {
+          "ruleId": "CPP-SEC-002",
+          "cwe": "CWE-134",
+          "severity": "HIGH",
+          "title": "Format string taken from input",
+          "vulnerablePattern": "printf(user_input);",
+          "secureFix": "printf(\"%s\", user_input);"
+        },
+        {
+          "ruleId": "CPP-SEC-003",
+          "cwe": "CWE-416",
+          "severity": "HIGH",
+          "title": "Use after free on a returned pointer",
+          "vulnerablePattern": "Widget* w = make();\ndelete w;\nw->draw();",
+          "secureFix": "auto w = std::make_unique<Widget>();\nw->draw();"
+        }
+      ],
       "references": []
     },
     {
-      "id": "haskell",
-      "name": "Haskell",
-      "family": "Functional",
+      "id": "crystal",
+      "name": "Crystal",
+      "version": "starter",
+      "family": "Compiled application",
       "extensions": [
-        "hs",
-        "lhs"
+        "cr"
       ],
-      "recommended_tools": [
-        "GHC",
-        "HLint",
-        "HLS"
-      ],
-      "common_defect_families": [
-        "partial function",
-        "space leak",
-        "unsafe effect boundary"
-      ],
-      "study_topics": "Type classes, monads, laziness, strictness, modules and property testing.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Static types, fibers, channels, macros, shards and C bindings.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Static types, fibers, channels, macros, shards and C bindings.",
+      "commonDefectFamilies": [
+        "nilability assumption",
+        "blocking fiber",
+        "unsafe FFI",
+        "numeric overflow"
+      ],
+      "recommendedTools": [
+        "Crystal compiler",
+        "ameba",
+        "shards"
+      ],
+      "tooling": {
+        "linters": [
+          "Crystal compiler",
+          "ameba",
+          "shards"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "ocaml",
-      "name": "OCaml",
-      "family": "Functional",
+      "id": "csharp",
+      "name": "C#",
+      "version": "starter",
+      "family": ".NET",
       "extensions": [
-        "ml",
-        "mli"
+        "cs"
       ],
-      "recommended_tools": [
-        "ocamlc",
-        "Dune",
-        "ocamlformat"
-      ],
-      "common_defect_families": [
-        "non-exhaustive match",
-        "mutable state",
-        "module interface leak"
-      ],
-      "study_topics": "Algebraic data types, modules, functors, pattern matching and effects.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "lua",
-      "name": "Lua",
-      "family": "Embedded",
-      "extensions": [
-        "lua"
+      "overview": {
+        "summary": "CLR, LINQ, async/await, nullable types, dependency injection and disposal.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "CLR, LINQ, async/await, nullable types, dependency injection and disposal.",
+      "commonDefectFamilies": [
+        "null reference",
+        "async deadlock",
+        "disposal omission",
+        "injection"
       ],
-      "recommended_tools": [
-        "luacheck",
-        "busted"
+      "recommendedTools": [
+        "Roslyn analyzers",
+        "dotnet format",
+        "Security Code Scan"
       ],
-      "common_defect_families": [
-        "global leakage",
-        "metatable edge",
-        "nil confusion"
-      ],
-      "study_topics": "Tables, metatables, coroutines, module loading and embedding boundaries.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "perl",
-      "name": "Perl",
-      "family": "General purpose",
-      "extensions": [
-        "pl",
-        "pm"
-      ],
-      "recommended_tools": [
-        "Perl::Critic",
-        "prove"
-      ],
-      "common_defect_families": [
-        "unsafe eval",
-        "taint handling gap",
-        "regex backtracking"
-      ],
-      "study_topics": "Context sensitivity, references, regex engine, modules and taint mode.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "r",
-      "name": "R",
-      "family": "Data science",
-      "extensions": [
-        "r",
-        "R"
-      ],
-      "recommended_tools": [
-        "lintr",
-        "styler",
-        "testthat"
-      ],
-      "common_defect_families": [
-        "NA propagation",
-        "vector recycling",
-        "formula evaluation risk"
-      ],
-      "study_topics": "Vectors, data frames, tidy evaluation, environments, package namespaces and reproducibility.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "julia",
-      "name": "Julia",
-      "family": "Scientific",
-      "extensions": [
-        "jl"
-      ],
-      "recommended_tools": [
-        "JET.jl",
-        "Aqua.jl",
-        "JuliaFormatter"
-      ],
-      "common_defect_families": [
-        "type instability",
-        "allocation regression",
-        "world age confusion"
-      ],
-      "study_topics": "Multiple dispatch, parametric types, inference, broadcasting and package environments.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "dart",
-      "name": "Dart",
-      "family": "Application",
-      "extensions": [
-        "dart"
-      ],
-      "recommended_tools": [
-        "dart analyze",
-        "dart format",
-        "flutter test"
-      ],
-      "common_defect_families": [
-        "null safety escape",
-        "async lifecycle leak",
-        "widget disposal"
-      ],
-      "study_topics": "Sound null safety, futures/streams, isolates, Flutter widget lifecycle and platform channels.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "html",
-      "name": "HTML",
-      "family": "Web",
-      "extensions": [
-        "html",
-        "htm"
-      ],
-      "recommended_tools": [
-        "Nu HTML Checker",
-        "axe-core",
-        "Lighthouse"
-      ],
-      "common_defect_families": [
-        "invalid semantics",
-        "missing labels",
-        "unsafe inline handlers",
-        "landmark gaps"
-      ],
-      "study_topics": "Document semantics, accessibility, forms, metadata, landmarks and content security.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "Roslyn analyzers",
+          "dotnet format",
+          "Security Code Scan"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "css",
       "name": "CSS",
+      "version": "starter",
       "family": "Web",
       "extensions": [
         "css",
@@ -637,342 +714,257 @@
         "sass",
         "less"
       ],
-      "recommended_tools": [
-        "Stylelint",
-        "PostCSS",
-        "Lighthouse"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Cascade layers, specificity, custom properties, responsive layout, grid and flexbox.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Cascade layers, specificity, custom properties, responsive layout, grid and flexbox.",
+      "commonDefectFamilies": [
         "specificity collision",
         "layout overflow",
         "contrast failure",
         "unused rule"
       ],
-      "study_topics": "Cascade layers, specificity, custom properties, responsive layout, grid and flexbox.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "Stylelint",
+        "PostCSS",
+        "Lighthouse"
+      ],
+      "tooling": {
+        "linters": [
+          "Stylelint",
+          "PostCSS",
+          "Lighthouse"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "sql",
-      "name": "SQL",
-      "family": "Data",
+      "id": "d",
+      "name": "D",
+      "version": "starter",
+      "family": "Systems",
       "extensions": [
-        "sql"
+        "d"
       ],
-      "recommended_tools": [
-        "SQLFluff",
-        "EXPLAIN",
-        "database-native analyzers"
-      ],
-      "common_defect_families": [
-        "SQL injection",
-        "missing index",
-        "long transaction",
-        "locking contention"
-      ],
-      "study_topics": "Relational modeling, joins, indexes, transactions, constraints and query planning.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Systems programming, contracts, templates, ranges, GC/RAII and concurrency.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Systems programming, contracts, templates, ranges, GC/RAII and concurrency.",
+      "commonDefectFamilies": [
+        "GC lifetime mismatch",
+        "shared mutable data",
+        "unsafe pointer use",
+        "CTFE complexity"
+      ],
+      "recommendedTools": [
+        "DMD",
+        "LDC",
+        "D-Scanner"
+      ],
+      "tooling": {
+        "linters": [
+          "DMD",
+          "LDC",
+          "D-Scanner"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "bash",
-      "name": "Bash",
-      "family": "Shell",
+      "id": "dart",
+      "name": "Dart",
+      "version": "starter",
+      "family": "Application",
       "extensions": [
-        "sh",
-        "bash"
+        "dart"
       ],
-      "recommended_tools": [
-        "ShellCheck",
-        "shfmt"
-      ],
-      "common_defect_families": [
-        "word splitting",
-        "unquoted expansion",
-        "pipeline status loss",
-        "unsafe temp file"
-      ],
-      "study_topics": "Quoting, traps, exit codes, subshells, arrays, process handling and strict mode.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "powershell",
-      "name": "PowerShell",
-      "family": "Shell",
-      "extensions": [
-        "ps1",
-        "psm1"
+      "overview": {
+        "summary": "Sound null safety, futures/streams, isolates, Flutter widget lifecycle and platform channels.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Sound null safety, futures/streams, isolates, Flutter widget lifecycle and platform channels.",
+      "commonDefectFamilies": [
+        "null safety escape",
+        "async lifecycle leak",
+        "widget disposal"
       ],
-      "recommended_tools": [
-        "PSScriptAnalyzer",
-        "Pester"
+      "recommendedTools": [
+        "dart analyze",
+        "dart format",
+        "flutter test"
       ],
-      "common_defect_families": [
-        "credential leakage",
-        "weak error action",
-        "unsafe expression expansion"
-      ],
-      "study_topics": "Objects in pipelines, modules, error streams, remoting and secret handling.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "yaml",
-      "name": "YAML",
-      "family": "Configuration",
-      "extensions": [
-        "yaml",
-        "yml"
-      ],
-      "recommended_tools": [
-        "yamllint",
-        "kubeconform",
-        "actionlint"
-      ],
-      "common_defect_families": [
-        "duplicate key",
-        "indentation drift",
-        "secret in plain text",
-        "schema mismatch"
-      ],
-      "study_topics": "Indentation, anchors, schema validation, CI workflows and Kubernetes resources.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "json",
-      "name": "JSON",
-      "family": "Data",
-      "extensions": [
-        "json"
-      ],
-      "recommended_tools": [
-        "ajv",
-        "Spectral",
-        "jq"
-      ],
-      "common_defect_families": [
-        "schema mismatch",
-        "duplicate key ambiguity",
-        "unsafe numeric precision"
-      ],
-      "study_topics": "Strict data format, JSON Schema, versioned API contracts and validation.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "toml",
-      "name": "TOML",
-      "family": "Configuration",
-      "extensions": [
-        "toml"
-      ],
-      "recommended_tools": [
-        "Taplo"
-      ],
-      "common_defect_families": [
-        "duplicate key",
-        "type mismatch",
-        "implicit string error"
-      ],
-      "study_topics": "Configuration semantics, tables, arrays of tables and schema validation.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "xml",
-      "name": "XML",
-      "family": "Data",
-      "extensions": [
-        "xml",
-        "xsd",
-        "xsl"
-      ],
-      "recommended_tools": [
-        "xmllint",
-        "XSD validators"
-      ],
-      "common_defect_families": [
-        "XXE",
-        "entity expansion",
-        "schema mismatch"
-      ],
-      "study_topics": "Namespaces, XSD, XPath, XSLT, parser hardening and external entity controls.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "solidity",
-      "name": "Solidity",
-      "family": "Smart contracts",
-      "extensions": [
-        "sol"
-      ],
-      "recommended_tools": [
-        "Slither",
-        "solc",
-        "Foundry"
-      ],
-      "common_defect_families": [
-        "reentrancy",
-        "access control gap",
-        "oracle assumption",
-        "upgrade storage collision"
-      ],
-      "study_topics": "EVM execution model, storage, gas, access control, reentrancy and invariant testing.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "move",
-      "name": "Move",
-      "family": "Smart contracts",
-      "extensions": [
-        "move"
-      ],
-      "recommended_tools": [
-        "Move compiler",
-        "Move Prover"
-      ],
-      "common_defect_families": [
-        "resource invariant break",
-        "capability leakage",
-        "integer arithmetic"
-      ],
-      "study_topics": "Resource-oriented programming, abilities, modules, capabilities and formal verification.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "graphql",
-      "name": "GraphQL SDL",
-      "family": "API",
-      "extensions": [
-        "graphql",
-        "gql"
-      ],
-      "recommended_tools": [
-        "GraphQL Inspector",
-        "graphql-eslint"
-      ],
-      "common_defect_families": [
-        "authorization gap",
-        "query depth abuse",
-        "N+1 resolver behavior"
-      ],
-      "study_topics": "Schema design, resolvers, authorization, pagination, complexity controls and versioning.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "proto",
-      "name": "Protocol Buffers",
-      "family": "IDL",
-      "extensions": [
-        "proto"
-      ],
-      "recommended_tools": [
-        "Buf",
-        "protoc"
-      ],
-      "common_defect_families": [
-        "field number reuse",
-        "breaking schema change",
-        "package mismatch"
-      ],
-      "study_topics": "Wire compatibility, field numbering, reserved fields, presence and schema evolution.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "dart analyze",
+          "dart format",
+          "flutter test"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "dockerfile",
       "name": "Dockerfile",
+      "version": "starter",
       "family": "Infrastructure",
       "extensions": [
         "Dockerfile"
       ],
-      "recommended_tools": [
-        "Hadolint",
-        "Trivy"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Layer caching, multi-stage builds, non-root execution, SBOM and image scanning.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Layer caching, multi-stage builds, non-root execution, SBOM and image scanning.",
+      "commonDefectFamilies": [
         "root user",
         "unpinned image",
         "secret build argument",
         "oversized layers"
       ],
-      "study_topics": "Layer caching, multi-stage builds, non-root execution, SBOM and image scanning.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "terraform",
-      "name": "Terraform",
-      "family": "Infrastructure",
-      "extensions": [
-        "tf",
-        "tfvars"
-      ],
-      "recommended_tools": [
-        "TFLint",
-        "Checkov",
+      "recommendedTools": [
+        "Hadolint",
         "Trivy"
       ],
-      "common_defect_families": [
-        "public exposure",
-        "overprivileged IAM",
-        "state secret",
-        "unmanaged drift"
-      ],
-      "study_topics": "Providers, modules, state, plan review, remote state locking and policy as code.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "Hadolint",
+          "Trivy"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "jsonnet",
-      "name": "Jsonnet",
-      "family": "Configuration",
+      "id": "elixir",
+      "name": "Elixir",
+      "version": "starter",
+      "family": "BEAM",
       "extensions": [
-        "jsonnet"
+        "ex",
+        "exs"
       ],
-      "recommended_tools": [
-        "jsonnet fmt",
-        "jsonnet"
-      ],
-      "common_defect_families": [
-        "hidden object merge",
-        "non-deterministic external input"
-      ],
-      "study_topics": "Data templating, object inheritance, imports, deterministic generation and validation.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "OTP supervision, processes, message passing, pattern matching and Ecto query safety.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "OTP supervision, processes, message passing, pattern matching and Ecto query safety.",
+      "commonDefectFamilies": [
+        "supervision gap",
+        "message protocol mismatch",
+        "unbounded process creation"
+      ],
+      "recommendedTools": [
+        "Credo",
+        "Dialyzer",
+        "mix test"
+      ],
+      "tooling": {
+        "linters": [
+          "Credo",
+          "Dialyzer",
+          "mix test"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "systemverilog",
-      "name": "SystemVerilog",
-      "family": "Hardware",
+      "id": "erlang",
+      "name": "Erlang",
+      "version": "starter",
+      "family": "BEAM",
       "extensions": [
-        "sv",
-        "svh"
+        "erl",
+        "hrl"
       ],
-      "recommended_tools": [
-        "Verilator",
-        "slang",
-        "Verible"
-      ],
-      "common_defect_families": [
-        "latch inference",
-        "race in testbench",
-        "width truncation"
-      ],
-      "study_topics": "RTL modeling, interfaces, assertions, clocking blocks, lint, simulation and synthesis.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "OTP, supervisors, gen_server, immutable messages, hot code upgrades and distribution.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "OTP, supervisors, gen_server, immutable messages, hot code upgrades and distribution.",
+      "commonDefectFamilies": [
+        "supervision gap",
+        "atom table growth",
+        "message protocol mismatch"
+      ],
+      "recommendedTools": [
+        "Dialyzer",
+        "rebar3",
+        "EUnit"
+      ],
+      "tooling": {
+        "linters": [
+          "Dialyzer",
+          "rebar3",
+          "EUnit"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "fortran",
       "name": "Fortran",
+      "version": "starter",
       "family": "Scientific",
       "extensions": [
         "f",
@@ -981,162 +973,280 @@
         "f95",
         "f03"
       ],
-      "recommended_tools": [
-        "gfortran",
-        "Flang",
-        "Fortran-lang formatter"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Array syntax, modules, kinds, interoperability, parallel loops and numerical precision.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Array syntax, modules, kinds, interoperability, parallel loops and numerical precision.",
+      "commonDefectFamilies": [
         "array bounds",
         "implicit typing",
         "uninitialized variables",
         "floating-point precision"
       ],
-      "study_topics": "Array syntax, modules, kinds, interoperability, parallel loops and numerical precision.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "gfortran",
+        "Flang",
+        "Fortran-lang formatter"
+      ],
+      "tooling": {
+        "linters": [
+          "gfortran",
+          "Flang",
+          "Fortran-lang formatter"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "cobol",
-      "name": "COBOL",
-      "family": "Enterprise",
+      "id": "fsharp",
+      "name": "F#",
+      "version": "starter",
+      "family": ".NET",
       "extensions": [
-        "cbl",
-        "cob",
-        "cpy"
+        "fs",
+        "fsx"
       ],
-      "recommended_tools": [
-        "GnuCOBOL",
-        "IBM Enterprise COBOL",
-        "SonarQube"
-      ],
-      "common_defect_families": [
-        "numeric truncation",
-        "file status ignored",
-        "uninitialized working storage",
-        "unsafe data movement"
-      ],
-      "study_topics": "Fixed/free format, copybooks, record layouts, decimal arithmetic and transaction systems.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Algebraic data types, pattern matching, computation expressions and functional domain design.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Algebraic data types, pattern matching, computation expressions and functional domain design.",
+      "commonDefectFamilies": [
+        "partial pattern match",
+        "mutable state leak",
+        "interop null"
+      ],
+      "recommendedTools": [
+        "dotnet build",
+        "Fantomas",
+        "FsCheck"
+      ],
+      "tooling": {
+        "linters": [
+          "dotnet build",
+          "Fantomas",
+          "FsCheck"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "ada",
-      "name": "Ada",
-      "family": "Safety-critical",
-      "extensions": [
-        "adb",
-        "ads"
-      ],
-      "recommended_tools": [
-        "GNAT",
-        "GNATprove",
-        "Alire"
-      ],
-      "common_defect_families": [
-        "range constraint failure",
-        "aliasing surprises",
-        "tasking deadlock",
-        "unchecked conversion"
-      ],
-      "study_topics": "Strong typing, contracts, tasking, generics, representation clauses and SPARK verification.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "assembly",
-      "name": "Assembly",
+      "id": "go",
+      "name": "Go",
+      "version": "1.24",
       "family": "Systems",
       "extensions": [
-        "asm",
-        "s",
-        "S"
+        "go"
       ],
-      "recommended_tools": [
-        "NASM",
-        "GNU assembler",
-        "LLVM MC"
+      "iconSvgId": "icon-go",
+      "paradigms": [
+        "Imperative",
+        "Concurrent",
+        "Static typing"
       ],
-      "common_defect_families": [
-        "register clobber",
-        "stack misalignment",
-        "buffer overwrite",
-        "calling convention mismatch"
-      ],
-      "study_topics": "Instruction sets, ABI, registers, stack discipline, memory model and platform-specific calling conventions.",
+      "detailLevel": "deep",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Compiled, garbage-collected language built for simple concurrency and fast builds, common for services and CLIs.",
+        "executionModel": "Compiled to a static binary; goroutines are multiplexed onto OS threads by the Go scheduler.",
+        "memoryManagement": "Tracing garbage collector; escape analysis decides stack vs heap allocation.",
+        "primaryUseCases": [
+          "HTTP services",
+          "CLI tools",
+          "Cloud infrastructure",
+          "Network daemons"
+        ]
+      },
+      "studyTopics": "Goroutines and channels, error handling, context cancellation, interfaces, testing with -race.",
+      "commonDefectFamilies": [
+        "ignored error",
+        "goroutine leak",
+        "SQL string concatenation",
+        "insecure crypto",
+        "data race"
+      ],
+      "recommendedTools": [
+        "go vet",
+        "staticcheck",
+        "golangci-lint",
+        "govulncheck",
+        "go test -race"
+      ],
+      "tooling": {
+        "linters": [
+          "go vet",
+          "staticcheck",
+          "golangci-lint"
+        ],
+        "securityScanners": [
+          "govulncheck",
+          "gosec",
+          "Semgrep"
+        ],
+        "packageManagers": [
+          "go modules"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "go-errors",
+          "title": "Errors are values - check them",
+          "difficulty": "Beginner",
+          "explanation": "Every returned error must be checked; ignoring one turns a failure into a zero value that fails later and further from the cause.",
+          "bestPractices": [
+            "Handle every err return value; never discard with _.",
+            "Wrap with fmt.Errorf(\"doing x: %w\", err) to keep the chain.",
+            "Return errors; do not panic in library code."
+          ],
+          "codeExample": {
+            "badCode": "rows, _ := db.Query(q)\nfor rows.Next() { ... }",
+            "goodCode": "rows, err := db.Query(q)\nif err != nil {\n    return fmt.Errorf(\"query users: %w\", err)\n}\ndefer rows.Close()",
+            "rationale": "The error is handled and the result set is closed on every path."
+          }
+        },
+        {
+          "topicId": "go-concurrency",
+          "title": "Goroutines, channels and context",
+          "difficulty": "Advanced",
+          "explanation": "A goroutine blocked on a channel or a request without a context never exits - that is a leak. Every goroutine needs an exit condition.",
+          "bestPractices": [
+            "Pass context.Context through every blocking call.",
+            "Close channels from the sender and use errgroup for fan-out.",
+            "Run go test -race in CI."
+          ],
+          "codeExample": {
+            "badCode": "go func() {\n    resp, _ := http.Get(url)\n    results <- resp\n}()",
+            "goodCode": "g, ctx := errgroup.WithContext(ctx)\ng.Go(func() error {\n    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n    if err != nil { return err }\n    resp, err := client.Do(req)\n    if err != nil { return err }\n    defer resp.Body.Close()\n    results <- resp\n    return nil\n})\nreturn g.Wait()",
+            "rationale": "The context bounds the call, the error is returned and the body is closed."
+          }
+        },
+        {
+          "topicId": "go-sql",
+          "title": "database/sql with placeholders",
+          "difficulty": "Intermediate",
+          "explanation": "String concatenation into a query is SQL injection; database/sql parameterises through placeholders and QueryContext.",
+          "bestPractices": [
+            "Use ? (MySQL/SQLite) or $1 (Postgres) placeholders for every value.",
+            "Never format user input into SQL text, including ORDER BY columns.",
+            "Use QueryContext with a context deadline."
+          ],
+          "codeExample": {
+            "badCode": "q := \"SELECT * FROM users WHERE email = '\" + email + \"'\"\ndb.Query(q)",
+            "goodCode": "db.QueryContext(ctx, \"SELECT id, email FROM users WHERE email = $1\", email)",
+            "rationale": "The placeholder keeps the value out of the SQL grammar."
+          }
+        },
+        {
+          "topicId": "go-crypto",
+          "title": "Cryptography and randomness",
+          "difficulty": "Security-Critical",
+          "explanation": "math/rand and md5/sha1 are not for security: tokens must come from crypto/rand and passwords from bcrypt, scrypt or argon2.",
+          "bestPractices": [
+            "Generate tokens with crypto/rand, not math/rand.",
+            "Hash passwords with bcrypt/argon2id, never sha256 alone.",
+            "Verify TLS certificates - do not set InsecureSkipVerify."
+          ],
+          "codeExample": {
+            "badCode": "token := fmt.Sprint(rand.Intn(1000000))\nhttp.DefaultTransport.(*http.Transport).TLSClientConfig = &tls.Config{InsecureSkipVerify: true}",
+            "goodCode": "b := make([]byte, 32)\nif _, err := rand.Read(b); err != nil { return err }\ntoken := base64.RawURLEncoding.EncodeToString(b)",
+            "rationale": "crypto/rand reads the OS entropy pool; math/rand is predictable."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "GO-SEC-001",
+          "cwe": "CWE-89",
+          "severity": "CRITICAL",
+          "title": "SQL injection through string concatenation",
+          "vulnerablePattern": "db.Query(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+          "secureFix": "db.Query(\"SELECT * FROM users WHERE name = $1\", name)"
+        },
+        {
+          "ruleId": "GO-SEC-002",
+          "cwe": "CWE-327",
+          "severity": "HIGH",
+          "title": "Weak hash used for passwords or tokens",
+          "vulnerablePattern": "sum := md5.Sum([]byte(password))",
+          "secureFix": "hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)"
+        },
+        {
+          "ruleId": "GO-REL-003",
+          "cwe": "CWE-754",
+          "severity": "MEDIUM",
+          "title": "Error return value discarded",
+          "vulnerablePattern": "f, _ := os.Create(path)",
+          "secureFix": "f, err := os.Create(path)\nif err != nil { return err }"
+        }
+      ],
       "references": []
     },
     {
-      "id": "zig",
-      "name": "Zig",
-      "family": "Systems",
+      "id": "graphql",
+      "name": "GraphQL SDL",
+      "version": "starter",
+      "family": "API",
       "extensions": [
-        "zig"
+        "graphql",
+        "gql"
       ],
-      "recommended_tools": [
-        "zig build",
-        "Zig compiler",
-        "ZLS"
-      ],
-      "common_defect_families": [
-        "allocator ownership",
-        "unchecked sentinel assumptions",
-        "integer overflow",
-        "error union misuse"
-      ],
-      "study_topics": "Explicit allocators, comptime, error unions, slices, C interoperability and build system.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "nim",
-      "name": "Nim",
-      "family": "Systems",
-      "extensions": [
-        "nim",
-        "nims"
+      "overview": {
+        "summary": "Schema design, resolvers, authorization, pagination, complexity controls and versioning.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Schema design, resolvers, authorization, pagination, complexity controls and versioning.",
+      "commonDefectFamilies": [
+        "authorization gap",
+        "query depth abuse",
+        "N+1 resolver behavior"
       ],
-      "recommended_tools": [
-        "Nim compiler",
-        "nimble",
-        "nimpretty"
+      "recommendedTools": [
+        "GraphQL Inspector",
+        "graphql-eslint"
       ],
-      "common_defect_families": [
-        "unsafe pointer lifetime",
-        "macro expansion surprise",
-        "nil dereference",
-        "unchecked conversion"
-      ],
-      "study_topics": "Macros, templates, memory management, ARC/ORC, generics and C interoperability.",
-      "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "crystal",
-      "name": "Crystal",
-      "family": "Compiled application",
-      "extensions": [
-        "cr"
-      ],
-      "recommended_tools": [
-        "Crystal compiler",
-        "ameba",
-        "shards"
-      ],
-      "common_defect_families": [
-        "nilability assumption",
-        "blocking fiber",
-        "unsafe FFI",
-        "numeric overflow"
-      ],
-      "study_topics": "Static types, fibers, channels, macros, shards and C bindings.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "GraphQL Inspector",
+          "graphql-eslint"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "groovy",
       "name": "Groovy",
+      "version": "starter",
       "family": "JVM",
       "extensions": [
         "groovy",
@@ -1144,219 +1254,2346 @@
         "gy",
         "gsh"
       ],
-      "recommended_tools": [
-        "Groovy compiler",
-        "CodeNarc",
-        "Gradle"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Dynamic/static compilation, closures, GStrings, Gradle DSL and JVM interoperability.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Dynamic/static compilation, closures, GStrings, Gradle DSL and JVM interoperability.",
+      "commonDefectFamilies": [
         "dynamic dispatch error",
         "GString injection",
         "unsafe shell interpolation",
         "null coercion"
       ],
-      "study_topics": "Dynamic/static compilation, closures, GStrings, Gradle DSL and JVM interoperability.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "Groovy compiler",
+        "CodeNarc",
+        "Gradle"
+      ],
+      "tooling": {
+        "linters": [
+          "Groovy compiler",
+          "CodeNarc",
+          "Gradle"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "d",
-      "name": "D",
-      "family": "Systems",
+      "id": "haskell",
+      "name": "Haskell",
+      "version": "starter",
+      "family": "Functional",
       "extensions": [
-        "d"
+        "hs",
+        "lhs"
       ],
-      "recommended_tools": [
-        "DMD",
-        "LDC",
-        "D-Scanner"
-      ],
-      "common_defect_families": [
-        "GC lifetime mismatch",
-        "shared mutable data",
-        "unsafe pointer use",
-        "CTFE complexity"
-      ],
-      "study_topics": "Systems programming, contracts, templates, ranges, GC/RAII and concurrency.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Type classes, monads, laziness, strictness, modules and property testing.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Type classes, monads, laziness, strictness, modules and property testing.",
+      "commonDefectFamilies": [
+        "partial function",
+        "space leak",
+        "unsafe effect boundary"
+      ],
+      "recommendedTools": [
+        "GHC",
+        "HLint",
+        "HLS"
+      ],
+      "tooling": {
+        "linters": [
+          "GHC",
+          "HLint",
+          "HLS"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "v",
-      "name": "V",
+      "id": "html",
+      "name": "HTML",
+      "version": "starter",
+      "family": "Web",
+      "extensions": [
+        "html",
+        "htm"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Document semantics, accessibility, forms, metadata, landmarks and content security.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Document semantics, accessibility, forms, metadata, landmarks and content security.",
+      "commonDefectFamilies": [
+        "invalid semantics",
+        "missing labels",
+        "unsafe inline handlers",
+        "landmark gaps"
+      ],
+      "recommendedTools": [
+        "Nu HTML Checker",
+        "axe-core",
+        "Lighthouse"
+      ],
+      "tooling": {
+        "linters": [
+          "Nu HTML Checker",
+          "axe-core",
+          "Lighthouse"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "version": "21",
+      "family": "JVM",
+      "extensions": [
+        "java"
+      ],
+      "iconSvgId": "icon-java",
+      "paradigms": [
+        "Object-Oriented",
+        "Static typing",
+        "Functional (lambdas)"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Statically typed JVM language used for large backend services and enterprise systems; bytecode runs on the Java Virtual Machine.",
+        "executionModel": "Source compiles to bytecode; the JVM JIT-compiles hot paths to native code and manages threads per request.",
+        "memoryManagement": "Generational garbage collection (G1/ZGC) manages the heap; resources such as streams and connections still need explicit closing.",
+        "primaryUseCases": [
+          "Enterprise backends",
+          "Android (Kotlin interop)",
+          "Big-data frameworks",
+          "Spring services"
+        ]
+      },
+      "studyTopics": "JVM memory model, deserialization, Spring security, concurrency, resource management.",
+      "commonDefectFamilies": [
+        "unsafe deserialization",
+        "SQL concatenation",
+        "XXE",
+        "hardcoded credentials",
+        "resource leak"
+      ],
+      "recommendedTools": [
+        "SpotBugs",
+        "Error Prone",
+        "Semgrep",
+        "OWASP dependency-check"
+      ],
+      "tooling": {
+        "linters": [
+          "SpotBugs",
+          "Error Prone",
+          "Checkstyle"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "OWASP Dependency-Check",
+          "CodeQL"
+        ],
+        "packageManagers": [
+          "Maven",
+          "Gradle"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "java-deserialization",
+          "title": "Untrusted deserialization",
+          "difficulty": "Security-Critical",
+          "explanation": "ObjectInputStream reads any class on the classpath and runs its readObject - a gadget chain can execute code. JSON with an explicit schema is the safe alternative.",
+          "bestPractices": [
+            "Never deserialize untrusted bytes with ObjectInputStream.",
+            "Use a JSON mapper with the target class fixed, not polymorphic typing.",
+            "Set an ObjectInputFilter as a last-resort guard."
+          ],
+          "codeExample": {
+            "badCode": "Object obj = new ObjectInputStream(input).readObject();",
+            "goodCode": "UserDto user = mapper.readValue(input, UserDto.class);",
+            "rationale": "The mapper binds only the declared type instead of instantiating arbitrary classes."
+          }
+        },
+        {
+          "topicId": "java-sql",
+          "title": "JDBC and prepared statements",
+          "difficulty": "Intermediate",
+          "explanation": "String-built SQL lets input change the query. PreparedStatement binds values after the statement is parsed.",
+          "bestPractices": [
+            "Use PreparedStatement with ? parameters for every value.",
+            "Never concatenate user input, including column names in ORDER BY.",
+            "Use try-with-resources so the statement and ResultSet close."
+          ],
+          "codeExample": {
+            "badCode": "Statement st = conn.createStatement();\nst.executeQuery(\"SELECT * FROM users WHERE email='\" + email + \"'\");",
+            "goodCode": "try (PreparedStatement ps = conn.prepareStatement(\n        \"SELECT id, email FROM users WHERE email = ?\")) {\n    ps.setString(1, email);\n    try (ResultSet rs = ps.executeQuery()) { /* read */ }\n}",
+            "rationale": "The value is bound as data and the resources close on every path."
+          }
+        },
+        {
+          "topicId": "java-xxe",
+          "title": "XML parsers and XXE",
+          "difficulty": "Advanced",
+          "explanation": "A default DocumentBuilderFactory resolves external entities, so an XML document can read local files or make server-side requests.",
+          "bestPractices": [
+            "Disable DOCTYPE declarations and external entities on every XML parser.",
+            "Prefer JSON where the format is your choice.",
+            "Run the OWASP XXE prevention cheat sheet settings in tests."
+          ],
+          "codeExample": {
+            "badCode": "DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\nDocument d = f.newDocumentBuilder().parse(input);",
+            "goodCode": "DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\nf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\nf.setXIncludeAware(false);\nf.setExpandEntityReferences(false);",
+            "rationale": "Disallowing DOCTYPE stops external entity expansion entirely."
+          }
+        },
+        {
+          "topicId": "java-concurrency",
+          "title": "Threads, executors and shared state",
+          "difficulty": "Advanced",
+          "explanation": "Shared mutable state without synchronisation is a data race; creating a thread per request exhausts memory under load.",
+          "bestPractices": [
+            "Use a bounded ExecutorService, never new Thread() per request.",
+            "Prefer immutable objects and concurrent collections over locks.",
+            "Use virtual threads (Java 21) for blocking I/O workloads."
+          ],
+          "codeExample": {
+            "badCode": "for (Task t : tasks) new Thread(t::run).start();",
+            "goodCode": "try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (Task t : tasks) pool.submit(t);\n}",
+            "rationale": "A managed executor bounds and reuses threads and is closed by try-with-resources."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "JAVA-SEC-001",
+          "cwe": "CWE-502",
+          "severity": "CRITICAL",
+          "title": "Deserialization of untrusted data",
+          "vulnerablePattern": "new ObjectInputStream(request.getInputStream()).readObject();",
+          "secureFix": "mapper.readValue(request.getInputStream(), UserDto.class);"
+        },
+        {
+          "ruleId": "JAVA-SEC-002",
+          "cwe": "CWE-89",
+          "severity": "CRITICAL",
+          "title": "SQL injection through statement concatenation",
+          "vulnerablePattern": "stmt.executeQuery(\"SELECT * FROM users WHERE id=\" + id);",
+          "secureFix": "ps.setInt(1, id);\nps.executeQuery();"
+        },
+        {
+          "ruleId": "JAVA-SEC-003",
+          "cwe": "CWE-611",
+          "severity": "HIGH",
+          "title": "XML external entity processing enabled",
+          "vulnerablePattern": "factory.newDocumentBuilder().parse(untrusted);",
+          "secureFix": "factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);"
+        },
+        {
+          "ruleId": "JAVA-SEC-004",
+          "cwe": "CWE-798",
+          "severity": "HIGH",
+          "title": "Hard-coded credential in source",
+          "vulnerablePattern": "private static final String DB_PASSWORD = \"hunter2\";",
+          "secureFix": "String password = System.getenv(\"DB_PASSWORD\");"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "version": "ES2025",
+      "family": "Web",
+      "extensions": [
+        "js",
+        "mjs",
+        "cjs",
+        "jsx"
+      ],
+      "iconSvgId": "icon-javascript",
+      "paradigms": [
+        "Event-driven",
+        "Functional",
+        "Prototype-based"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "The language of the browser and of Node.js/edge runtimes: single-threaded, event-loop driven and dynamically typed.",
+        "executionModel": "A single call stack plus a task/microtask queue (the event loop); async work is queued, not run in parallel.",
+        "memoryManagement": "Garbage collected (mark-and-sweep); closures keep referenced objects alive.",
+        "primaryUseCases": [
+          "Web front ends",
+          "Node.js services",
+          "Edge and serverless functions",
+          "Build tooling"
+        ]
+      },
+      "studyTopics": "Event loop, closures, modules, promises, DOM, browser security.",
+      "commonDefectFamilies": [
+        "eval",
+        "DOM XSS",
+        "empty catch",
+        "unhandled promise",
+        "prototype pollution"
+      ],
+      "recommendedTools": [
+        "eslint",
+        "npm audit",
+        "semgrep",
+        "vitest"
+      ],
+      "tooling": {
+        "linters": [
+          "ESLint",
+          "Biome"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "npm audit",
+          "OSV-Scanner"
+        ],
+        "packageManagers": [
+          "npm",
+          "pnpm",
+          "yarn"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "js-dom-xss",
+          "title": "DOM XSS and safe sinks",
+          "difficulty": "Security-Critical",
+          "explanation": "innerHTML, outerHTML, insertAdjacentHTML, document.write and eval-like sinks parse strings as HTML or code. Untrusted input must reach only text or an allow-listed sanitizer.",
+          "bestPractices": [
+            "Write text with textContent, never innerHTML.",
+            "If HTML is required, sanitize with a maintained library and a strict allow-list.",
+            "Set a Content-Security-Policy as a second line of defence."
+          ],
+          "codeExample": {
+            "badCode": "output.innerHTML = userInput;",
+            "goodCode": "output.textContent = userInput;",
+            "rationale": "textContent never parses markup, so the input cannot become a script tag."
+          }
+        },
+        {
+          "topicId": "js-async",
+          "title": "Promises, async/await and error propagation",
+          "difficulty": "Intermediate",
+          "explanation": "A rejected promise that nobody awaits becomes an unhandled rejection; a try/catch around an async function only catches if the call is awaited.",
+          "bestPractices": [
+            "Await every promise or attach a .catch handler.",
+            "Use Promise.allSettled when one failure must not drop the rest.",
+            "Never leave catch blocks empty - log or rethrow."
+          ],
+          "codeExample": {
+            "badCode": "fetch(url).then(r => r.json()).then(render);\n// later: try { load(); } catch {}",
+            "goodCode": "try {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  render(await res.json());\n} catch (err) {\n  console.error('load failed', err);\n}",
+            "rationale": "Awaiting inside try/catch actually catches the rejection and res.ok is checked before parsing."
+          }
+        },
+        {
+          "topicId": "js-prototype-pollution",
+          "title": "Prototype pollution",
+          "difficulty": "Advanced",
+          "explanation": "Assigning attacker-controlled keys such as __proto__, constructor or prototype into a plain object can modify Object.prototype for the whole process.",
+          "bestPractices": [
+            "Use Object.create(null) or a Map for key-value data from input.",
+            "Reject __proto__, constructor and prototype keys when merging.",
+            "Use Object.hasOwn before reading untrusted keys."
+          ],
+          "codeExample": {
+            "badCode": "function merge(target, source) {\n  for (const k in source) target[k] = source[k];\n  return target;\n}",
+            "goodCode": "function merge(target, source) {\n  for (const k of Object.keys(source)) {\n    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;\n    target[k] = source[k];\n  }\n  return target;\n}",
+            "rationale": "Skipping the prototype keys stops a crafted payload from reaching Object.prototype."
+          }
+        },
+        {
+          "topicId": "js-event-loop",
+          "title": "Event loop, microtasks and blocking work",
+          "difficulty": "Intermediate",
+          "explanation": "Long synchronous work blocks rendering and every pending timer; microtasks (promise callbacks) run before the next task.",
+          "bestPractices": [
+            "Offload CPU-heavy work to a Web Worker or worker_threads.",
+            "Prefer requestAnimationFrame / scheduler.yield for UI updates.",
+            "Do not rely on setTimeout(0) to break a tight loop - it still blocks the task."
+          ],
+          "codeExample": {
+            "badCode": "function search(items, q) {\n  return items.filter(i => i.text.includes(q));\n} // 200k items, called on every keystroke",
+            "goodCode": "const worker = new Worker('/js/search.worker.js');\nworker.postMessage({ q });\nworker.onmessage = (e) => render(e.data);",
+            "rationale": "The main thread stays responsive while the search runs off it."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "JS-SEC-001",
+          "cwe": "CWE-79",
+          "severity": "HIGH",
+          "title": "Untrusted input written into innerHTML",
+          "vulnerablePattern": "element.innerHTML = location.hash.slice(1);",
+          "secureFix": "element.textContent = location.hash.slice(1);"
+        },
+        {
+          "ruleId": "JS-SEC-002",
+          "cwe": "CWE-95",
+          "severity": "HIGH",
+          "title": "Dynamic eval of input",
+          "vulnerablePattern": "const result = eval(userInput);",
+          "secureFix": "const result = JSON.parse(userInput);  // or a fixed dispatch table"
+        },
+        {
+          "ruleId": "JS-SEC-003",
+          "cwe": "CWE-1321",
+          "severity": "HIGH",
+          "title": "Prototype pollution through a recursive merge",
+          "vulnerablePattern": "merge(config, JSON.parse(body))",
+          "secureFix": "merge(config, JSON.parse(body), { skipProtoKeys: true })  // or Object.create(null)"
+        },
+        {
+          "ruleId": "JS-QUAL-004",
+          "cwe": "CWE-755",
+          "severity": "MEDIUM",
+          "title": "Empty catch block hides the failure",
+          "vulnerablePattern": "try { load(); } catch (e) {}",
+          "secureFix": "try { load(); } catch (e) { console.error('load failed', e); }"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "version": "starter",
+      "family": "Data",
+      "extensions": [
+        "json"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Strict data format, JSON Schema, versioned API contracts and validation.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Strict data format, JSON Schema, versioned API contracts and validation.",
+      "commonDefectFamilies": [
+        "schema mismatch",
+        "duplicate key ambiguity",
+        "unsafe numeric precision"
+      ],
+      "recommendedTools": [
+        "ajv",
+        "Spectral",
+        "jq"
+      ],
+      "tooling": {
+        "linters": [
+          "ajv",
+          "Spectral",
+          "jq"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "jsonnet",
+      "name": "Jsonnet",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "jsonnet"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Data templating, object inheritance, imports, deterministic generation and validation.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Data templating, object inheritance, imports, deterministic generation and validation.",
+      "commonDefectFamilies": [
+        "hidden object merge",
+        "non-deterministic external input"
+      ],
+      "recommendedTools": [
+        "jsonnet fmt",
+        "jsonnet"
+      ],
+      "tooling": {
+        "linters": [
+          "jsonnet fmt",
+          "jsonnet"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "version": "starter",
+      "family": "Scientific",
+      "extensions": [
+        "jl"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Multiple dispatch, parametric types, inference, broadcasting and package environments.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Multiple dispatch, parametric types, inference, broadcasting and package environments.",
+      "commonDefectFamilies": [
+        "type instability",
+        "allocation regression",
+        "world age confusion"
+      ],
+      "recommendedTools": [
+        "JET.jl",
+        "Aqua.jl",
+        "JuliaFormatter"
+      ],
+      "tooling": {
+        "linters": [
+          "JET.jl",
+          "Aqua.jl",
+          "JuliaFormatter"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "kt",
+        "kts"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Null safety, coroutines, extension functions, data classes, Java interoperability.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Null safety, coroutines, extension functions, data classes, Java interoperability.",
+      "commonDefectFamilies": [
+        "nullability escape",
+        "coroutine cancellation",
+        "scope leak",
+        "platform type risk"
+      ],
+      "recommendedTools": [
+        "kotlinc",
+        "detekt",
+        "ktlint"
+      ],
+      "tooling": {
+        "linters": [
+          "kotlinc",
+          "detekt",
+          "ktlint"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "version": "starter",
+      "family": "Embedded",
+      "extensions": [
+        "lua"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Tables, metatables, coroutines, module loading and embedding boundaries.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Tables, metatables, coroutines, module loading and embedding boundaries.",
+      "commonDefectFamilies": [
+        "global leakage",
+        "metatable edge",
+        "nil confusion"
+      ],
+      "recommendedTools": [
+        "luacheck",
+        "busted"
+      ],
+      "tooling": {
+        "linters": [
+          "luacheck",
+          "busted"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "move",
+      "name": "Move",
+      "version": "starter",
+      "family": "Smart contracts",
+      "extensions": [
+        "move"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Resource-oriented programming, abilities, modules, capabilities and formal verification.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Resource-oriented programming, abilities, modules, capabilities and formal verification.",
+      "commonDefectFamilies": [
+        "resource invariant break",
+        "capability leakage",
+        "integer arithmetic"
+      ],
+      "recommendedTools": [
+        "Move compiler",
+        "Move Prover"
+      ],
+      "tooling": {
+        "linters": [
+          "Move compiler",
+          "Move Prover"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "nim",
+      "name": "Nim",
+      "version": "starter",
       "family": "Systems",
       "extensions": [
-        "v"
+        "nim",
+        "nims"
       ],
-      "recommended_tools": [
-        "V compiler",
-        "v fmt",
-        "v vet"
-      ],
-      "common_defect_families": [
-        "optional unwrap",
-        "shared state race",
-        "unsafe block misuse",
-        "foreign interop error"
-      ],
-      "study_topics": "Optionals, sum types, memory management, concurrency and C interoperability.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Macros, templates, memory management, ARC/ORC, generics and C interoperability.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Macros, templates, memory management, ARC/ORC, generics and C interoperability.",
+      "commonDefectFamilies": [
+        "unsafe pointer lifetime",
+        "macro expansion surprise",
+        "nil dereference",
+        "unchecked conversion"
+      ],
+      "recommendedTools": [
+        "Nim compiler",
+        "nimble",
+        "nimpretty"
+      ],
+      "tooling": {
+        "linters": [
+          "Nim compiler",
+          "nimble",
+          "nimpretty"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "objective-c",
+      "name": "Objective-C",
+      "version": "starter",
+      "family": "Apple",
+      "extensions": [
+        "m",
+        "mm",
+        "h"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Message dispatch, ARC, ownership conventions, bridging and runtime introspection.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Message dispatch, ARC, ownership conventions, bridging and runtime introspection.",
+      "commonDefectFamilies": [
+        "retain cycle",
+        "manual memory defect",
+        "nil contract confusion"
+      ],
+      "recommendedTools": [
+        "clang",
+        "OCLint",
+        "Infer"
+      ],
+      "tooling": {
+        "linters": [
+          "clang",
+          "OCLint",
+          "Infer"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "ocaml",
+      "name": "OCaml",
+      "version": "starter",
+      "family": "Functional",
+      "extensions": [
+        "ml",
+        "mli"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Algebraic data types, modules, functors, pattern matching and effects.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Algebraic data types, modules, functors, pattern matching and effects.",
+      "commonDefectFamilies": [
+        "non-exhaustive match",
+        "mutable state",
+        "module interface leak"
+      ],
+      "recommendedTools": [
+        "ocamlc",
+        "Dune",
+        "ocamlformat"
+      ],
+      "tooling": {
+        "linters": [
+          "ocamlc",
+          "Dune",
+          "ocamlformat"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "odin",
       "name": "Odin",
+      "version": "starter",
       "family": "Systems",
       "extensions": [
         "odin"
       ],
-      "recommended_tools": [
-        "Odin compiler",
-        "ols",
-        "Odin formatter"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Explicit allocators, slices, context, packages, data-oriented design and foreign interop.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Explicit allocators, slices, context, packages, data-oriented design and foreign interop.",
+      "commonDefectFamilies": [
         "allocator mismatch",
         "slice bounds",
         "context misuse",
         "foreign ABI mismatch"
       ],
-      "study_topics": "Explicit allocators, slices, context, packages, data-oriented design and foreign interop.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "Odin compiler",
+        "ols",
+        "Odin formatter"
+      ],
+      "tooling": {
+        "linters": [
+          "Odin compiler",
+          "ols",
+          "Odin formatter"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "abap",
-      "name": "ABAP",
-      "family": "Enterprise",
+      "id": "perl",
+      "name": "Perl",
+      "version": "starter",
+      "family": "General purpose",
       "extensions": [
-        "abap"
+        "pl",
+        "pm"
       ],
-      "recommended_tools": [
-        "ABAP Development Tools",
-        "ATC",
-        "ABAP Test Cockpit"
-      ],
-      "common_defect_families": [
-        "SQL performance",
-        "authorization check missing",
-        "update task inconsistency",
-        "obsolete API"
-      ],
-      "study_topics": "ABAP syntax, Open SQL, CDS views, RAP, authorization objects and transport lifecycle.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Context sensitivity, references, regex engine, modules and taint mode.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Context sensitivity, references, regex engine, modules and taint mode.",
+      "commonDefectFamilies": [
+        "unsafe eval",
+        "taint handling gap",
+        "regex backtracking"
+      ],
+      "recommendedTools": [
+        "Perl::Critic",
+        "prove"
+      ],
+      "tooling": {
+        "linters": [
+          "Perl::Critic",
+          "prove"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "version": "starter",
+      "family": "Web",
+      "extensions": [
+        "php",
+        "phtml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Request lifecycle, Composer, type declarations, sessions, output escaping and framework security.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Request lifecycle, Composer, type declarations, sessions, output escaping and framework security.",
+      "commonDefectFamilies": [
+        "SQL injection",
+        "XSS",
+        "unsafe unserialize",
+        "mass assignment"
+      ],
+      "recommendedTools": [
+        "PHPStan",
+        "Psalm",
+        "PHPUnit",
+        "Composer audit"
+      ],
+      "tooling": {
+        "linters": [
+          "PHPStan",
+          "Psalm",
+          "PHPUnit",
+          "Composer audit"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "plsql",
       "name": "PL/SQL",
+      "version": "starter",
       "family": "Database",
       "extensions": [
         "pls",
         "plsql"
       ],
-      "recommended_tools": [
-        "Oracle SQLcl",
-        "PL/SQL Cop",
-        "SonarQube"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Packages, cursors, bulk operations, exception blocks, transaction control and execution plans.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Packages, cursors, bulk operations, exception blocks, transaction control and execution plans.",
+      "commonDefectFamilies": [
         "SQL injection",
         "exception swallowed",
         "cursor leak",
         "transaction boundary defect"
       ],
-      "study_topics": "Packages, cursors, bulk operations, exception blocks, transaction control and execution plans.",
+      "recommendedTools": [
+        "Oracle SQLcl",
+        "PL/SQL Cop",
+        "SonarQube"
+      ],
+      "tooling": {
+        "linters": [
+          "Oracle SQLcl",
+          "PL/SQL Cop",
+          "SonarQube"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "version": "starter",
+      "family": "Shell",
+      "extensions": [
+        "ps1",
+        "psm1"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Objects in pipelines, modules, error streams, remoting and secret handling.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Objects in pipelines, modules, error streams, remoting and secret handling.",
+      "commonDefectFamilies": [
+        "credential leakage",
+        "weak error action",
+        "unsafe expression expansion"
+      ],
+      "recommendedTools": [
+        "PSScriptAnalyzer",
+        "Pester"
+      ],
+      "tooling": {
+        "linters": [
+          "PSScriptAnalyzer",
+          "Pester"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "proto",
+      "name": "Protocol Buffers",
+      "version": "starter",
+      "family": "IDL",
+      "extensions": [
+        "proto"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Wire compatibility, field numbering, reserved fields, presence and schema evolution.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Wire compatibility, field numbering, reserved fields, presence and schema evolution.",
+      "commonDefectFamilies": [
+        "field number reuse",
+        "breaking schema change",
+        "package mismatch"
+      ],
+      "recommendedTools": [
+        "Buf",
+        "protoc"
+      ],
+      "tooling": {
+        "linters": [
+          "Buf",
+          "protoc"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "version": "3.13",
+      "family": "General purpose",
+      "extensions": [
+        "py",
+        "pyi"
+      ],
+      "iconSvgId": "icon-python",
+      "paradigms": [
+        "Object-Oriented",
+        "Functional",
+        "Imperative"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "High-level interpreted language for automation, data work, APIs and scripting, with a very large standard library.",
+        "executionModel": "Source is compiled to CPython bytecode (.pyc) and run on the CPython virtual machine; asyncio provides cooperative concurrency on one thread.",
+        "memoryManagement": "Reference counting frees most objects immediately; a generational cyclic garbage collector breaks reference cycles.",
+        "primaryUseCases": [
+          "Automation and CLI tooling",
+          "Data and AI pipelines",
+          "REST APIs",
+          "Scripting"
+        ]
+      },
+      "studyTopics": "Exceptions, typing, packaging, async IO, data model, dependency isolation.",
+      "commonDefectFamilies": [
+        "bare except",
+        "unsafe pickle",
+        "shell=True",
+        "mutable defaults",
+        "untyped boundaries"
+      ],
+      "recommendedTools": [
+        "ruff",
+        "mypy",
+        "pyright",
+        "pytest",
+        "bandit"
+      ],
+      "tooling": {
+        "linters": [
+          "Ruff",
+          "Mypy",
+          "Pyright"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "Bandit",
+          "OSV-Scanner"
+        ],
+        "packageManagers": [
+          "uv",
+          "Poetry",
+          "pip"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "py-type-safety",
+          "title": "Type annotations and runtime validation",
+          "difficulty": "Intermediate",
+          "explanation": "Type hints (PEP 484/695) plus a checker such as mypy or pyright remove whole classes of NoneType and attribute errors; untrusted JSON still needs a runtime check before it is trusted.",
+          "bestPractices": [
+            "Annotate every public function's parameters and return type.",
+            "Use dataclasses(slots=True, frozen=True) or TypedDict for structured payloads.",
+            "Validate untrusted JSON before using it, not only annotate it."
+          ],
+          "codeExample": {
+            "badCode": "def process_user(data):\n    return data['age'] + 1",
+            "goodCode": "from dataclasses import dataclass\n\n@dataclass(slots=True, frozen=True)\nclass UserPayload:\n    age: int\n\ndef process_user(user: UserPayload) -> int:\n    return user.age + 1",
+            "rationale": "Turns a silent KeyError/TypeError at runtime into a type-check failure, and __slots__ keeps the object small."
+          }
+        },
+        {
+          "topicId": "py-exception-handling",
+          "title": "Exception handling discipline",
+          "difficulty": "Intermediate",
+          "explanation": "A bare except catches KeyboardInterrupt and SystemExit and hides programming errors; catch the narrowest exception you can handle and let the rest propagate.",
+          "bestPractices": [
+            "Never write bare except: - name the exception types.",
+            "Chain context with raise ... from err so the original cause survives.",
+            "Log structured context; do not print and swallow."
+          ],
+          "codeExample": {
+            "badCode": "try:\n    payload = json.loads(raw)\nexcept:\n    return None",
+            "goodCode": "try:\n    payload = json.loads(raw)\nexcept json.JSONDecodeError as err:\n    raise ValueError('request body is not valid JSON') from err",
+            "rationale": "Narrow catching keeps real bugs visible and the chained raise preserves the original error."
+          }
+        },
+        {
+          "topicId": "py-async-io",
+          "title": "asyncio and blocking calls",
+          "difficulty": "Advanced",
+          "explanation": "One event loop runs many coroutines; a blocking call inside async code stalls every other task on that loop.",
+          "bestPractices": [
+            "Use asyncio.to_thread for unavoidable blocking libraries.",
+            "Bound concurrency with asyncio.Semaphore instead of unbounded gather.",
+            "Always await tasks or cancel them on shutdown."
+          ],
+          "codeExample": {
+            "badCode": "async def fetch_all(urls):\n    return [requests.get(u).text for u in urls]",
+            "goodCode": "async def fetch_all(urls):\n    async with httpx.AsyncClient(timeout=10) as client:\n        results = await asyncio.gather(*(client.get(u) for u in urls))\n    return [r.text for r in results]",
+            "rationale": "requests.get blocks the whole event loop; an async client keeps the loop free and adds a timeout."
+          }
+        },
+        {
+          "topicId": "py-deserialization",
+          "title": "Untrusted input and unsafe deserialization",
+          "difficulty": "Security-Critical",
+          "explanation": "pickle, marshal, shelve and yaml.load execute arbitrary code on crafted input; eval() turns any string into code. Use data-only formats for anything that crosses a trust boundary.",
+          "bestPractices": [
+            "Use json or a schema-validated parser for untrusted input.",
+            "If YAML is required, use yaml.safe_load.",
+            "Never eval() or exec() external strings."
+          ],
+          "codeExample": {
+            "badCode": "data = pickle.loads(request.body)",
+            "goodCode": "data = json.loads(request.body.decode('utf-8'))",
+            "rationale": "json cannot execute code; pickle is documented as unsafe for untrusted data."
+          }
+        },
+        {
+          "topicId": "py-packaging",
+          "title": "Packaging and dependency isolation",
+          "difficulty": "Beginner",
+          "explanation": "Pin dependencies, isolate them in a virtual environment, and let a lock file (uv.lock, poetry.lock) reproduce the exact resolved set.",
+          "bestPractices": [
+            "One virtual environment per project; never install into the system Python.",
+            "Commit the lock file and pin exact versions in CI.",
+            "Run pip-audit or OSV-Scanner in CI."
+          ],
+          "codeExample": {
+            "badCode": "pip install requests pandas numpy",
+            "goodCode": "uv sync --frozen   # installs from uv.lock",
+            "rationale": "Unpinned installs resolve differently on every machine; a lock file makes builds reproducible."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "PY-SEC-001",
+          "cwe": "CWE-78",
+          "severity": "CRITICAL",
+          "title": "OS command injection through subprocess with shell=True",
+          "vulnerablePattern": "subprocess.run(f'git clone {user_url}', shell=True)",
+          "secureFix": "subprocess.run(['git', 'clone', '--', user_url], shell=False, check=True)"
+        },
+        {
+          "ruleId": "PY-SEC-002",
+          "cwe": "CWE-502",
+          "severity": "CRITICAL",
+          "title": "Arbitrary code execution through pickle deserialization",
+          "vulnerablePattern": "data = pickle.loads(untrusted_bytes)",
+          "secureFix": "data = json.loads(untrusted_bytes.decode('utf-8'))"
+        },
+        {
+          "ruleId": "PY-SEC-003",
+          "cwe": "CWE-95",
+          "severity": "HIGH",
+          "title": "Code injection through eval on external input",
+          "vulnerablePattern": "result = eval(user_expression)",
+          "secureFix": "result = ast.literal_eval(user_expression)  # or an explicit parser"
+        }
+      ],
       "references": []
     },
     {
       "id": "qsharp",
       "name": "Q#",
+      "version": "starter",
       "family": "Quantum",
       "extensions": [
         "qs"
       ],
-      "recommended_tools": [
-        "Q# compiler",
-        "Quantum Development Kit",
-        "QDK tests"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Qubits, operations, functors, measurement, simulators and resource estimation.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Qubits, operations, functors, measurement, simulators and resource estimation.",
+      "commonDefectFamilies": [
         "qubit lifecycle error",
         "measurement assumption",
         "resource estimate mismatch"
       ],
-      "study_topics": "Qubits, operations, functors, measurement, simulators and resource estimation.",
-      "coverage": "starter-profile",
+      "recommendedTools": [
+        "Q# compiler",
+        "Quantum Development Kit",
+        "QDK tests"
+      ],
+      "tooling": {
+        "linters": [
+          "Q# compiler",
+          "Quantum Development Kit",
+          "QDK tests"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
-      "id": "verilog",
-      "name": "Verilog",
-      "family": "Hardware",
+      "id": "r",
+      "name": "R",
+      "version": "starter",
+      "family": "Data science",
       "extensions": [
-        "v",
-        "vh"
+        "r",
+        "R"
       ],
-      "recommended_tools": [
-        "Icarus Verilog",
-        "Verilator",
-        "Yosys"
-      ],
-      "common_defect_families": [
-        "latch inference",
-        "blocking/nonblocking race",
-        "width truncation",
-        "reset domain issue"
-      ],
-      "study_topics": "RTL semantics, always blocks, timing, synthesis, simulation and assertions.",
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
-      "references": []
-    },
-    {
-      "id": "apex",
-      "name": "Apex",
-      "family": "Enterprise cloud",
-      "extensions": [
-        "cls",
-        "trigger"
+      "overview": {
+        "summary": "Vectors, data frames, tidy evaluation, environments, package namespaces and reproducibility.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Vectors, data frames, tidy evaluation, environments, package namespaces and reproducibility.",
+      "commonDefectFamilies": [
+        "NA propagation",
+        "vector recycling",
+        "formula evaluation risk"
       ],
-      "recommended_tools": [
-        "Salesforce Code Analyzer",
-        "PMD Apex",
-        "Apex tests"
+      "recommendedTools": [
+        "lintr",
+        "styler",
+        "testthat"
       ],
-      "common_defect_families": [
-        "SOQL injection",
-        "sharing bypass",
-        "governor limit overflow",
-        "bulkification failure"
-      ],
-      "study_topics": "Triggers, governor limits, SOQL/SOSL, sharing modes, async Apex and test data factories.",
-      "coverage": "starter-profile",
+      "tooling": {
+        "linters": [
+          "lintr",
+          "styler",
+          "testthat"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     },
     {
       "id": "rego",
       "name": "Rego",
+      "version": "starter",
       "family": "Policy language",
       "extensions": [
         "rego"
       ],
-      "recommended_tools": [
-        "OPA CLI",
-        "Regal",
-        "Conftest"
-      ],
-      "common_defect_families": [
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Policy evaluation, input schemas, package rules, decision testing and bundle versioning.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Policy evaluation, input schemas, package rules, decision testing and bundle versioning.",
+      "commonDefectFamilies": [
         "default allow policy",
         "undefined decision",
         "overbroad wildcard",
         "policy shadowing"
       ],
-      "study_topics": "Policy evaluation, input schemas, package rules, decision testing and bundle versioning.",
+      "recommendedTools": [
+        "OPA CLI",
+        "Regal",
+        "Conftest"
+      ],
+      "tooling": {
+        "linters": [
+          "OPA CLI",
+          "Regal",
+          "Conftest"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "version": "starter",
+      "family": "General purpose",
+      "extensions": [
+        "rb",
+        "rake"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
       "coverage": "starter-profile",
+      "overview": {
+        "summary": "Blocks, mixins, metaprogramming, gems, Rails security and test design.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Blocks, mixins, metaprogramming, gems, Rails security and test design.",
+      "commonDefectFamilies": [
+        "unsafe YAML",
+        "mass assignment",
+        "SQL injection",
+        "block capture bug"
+      ],
+      "recommendedTools": [
+        "RuboCop",
+        "Brakeman",
+        "RSpec"
+      ],
+      "tooling": {
+        "linters": [
+          "RuboCop",
+          "Brakeman",
+          "RSpec"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "version": "1.101",
+      "family": "Systems",
+      "extensions": [
+        "rs"
+      ],
+      "iconSvgId": "icon-rust",
+      "paradigms": [
+        "Systems",
+        "Functional",
+        "Concurrent"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Systems language with compile-time memory safety through ownership, borrowing and lifetimes, without a garbage collector.",
+        "executionModel": "Compiled ahead of time to native code (or to WebAssembly); async code runs on an executor such as Tokio.",
+        "memoryManagement": "Ownership plus RAII: values are freed when their owner drops; sharing is explicit through references, Box, Rc/Arc and interior mutability.",
+        "primaryUseCases": [
+          "CLI tools",
+          "WebAssembly and Cloudflare Workers",
+          "Network services",
+          "Embedded systems"
+        ]
+      },
+      "studyTopics": "Ownership and borrowing; Result/Option; traits and generics; async runtime; unsafe boundaries.",
+      "commonDefectFamilies": [
+        "borrow/lifetime misuse",
+        "panic paths and unwrap",
+        "unsafe blocks",
+        "error propagation",
+        "dependency advisories"
+      ],
+      "recommendedTools": [
+        "rustc",
+        "cargo",
+        "clippy",
+        "rustfmt"
+      ],
+      "tooling": {
+        "linters": [
+          "Clippy",
+          "rustfmt"
+        ],
+        "securityScanners": [
+          "cargo-audit",
+          "cargo-deny",
+          "OSV-Scanner"
+        ],
+        "packageManagers": [
+          "cargo"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "rs-ownership",
+          "title": "Ownership, borrowing and lifetimes",
+          "difficulty": "Beginner",
+          "explanation": "Each value has one owner; references borrow it for a lifetime the compiler can prove. Most 'borrow checker' errors are fixed by restructuring ownership, not by cloning.",
+          "bestPractices": [
+            "Borrow (&T) by default, take ownership only when the value must outlive the caller.",
+            "Return owned values instead of references to locals.",
+            "Reach for clone() only after deciding who really owns the data."
+          ],
+          "codeExample": {
+            "badCode": "fn longest(a: String, b: String) -> String {\n    if a.len() > b.len() { a } else { b }\n}",
+            "goodCode": "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() > b.len() { a } else { b }\n}",
+            "rationale": "Taking &str avoids moving the caller's strings and the lifetime ties the result to its inputs."
+          }
+        },
+        {
+          "topicId": "rs-error-handling",
+          "title": "Result and Option instead of panics",
+          "difficulty": "Intermediate",
+          "explanation": "unwrap() and expect() abort the process on None/Err. In library and request-handling code, propagate with ? and map errors to a type that explains what failed.",
+          "bestPractices": [
+            "Return Result<T, E> from anything that can fail on external input.",
+            "Use expect() only where a panic is a documented invariant.",
+            "Give errors context (thiserror/anyhow) rather than a bare String."
+          ],
+          "codeExample": {
+            "badCode": "let port: u16 = std::env::var(\"PORT\").unwrap().parse().unwrap();",
+            "goodCode": "let port: u16 = std::env::var(\"PORT\")\n    .map_err(|e| format!(\"PORT missing: {e}\"))?\n    .parse()\n    .map_err(|e| format!(\"PORT is not a number: {e}\"))?;",
+            "rationale": "A bad environment variable should be an error message, not a panic."
+          }
+        },
+        {
+          "topicId": "rs-unsafe-audit",
+          "title": "Unsafe blocks and FFI boundaries",
+          "difficulty": "Advanced",
+          "explanation": "unsafe transfers memory-safety obligations to the author: raw pointers, unchecked indexing, transmute and extern calls. Every unsafe block needs a written safety invariant and a test.",
+          "bestPractices": [
+            "Keep unsafe blocks as small as possible and document the invariant with // SAFETY:.",
+            "Prefer safe abstractions (slice::get, bytemuck) over transmute.",
+            "Run Miri and fuzz the unsafe path in CI."
+          ],
+          "codeExample": {
+            "badCode": "let v = unsafe { *ptr.add(index) };",
+            "goodCode": "// SAFETY: index < slice.len() checked by the caller above.\nlet v = unsafe { *slice.get_unchecked(index) };",
+            "rationale": "The unchecked read is sound only when the bound is proved at the call site and stated in the comment."
+          }
+        },
+        {
+          "topicId": "rs-async",
+          "title": "Async, Send and shared state",
+          "difficulty": "Advanced",
+          "explanation": "Async tasks are cancelled when dropped and must be Send to cross threads. Holding a std Mutex guard across an await point blocks the runtime or fails to compile.",
+          "bestPractices": [
+            "Use tokio::sync::Mutex when a lock is held across an await.",
+            "Share state with Arc<T> and clone the Arc, not the data.",
+            "Bound concurrency with Semaphore and always set timeouts."
+          ],
+          "codeExample": {
+            "badCode": "let guard = state.lock().unwrap();\nlet row = db.fetch(&guard.id).await;",
+            "goodCode": "let id = { state.lock().unwrap().id.clone() };\nlet row = db.fetch(&id).await;",
+            "rationale": "The guard is dropped before the await, so the lock is never held across a suspension point."
+          }
+        },
+        {
+          "topicId": "rs-supply-chain",
+          "title": "Dependencies and the advisory database",
+          "difficulty": "Intermediate",
+          "explanation": "Cargo fetches transitive crates by default; an advisory in any of them ships with your binary unless you pin, audit or deny it.",
+          "bestPractices": [
+            "Commit Cargo.lock and run cargo audit in CI.",
+            "Review new dependencies with cargo deny check licenses advisories.",
+            "Enable the GitHub advisory database alerts on the repository."
+          ],
+          "codeExample": {
+            "badCode": "cargo add some-crate   # latest, unvetted",
+            "goodCode": "cargo add some-crate@1.4.2 && cargo audit && cargo deny check",
+            "rationale": "A pinned version plus an advisory check keeps an unnoticed vulnerable transitive out of the build."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "RS-SEC-001",
+          "cwe": "CWE-119",
+          "severity": "HIGH",
+          "title": "Unsafe block without a stated safety invariant",
+          "vulnerablePattern": "let x = unsafe { *ptr.offset(i) };",
+          "secureFix": "// SAFETY: i < len() proved above\nlet x = unsafe { *slice.get_unchecked(i) };  // or slice[i]"
+        },
+        {
+          "ruleId": "RS-SEC-002",
+          "cwe": "CWE-78",
+          "severity": "HIGH",
+          "title": "External process invoked through a shell string",
+          "vulnerablePattern": "Command::new(\"sh\").arg(\"-c\").arg(format!(\"git clone {url}\"))",
+          "secureFix": "Command::new(\"git\").args([\"clone\", \"--\", &url])"
+        },
+        {
+          "ruleId": "RS-REL-003",
+          "cwe": "CWE-754",
+          "severity": "MEDIUM",
+          "title": "unwrap() on a value that comes from external input",
+          "vulnerablePattern": "let cfg: Config = serde_json::from_str(&body).unwrap();",
+          "secureFix": "let cfg: Config = serde_json::from_str(&body)?;"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "scala",
+        "sc"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "JVM, functional collections, implicits/givens, type inference and effect systems.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "JVM, functional collections, implicits/givens, type inference and effect systems.",
+      "commonDefectFamilies": [
+        "null interop",
+        "effect leakage",
+        "non-exhaustive match"
+      ],
+      "recommendedTools": [
+        "scalac",
+        "Scalafmt",
+        "Scalafix"
+      ],
+      "tooling": {
+        "linters": [
+          "scalac",
+          "Scalafmt",
+          "Scalafix"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "solidity",
+      "name": "Solidity",
+      "version": "starter",
+      "family": "Smart contracts",
+      "extensions": [
+        "sol"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "EVM execution model, storage, gas, access control, reentrancy and invariant testing.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "EVM execution model, storage, gas, access control, reentrancy and invariant testing.",
+      "commonDefectFamilies": [
+        "reentrancy",
+        "access control gap",
+        "oracle assumption",
+        "upgrade storage collision"
+      ],
+      "recommendedTools": [
+        "Slither",
+        "solc",
+        "Foundry"
+      ],
+      "tooling": {
+        "linters": [
+          "Slither",
+          "solc",
+          "Foundry"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "version": "SQL:2023",
+      "family": "Data",
+      "extensions": [
+        "sql"
+      ],
+      "iconSvgId": "icon-sql",
+      "paradigms": [
+        "Declarative",
+        "Set-based"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Declarative language for relational data: queries describe the result, the engine chooses the plan.",
+        "executionModel": "The statement is parsed, planned by the optimiser and executed by the database engine.",
+        "memoryManagement": "Managed by the database (buffer pool, work memory); the query author controls it through limits and indexes.",
+        "primaryUseCases": [
+          "Application data storage",
+          "Analytics and reporting",
+          "Schema migrations"
+        ]
+      },
+      "studyTopics": "Parameterised queries, transaction isolation, indexing and query plans, least-privilege roles.",
+      "commonDefectFamilies": [
+        "SQL injection",
+        "SELECT *",
+        "missing WHERE on UPDATE/DELETE",
+        "missing index",
+        "overprivileged role"
+      ],
+      "recommendedTools": [
+        "sqlfluff",
+        "Semgrep",
+        "EXPLAIN ANALYZE",
+        "pgAudit"
+      ],
+      "tooling": {
+        "linters": [
+          "sqlfluff"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "Trivy"
+        ],
+        "packageManagers": [
+          "migrations (Flyway, Alembic, sqitch)"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "sql-parameterized",
+          "title": "Parameterised queries",
+          "difficulty": "Beginner",
+          "explanation": "Bind parameters keep input out of the SQL text; concatenation lets a quote close the string and inject a new statement.",
+          "bestPractices": [
+            "Bind every value with a placeholder (?, $1, :name).",
+            "Identifiers (table/column names) cannot be bound - allow-list them.",
+            "Never build ORDER BY direction from raw input."
+          ],
+          "codeExample": {
+            "badCode": "query = \"SELECT * FROM orders WHERE customer_id = \" + cid",
+            "goodCode": "query = \"SELECT id, total FROM orders WHERE customer_id = :cid\"  # :cid is bound",
+            "rationale": "The bound value is data, not part of the query grammar."
+          }
+        },
+        {
+          "topicId": "sql-transactions",
+          "title": "Transactions and isolation",
+          "difficulty": "Intermediate",
+          "explanation": "Without an explicit transaction, a multi-step update can be observed half-applied; the isolation level decides which anomalies are possible.",
+          "bestPractices": [
+            "Wrap related writes in BEGIN ... COMMIT with a rollback path.",
+            "Use SELECT ... FOR UPDATE for read-modify-write races.",
+            "Pick the lowest isolation level that is correct for the workload."
+          ],
+          "codeExample": {
+            "badCode": "UPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;",
+            "goodCode": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;",
+            "rationale": "The transfer is atomic: either both rows change or neither does."
+          }
+        },
+        {
+          "topicId": "sql-indexes",
+          "title": "Indexes and query plans",
+          "difficulty": "Intermediate",
+          "explanation": "A predicate on an unindexed column forces a full scan; EXPLAIN shows what the planner actually does.",
+          "bestPractices": [
+            "Index the columns used in WHERE, JOIN and ORDER BY.",
+            "Check the plan with EXPLAIN (ANALYZE, BUFFERS) before optimising.",
+            "Avoid functions on the indexed column in the predicate."
+          ],
+          "codeExample": {
+            "badCode": "SELECT * FROM events WHERE lower(email) = lower(:email);",
+            "goodCode": "CREATE INDEX events_email_lower ON events (lower(email));\nSELECT id, kind FROM events WHERE lower(email) = lower(:email);",
+            "rationale": "The expression index matches the predicate so the scan can use it."
+          }
+        },
+        {
+          "topicId": "sql-privileges",
+          "title": "Least-privilege database roles",
+          "difficulty": "Security-Critical",
+          "explanation": "An application account with DROP or superuser rights turns any injection into a full database compromise.",
+          "bestPractices": [
+            "Give the application SELECT/INSERT/UPDATE/DELETE on its own schema only.",
+            "Keep DDL in a separate migration role.",
+            "Never connect as the schema owner or a superuser from the app."
+          ],
+          "codeExample": {
+            "badCode": "CREATE USER app WITH SUPERUSER PASSWORD 'secret';",
+            "goodCode": "CREATE ROLE app LOGIN PASSWORD :'app_pw';\nGRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO app;",
+            "rationale": "The app role can work with its tables but cannot drop or read other schemas."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "SQL-SEC-001",
+          "cwe": "CWE-89",
+          "severity": "CRITICAL",
+          "title": "SQL injection through string concatenation",
+          "vulnerablePattern": "SELECT * FROM users WHERE name = '\" + name + \"'",
+          "secureFix": "SELECT id, name FROM users WHERE name = :name"
+        },
+        {
+          "ruleId": "SQL-SEC-002",
+          "cwe": "CWE-250",
+          "severity": "HIGH",
+          "title": "Application connects with an overprivileged account",
+          "vulnerablePattern": "GRANT ALL PRIVILEGES ON *.* TO 'app'@'%';",
+          "secureFix": "GRANT SELECT, INSERT, UPDATE, DELETE ON app.* TO 'app'@'%';"
+        },
+        {
+          "ruleId": "SQL-QUAL-003",
+          "cwe": "CWE-459",
+          "severity": "LOW",
+          "title": "SELECT * and unqualified WHERE in a shared query",
+          "vulnerablePattern": "SELECT * FROM orders;",
+          "secureFix": "SELECT id, customer_id, total, created_at FROM orders;"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "version": "starter",
+      "family": "Apple",
+      "extensions": [
+        "swift"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Value/reference semantics, optionals, protocols, ARC, concurrency and Swift packages.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Value/reference semantics, optionals, protocols, ARC, concurrency and Swift packages.",
+      "commonDefectFamilies": [
+        "retain cycle",
+        "force unwrap",
+        "actor isolation error",
+        "unsafe pointer"
+      ],
+      "recommendedTools": [
+        "swiftc",
+        "SwiftLint",
+        "SwiftFormat"
+      ],
+      "tooling": {
+        "linters": [
+          "swiftc",
+          "SwiftLint",
+          "SwiftFormat"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "systemverilog",
+      "name": "SystemVerilog",
+      "version": "starter",
+      "family": "Hardware",
+      "extensions": [
+        "sv",
+        "svh"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "RTL modeling, interfaces, assertions, clocking blocks, lint, simulation and synthesis.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "RTL modeling, interfaces, assertions, clocking blocks, lint, simulation and synthesis.",
+      "commonDefectFamilies": [
+        "latch inference",
+        "race in testbench",
+        "width truncation"
+      ],
+      "recommendedTools": [
+        "Verilator",
+        "slang",
+        "Verible"
+      ],
+      "tooling": {
+        "linters": [
+          "Verilator",
+          "slang",
+          "Verible"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "version": "starter",
+      "family": "Infrastructure",
+      "extensions": [
+        "tf",
+        "tfvars"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Providers, modules, state, plan review, remote state locking and policy as code.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Providers, modules, state, plan review, remote state locking and policy as code.",
+      "commonDefectFamilies": [
+        "public exposure",
+        "overprivileged IAM",
+        "state secret",
+        "unmanaged drift"
+      ],
+      "recommendedTools": [
+        "TFLint",
+        "Checkov",
+        "Trivy"
+      ],
+      "tooling": {
+        "linters": [
+          "TFLint",
+          "Checkov",
+          "Trivy"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "toml",
+      "name": "TOML",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "toml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Configuration semantics, tables, arrays of tables and schema validation.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Configuration semantics, tables, arrays of tables and schema validation.",
+      "commonDefectFamilies": [
+        "duplicate key",
+        "type mismatch",
+        "implicit string error"
+      ],
+      "recommendedTools": [
+        "Taplo"
+      ],
+      "tooling": {
+        "linters": [
+          "Taplo"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "version": "5.9",
+      "family": "Web",
+      "extensions": [
+        "ts",
+        "tsx",
+        "mts",
+        "cts"
+      ],
+      "iconSvgId": "icon-typescript",
+      "paradigms": [
+        "Static typing",
+        "Object-Oriented",
+        "Functional"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "JavaScript with a static type system that is erased at build time; the runtime is still JavaScript.",
+        "executionModel": "Compiled (tsc/esbuild/swc) to JavaScript, then run on the same engine and event loop as JavaScript.",
+        "memoryManagement": "Identical to JavaScript - garbage collected.",
+        "primaryUseCases": [
+          "Large web applications",
+          "Node.js services",
+          "Shared types across client and server"
+        ]
+      },
+      "studyTopics": "Type narrowing, strict compiler flags, runtime validation, generics, module boundaries.",
+      "commonDefectFamilies": [
+        "any escape hatches",
+        "unsafe assertions",
+        "non-null assertion",
+        "missing runtime validation"
+      ],
+      "recommendedTools": [
+        "tsc --strict",
+        "eslint",
+        "vitest",
+        "semgrep"
+      ],
+      "tooling": {
+        "linters": [
+          "ESLint (typescript-eslint)",
+          "Biome"
+        ],
+        "securityScanners": [
+          "Semgrep",
+          "npm audit",
+          "OSV-Scanner"
+        ],
+        "packageManagers": [
+          "npm",
+          "pnpm",
+          "yarn"
+        ]
+      },
+      "modules": [
+        {
+          "topicId": "ts-strict-mode",
+          "title": "Strict compiler flags",
+          "difficulty": "Beginner",
+          "explanation": "strict, noUncheckedIndexedAccess and exactOptionalPropertyTypes turn null and undefined errors into compile-time failures instead of runtime crashes.",
+          "bestPractices": [
+            "Enable \"strict\": true in tsconfig.json from day one.",
+            "Add noUncheckedIndexedAccess for array and record lookups.",
+            "Treat compiler errors as build errors in CI."
+          ],
+          "codeExample": {
+            "badCode": "// tsconfig: { \"strict\": false }\nconst name = users[0].name;",
+            "goodCode": "// tsconfig: { \"strict\": true, \"noUncheckedIndexedAccess\": true }\nconst first = users[0];\nconst name = first ? first.name : 'unknown';",
+            "rationale": "The lookup can be undefined; strict flags force the check."
+          }
+        },
+        {
+          "topicId": "ts-unknown-vs-any",
+          "title": "unknown instead of any",
+          "difficulty": "Intermediate",
+          "explanation": "any disables the type checker for everything it touches; unknown accepts anything but requires narrowing before use.",
+          "bestPractices": [
+            "Type external data as unknown and narrow it with a guard or schema.",
+            "Ban explicit any with @typescript-eslint/no-explicit-any.",
+            "Use a runtime validator (zod, valibot) at the network boundary."
+          ],
+          "codeExample": {
+            "badCode": "function handle(body: any) {\n  return body.user.name;\n}",
+            "goodCode": "function handle(body: unknown) {\n  if (!isUserPayload(body)) throw new Error('invalid payload');\n  return body.user.name;\n}",
+            "rationale": "unknown plus a guard makes the runtime check explicit instead of assumed."
+          }
+        },
+        {
+          "topicId": "ts-assertions",
+          "title": "Type assertions and non-null assertions",
+          "difficulty": "Intermediate",
+          "explanation": "as SomeType and the postfix ! tell the compiler to trust you; when the value does not match, the error moves to runtime.",
+          "bestPractices": [
+            "Prefer a type guard over an assertion.",
+            "Avoid the non-null assertion ! in code that reads external data.",
+            "Use satisfies when you want to check a value without widening its type."
+          ],
+          "codeExample": {
+            "badCode": "const el = document.getElementById('app')!;\nel.innerHTML = '';",
+            "goodCode": "const el = document.getElementById('app');\nif (!el) throw new Error('#app is missing');\nel.textContent = '';",
+            "rationale": "The guard turns a possible null dereference into a clear error."
+          }
+        },
+        {
+          "topicId": "ts-generics",
+          "title": "Generics and API boundaries",
+          "difficulty": "Advanced",
+          "explanation": "Generics keep types flowing through reusable code; when a generic cannot be inferred, the fallback is usually any, which silently erases the contract.",
+          "bestPractices": [
+            "Give generic parameters a meaningful constraint.",
+            "Do not default a generic to any to silence an error.",
+            "Export types from the module that owns the data."
+          ],
+          "codeExample": {
+            "badCode": "function first(items: any[]): any { return items[0]; }",
+            "goodCode": "function first<T>(items: readonly T[]): T | undefined {\n  return items[0];\n}",
+            "rationale": "The caller keeps the element type and gets undefined back instead of an untyped value."
+          }
+        }
+      ],
+      "securityPitfalls": [
+        {
+          "ruleId": "TS-SEC-001",
+          "cwe": "CWE-79",
+          "severity": "HIGH",
+          "title": "HTML sink fed from a typed but unvalidated string",
+          "vulnerablePattern": "el.innerHTML = props.label as string;",
+          "secureFix": "el.textContent = props.label;"
+        },
+        {
+          "ruleId": "TS-QUAL-002",
+          "cwe": "CWE-704",
+          "severity": "MEDIUM",
+          "title": "Double assertion that bypasses the type system",
+          "vulnerablePattern": "const user = data as unknown as User;",
+          "secureFix": "const parsed = userSchema.safeParse(data);\nif (!parsed.success) throw new Error('invalid user');\nconst user = parsed.data;"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "v",
+      "name": "V",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "v"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Optionals, sum types, memory management, concurrency and C interoperability.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Optionals, sum types, memory management, concurrency and C interoperability.",
+      "commonDefectFamilies": [
+        "optional unwrap",
+        "shared state race",
+        "unsafe block misuse",
+        "foreign interop error"
+      ],
+      "recommendedTools": [
+        "V compiler",
+        "v fmt",
+        "v vet"
+      ],
+      "tooling": {
+        "linters": [
+          "V compiler",
+          "v fmt",
+          "v vet"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "verilog",
+      "name": "Verilog",
+      "version": "starter",
+      "family": "Hardware",
+      "extensions": [
+        "v",
+        "vh"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "RTL semantics, always blocks, timing, synthesis, simulation and assertions.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "RTL semantics, always blocks, timing, synthesis, simulation and assertions.",
+      "commonDefectFamilies": [
+        "latch inference",
+        "blocking/nonblocking race",
+        "width truncation",
+        "reset domain issue"
+      ],
+      "recommendedTools": [
+        "Icarus Verilog",
+        "Verilator",
+        "Yosys"
+      ],
+      "tooling": {
+        "linters": [
+          "Icarus Verilog",
+          "Verilator",
+          "Yosys"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "xml",
+      "name": "XML",
+      "version": "starter",
+      "family": "Data",
+      "extensions": [
+        "xml",
+        "xsd",
+        "xsl"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Namespaces, XSD, XPath, XSLT, parser hardening and external entity controls.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Namespaces, XSD, XPath, XSLT, parser hardening and external entity controls.",
+      "commonDefectFamilies": [
+        "XXE",
+        "entity expansion",
+        "schema mismatch"
+      ],
+      "recommendedTools": [
+        "xmllint",
+        "XSD validators"
+      ],
+      "tooling": {
+        "linters": [
+          "xmllint",
+          "XSD validators"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "yaml",
+      "name": "YAML",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "yaml",
+        "yml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Indentation, anchors, schema validation, CI workflows and Kubernetes resources.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Indentation, anchors, schema validation, CI workflows and Kubernetes resources.",
+      "commonDefectFamilies": [
+        "duplicate key",
+        "indentation drift",
+        "secret in plain text",
+        "schema mismatch"
+      ],
+      "recommendedTools": [
+        "yamllint",
+        "kubeconform",
+        "actionlint"
+      ],
+      "tooling": {
+        "linters": [
+          "yamllint",
+          "kubeconform",
+          "actionlint"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
+      "references": []
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "zig"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "overview": {
+        "summary": "Explicit allocators, comptime, error unions, slices, C interoperability and build system.",
+        "executionModel": "",
+        "memoryManagement": "",
+        "primaryUseCases": []
+      },
+      "studyTopics": "Explicit allocators, comptime, error unions, slices, C interoperability and build system.",
+      "commonDefectFamilies": [
+        "allocator ownership",
+        "unchecked sentinel assumptions",
+        "integer overflow",
+        "error union misuse"
+      ],
+      "recommendedTools": [
+        "zig build",
+        "Zig compiler",
+        "ZLS"
+      ],
+      "tooling": {
+        "linters": [
+          "zig build",
+          "Zig compiler",
+          "ZLS"
+        ],
+        "securityScanners": [],
+        "packageManagers": []
+      },
+      "modules": [],
+      "securityPitfalls": [],
       "references": []
     }
   ]

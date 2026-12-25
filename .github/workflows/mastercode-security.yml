@@ -194,6 +194,10 @@ jobs:
           python-version: '3.12'
       - run: pip install -r runner/requirements-dev.txt -r runner/requirements-security.txt pip-audit
       - run: python -m compileall -q runner
+      - name: Compile language-pack catalog and fail when the output is stale
+        run: |
+          python language-packs/build_catalog.py
+          git diff --exit-code public/knowledge/language-pack-details.json public/knowledge/language-packs-index.json
       - run: cd runner && pytest -q
       - run: ruff check runner/main.py runner/test_runner.py
       - name: Audit Python dependencies with pip-audit

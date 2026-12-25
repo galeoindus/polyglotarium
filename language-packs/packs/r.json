@@ -1,0 +1,43 @@
+{
+  "id": "r",
+  "name": "R",
+  "version": "starter",
+  "family": "Data science",
+  "extensions": [
+    "r",
+    "R"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Vectors, data frames, tidy evaluation, environments, package namespaces and reproducibility.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Vectors, data frames, tidy evaluation, environments, package namespaces and reproducibility.",
+  "commonDefectFamilies": [
+    "NA propagation",
+    "vector recycling",
+    "formula evaluation risk"
+  ],
+  "recommendedTools": [
+    "lintr",
+    "styler",
+    "testthat"
+  ],
+  "tooling": {
+    "linters": [
+      "lintr",
+      "styler",
+      "testthat"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

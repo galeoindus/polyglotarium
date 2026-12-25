@@ -66,7 +66,11 @@ async fn main(mut req: Request, env: Env, _ctx: Context) -> Result<Response> {
     let response = match (method.clone(), path.as_str()) {
         (Method::Get, "/api/health") => Response::from_json(&json!({
             "ok": true, "service": "mastercode-owl-worker", "version": env!("CARGO_PKG_VERSION"),
-            "features": ["snippet-analysis", "document-chat", "language-catalog", "repository-runner-proxy"]
+            "features": ["snippet-analysis", "document-chat", "language-catalog", "repository-runner-proxy"],
+            "ai": {
+                "workers_ai": env.ai("AI").is_ok(),
+                "openrouter_keys_configured": openrouter_keys(&env).len()
+            }
         }))?,
         (Method::Get, "/api/languages") => Response::from_json(&language_catalog())?,
         (Method::Post, "/api/analyze") => {
@@ -468,29 +472,104 @@ async fn chat(body: ChatRequest, env: &Env) -> Result<Response> {
         .unwrap_or_else(|_| "@cf/zai-org/glm-5.3".into());
     if let Ok(ai) = env.ai("AI") {
         let input = json!({"messages":[{"role":"user","content":prompt}],"max_tokens":900,"temperature":0.2});
-        match ai.run::<_, Value>(&model, input).await {
-            Ok(value) => {
-                let answer = value
-                    .get("response")
-                    .and_then(Value::as_str)
-                    .or_else(|| value.pointer("/result/response").and_then(Value::as_str))
-                    .unwrap_or("AI returned an unrecognized response shape.");
-                Response::from_json(
-                    &json!({"answer":answer,"model":model,"sources":source_list(&body.context)}),
-                )
+        if let Ok(value) = ai.run::<_, Value>(&model, input).await {
+            if let Some(answer) = value
+                .get("response")
+                .and_then(Value::as_str)
+                .or_else(|| value.pointer("/result/response").and_then(Value::as_str))
+            {
+                return Response::from_json(&json!({
+                    "answer": answer, "model": model, "provider": "workers-ai",
+                    "sources": source_list(&body.context)
+                }));
             }
-            Err(_) => Response::from_json(
-                &json!({"answer":"Workers AI could not complete this request. Check the AI binding, model availability, and account limits.","sources":[]}),
-            ),
         }
-    } else {
-        let answer = if body.context.is_empty() {
-            "Workers AI is not configured and no document context was attached. Enable the AI binding and add knowledge documents.".to_string()
-        } else {
-            format!("AI is unavailable. I retrieved {} relevant documentation passages; review the source cards and enable the AI binding to receive a grounded answer.", body.context.len())
-        };
-        Response::from_json(&json!({"answer":answer,"sources":source_list(&body.context)}))
     }
+    if let Some((answer, used_model, slot)) = openrouter_chat(&prompt, env).await? {
+        return Response::from_json(&json!({
+            "answer": answer, "model": used_model, "provider": "openrouter",
+            "key_slot": slot, "sources": source_list(&body.context)
+        }));
+    }
+    let answer = if body.context.is_empty() {
+        "No AI provider is configured and no document context was attached. Enable the Workers AI binding or set OPENROUTER_API_KEY_1 / OPENROUTER_API_KEY_2, and add knowledge documents.".to_string()
+    } else {
+        format!(
+            "AI is unavailable. I retrieved {} relevant documentation passages; review the source cards and configure Workers AI or an OpenRouter key to receive a grounded answer.",
+            body.context.len()
+        )
+    };
+    Response::from_json(&json!({"answer":answer,"sources":source_list(&body.context)}))
+}
+
+/// OpenRouter key slots. Both slots are optional secrets: OPENROUTER_API_KEY_1
+/// and OPENROUTER_API_KEY_2. Slot 1 is tried first, slot 2 is the fallback.
+fn openrouter_keys(env: &Env) -> Vec<(u8, String)> {
+    let mut keys = Vec::new();
+    for (slot, name) in [(1u8, "OPENROUTER_API_KEY_1"), (2u8, "OPENROUTER_API_KEY_2")] {
+        if let Ok(secret) = env.secret(name) {
+            let key = secret.to_string();
+            if !key.trim().is_empty() {
+                keys.push((slot, key));
+            }
+        }
+    }
+    keys
+}
+
+/// Ask OpenRouter, rotating through the configured key slots on failure.
+/// Returns (answer, model, key slot) or None when no key works.
+async fn openrouter_chat(prompt: &str, env: &Env) -> Result<Option<(String, String, u8)>> {
+    let keys = openrouter_keys(env);
+    if keys.is_empty() {
+        return Ok(None);
+    }
+    let model = env
+        .var("OPENROUTER_MODEL")
+        .map(|v| v.to_string())
+        .unwrap_or_else(|_| "openrouter/auto".into());
+    for (slot, key) in keys {
+        let mut headers = Headers::new();
+        headers.set("Content-Type", "application/json")?;
+        headers.set("Authorization", &format!("Bearer {}", key))?;
+        headers.set("HTTP-Referer", "https://polyglotarium.pages.dev")?;
+        headers.set("X-Title", "MasterCode Owl")?;
+        let payload = json!({
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": 900,
+            "temperature": 0.2
+        });
+        let mut init = RequestInit::new();
+        init.with_method(Method::Post)
+            .with_headers(headers)
+            .with_body(Some(JsValue::from_str(&payload.to_string())));
+        let request =
+            Request::new_with_init("https://openrouter.ai/api/v1/chat/completions", &init)?;
+        let mut response = match Fetch::Request(request).send().await {
+            Ok(r) => r,
+            Err(_) => continue,
+        };
+        if response.status_code() != 200 {
+            continue;
+        }
+        let value: Value = match response.json().await {
+            Ok(v) => v,
+            Err(_) => continue,
+        };
+        if let Some(answer) = value
+            .pointer("/choices/0/message/content")
+            .and_then(Value::as_str)
+        {
+            let used_model = value
+                .get("model")
+                .and_then(Value::as_str)
+                .unwrap_or(&model)
+                .to_string();
+            return Ok(Some((answer.to_string(), used_model, slot)));
+        }
+    }
+    Ok(None)
 }
 fn source_list(context: &[DocChunk]) -> Vec<Value> {
     context

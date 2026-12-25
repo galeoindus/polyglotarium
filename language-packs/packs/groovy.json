@@ -1,0 +1,46 @@
+{
+  "id": "groovy",
+  "name": "Groovy",
+  "version": "starter",
+  "family": "JVM",
+  "extensions": [
+    "groovy",
+    "gvy",
+    "gy",
+    "gsh"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Dynamic/static compilation, closures, GStrings, Gradle DSL and JVM interoperability.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Dynamic/static compilation, closures, GStrings, Gradle DSL and JVM interoperability.",
+  "commonDefectFamilies": [
+    "dynamic dispatch error",
+    "GString injection",
+    "unsafe shell interpolation",
+    "null coercion"
+  ],
+  "recommendedTools": [
+    "Groovy compiler",
+    "CodeNarc",
+    "Gradle"
+  ],
+  "tooling": {
+    "linters": [
+      "Groovy compiler",
+      "CodeNarc",
+      "Gradle"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

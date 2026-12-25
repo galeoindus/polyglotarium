@@ -21,6 +21,22 @@ npm run deploy
 
 The `wrangler.toml` declares Workers Static Assets, an AI binding and a Rust `workers-rs` build. Check Cloudflare's current CLI and compatibility guidance before a production deployment; this starter pins the Wrangler TOML workflow to keep the repository self-contained.
 
+## AI providers: Workers AI and OpenRouter (two key slots)
+
+Owl AI chat uses the Workers AI binding (`[ai] binding = "AI"` in `wrangler.toml`) first.
+If that binding is missing or the model call fails, the Worker falls back to OpenRouter:
+
+```bash
+npx wrangler secret put OPENROUTER_API_KEY_1   # primary key
+npx wrangler secret put OPENROUTER_API_KEY_2   # fallback key (optional)
+```
+
+- Slot 1 is tried first; slot 2 is used when slot 1 fails (bad key, quota, rate limit).
+- `OPENROUTER_MODEL` (under `[vars]`) selects the model; the default is `openrouter/auto`.
+- The chat response reports `provider` (`workers-ai` or `openrouter`) and, for OpenRouter, `key_slot` (1 or 2) - never the key itself.
+- `/api/health` reports `ai.workers_ai` and `ai.openrouter_keys_configured` (a count, not the keys).
+- Snippet analysis and the static library never need an AI provider.
+
 ## Enable repository scans
 
 Build and run the container runner from the project root:

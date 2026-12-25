@@ -1,0 +1,44 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "version": "starter",
+  "family": "JVM",
+  "extensions": [
+    "kt",
+    "kts"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Null safety, coroutines, extension functions, data classes, Java interoperability.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Null safety, coroutines, extension functions, data classes, Java interoperability.",
+  "commonDefectFamilies": [
+    "nullability escape",
+    "coroutine cancellation",
+    "scope leak",
+    "platform type risk"
+  ],
+  "recommendedTools": [
+    "kotlinc",
+    "detekt",
+    "ktlint"
+  ],
+  "tooling": {
+    "linters": [
+      "kotlinc",
+      "detekt",
+      "ktlint"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

@@ -1,0 +1,159 @@
+{
+  "id": "java",
+  "name": "Java",
+  "version": "21",
+  "family": "JVM",
+  "extensions": [
+    "java"
+  ],
+  "iconSvgId": "icon-java",
+  "paradigms": [
+    "Object-Oriented",
+    "Static typing",
+    "Functional (lambdas)"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Statically typed JVM language used for large backend services and enterprise systems; bytecode runs on the Java Virtual Machine.",
+    "executionModel": "Source compiles to bytecode; the JVM JIT-compiles hot paths to native code and manages threads per request.",
+    "memoryManagement": "Generational garbage collection (G1/ZGC) manages the heap; resources such as streams and connections still need explicit closing.",
+    "primaryUseCases": [
+      "Enterprise backends",
+      "Android (Kotlin interop)",
+      "Big-data frameworks",
+      "Spring services"
+    ]
+  },
+  "studyTopics": "JVM memory model, deserialization, Spring security, concurrency, resource management.",
+  "commonDefectFamilies": [
+    "unsafe deserialization",
+    "SQL concatenation",
+    "XXE",
+    "hardcoded credentials",
+    "resource leak"
+  ],
+  "recommendedTools": [
+    "SpotBugs",
+    "Error Prone",
+    "Semgrep",
+    "OWASP dependency-check"
+  ],
+  "tooling": {
+    "linters": [
+      "SpotBugs",
+      "Error Prone",
+      "Checkstyle"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "OWASP Dependency-Check",
+      "CodeQL"
+    ],
+    "packageManagers": [
+      "Maven",
+      "Gradle"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "java-deserialization",
+      "title": "Untrusted deserialization",
+      "difficulty": "Security-Critical",
+      "explanation": "ObjectInputStream reads any class on the classpath and runs its readObject - a gadget chain can execute code. JSON with an explicit schema is the safe alternative.",
+      "bestPractices": [
+        "Never deserialize untrusted bytes with ObjectInputStream.",
+        "Use a JSON mapper with the target class fixed, not polymorphic typing.",
+        "Set an ObjectInputFilter as a last-resort guard."
+      ],
+      "codeExample": {
+        "badCode": "Object obj = new ObjectInputStream(input).readObject();",
+        "goodCode": "UserDto user = mapper.readValue(input, UserDto.class);",
+        "rationale": "The mapper binds only the declared type instead of instantiating arbitrary classes."
+      }
+    },
+    {
+      "topicId": "java-sql",
+      "title": "JDBC and prepared statements",
+      "difficulty": "Intermediate",
+      "explanation": "String-built SQL lets input change the query. PreparedStatement binds values after the statement is parsed.",
+      "bestPractices": [
+        "Use PreparedStatement with ? parameters for every value.",
+        "Never concatenate user input, including column names in ORDER BY.",
+        "Use try-with-resources so the statement and ResultSet close."
+      ],
+      "codeExample": {
+        "badCode": "Statement st = conn.createStatement();\nst.executeQuery(\"SELECT * FROM users WHERE email='\" + email + \"'\");",
+        "goodCode": "try (PreparedStatement ps = conn.prepareStatement(\n        \"SELECT id, email FROM users WHERE email = ?\")) {\n    ps.setString(1, email);\n    try (ResultSet rs = ps.executeQuery()) { /* read */ }\n}",
+        "rationale": "The value is bound as data and the resources close on every path."
+      }
+    },
+    {
+      "topicId": "java-xxe",
+      "title": "XML parsers and XXE",
+      "difficulty": "Advanced",
+      "explanation": "A default DocumentBuilderFactory resolves external entities, so an XML document can read local files or make server-side requests.",
+      "bestPractices": [
+        "Disable DOCTYPE declarations and external entities on every XML parser.",
+        "Prefer JSON where the format is your choice.",
+        "Run the OWASP XXE prevention cheat sheet settings in tests."
+      ],
+      "codeExample": {
+        "badCode": "DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\nDocument d = f.newDocumentBuilder().parse(input);",
+        "goodCode": "DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\nf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\nf.setXIncludeAware(false);\nf.setExpandEntityReferences(false);",
+        "rationale": "Disallowing DOCTYPE stops external entity expansion entirely."
+      }
+    },
+    {
+      "topicId": "java-concurrency",
+      "title": "Threads, executors and shared state",
+      "difficulty": "Advanced",
+      "explanation": "Shared mutable state without synchronisation is a data race; creating a thread per request exhausts memory under load.",
+      "bestPractices": [
+        "Use a bounded ExecutorService, never new Thread() per request.",
+        "Prefer immutable objects and concurrent collections over locks.",
+        "Use virtual threads (Java 21) for blocking I/O workloads."
+      ],
+      "codeExample": {
+        "badCode": "for (Task t : tasks) new Thread(t::run).start();",
+        "goodCode": "try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (Task t : tasks) pool.submit(t);\n}",
+        "rationale": "A managed executor bounds and reuses threads and is closed by try-with-resources."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "JAVA-SEC-001",
+      "cwe": "CWE-502",
+      "severity": "CRITICAL",
+      "title": "Deserialization of untrusted data",
+      "vulnerablePattern": "new ObjectInputStream(request.getInputStream()).readObject();",
+      "secureFix": "mapper.readValue(request.getInputStream(), UserDto.class);"
+    },
+    {
+      "ruleId": "JAVA-SEC-002",
+      "cwe": "CWE-89",
+      "severity": "CRITICAL",
+      "title": "SQL injection through statement concatenation",
+      "vulnerablePattern": "stmt.executeQuery(\"SELECT * FROM users WHERE id=\" + id);",
+      "secureFix": "ps.setInt(1, id);\nps.executeQuery();"
+    },
+    {
+      "ruleId": "JAVA-SEC-003",
+      "cwe": "CWE-611",
+      "severity": "HIGH",
+      "title": "XML external entity processing enabled",
+      "vulnerablePattern": "factory.newDocumentBuilder().parse(untrusted);",
+      "secureFix": "factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);"
+    },
+    {
+      "ruleId": "JAVA-SEC-004",
+      "cwe": "CWE-798",
+      "severity": "HIGH",
+      "title": "Hard-coded credential in source",
+      "vulnerablePattern": "private static final String DB_PASSWORD = \"hunter2\";",
+      "secureFix": "String password = System.getenv(\"DB_PASSWORD\");"
+    }
+  ],
+  "references": []
+}

@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
 </head>
 <body>
 <div class="app-shell">
@@ -21,14 +23,14 @@
     </a>
     <div class="workspace-label">WORKSPACE</div>
     <nav class="nav-list" aria-label="Main navigation">
-      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◈</span> Overview</button>
-      <button class="nav-item" data-view="code-lab"><span class="nav-icon">⌘</span> Code Lab <em>LIVE</em></button>
-      <button class="nav-item" data-view="repo-scanner"><span class="nav-icon">⌕</span> Repository scanner</button>
-      <button class="nav-item" data-view="language-packs"><span class="nav-icon">▦</span> Language packs</button>
-      <button class="nav-item" data-view="defect-library"><span class="nav-icon">⚑</span> Defect library <em>94</em></button>
-      <button class="nav-item" data-view="knowledge"><span class="nav-icon">▤</span> Knowledge library</button>
-      <button class="nav-item" data-view="owl-chat"><span class="nav-icon">✧</span> Owl AI chat</button>
-      <button class="nav-item" data-view="certificate"><span class="nav-icon">✪</span> Certificates</button>
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon"><span data-icon="dashboard"></span></span> Overview</button>
+      <button class="nav-item" data-view="code-lab"><span class="nav-icon"><span data-icon="codeLab"></span></span> Code Lab <em>LIVE</em></button>
+      <button class="nav-item" data-view="repo-scanner"><span class="nav-icon"><span data-icon="repoScanner"></span></span> Repository scanner</button>
+      <button class="nav-item" data-view="language-packs"><span class="nav-icon"><span data-icon="layers"></span></span> Language packs</button>
+      <button class="nav-item" data-view="defect-library"><span class="nav-icon"><span data-icon="bugAlert"></span></span> Defect library <em>94</em></button>
+      <button class="nav-item" data-view="knowledge"><span class="nav-icon"><span data-icon="bookOpen"></span></span> Knowledge library</button>
+      <button class="nav-item" data-view="owl-chat"><span class="nav-icon"><span data-icon="sparkles"></span></span> Owl AI chat</button>
+      <button class="nav-item" data-view="certificate"><span class="nav-icon"><span data-icon="award"></span></span> Certificates</button>
     </nav>
     <div class="sidebar-bottom">
       <div class="status-card"><span class="pulse"></span><div><b>ENGINE STATUS</b><small id="engine-status">Checking API...</small></div></div>
@@ -38,7 +40,7 @@
 
   <main class="main-area">
     <header class="topbar">
-      <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><span data-icon="menu"></span></button>
       <div class="breadcrumb"><span>MASTERCODE</span><i>/</i><b id="page-crumb">OVERVIEW</b></div>
       <div class="top-actions"><span class="secure-pill"><span></span> CODE INTELLIGENCE STUDIO</span><button class="avatar" title="MasterCode Owl">MO</button></div>
     </header>
@@ -131,6 +133,9 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/app.js" defer></script>
+<dialog class="pack-dialog" id="pack-dialog" aria-label="Language pack details">
+  <div id="pack-dialog-content"></div>
+</dialog>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>

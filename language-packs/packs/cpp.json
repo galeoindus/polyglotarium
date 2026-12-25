@@ -1,0 +1,154 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "version": "C++23",
+  "family": "Systems",
+  "extensions": [
+    "cpp",
+    "cc",
+    "cxx",
+    "hpp",
+    "h"
+  ],
+  "iconSvgId": "icon-cpp",
+  "paradigms": [
+    "Object-Oriented",
+    "Generic",
+    "Procedural"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Systems language with direct memory control, templates and zero-cost abstractions; used for engines, tooling and performance-critical code.",
+    "executionModel": "Compiled ahead of time to native machine code; undefined behaviour is not diagnosed by the compiler.",
+    "memoryManagement": "Manual and RAII: constructors/destructors and smart pointers (unique_ptr, shared_ptr) own memory; raw new/delete still exists.",
+    "primaryUseCases": [
+      "Game engines",
+      "Systems software",
+      "Embedded",
+      "Performance-critical libraries"
+    ]
+  },
+  "studyTopics": "RAII and smart pointers, bounds and buffer overflows, undefined behaviour, move semantics, sanitizers.",
+  "commonDefectFamilies": [
+    "buffer overflow",
+    "use after free",
+    "memory leak",
+    "format string",
+    "uninitialised memory"
+  ],
+  "recommendedTools": [
+    "clang-tidy",
+    "cppcheck",
+    "ASan/UBSan",
+    "valgrind"
+  ],
+  "tooling": {
+    "linters": [
+      "clang-tidy",
+      "cppcheck"
+    ],
+    "securityScanners": [
+      "CodeQL",
+      "Semgrep",
+      "clang static analyzer"
+    ],
+    "packageManagers": [
+      "vcpkg",
+      "Conan"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "cpp-raii",
+      "title": "RAII and smart pointers",
+      "difficulty": "Beginner",
+      "explanation": "Ownership should live in an object whose destructor releases the resource; new/delete in application code is a leak waiting to happen.",
+      "bestPractices": [
+        "Prefer std::unique_ptr and stack objects over raw new/delete.",
+        "Use std::shared_ptr only for genuinely shared ownership.",
+        "Never return a raw owning pointer."
+      ],
+      "codeExample": {
+        "badCode": "Widget* w = new Widget();\nif (!init(w)) return false;   // leak on the error path",
+        "goodCode": "auto w = std::make_unique<Widget>();\nif (!init(*w)) return false;",
+        "rationale": "The unique_ptr destroys the widget on every early return."
+      }
+    },
+    {
+      "topicId": "cpp-bounds",
+      "title": "Bounds checks and buffer overflows",
+      "difficulty": "Intermediate",
+      "explanation": "strcpy, sprintf and unchecked operator[] write past the end of a buffer when the input is longer than expected.",
+      "bestPractices": [
+        "Use std::string, std::vector and std::span instead of raw arrays.",
+        "Prefer .at() or an explicit bounds check on external indexes.",
+        "Build with -D_GLIBCXX_ASSERTIONS and ASan in CI."
+      ],
+      "codeExample": {
+        "badCode": "char buf[32];\nstrcpy(buf, user_input);",
+        "goodCode": "std::string buf{user_input};   // or snprintf(buf, sizeof buf, \"%s\", user_input)",
+        "rationale": "std::string grows as needed, so a long input cannot overflow the buffer."
+      }
+    },
+    {
+      "topicId": "cpp-ub-sanitizers",
+      "title": "Undefined behaviour and sanitizers",
+      "difficulty": "Advanced",
+      "explanation": "Signed overflow, out-of-bounds access, use-after-free and uninitialised reads are undefined behaviour: the optimiser may do anything. ASan and UBSan find them in tests.",
+      "bestPractices": [
+        "Compile tests with -fsanitize=address,undefined.",
+        "Treat compiler warnings as errors (-Wall -Wextra -Werror).",
+        "Run the test suite under fuzzing for parsers."
+      ],
+      "codeExample": {
+        "badCode": "int arr[10];\nfor (int i = 0; i <= 10; ++i) arr[i] = i;",
+        "goodCode": "std::array<int, 10> arr{};\nfor (std::size_t i = 0; i < arr.size(); ++i) arr[i] = static_cast<int>(i);",
+        "rationale": "The loop bound is the container size, so the last write stays inside the array."
+      }
+    },
+    {
+      "topicId": "cpp-move",
+      "title": "Move semantics and rule of five",
+      "difficulty": "Advanced",
+      "explanation": "A class that owns a resource must define (or delete) all five special members; otherwise the compiler-generated copy double-frees.",
+      "bestPractices": [
+        "Prefer the rule of zero: own through members, not raw pointers.",
+        "Delete copy operations when a type owns a resource.",
+        "Mark move constructors noexcept so containers move rather than copy."
+      ],
+      "codeExample": {
+        "badCode": "class Buffer {\n  int* p;\n public:\n  explicit Buffer(int n) : p(new int[n]) {}\n  ~Buffer() { delete[] p; }\n};",
+        "goodCode": "class Buffer {\n  std::vector<int> p;\n public:\n  explicit Buffer(int n) : p(n) {}\n};",
+        "rationale": "std::vector implements the rule of five; the hand-written copy would double-free."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "CPP-SEC-001",
+      "cwe": "CWE-120",
+      "severity": "CRITICAL",
+      "title": "Unbounded copy into a fixed buffer",
+      "vulnerablePattern": "char buf[64];\nstrcpy(buf, input);",
+      "secureFix": "std::string buf{input};"
+    },
+    {
+      "ruleId": "CPP-SEC-002",
+      "cwe": "CWE-134",
+      "severity": "HIGH",
+      "title": "Format string taken from input",
+      "vulnerablePattern": "printf(user_input);",
+      "secureFix": "printf(\"%s\", user_input);"
+    },
+    {
+      "ruleId": "CPP-SEC-003",
+      "cwe": "CWE-416",
+      "severity": "HIGH",
+      "title": "Use after free on a returned pointer",
+      "vulnerablePattern": "Widget* w = make();\ndelete w;\nw->draw();",
+      "secureFix": "auto w = std::make_unique<Widget>();\nw->draw();"
+    }
+  ],
+  "references": []
+}

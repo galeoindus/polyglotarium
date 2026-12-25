@@ -1,0 +1,40 @@
+{
+  "id": "proto",
+  "name": "Protocol Buffers",
+  "version": "starter",
+  "family": "IDL",
+  "extensions": [
+    "proto"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Wire compatibility, field numbering, reserved fields, presence and schema evolution.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Wire compatibility, field numbering, reserved fields, presence and schema evolution.",
+  "commonDefectFamilies": [
+    "field number reuse",
+    "breaking schema change",
+    "package mismatch"
+  ],
+  "recommendedTools": [
+    "Buf",
+    "protoc"
+  ],
+  "tooling": {
+    "linters": [
+      "Buf",
+      "protoc"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

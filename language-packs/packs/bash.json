@@ -1,0 +1,149 @@
+{
+  "id": "bash",
+  "name": "Bash",
+  "version": "5.2",
+  "family": "Shell",
+  "extensions": [
+    "sh",
+    "bash"
+  ],
+  "iconSvgId": "icon-bash",
+  "paradigms": [
+    "Imperative",
+    "Pipeline-oriented"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "The POSIX/GNU shell used for automation, CI steps and glue scripts; every command is a process and every expansion is a potential injection.",
+    "executionModel": "Interpreted line by line; each command runs as a child process and pipelines connect file descriptors.",
+    "memoryManagement": "The kernel manages process memory; the shell's own state is environment variables and positional parameters.",
+    "primaryUseCases": [
+      "CI pipelines",
+      "Release scripts",
+      "Local automation",
+      "Container entrypoints"
+    ]
+  },
+  "studyTopics": "Quoting and word splitting, strict mode, traps and temp files, argument parsing.",
+  "commonDefectFamilies": [
+    "unquoted variables",
+    "curl | bash",
+    "eval of input",
+    "missing set -e",
+    "world-writable files"
+  ],
+  "recommendedTools": [
+    "shellcheck",
+    "shfmt",
+    "bats"
+  ],
+  "tooling": {
+    "linters": [
+      "ShellCheck",
+      "shfmt"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "Trivy"
+    ],
+    "packageManagers": [
+      "apt",
+      "brew",
+      "nix"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "bash-quoting",
+      "title": "Quoting and word splitting",
+      "difficulty": "Beginner",
+      "explanation": "An unquoted $var is split on whitespace and glob-expanded; a filename with a space or a ; changes the command.",
+      "bestPractices": [
+        "Quote every expansion: \"$var\", \"${arr[@]}\".",
+        "Use -- before user-supplied arguments.",
+        "Prefer arrays over string-joined argument lists."
+      ],
+      "codeExample": {
+        "badCode": "rm -rf $dir/$name",
+        "goodCode": "rm -rf -- \"$dir/$name\"",
+        "rationale": "Quoting keeps the path as one argument and -- stops it being parsed as an option."
+      }
+    },
+    {
+      "topicId": "bash-strict-mode",
+      "title": "set -euo pipefail and traps",
+      "difficulty": "Intermediate",
+      "explanation": "Without -e a failing command is ignored; without -u an unset variable expands to empty; without pipefail only the last pipeline command decides the status.",
+      "bestPractices": [
+        "Start scripts with set -euo pipefail.",
+        "Use an EXIT trap to clean temporary files.",
+        "Use mktemp for temp files, never a fixed /tmp path."
+      ],
+      "codeExample": {
+        "badCode": "cp data.csv /tmp/data.csv\nprocess /tmp/data.csv",
+        "goodCode": "set -euo pipefail\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\ncp data.csv \"$tmp/data.csv\"\nprocess \"$tmp/data.csv\"",
+        "rationale": "A unique directory per run and an EXIT trap clean up on every path."
+      }
+    },
+    {
+      "topicId": "bash-input",
+      "title": "Never eval untrusted input",
+      "difficulty": "Security-Critical",
+      "explanation": "eval re-parses its arguments as shell code, so any input it touches can run commands. curl | bash has the same trust problem with remote content.",
+      "bestPractices": [
+        "Use case/if to dispatch, not eval.",
+        "Download a script, verify its checksum, then run it.",
+        "Pass data through arguments or stdin, not through generated code."
+      ],
+      "codeExample": {
+        "badCode": "eval \"cmd=$user_input\"",
+        "goodCode": "case \"$user_input\" in\n  build) run_build ;;\n  test)  run_test ;;\n  *) echo 'unknown command' >&2; exit 2 ;;\nesac",
+        "rationale": "The allow-list of cases means the input never becomes shell syntax."
+      }
+    },
+    {
+      "topicId": "bash-args",
+      "title": "Argument parsing and exit codes",
+      "difficulty": "Intermediate",
+      "explanation": "Scripts that read $1 directly break on flags; getopts or a while/case loop gives a real CLI contract and a usage message.",
+      "bestPractices": [
+        "Use getopts or a while [[ $# -gt 0 ]] loop.",
+        "Exit non-zero on invalid input and print usage to stderr.",
+        "Return 0 only on success; let set -e propagate failures."
+      ],
+      "codeExample": {
+        "badCode": "file=$1\nif [[ $2 == --force ]]; then force=1; fi",
+        "goodCode": "force=0\nwhile [[ $# -gt 0 ]]; do\n  case \"$1\" in\n    --force) force=1; shift ;;\n    -h|--help) usage; exit 0 ;;\n    *) file=$1; shift ;;\n  esac\ndone",
+        "rationale": "Options work in any order and unknown arguments do not silently pass through."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "SH-SEC-001",
+      "cwe": "CWE-78",
+      "severity": "HIGH",
+      "title": "Unquoted variable in a command",
+      "vulnerablePattern": "rm -rf $dir/$name",
+      "secureFix": "rm -rf -- \"$dir/$name\""
+    },
+    {
+      "ruleId": "SH-SEC-002",
+      "cwe": "CWE-494",
+      "severity": "HIGH",
+      "title": "Remote script piped straight into a shell",
+      "vulnerablePattern": "curl -sSL https://example.com/install.sh | bash",
+      "secureFix": "curl -fsSLO https://example.com/install.sh\nsha256sum -c install.sh.sha256\nbash install.sh"
+    },
+    {
+      "ruleId": "SH-SEC-003",
+      "cwe": "CWE-732",
+      "severity": "MEDIUM",
+      "title": "World-writable permission on a generated file",
+      "vulnerablePattern": "chmod 777 /tmp/app.log",
+      "secureFix": "chmod 600 /tmp/app.log"
+    }
+  ],
+  "references": []
+}

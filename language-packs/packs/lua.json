@@ -1,0 +1,40 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "version": "starter",
+  "family": "Embedded",
+  "extensions": [
+    "lua"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Tables, metatables, coroutines, module loading and embedding boundaries.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Tables, metatables, coroutines, module loading and embedding boundaries.",
+  "commonDefectFamilies": [
+    "global leakage",
+    "metatable edge",
+    "nil confusion"
+  ],
+  "recommendedTools": [
+    "luacheck",
+    "busted"
+  ],
+  "tooling": {
+    "linters": [
+      "luacheck",
+      "busted"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

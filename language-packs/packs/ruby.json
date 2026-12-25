@@ -1,0 +1,44 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "version": "starter",
+  "family": "General purpose",
+  "extensions": [
+    "rb",
+    "rake"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Blocks, mixins, metaprogramming, gems, Rails security and test design.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Blocks, mixins, metaprogramming, gems, Rails security and test design.",
+  "commonDefectFamilies": [
+    "unsafe YAML",
+    "mass assignment",
+    "SQL injection",
+    "block capture bug"
+  ],
+  "recommendedTools": [
+    "RuboCop",
+    "Brakeman",
+    "RSpec"
+  ],
+  "tooling": {
+    "linters": [
+      "RuboCop",
+      "Brakeman",
+      "RSpec"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

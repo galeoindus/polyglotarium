@@ -1,0 +1,43 @@
+{
+  "id": "ocaml",
+  "name": "OCaml",
+  "version": "starter",
+  "family": "Functional",
+  "extensions": [
+    "ml",
+    "mli"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Algebraic data types, modules, functors, pattern matching and effects.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Algebraic data types, modules, functors, pattern matching and effects.",
+  "commonDefectFamilies": [
+    "non-exhaustive match",
+    "mutable state",
+    "module interface leak"
+  ],
+  "recommendedTools": [
+    "ocamlc",
+    "Dune",
+    "ocamlformat"
+  ],
+  "tooling": {
+    "linters": [
+      "ocamlc",
+      "Dune",
+      "ocamlformat"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

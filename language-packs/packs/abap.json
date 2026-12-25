@@ -1,0 +1,43 @@
+{
+  "id": "abap",
+  "name": "ABAP",
+  "version": "starter",
+  "family": "Enterprise",
+  "extensions": [
+    "abap"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "ABAP syntax, Open SQL, CDS views, RAP, authorization objects and transport lifecycle.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "ABAP syntax, Open SQL, CDS views, RAP, authorization objects and transport lifecycle.",
+  "commonDefectFamilies": [
+    "SQL performance",
+    "authorization check missing",
+    "update task inconsistency",
+    "obsolete API"
+  ],
+  "recommendedTools": [
+    "ABAP Development Tools",
+    "ATC",
+    "ABAP Test Cockpit"
+  ],
+  "tooling": {
+    "linters": [
+      "ABAP Development Tools",
+      "ATC",
+      "ABAP Test Cockpit"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

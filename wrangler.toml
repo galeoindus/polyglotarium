@@ -22,3 +22,12 @@ MAX_SNIPPET_CHARS = "30000"
 
 # Optional: set ANALYSIS_RUNNER_URL and ANALYSIS_RUNNER_TOKEN as secrets/vars
 # to enable whole-repository scanning through the isolated runner service.
+#
+# AI providers (chat route):
+#   1. The [ai] binding above (Workers AI) is tried first.
+#   2. If the binding is missing or fails, the Worker falls back to OpenRouter.
+#      Set up to two key slots as secrets, and optionally a model:
+#        npx wrangler secret put OPENROUTER_API_KEY_1
+#        npx wrangler secret put OPENROUTER_API_KEY_2
+#      OPENROUTER_MODEL = "openrouter/auto"   # optional, set under [vars]
+#      Slot 1 is tried first; slot 2 is used when slot 1 fails or is rate-limited.

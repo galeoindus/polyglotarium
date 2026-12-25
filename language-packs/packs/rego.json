@@ -1,0 +1,43 @@
+{
+  "id": "rego",
+  "name": "Rego",
+  "version": "starter",
+  "family": "Policy language",
+  "extensions": [
+    "rego"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Policy evaluation, input schemas, package rules, decision testing and bundle versioning.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Policy evaluation, input schemas, package rules, decision testing and bundle versioning.",
+  "commonDefectFamilies": [
+    "default allow policy",
+    "undefined decision",
+    "overbroad wildcard",
+    "policy shadowing"
+  ],
+  "recommendedTools": [
+    "OPA CLI",
+    "Regal",
+    "Conftest"
+  ],
+  "tooling": {
+    "linters": [
+      "OPA CLI",
+      "Regal",
+      "Conftest"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fortran",
+  "name": "Fortran",
+  "version": "starter",
+  "family": "Scientific",
+  "extensions": [
+    "f",
+    "for",
+    "f90",
+    "f95",
+    "f03"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Array syntax, modules, kinds, interoperability, parallel loops and numerical precision.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Array syntax, modules, kinds, interoperability, parallel loops and numerical precision.",
+  "commonDefectFamilies": [
+    "array bounds",
+    "implicit typing",
+    "uninitialized variables",
+    "floating-point precision"
+  ],
+  "recommendedTools": [
+    "gfortran",
+    "Flang",
+    "Fortran-lang formatter"
+  ],
+  "tooling": {
+    "linters": [
+      "gfortran",
+      "Flang",
+      "Fortran-lang formatter"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

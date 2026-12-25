@@ -1,0 +1,41 @@
+{
+  "id": "dockerfile",
+  "name": "Dockerfile",
+  "version": "starter",
+  "family": "Infrastructure",
+  "extensions": [
+    "Dockerfile"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Layer caching, multi-stage builds, non-root execution, SBOM and image scanning.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Layer caching, multi-stage builds, non-root execution, SBOM and image scanning.",
+  "commonDefectFamilies": [
+    "root user",
+    "unpinned image",
+    "secret build argument",
+    "oversized layers"
+  ],
+  "recommendedTools": [
+    "Hadolint",
+    "Trivy"
+  ],
+  "tooling": {
+    "linters": [
+      "Hadolint",
+      "Trivy"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

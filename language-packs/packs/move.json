@@ -1,0 +1,40 @@
+{
+  "id": "move",
+  "name": "Move",
+  "version": "starter",
+  "family": "Smart contracts",
+  "extensions": [
+    "move"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Resource-oriented programming, abilities, modules, capabilities and formal verification.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Resource-oriented programming, abilities, modules, capabilities and formal verification.",
+  "commonDefectFamilies": [
+    "resource invariant break",
+    "capability leakage",
+    "integer arithmetic"
+  ],
+  "recommendedTools": [
+    "Move compiler",
+    "Move Prover"
+  ],
+  "tooling": {
+    "linters": [
+      "Move compiler",
+      "Move Prover"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

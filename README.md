@@ -64,7 +64,7 @@ Deploy the Worker/frontend:
 npm run deploy
 ```
 
-Workers AI must be enabled and the `AI` binding configured in `wrangler.toml`. The default model is `@cf/zai-org/glm-5.3`, a coding-focused model that requires Workers Paid or prepaid AI Gateway credits. For a currently listed Workers Free-plan option, set `AI_MODEL = "@cf/zai-org/glm-4.7-flash"` in `wrangler.toml`; model availability and daily quotas can change. The chat route can incur model usage charges. Snippet analysis and the static library do not require AI.
+Workers AI must be enabled and the `AI` binding configured in `wrangler.toml`. As a fallback, the Worker also accepts two OpenRouter key slots as secrets (`OPENROUTER_API_KEY_1`, `OPENROUTER_API_KEY_2`, optional `OPENROUTER_MODEL`); see `docs/deployment.md`. The default model is `@cf/zai-org/glm-5.3`, a coding-focused model that requires Workers Paid or prepaid AI Gateway credits. For a currently listed Workers Free-plan option, set `AI_MODEL = "@cf/zai-org/glm-4.7-flash"` in `wrangler.toml`; model availability and daily quotas can change. The chat route can incur model usage charges. Snippet analysis and the static library do not require AI.
 
 ## Start the isolated runner
 

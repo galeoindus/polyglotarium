@@ -1,0 +1,45 @@
+{
+  "id": "assembly",
+  "name": "Assembly",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "asm",
+    "s",
+    "S"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Instruction sets, ABI, registers, stack discipline, memory model and platform-specific calling conventions.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Instruction sets, ABI, registers, stack discipline, memory model and platform-specific calling conventions.",
+  "commonDefectFamilies": [
+    "register clobber",
+    "stack misalignment",
+    "buffer overwrite",
+    "calling convention mismatch"
+  ],
+  "recommendedTools": [
+    "NASM",
+    "GNU assembler",
+    "LLVM MC"
+  ],
+  "tooling": {
+    "linters": [
+      "NASM",
+      "GNU assembler",
+      "LLVM MC"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

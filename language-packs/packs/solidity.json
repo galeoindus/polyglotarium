@@ -1,0 +1,43 @@
+{
+  "id": "solidity",
+  "name": "Solidity",
+  "version": "starter",
+  "family": "Smart contracts",
+  "extensions": [
+    "sol"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "EVM execution model, storage, gas, access control, reentrancy and invariant testing.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "EVM execution model, storage, gas, access control, reentrancy and invariant testing.",
+  "commonDefectFamilies": [
+    "reentrancy",
+    "access control gap",
+    "oracle assumption",
+    "upgrade storage collision"
+  ],
+  "recommendedTools": [
+    "Slither",
+    "solc",
+    "Foundry"
+  ],
+  "tooling": {
+    "linters": [
+      "Slither",
+      "solc",
+      "Foundry"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

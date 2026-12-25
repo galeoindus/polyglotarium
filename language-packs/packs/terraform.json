@@ -1,0 +1,44 @@
+{
+  "id": "terraform",
+  "name": "Terraform",
+  "version": "starter",
+  "family": "Infrastructure",
+  "extensions": [
+    "tf",
+    "tfvars"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Providers, modules, state, plan review, remote state locking and policy as code.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Providers, modules, state, plan review, remote state locking and policy as code.",
+  "commonDefectFamilies": [
+    "public exposure",
+    "overprivileged IAM",
+    "state secret",
+    "unmanaged drift"
+  ],
+  "recommendedTools": [
+    "TFLint",
+    "Checkov",
+    "Trivy"
+  ],
+  "tooling": {
+    "linters": [
+      "TFLint",
+      "Checkov",
+      "Trivy"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

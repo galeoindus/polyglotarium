@@ -1,0 +1,41 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "version": "starter",
+  "family": "General purpose",
+  "extensions": [
+    "pl",
+    "pm"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Context sensitivity, references, regex engine, modules and taint mode.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Context sensitivity, references, regex engine, modules and taint mode.",
+  "commonDefectFamilies": [
+    "unsafe eval",
+    "taint handling gap",
+    "regex backtracking"
+  ],
+  "recommendedTools": [
+    "Perl::Critic",
+    "prove"
+  ],
+  "tooling": {
+    "linters": [
+      "Perl::Critic",
+      "prove"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

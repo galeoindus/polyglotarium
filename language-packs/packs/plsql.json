@@ -1,0 +1,44 @@
+{
+  "id": "plsql",
+  "name": "PL/SQL",
+  "version": "starter",
+  "family": "Database",
+  "extensions": [
+    "pls",
+    "plsql"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Packages, cursors, bulk operations, exception blocks, transaction control and execution plans.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Packages, cursors, bulk operations, exception blocks, transaction control and execution plans.",
+  "commonDefectFamilies": [
+    "SQL injection",
+    "exception swallowed",
+    "cursor leak",
+    "transaction boundary defect"
+  ],
+  "recommendedTools": [
+    "Oracle SQLcl",
+    "PL/SQL Cop",
+    "SonarQube"
+  ],
+  "tooling": {
+    "linters": [
+      "Oracle SQLcl",
+      "PL/SQL Cop",
+      "SonarQube"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

@@ -1,19 +1,293 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mastercode-owl.example/schemas/language-pack.schema.json",
-  "title": "MasterCode Owl language pack",
+  "title": "MasterCode Owl language pack v2",
   "type": "object",
-  "required": ["id", "name", "family", "extensions", "recommended_tools", "common_defect_families", "study_topics", "coverage"],
+  "required": [
+    "id",
+    "name",
+    "version",
+    "family",
+    "extensions",
+    "iconSvgId",
+    "paradigms",
+    "detailLevel",
+    "coverage",
+    "overview",
+    "modules",
+    "securityPitfalls",
+    "tooling"
+  ],
   "properties": {
-    "id": {"type":"string","pattern":"^[a-z0-9][a-z0-9-]*$"},
-    "name": {"type":"string","minLength":1},
-    "family": {"type":"string","minLength":1},
-    "extensions": {"type":"array","items":{"type":"string"},"uniqueItems":true},
-    "recommended_tools": {"type":"array","items":{"type":"string"}},
-    "common_defect_families": {"type":"array","items":{"type":"string"}},
-    "study_topics": {"type":"string"},
-    "coverage": {"enum":["starter-profile","syntax-only","compiler-backed","deep-analysis"]},
-    "references": {"type":"array","items":{"type":"object","required":["title","url"],"properties":{"title":{"type":"string"},"url":{"type":"string","format":"uri"},"version":{"type":"string"}}}}
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "iconSvgId": {
+      "type": "string",
+      "pattern": "^icon-[a-z0-9-]+$"
+    },
+    "paradigms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detailLevel": {
+      "enum": [
+        "deep",
+        "catalog"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "starter-profile",
+        "syntax-only",
+        "compiler-backed",
+        "deep-analysis"
+      ]
+    },
+    "overview": {
+      "type": "object",
+      "required": [
+        "summary",
+        "executionModel",
+        "memoryManagement",
+        "primaryUseCases"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executionModel": {
+          "type": "string"
+        },
+        "memoryManagement": {
+          "type": "string"
+        },
+        "primaryUseCases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "studyTopics": {
+      "type": "string"
+    },
+    "commonDefectFamilies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendedTools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tooling": {
+      "type": "object",
+      "properties": {
+        "linters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "securityScanners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packageManagers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topicId",
+          "title",
+          "difficulty",
+          "explanation",
+          "bestPractices",
+          "codeExample"
+        ],
+        "properties": {
+          "topicId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "difficulty": {
+            "enum": [
+              "Beginner",
+              "Intermediate",
+              "Advanced",
+              "Security-Critical"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bestPractices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "codeExample": {
+            "type": "object",
+            "required": [
+              "badCode",
+              "goodCode",
+              "rationale"
+            ],
+            "properties": {
+              "badCode": {
+                "type": "string"
+              },
+              "goodCode": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securityPitfalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ruleId",
+          "cwe",
+          "severity",
+          "title",
+          "vulnerablePattern",
+          "secureFix"
+        ],
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cwe": {
+            "type": "string",
+            "pattern": "^CWE-[0-9]+$"
+          },
+          "severity": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vulnerablePattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "secureFix": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "detailLevel": {
+            "const": "deep"
+          }
+        },
+        "required": [
+          "detailLevel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "modules": {
+            "minItems": 4
+          },
+          "securityPitfalls": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
   "additionalProperties": false
 }

@@ -1,0 +1,42 @@
+{
+  "id": "xml",
+  "name": "XML",
+  "version": "starter",
+  "family": "Data",
+  "extensions": [
+    "xml",
+    "xsd",
+    "xsl"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Namespaces, XSD, XPath, XSLT, parser hardening and external entity controls.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Namespaces, XSD, XPath, XSLT, parser hardening and external entity controls.",
+  "commonDefectFamilies": [
+    "XXE",
+    "entity expansion",
+    "schema mismatch"
+  ],
+  "recommendedTools": [
+    "xmllint",
+    "XSD validators"
+  ],
+  "tooling": {
+    "linters": [
+      "xmllint",
+      "XSD validators"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

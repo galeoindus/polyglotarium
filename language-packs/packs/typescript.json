@@ -1,0 +1,144 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "version": "5.9",
+  "family": "Web",
+  "extensions": [
+    "ts",
+    "tsx",
+    "mts",
+    "cts"
+  ],
+  "iconSvgId": "icon-typescript",
+  "paradigms": [
+    "Static typing",
+    "Object-Oriented",
+    "Functional"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "JavaScript with a static type system that is erased at build time; the runtime is still JavaScript.",
+    "executionModel": "Compiled (tsc/esbuild/swc) to JavaScript, then run on the same engine and event loop as JavaScript.",
+    "memoryManagement": "Identical to JavaScript - garbage collected.",
+    "primaryUseCases": [
+      "Large web applications",
+      "Node.js services",
+      "Shared types across client and server"
+    ]
+  },
+  "studyTopics": "Type narrowing, strict compiler flags, runtime validation, generics, module boundaries.",
+  "commonDefectFamilies": [
+    "any escape hatches",
+    "unsafe assertions",
+    "non-null assertion",
+    "missing runtime validation"
+  ],
+  "recommendedTools": [
+    "tsc --strict",
+    "eslint",
+    "vitest",
+    "semgrep"
+  ],
+  "tooling": {
+    "linters": [
+      "ESLint (typescript-eslint)",
+      "Biome"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "npm audit",
+      "OSV-Scanner"
+    ],
+    "packageManagers": [
+      "npm",
+      "pnpm",
+      "yarn"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "ts-strict-mode",
+      "title": "Strict compiler flags",
+      "difficulty": "Beginner",
+      "explanation": "strict, noUncheckedIndexedAccess and exactOptionalPropertyTypes turn null and undefined errors into compile-time failures instead of runtime crashes.",
+      "bestPractices": [
+        "Enable \"strict\": true in tsconfig.json from day one.",
+        "Add noUncheckedIndexedAccess for array and record lookups.",
+        "Treat compiler errors as build errors in CI."
+      ],
+      "codeExample": {
+        "badCode": "// tsconfig: { \"strict\": false }\nconst name = users[0].name;",
+        "goodCode": "// tsconfig: { \"strict\": true, \"noUncheckedIndexedAccess\": true }\nconst first = users[0];\nconst name = first ? first.name : 'unknown';",
+        "rationale": "The lookup can be undefined; strict flags force the check."
+      }
+    },
+    {
+      "topicId": "ts-unknown-vs-any",
+      "title": "unknown instead of any",
+      "difficulty": "Intermediate",
+      "explanation": "any disables the type checker for everything it touches; unknown accepts anything but requires narrowing before use.",
+      "bestPractices": [
+        "Type external data as unknown and narrow it with a guard or schema.",
+        "Ban explicit any with @typescript-eslint/no-explicit-any.",
+        "Use a runtime validator (zod, valibot) at the network boundary."
+      ],
+      "codeExample": {
+        "badCode": "function handle(body: any) {\n  return body.user.name;\n}",
+        "goodCode": "function handle(body: unknown) {\n  if (!isUserPayload(body)) throw new Error('invalid payload');\n  return body.user.name;\n}",
+        "rationale": "unknown plus a guard makes the runtime check explicit instead of assumed."
+      }
+    },
+    {
+      "topicId": "ts-assertions",
+      "title": "Type assertions and non-null assertions",
+      "difficulty": "Intermediate",
+      "explanation": "as SomeType and the postfix ! tell the compiler to trust you; when the value does not match, the error moves to runtime.",
+      "bestPractices": [
+        "Prefer a type guard over an assertion.",
+        "Avoid the non-null assertion ! in code that reads external data.",
+        "Use satisfies when you want to check a value without widening its type."
+      ],
+      "codeExample": {
+        "badCode": "const el = document.getElementById('app')!;\nel.innerHTML = '';",
+        "goodCode": "const el = document.getElementById('app');\nif (!el) throw new Error('#app is missing');\nel.textContent = '';",
+        "rationale": "The guard turns a possible null dereference into a clear error."
+      }
+    },
+    {
+      "topicId": "ts-generics",
+      "title": "Generics and API boundaries",
+      "difficulty": "Advanced",
+      "explanation": "Generics keep types flowing through reusable code; when a generic cannot be inferred, the fallback is usually any, which silently erases the contract.",
+      "bestPractices": [
+        "Give generic parameters a meaningful constraint.",
+        "Do not default a generic to any to silence an error.",
+        "Export types from the module that owns the data."
+      ],
+      "codeExample": {
+        "badCode": "function first(items: any[]): any { return items[0]; }",
+        "goodCode": "function first<T>(items: readonly T[]): T | undefined {\n  return items[0];\n}",
+        "rationale": "The caller keeps the element type and gets undefined back instead of an untyped value."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "TS-SEC-001",
+      "cwe": "CWE-79",
+      "severity": "HIGH",
+      "title": "HTML sink fed from a typed but unvalidated string",
+      "vulnerablePattern": "el.innerHTML = props.label as string;",
+      "secureFix": "el.textContent = props.label;"
+    },
+    {
+      "ruleId": "TS-QUAL-002",
+      "cwe": "CWE-704",
+      "severity": "MEDIUM",
+      "title": "Double assertion that bypasses the type system",
+      "vulnerablePattern": "const user = data as unknown as User;",
+      "secureFix": "const parsed = userSchema.safeParse(data);\nif (!parsed.success) throw new Error('invalid user');\nconst user = parsed.data;"
+    }
+  ],
+  "references": []
+}

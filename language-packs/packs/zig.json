@@ -1,0 +1,43 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "zig"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Explicit allocators, comptime, error unions, slices, C interoperability and build system.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Explicit allocators, comptime, error unions, slices, C interoperability and build system.",
+  "commonDefectFamilies": [
+    "allocator ownership",
+    "unchecked sentinel assumptions",
+    "integer overflow",
+    "error union misuse"
+  ],
+  "recommendedTools": [
+    "zig build",
+    "Zig compiler",
+    "ZLS"
+  ],
+  "tooling": {
+    "linters": [
+      "zig build",
+      "Zig compiler",
+      "ZLS"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

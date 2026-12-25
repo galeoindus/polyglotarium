@@ -1,0 +1,44 @@
+{
+  "id": "apex",
+  "name": "Apex",
+  "version": "starter",
+  "family": "Enterprise cloud",
+  "extensions": [
+    "cls",
+    "trigger"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Triggers, governor limits, SOQL/SOSL, sharing modes, async Apex and test data factories.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Triggers, governor limits, SOQL/SOSL, sharing modes, async Apex and test data factories.",
+  "commonDefectFamilies": [
+    "SOQL injection",
+    "sharing bypass",
+    "governor limit overflow",
+    "bulkification failure"
+  ],
+  "recommendedTools": [
+    "Salesforce Code Analyzer",
+    "PMD Apex",
+    "Apex tests"
+  ],
+  "tooling": {
+    "linters": [
+      "Salesforce Code Analyzer",
+      "PMD Apex",
+      "Apex tests"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

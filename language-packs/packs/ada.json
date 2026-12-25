@@ -1,0 +1,44 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "version": "starter",
+  "family": "Safety-critical",
+  "extensions": [
+    "adb",
+    "ads"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Strong typing, contracts, tasking, generics, representation clauses and SPARK verification.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Strong typing, contracts, tasking, generics, representation clauses and SPARK verification.",
+  "commonDefectFamilies": [
+    "range constraint failure",
+    "aliasing surprises",
+    "tasking deadlock",
+    "unchecked conversion"
+  ],
+  "recommendedTools": [
+    "GNAT",
+    "GNATprove",
+    "Alire"
+  ],
+  "tooling": {
+    "linters": [
+      "GNAT",
+      "GNATprove",
+      "Alire"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

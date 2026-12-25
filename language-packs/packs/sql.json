@@ -1,0 +1,145 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "version": "SQL:2023",
+  "family": "Data",
+  "extensions": [
+    "sql"
+  ],
+  "iconSvgId": "icon-sql",
+  "paradigms": [
+    "Declarative",
+    "Set-based"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Declarative language for relational data: queries describe the result, the engine chooses the plan.",
+    "executionModel": "The statement is parsed, planned by the optimiser and executed by the database engine.",
+    "memoryManagement": "Managed by the database (buffer pool, work memory); the query author controls it through limits and indexes.",
+    "primaryUseCases": [
+      "Application data storage",
+      "Analytics and reporting",
+      "Schema migrations"
+    ]
+  },
+  "studyTopics": "Parameterised queries, transaction isolation, indexing and query plans, least-privilege roles.",
+  "commonDefectFamilies": [
+    "SQL injection",
+    "SELECT *",
+    "missing WHERE on UPDATE/DELETE",
+    "missing index",
+    "overprivileged role"
+  ],
+  "recommendedTools": [
+    "sqlfluff",
+    "Semgrep",
+    "EXPLAIN ANALYZE",
+    "pgAudit"
+  ],
+  "tooling": {
+    "linters": [
+      "sqlfluff"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "Trivy"
+    ],
+    "packageManagers": [
+      "migrations (Flyway, Alembic, sqitch)"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "sql-parameterized",
+      "title": "Parameterised queries",
+      "difficulty": "Beginner",
+      "explanation": "Bind parameters keep input out of the SQL text; concatenation lets a quote close the string and inject a new statement.",
+      "bestPractices": [
+        "Bind every value with a placeholder (?, $1, :name).",
+        "Identifiers (table/column names) cannot be bound - allow-list them.",
+        "Never build ORDER BY direction from raw input."
+      ],
+      "codeExample": {
+        "badCode": "query = \"SELECT * FROM orders WHERE customer_id = \" + cid",
+        "goodCode": "query = \"SELECT id, total FROM orders WHERE customer_id = :cid\"  # :cid is bound",
+        "rationale": "The bound value is data, not part of the query grammar."
+      }
+    },
+    {
+      "topicId": "sql-transactions",
+      "title": "Transactions and isolation",
+      "difficulty": "Intermediate",
+      "explanation": "Without an explicit transaction, a multi-step update can be observed half-applied; the isolation level decides which anomalies are possible.",
+      "bestPractices": [
+        "Wrap related writes in BEGIN ... COMMIT with a rollback path.",
+        "Use SELECT ... FOR UPDATE for read-modify-write races.",
+        "Pick the lowest isolation level that is correct for the workload."
+      ],
+      "codeExample": {
+        "badCode": "UPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;",
+        "goodCode": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;",
+        "rationale": "The transfer is atomic: either both rows change or neither does."
+      }
+    },
+    {
+      "topicId": "sql-indexes",
+      "title": "Indexes and query plans",
+      "difficulty": "Intermediate",
+      "explanation": "A predicate on an unindexed column forces a full scan; EXPLAIN shows what the planner actually does.",
+      "bestPractices": [
+        "Index the columns used in WHERE, JOIN and ORDER BY.",
+        "Check the plan with EXPLAIN (ANALYZE, BUFFERS) before optimising.",
+        "Avoid functions on the indexed column in the predicate."
+      ],
+      "codeExample": {
+        "badCode": "SELECT * FROM events WHERE lower(email) = lower(:email);",
+        "goodCode": "CREATE INDEX events_email_lower ON events (lower(email));\nSELECT id, kind FROM events WHERE lower(email) = lower(:email);",
+        "rationale": "The expression index matches the predicate so the scan can use it."
+      }
+    },
+    {
+      "topicId": "sql-privileges",
+      "title": "Least-privilege database roles",
+      "difficulty": "Security-Critical",
+      "explanation": "An application account with DROP or superuser rights turns any injection into a full database compromise.",
+      "bestPractices": [
+        "Give the application SELECT/INSERT/UPDATE/DELETE on its own schema only.",
+        "Keep DDL in a separate migration role.",
+        "Never connect as the schema owner or a superuser from the app."
+      ],
+      "codeExample": {
+        "badCode": "CREATE USER app WITH SUPERUSER PASSWORD 'secret';",
+        "goodCode": "CREATE ROLE app LOGIN PASSWORD :'app_pw';\nGRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO app;",
+        "rationale": "The app role can work with its tables but cannot drop or read other schemas."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "SQL-SEC-001",
+      "cwe": "CWE-89",
+      "severity": "CRITICAL",
+      "title": "SQL injection through string concatenation",
+      "vulnerablePattern": "SELECT * FROM users WHERE name = '\" + name + \"'",
+      "secureFix": "SELECT id, name FROM users WHERE name = :name"
+    },
+    {
+      "ruleId": "SQL-SEC-002",
+      "cwe": "CWE-250",
+      "severity": "HIGH",
+      "title": "Application connects with an overprivileged account",
+      "vulnerablePattern": "GRANT ALL PRIVILEGES ON *.* TO 'app'@'%';",
+      "secureFix": "GRANT SELECT, INSERT, UPDATE, DELETE ON app.* TO 'app'@'%';"
+    },
+    {
+      "ruleId": "SQL-QUAL-003",
+      "cwe": "CWE-459",
+      "severity": "LOW",
+      "title": "SELECT * and unqualified WHERE in a shared query",
+      "vulnerablePattern": "SELECT * FROM orders;",
+      "secureFix": "SELECT id, customer_id, total, created_at FROM orders;"
+    }
+  ],
+  "references": []
+}

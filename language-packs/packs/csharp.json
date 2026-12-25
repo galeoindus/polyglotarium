@@ -1,0 +1,43 @@
+{
+  "id": "csharp",
+  "name": "C#",
+  "version": "starter",
+  "family": ".NET",
+  "extensions": [
+    "cs"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "CLR, LINQ, async/await, nullable types, dependency injection and disposal.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "CLR, LINQ, async/await, nullable types, dependency injection and disposal.",
+  "commonDefectFamilies": [
+    "null reference",
+    "async deadlock",
+    "disposal omission",
+    "injection"
+  ],
+  "recommendedTools": [
+    "Roslyn analyzers",
+    "dotnet format",
+    "Security Code Scan"
+  ],
+  "tooling": {
+    "linters": [
+      "Roslyn analyzers",
+      "dotnet format",
+      "Security Code Scan"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

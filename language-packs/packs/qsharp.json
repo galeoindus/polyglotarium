@@ -1,0 +1,42 @@
+{
+  "id": "qsharp",
+  "name": "Q#",
+  "version": "starter",
+  "family": "Quantum",
+  "extensions": [
+    "qs"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Qubits, operations, functors, measurement, simulators and resource estimation.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Qubits, operations, functors, measurement, simulators and resource estimation.",
+  "commonDefectFamilies": [
+    "qubit lifecycle error",
+    "measurement assumption",
+    "resource estimate mismatch"
+  ],
+  "recommendedTools": [
+    "Q# compiler",
+    "Quantum Development Kit",
+    "QDK tests"
+  ],
+  "tooling": {
+    "linters": [
+      "Q# compiler",
+      "Quantum Development Kit",
+      "QDK tests"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

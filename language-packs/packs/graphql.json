@@ -1,0 +1,41 @@
+{
+  "id": "graphql",
+  "name": "GraphQL SDL",
+  "version": "starter",
+  "family": "API",
+  "extensions": [
+    "graphql",
+    "gql"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Schema design, resolvers, authorization, pagination, complexity controls and versioning.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Schema design, resolvers, authorization, pagination, complexity controls and versioning.",
+  "commonDefectFamilies": [
+    "authorization gap",
+    "query depth abuse",
+    "N+1 resolver behavior"
+  ],
+  "recommendedTools": [
+    "GraphQL Inspector",
+    "graphql-eslint"
+  ],
+  "tooling": {
+    "linters": [
+      "GraphQL Inspector",
+      "graphql-eslint"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

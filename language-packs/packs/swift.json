@@ -1,0 +1,43 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "version": "starter",
+  "family": "Apple",
+  "extensions": [
+    "swift"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Value/reference semantics, optionals, protocols, ARC, concurrency and Swift packages.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Value/reference semantics, optionals, protocols, ARC, concurrency and Swift packages.",
+  "commonDefectFamilies": [
+    "retain cycle",
+    "force unwrap",
+    "actor isolation error",
+    "unsafe pointer"
+  ],
+  "recommendedTools": [
+    "swiftc",
+    "SwiftLint",
+    "SwiftFormat"
+  ],
+  "tooling": {
+    "linters": [
+      "swiftc",
+      "SwiftLint",
+      "SwiftFormat"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

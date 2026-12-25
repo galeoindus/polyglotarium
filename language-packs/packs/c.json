@@ -1,0 +1,49 @@
+{
+  "id": "c",
+  "name": "C",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "c",
+    "h"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Pointers, manual memory, integer promotions, preprocessor, ABI and sanitizers.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Pointers, manual memory, integer promotions, preprocessor, ABI and sanitizers.",
+  "commonDefectFamilies": [
+    "buffer overflow",
+    "use after free",
+    "integer overflow",
+    "format string",
+    "undefined behavior"
+  ],
+  "recommendedTools": [
+    "clang-tidy",
+    "cppcheck",
+    "CodeQL",
+    "ASan",
+    "UBSan"
+  ],
+  "tooling": {
+    "linters": [
+      "clang-tidy",
+      "cppcheck",
+      "CodeQL",
+      "ASan",
+      "UBSan"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

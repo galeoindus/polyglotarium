@@ -1,0 +1,43 @@
+{
+  "id": "v",
+  "name": "V",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "v"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Optionals, sum types, memory management, concurrency and C interoperability.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Optionals, sum types, memory management, concurrency and C interoperability.",
+  "commonDefectFamilies": [
+    "optional unwrap",
+    "shared state race",
+    "unsafe block misuse",
+    "foreign interop error"
+  ],
+  "recommendedTools": [
+    "V compiler",
+    "v fmt",
+    "v vet"
+  ],
+  "tooling": {
+    "linters": [
+      "V compiler",
+      "v fmt",
+      "v vet"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

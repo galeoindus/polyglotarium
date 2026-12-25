@@ -1,0 +1,44 @@
+{
+  "id": "objective-c",
+  "name": "Objective-C",
+  "version": "starter",
+  "family": "Apple",
+  "extensions": [
+    "m",
+    "mm",
+    "h"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Message dispatch, ARC, ownership conventions, bridging and runtime introspection.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Message dispatch, ARC, ownership conventions, bridging and runtime introspection.",
+  "commonDefectFamilies": [
+    "retain cycle",
+    "manual memory defect",
+    "nil contract confusion"
+  ],
+  "recommendedTools": [
+    "clang",
+    "OCLint",
+    "Infer"
+  ],
+  "tooling": {
+    "linters": [
+      "clang",
+      "OCLint",
+      "Infer"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

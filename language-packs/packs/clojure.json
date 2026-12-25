@@ -1,0 +1,42 @@
+{
+  "id": "clojure",
+  "name": "Clojure",
+  "version": "starter",
+  "family": "JVM",
+  "extensions": [
+    "clj",
+    "cljs",
+    "cljc"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Persistent data structures, sequence abstraction, macros, specs and JVM interop.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Persistent data structures, sequence abstraction, macros, specs and JVM interop.",
+  "commonDefectFamilies": [
+    "mutable state leak",
+    "lazy sequence cost",
+    "interop failure"
+  ],
+  "recommendedTools": [
+    "clj-kondo",
+    "Eastwood"
+  ],
+  "tooling": {
+    "linters": [
+      "clj-kondo",
+      "Eastwood"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

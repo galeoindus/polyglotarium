@@ -1,0 +1,38 @@
+{
+  "id": "toml",
+  "name": "TOML",
+  "version": "starter",
+  "family": "Configuration",
+  "extensions": [
+    "toml"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Configuration semantics, tables, arrays of tables and schema validation.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Configuration semantics, tables, arrays of tables and schema validation.",
+  "commonDefectFamilies": [
+    "duplicate key",
+    "type mismatch",
+    "implicit string error"
+  ],
+  "recommendedTools": [
+    "Taplo"
+  ],
+  "tooling": {
+    "linters": [
+      "Taplo"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

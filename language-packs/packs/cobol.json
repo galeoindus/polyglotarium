@@ -1,0 +1,45 @@
+{
+  "id": "cobol",
+  "name": "COBOL",
+  "version": "starter",
+  "family": "Enterprise",
+  "extensions": [
+    "cbl",
+    "cob",
+    "cpy"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Fixed/free format, copybooks, record layouts, decimal arithmetic and transaction systems.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Fixed/free format, copybooks, record layouts, decimal arithmetic and transaction systems.",
+  "commonDefectFamilies": [
+    "numeric truncation",
+    "file status ignored",
+    "uninitialized working storage",
+    "unsafe data movement"
+  ],
+  "recommendedTools": [
+    "GnuCOBOL",
+    "IBM Enterprise COBOL",
+    "SonarQube"
+  ],
+  "tooling": {
+    "linters": [
+      "GnuCOBOL",
+      "IBM Enterprise COBOL",
+      "SonarQube"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

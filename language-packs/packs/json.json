@@ -1,0 +1,42 @@
+{
+  "id": "json",
+  "name": "JSON",
+  "version": "starter",
+  "family": "Data",
+  "extensions": [
+    "json"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Strict data format, JSON Schema, versioned API contracts and validation.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Strict data format, JSON Schema, versioned API contracts and validation.",
+  "commonDefectFamilies": [
+    "schema mismatch",
+    "duplicate key ambiguity",
+    "unsafe numeric precision"
+  ],
+  "recommendedTools": [
+    "ajv",
+    "Spectral",
+    "jq"
+  ],
+  "tooling": {
+    "linters": [
+      "ajv",
+      "Spectral",
+      "jq"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

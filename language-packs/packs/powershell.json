@@ -1,0 +1,41 @@
+{
+  "id": "powershell",
+  "name": "PowerShell",
+  "version": "starter",
+  "family": "Shell",
+  "extensions": [
+    "ps1",
+    "psm1"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Objects in pipelines, modules, error streams, remoting and secret handling.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Objects in pipelines, modules, error streams, remoting and secret handling.",
+  "commonDefectFamilies": [
+    "credential leakage",
+    "weak error action",
+    "unsafe expression expansion"
+  ],
+  "recommendedTools": [
+    "PSScriptAnalyzer",
+    "Pester"
+  ],
+  "tooling": {
+    "linters": [
+      "PSScriptAnalyzer",
+      "Pester"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

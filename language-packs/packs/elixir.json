@@ -1,0 +1,43 @@
+{
+  "id": "elixir",
+  "name": "Elixir",
+  "version": "starter",
+  "family": "BEAM",
+  "extensions": [
+    "ex",
+    "exs"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "OTP supervision, processes, message passing, pattern matching and Ecto query safety.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "OTP supervision, processes, message passing, pattern matching and Ecto query safety.",
+  "commonDefectFamilies": [
+    "supervision gap",
+    "message protocol mismatch",
+    "unbounded process creation"
+  ],
+  "recommendedTools": [
+    "Credo",
+    "Dialyzer",
+    "mix test"
+  ],
+  "tooling": {
+    "linters": [
+      "Credo",
+      "Dialyzer",
+      "mix test"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

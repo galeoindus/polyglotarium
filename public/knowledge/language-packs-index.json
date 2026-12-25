@@ -1,0 +1,995 @@
+{
+  "version": "2.0",
+  "count": 60,
+  "languages": [
+    {
+      "id": "abap",
+      "name": "ABAP",
+      "version": "starter",
+      "family": "Enterprise",
+      "extensions": [
+        "abap"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "version": "starter",
+      "family": "Safety-critical",
+      "extensions": [
+        "adb",
+        "ads"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "apex",
+      "name": "Apex",
+      "version": "starter",
+      "family": "Enterprise cloud",
+      "extensions": [
+        "cls",
+        "trigger"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "asm",
+        "s",
+        "S"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "version": "5.2",
+      "family": "Shell",
+      "extensions": [
+        "sh",
+        "bash"
+      ],
+      "iconSvgId": "icon-bash",
+      "paradigms": [
+        "Imperative",
+        "Pipeline-oriented"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 3
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "c",
+        "h"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "clojure",
+      "name": "Clojure",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "clj",
+        "cljs",
+        "cljc"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "cobol",
+      "name": "COBOL",
+      "version": "starter",
+      "family": "Enterprise",
+      "extensions": [
+        "cbl",
+        "cob",
+        "cpy"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "version": "C++23",
+      "family": "Systems",
+      "extensions": [
+        "cpp",
+        "cc",
+        "cxx",
+        "hpp",
+        "h"
+      ],
+      "iconSvgId": "icon-cpp",
+      "paradigms": [
+        "Object-Oriented",
+        "Generic",
+        "Procedural"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 3
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "version": "starter",
+      "family": "Compiled application",
+      "extensions": [
+        "cr"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "version": "starter",
+      "family": ".NET",
+      "extensions": [
+        "cs"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "version": "starter",
+      "family": "Web",
+      "extensions": [
+        "css",
+        "scss",
+        "sass",
+        "less"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "d"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "version": "starter",
+      "family": "Application",
+      "extensions": [
+        "dart"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "dockerfile",
+      "name": "Dockerfile",
+      "version": "starter",
+      "family": "Infrastructure",
+      "extensions": [
+        "Dockerfile"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "version": "starter",
+      "family": "BEAM",
+      "extensions": [
+        "ex",
+        "exs"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang",
+      "version": "starter",
+      "family": "BEAM",
+      "extensions": [
+        "erl",
+        "hrl"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "fortran",
+      "name": "Fortran",
+      "version": "starter",
+      "family": "Scientific",
+      "extensions": [
+        "f",
+        "for",
+        "f90",
+        "f95",
+        "f03"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "fsharp",
+      "name": "F#",
+      "version": "starter",
+      "family": ".NET",
+      "extensions": [
+        "fs",
+        "fsx"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "version": "1.24",
+      "family": "Systems",
+      "extensions": [
+        "go"
+      ],
+      "iconSvgId": "icon-go",
+      "paradigms": [
+        "Imperative",
+        "Concurrent",
+        "Static typing"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 3
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL SDL",
+      "version": "starter",
+      "family": "API",
+      "extensions": [
+        "graphql",
+        "gql"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "groovy",
+      "name": "Groovy",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "groovy",
+        "gvy",
+        "gy",
+        "gsh"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "version": "starter",
+      "family": "Functional",
+      "extensions": [
+        "hs",
+        "lhs"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "version": "starter",
+      "family": "Web",
+      "extensions": [
+        "html",
+        "htm"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "version": "21",
+      "family": "JVM",
+      "extensions": [
+        "java"
+      ],
+      "iconSvgId": "icon-java",
+      "paradigms": [
+        "Object-Oriented",
+        "Static typing",
+        "Functional (lambdas)"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 4
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "version": "ES2025",
+      "family": "Web",
+      "extensions": [
+        "js",
+        "mjs",
+        "cjs",
+        "jsx"
+      ],
+      "iconSvgId": "icon-javascript",
+      "paradigms": [
+        "Event-driven",
+        "Functional",
+        "Prototype-based"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 4
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "version": "starter",
+      "family": "Data",
+      "extensions": [
+        "json"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "jsonnet",
+      "name": "Jsonnet",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "jsonnet"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "version": "starter",
+      "family": "Scientific",
+      "extensions": [
+        "jl"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "kt",
+        "kts"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "version": "starter",
+      "family": "Embedded",
+      "extensions": [
+        "lua"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "move",
+      "name": "Move",
+      "version": "starter",
+      "family": "Smart contracts",
+      "extensions": [
+        "move"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "nim",
+      "name": "Nim",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "nim",
+        "nims"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "objective-c",
+      "name": "Objective-C",
+      "version": "starter",
+      "family": "Apple",
+      "extensions": [
+        "m",
+        "mm",
+        "h"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "ocaml",
+      "name": "OCaml",
+      "version": "starter",
+      "family": "Functional",
+      "extensions": [
+        "ml",
+        "mli"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "odin",
+      "name": "Odin",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "odin"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "version": "starter",
+      "family": "General purpose",
+      "extensions": [
+        "pl",
+        "pm"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "version": "starter",
+      "family": "Web",
+      "extensions": [
+        "php",
+        "phtml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "plsql",
+      "name": "PL/SQL",
+      "version": "starter",
+      "family": "Database",
+      "extensions": [
+        "pls",
+        "plsql"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "version": "starter",
+      "family": "Shell",
+      "extensions": [
+        "ps1",
+        "psm1"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "proto",
+      "name": "Protocol Buffers",
+      "version": "starter",
+      "family": "IDL",
+      "extensions": [
+        "proto"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "version": "3.13",
+      "family": "General purpose",
+      "extensions": [
+        "py",
+        "pyi"
+      ],
+      "iconSvgId": "icon-python",
+      "paradigms": [
+        "Object-Oriented",
+        "Functional",
+        "Imperative"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 5,
+      "ruleCount": 3
+    },
+    {
+      "id": "qsharp",
+      "name": "Q#",
+      "version": "starter",
+      "family": "Quantum",
+      "extensions": [
+        "qs"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "version": "starter",
+      "family": "Data science",
+      "extensions": [
+        "r",
+        "R"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "rego",
+      "name": "Rego",
+      "version": "starter",
+      "family": "Policy language",
+      "extensions": [
+        "rego"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "version": "starter",
+      "family": "General purpose",
+      "extensions": [
+        "rb",
+        "rake"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "version": "1.101",
+      "family": "Systems",
+      "extensions": [
+        "rs"
+      ],
+      "iconSvgId": "icon-rust",
+      "paradigms": [
+        "Systems",
+        "Functional",
+        "Concurrent"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 5,
+      "ruleCount": 3
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "version": "starter",
+      "family": "JVM",
+      "extensions": [
+        "scala",
+        "sc"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "solidity",
+      "name": "Solidity",
+      "version": "starter",
+      "family": "Smart contracts",
+      "extensions": [
+        "sol"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "version": "SQL:2023",
+      "family": "Data",
+      "extensions": [
+        "sql"
+      ],
+      "iconSvgId": "icon-sql",
+      "paradigms": [
+        "Declarative",
+        "Set-based"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 3
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "version": "starter",
+      "family": "Apple",
+      "extensions": [
+        "swift"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "systemverilog",
+      "name": "SystemVerilog",
+      "version": "starter",
+      "family": "Hardware",
+      "extensions": [
+        "sv",
+        "svh"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "version": "starter",
+      "family": "Infrastructure",
+      "extensions": [
+        "tf",
+        "tfvars"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "toml",
+      "name": "TOML",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "toml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "version": "5.9",
+      "family": "Web",
+      "extensions": [
+        "ts",
+        "tsx",
+        "mts",
+        "cts"
+      ],
+      "iconSvgId": "icon-typescript",
+      "paradigms": [
+        "Static typing",
+        "Object-Oriented",
+        "Functional"
+      ],
+      "detailLevel": "deep",
+      "coverage": "starter-profile",
+      "moduleCount": 4,
+      "ruleCount": 2
+    },
+    {
+      "id": "v",
+      "name": "V",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "v"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "verilog",
+      "name": "Verilog",
+      "version": "starter",
+      "family": "Hardware",
+      "extensions": [
+        "v",
+        "vh"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "xml",
+      "name": "XML",
+      "version": "starter",
+      "family": "Data",
+      "extensions": [
+        "xml",
+        "xsd",
+        "xsl"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "yaml",
+      "name": "YAML",
+      "version": "starter",
+      "family": "Configuration",
+      "extensions": [
+        "yaml",
+        "yml"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "version": "starter",
+      "family": "Systems",
+      "extensions": [
+        "zig"
+      ],
+      "iconSvgId": "icon-generic",
+      "paradigms": [],
+      "detailLevel": "catalog",
+      "coverage": "starter-profile",
+      "moduleCount": 0,
+      "ruleCount": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "systemverilog",
+  "name": "SystemVerilog",
+  "version": "starter",
+  "family": "Hardware",
+  "extensions": [
+    "sv",
+    "svh"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "RTL modeling, interfaces, assertions, clocking blocks, lint, simulation and synthesis.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "RTL modeling, interfaces, assertions, clocking blocks, lint, simulation and synthesis.",
+  "commonDefectFamilies": [
+    "latch inference",
+    "race in testbench",
+    "width truncation"
+  ],
+  "recommendedTools": [
+    "Verilator",
+    "slang",
+    "Verible"
+  ],
+  "tooling": {
+    "linters": [
+      "Verilator",
+      "slang",
+      "Verible"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

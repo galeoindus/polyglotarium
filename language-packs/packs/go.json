@@ -1,0 +1,151 @@
+{
+  "id": "go",
+  "name": "Go",
+  "version": "1.24",
+  "family": "Systems",
+  "extensions": [
+    "go"
+  ],
+  "iconSvgId": "icon-go",
+  "paradigms": [
+    "Imperative",
+    "Concurrent",
+    "Static typing"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Compiled, garbage-collected language built for simple concurrency and fast builds, common for services and CLIs.",
+    "executionModel": "Compiled to a static binary; goroutines are multiplexed onto OS threads by the Go scheduler.",
+    "memoryManagement": "Tracing garbage collector; escape analysis decides stack vs heap allocation.",
+    "primaryUseCases": [
+      "HTTP services",
+      "CLI tools",
+      "Cloud infrastructure",
+      "Network daemons"
+    ]
+  },
+  "studyTopics": "Goroutines and channels, error handling, context cancellation, interfaces, testing with -race.",
+  "commonDefectFamilies": [
+    "ignored error",
+    "goroutine leak",
+    "SQL string concatenation",
+    "insecure crypto",
+    "data race"
+  ],
+  "recommendedTools": [
+    "go vet",
+    "staticcheck",
+    "golangci-lint",
+    "govulncheck",
+    "go test -race"
+  ],
+  "tooling": {
+    "linters": [
+      "go vet",
+      "staticcheck",
+      "golangci-lint"
+    ],
+    "securityScanners": [
+      "govulncheck",
+      "gosec",
+      "Semgrep"
+    ],
+    "packageManagers": [
+      "go modules"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "go-errors",
+      "title": "Errors are values - check them",
+      "difficulty": "Beginner",
+      "explanation": "Every returned error must be checked; ignoring one turns a failure into a zero value that fails later and further from the cause.",
+      "bestPractices": [
+        "Handle every err return value; never discard with _.",
+        "Wrap with fmt.Errorf(\"doing x: %w\", err) to keep the chain.",
+        "Return errors; do not panic in library code."
+      ],
+      "codeExample": {
+        "badCode": "rows, _ := db.Query(q)\nfor rows.Next() { ... }",
+        "goodCode": "rows, err := db.Query(q)\nif err != nil {\n    return fmt.Errorf(\"query users: %w\", err)\n}\ndefer rows.Close()",
+        "rationale": "The error is handled and the result set is closed on every path."
+      }
+    },
+    {
+      "topicId": "go-concurrency",
+      "title": "Goroutines, channels and context",
+      "difficulty": "Advanced",
+      "explanation": "A goroutine blocked on a channel or a request without a context never exits - that is a leak. Every goroutine needs an exit condition.",
+      "bestPractices": [
+        "Pass context.Context through every blocking call.",
+        "Close channels from the sender and use errgroup for fan-out.",
+        "Run go test -race in CI."
+      ],
+      "codeExample": {
+        "badCode": "go func() {\n    resp, _ := http.Get(url)\n    results <- resp\n}()",
+        "goodCode": "g, ctx := errgroup.WithContext(ctx)\ng.Go(func() error {\n    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n    if err != nil { return err }\n    resp, err := client.Do(req)\n    if err != nil { return err }\n    defer resp.Body.Close()\n    results <- resp\n    return nil\n})\nreturn g.Wait()",
+        "rationale": "The context bounds the call, the error is returned and the body is closed."
+      }
+    },
+    {
+      "topicId": "go-sql",
+      "title": "database/sql with placeholders",
+      "difficulty": "Intermediate",
+      "explanation": "String concatenation into a query is SQL injection; database/sql parameterises through placeholders and QueryContext.",
+      "bestPractices": [
+        "Use ? (MySQL/SQLite) or $1 (Postgres) placeholders for every value.",
+        "Never format user input into SQL text, including ORDER BY columns.",
+        "Use QueryContext with a context deadline."
+      ],
+      "codeExample": {
+        "badCode": "q := \"SELECT * FROM users WHERE email = '\" + email + \"'\"\ndb.Query(q)",
+        "goodCode": "db.QueryContext(ctx, \"SELECT id, email FROM users WHERE email = $1\", email)",
+        "rationale": "The placeholder keeps the value out of the SQL grammar."
+      }
+    },
+    {
+      "topicId": "go-crypto",
+      "title": "Cryptography and randomness",
+      "difficulty": "Security-Critical",
+      "explanation": "math/rand and md5/sha1 are not for security: tokens must come from crypto/rand and passwords from bcrypt, scrypt or argon2.",
+      "bestPractices": [
+        "Generate tokens with crypto/rand, not math/rand.",
+        "Hash passwords with bcrypt/argon2id, never sha256 alone.",
+        "Verify TLS certificates - do not set InsecureSkipVerify."
+      ],
+      "codeExample": {
+        "badCode": "token := fmt.Sprint(rand.Intn(1000000))\nhttp.DefaultTransport.(*http.Transport).TLSClientConfig = &tls.Config{InsecureSkipVerify: true}",
+        "goodCode": "b := make([]byte, 32)\nif _, err := rand.Read(b); err != nil { return err }\ntoken := base64.RawURLEncoding.EncodeToString(b)",
+        "rationale": "crypto/rand reads the OS entropy pool; math/rand is predictable."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "GO-SEC-001",
+      "cwe": "CWE-89",
+      "severity": "CRITICAL",
+      "title": "SQL injection through string concatenation",
+      "vulnerablePattern": "db.Query(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+      "secureFix": "db.Query(\"SELECT * FROM users WHERE name = $1\", name)"
+    },
+    {
+      "ruleId": "GO-SEC-002",
+      "cwe": "CWE-327",
+      "severity": "HIGH",
+      "title": "Weak hash used for passwords or tokens",
+      "vulnerablePattern": "sum := md5.Sum([]byte(password))",
+      "secureFix": "hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)"
+    },
+    {
+      "ruleId": "GO-REL-003",
+      "cwe": "CWE-754",
+      "severity": "MEDIUM",
+      "title": "Error return value discarded",
+      "vulnerablePattern": "f, _ := os.Create(path)",
+      "secureFix": "f, err := os.Create(path)\nif err != nil { return err }"
+    }
+  ],
+  "references": []
+}

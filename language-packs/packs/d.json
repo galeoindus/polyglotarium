@@ -1,0 +1,43 @@
+{
+  "id": "d",
+  "name": "D",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "d"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Systems programming, contracts, templates, ranges, GC/RAII and concurrency.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Systems programming, contracts, templates, ranges, GC/RAII and concurrency.",
+  "commonDefectFamilies": [
+    "GC lifetime mismatch",
+    "shared mutable data",
+    "unsafe pointer use",
+    "CTFE complexity"
+  ],
+  "recommendedTools": [
+    "DMD",
+    "LDC",
+    "D-Scanner"
+  ],
+  "tooling": {
+    "linters": [
+      "DMD",
+      "LDC",
+      "D-Scanner"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

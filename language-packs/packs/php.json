@@ -1,0 +1,46 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "version": "starter",
+  "family": "Web",
+  "extensions": [
+    "php",
+    "phtml"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Request lifecycle, Composer, type declarations, sessions, output escaping and framework security.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Request lifecycle, Composer, type declarations, sessions, output escaping and framework security.",
+  "commonDefectFamilies": [
+    "SQL injection",
+    "XSS",
+    "unsafe unserialize",
+    "mass assignment"
+  ],
+  "recommendedTools": [
+    "PHPStan",
+    "Psalm",
+    "PHPUnit",
+    "Composer audit"
+  ],
+  "tooling": {
+    "linters": [
+      "PHPStan",
+      "Psalm",
+      "PHPUnit",
+      "Composer audit"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

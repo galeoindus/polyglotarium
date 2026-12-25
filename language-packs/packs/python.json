@@ -1,0 +1,170 @@
+{
+  "id": "python",
+  "name": "Python",
+  "version": "3.13",
+  "family": "General purpose",
+  "extensions": [
+    "py",
+    "pyi"
+  ],
+  "iconSvgId": "icon-python",
+  "paradigms": [
+    "Object-Oriented",
+    "Functional",
+    "Imperative"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "High-level interpreted language for automation, data work, APIs and scripting, with a very large standard library.",
+    "executionModel": "Source is compiled to CPython bytecode (.pyc) and run on the CPython virtual machine; asyncio provides cooperative concurrency on one thread.",
+    "memoryManagement": "Reference counting frees most objects immediately; a generational cyclic garbage collector breaks reference cycles.",
+    "primaryUseCases": [
+      "Automation and CLI tooling",
+      "Data and AI pipelines",
+      "REST APIs",
+      "Scripting"
+    ]
+  },
+  "studyTopics": "Exceptions, typing, packaging, async IO, data model, dependency isolation.",
+  "commonDefectFamilies": [
+    "bare except",
+    "unsafe pickle",
+    "shell=True",
+    "mutable defaults",
+    "untyped boundaries"
+  ],
+  "recommendedTools": [
+    "ruff",
+    "mypy",
+    "pyright",
+    "pytest",
+    "bandit"
+  ],
+  "tooling": {
+    "linters": [
+      "Ruff",
+      "Mypy",
+      "Pyright"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "Bandit",
+      "OSV-Scanner"
+    ],
+    "packageManagers": [
+      "uv",
+      "Poetry",
+      "pip"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "py-type-safety",
+      "title": "Type annotations and runtime validation",
+      "difficulty": "Intermediate",
+      "explanation": "Type hints (PEP 484/695) plus a checker such as mypy or pyright remove whole classes of NoneType and attribute errors; untrusted JSON still needs a runtime check before it is trusted.",
+      "bestPractices": [
+        "Annotate every public function's parameters and return type.",
+        "Use dataclasses(slots=True, frozen=True) or TypedDict for structured payloads.",
+        "Validate untrusted JSON before using it, not only annotate it."
+      ],
+      "codeExample": {
+        "badCode": "def process_user(data):\n    return data['age'] + 1",
+        "goodCode": "from dataclasses import dataclass\n\n@dataclass(slots=True, frozen=True)\nclass UserPayload:\n    age: int\n\ndef process_user(user: UserPayload) -> int:\n    return user.age + 1",
+        "rationale": "Turns a silent KeyError/TypeError at runtime into a type-check failure, and __slots__ keeps the object small."
+      }
+    },
+    {
+      "topicId": "py-exception-handling",
+      "title": "Exception handling discipline",
+      "difficulty": "Intermediate",
+      "explanation": "A bare except catches KeyboardInterrupt and SystemExit and hides programming errors; catch the narrowest exception you can handle and let the rest propagate.",
+      "bestPractices": [
+        "Never write bare except: - name the exception types.",
+        "Chain context with raise ... from err so the original cause survives.",
+        "Log structured context; do not print and swallow."
+      ],
+      "codeExample": {
+        "badCode": "try:\n    payload = json.loads(raw)\nexcept:\n    return None",
+        "goodCode": "try:\n    payload = json.loads(raw)\nexcept json.JSONDecodeError as err:\n    raise ValueError('request body is not valid JSON') from err",
+        "rationale": "Narrow catching keeps real bugs visible and the chained raise preserves the original error."
+      }
+    },
+    {
+      "topicId": "py-async-io",
+      "title": "asyncio and blocking calls",
+      "difficulty": "Advanced",
+      "explanation": "One event loop runs many coroutines; a blocking call inside async code stalls every other task on that loop.",
+      "bestPractices": [
+        "Use asyncio.to_thread for unavoidable blocking libraries.",
+        "Bound concurrency with asyncio.Semaphore instead of unbounded gather.",
+        "Always await tasks or cancel them on shutdown."
+      ],
+      "codeExample": {
+        "badCode": "async def fetch_all(urls):\n    return [requests.get(u).text for u in urls]",
+        "goodCode": "async def fetch_all(urls):\n    async with httpx.AsyncClient(timeout=10) as client:\n        results = await asyncio.gather(*(client.get(u) for u in urls))\n    return [r.text for r in results]",
+        "rationale": "requests.get blocks the whole event loop; an async client keeps the loop free and adds a timeout."
+      }
+    },
+    {
+      "topicId": "py-deserialization",
+      "title": "Untrusted input and unsafe deserialization",
+      "difficulty": "Security-Critical",
+      "explanation": "pickle, marshal, shelve and yaml.load execute arbitrary code on crafted input; eval() turns any string into code. Use data-only formats for anything that crosses a trust boundary.",
+      "bestPractices": [
+        "Use json or a schema-validated parser for untrusted input.",
+        "If YAML is required, use yaml.safe_load.",
+        "Never eval() or exec() external strings."
+      ],
+      "codeExample": {
+        "badCode": "data = pickle.loads(request.body)",
+        "goodCode": "data = json.loads(request.body.decode('utf-8'))",
+        "rationale": "json cannot execute code; pickle is documented as unsafe for untrusted data."
+      }
+    },
+    {
+      "topicId": "py-packaging",
+      "title": "Packaging and dependency isolation",
+      "difficulty": "Beginner",
+      "explanation": "Pin dependencies, isolate them in a virtual environment, and let a lock file (uv.lock, poetry.lock) reproduce the exact resolved set.",
+      "bestPractices": [
+        "One virtual environment per project; never install into the system Python.",
+        "Commit the lock file and pin exact versions in CI.",
+        "Run pip-audit or OSV-Scanner in CI."
+      ],
+      "codeExample": {
+        "badCode": "pip install requests pandas numpy",
+        "goodCode": "uv sync --frozen   # installs from uv.lock",
+        "rationale": "Unpinned installs resolve differently on every machine; a lock file makes builds reproducible."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "PY-SEC-001",
+      "cwe": "CWE-78",
+      "severity": "CRITICAL",
+      "title": "OS command injection through subprocess with shell=True",
+      "vulnerablePattern": "subprocess.run(f'git clone {user_url}', shell=True)",
+      "secureFix": "subprocess.run(['git', 'clone', '--', user_url], shell=False, check=True)"
+    },
+    {
+      "ruleId": "PY-SEC-002",
+      "cwe": "CWE-502",
+      "severity": "CRITICAL",
+      "title": "Arbitrary code execution through pickle deserialization",
+      "vulnerablePattern": "data = pickle.loads(untrusted_bytes)",
+      "secureFix": "data = json.loads(untrusted_bytes.decode('utf-8'))"
+    },
+    {
+      "ruleId": "PY-SEC-003",
+      "cwe": "CWE-95",
+      "severity": "HIGH",
+      "title": "Code injection through eval on external input",
+      "vulnerablePattern": "result = eval(user_expression)",
+      "secureFix": "result = ast.literal_eval(user_expression)  # or an explicit parser"
+    }
+  ],
+  "references": []
+}

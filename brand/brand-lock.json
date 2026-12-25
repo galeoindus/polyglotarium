@@ -1,0 +1,17 @@
+{
+  "notice": "Brand lock. The owl logo and the favicon are the product's identity and must never be removed, replaced or regenerated. Any change to these files fails CI (runner/test_catalog.py::test_brand_assets_are_locked) until this file is updated deliberately.",
+  "assets": [
+    {
+      "path": "public/assets/owl-logo.png",
+      "sha256": "74308c66f9054e7eef1c7e9c9f37bfe50c5b9e591bac5c91685862744ca00d96",
+      "bytes": 467668,
+      "rule": "immutable"
+    },
+    {
+      "path": "public/assets/favicon.png",
+      "sha256": "27c0ddbfa5b32611858fa339d825cf90a32aa67613ee2233496d8428c033cbf3",
+      "bytes": 29519,
+      "rule": "immutable"
+    }
+  ]
+}

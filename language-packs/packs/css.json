@@ -1,0 +1,46 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "version": "starter",
+  "family": "Web",
+  "extensions": [
+    "css",
+    "scss",
+    "sass",
+    "less"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Cascade layers, specificity, custom properties, responsive layout, grid and flexbox.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Cascade layers, specificity, custom properties, responsive layout, grid and flexbox.",
+  "commonDefectFamilies": [
+    "specificity collision",
+    "layout overflow",
+    "contrast failure",
+    "unused rule"
+  ],
+  "recommendedTools": [
+    "Stylelint",
+    "PostCSS",
+    "Lighthouse"
+  ],
+  "tooling": {
+    "linters": [
+      "Stylelint",
+      "PostCSS",
+      "Lighthouse"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

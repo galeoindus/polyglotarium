@@ -1,0 +1,43 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "version": "starter",
+  "family": "JVM",
+  "extensions": [
+    "scala",
+    "sc"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "JVM, functional collections, implicits/givens, type inference and effect systems.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "JVM, functional collections, implicits/givens, type inference and effect systems.",
+  "commonDefectFamilies": [
+    "null interop",
+    "effect leakage",
+    "non-exhaustive match"
+  ],
+  "recommendedTools": [
+    "scalac",
+    "Scalafmt",
+    "Scalafix"
+  ],
+  "tooling": {
+    "linters": [
+      "scalac",
+      "Scalafmt",
+      "Scalafix"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

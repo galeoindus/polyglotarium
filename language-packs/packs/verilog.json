@@ -1,0 +1,44 @@
+{
+  "id": "verilog",
+  "name": "Verilog",
+  "version": "starter",
+  "family": "Hardware",
+  "extensions": [
+    "v",
+    "vh"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "RTL semantics, always blocks, timing, synthesis, simulation and assertions.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "RTL semantics, always blocks, timing, synthesis, simulation and assertions.",
+  "commonDefectFamilies": [
+    "latch inference",
+    "blocking/nonblocking race",
+    "width truncation",
+    "reset domain issue"
+  ],
+  "recommendedTools": [
+    "Icarus Verilog",
+    "Verilator",
+    "Yosys"
+  ],
+  "tooling": {
+    "linters": [
+      "Icarus Verilog",
+      "Verilator",
+      "Yosys"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

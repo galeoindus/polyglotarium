@@ -1,0 +1,44 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "version": "starter",
+  "family": "Web",
+  "extensions": [
+    "html",
+    "htm"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Document semantics, accessibility, forms, metadata, landmarks and content security.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Document semantics, accessibility, forms, metadata, landmarks and content security.",
+  "commonDefectFamilies": [
+    "invalid semantics",
+    "missing labels",
+    "unsafe inline handlers",
+    "landmark gaps"
+  ],
+  "recommendedTools": [
+    "Nu HTML Checker",
+    "axe-core",
+    "Lighthouse"
+  ],
+  "tooling": {
+    "linters": [
+      "Nu HTML Checker",
+      "axe-core",
+      "Lighthouse"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

@@ -1,0 +1,43 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "version": "starter",
+  "family": "Functional",
+  "extensions": [
+    "hs",
+    "lhs"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Type classes, monads, laziness, strictness, modules and property testing.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Type classes, monads, laziness, strictness, modules and property testing.",
+  "commonDefectFamilies": [
+    "partial function",
+    "space leak",
+    "unsafe effect boundary"
+  ],
+  "recommendedTools": [
+    "GHC",
+    "HLint",
+    "HLS"
+  ],
+  "tooling": {
+    "linters": [
+      "GHC",
+      "HLint",
+      "HLS"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

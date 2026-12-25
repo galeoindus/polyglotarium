@@ -1,0 +1,42 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "version": "starter",
+  "family": "Application",
+  "extensions": [
+    "dart"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Sound null safety, futures/streams, isolates, Flutter widget lifecycle and platform channels.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Sound null safety, futures/streams, isolates, Flutter widget lifecycle and platform channels.",
+  "commonDefectFamilies": [
+    "null safety escape",
+    "async lifecycle leak",
+    "widget disposal"
+  ],
+  "recommendedTools": [
+    "dart analyze",
+    "dart format",
+    "flutter test"
+  ],
+  "tooling": {
+    "linters": [
+      "dart analyze",
+      "dart format",
+      "flutter test"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

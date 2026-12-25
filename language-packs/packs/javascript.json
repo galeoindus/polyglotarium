@@ -1,0 +1,162 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "version": "ES2025",
+  "family": "Web",
+  "extensions": [
+    "js",
+    "mjs",
+    "cjs",
+    "jsx"
+  ],
+  "iconSvgId": "icon-javascript",
+  "paradigms": [
+    "Event-driven",
+    "Functional",
+    "Prototype-based"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "The language of the browser and of Node.js/edge runtimes: single-threaded, event-loop driven and dynamically typed.",
+    "executionModel": "A single call stack plus a task/microtask queue (the event loop); async work is queued, not run in parallel.",
+    "memoryManagement": "Garbage collected (mark-and-sweep); closures keep referenced objects alive.",
+    "primaryUseCases": [
+      "Web front ends",
+      "Node.js services",
+      "Edge and serverless functions",
+      "Build tooling"
+    ]
+  },
+  "studyTopics": "Event loop, closures, modules, promises, DOM, browser security.",
+  "commonDefectFamilies": [
+    "eval",
+    "DOM XSS",
+    "empty catch",
+    "unhandled promise",
+    "prototype pollution"
+  ],
+  "recommendedTools": [
+    "eslint",
+    "npm audit",
+    "semgrep",
+    "vitest"
+  ],
+  "tooling": {
+    "linters": [
+      "ESLint",
+      "Biome"
+    ],
+    "securityScanners": [
+      "Semgrep",
+      "npm audit",
+      "OSV-Scanner"
+    ],
+    "packageManagers": [
+      "npm",
+      "pnpm",
+      "yarn"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "js-dom-xss",
+      "title": "DOM XSS and safe sinks",
+      "difficulty": "Security-Critical",
+      "explanation": "innerHTML, outerHTML, insertAdjacentHTML, document.write and eval-like sinks parse strings as HTML or code. Untrusted input must reach only text or an allow-listed sanitizer.",
+      "bestPractices": [
+        "Write text with textContent, never innerHTML.",
+        "If HTML is required, sanitize with a maintained library and a strict allow-list.",
+        "Set a Content-Security-Policy as a second line of defence."
+      ],
+      "codeExample": {
+        "badCode": "output.innerHTML = userInput;",
+        "goodCode": "output.textContent = userInput;",
+        "rationale": "textContent never parses markup, so the input cannot become a script tag."
+      }
+    },
+    {
+      "topicId": "js-async",
+      "title": "Promises, async/await and error propagation",
+      "difficulty": "Intermediate",
+      "explanation": "A rejected promise that nobody awaits becomes an unhandled rejection; a try/catch around an async function only catches if the call is awaited.",
+      "bestPractices": [
+        "Await every promise or attach a .catch handler.",
+        "Use Promise.allSettled when one failure must not drop the rest.",
+        "Never leave catch blocks empty - log or rethrow."
+      ],
+      "codeExample": {
+        "badCode": "fetch(url).then(r => r.json()).then(render);\n// later: try { load(); } catch {}",
+        "goodCode": "try {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  render(await res.json());\n} catch (err) {\n  console.error('load failed', err);\n}",
+        "rationale": "Awaiting inside try/catch actually catches the rejection and res.ok is checked before parsing."
+      }
+    },
+    {
+      "topicId": "js-prototype-pollution",
+      "title": "Prototype pollution",
+      "difficulty": "Advanced",
+      "explanation": "Assigning attacker-controlled keys such as __proto__, constructor or prototype into a plain object can modify Object.prototype for the whole process.",
+      "bestPractices": [
+        "Use Object.create(null) or a Map for key-value data from input.",
+        "Reject __proto__, constructor and prototype keys when merging.",
+        "Use Object.hasOwn before reading untrusted keys."
+      ],
+      "codeExample": {
+        "badCode": "function merge(target, source) {\n  for (const k in source) target[k] = source[k];\n  return target;\n}",
+        "goodCode": "function merge(target, source) {\n  for (const k of Object.keys(source)) {\n    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;\n    target[k] = source[k];\n  }\n  return target;\n}",
+        "rationale": "Skipping the prototype keys stops a crafted payload from reaching Object.prototype."
+      }
+    },
+    {
+      "topicId": "js-event-loop",
+      "title": "Event loop, microtasks and blocking work",
+      "difficulty": "Intermediate",
+      "explanation": "Long synchronous work blocks rendering and every pending timer; microtasks (promise callbacks) run before the next task.",
+      "bestPractices": [
+        "Offload CPU-heavy work to a Web Worker or worker_threads.",
+        "Prefer requestAnimationFrame / scheduler.yield for UI updates.",
+        "Do not rely on setTimeout(0) to break a tight loop - it still blocks the task."
+      ],
+      "codeExample": {
+        "badCode": "function search(items, q) {\n  return items.filter(i => i.text.includes(q));\n} // 200k items, called on every keystroke",
+        "goodCode": "const worker = new Worker('/js/search.worker.js');\nworker.postMessage({ q });\nworker.onmessage = (e) => render(e.data);",
+        "rationale": "The main thread stays responsive while the search runs off it."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "JS-SEC-001",
+      "cwe": "CWE-79",
+      "severity": "HIGH",
+      "title": "Untrusted input written into innerHTML",
+      "vulnerablePattern": "element.innerHTML = location.hash.slice(1);",
+      "secureFix": "element.textContent = location.hash.slice(1);"
+    },
+    {
+      "ruleId": "JS-SEC-002",
+      "cwe": "CWE-95",
+      "severity": "HIGH",
+      "title": "Dynamic eval of input",
+      "vulnerablePattern": "const result = eval(userInput);",
+      "secureFix": "const result = JSON.parse(userInput);  // or a fixed dispatch table"
+    },
+    {
+      "ruleId": "JS-SEC-003",
+      "cwe": "CWE-1321",
+      "severity": "HIGH",
+      "title": "Prototype pollution through a recursive merge",
+      "vulnerablePattern": "merge(config, JSON.parse(body))",
+      "secureFix": "merge(config, JSON.parse(body), { skipProtoKeys: true })  // or Object.create(null)"
+    },
+    {
+      "ruleId": "JS-QUAL-004",
+      "cwe": "CWE-755",
+      "severity": "MEDIUM",
+      "title": "Empty catch block hides the failure",
+      "vulnerablePattern": "try { load(); } catch (e) {}",
+      "secureFix": "try { load(); } catch (e) { console.error('load failed', e); }"
+    }
+  ],
+  "references": []
+}

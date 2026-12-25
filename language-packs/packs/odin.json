@@ -1,0 +1,43 @@
+{
+  "id": "odin",
+  "name": "Odin",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "odin"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Explicit allocators, slices, context, packages, data-oriented design and foreign interop.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Explicit allocators, slices, context, packages, data-oriented design and foreign interop.",
+  "commonDefectFamilies": [
+    "allocator mismatch",
+    "slice bounds",
+    "context misuse",
+    "foreign ABI mismatch"
+  ],
+  "recommendedTools": [
+    "Odin compiler",
+    "ols",
+    "Odin formatter"
+  ],
+  "tooling": {
+    "linters": [
+      "Odin compiler",
+      "ols",
+      "Odin formatter"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

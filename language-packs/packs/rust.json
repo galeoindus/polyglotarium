@@ -1,0 +1,165 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "version": "1.101",
+  "family": "Systems",
+  "extensions": [
+    "rs"
+  ],
+  "iconSvgId": "icon-rust",
+  "paradigms": [
+    "Systems",
+    "Functional",
+    "Concurrent"
+  ],
+  "detailLevel": "deep",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Systems language with compile-time memory safety through ownership, borrowing and lifetimes, without a garbage collector.",
+    "executionModel": "Compiled ahead of time to native code (or to WebAssembly); async code runs on an executor such as Tokio.",
+    "memoryManagement": "Ownership plus RAII: values are freed when their owner drops; sharing is explicit through references, Box, Rc/Arc and interior mutability.",
+    "primaryUseCases": [
+      "CLI tools",
+      "WebAssembly and Cloudflare Workers",
+      "Network services",
+      "Embedded systems"
+    ]
+  },
+  "studyTopics": "Ownership and borrowing; Result/Option; traits and generics; async runtime; unsafe boundaries.",
+  "commonDefectFamilies": [
+    "borrow/lifetime misuse",
+    "panic paths and unwrap",
+    "unsafe blocks",
+    "error propagation",
+    "dependency advisories"
+  ],
+  "recommendedTools": [
+    "rustc",
+    "cargo",
+    "clippy",
+    "rustfmt"
+  ],
+  "tooling": {
+    "linters": [
+      "Clippy",
+      "rustfmt"
+    ],
+    "securityScanners": [
+      "cargo-audit",
+      "cargo-deny",
+      "OSV-Scanner"
+    ],
+    "packageManagers": [
+      "cargo"
+    ]
+  },
+  "modules": [
+    {
+      "topicId": "rs-ownership",
+      "title": "Ownership, borrowing and lifetimes",
+      "difficulty": "Beginner",
+      "explanation": "Each value has one owner; references borrow it for a lifetime the compiler can prove. Most 'borrow checker' errors are fixed by restructuring ownership, not by cloning.",
+      "bestPractices": [
+        "Borrow (&T) by default, take ownership only when the value must outlive the caller.",
+        "Return owned values instead of references to locals.",
+        "Reach for clone() only after deciding who really owns the data."
+      ],
+      "codeExample": {
+        "badCode": "fn longest(a: String, b: String) -> String {\n    if a.len() > b.len() { a } else { b }\n}",
+        "goodCode": "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() > b.len() { a } else { b }\n}",
+        "rationale": "Taking &str avoids moving the caller's strings and the lifetime ties the result to its inputs."
+      }
+    },
+    {
+      "topicId": "rs-error-handling",
+      "title": "Result and Option instead of panics",
+      "difficulty": "Intermediate",
+      "explanation": "unwrap() and expect() abort the process on None/Err. In library and request-handling code, propagate with ? and map errors to a type that explains what failed.",
+      "bestPractices": [
+        "Return Result<T, E> from anything that can fail on external input.",
+        "Use expect() only where a panic is a documented invariant.",
+        "Give errors context (thiserror/anyhow) rather than a bare String."
+      ],
+      "codeExample": {
+        "badCode": "let port: u16 = std::env::var(\"PORT\").unwrap().parse().unwrap();",
+        "goodCode": "let port: u16 = std::env::var(\"PORT\")\n    .map_err(|e| format!(\"PORT missing: {e}\"))?\n    .parse()\n    .map_err(|e| format!(\"PORT is not a number: {e}\"))?;",
+        "rationale": "A bad environment variable should be an error message, not a panic."
+      }
+    },
+    {
+      "topicId": "rs-unsafe-audit",
+      "title": "Unsafe blocks and FFI boundaries",
+      "difficulty": "Advanced",
+      "explanation": "unsafe transfers memory-safety obligations to the author: raw pointers, unchecked indexing, transmute and extern calls. Every unsafe block needs a written safety invariant and a test.",
+      "bestPractices": [
+        "Keep unsafe blocks as small as possible and document the invariant with // SAFETY:.",
+        "Prefer safe abstractions (slice::get, bytemuck) over transmute.",
+        "Run Miri and fuzz the unsafe path in CI."
+      ],
+      "codeExample": {
+        "badCode": "let v = unsafe { *ptr.add(index) };",
+        "goodCode": "// SAFETY: index < slice.len() checked by the caller above.\nlet v = unsafe { *slice.get_unchecked(index) };",
+        "rationale": "The unchecked read is sound only when the bound is proved at the call site and stated in the comment."
+      }
+    },
+    {
+      "topicId": "rs-async",
+      "title": "Async, Send and shared state",
+      "difficulty": "Advanced",
+      "explanation": "Async tasks are cancelled when dropped and must be Send to cross threads. Holding a std Mutex guard across an await point blocks the runtime or fails to compile.",
+      "bestPractices": [
+        "Use tokio::sync::Mutex when a lock is held across an await.",
+        "Share state with Arc<T> and clone the Arc, not the data.",
+        "Bound concurrency with Semaphore and always set timeouts."
+      ],
+      "codeExample": {
+        "badCode": "let guard = state.lock().unwrap();\nlet row = db.fetch(&guard.id).await;",
+        "goodCode": "let id = { state.lock().unwrap().id.clone() };\nlet row = db.fetch(&id).await;",
+        "rationale": "The guard is dropped before the await, so the lock is never held across a suspension point."
+      }
+    },
+    {
+      "topicId": "rs-supply-chain",
+      "title": "Dependencies and the advisory database",
+      "difficulty": "Intermediate",
+      "explanation": "Cargo fetches transitive crates by default; an advisory in any of them ships with your binary unless you pin, audit or deny it.",
+      "bestPractices": [
+        "Commit Cargo.lock and run cargo audit in CI.",
+        "Review new dependencies with cargo deny check licenses advisories.",
+        "Enable the GitHub advisory database alerts on the repository."
+      ],
+      "codeExample": {
+        "badCode": "cargo add some-crate   # latest, unvetted",
+        "goodCode": "cargo add some-crate@1.4.2 && cargo audit && cargo deny check",
+        "rationale": "A pinned version plus an advisory check keeps an unnoticed vulnerable transitive out of the build."
+      }
+    }
+  ],
+  "securityPitfalls": [
+    {
+      "ruleId": "RS-SEC-001",
+      "cwe": "CWE-119",
+      "severity": "HIGH",
+      "title": "Unsafe block without a stated safety invariant",
+      "vulnerablePattern": "let x = unsafe { *ptr.offset(i) };",
+      "secureFix": "// SAFETY: i < len() proved above\nlet x = unsafe { *slice.get_unchecked(i) };  // or slice[i]"
+    },
+    {
+      "ruleId": "RS-SEC-002",
+      "cwe": "CWE-78",
+      "severity": "HIGH",
+      "title": "External process invoked through a shell string",
+      "vulnerablePattern": "Command::new(\"sh\").arg(\"-c\").arg(format!(\"git clone {url}\"))",
+      "secureFix": "Command::new(\"git\").args([\"clone\", \"--\", &url])"
+    },
+    {
+      "ruleId": "RS-REL-003",
+      "cwe": "CWE-754",
+      "severity": "MEDIUM",
+      "title": "unwrap() on a value that comes from external input",
+      "vulnerablePattern": "let cfg: Config = serde_json::from_str(&body).unwrap();",
+      "secureFix": "let cfg: Config = serde_json::from_str(&body)?;"
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "yaml",
+  "name": "YAML",
+  "version": "starter",
+  "family": "Configuration",
+  "extensions": [
+    "yaml",
+    "yml"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Indentation, anchors, schema validation, CI workflows and Kubernetes resources.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Indentation, anchors, schema validation, CI workflows and Kubernetes resources.",
+  "commonDefectFamilies": [
+    "duplicate key",
+    "indentation drift",
+    "secret in plain text",
+    "schema mismatch"
+  ],
+  "recommendedTools": [
+    "yamllint",
+    "kubeconform",
+    "actionlint"
+  ],
+  "tooling": {
+    "linters": [
+      "yamllint",
+      "kubeconform",
+      "actionlint"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

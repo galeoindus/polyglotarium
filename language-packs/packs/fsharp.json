@@ -1,0 +1,43 @@
+{
+  "id": "fsharp",
+  "name": "F#",
+  "version": "starter",
+  "family": ".NET",
+  "extensions": [
+    "fs",
+    "fsx"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Algebraic data types, pattern matching, computation expressions and functional domain design.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Algebraic data types, pattern matching, computation expressions and functional domain design.",
+  "commonDefectFamilies": [
+    "partial pattern match",
+    "mutable state leak",
+    "interop null"
+  ],
+  "recommendedTools": [
+    "dotnet build",
+    "Fantomas",
+    "FsCheck"
+  ],
+  "tooling": {
+    "linters": [
+      "dotnet build",
+      "Fantomas",
+      "FsCheck"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

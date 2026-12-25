@@ -1,0 +1,39 @@
+{
+  "id": "jsonnet",
+  "name": "Jsonnet",
+  "version": "starter",
+  "family": "Configuration",
+  "extensions": [
+    "jsonnet"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Data templating, object inheritance, imports, deterministic generation and validation.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Data templating, object inheritance, imports, deterministic generation and validation.",
+  "commonDefectFamilies": [
+    "hidden object merge",
+    "non-deterministic external input"
+  ],
+  "recommendedTools": [
+    "jsonnet fmt",
+    "jsonnet"
+  ],
+  "tooling": {
+    "linters": [
+      "jsonnet fmt",
+      "jsonnet"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

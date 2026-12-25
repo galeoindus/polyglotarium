@@ -1,0 +1,43 @@
+{
+  "id": "crystal",
+  "name": "Crystal",
+  "version": "starter",
+  "family": "Compiled application",
+  "extensions": [
+    "cr"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Static types, fibers, channels, macros, shards and C bindings.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Static types, fibers, channels, macros, shards and C bindings.",
+  "commonDefectFamilies": [
+    "nilability assumption",
+    "blocking fiber",
+    "unsafe FFI",
+    "numeric overflow"
+  ],
+  "recommendedTools": [
+    "Crystal compiler",
+    "ameba",
+    "shards"
+  ],
+  "tooling": {
+    "linters": [
+      "Crystal compiler",
+      "ameba",
+      "shards"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

@@ -1,0 +1,43 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "version": "starter",
+  "family": "BEAM",
+  "extensions": [
+    "erl",
+    "hrl"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "OTP, supervisors, gen_server, immutable messages, hot code upgrades and distribution.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "OTP, supervisors, gen_server, immutable messages, hot code upgrades and distribution.",
+  "commonDefectFamilies": [
+    "supervision gap",
+    "atom table growth",
+    "message protocol mismatch"
+  ],
+  "recommendedTools": [
+    "Dialyzer",
+    "rebar3",
+    "EUnit"
+  ],
+  "tooling": {
+    "linters": [
+      "Dialyzer",
+      "rebar3",
+      "EUnit"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}

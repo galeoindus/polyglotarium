@@ -1,0 +1,44 @@
+{
+  "id": "nim",
+  "name": "Nim",
+  "version": "starter",
+  "family": "Systems",
+  "extensions": [
+    "nim",
+    "nims"
+  ],
+  "iconSvgId": "icon-generic",
+  "paradigms": [],
+  "detailLevel": "catalog",
+  "coverage": "starter-profile",
+  "overview": {
+    "summary": "Macros, templates, memory management, ARC/ORC, generics and C interoperability.",
+    "executionModel": "",
+    "memoryManagement": "",
+    "primaryUseCases": []
+  },
+  "studyTopics": "Macros, templates, memory management, ARC/ORC, generics and C interoperability.",
+  "commonDefectFamilies": [
+    "unsafe pointer lifetime",
+    "macro expansion surprise",
+    "nil dereference",
+    "unchecked conversion"
+  ],
+  "recommendedTools": [
+    "Nim compiler",
+    "nimble",
+    "nimpretty"
+  ],
+  "tooling": {
+    "linters": [
+      "Nim compiler",
+      "nimble",
+      "nimpretty"
+    ],
+    "securityScanners": [],
+    "packageManagers": []
+  },
+  "modules": [],
+  "securityPitfalls": [],
+  "references": []
+}
