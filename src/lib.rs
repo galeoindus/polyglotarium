@@ -514,6 +514,15 @@ fn openrouter_keys(env: &Env) -> Vec<(u8, String)> {
             }
         }
     }
+    // Single-key setups: OPENROUTER_API_KEY is used when no numbered slot is set.
+    if keys.is_empty() {
+        if let Ok(secret) = env.secret("OPENROUTER_API_KEY") {
+            let key = secret.to_string();
+            if !key.trim().is_empty() {
+                keys.push((1, key));
+            }
+        }
+    }
     keys
 }
 

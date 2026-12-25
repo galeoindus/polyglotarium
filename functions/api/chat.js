@@ -109,10 +109,12 @@ async function askWorkersAi(prompt, env) {
 }
 
 async function askOpenRouter(prompt, env) {
-  const slots = [
+  const numbered = [
     [1, envVar(env, 'OPENROUTER_API_KEY_1')],
     [2, envVar(env, 'OPENROUTER_API_KEY_2')],
   ].filter(([, key]) => key);
+  // Single-key setups (OPENROUTER_API_KEY) are accepted when no numbered slot is set.
+  const slots = numbered.length ? numbered : [[1, envVar(env, 'OPENROUTER_API_KEY')]].filter(([, key]) => key);
   if (!slots.length) return null;
 
   const model = envVar(env, 'OPENROUTER_MODEL') || OPENROUTER_DEFAULT_MODEL;
@@ -194,7 +196,7 @@ export async function onRequestPost(context) {
 
   const fallback =
     'AI is unavailable. Enable the Workers AI binding (env.AI, optional env.AI_MODEL) or set ' +
-    'OPENROUTER_API_KEY_1 / OPENROUTER_API_KEY_2 (optional env.OPENROUTER_MODEL) for this Pages project' +
+    'OPENROUTER_API_KEY_1 / OPENROUTER_API_KEY_2 (or a single OPENROUTER_API_KEY; optional env.OPENROUTER_MODEL) for this Pages project' +
     (contextChunks.length
       ? `, then ask again. I retrieved ${contextChunks.length} relevant documentation passage${
           contextChunks.length === 1 ? '' : 's'

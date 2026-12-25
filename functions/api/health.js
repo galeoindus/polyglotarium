@@ -36,7 +36,7 @@ function json(body, status = 200) {
 
 /** Number of OpenRouter key slots that hold a non-empty value. Never returns the values. */
 function openrouterKeysConfigured(env) {
-  const names = ['OPENROUTER_API_KEY_1', 'OPENROUTER_API_KEY_2'];
+  const names = ['OPENROUTER_API_KEY_1', 'OPENROUTER_API_KEY_2', 'OPENROUTER_API_KEY'];
   let count = 0;
   for (const name of names) {
     const value = env ? env[name] : undefined;

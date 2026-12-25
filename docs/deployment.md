@@ -31,7 +31,7 @@ npx wrangler secret put OPENROUTER_API_KEY_1   # primary key
 npx wrangler secret put OPENROUTER_API_KEY_2   # fallback key (optional)
 ```
 
-- Slot 1 is tried first; slot 2 is used when slot 1 fails (bad key, quota, rate limit).
+- Slot 1 is tried first; slot 2 is used when slot 1 fails (bad key, quota, rate limit). A single secret named `OPENROUTER_API_KEY` is also accepted when no numbered slot is set.
 - `OPENROUTER_MODEL` (under `[vars]`) selects the model; the default is `openrouter/auto`.
 - The chat response reports `provider` (`workers-ai` or `openrouter`) and, for OpenRouter, `key_slot` (1 or 2) - never the key itself.
 - `/api/health` reports `ai.workers_ai` and `ai.openrouter_keys_configured` (a count, not the keys).
