@@ -337,14 +337,63 @@ $('repo-form').addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------------- Lazy data loaders ---------------- */
+// Heavy catalogs (language-pack-details.json ~119 KB, defect-rules.json ~46 KB) are
+// fetched only when a view or the chat needs them - never during first paint.
+const dataLoaders = { packs: null, rules: null };
+
+async function ensurePacks() {
+  if (state.packs.length) return state.packs;
+  if (!dataLoaders.packs) {
+    dataLoaders.packs = getJson('/knowledge/language-pack-details.json')
+      .then((d) => {
+        state.packs = d.packs || [];
+        state.languages = state.packs;
+        return state.packs;
+      })
+      .catch((err) => {
+        dataLoaders.packs = null;
+        throw err;
+      });
+  }
+  return dataLoaders.packs;
+}
+
+async function ensureRules() {
+  if (state.rules.length) return state.rules;
+  if (!dataLoaders.rules) {
+    dataLoaders.rules = getJson('/knowledge/defect-rules.json')
+      .then((d) => {
+        state.rules = d.rules || [];
+        return state.rules;
+      })
+      .catch((err) => {
+        dataLoaders.rules = null;
+        throw err;
+      });
+  }
+  return dataLoaders.rules;
+}
+
 /* ---------------- Language packs ---------------- */
 function populateFamilies() {
   const sel = $('family-filter');
+  if (!sel) return;
+  const prev = sel.value;
   const families = [...new Set(state.packs.map((p) => p.family))].sort();
   sel.innerHTML =
     '<option value="all">All ecosystems</option>' + families.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
+  sel.value = prev || 'all';
 }
-function renderLanguages() {
+async function renderLanguages() {
+  if (!$('language-grid')) return;
+  try {
+    await ensurePacks();
+  } catch (err) {
+    $('language-grid').innerHTML = `<div class="empty-state"><b>Language packs could not load</b><p>${esc(err.message)}</p></div>`;
+    return;
+  }
+  populateFamilies();
   const q = ($('language-search')?.value || '').toLowerCase().replace(/(^|\s)\./g, '$1').trim();
   const family = $('family-filter')?.value || 'all';
   const rows = state.packs.filter((p) => {
@@ -366,12 +415,22 @@ $('family-filter').addEventListener('change', renderLanguages);
 /* ---------------- Defect library ---------------- */
 function populateDefectLanguages() {
   const select = $('defect-language');
+  if (!select) return;
+  const prev = select.value;
   const languages = [...new Set(state.rules.map((r) => r.language))].sort();
   select.innerHTML =
     '<option value="all">All languages</option>' + languages.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+  select.value = prev || 'all';
 }
-function renderDefects() {
+async function renderDefects() {
   if (!$('defect-grid')) return;
+  try {
+    await ensureRules();
+  } catch (err) {
+    $('defect-grid').innerHTML = `<div class="empty-state"><b>Defect rules could not load</b><p>${esc(err.message)}</p></div>`;
+    return;
+  }
+  populateDefectLanguages();
   const q = ($('defect-search')?.value || '').toLowerCase().trim();
   const lang = $('defect-language')?.value || 'all';
   const sev = $('defect-severity')?.value || 'all';
@@ -382,6 +441,16 @@ function renderDefects() {
       [r.id, r.language, r.family, r.severity, r.title, r.description, r.remediation, r.recommended_tool, r.implementation_status, r.confidence].join(' ').toLowerCase().includes(q)
   );
   $('defect-count').textContent = `${rows.length} / ${state.rules.length} RULES`;
+  if (!rows.length) {
+    $('defect-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1"><b>No defect rules match these filters</b><p>Try a different search or clear the filters.</p><button type="button" class="text-btn" id="defect-reset">Reset filters</button></div>';
+    $('defect-reset')?.addEventListener('click', () => {
+      $('defect-search').value = '';
+      $('defect-language').value = 'all';
+      $('defect-severity').value = 'all';
+      renderDefects();
+    });
+    return;
+  }
   $('defect-grid').innerHTML = renderRuleCards(rows);
 }
 $('defect-search').addEventListener('input', renderDefects);
@@ -541,6 +610,8 @@ async function sendChat(question) {
   state.chatBusy = true;
   try {
     addMessage('user', question);
+    // The heavy catalogs are lazy: make sure they are loaded before retrieval.
+    await Promise.all([ensurePacks().catch(() => []), ensureRules().catch(() => [])]);
     const context = retrieve(question);
     if (!context.length) {
       addMessage('assistant', localAnswer([], 'no matching entry'));
@@ -636,39 +707,32 @@ document.addEventListener('theme:changed', paintThemeToggle);
 document.addEventListener('view:shown', (e) => {
   const name = e.detail;
   if (name === 'language-packs') renderLanguages();
+  if (name === 'defect-library') renderDefects();
   if (name === 'knowledge') renderKnowledge();
   if (name === 'owl-chat') $('chat-input').focus();
 });
 
 async function init() {
+  getJson('/api/health')
+    .then((health) => {
+      $('engine-status').textContent = `API ${health.version} online`;
+    })
+    .catch(() => {
+      $('engine-status').textContent = 'Static UI loaded · API unavailable';
+    });
   try {
-    const health = await getJson('/api/health');
-    $('engine-status').textContent = `API ${health.version} online`;
-  } catch {
-    $('engine-status').textContent = 'Static UI loaded · API unavailable';
-  }
-  try {
-    const [kb, packs, defects] = await Promise.all([
+    const [kb, packIndex] = await Promise.all([
       getJson('/knowledge/index.json'),
-      getJson('/knowledge/language-pack-details.json'),
-      getJson('/knowledge/defect-rules.json'),
+      getJson('/knowledge/language-packs-index.json'),
     ]);
     state.documents = kb.documents || [];
-    state.packs = packs.packs || [];
-    state.languages = state.packs;
-    state.rules = defects.rules || [];
-    $('code-language').innerHTML = state.packs.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    state.packIndex = packIndex.languages || [];
+    $('code-language').innerHTML = state.packIndex.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
     $('code-language').value = 'javascript';
-    $('stat-languages').textContent = state.packs.length;
+    $('stat-languages').textContent = state.packIndex.length;
     $('stat-docs').textContent = String(state.documents.length).padStart(2, '0');
-    $('stat-defects').textContent = state.rules.length;
-    $('chat-source-status').textContent = `${state.documents.length} playbooks · ${state.packs.length} language packs · ${state.rules.length} defect rules indexed`;
-    $('chat-ai-status').textContent = 'BINDING CONFIGURABLE';
+    $('chat-source-status').textContent = `${state.documents.length} playbooks · ${state.packIndex.length} language packs indexed`;
     renderKnowledge();
-    renderLanguages();
-    populateFamilies();
-    populateDefectLanguages();
-    renderDefects();
     hydrateIcons(document);
     const savedJob = sessionStorage.getItem('mco:lastRepoJobId');
     if (savedJob) pollRepoJob(savedJob);

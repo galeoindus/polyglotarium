@@ -1,13 +1,14 @@
 // Language pack cards and the v2 pack detail dialog (modules, pitfalls, tooling).
 import { $, esc } from '../store.js';
-import { renderPackIcon } from '../icons.js';
+import { renderPackIcon, renderIcon } from '../icons.js';
 import { renderCodeDiff } from './CodeDiffViewer.js';
 
 function packCard(pack) {
   const mods = pack.modules || [];
   const pits = pack.securityPitfalls || [];
+  const deep = pack.detailLevel === 'deep';
   const badges = [
-    `<span class="pack-badge${pack.detailLevel === 'deep' ? ' deep' : ''}">${esc((pack.detailLevel || 'catalog').toUpperCase())}</span>`,
+    `<span class="pack-badge${deep ? ' deep' : ''}">${deep ? renderIcon('badgeCheck') : renderIcon('fileCode')}${deep ? 'Full coverage' : 'Baseline coverage'}</span>`,
     mods.length ? `<span class="pack-badge">${mods.length} MODULES</span>` : '',
     pits.length ? `<span class="pack-badge">${pits.length} RULES</span>` : '',
   ].join('');

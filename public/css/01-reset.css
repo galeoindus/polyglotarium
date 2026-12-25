@@ -1,0 +1,9 @@
+/* 01-reset.css — box-sizing, base typography and element defaults. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+h1{font-size:clamp(34px,4vw,55px);line-height:1.12;letter-spacing:-2.4px;margin:18px 0 15px;font-weight:800}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}

@@ -376,3 +376,23 @@ select{min-height:44px}
   .message-text pre{max-width:100%}
   .chat-messages{overflow-x:hidden}
 }
+
+/* Brand lock: the owl logo frame (the logo file itself is immutable, see brand/brand-lock.json). */
+.brand-owl-frame{display:inline-flex;align-items:center;gap:14px;padding:6px 14px;border-radius:var(--radius-lg);background:radial-gradient(circle at left,rgba(96,220,244,.16),transparent 70%)}
+.brand-owl-frame img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(96,220,244,.3))}
+
+/* ---- Blueprint responsive shell: compact 56px header under 768px, 16px gutters ---- */
+@media(max-width:767px){
+  :root{--header-h:56px}
+  .topbar{height:56px}
+  .content-wrap{padding-left:16px;padding-right:16px}
+  .hero-copy h1{font-size:36px}
+  .language-grid,.defect-grid,.knowledge-grid{grid-template-columns:1fr}
+}
+
+/* ---- Skeleton loaders (blueprint: loading state resilience) ---- */
+.skeleton-card{min-height:150px;border-radius:var(--radius-lg);border:1px solid var(--line);
+  background:linear-gradient(100deg,rgba(148,163,184,.06) 30%,rgba(148,163,184,.16) 50%,rgba(148,163,184,.06) 70%);
+  background-size:200% 100%;animation:skeleton-shimmer 1.3s linear infinite}
+@keyframes skeleton-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.skeleton-card{animation:none}}

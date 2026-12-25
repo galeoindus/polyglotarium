@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CSS_HREFS = ("/css/tokens.css", "/css/layout.css", "/css/components.css")
+CSS_HREFS = ("/css/00-tokens.css", "/css/01-reset.css", "/css/02-layout.css", "/css/03-components.css", "/css/04-themes.css")
 
 API_FUNCTIONS = (
     "functions/api/health.js",

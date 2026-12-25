@@ -1,0 +1,25 @@
+/* 00-tokens.css — semantic design tokens (colour, spacing, typography, radii, elevation). */
+:root{
+  --bg:#07111e;--bg2:#0b1828;--panel:#101f31;--panel2:#13263a;
+  --line:rgba(155,185,214,.14);
+  --text:#edf5fc;--muted:#91a6ba;--soft:#6f879e;
+  --cyan:#60dcf4;--blue:#4c91ff;--gold:#f5c86b;--green:#54d6a1;--violet:#a78bfa;--danger:#f57979;
+  --font:'Manrope',system-ui,sans-serif;--mono:'DM Mono',monospace;
+
+  /* semantic aliases used by newer components */
+  --bg-canvas:#07111e;
+  --bg-surface:rgba(17,24,39,.78);
+  --bg-surface-hover:rgba(30,41,59,.92);
+  --border-subtle:rgba(148,163,184,.16);
+  --border-accent:rgba(96,220,244,.45);
+  --text-primary:#edf5fc;
+  --text-secondary:#91a6ba;
+  --accent-primary:#60dcf4;
+  --accent-secondary:#a78bfa;
+
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+  --shadow-glow:0 0 28px rgba(96,220,244,.18);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+
+  --header-h:60px;--sidebar-w:260px;--workspace-max:1440px;
+}

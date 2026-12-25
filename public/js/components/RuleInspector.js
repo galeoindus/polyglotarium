@@ -1,12 +1,13 @@
 // Defect rule cards (RuleInspector) - renders the 94-rule catalog.
 import { esc } from '../store.js';
+import { renderIcon } from '../icons.js';
 
 export function renderRuleCards(rules) {
   if (!rules.length) return '<div class="loading-state">No defect rules match this filter.</div>';
   return rules
     .map(
       (r) => `<article class="defect-card">
-        <div class="defect-card-top"><span class="defect-id">${esc(r.id)}</span><span class="severity ${esc(r.severity)}">${esc(r.severity)}</span></div>
+        <div class="defect-card-top"><span class="defect-id">${esc(r.id)}</span><span class="severity ${esc(r.severity)}">${renderIcon(r.severity === 'critical' ? 'shieldAlert' : r.severity === 'high' ? 'alertTriangle' : r.severity === 'low' ? 'checkCircle' : 'info')}${esc(r.severity)}</span></div>
         <h3>${esc(r.title)}</h3>
         <div class="defect-meta">${esc(r.language)} · ${esc(r.family)}</div>
         <p>${esc(r.description)}</p>

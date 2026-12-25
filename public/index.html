@@ -7,15 +7,16 @@
   <meta name="description" content="MasterCode Owl - multilingual code intelligence, secure code review, repository analysis, learning paths, and documentation chat.">
   <title>MasterCode Owl | Code Intelligence Studio</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="preload" as="image" href="/assets/owl-logo.png" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/owl-logo-512.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/theme-light.css">
+  <link rel="stylesheet" href="/css/00-tokens.css">
+  <link rel="stylesheet" href="/css/01-reset.css">
+  <link rel="stylesheet" href="/css/02-layout.css">
+  <link rel="stylesheet" href="/css/03-components.css">
+  <link rel="stylesheet" href="/css/04-themes.css">
   <script>try{var t=localStorage.getItem('mco:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -23,7 +24,7 @@
 <div class="app-shell">
   <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
     <a class="brand" href="#dashboard" data-view-link="dashboard">
-      <img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async">
+      <picture><source srcset="/assets/owl-logo-96.webp" type="image/webp"><img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async"></picture>
       <span><b>MASTERCODE</b><small>OWL INTELLIGENCE</small></span>
     </a>
     <div class="workspace-label">WORKSPACE</div>
@@ -60,7 +61,7 @@
             <div class="hero-actions"><button class="primary-btn" data-go="code-lab">Open Code Lab <span>↗</span></button><button class="secondary-btn" data-go="owl-chat">Ask Owl AI <span>✧</span></button></div>
             <div class="hero-footnote"><span class="green-dot"></span> Static checks work without AI. AI chat requires Workers AI configuration.</div>
           </div>
-          <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><img src="/assets/owl-logo.png" alt="MasterCode Owl mascot" width="280" height="285" fetchpriority="high"><div class="visual-label label-top">CODE INTELLIGENCE <b>CORE ACTIVE</b></div><div class="visual-label label-bottom">60 LANGUAGE PROFILES <b>EXTENSIBLE</b></div></div>
+          <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><picture><source srcset="/assets/owl-logo-512.webp 512w, /assets/owl-logo-256.webp 256w" sizes="280px" type="image/webp"><img src="/assets/owl-logo.png" alt="MasterCode Owl mascot" width="280" height="285" fetchpriority="high"></picture><div class="visual-label label-top">CODE INTELLIGENCE <b>CORE ACTIVE</b></div><div class="visual-label label-bottom">60 LANGUAGE PROFILES <b>EXTENSIBLE</b></div></div>
         </div>
         <div class="stats-grid">
           <article class="stat-card"><div class="stat-top"><span>LANGUAGE PROFILES</span><span class="stat-symbol">⌘</span></div><strong id="stat-languages">60</strong><small>Initial extensible catalog</small></article>
@@ -102,14 +103,14 @@
       <section class="view" id="view-language-packs">
         <div class="page-intro"><div><div class="eyebrow">ECOSYSTEM KNOWLEDGE</div><h1>Language packs</h1><p>A versioned registry of language profiles, static analyzers, defect families and learning references.</p></div><div class="mini-badge">60 STARTER PROFILES <span>EXTENSIBLE JSON</span></div></div>
         <div class="catalog-toolbar"><div class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="language-search" aria-label="Search language profiles" placeholder="Search languages, tooling or defects..."></div><select id="family-filter" aria-label="Filter by ecosystem"><option value="all">All ecosystems</option></select><span class="result-count" id="language-count">Loading profiles...</span></div>
-        <div class="language-grid" id="language-grid"><div class="loading-state">Loading language packs...</div></div>
+        <div class="language-grid" id="language-grid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
         <div class="notice-row"><span class="notice-icon">↗</span><p>Each pack is a starting profile. Add official specifications, framework-specific rules, version compatibility and tested fixtures before describing any pack as comprehensive.</p></div>
       </section>
 
       <section class="view" id="view-defect-library">
         <div class="page-intro"><div><div class="eyebrow">DEFECT TAXONOMY / SUTRA</div><h1>Defect library</h1><p>Browse documented defect patterns, their risk, remediation and the tool best suited to detect them. Only rules marked as active are executed by the current snippet engine.</p></div><div class="mini-badge">94 RULE ENTRIES <span>18 ACTIVE</span></div></div>
         <div class="catalog-toolbar"><div class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="defect-search" aria-label="Search defect rules" placeholder="Search rule, defect, language or remediation..."></div><select id="defect-language" aria-label="Filter by language"><option value="all">All languages</option></select><select id="defect-severity" aria-label="Filter by severity"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><span class="result-count" id="defect-count">Loading rules...</span></div>
-        <div class="defect-grid" id="defect-grid"><div class="loading-state">Loading defect rules...</div></div>
+        <div class="defect-grid" id="defect-grid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
         <div class="notice-row"><span class="notice-icon">i</span><p>Reference-only entries are educational rules, not executable findings. A future language adapter must add parser/tool integration, positive and negative fixtures, version support and false-positive evaluation before a rule is marked active.</p></div>
       </section>
 
@@ -122,7 +123,7 @@
 
       <section class="view" id="view-owl-chat">
         <div class="page-intro"><div><div class="eyebrow">DOCUMENT-GROUNDED ASSISTANT</div><h1>Ask the Owl</h1><p>Chat with the platform's curated coding knowledge. Responses should distinguish documented evidence from general engineering guidance.</p></div><div class="mini-badge">WORKERS AI <span id="chat-ai-status">CHECKING</span></div></div>
-        <div class="chat-layout panel"><aside class="chat-side" aria-label="Assistant info"><img src="/assets/owl-logo.png" alt="Owl mascot" width="128" height="128" loading="lazy" decoding="async"><b>MasterCode Owl</b><small>YOUR ENGINEERING COPILOT</small><div class="chat-capabilities"><span>✓ Language explainers</span><span>✓ Debugging guidance</span><span>✓ Architecture patterns</span><span>✓ Source-backed answers</span></div><div class="chat-side-note">The assistant does not execute submitted code. Use Code Lab or the repository runner for analysis.</div></aside>
+        <div class="chat-layout panel"><aside class="chat-side" aria-label="Assistant info"><picture><source srcset="/assets/owl-logo-256.webp" type="image/webp"><img src="/assets/owl-logo.png" alt="Owl mascot" width="128" height="128" loading="lazy" decoding="async"></picture><b>MasterCode Owl</b><small>YOUR ENGINEERING COPILOT</small><div class="chat-capabilities"><span>✓ Language explainers</span><span>✓ Debugging guidance</span><span>✓ Architecture patterns</span><span>✓ Source-backed answers</span></div><div class="chat-side-note">The assistant does not execute submitted code. Use Code Lab or the repository runner for analysis.</div></aside>
           <div class="chat-main"><div class="chat-header"><div><b>Knowledge assistant</b><small id="chat-source-status">Retrieval corpus loading...</small></div><button class="text-btn" id="clear-chat">Clear chat</button></div><div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"><div class="chat-message assistant"><div class="message-avatar">✧</div><div class="message-bubble"><b>MasterCode Owl</b><p>Ask me about a language, defect pattern, secure coding practice or software architecture. I will search the platform's knowledge notes and include relevant sources.</p></div></div></div><div class="suggested-prompts"><button data-prompt="How should I structure a Rust API for Cloudflare Workers?">Rust on Cloudflare</button><button data-prompt="Explain SQL injection and how prepared statements prevent it.">SQL injection</button><button data-prompt="Give me a practical code review checklist for a web application.">Web review checklist</button></div><form id="chat-form" class="chat-compose"><textarea id="chat-input" rows="1" placeholder="Ask a coding question..." aria-label="Ask Owl AI"></textarea><button class="send-btn" type="submit" aria-label="Send question">↑</button></form></div>
         </div>
       </section>
@@ -130,7 +131,7 @@
       <section class="view" id="view-certificate">
         <div class="page-intro"><div><div class="eyebrow">LEARNING ACHIEVEMENT</div><h1>Certificate studio</h1><p>Create a printable learning certificate from a completed self-assessment. This is not an accredited professional qualification.</p></div><div class="mini-badge">PRINT / PDF <span>SELF-ASSESSMENT</span></div></div>
         <div class="certificate-layout"><form id="certificate-form" class="panel cert-form"><div class="panel-head"><div><b>Certificate details</b><small>PERSONALIZE YOUR RECORD</small></div></div><label for="cert-name">Learner name</label><input id="cert-name" required placeholder="Full name"><label for="cert-track">Learning track</label><select id="cert-track"><option>Rust Systems Engineering</option><option>Secure Web Development</option><option>Python Application Development</option><option>Cloud-Native Architecture</option><option>Full-Stack Engineering Foundations</option><option>Code Quality & Security Review</option></select><label for="cert-score">Assessment score (%)</label><input id="cert-score" type="number" min="0" max="100" value="85" required><label for="cert-date">Completion date</label><input id="cert-date" type="date" required><button class="primary-btn full" type="submit">Generate certificate <span>✧</span></button><p class="form-footnote">Use only scores that represent a completed assessment. The platform does not verify identity or provide external accreditation in this starter build.</p></form>
-          <div class="certificate-preview" id="certificate-preview"><div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate preview</h2><p>Complete the form to generate your learning record.</p><img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async"></div></div>
+          <div class="certificate-preview" id="certificate-preview"><div class="cert-placeholder"><div class="cert-ornament">✧</div><span>MASTER CODE OWL ACADEMY</span><h2>Certificate preview</h2><p>Complete the form to generate your learning record.</p><picture><source srcset="/assets/owl-logo-96.webp" type="image/webp"><img src="/assets/owl-logo.png" alt="MasterCode Owl logo" width="49" height="49" decoding="async"></picture></div></div>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 /* App shell, navigation and page grids. */
 .app-shell{min-height:100vh;display:flex}
-.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:#081522;border-right:1px solid var(--line);padding:27px 17px 18px;display:flex;flex-direction:column;z-index:10}
+.sidebar{width:var(--sidebar-w);position:fixed;inset:0 auto 0 0;background:#081522;border-right:1px solid var(--line);padding:27px 17px 18px;display:flex;flex-direction:column;z-index:10}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);padding:0 6px 30px}
 .brand img{width:49px;height:49px;object-fit:contain;filter:drop-shadow(0 5px 14px rgba(41,185,233,.28))}
 .brand span{display:flex;flex-direction:column;gap:3px}
@@ -23,8 +23,8 @@
 .status-card small{color:var(--muted);font-size:12px}
 .sidebar-version{padding:18px 4px 0;font:12px var(--mono);letter-spacing:1.4px;color:#71879b}
 .sidebar-version span{display:block;color:#415b72;margin-top:5px}
-.main-area{margin-left:250px;width:calc(100% - 250px);min-width:0}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:rgba(7,17,30,.88);position:sticky;top:0;z-index:8;backdrop-filter:blur(18px)}
+.main-area{margin-left:var(--sidebar-w);width:calc(100% - var(--sidebar-w));min-width:0}
+.topbar{height:var(--header-h);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:rgba(7,17,30,.88);position:sticky;top:0;z-index:8;backdrop-filter:blur(18px)}
 .breadcrumb{font:12px var(--mono);letter-spacing:1.5px;color:#6e849a}
 .breadcrumb i{font-style:normal;color:#38536d;padding:0 12px}
 .breadcrumb b{color:#d9e9f7;font-weight:500}
@@ -33,7 +33,7 @@
 .secure-pill span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}
 .avatar{width:32px;height:32px;border-radius:50%;border:1px solid rgba(96,220,244,.5);background:#17334b;color:var(--cyan);font:12px var(--mono)}
 .mobile-menu{display:none}
-.content-wrap{max-width:1500px;padding:36px 42px 20px;margin:0 auto}
+.content-wrap{max-width:var(--workspace-max);padding:36px 42px 20px;margin:0 auto}
 .view{display:none;animation:fadeUp .3s ease}
 .view.active{display:block}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;min-height:325px;align-items:center;gap:26px}
