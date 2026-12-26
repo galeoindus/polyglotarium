@@ -1,24 +1,44 @@
 # MasterCode Owl 0.4.0 - Cloudflare और Scanner Deployment (Hindi)
 
-यह प्रोजेक्ट दो runtime में चलता है: (1) Cloudflare Workers पर Rust API + frontend, और (2) अलग isolated runner पर repository scanners। पूरा repository scan Cloudflare Worker request के अंदर नहीं चलता।
+वर्तमान सार्वजनिक वेबसाइट Cloudflare Pages project `polyglotarium` पर चलती है। इसका frontend `public/` से publish होता है और `functions/api/*` Pages Functions API संभालता है। पूरा repository scan Pages request के अंदर नहीं चलता; उसके लिए इसी प्रोजेक्ट का अलग isolated runner container है। `src/lib.rs` एक वैकल्पिक parallel Rust Worker implementation है, वर्तमान Pages deployment नहीं।
 
-## 1. Rust Worker और वेबसाइट
+## 1. वर्तमान Pages वेबसाइट को चलाएँ और deploy करें
+
+आवश्यकताएँ: Node.js/npm, Wrangler और Cloudflare account access।
+
+```bash
+npm install
+npx wrangler login
+npm run dev:pages
+```
+
+Pages site deploy करने के लिए:
+
+```bash
+npm run deploy:pages
+```
+
+Workers AI binding को Cloudflare Dashboard → Pages → `polyglotarium` → Settings → Functions → Bindings में जोड़ें। वैकल्पिक OpenRouter fallback के लिए Pages project पर secrets रखें:
+
+```bash
+npx wrangler pages secret put OPENROUTER_API_KEY_1 --project-name polyglotarium
+npx wrangler pages secret put OPENROUTER_API_KEY_2 --project-name polyglotarium
+```
+
+AI provider न होने पर स्थानीय knowledge retrieval काम करता है, लेकिन provider-generated chat response उपलब्ध नहीं होगा।
+
+### वैकल्पिक: अलग Rust Worker deploy करना
+
+यह वर्तमान Pages वेबसाइट को deploy नहीं करता। इसकी जरूरत सिर्फ तब है जब आप अलग Worker deployment चलाना चाहते हैं:
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install worker-build
-npm install
-npx wrangler login
 npm run dev
-```
-
-Deploy:
-
-```bash
 npm run deploy
 ```
 
-Workers AI chat के लिए `wrangler.toml` में `AI` binding और आपके Cloudflare account में model availability चाहिए। AI inference usage charges लागू हो सकते हैं।
+इस Worker के bindings और secrets अलग से configure करने होंगे। `wrangler.toml` का `AI` binding केवल इस वैकल्पिक Worker deployment पर लागू है।
 
 ## 2. Background scanner चालू करें
 
@@ -34,13 +54,14 @@ docker compose up -d --build
 
 Compose runner को `127.0.0.1:4000` पर bind करता है, root user के रूप में नहीं चलाता, read-only container filesystem, dropped capabilities, CPU/RAM/PID caps, persistent job database और persistent scan-work volume सेट करता है। इसे public internet पर सीधे न खोलें। HTTPS reverse proxy और network egress allow-list लगाएँ।
 
-Cloudflare Worker में:
+लाइव साइट Cloudflare Pages पर है, इसलिए Pages project में दोनों secrets लगाएँ:
 
 ```bash
-npx wrangler secret put ANALYSIS_RUNNER_TOKEN
+npx wrangler pages secret put ANALYSIS_RUNNER_URL --project-name polyglotarium
+npx wrangler pages secret put ANALYSIS_RUNNER_TOKEN --project-name polyglotarium
 ```
 
-उसी value को runner के `RUNNER_TOKEN` में रखें। Worker variable `ANALYSIS_RUNNER_URL` में runner का HTTPS URL सेट करें। फिर Worker दोबारा deploy करें।
+`ANALYSIS_RUNNER_TOKEN` की value runner के `.env` में `RUNNER_TOKEN` के समान होनी चाहिए। `ANALYSIS_RUNNER_URL` में TLS reverse-proxy का HTTPS origin दें, `127.0.0.1` URL नहीं। ये values browser JavaScript तक नहीं जातीं। अलग Rust Worker deploy होने पर उसके लिए अलग Worker secrets लगेंगे।
 
 ## 3. GitHub CI scanning
 

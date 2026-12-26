@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CSS_HREFS = ("/css/00-tokens.css", "/css/01-reset.css", "/css/02-layout.css", "/css/03-components.css", "/css/04-themes.css")
+CSS_HREFS = ("/css/00-tokens.css", "/css/01-reset.css", "/css/02-layout.css", "/css/03-components.css", "/css/04-themes.css", "/css/05-refinement.css")
 
 API_FUNCTIONS = (
     "functions/api/health.js",
@@ -158,3 +158,26 @@ def test_public_js_files_pass_node_syntax_check():
             failures.append(f"{relative}: {(result.stderr or result.stdout).strip()}")
 
     assert not failures, "node --check failed for:\n" + "\n".join(failures)
+
+
+def test_repository_scanner_exposes_connection_state_and_disables_unavailable_scans():
+    html = _read("public/index.html")
+    for element_id in ("repo-connection-banner", "repo-connection-title", "repo-connection-detail", "repo-check-btn", "repo-runner-badge"):
+        assert _has_element_id(html, element_id), f"Repository scanner is missing {element_id}"
+    assert re.search(r'<button[^>]*id="repo-submit"[^>]*disabled', html), "Scan submission must start disabled until the runner health check passes"
+
+
+def test_repository_health_reports_runner_configuration_without_exposing_secrets():
+    source = _read("functions/api/health.js")
+    assert "repository_scanner" in source
+    assert "installed_scanners" in source
+    assert "ANALYSIS_RUNNER_TOKEN" in source
+    assert "Authorization: `Bearer ${token}`" in source
+    assert "repositoryRunnerStatus" in source
+
+
+def test_navigation_uses_a_validated_hash_route():
+    source = _read("public/js/components/Header.js")
+    assert "window.location.hash" in source
+    assert "window.addEventListener('popstate'" in source
+    assert "const VIEWS = new Set" in source

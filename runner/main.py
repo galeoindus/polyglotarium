@@ -162,19 +162,26 @@ def auth(authorization: Optional[str]) -> None:
 
 
 def validate_repo_url(url: str) -> str:
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname not in {"github.com", "gitlab.com"}:
+    try:
+        parsed = urlparse(url)
+        hostname = parsed.hostname
+        port = parsed.port  # Access can raise ValueError for malformed ports.
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="Repository URL is malformed")
+    if parsed.scheme != "https" or hostname not in {"github.com", "gitlab.com"}:
         raise HTTPException(status_code=400, detail="Only HTTPS GitHub or GitLab public repositories are accepted")
-    if parsed.username or parsed.password or parsed.port:
+    if parsed.username or parsed.password or port:
         raise HTTPException(status_code=400, detail="Credentials and custom ports are not accepted in repository URLs")
+    if parsed.query or parsed.fragment:
+        raise HTTPException(status_code=400, detail="Query strings and fragments are not accepted in repository URLs")
     parts = [p for p in parsed.path.strip("/").split("/") if p]
-    if len(parts) < 2 or any(p in {".", ".."} for p in parts):
-        raise HTTPException(status_code=400, detail="Expected a repository URL like https://github.com/owner/name")
+    if len(parts) != 2 or any(p in {".", ".."} for p in parts):
+        raise HTTPException(status_code=400, detail="Expected a repository root URL like https://github.com/owner/name")
     owner, repo = parts[0], parts[1].removesuffix(".git")
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", owner) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", repo):
         raise HTTPException(status_code=400, detail="Unsupported repository path")
     # GitLab nested groups are intentionally not accepted in this first public-repo adapter.
-    return f"https://{parsed.hostname}/{owner}/{repo}.git"
+    return f"https://{hostname}/{owner}/{repo}.git"
 
 
 def safe_relative_path(raw: str) -> Optional[PurePosixPath]:

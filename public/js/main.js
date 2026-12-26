@@ -140,7 +140,23 @@ function stageLabel(stage) {
 
 function renderRepoProgress(job) {
   const pct = Math.max(0, Math.min(100, Number(job.progress) || 0));
-  $('repo-output').innerHTML = `<div class="repo-progress"><div class="repo-progress-top"><div><span class="eyebrow">SCAN JOB ${esc(job.job_id || '')}</span><h3>${esc(stageLabel(job.stage))}</h3><p>${esc(job.status || 'running')} · ${pct}%</p></div><div class="repo-spinner" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Scan in progress"></div></div><div class="repo-progress-track"><span style="width:${pct}%"></span></div><p class="form-footnote">This is a background scan. Keep this page open to receive live status. A saved scan is re-queued from the beginning after a runner restart; it is never marked clean automatically.</p></div>`;
+  const elapsed = Math.max(0, Number(job.elapsed_ms) || 0);
+  const elapsedLabel = elapsed
+    ? `${Math.floor(elapsed / 60000)}m ${Math.floor((elapsed % 60000) / 1000)}s elapsed`
+    : 'Starting';
+  $('repo-output').innerHTML = `<div class="repo-progress"><div class="repo-progress-top"><div><span class="eyebrow">SCAN JOB ${esc(job.job_id || '')}</span><h3>${esc(stageLabel(job.stage))}</h3><p>${esc(job.status || 'running')} · ${pct}% · ${elapsedLabel}</p></div><div class="repo-spinner" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Scan progress ${pct}%"></div></div><div class="repo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div><p class="form-footnote">The isolated runner is working in the background. You can navigate away or reload; the job ID is retained for recovery. A runner restart may re-queue an interrupted scan, and no missing/failed analyzer is treated as a pass.</p></div>`;
+}
+
+function isPublicRepositoryUrl(value) {
+  try {
+    const url = new URL(value);
+    const parts = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    return url.protocol === 'https:' && ['github.com', 'gitlab.com'].includes(url.hostname) &&
+      !url.username && !url.password && !url.port && !url.search && !url.hash &&
+      parts.length === 2 && /^[A-Za-z0-9_.-]{1,100}$/.test(parts[0]) && /^[A-Za-z0-9_.-]{1,104}$/.test(parts[1]);
+  } catch {
+    return false;
+  }
 }
 
 function renderRepoReport(data) {
@@ -273,54 +289,168 @@ function describeRepoError(err) {
   return { title: 'Runner request failed', body: err.message };
 }
 
-async function pollRepoJob(jobId, token) {
+function setScannerButtonAvailable(available, busy = false) {
+  const button = $('repo-submit');
+  if (!button) return;
+  button.disabled = !available || busy;
+  button.innerHTML = busy
+    ? 'Queueing scan…'
+    : available
+      ? 'Start scan <span>→</span>'
+      : 'Scanner unavailable';
+}
+
+function setRepoConnectionStatus(scanner, apiAvailable = true) {
+  const stateName = apiAvailable ? (scanner?.state || 'not-configured') : 'api-unavailable';
+  const connected = apiAvailable && Boolean(scanner?.reachable);
+  const partial = connected && (stateName === 'partial');
+  const banner = $('repo-connection-banner');
+  const title = $('repo-connection-title');
+  const detail = $('repo-connection-detail');
+  const badge = $('repo-runner-badge');
+  if (banner) banner.dataset.state = stateName;
+  if (badge) badge.dataset.state = stateName;
+
+  const labels = {
+    online: ['Scanner online', scanner?.message || 'The isolated runner is ready.'],
+    partial: ['Scanner online · partial toolset', scanner?.message || 'Some analyzers are not installed. They will be reported as missing, not passed.'],
+    'not-configured': ['Scanner setup required', scanner?.message || 'The repository analysis runner is not configured for this deployment.'],
+    unreachable: ['Scanner cannot be reached', scanner?.message || 'The runner URL is configured but the health check failed.'],
+    'authentication-error': ['Scanner authentication failed', scanner?.message || 'The Pages project token does not match the runner token.'],
+    unavailable: ['Scanner service unavailable', scanner?.message || 'The runner returned an error during its health check.'],
+    'api-unavailable': ['API gateway unavailable', 'The Pages API is not responding. Static knowledge and local snippet checks remain available.'],
+  };
+  const copy = labels[stateName] || labels.unavailable;
+  if (title) title.textContent = copy[0];
+  if (detail) detail.textContent = copy[1];
+  if (badge) {
+    const badgeText = badge.querySelector('span');
+    if (badgeText) badgeText.textContent = connected ? (partial ? 'PARTIAL' : 'ONLINE') : 'OFFLINE';
+  }
+  setScannerButtonAvailable(connected);
+  if (connected && scanner?.missing_scanners?.length) {
+    const list = scanner.missing_scanners.join(', ');
+    if (detail) detail.textContent += ` Missing tools: ${list}.`;
+  }
+  return connected;
+}
+
+function renderPlatformHealth(health) {
+  state.systemHealth = health;
+  const apiAvailable = Boolean(health?.ok);
+  const scanner = health?.repository_scanner || null;
+  const ai = health?.ai || {};
+  const aiReady = Boolean(ai.workers_ai) || Number(ai.openrouter_keys_configured) > 0;
+  const card = $('engine-status-card');
+  const statusText = $('engine-status');
+  if (card) card.dataset.state = apiAvailable && scanner?.reachable ? 'online' : apiAvailable ? 'degraded' : 'offline';
+  if (statusText) {
+    statusText.textContent = !apiAvailable
+      ? 'API unavailable · local mode'
+      : scanner?.reachable
+        ? `API online · scanner ${scanner.state === 'partial' ? 'partial' : 'online'}`
+        : 'API online · scanner offline';
+  }
+  const aiStatus = $('chat-ai-status');
+  if (aiStatus) aiStatus.textContent = aiReady ? 'AI READY' : 'LOCAL MODE';
+  setRepoConnectionStatus(scanner, apiAvailable);
+  state.systemHealthCheckedAt = Date.now();
+}
+
+async function checkSystemHealth(options = {}) {
+  const button = $('repo-check-btn');
+  const previous = button?.textContent;
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Checking…';
+  }
+  try {
+    const health = await getJson('/api/health');
+    renderPlatformHealth(health);
+    if (!options.silent) toast('Platform and scanner health check completed.');
+    return health;
+  } catch (err) {
+    renderPlatformHealth({ ok: false, repository_scanner: { state: 'api-unavailable' }, ai: {} });
+    if (!options.silent) toast(`Health check failed: ${err.message}`);
+    return null;
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = previous || 'Check again';
+    }
+  }
+}
+
+$('repo-check-btn')?.addEventListener('click', () => checkSystemHealth());
+
+function scheduleRepoPoll(jobId, token, delayMs, retryAttempt = 0) {
+  if (state.repoPollTimer) clearTimeout(state.repoPollTimer);
+  state.repoPollTimer = setTimeout(() => pollRepoJob(jobId, token, retryAttempt), delayMs);
+}
+
+async function pollRepoJob(jobId, token, retryAttempt = 0) {
   state.repoJobId = jobId;
-  sessionStorage.setItem('mco:lastRepoJobId', jobId);
+  try { sessionStorage.setItem('mco:lastRepoJobId', jobId); } catch { /* Storage may be disabled. */ }
   const started = state.repoPollStartedAt || Date.now();
   try {
     const job = await getJson(`/api/repo/jobs/${encodeURIComponent(jobId)}`);
     if (token !== state.repoPollToken) return;
+    retryAttempt = 0;
     if (job.report) {
+      if (state.repoPollTimer) clearTimeout(state.repoPollTimer);
       renderRepoReport(job.report);
-      sessionStorage.removeItem('mco:lastRepoJobId');
+      try { sessionStorage.removeItem('mco:lastRepoJobId'); } catch { /* Storage may be disabled. */ }
+      state.repoJobId = null;
       return;
     }
     if (['queued', 'running'].includes(job.status)) {
-      renderRepoProgress(job);
+      renderRepoProgress({ ...job, elapsed_ms: Date.now() - started });
       const elapsed = Date.now() - started;
       if (elapsed > 30 * 60 * 1000) {
-        $('repo-output').insertAdjacentHTML('beforeend', '<p class="form-footnote">The scan is still running after 30 minutes. Reload this page to keep following it.</p>');
+        $('repo-output').insertAdjacentHTML('beforeend', '<p class="form-footnote">The scan is still running after 30 minutes. You can reload this page; the job ID is saved for recovery.</p>');
         return;
       }
-      state.repoPollTimer = setTimeout(() => pollRepoJob(jobId, token), 2500);
+      scheduleRepoPoll(jobId, token, 2500);
       return;
     }
-    $('repo-output').innerHTML = `<div class="repo-report"><b>Scan ${esc(job.status)}</b><p>${esc(job.error || job.stage || 'No report was produced.')}</p><p>This is a runner/job failure, not evidence that the repository is invalid or useless.</p></div>`;
-    sessionStorage.removeItem('mco:lastRepoJobId');
+    if (state.repoPollTimer) clearTimeout(state.repoPollTimer);
+    $('repo-output').innerHTML = `<div class="repo-report"><b>Scan ${esc(job.status || 'stopped')}</b><p>${esc(job.error || job.stage || 'No report was produced.')}</p><p>This is a runner/job failure, not evidence that the repository is invalid or safe.</p></div>`;
+    try { sessionStorage.removeItem('mco:lastRepoJobId'); } catch { /* Storage may be disabled. */ }
+    state.repoJobId = null;
   } catch (err) {
     if (token !== state.repoPollToken) return;
-    if (err.status === 404) sessionStorage.removeItem('mco:lastRepoJobId');
+    const recoverable = !err.status || err.status === 429 || err.status >= 500;
+    if (recoverable && retryAttempt < 6) {
+      const delay = Math.min(30000, 1500 * (2 ** retryAttempt));
+      $('repo-output').innerHTML = `<div class="repo-progress"><div class="repo-progress-top"><div><span class="eyebrow">TEMPORARY CONNECTION ISSUE</span><h3>Reconnecting to scan job</h3><p>${esc(err.message)} · retry ${retryAttempt + 1} of 6</p></div><div class="repo-spinner" role="status" aria-label="Reconnecting"></div></div><div class="form-footnote">The scan may still be running on the analysis service. The dashboard will retry automatically.</div></div>`;
+      scheduleRepoPoll(jobId, token, delay, retryAttempt + 1);
+      return;
+    }
+    if (err.status === 404) {
+      try { sessionStorage.removeItem('mco:lastRepoJobId'); } catch { /* Storage may be disabled. */ }
+    }
     const d = describeRepoError(err);
-    $('repo-output').innerHTML = `<div class="repo-report"><b>${esc(d.title)}</b><p>${esc(d.body)}</p></div>`;
+    $('repo-output').innerHTML = `<div class="repo-report"><b>${esc(d.title)}</b><p>${esc(d.body)}</p><p>The saved job reference is ${esc(jobId)}.</p></div>`;
   }
 }
 
 $('repo-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if ($('repo-submit').disabled) return toast('The repository scanner is not connected. Run the health check first.');
   const repo_url = $('repo-url').value.trim();
   const branch = $('repo-branch').value.trim() || undefined;
   const profile = $('repo-profile').value;
   if (!repo_url) return;
-  if (!/^https:\/\/(github\.com|gitlab\.com)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(\.git)?$/.test(repo_url)) {
+  if (!isPublicRepositoryUrl(repo_url)) {
     return toast('Enter a public GitHub or GitLab repository URL like https://github.com/owner/name');
   }
   if (state.repoPollTimer) clearTimeout(state.repoPollTimer);
   state.repoPollToken = (state.repoPollToken || 0) + 1;
   const token = state.repoPollToken;
   state.repoPollStartedAt = Date.now();
-  sessionStorage.removeItem('mco:lastRepoJobId');
-  $('repo-submit').disabled = true;
-  $('repo-submit').textContent = 'Queueing scan...';
+  try { sessionStorage.removeItem('mco:lastRepoJobId'); } catch { /* Storage may be disabled. */ }
+  setScannerButtonAvailable(true, true);
+  $('repo-form').setAttribute('aria-busy', 'true');
   $('repo-output').innerHTML =
     '<div class="empty-state"><b>Creating scan job</b><p>Validating repository and placing it in the isolated analysis queue.</p></div>';
   try {
@@ -332,8 +462,8 @@ $('repo-form').addEventListener('submit', async (e) => {
     const d = describeRepoError(err);
     $('repo-output').innerHTML = `<div class="repo-report"><b>${esc(d.title)}</b><p>${esc(d.body)}</p></div>`;
   } finally {
-    $('repo-submit').disabled = false;
-    $('repo-submit').innerHTML = 'Start scan <span>→</span>';
+    $('repo-form').removeAttribute('aria-busy');
+    setScannerButtonAvailable(Boolean(state.systemHealth?.repository_scanner?.reachable));
   }
 });
 
@@ -710,22 +840,14 @@ document.addEventListener('view:shown', (e) => {
   if (name === 'defect-library') renderDefects();
   if (name === 'knowledge') renderKnowledge();
   if (name === 'owl-chat') $('chat-input').focus();
+  if (name === 'repo-scanner' && Date.now() - (state.systemHealthCheckedAt || 0) > 30000) checkSystemHealth({ silent: true });
 });
 
+// Run the lazy loader for a directly-linked hash view after the listener exists.
+document.dispatchEvent(new CustomEvent('view:shown', { detail: state.view }));
+
 async function init() {
-  getJson('/api/health')
-    .then((health) => {
-      $('engine-status').textContent = `API ${health.version} online`;
-      const ai = health.ai || {};
-      const ready = Boolean(ai.workers_ai) || Number(ai.openrouter_keys_configured) > 0;
-      const status = $('chat-ai-status');
-      if (status) status.textContent = ready ? 'AI READY' : 'AI NOT CONFIGURED';
-    })
-    .catch(() => {
-      $('engine-status').textContent = 'Static UI loaded · API unavailable';
-      const status = $('chat-ai-status');
-      if (status) status.textContent = 'AI UNAVAILABLE';
-    });
+  checkSystemHealth({ silent: true });
   try {
     const [kb, packIndex] = await Promise.all([
       getJson('/knowledge/index.json'),
@@ -740,8 +862,14 @@ async function init() {
     $('chat-source-status').textContent = `${state.documents.length} playbooks · ${state.packIndex.length} language packs indexed`;
     renderKnowledge();
     hydrateIcons(document);
-    const savedJob = sessionStorage.getItem('mco:lastRepoJobId');
-    if (savedJob) pollRepoJob(savedJob);
+    let savedJob = null;
+    try { savedJob = sessionStorage.getItem('mco:lastRepoJobId'); } catch { /* Storage may be disabled. */ }
+    if (savedJob) {
+      state.repoPollToken = (state.repoPollToken || 0) + 1;
+      state.repoPollStartedAt = Date.now();
+      renderRepoProgress({ job_id: savedJob, stage: 'recovered-after-restart', status: 'running', progress: 0 });
+      pollRepoJob(savedJob, state.repoPollToken);
+    }
   } catch (err) {
     toast(`Knowledge files could not load: ${err.message}`);
   }

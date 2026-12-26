@@ -2,9 +2,10 @@
 
 **Release:** 0.4.0  
 **Product type:** multilingual code intelligence, CI-style security analysis and engineering knowledge assistant  
-**Primary application runtime:** Rust / WebAssembly on Cloudflare Workers  
+**Primary application runtime:** Cloudflare Pages static assets + Pages Functions  
 **Repository analysis runtime:** isolated Python service with pinned native scanner tools  
-**Status:** source starter implemented; cloud deployment and container image build still require validation in the target accounts/environments.
+**Secondary application runtime:** optional parallel Rust / WebAssembly Worker (`src/lib.rs`)  
+**Status:** the Pages source and local tests are implemented; live Cloudflare settings, external runner networking and container image deployment still require validation in the owner account/environment.
 
 ---
 
@@ -12,7 +13,7 @@
 
 MasterCode Owl is designed as a multi-purpose coding workspace rather than a single regex checker. It combines a language catalog, defect knowledge library, pasted-code first-pass analysis, repository scanning, a document-grounded AI chat interface and a self-assessment certificate preview.
 
-The platform is intentionally layered. A quick Rust heuristic pass is useful for immediate feedback, but serious repository inspection requires dedicated analyzers with their own rule engines, dependency databases and language parsers. A scanner match is therefore a lead with provenance, not an automatic proof that a vulnerability exists.
+The platform is intentionally layered. A quick JavaScript heuristic pass is useful for immediate feedback, but serious repository inspection requires dedicated analyzers with their own rule engines, dependency databases and language parsers. A scanner match is therefore a lead with provenance, not an automatic proof that a vulnerability exists.
 
 ## 2. Application architecture
 
@@ -25,14 +26,17 @@ Responsive browser application
   `-- Certificate preview
           |
           v
-Rust Cloudflare Worker (WebAssembly)
-  |-- static application assets
+Cloudflare Pages + Pages Functions (active public deployment)
+  |-- static application assets from public/
   |-- /api/analyze
   |-- /api/chat
   |-- /api/repo/scan, /jobs/{id}, /triage
-  `-- token-authenticated HTTPS proxy
-          |
-          v
+  `-- server-side HTTPS proxy
+
+Optional parallel Rust / WebAssembly Worker (separate deployment)
+  |  (alternate API gateway only; not active on the Pages domain)
+  `------------------------------.
+                                 v
 Isolated repository analysis runner
   |-- persistent scan-job and triage state (SQLite in starter)
   |-- Git partial clone / tree inventory
@@ -42,7 +46,7 @@ Isolated repository analysis runner
   `-- normalized findings + coverage report + review history
 ```
 
-The Rust Worker must not clone, unpack or scan a large repository in a normal request. It validates the small request, forwards it to the isolated runner and returns a job ID. The UI polls the job endpoint and updates the report as the scan progresses.
+The Pages Function must not clone, unpack or scan a large repository in a normal request. It validates the small request, forwards it to the isolated runner and returns a job ID. The UI polls the job endpoint and updates the report as the scan progresses. The parallel Rust Worker has the same separation requirement if deployed.
 
 For a production multi-tenant service, replace the starter's process-local task dispatcher and SQLite job state with a durable queue and shared database. The included runner deliberately uses one Uvicorn worker because task scheduling is process-local. Running multiple API workers without replacing the queue/database would produce unreliable dispatch and recovery behavior.
 
@@ -133,7 +137,7 @@ Gitleaks and Trivy secret findings are redacted before report persistence. The r
 | `/triage` | POST | Append reviewer decision and update current fingerprint label |
 | `/triage/{fingerprint}` | GET | Read finding review history |
 
-The Worker proxies browser requests through `/api/repo/...` paths and supplies the runner token server-side. The token must never appear in browser JavaScript. The starter supports public repositories only; private repository support should use a scoped GitHub App installation token, not a user's broad personal access token.
+The active Pages Functions (or the separately deployed Rust Worker) proxy browser requests through `/api/repo/...` paths and supply the runner token server-side. The token must never appear in browser JavaScript. The starter supports public repositories only; private repository support should use a scoped GitHub App installation token, not a user's broad personal access token.
 
 ## 7. Security model
 
@@ -142,7 +146,7 @@ The Worker proxies browser requests through `/api/repo/...` paths and supplies t
 - Run the service as a non-root user in a read-only container filesystem, drop Linux capabilities, use resource/PID limits and persistent volumes only for state/work.
 - Use argument arrays instead of shell command strings, bounded process timeouts and bounded retained subprocess output.
 - Redact secret values in reports.
-- Keep a long random runner token in environment/Cloudflare Worker secrets.
+- Keep a long random runner token in the runner environment and the active Cloudflare Pages project secret (or in the separate Rust Worker secret when using that deployment).
 - Put the runner behind TLS and restrict outbound network access to necessary Git and vulnerability database hosts.
 - Do not expose the runner port directly to the public internet.
 
@@ -156,18 +160,27 @@ The repository results screen exposes scan progress, per-tool status, source cov
 
 ## 9. Deployment outline
 
-### Cloudflare Worker / frontend
+### Current Cloudflare Pages application
+
+```bash
+npm install
+npx wrangler login
+npm run dev:pages
+npm run deploy:pages
+```
+
+The Pages project publishes `public/` and deploys `functions/api/*`. Configure `ANALYSIS_RUNNER_URL`, `ANALYSIS_RUNNER_TOKEN` and any OpenRouter fallback keys as Pages project secrets. Add the Workers AI binding in the Pages project's Functions bindings when using that provider. See `docs/deployment.md` for complete instructions.
+
+### Optional parallel Rust Worker
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install worker-build
-npm install
-npx wrangler login
 npm run dev
 npm run deploy
 ```
 
-Configure the Workers AI binding and server-side `ANALYSIS_RUNNER_URL` and `ANALYSIS_RUNNER_TOKEN` values. Use `wrangler secret put ANALYSIS_RUNNER_TOKEN` for the token. Confirm the account's Workers AI entitlement and usage costs before public launch.
+This is a separate deployment and does not update the current Pages site. Configure its own bindings and secrets only when deliberately using that runtime.
 
 ### Isolated scan runner
 
@@ -183,9 +196,11 @@ Place a TLS reverse proxy and outbound egress allow-list in front of the runner.
 
 ### Validated in the authoring environment
 
-- 21 Python runner tests pass.
+- 47 Python runner tests pass.
+- 16 Node unit tests pass, including Pages health and repository scan proxy tests.
 - Python runner source compiles.
-- Frontend JavaScript parses with Node.js.
+- Frontend JavaScript and Pages Function modules parse with Node.js.
+- The refinement CSS parses; HTML static audit reports no duplicate IDs or broken local asset links.
 - All JSON, TOML and YAML configuration files parse.
 - Scanner command syntax was checked against upstream Trivy, OSV-Scanner and zizmor documentation.
 
@@ -193,20 +208,22 @@ Place a TLS reverse proxy and outbound egress allow-list in front of the runner.
 
 - Rust `cargo check`, Clippy and Wasm compilation (Rust/Cargo toolchain unavailable in this environment).
 - Docker image build and all binary downloads/checksums (Docker engine unavailable in this environment).
-- Live Cloudflare deployment, Workers AI binding and runner-to-Worker networking (no user Cloudflare account access).
+- Live Cloudflare release, Pages bindings/secrets and external runner networking (no access to the owner Cloudflare account).
+- Full browser visual review: the local Chromium sandbox rejected localhost access, so pixel-level interaction QA remains to be run in the owner browser/staging environment.
 - End-to-end scan of a 20 GiB real repository. That requires the actual runner hardware, repository and network.
 - GitHub Actions workflow execution in a target repository.
 
 ### Priority next steps
 
-1. Compile/test the Rust Worker in CI and deploy it to a staging Cloudflare project.
-2. Build and smoke-test the runner image on both amd64 and arm64; capture scanner versions from `/health`.
-3. Add durable distributed job queueing, shard-level resume checkpoints and report storage for long-running scans.
-4. Add SARIF ingestion/normalization from CodeQL, Semgrep, Trivy and third-party scanners into one finding schema.
-5. Add a golden repository corpus and measure per-rule precision/recall before enabling blocking gates.
-6. Add private repository support through a least-privilege GitHub App.
-7. Add R2 multipart archive ingestion only if archive uploads are a product requirement.
-8. Expand native compilers, formatters, type checkers and test runners per language in disposable sandboxes; never execute untrusted repository code in the API process.
+1. Configure and deploy the first-party runner, then set the matching Pages URL/token secrets and verify `/api/health` in the live project.
+2. Run a full browser QA pass on mobile/desktop and review the new theme/layout in the deployed Pages project.
+3. Build and smoke-test the runner image on both amd64 and arm64; capture scanner versions from `/health`.
+4. Add durable distributed job queueing, shard-level resume checkpoints and report storage for long-running scans.
+5. Add SARIF ingestion/normalization from CodeQL, Semgrep, Trivy and third-party scanners into one finding schema.
+6. Add a golden repository corpus and measure per-rule precision/recall before enabling blocking gates.
+7. Add private repository support through a least-privilege GitHub App.
+8. Add R2 multipart archive ingestion only if archive uploads are a product requirement.
+9. Expand native compilers, formatters, type checkers and test runners per language in disposable sandboxes; never execute untrusted repository code in the API process.
 
 ## 11. Upstream references
 

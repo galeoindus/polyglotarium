@@ -4,26 +4,26 @@
 
 MasterCode Owl is an extensible code-intelligence platform, not a single universal compiler or a claim that every programming language can be fully understood by one model. It separates four jobs:
 
-1. **Fast code checks** - a Rust Worker receives a bounded snippet and emits explainable heuristic findings with a stable rule ID, severity, source line, confidence and remediation.
-2. **Repository inspection** - a separately deployed container runner inventories a public repository and runs local Semgrep rules. It never executes a checked-out project's scripts, build hooks or tests.
-3. **Knowledge retrieval and chat** - a document corpus and language profiles are ranked locally in the browser. Relevant passages are sent to the Rust Worker, which calls Workers AI through its binding and returns an answer with source IDs.
+1. **Fast code checks** - the live Cloudflare Pages Function receives a bounded snippet and emits explainable heuristic findings with a stable rule ID, severity, source line, confidence and remediation. `src/lib.rs` contains the equivalent Rust Worker route for a separate Worker deployment.
+2. **Repository inspection** - the platform-owned isolated container runner inventories a public repository and runs installed analyzer adapters. It never executes a checked-out project's scripts, build hooks or tests.
+3. **Knowledge retrieval and chat** - a document corpus and language profiles are ranked locally in the browser. Relevant passages are sent to the Pages Function (or the parallel Rust Worker route), which calls Workers AI/OpenRouter server-side and returns an answer with source IDs.
 4. **Learning and certificates** - the starter UI generates a printable self-assessment certificate. It is not an accredited qualification and does not prove identity or skill without an independent assessment service.
 
 ## 2. Runtime topology
 
 ```text
-Browser (static assets)
+Browser (Cloudflare Pages static assets)
     |
     v
-Cloudflare Workers + Rust/wasm (workers-rs)
-    |-- /api/health
-    |-- /api/languages
-    |-- /api/analyze --------> Rust heuristic rules
-    |-- /api/chat -----------> Workers AI binding
-    |-- /api/repo/scan ------> authenticated runner URL
+Cloudflare Pages Functions (active polyglotarium.pages.dev API)
+    |-- /api/health ---------> bounded runner health probe + tool inventory
+    |-- /api/languages ------> published language catalog
+    |-- /api/analyze --------> JavaScript heuristic rules
+    |-- /api/chat -----------> Workers AI / OpenRouter
+    |-- /api/repo/* ---------> runner proxy (Bearer auth for scan/job/triage)
                                   |
                                   v
-                          Isolated container runner
+                          MasterCode Owl isolated runner
                           - HTTP 202 background scan jobs + SQLite state
                           - Git partial clone and selected commit-tree listing
                           - bounded blob retrieval in 512 MiB shards
@@ -32,11 +32,11 @@ Cloudflare Workers + Rust/wasm (workers-rs)
                           - normalized JSON report
 ```
 
-Static assets use Cloudflare Workers Static Assets. The API is implemented in Rust through the `workers-rs` crate, compiled to WebAssembly. Workers AI is attached as a Cloudflare binding; no provider key is put in the browser. Repository scanning is forwarded to a container service because full static-analysis toolchains need a filesystem and process execution model that is not appropriate for a short-lived API handler.
+The live `polyglotarium.pages.dev` site publishes static assets from `public/` and its API from `functions/api/*` Pages Functions. `src/lib.rs` is a second, parallel Rust/wasm Worker implementation; it is not the current Pages API runtime unless separately deployed and routed. AI bindings and provider keys remain server-side. Repository scanning is forwarded to a first-party container service because full static-analysis toolchains need a filesystem and process execution model that is not appropriate for a short-lived Pages Function or Worker request.
 
 ## 2.1 Browser frontend
 
-`public/index.html` loads `/js/main.js` as an ES module and `/css/tokens.css`, `/css/layout.css`, `/css/components.css`, `/css/theme-light.css`.
+`public/index.html` loads `/js/main.js` as an ES module and the ordered stylesheet layers `/css/00-tokens.css`, `/css/01-reset.css`, `/css/02-layout.css`, `/css/03-components.css`, `/css/04-themes.css` and `/css/05-refinement.css`. The final layer refines the product-wide visual system without replacing the brand-locked Owl logo and favicon.
 
 - `js/store.js` - shared state, `$`, `esc`, `toast`, `getJson`, `postJson`
 - `js/theme.js` - dark/light theme (`data-theme` on `<html>`, persisted in `localStorage` key `mco:theme`, defaults to the OS preference)
@@ -75,7 +75,7 @@ Request:
 {"repo_url":"https://github.com/owner/repository","branch":"main"}
 ```
 
-The Worker requires `ANALYSIS_RUNNER_URL` and forwards to `/scan`, passing `ANALYSIS_RUNNER_TOKEN` as a bearer secret. The runner returns HTTP 202 and a job ID. The browser polls the Worker job proxy until a final report is available. The runner persists job state and reviewer triage in SQLite. The report includes inventory, language counts, manifests, per-tool statuses, normalized findings, coverage/truncation, execution policy and limitations.
+The active Pages Function requires `ANALYSIS_RUNNER_URL` and `ANALYSIS_RUNNER_TOKEN`, performs a bounded `/health` probe and forwards `/api/repo/scan` to `/scan` with the token as a bearer secret. The runner health route currently reports service/tool inventory without requiring authentication; scan, jobs and triage routes require the bearer token. The parallel Rust Worker is a separate deployment and must preserve this contract if it is switched into service. The runner returns HTTP 202 and a job ID. The browser polls the API job proxy until a final report is available; transient gateway errors are retried with bounded backoff. The runner persists job state and reviewer triage in SQLite. The health response exposes configured/reachable/partial states and analyzer availability, never the bearer token. The report includes inventory, language counts, manifests, per-tool statuses, normalized findings, coverage/truncation, execution policy and limitations.
 
 ## 4. Language pack lifecycle
 
@@ -107,7 +107,7 @@ Each stage reports `completed`, `skipped`, `failed` or `not-configured`, along w
 
 ## 6. Cloudflare components
 
-- **Workers + Static Assets:** public UI and API entry point.
+- **Cloudflare Pages + Pages Functions:** current public UI and API entry point. The parallel Rust Worker is optional and separately deployed.
 - **Workers AI binding:** document-grounded assistant; AI usage may incur charges and must be monitored.
 - **R2:** recommended for immutable source archives, artifact bundles and versioned knowledge documents. Avoid storing secrets or source archives longer than necessary.
 - **D1:** recommended for users, projects, scan jobs, findings, language-pack metadata, certificate IDs and audit events.

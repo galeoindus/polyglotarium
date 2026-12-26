@@ -1,15 +1,19 @@
 {
   "name": "mastercode-owl",
   "private": true,
+  "type": "module",
   "version": "0.4.0",
   "description": "AI-assisted multilingual code intelligence and learning platform",
   "scripts": {
     "dev": "wrangler dev",
+    "dev:pages": "wrangler pages dev public",
     "deploy": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy public --project-name polyglotarium",
     "build:worker": "worker-build --release",
     "check:frontend": "for f in $(find public/js -name '*.js' | sort); do node --input-type=module --check < \"$f\" || exit 1; done; for f in $(find functions -name '*.js' | sort); do node --input-type=module --check < \"$f\" || exit 1; done",
     "check:runner": "cd runner && pytest -q",
-    "check:all": "npm run check:frontend && npm run check:runner",
+    "check:all": "npm run check:frontend && npm run test:unit && npm run check:runner",
+    "test:unit": "node --test public/js/engine.test.mjs functions/api/health.test.mjs functions/api/repo/scan.test.mjs",
     "check:catalog": "python3 language-packs/build_catalog.py && git diff --exit-code public/knowledge/"
   },
   "devDependencies": {

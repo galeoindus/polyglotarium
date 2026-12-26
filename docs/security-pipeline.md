@@ -64,7 +64,7 @@ Gitleaks outputs are redacted before they enter the report: secret values and ma
 - All subprocess calls use argument arrays, bounded timeouts and a reduced environment.
 - The service runs non-root, with a read-only container filesystem, dropped Linux capabilities, PID/CPU/memory quotas and explicit persistent volumes.
 - Production network egress must be restricted to the necessary Git hosts and vulnerability database endpoints. The Git remote allow-list in application code is not a substitute for host firewall / DNS egress controls.
-- Use a long random runner token. Put it in Cloudflare Worker secrets and runner environment variables; never place it in browser JavaScript or source control.
+- Use a long random runner token. Put it in Cloudflare Pages project secrets (or the separate Worker secrets when using that deployment) and runner environment variables; never place it in browser JavaScript or source control.
 - Do not grant broad GitHub personal access tokens to this service. Private repository access requires a GitHub App with repository-scoped, read-only permissions and a separate audit design.
 
 ## Reading a scan correctly

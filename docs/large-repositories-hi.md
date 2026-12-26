@@ -32,7 +32,7 @@ cp .env.runner.example .env
 docker compose up -d --build
 ```
 
-The service is bound to `127.0.0.1:4000`; put a TLS reverse proxy and network allow-list in front of it before connecting Cloudflare Workers. Set `ANALYSIS_RUNNER_URL` to that HTTPS origin and set `ANALYSIS_RUNNER_TOKEN` as a Worker secret.
+The service is bound to `127.0.0.1:4000`; put a TLS reverse proxy and network allow-list in front of it before connecting Cloudflare Pages. Set `ANALYSIS_RUNNER_URL` and `ANALYSIS_RUNNER_TOKEN` as Pages project secrets; for this deployment use `wrangler pages secret put ... --project-name polyglotarium`. A separately deployed Rust Worker needs its own Worker secrets.
 
 ## Cloudflare Container constraint
 

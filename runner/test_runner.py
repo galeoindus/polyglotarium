@@ -40,6 +40,10 @@ def test_repository_url_validation_accepts_known_hosts():
     "https://user:pass@github.com/org/repo",
     "https://github.com/../repo",
     "https://github.com:8443/org/repo",
+    "https://github.com:badport/org/repo",
+    "https://github.com/org/repo/tree/main",
+    "https://github.com/org/repo?tab=readme",
+    "https://github.com/org/repo#readme",
 ])
 def test_repository_url_validation_rejects_unsafe_urls(url):
     with pytest.raises(Exception):

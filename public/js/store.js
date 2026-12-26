@@ -9,6 +9,9 @@ export const state = {
   repoJobId: null,
   repoPollTimer: null,
   repoReport: null,
+  repoPollToken: 0,
+  repoPollStartedAt: 0,
+  systemHealth: null,
 };
 
 export const $ = (id) => document.getElementById(id);

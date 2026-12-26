@@ -67,8 +67,23 @@ export async function onRequestPost(context) {
   if (repoUrl.length < 12 || repoUrl.length > 500) {
     return fail(400, 'repo_url must be between 12 and 500 characters.');
   }
-  if (!(repoUrl.startsWith('https://github.com/') || repoUrl.startsWith('https://gitlab.com/'))) {
-    return fail(400, 'Only public GitHub or GitLab repository URLs are accepted.');
+  let parsedRepo;
+  try {
+    parsedRepo = new URL(repoUrl);
+  } catch {
+    return fail(400, 'repo_url must be a valid HTTPS repository URL.');
+  }
+  if (
+    parsedRepo.protocol !== 'https:' ||
+    !['github.com', 'gitlab.com'].includes(parsedRepo.hostname) ||
+    parsedRepo.username || parsedRepo.password || parsedRepo.port ||
+    parsedRepo.search || parsedRepo.hash
+  ) {
+    return fail(400, 'Only clean HTTPS URLs for public github.com or gitlab.com repositories are accepted.');
+  }
+  const repoParts = parsedRepo.pathname.replace(/^\/+|\/+$/g, '').split('/');
+  if (repoParts.length !== 2 || !/^[A-Za-z0-9_.-]{1,100}$/.test(repoParts[0]) || !/^[A-Za-z0-9_.-]{1,104}$/.test(repoParts[1])) {
+    return fail(400, 'Expected a repository root URL like https://github.com/owner/name. Nested groups and file links are not supported.');
   }
 
   // branch: optional string, max 120 characters.
@@ -77,7 +92,9 @@ export async function onRequestPost(context) {
     if (typeof body.branch !== 'string') return fail(400, 'branch must be a string.');
     branch = body.branch.trim();
     if (!branch) branch = null;
-    else if (branch.length > 120) return fail(400, 'branch must be 120 characters or fewer.');
+    else if (branch.length > 120 || branch.startsWith('-') || branch === '.' || branch === '..' || branch.startsWith('/') || branch.endsWith('/') || branch.includes('..') || branch.includes('//') || !/^[A-Za-z0-9._/-]{1,120}$/.test(branch)) {
+      return fail(400, 'branch must be a valid branch or tag name of 120 characters or fewer.');
+    }
   }
 
   // profile: optional, defaults to "standard".
